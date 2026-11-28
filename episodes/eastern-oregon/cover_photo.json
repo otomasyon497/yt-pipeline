@@ -1,0 +1,15 @@
+{
+ "photo": "File:Alvord Desert (21987528533).jpg",
+ "focus": [0.5, 0.55],
+ "zoom": 1.0,
+ "lines": [{"t": "WHY IS IT", "color": "white"}, {"t": "SO EMPTY?", "color": "yellow"}],
+ "text_at": [0.04, 0.05],
+ "text_size": 160,
+ "underline": true,
+ "variants": [
+  {"photo": "File:Homestead Village Museum, Fort Rock - DPLA - 2cfb5cddfdb283aabadb3eaa5a7a2113.jpg", "focus": [0.5, 0.55], "text_size": 160,
+   "lines": [{"t": "1 IN 8", "color": "white"}, {"t": "LIVE HERE", "color": "yellow"}]},
+  {"photo": "File:-mypubliclandsroadtrip 2016- Our Camping Picks, Alvord Desert (27843161651).jpg", "focus": [0.5, 0.55], "text_size": 150,
+   "lines": [{"t": "THEY VOTED", "color": "white"}, {"t": "TO LEAVE", "color": "yellow"}]}
+ ]
+}

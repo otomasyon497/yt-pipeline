@@ -8,7 +8,7 @@ to source. ON SCREEN notes are for build_script.py.
 P0: In the autumn of 1984, someone poured salmonella into the salad bars of restaurants in The Dalles, Oregon. Seven hundred and fifty-one people fell ill.
 [ON SCREEN: photo of The Dalles; stat card "751 SICK"]
 
-P1: The poison came from a city that was four years old, out in the empty part of Oregon east of the mountains. That part is most of the state, but fewer people live there than in the city of Portland.
+P1: The poison came from a city that was three years old, out in the empty part of Oregon east of the mountains. That part is most of the state, but fewer people live there than in the city of Portland.
 [ON SCREEN: painted map of Oregon, the east red, the west alt; stat card "69 % OF THE LAND"; Portland city outline]
 
 P2: So why does almost nobody live in eastern Oregon?

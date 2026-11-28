@@ -61,3 +61,28 @@ Jefferson, Klamath, Lake, Malheur, Morrow, Sherman, Umatilla, Union, Wallowa, Wa
 - 5. The city in the desert: Rajneeshpuram 1981-85, the attack, why it could not last.
 - 6. Water, and the new divide: Harney aquifer, Umatilla nitrate, chemical depot, Google's water, Bend's boom (35 % of
   the east), Greater Idaho; ending question.
+
+## Round 2 (2026-11-28)
+- R1 confirmed: Torok et al., JAMA 1997;278:389-395: at least 751 cases, 10 restaurants, Sept-Oct 1984, salad bars the
+  risk factor, the commune lab strain indistinguishable (PubMed 9244330). Narration says "restaurants" (no count) in P0.
+- R14 Rajneesh: arrested 28 Oct 1985 when his plane refuelled in Charlotte, N.C.; pleaded guilty (Alford) to two
+  immigration felonies, $400,000 fines and costs, 10-year suspended sentence, left for India 14 Nov 1985 (UPI 1985-11-15;
+  EBSCO). Sheela left Sept 1985, sentenced July 1986, released after 29 months (UPI 1988-12-31; Wikipedia).
+  Share-a-Home: 3,000-4,300 homeless people bussed in from Sept 1984 (WW 2018; TNR); county clerk halted registration
+  10 Oct 1984 (Pacific Univ. heritage). Antelope ~40-60 people (47 in 2012, Wikipedia; Oregon Encyclopedia "under 60")
+  -> "about fifty". Ranch -> Young Life Washington Family Ranch [CHECK year].
+- R15 Federal land: Oregon 53.03 % (CRS 2012 via Ballotpedia). Harney County: BLM 60.6 %, USFS 8.0 %, USFWS 2.9 % ->
+  71.5 % federal (BLM Burns District GIS 2016) -> "about seven acres in ten".
+- R16 Rain: Portland airport normal 36.91 in (NWS Portland climate book, 1991-2020); Bend 10.6 in (NOAA 1991-2020 via
+  currentresults) -> "about thirty-seven" / "about eleven". Alvord ~7 in (Walter Collins; BLM) [CHECK BLM Alvord page].
+  Record high 119 F Pendleton 10 Aug 1898 (tied 2021) -> narration says "measured at Pendleton" (true, not "only").
+- R17 Gold: Henry Griffin, Griffin Gulch, 23 Oct 1861; Auburn up to ~5,000, one of the largest towns in eastern Oregon
+  by fall 1862, dwindled by 1864 (Oregon Encyclopedia "Auburn"; Baker City Herald).
+- R18 Wool's Order 7, 2 Aug 1856: settlers barred from the Indian country east of the Cascades; eased by Clarke
+  29 June 1857 (Oregon Historical Quarterly vol. 18/25; Oregon Encyclopedia "Wool").
+- R19 Idaho House HJM 1 passed 41-28 on 15 Feb 2023, non-binding (Idaho Capital Sun); needs both legislatures +
+  Congress. Malheur NWR established 1908 by Theodore Roosevelt [CHECK USFWS].
+- R20 Bend city 52,029 (2000 census, QuickFacts archive) -> 99,178 (2020). Portland city 2020: 652,503 [CHECK] >
+  569,844 east of the Cascades (M1), so "fewer people than in the city of Portland" holds.
+- Hook: hook_check 6/6 on the final opening (P0-P2 as one text; the spelled "seven hundred and fifty-one" counts as
+  several numbers in a digit version only).

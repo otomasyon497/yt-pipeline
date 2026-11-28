@@ -879,8 +879,8 @@
       {
        "type": "photo",
        "at": "on the overland trails",
-       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (28958963344).jpg",
-       "on_screen_text": "A wagon at the Oregon Trail center"
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (29504053791).jpg",
+       "on_screen_text": "Oregon Trail wagons, Flagstaff Hill"
       },
       {
        "type": "map",
@@ -1222,7 +1222,7 @@
           "view": {
            "lon": -117.73,
            "lat": 44.81,
-           "span": 0.08
+           "span": 0.12
           },
           "date": "2025-06-15/2025-09-10"
          }
@@ -1373,7 +1373,7 @@
           "view": {
            "lon": -117.98,
            "lat": 44.71,
-           "span": 0.08
+           "span": 0.12
           },
           "date": "2025-06-15/2025-09-10"
          }
@@ -1424,9 +1424,21 @@
        "on_screen_text": "The pines where Auburn stood"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "The gold towns of",
-       "photo": "File:Blue Mountains behind Charles Reynolds Rest Area.jpg",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.3,
+           "lat": 45.0,
+           "span": 0.6
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
        "on_screen_text": "The Blue Mountains"
       },
       {
@@ -1698,7 +1710,7 @@
        "type": "photo",
        "at": "printed article after article",
        "photo": "File:Fort Rock (8491408857).jpg",
-       "on_screen_text": "Fort Rock"
+       "on_screen_text": "The Fort Rock country"
       },
       {
        "type": "photo",
@@ -1814,25 +1826,25 @@
         "steps": [
          {
           "view": {
-           "lon": -121.06,
-           "lat": 43.37,
-           "span": 0.1
+           "lon": -123.0,
+           "lat": 44.95,
+           "span": 0.6
           },
           "date": "2025-06-15/2025-09-10"
          },
          {
           "at": 25,
           "view": {
-           "lon": -121.06,
-           "lat": 43.37,
-           "span": 0.08
+           "lon": -123.0,
+           "lat": 44.95,
+           "span": 0.372
           },
           "date": "2025-06-15/2025-09-10"
          }
         ],
         "cut": true
        },
-       "on_screen_text": "The Fort Rock Valley today"
+       "on_screen_text": "The Willamette Valley"
       },
       {
        "type": "photo",
@@ -2013,8 +2025,17 @@
              38.9
             ],
             "color": "red",
-            "label": "Washington, D.C.",
+            "label": "Federal land",
             "bend": 0.15
+           }
+          ],
+          "places": [
+           {
+            "name": "Washington, D.C.",
+            "lon": -77.03,
+            "lat": 38.9,
+            "kind": "capital",
+            "label": "Washington, D.C."
            }
           ]
          }
@@ -2705,28 +2726,19 @@
        }
       },
       {
-       "type": "map",
+       "type": "photo",
        "at": "and the sheriff's office",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -121.18,
-           "lat": 45.6,
-           "span": 0.2
-          },
-          "date": "2025-06-15/2025-09-10"
-         }
-        ],
-        "cut": true
-       },
-       "on_screen_text": "The Dalles"
+       "photo": "File:The Dalles, Oregon from the air.jpg",
+       "on_screen_text": "The Dalles, the county seat"
       },
       {
-       "type": "photo",
+       "type": "stat",
        "at": "The commune bussed in",
-       "photo": "File:The Orange Full Moon Affair een internationaal Bhagwanfestival in het Frans Otte, Bestanddeelnr 931-5922.jpg",
-       "on_screen_text": "Followers at a festival in the Netherlands, 1981"
+       "stat": {
+        "value": "~4,000",
+        "label": "Homeless people bussed in, autumn 1984 (estimates 3,000-4,300)",
+        "source": "Willamette Week 2018; The New Republic"
+       }
       },
       {
        "type": "map",
@@ -2803,10 +2815,22 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "Investigators later found the",
-       "photo": "File:Mill Creek Auto Court, The Dalles, Oregon (77952).jpg",
-       "on_screen_text": "The Dalles"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.47,
+           "lat": 44.83,
+           "span": 0.1
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The ranch, where the lab strain was found"
       }
      ]
     },
@@ -2826,10 +2850,22 @@
        "on_screen_text": "The Columbia at The Dalles"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "Instead the town was",
-       "photo": "File:The Dalles 1977.jpg",
-       "on_screen_text": "The Dalles"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.2,
+           "lat": 45.62,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Dalles and the Columbia"
       },
       {
        "type": "map",
@@ -3036,16 +3072,16 @@
         "steps": [
          {
           "view": {
-           "lon": -119.05,
-           "lat": 43.62,
-           "span": 0.5
+           "lon": -118.85,
+           "lat": 43.33,
+           "span": 0.6
           },
           "date": "2025-06-15/2025-09-10"
          }
         ],
         "cut": true
        },
-       "on_screen_text": "The Harney Basin"
+       "on_screen_text": "Malheur Lake, where the basin drains"
       }
      ]
     },
@@ -3896,8 +3932,7 @@
            "span": 16.128
           },
           "highlight": [
-           "file:gi13.geojson@red",
-           "file:east.geojson@alt"
+           "file:gi13.geojson@red"
           ],
           "places": [
            {

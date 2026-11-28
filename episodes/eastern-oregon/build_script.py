@@ -282,7 +282,8 @@ RAFT = [{"from": [-121.18, 45.60], "via": [[-121.6, 45.70], [-122.2, 45.62], [-1
 BARLOW = [{"from": [-121.18, 45.60], "via": [[-121.15, 45.25], [-121.6, 45.15], [-121.75, 45.27], [-122.05, 45.32]], "to": [-122.61, 45.36],
            "mode": "line", "label": "Barlow Road, 1846", "color": "accent", "seconds": 2.5}]
 RAIN = [{"from": [-126.5, 44.6], "to": [-122.4, 44.6], "color": "blue", "label": "Pacific storms", "bend": 0.1}]
-TODC = [{"from": [-120.0, 43.6], "to": [-77.03, 38.9], "color": "red", "label": "Washington, D.C.", "bend": 0.15}]
+TODC = [{"from": [-120.0, 43.6], "to": [-77.03, 38.9], "color": "red", "label": "Federal land", "bend": 0.15}]
+DC = place("Washington, D.C.", -77.03, 38.9, "Washington, D.C.", "capital")
 
 chapters = []
 heads = iter(HEADS)
@@ -372,7 +373,7 @@ chapter(
     P("P13",
       m(0, v(WESTUS, highlight=[OR_ALT], routes=TRAIL_BIG)),
       stat("somewhere between three and", "300,000+", "Overland travellers 1840-1860 (estimates up to 400,000)", "Oregon Encyclopedia"),
-      photo("on the overland trails", PH_TR_X1, "A wagon at the Oregon Trail center"),
+      photo("on the overland trails", PH_TR_WAG1, "Oregon Trail wagons, Flagstaff Hill"),
       m("The ones bound for", v(EASTV, routes=TRAIL_OR, places=[BAKER, PENDLETON, DALLES]))),
     P("P14",
       photo(0, PH_POWDER, "The Powder River"),
@@ -389,7 +390,7 @@ chapter(
       photo("Almost nobody stopped on", PH_WILL, "The Willamette Valley")),
     P("P16",
       photo(0, PH_TR_LAND, "Hills above the Oregon Trail center"),
-      sat("near Baker City. On", -117.73, 44.81, 0.06, "Flagstaff Hill"),
+      sat("near Baker City. On", -117.73, 44.81, 0.12, "Flagstaff Hill"),
       photo("the federal government built", PH_TR_CENTER, "National Historic Oregon Trail Interpretive Center")),
     P("P17",
       photo(0, PH_WHITMAN_PAN, "Whitman Mission today, near Walla Walla"),
@@ -402,11 +403,11 @@ chapter(
       photo(0, PH_TR_CABIN, "Baker County hills"),
       stat("In October 1861 a", "OCT 1861", "Henry Griffin finds gold near Baker City", "Oregon Encyclopedia"),
       sat("near what is now", -117.90, 44.75, 0.5, "Baker County gold country"),
-      sat("A town called Auburn", -117.98, 44.71, 0.08, "Auburn's site today"),
+      sat("A town called Auburn", -117.98, 44.71, 0.12, "Auburn's site today"),
       stat("one of the largest", "~5,000", "Auburn's people by 1862", "Oregon Encyclopedia")),
     P("P19",
       sat(0, -117.98, 44.72, 0.16, "The pines where Auburn stood"),
-      photo("The gold towns of", PH_BLUE2, "The Blue Mountains"),
+      sat("The gold towns of", -118.30, 45.00, 0.6, "The Blue Mountains"),
       photo("one after another, and", PH_TR_LAND, "Hills near Baker City"),
       sat("like Baker City, became", -117.83, 44.77, 0.22, "Baker City today")),
     P("P20",
@@ -438,7 +439,7 @@ chapter(
     P("P24",
       photo(0, PH_FR1, "Fort Rock"),
       photo("the Bend Bulletin and", PH_HS2, "A homestead cabin, Fort Rock museum"),
-      photo("printed article after article", PH_FR2, "Fort Rock"),
+      photo("printed article after article", PH_FR2, "The Fort Rock country"),
       photo("Many of their promises", PH_HS4, "Fort Rock homestead museum")),
     P("P25",
       photo(0, PH_FR_HV1, "Homestead cabins, Fort Rock"),
@@ -454,7 +455,7 @@ chapter(
       photo("and from 1918 a", PH_FR_RIM, "The Fort Rock basin from the rim")),
     P("P28",
       photo(0, PH_HS6, "A homestead cabin"),
-      sat("many of them for", -121.06, 43.37, 0.1, "The Fort Rock Valley today"),
+      sat("many of them for", -123.00, 44.95, 0.6, "The Willamette Valley"),
       photo("leaning in the winter", PH_MAL_HOME, "A former homestead, Malheur refuge")),
     P("P29",
       photo(0, PH_FR_PANO, "The Fort Rock Valley"),
@@ -472,7 +473,7 @@ chapter(
       photo("The homesteaders came ten", PH_XMAS, "Christmas Valley")),
     P("P32",
       sat(0, -121.00, 43.30, 0.8, "The Fort Rock basin"),
-      m("Most of it ended", v(USAW, highlight=[OR_ALT], arrows=TODC))),
+      m("Most of it ended", v(USAW, highlight=[OR_ALT], arrows=TODC, places=[DC]))),
 )
 
 # ================================================================== 4. Owned From Far Away
@@ -544,19 +545,19 @@ chapter(
     P("P46",
       m(0, v(NORTHV, highlight=[WAS_RED], places=[DALLES, RAJ])),
       stat("In November 1984 two", "NOV 1984", "Two county court seats and the sheriff on the ballot", "Oregon Encyclopedia"),
-      sat("and the sheriff's office", -121.18, 45.60, 0.2, "The Dalles"),
-      photo("The commune bussed in", PH_RAJ_FEST3, "Followers at a festival in the Netherlands, 1981"),
+      photo("and the sheriff's office", PH_DALLES_AIR, "The Dalles, the county seat"),
+      stat("The commune bussed in", "~4,000", "Homeless people bussed in, autumn 1984 (estimates 3,000-4,300)", "Willamette Week 2018; The New Republic"),
       sat("hoping to register them", -121.19, 45.60, 0.3, "Farms around The Dalles, Wasco County"),
       stat("The county clerk stopped", "10 OCT 1984", "Wasco County halts voter registration", "Pacific University archives")),
     P("P47",
       sat(0, -121.18, 45.60, 0.12, "The Dalles, the county seat"),
       photo("Seven hundred and fifty-one", PH_DALLES_ST, "The Dalles"),
       stat("and forty-five went to", "45 IN HOSPITAL", "751 sick, none died", "JAMA 1997 (Torok et al.)"),
-      photo("Investigators later found the", PH_MILLCREEK, "The Dalles")),
+      sat("Investigators later found the", -120.47, 44.83, 0.1, "The ranch, where the lab strain was found")),
     P("P48",
       photo(0, PH_DALLES_RIV, "The Dalles on the Columbia"),
       photo("to make enough voters", PH_BIGEDDY, "The Columbia at The Dalles"),
-      photo("Instead the town was", PH_DALLES77, "The Dalles"),
+      sat("Instead the town was", -121.20, 45.62, 0.5, "The Dalles and the Columbia"),
       sat("and the voters turned", -121.17, 45.59, 0.06, "Downtown The Dalles")),
     P("P49",
       photo(0, PH_RAJ_POSTER, "A Dutch newspaper poster of the guru, 1984"),
@@ -578,7 +579,7 @@ chapter(
 chapter(
     P("P52",
       m(0, v(EASTV, highlight=[HAR_RED, MU_RED], places=[BURNS, BOARDMAN])),
-      sat("is running out, or", -119.05, 43.62, 0.5, "The Harney Basin")),
+      sat("is running out, or", -118.85, 43.33, 0.6, "Malheur Lake, where the basin drains")),
     P("P53",
       sat(0, -119.05, 43.62, 0.3, "Fields around Burns"),
       stat("In one part of", "100+ FT", "Groundwater drop in one part of the Harney Basin", "OWRD; USGS; OPB"),
@@ -649,7 +650,7 @@ chapter(
       photo("two thirds of Oregon", PH_STEENS_GORGE, "Steens Mountain"),
       sat("with a booming city", -121.31, 44.06, 0.15, "Bend")),
     P("P66",
-      m(0, v(ORV, highlight=[GI_RED, E_ALT], places=[SALEM, PORTLAND])),
+      m(0, v(ORV, highlight=[GI_RED], places=[SALEM, PORTLAND])),
       photo("or move the border", PH_ALV1, "Eastern Oregon"),
       ask=("If you lived in", "Stay in Oregon, or move the border and join Idaho?")),
 )

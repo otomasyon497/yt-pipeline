@@ -127,57 +127,58 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 121 | c06p04 | stat card | SEPT 1984: Antelope renamed Rajneesh | R14 Oregon Encyclopedia 'Rajneeshees'; Wikipedia Antelope (pop. ~40-60; renamed Rajneesh 18 Sept 1984) | verified |
 | 122 | c06p05 | narration | In November 1984 two of the three seats on the Wasco County court, and the sheriff's office, were up for election. | R2 Oregon Encyclopedia; The New Republic 'Bhagwan's Biggest Gamble' | verified |
 | 123 | c06p05 | stat card | NOV 1984: Two county court seats and the sheriff on the ballot | R2 Oregon Encyclopedia; The New Republic 'Bhagwan's Biggest Gamble' | verified |
-| 124 | c06p05 | on screen | Followers at a festival in the Netherlands, 1981 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 124 | c06p05 | stat card | ~4,000: Homeless people bussed in, autumn 1984 (estimates 3,000-4,300) | R14 Willamette Week 2018 (3,000); The New Republic (4,300) | attributed |
 | 125 | c06p05 | stat card | 10 OCT 1984: Wasco County halts voter registration | R14 Pacific University Rajneeshpuram archive (registration halted 10 Oct 1984) | verified |
 | 126 | c06p06 | narration | And in September and October, members of the commune spread salmonella on the salad bars in The Dalles, the county seat, where most of the voters lived. | R1 Torok et al., JAMA 1997;278:389-395 (751 cases, 10 restaurants, Sept-Oct 1984, lab strain matched) | verified |
 | 127 | c06p06 | narration | Seven hundred and fifty-one people fell sick and forty-five went to hospital. | R1 Torok et al., JAMA 1997;278:389-395 (751 cases, 10 restaurants, Sept-Oct 1984, lab strain matched) | verified |
 | 128 | c06p06 | narration | Investigators later found the same strain of bacteria in a laboratory on the ranch. | R1 Torok et al., JAMA 1997;278:389-395 (751 cases, 10 restaurants, Sept-Oct 1984, lab strain matched) | verified |
 | 129 | c06p06 | stat card | 45 IN HOSPITAL: 751 sick, none died | R1 Torok et al., JAMA 1997;278:389-395 (751 cases, 10 restaurants, Sept-Oct 1984, lab strain matched) | verified |
-| 130 | c06p08 | narration | The guru's secretary, Ma Anand Sheela, fled in September 1985. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
-| 131 | c06p08 | narration | In October the guru was arrested when his plane stopped to refuel in North Carolina. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
-| 132 | c06p08 | narration | He pleaded guilty to two immigration felonies, paid four hundred thousand dollars, and left for India on the fourteenth of November. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
-| 133 | c06p08 | on screen | A Dutch newspaper poster of the guru, 1984 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 134 | c06p08 | stat card | SEPT 1985: Sheela leaves the commune | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
-| 135 | c06p08 | on screen | Followers in Amsterdam protest his arrest, Oct 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 136 | c06p08 | on screen | Amsterdam, 31 October 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 137 | c06p08 | stat card | $400,000: Fines and costs; he leaves for India 14 Nov 1985 | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
-| 138 | c06p08 | on screen | Amsterdam, 31 October 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 139 | c07p01 | narration | Reason six. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 140 | c07p02 | narration | In one part of the basin the water table has fallen more than a hundred feet, and it is still dropping by up to eight feet a year. | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 141 | c07p02 | stat card | 100+ FT: Groundwater drop in one part of the Harney Basin | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 142 | c07p02 | stat card | 8 FT A YEAR: Still falling where it is worst | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 143 | c07p02 | stat card | 70+ WELLS: Household and livestock wells gone dry | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 144 | c07p03 | narration | In December 2025 the state declared the Harney Basin a critical groundwater area, which lets it cut back pumping. | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 145 | c07p03 | stat card | DEC 2025: Harney Basin declared a critical groundwater area | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
-| 146 | c07p04 | narration | Up north along the Columbia, in Morrow and Umatilla counties, about twelve thousand people drink from private wells. | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
-| 147 | c07p04 | narration | In 2022 Morrow County declared an emergency, and of the first four hundred and eighty-five wells tested, more than two hundred were over the federal safe limit. | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
-| 148 | c07p04 | stat card | ~12,000: People on private wells, Lower Umatilla Basin | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
-| 149 | c07p04 | stat card | 200+ OF 485: Tested wells over the federal nitrate limit, Sept 2022 | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
-| 150 | c07p05 | narration | From 1962 it stored about twelve percent of America's chemical weapons. | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
-| 151 | c07p05 | narration | It took the Army seven years to burn them, and the last ton of mustard agent was destroyed in October 2011. | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
-| 152 | c07p05 | stat card | 12 %: Of America's original chemical weapons stockpile | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
-| 153 | c07p05 | stat card | OCT 2011: Last mustard agent destroyed | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
-| 154 | c07p06 | narration | In 2006 Google opened its first data center in The Dalles, the same town that was poisoned in 1984. | R11 Google The Dalles; OPB 2026-01-15 | attributed |
-| 155 | c07p06 | narration | By 2024 Google's sites were using about a third of the city's water. | R11 Google The Dalles; OPB 2026-01-15 | attributed |
-| 156 | c07p06 | stat card | 2006: Google's first data center opens | R11 Google The Dalles; OPB 2026-01-15 | attributed |
-| 157 | c07p06 | stat card | 1/3: Of The Dalles' water used by Google's sites, 2024 | R11 Google The Dalles; OPB 2026-01-15 | attributed |
-| 158 | c07p07 | narration | On the eastern edge of the Cascades, with pine forest, a river, and a ski mountain, it grew from about fifty-two thousand people in 2000 to ninety-nine thousand in 2020. | R20 Census 2000 (52,029) and 2020 (99,178), Bend city | verified |
-| 159 | c07p07 | narration | Deschutes County, around Bend, now holds a third of everyone in eastern Oregon. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 160 | c07p07 | stat card | 99,178: Bend in 2020, up from 52,029 in 2000 | R20 Census 2000 (52,029) and 2020 (99,178), Bend city | verified |
-| 161 | c07p07 | stat card | 1 IN 3: Of eastern Oregon's people live in Deschutes County | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 162 | c07p08 | narration | Add in Redmond, Klamath Falls, Hermiston and Pendleton, and more than half of the east's people live within about fifteen miles of five towns. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 163 | c07p08 | stat card | 54 %: Of the east's people live within 25 km of five towns | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 164 | c07p09 | narration | Seven in ten Oregonians live in Portland and the Willamette Valley, on about a seventh of the state's land. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 165 | c07p09 | narration | Between 2020 and 2024, thirteen eastern counties passed measures asking to move the border, so that they would become part of Idaho. | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
-| 166 | c07p09 | stat card | 7 IN 10: Oregonians in Portland and the Willamette Valley (10 counties) | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
-| 167 | c07p09 | stat card | 13: Counties that passed Greater Idaho measures | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
-| 168 | c07p10 | narration | In February 2023 the Idaho House voted forty-one to twenty-eight to invite Oregon to talks. | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
-| 169 | c07p10 | stat card | 41 TO 28: Idaho House vote, 15 Feb 2023 (non-binding) | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
-| 170 | c08p02 | narration | Because the Cascades take the rain. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 171 | c08p02 | narration | Because the great migration of the 1840s walked straight across it to greener land. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 172 | c08p02 | narration | Because the homesteaders who did come were beaten by frost and drought, and the government bought their farms back. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 173 | c08p03 | narration | Because most of it is owned and run from far away, and when the mills closed, the towns shrank. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 174 | c08p03 | narration | Because a nearly empty county could be taken over by a few thousand newcomers. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 175 | c08p03 | narration | And because the water that is left is falling or fouled. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
-| 176 | c08p03 | on screen | Hines Lumber logs, 1942 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 177 | c08p04 | narration | What is left is a dry, beautiful country, two thirds of Oregon, with a booming city on one edge and thirteen counties asking to leave. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 130 | c06p06 | on screen | The ranch, where the lab strain was found | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 131 | c06p08 | narration | The guru's secretary, Ma Anand Sheela, fled in September 1985. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
+| 132 | c06p08 | narration | In October the guru was arrested when his plane stopped to refuel in North Carolina. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
+| 133 | c06p08 | narration | He pleaded guilty to two immigration felonies, paid four hundred thousand dollars, and left for India on the fourteenth of November. | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
+| 134 | c06p08 | on screen | A Dutch newspaper poster of the guru, 1984 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 135 | c06p08 | stat card | SEPT 1985: Sheela leaves the commune | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
+| 136 | c06p08 | on screen | Followers in Amsterdam protest his arrest, Oct 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 137 | c06p08 | on screen | Amsterdam, 31 October 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 138 | c06p08 | stat card | $400,000: Fines and costs; he leaves for India 14 Nov 1985 | R14 UPI 15 Nov 1985; UPI 31 Dec 1988; EBSCO | verified |
+| 139 | c06p08 | on screen | Amsterdam, 31 October 1985 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 140 | c07p01 | narration | Reason six. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 141 | c07p02 | narration | In one part of the basin the water table has fallen more than a hundred feet, and it is still dropping by up to eight feet a year. | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 142 | c07p02 | stat card | 100+ FT: Groundwater drop in one part of the Harney Basin | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 143 | c07p02 | stat card | 8 FT A YEAR: Still falling where it is worst | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 144 | c07p02 | stat card | 70+ WELLS: Household and livestock wells gone dry | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 145 | c07p03 | narration | In December 2025 the state declared the Harney Basin a critical groundwater area, which lets it cut back pumping. | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 146 | c07p03 | stat card | DEC 2025: Harney Basin declared a critical groundwater area | R8 OPB 2025-12-12; OWRD/USGS Harney Basin study | verified |
+| 147 | c07p04 | narration | Up north along the Columbia, in Morrow and Umatilla counties, about twelve thousand people drink from private wells. | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
+| 148 | c07p04 | narration | In 2022 Morrow County declared an emergency, and of the first four hundred and eighty-five wells tested, more than two hundred were over the federal safe limit. | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
+| 149 | c07p04 | stat card | ~12,000: People on private wells, Lower Umatilla Basin | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
+| 150 | c07p04 | stat card | 200+ OF 485: Tested wells over the federal nitrate limit, Sept 2022 | R9 Oregon Secretary of State audit; OPB 2023; Oregon DEQ | verified |
+| 151 | c07p05 | narration | From 1962 it stored about twelve percent of America's chemical weapons. | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
+| 152 | c07p05 | narration | It took the Army seven years to burn them, and the last ton of mustard agent was destroyed in October 2011. | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
+| 153 | c07p05 | stat card | 12 %: Of America's original chemical weapons stockpile | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
+| 154 | c07p05 | stat card | OCT 2011: Last mustard agent destroyed | R10 US Army CMA; Oregon DEQ Umatilla Chemical Depot | verified |
+| 155 | c07p06 | narration | In 2006 Google opened its first data center in The Dalles, the same town that was poisoned in 1984. | R11 Google The Dalles; OPB 2026-01-15 | attributed |
+| 156 | c07p06 | narration | By 2024 Google's sites were using about a third of the city's water. | R11 Google The Dalles; OPB 2026-01-15 | attributed |
+| 157 | c07p06 | stat card | 2006: Google's first data center opens | R11 Google The Dalles; OPB 2026-01-15 | attributed |
+| 158 | c07p06 | stat card | 1/3: Of The Dalles' water used by Google's sites, 2024 | R11 Google The Dalles; OPB 2026-01-15 | attributed |
+| 159 | c07p07 | narration | On the eastern edge of the Cascades, with pine forest, a river, and a ski mountain, it grew from about fifty-two thousand people in 2000 to ninety-nine thousand in 2020. | R20 Census 2000 (52,029) and 2020 (99,178), Bend city | verified |
+| 160 | c07p07 | narration | Deschutes County, around Bend, now holds a third of everyone in eastern Oregon. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 161 | c07p07 | stat card | 99,178: Bend in 2020, up from 52,029 in 2000 | R20 Census 2000 (52,029) and 2020 (99,178), Bend city | verified |
+| 162 | c07p07 | stat card | 1 IN 3: Of eastern Oregon's people live in Deschutes County | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 163 | c07p08 | narration | Add in Redmond, Klamath Falls, Hermiston and Pendleton, and more than half of the east's people live within about fifteen miles of five towns. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 164 | c07p08 | stat card | 54 %: Of the east's people live within 25 km of five towns | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 165 | c07p09 | narration | Seven in ten Oregonians live in Portland and the Willamette Valley, on about a seventh of the state's land. | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 166 | c07p09 | narration | Between 2020 and 2024, thirteen eastern counties passed measures asking to move the border, so that they would become part of Idaho. | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
+| 167 | c07p09 | stat card | 7 IN 10: Oregonians in Portland and the Willamette Valley (10 counties) | M1 own count geo/measure_population.py (2020 census; Census county land); Portland city 652,503 (2020 census) | own |
+| 168 | c07p09 | stat card | 13: Counties that passed Greater Idaho measures | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
+| 169 | c07p10 | narration | In February 2023 the Idaho House voted forty-one to twenty-eight to invite Oregon to talks. | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
+| 170 | c07p10 | stat card | 41 TO 28: Idaho House vote, 15 Feb 2023 (non-binding) | R13/R19 Ballotpedia; Idaho Capital Sun 15 Feb 2023 (HJM 1, 41-28) | verified |
+| 171 | c08p02 | narration | Because the Cascades take the rain. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 172 | c08p02 | narration | Because the great migration of the 1840s walked straight across it to greener land. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 173 | c08p02 | narration | Because the homesteaders who did come were beaten by frost and drought, and the government bought their farms back. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 174 | c08p03 | narration | Because most of it is owned and run from far away, and when the mills closed, the towns shrank. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 175 | c08p03 | narration | Because a nearly empty county could be taken over by a few thousand newcomers. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 176 | c08p03 | narration | And because the water that is left is falling or fouled. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |
+| 177 | c08p03 | on screen | Hines Lumber logs, 1942 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 178 | c08p04 | narration | What is left is a dry, beautiful country, two thirds of Oregon, with a booming city on one edge and thirteen counties asking to leave. | Framing / summary of facts cited elsewhere in this table (R3-R20, M1) | verified |

@@ -59,9 +59,13 @@ hc = transform(alb, cty["025"]).centroid
 nj = affinity.translate(nj, hc.x - nj.centroid.x, hc.y - nj.centroid.y)
 regions["new_jersey"] = (transform(to_ll, nj), NE + ", moved onto Harney County for scale")
 
+LABEL = {"oregon": "OREGON", "east": "EASTERN OREGON", "west": "WESTERN OREGON", "willamette": "WILLAMETTE VALLEY",
+         "southeast": "HARNEY, LAKE, MALHEUR", "harney": "HARNEY COUNTY", "lake": "LAKE COUNTY", "wasco": "WASCO COUNTY",
+         "deschutes": "DESCHUTES COUNTY", "morrow_umatilla": "MORROW + UMATILLA", "gi13": "13 COUNTIES", "idaho": "IDAHO",
+         "washington": "WASHINGTON", "california": "CALIFORNIA", "nevada": "NEVADA", "new_jersey": "NEW JERSEY"}
 for name, (g, src) in regions.items():
     area = transform(alb, g).area / 1e6
     (HERE / f"{name}.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {"name": name, "source": src}, "geometry": mapping(g.simplify(0.003))}]}),
+        {"type": "Feature", "properties": {"name": LABEL[name], "source": src}, "geometry": mapping(g.simplify(0.003))}]}),
         encoding="utf-8")
     print(f"{name:<16} {area:>10,.0f} km2  {area/2.58999:>9,.0f} sq mi")

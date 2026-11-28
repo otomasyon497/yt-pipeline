@@ -4,6 +4,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 p = __import__("pathlib").Path(__file__).with_name("factcheck.md")
 V, A, O = "verified", "attributed", "own"
 RULES = [
+    (r"~4,000|bussed in", "R14 Willamette Week 2018 (3,000); The New Republic (4,300)", A),
     (r"^Reason (one|two|three|four|five|six)\.|There are six reasons|answer runs through|Reason five is a strange|Because the|Because most|Because a nearly|And because the water|What is left is|But rain alone|thirty-five years before|When almost nobody lives|Crops failed|Families loaded|deserted cabins", "Framing / summary of facts cited elsewhere in this table (R3-R20, M1)", V),
     (r"1840|three and four hundred thousand|300,000", "R4 Oregon Encyclopedia 'Oregon Trail' (300,000-400,000, 1840-1860)", V),
     (r"Barlow|1846", "R4 Oregon Encyclopedia (trail ended at The Dalles until 1846; Barlow Road)", V),

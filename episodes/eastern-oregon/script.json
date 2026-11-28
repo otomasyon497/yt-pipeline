@@ -1,0 +1,3965 @@
+{
+ "title": "Why Almost Nobody Lives in Eastern Oregon",
+ "voice": "am_michael",
+ "voice_speed": 1.15,
+ "music": "procedural",
+ "map_style": "satellite",
+ "look": "none",
+ "photo_upscale": true,
+ "sources": [
+  "episodes/eastern-oregon/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "People east of the Cascades: own count from the 2020 census (geo/measure_population.py)",
+  "Counties: US Census Bureau; states: Natural Earth (geo/make_regions.py); New Jersey moved onto Harney County for scale",
+  "Routes (Oregon Trail, Barlow Road) drawn through main points (approximate)"
+ ],
+ "thumbnail": {
+  "text": "1 IN 8"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "In the autumn of 1984, someone poured salmonella into the salad bars of restaurants in The Dalles, Oregon. Seven hundred and fifty-one people fell ill.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Second Street, The Dalles, Oregon (3227056548).jpg",
+       "on_screen_text": "The Dalles, Oregon"
+      },
+      {
+       "type": "photo",
+       "at": "salad bars of restaurants",
+       "photo": "File:Mill Creek Auto Court, The Dalles, Oregon (77952).jpg",
+       "on_screen_text": "The Dalles"
+      },
+      {
+       "type": "stat",
+       "at": "Seven hundred and fifty-one",
+       "stat": {
+        "value": "751 SICK",
+        "label": "Salmonella on restaurant salad bars, autumn 1984",
+        "source": "JAMA 1997 (Torok et al.)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The poison came from a city that was four years old, out in the empty part of Oregon east of the mountains. That part is most of the state, but fewer people live there than in the city of Portland.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.48,
+           "lat": 44.83,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Where the poison came from: Rajneeshpuram's site today"
+      },
+      {
+       "type": "map",
+       "at": "out in the empty",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.377,
+           "lat": 43.757,
+           "span": 16.125
+          },
+          "highlight": [
+           "file:east.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "That part is most",
+       "stat": {
+        "value": "69 %",
+        "label": "Of Oregon's land lies east of the Cascades",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "but fewer people live",
+       "stat": {
+        "value": "569,844",
+        "label": "People east of the Cascades, 2020 (city of Portland: 652,503)",
+        "source": "US Census Bureau, 2020 census"
+       }
+      }
+     ]
+    },
+    {
+     "text": "So why does almost nobody live in eastern Oregon?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.326,
+           "lat": 43.879,
+           "span": 17.257
+          },
+          "highlight": [
+           "file:east.geojson@red",
+           "file:west.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Portland",
+            "lon": -122.68,
+            "lat": 45.52,
+            "kind": "city",
+            "label": "Portland"
+           },
+           {
+            "name": "Bend",
+            "lon": -121.31,
+            "lat": 44.06,
+            "kind": "city",
+            "label": "Bend"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Most people picture Oregon as rain, fir trees and Portland. The other Oregon is high desert, and it is tempting to say that the desert is the whole answer. It is not. Bend sits in the same dry country, and it has almost doubled in twenty years. Nearly seventy percent of Oregon lies east of the Cascades, and one Oregonian in eight lives there. Leave Bend out, and it is fewer than one in eleven.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Portland, United States (Unsplash x8xsbx4zfYs).jpg",
+       "on_screen_text": "Portland"
+      },
+      {
+       "type": "photo",
+       "at": "The other Oregon is",
+       "photo": "File:Alvord Desert (21985913744).jpg",
+       "on_screen_text": "The high desert: Alvord Desert"
+      },
+      {
+       "type": "photo",
+       "at": "the desert is the",
+       "photo": "File:Steaming hot springs near the Alvord Desert, October 2021.jpg",
+       "on_screen_text": "Hot springs by the Alvord Desert"
+      },
+      {
+       "type": "map",
+       "at": "Bend sits in the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.3,
+           "lat": 44.1,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Bend"
+      },
+      {
+       "type": "stat",
+       "at": "and it has almost",
+       "stat": {
+        "value": "99,178",
+        "label": "Bend in 2020, up from 52,029 in 2000",
+        "source": "US Census Bureau, 2020 census"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Nearly seventy percent of",
+       "stat": {
+        "value": "1 IN 8",
+        "label": "Oregonians who live east of the Cascades",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Leave Bend out, and",
+       "stat": {
+        "value": "1 IN 11",
+        "label": "Without Deschutes County (Bend)",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The answer runs through a trail that hundreds of thousands of people crossed without stopping, a land rush that built dozens of farm towns of which one survives, and an armed takeover of a bird refuge. And it runs through a vote that is still going on: thirteen counties out here have asked to leave Oregon and join Idaho.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Flag Hill Loop (14104700503).jpg",
+       "on_screen_text": "Oregon Trail wagons, Flagstaff Hill"
+      },
+      {
+       "type": "photo",
+       "at": "a land rush that",
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 2cfb5cddfdb283aabadb3eaa5a7a2113.jpg",
+       "on_screen_text": "Fort Rock homestead museum"
+      },
+      {
+       "type": "photo",
+       "at": "and an armed takeover",
+       "photo": "File:Damage at Malheur NWR (25377217734).jpg",
+       "on_screen_text": "Malheur refuge, after the 2016 occupation"
+      },
+      {
+       "type": "map",
+       "at": "And it runs through",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.67,
+           "lat": 45.125,
+           "span": 28.941
+          },
+          "highlight": [
+           "file:gi13.geojson@red",
+           "file:idaho.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Boise",
+            "lon": -116.2,
+            "lat": 43.62,
+            "kind": "capital",
+            "label": "Boise"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "thirteen counties out here",
+       "stat": {
+        "value": "13 COUNTIES",
+        "label": "Passed measures to join Idaho, 2020-2024",
+        "source": "Ballotpedia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "There are six reasons, and the first one is a wall.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.75,
+           "lat": 44.6,
+           "span": 1.2
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Cascades from orbit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Wall",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "Reason one. A line of volcanoes runs down the middle of Oregon from north to south: Mount Hood, Mount Jefferson, the Three Sisters. Together they form the Cascades, and they split the state in two.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.508,
+           "lat": 43.879,
+           "span": 17.257
+          },
+          "highlight": [
+           "file:east.geojson@red",
+           "file:west.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "hood",
+            "lon": -121.7,
+            "lat": 45.37,
+            "kind": "label",
+            "label": "Mount Hood"
+           },
+           {
+            "name": "jeff",
+            "lon": -121.8,
+            "lat": 44.67,
+            "kind": "label",
+            "label": "Mount Jefferson"
+           },
+           {
+            "name": "sis",
+            "lon": -121.77,
+            "lat": 44.13,
+            "kind": "label",
+            "label": "Three Sisters"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Mount Hood, Mount Jefferson",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.7,
+           "lat": 45.37,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Mount Hood"
+      },
+      {
+       "type": "map",
+       "at": "the Three Sisters. Together",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.77,
+           "lat": 44.13,
+           "span": 0.35
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Three Sisters"
+      },
+      {
+       "type": "photo",
+       "at": "and they split the",
+       "photo": "File:Columbia River and Mt Hood (17116091592).jpg",
+       "on_screen_text": "Mount Hood above the Columbia"
+      }
+     ]
+    },
+    {
+     "text": "Storms come in off the Pacific, rise against those mountains, cool, and drop their water on the western side. Portland's airport gets about thirty-seven inches of rain and snow a year. Cross the crest, and Bend gets about eleven.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -122.486,
+           "lat": 43.881,
+           "span": 17.244
+          },
+          "highlight": [
+           "file:west.geojson@alt"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -126.5,
+             44.6
+            ],
+            "to": [
+             -122.4,
+             44.6
+            ],
+            "color": "blue",
+            "label": "Pacific storms",
+            "bend": 0.1
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and drop their water",
+       "photo": "File:Basalt Cliffs at Bridal Veil, Columbia River Gorge National Scenic Area.jpg",
+       "on_screen_text": "The wet side: the Columbia Gorge"
+      },
+      {
+       "type": "stat",
+       "at": "Portland's airport gets about",
+       "stat": {
+        "value": "37 IN",
+        "label": "Rain and snow a year, Portland airport",
+        "source": "NOAA / NWS, 1991-2020 normals"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Cross the crest, and",
+       "stat": {
+        "value": "11 IN",
+        "label": "A year at Bend, east of the crest",
+        "source": "NOAA, 1991-2020 normals"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Further southeast it gets drier still. Under Steens Mountain lies the Alvord Desert, a dry lake bed about twelve miles long that gets roughly seven inches a year. Geographers call this a rain shadow, and eastern Oregon sits inside one of the deepest in the country.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.123,
+           "lat": 43.064,
+           "span": 9.737
+          },
+          "highlight": [
+           "file:southeast.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Alvord",
+            "lon": -118.55,
+            "lat": 42.5,
+            "kind": "site",
+            "label": "Alvord Desert"
+           },
+           {
+            "name": "Steens",
+            "lon": -118.58,
+            "lat": 42.64,
+            "kind": "site",
+            "label": "Steens Mountain"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Under Steens Mountain lies",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.55,
+           "lat": 42.5,
+           "span": 0.35
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Alvord Desert"
+      },
+      {
+       "type": "photo",
+       "at": "a dry lake bed",
+       "photo": "File:Alvord Desert (21987528533).jpg",
+       "on_screen_text": "Alvord Desert"
+      },
+      {
+       "type": "stat",
+       "at": "that gets roughly seven",
+       "stat": {
+        "value": "~7 IN",
+        "label": "Of rain a year on the Alvord playa",
+        "source": "BLM"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Geographers call this a",
+       "photo": "File:-mypubliclandsroadtrip 2016- Our Camping Picks, Alvord Desert (27843161651).jpg",
+       "on_screen_text": "Steens Mountain over the Alvord"
+      },
+      {
+       "type": "photo",
+       "at": "and eastern Oregon sits",
+       "photo": "File:Cloud formations over Steens Mtn OR.jpg",
+       "on_screen_text": "Clouds over Steens Mountain"
+      }
+     ]
+    },
+    {
+     "text": "The cold is just as hard. On the tenth of February 1933, the little town of Seneca in Grant County fell to fifty-four degrees below zero, the coldest temperature ever recorded in Oregon. The state's hottest reading, a hundred and nineteen degrees, was measured at Pendleton, also on the dry side of the mountains.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.97,
+           "lat": 44.13,
+           "span": 0.1
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -118.97,
+           "lat": 44.13,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Seneca, Grant County"
+      },
+      {
+       "type": "stat",
+       "at": "fell to fifty-four degrees",
+       "stat": {
+        "value": "54 BELOW ZERO",
+        "label": "Seneca, 10 February 1933: Oregon's record low (°F)",
+        "source": "Western Regional Climate Center"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The state's hottest reading",
+       "photo": "File:Pendleton - DPLA - 2565719342d4fb59823dcb36274b7d1c.jpg",
+       "on_screen_text": "Pendleton"
+      },
+      {
+       "type": "stat",
+       "at": "a hundred and nineteen",
+       "stat": {
+        "value": "119 °F",
+        "label": "Pendleton, 10 August 1898",
+        "source": "Western Regional Climate Center"
+       }
+      },
+      {
+       "type": "map",
+       "at": "also on the dry",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.79,
+           "lat": 45.67,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Pendleton"
+      }
+     ]
+    },
+    {
+     "text": "Rain that thin grows sagebrush and bunchgrass, not wheat or orchards, except where a river can be turned onto the fields. Land like that feeds cattle, and cattle need a lot of ground. A ranch that supports one family can cover many square miles.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (28958964544).jpg",
+       "on_screen_text": "Sagebrush country"
+      },
+      {
+       "type": "map",
+       "at": "except where a river",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.65,
+           "lat": 44.65,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The John Day River"
+      },
+      {
+       "type": "photo",
+       "at": "Land like that feeds",
+       "photo": "File:Cattle grazing on Steens Mountain (42084207980).jpg",
+       "on_screen_text": "Cattle on Steens Mountain"
+      },
+      {
+       "type": "photo",
+       "at": "A ranch that supports",
+       "photo": "File:Catlow Valley Rd., Oregon - Flickr - Bonnie Moreland (free images).jpg",
+       "on_screen_text": "Catlow Valley, Harney County"
+      }
+     ]
+    },
+    {
+     "text": "You can see the result in the census. Three counties in the southeast, Harney, Lake and Malheur, cover twenty-nine percent of Oregon. They hold one percent of its people. Harney County alone is bigger than New Jersey, and fewer than seventy-five hundred people live in it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.876,
+           "lat": 43.171,
+           "span": 10.722
+          },
+          "highlight": [
+           "file:southeast.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "cover twenty-nine percent of",
+       "photo": "File:Alvord Desert (22595161812).jpg",
+       "on_screen_text": "The southeast: Alvord Desert, Harney County"
+      },
+      {
+       "type": "stat",
+       "at": "They hold one percent",
+       "stat": {
+        "value": "1 %",
+        "label": "Of Oregon's people live on these 29 % of its land",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Harney County alone is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.013,
+           "lat": 42.819,
+           "span": 8.95
+          },
+          "highlight": [
+           "file:harney.geojson@red",
+           "file:new_jersey.geojson@blue"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and fewer than seventy-five",
+       "stat": {
+        "value": "7,495",
+        "label": "People in Harney County, 10,134 sq mi",
+        "source": "US Census Bureau, 2020 census"
+       }
+      }
+     ]
+    },
+    {
+     "text": "But rain alone does not explain it, because Bend gets no more of it than the empty country around it. The rain decided where people could farm. What happened next decided where they stayed, and the first people who came here in large numbers did not mean to stay at all.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.31,
+           "lat": 44.08,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -121.31,
+           "lat": 44.08,
+           "span": 0.186
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Bend and the dry country around it"
+      },
+      {
+       "type": "photo",
+       "at": "The rain decided where",
+       "photo": "File:Big oak in snow, Willamette Valley, Oregon (40112243973).jpg",
+       "on_screen_text": "The Willamette Valley"
+      },
+      {
+       "type": "photo",
+       "at": "What happened next decided",
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (29584504205).jpg",
+       "on_screen_text": "A covered wagon at Flagstaff Hill"
+      },
+      {
+       "type": "photo",
+       "at": "and the first people",
+       "photo": "File:NHOTIC 2 (13986570845).jpg",
+       "on_screen_text": "An Oregon Trail wagon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Road That Went Past",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Reason two. Between 1840 and 1860, somewhere between three and four hundred thousand people walked west on the overland trails to Oregon, California and Utah. The ones bound for Oregon all had to cross the east of it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -109.486,
+           "lat": 42.085,
+           "span": 40.428
+          },
+          "highlight": [
+           "file:oregon.geojson@alt"
+          ],
+          "routes": [
+           {
+            "from": [
+             -94.42,
+             39.09
+            ],
+            "via": [
+             [
+              -98.5,
+              40.6
+             ],
+             [
+              -102.0,
+              41.1
+             ],
+             [
+              -104.6,
+              42.2
+             ],
+             [
+              -106.3,
+              42.8
+             ],
+             [
+              -108.9,
+              42.3
+             ],
+             [
+              -110.9,
+              42.1
+             ],
+             [
+              -112.45,
+              42.9
+             ],
+             [
+              -114.9,
+              42.9
+             ],
+             [
+              -117.0,
+              44.3
+             ],
+             [
+              -118.79,
+              45.67
+             ],
+             [
+              -121.18,
+              45.6
+             ]
+            ],
+            "to": [
+             -122.61,
+             45.36
+            ],
+            "mode": "line",
+            "label": "The Oregon Trail",
+            "color": "red",
+            "seconds": 3.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "somewhere between three and",
+       "stat": {
+        "value": "300,000+",
+        "label": "Overland travellers 1840-1860 (estimates up to 400,000)",
+        "source": "Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "on the overland trails",
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (28958963344).jpg",
+       "on_screen_text": "A wagon at the Oregon Trail center"
+      },
+      {
+       "type": "map",
+       "at": "The ones bound for",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.09,
+           "lat": 44.536,
+           "span": 8.769
+          },
+          "routes": [
+           {
+            "from": [
+             -117.0,
+             44.3
+            ],
+            "via": [
+             [
+              -117.83,
+              44.78
+             ],
+             [
+              -118.09,
+              45.32
+             ],
+             [
+              -118.45,
+              45.55
+             ],
+             [
+              -118.79,
+              45.67
+             ],
+             [
+              -119.6,
+              45.75
+             ],
+             [
+              -120.5,
+              45.7
+             ]
+            ],
+            "to": [
+             -121.18,
+             45.6
+            ],
+            "mode": "line",
+            "label": "The trail across the east",
+            "color": "red",
+            "seconds": 3
+           }
+          ],
+          "places": [
+           {
+            "name": "Baker City",
+            "lon": -117.83,
+            "lat": 44.78,
+            "kind": "city",
+            "label": "Baker City"
+           },
+           {
+            "name": "Pendleton",
+            "lon": -118.79,
+            "lat": 45.67,
+            "kind": "city",
+            "label": "Pendleton"
+           },
+           {
+            "name": "The Dalles",
+            "lon": -121.18,
+            "lat": 45.6,
+            "kind": "city",
+            "label": "The Dalles"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "They came in along the Snake River, through the Powder River and Grande Ronde valleys, over the Blue Mountains, and down the Columbia to The Dalles. In the early years the road ended there, and families had to build rafts and float their wagons down the river.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Powder River, Oregon.jpg",
+       "on_screen_text": "The Powder River"
+      },
+      {
+       "type": "map",
+       "at": "through the Powder River",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.83,
+           "lat": 44.78,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Powder River valley at Baker City"
+      },
+      {
+       "type": "photo",
+       "at": "over the Blue Mountains",
+       "photo": "File:Oregon - Blue Mountains - NARA - 68147264.jpg",
+       "on_screen_text": "The Blue Mountains"
+      },
+      {
+       "type": "photo",
+       "at": "and down the Columbia",
+       "photo": "File:Columbia river gorge from crown point.jpg",
+       "on_screen_text": "The Columbia Gorge"
+      },
+      {
+       "type": "map",
+       "at": "In the early years",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.959,
+           "lat": 44.643,
+           "span": 11.222
+          },
+          "highlight": [
+           "file:willamette.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "The Dalles",
+            "lon": -121.18,
+            "lat": 45.6,
+            "kind": "city",
+            "label": "The Dalles"
+           },
+           {
+            "name": "Oregon City",
+            "lon": -122.61,
+            "lat": 45.36,
+            "kind": "city",
+            "label": "Oregon City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -121.18,
+             45.6
+            ],
+            "via": [
+             [
+              -121.6,
+              45.7
+             ],
+             [
+              -122.2,
+              45.62
+             ],
+             [
+              -122.66,
+              45.62
+             ]
+            ],
+            "to": [
+             -122.61,
+             45.36
+            ],
+            "mode": "line",
+            "label": "By raft, down the Columbia",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and families had to",
+       "photo": "File:Mt. Hood from Big Eddy on the Columbia River near The Dalles, Oregon (3387136415).jpg",
+       "on_screen_text": "The Columbia near The Dalles"
+      }
+     ]
+    },
+    {
+     "text": "Their goal was the Willamette Valley, green farmland with rain on it, and to them the east was the last hard stretch before the promised land. In 1846 a toll road was opened around Mount Hood, the Barlow Road, so the wagons could reach the valley by land. Almost nobody stopped on the way.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.267,
+           "lat": 44.382,
+           "span": 13.082
+          },
+          "highlight": [
+           "file:willamette.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Salem",
+            "lon": -123.03,
+            "lat": 44.94,
+            "kind": "capital",
+            "label": "Salem"
+           },
+           {
+            "name": "Portland",
+            "lon": -122.68,
+            "lat": 45.52,
+            "kind": "city",
+            "label": "Portland"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and to them the",
+       "photo": "File:Columbia River and Mt Hood (17116091592).jpg",
+       "on_screen_text": "Mount Hood, the last barrier"
+      },
+      {
+       "type": "photo",
+       "at": "In 1846 a toll",
+       "photo": "File:Barlow Road Memorial Sign, Mt Hood National Forest (37193441715).jpg",
+       "on_screen_text": "Barlow Road sign, Mount Hood National Forest"
+      },
+      {
+       "type": "map",
+       "at": "the Barlow Road, so",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.821,
+           "lat": 44.643,
+           "span": 11.222
+          },
+          "highlight": [
+           "file:willamette.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "The Dalles",
+            "lon": -121.18,
+            "lat": 45.6,
+            "kind": "city",
+            "label": "The Dalles"
+           },
+           {
+            "name": "Oregon City",
+            "lon": -122.61,
+            "lat": 45.36,
+            "kind": "city",
+            "label": "Oregon City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -121.18,
+             45.6
+            ],
+            "via": [
+             [
+              -121.15,
+              45.25
+             ],
+             [
+              -121.6,
+              45.15
+             ],
+             [
+              -121.75,
+              45.27
+             ],
+             [
+              -122.05,
+              45.32
+             ]
+            ],
+            "to": [
+             -122.61,
+             45.36
+            ],
+            "mode": "line",
+            "label": "Barlow Road, 1846",
+            "color": "accent",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Almost nobody stopped on",
+       "photo": "File:Big oak in snow, Willamette Valley, Oregon (40112243973).jpg",
+       "on_screen_text": "The Willamette Valley"
+      }
+     ]
+    },
+    {
+     "text": "Their wheels cut ruts into the hills that you can still see today near Baker City. On a hillside called Flagstaff Hill, the federal government built an interpretive center right beside them.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:NHOTIC 34 (13986625585).jpg",
+       "on_screen_text": "Hills above the Oregon Trail center"
+      },
+      {
+       "type": "map",
+       "at": "near Baker City. On",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.73,
+           "lat": 44.81,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Flagstaff Hill"
+      },
+      {
+       "type": "photo",
+       "at": "the federal government built",
+       "photo": "File:NHOTIC 37 (13983458001).jpg",
+       "on_screen_text": "National Historic Oregon Trail Interpretive Center"
+      }
+     ]
+    },
+    {
+     "text": "Those who passed through also brought disease. Measles swept through the Cayuse people in 1847, and in November that year Cayuse men killed the missionaries Marcus and Narcissa Whitman and eleven others at their mission near Walla Walla. Wars followed, and in 1856 the Army went as far as ordering settlers out of the country east of the Cascades altogether.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Whitman Mission from Monument Hill in the Summer (a7ee092a-89dc-47e1-98f8-99f2004d5e2a).jpg",
+       "on_screen_text": "Whitman Mission today, near Walla Walla"
+      },
+      {
+       "type": "stat",
+       "at": "Measles swept through the",
+       "stat": {
+        "value": "1847",
+        "label": "Measles among the Cayuse",
+        "source": "Britannica; Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "in November that year",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.377,
+           "lat": 43.775,
+           "span": 16.292
+          },
+          "highlight": [
+           "file:east.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Whitman Mission",
+            "lon": -118.46,
+            "lat": 46.04,
+            "kind": "site",
+            "label": "Whitman Mission",
+            "icon": "conflict"
+           },
+           {
+            "name": "The Dalles",
+            "lon": -121.18,
+            "lat": 45.6,
+            "kind": "city",
+            "label": "The Dalles"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and eleven others at",
+       "photo": "File:NHOTIC 7 (13986583875).jpg",
+       "on_screen_text": "Oregon Trail Interpretive Center"
+      },
+      {
+       "type": "stat",
+       "at": "and in 1856 the",
+       "stat": {
+        "value": "1856",
+        "label": "Army Order 7: settlers barred east of the Cascades",
+        "source": "Oregon Historical Quarterly"
+       }
+      },
+      {
+       "type": "map",
+       "at": "out of the country",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.8,
+           "lat": 45.6,
+           "span": 0.6
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The dry hills around Pendleton"
+      }
+     ]
+    },
+    {
+     "text": "When settlers did come east, they came for gold. In October 1861 a prospector named Henry Griffin found gold in a gulch near what is now Baker City. A town called Auburn sprang up beside it, and within a year it was one of the largest towns in eastern Oregon, with perhaps five thousand people.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (29584502615).jpg",
+       "on_screen_text": "Baker County hills"
+      },
+      {
+       "type": "stat",
+       "at": "In October 1861 a",
+       "stat": {
+        "value": "OCT 1861",
+        "label": "Henry Griffin finds gold near Baker City",
+        "source": "Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "near what is now",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.9,
+           "lat": 44.75,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Baker County gold country"
+      },
+      {
+       "type": "map",
+       "at": "A town called Auburn",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.98,
+           "lat": 44.71,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Auburn's site today"
+      },
+      {
+       "type": "stat",
+       "at": "one of the largest",
+       "stat": {
+        "value": "~5,000",
+        "label": "Auburn's people by 1862",
+        "source": "Oregon Encyclopedia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "By 1864 most of them had gone. Auburn today is a name on a map and a few graves in the pines. The gold towns of the Blue Mountains rose and fell like that, one after another, and those that survived, like Baker City, became small market towns for ranchers.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.98,
+           "lat": 44.72,
+           "span": 0.16
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -117.98,
+           "lat": 44.72,
+           "span": 0.099
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The pines where Auburn stood"
+      },
+      {
+       "type": "photo",
+       "at": "The gold towns of",
+       "photo": "File:Blue Mountains behind Charles Reynolds Rest Area.jpg",
+       "on_screen_text": "The Blue Mountains"
+      },
+      {
+       "type": "photo",
+       "at": "one after another, and",
+       "photo": "File:NHOTIC 34 (13986625585).jpg",
+       "on_screen_text": "Hills near Baker City"
+      },
+      {
+       "type": "map",
+       "at": "like Baker City, became",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.83,
+           "lat": 44.77,
+           "span": 0.22
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Baker City today"
+      }
+     ]
+    },
+    {
+     "text": "In the far northeast, in the Wallowa Valley, the government pushed out the people who had lived there all along. The Nez Perce band of Chief Joseph was ordered onto a reservation in Idaho in 1877. Wallowa County, their old homeland, has about seventy-four hundred people today.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.3,
+           "lat": 45.2,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Wallowa Mountains"
+      },
+      {
+       "type": "photo",
+       "at": "the government pushed out",
+       "photo": "File:Wallowa Mountains, Joseph - DPLA - ac55241f5a2d47ea9af2a474c4423800.jpg",
+       "on_screen_text": "The Wallowa Mountains at Joseph"
+      },
+      {
+       "type": "photo",
+       "at": "The Nez Perce band",
+       "photo": "File:Chief Joseph, Nez Perce - NARA - 523606.jpg",
+       "on_screen_text": "Chief Joseph"
+      },
+      {
+       "type": "stat",
+       "at": "was ordered onto a",
+       "stat": {
+        "value": "1877",
+        "label": "The Nez Perce ordered out of the Wallowa Valley",
+        "source": "National Park Service"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Wallowa County, their old",
+       "photo": "File:Wallowa Lake - DPLA - 1180c04aa59151b2963bbc9f288c4345.jpg",
+       "on_screen_text": "Wallowa Lake"
+      },
+      {
+       "type": "stat",
+       "at": "has about seventy-four hundred",
+       "stat": {
+        "value": "7,391",
+        "label": "People in Wallowa County, 2020",
+        "source": "US Census Bureau, 2020 census"
+       }
+      }
+     ]
+    },
+    {
+     "text": "So by the end of the century, the east had cattle barons, sheep herders, mining camps and a few railroad towns. What it did not have was farmers. So the government tried to give the land away.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Former homestead, Malheur Refuge (7071607069).jpg",
+       "on_screen_text": "A former homestead, Malheur refuge"
+      },
+      {
+       "type": "photo",
+       "at": "mining camps and a",
+       "photo": "File:Pendleton - DPLA - 3b9859931531fabb4a81c58828ea90df.jpg",
+       "on_screen_text": "Pendleton"
+      },
+      {
+       "type": "photo",
+       "at": "What it did not",
+       "photo": "File:Steaming hot springs near the Alvord Desert, October 2021.jpg",
+       "on_screen_text": "The empty southeast"
+      },
+      {
+       "type": "map",
+       "at": "So the government tried",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.893,
+           "lat": 42.7,
+           "span": 6.399
+          },
+          "highlight": [
+           "file:lake.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Fort Rock",
+            "lon": -121.06,
+            "lat": 43.37,
+            "kind": "site",
+            "label": "Fort Rock"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Land Rush That Failed",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Reason three. In 1909 Congress passed the Enlarged Homestead Act. It doubled the free land a settler could claim in the dry West, from a hundred and sixty acres to three hundred and twenty, if they lived on it and farmed it.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "1909",
+        "label": "The Enlarged Homestead Act",
+        "source": "Oregon History Project"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It doubled the free",
+       "photo": "File:Fort Rock IMG 7680 (36696421774).jpg",
+       "on_screen_text": "The Fort Rock Valley"
+      },
+      {
+       "type": "stat",
+       "at": "from a hundred and",
+       "stat": {
+        "value": "320 ACRES",
+        "label": "Free land per claim, up from 160",
+        "source": "Enlarged Homestead Act, 1909"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "if they lived on",
+       "photo": "File:Christmas valley home I (8455107807).jpg",
+       "on_screen_text": "A homestead in Christmas Valley"
+      }
+     ]
+    },
+    {
+     "text": "One of the places they came to was the Fort Rock Valley, a flat basin in Lake County named after a ring of volcanic rock that rises out of it like a castle. The first claim there was filed in 1905.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.4,
+           "lat": 42.807,
+           "span": 7.373
+          },
+          "highlight": [
+           "file:lake.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Fort Rock",
+            "lon": -121.06,
+            "lat": 43.37,
+            "kind": "site",
+            "label": "Fort Rock"
+           },
+           {
+            "name": "Christmas Valley",
+            "lon": -120.66,
+            "lat": 43.24,
+            "kind": "site",
+            "label": "Christmas Valley"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "a flat basin in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.0,
+           "lat": 43.3,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Fort Rock Valley"
+      },
+      {
+       "type": "photo",
+       "at": "named after a ring",
+       "photo": "File:Fort Rock, Fort Rock State Natural Area, Oregon States Parks & Recreation (35941871990).jpg",
+       "on_screen_text": "Fort Rock"
+      },
+      {
+       "type": "stat",
+       "at": "The first claim there",
+       "stat": {
+        "value": "1905",
+        "label": "First homestead claim in the Fort Rock Valley",
+        "source": "Oregon Encyclopedia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Then the newspapers got to work. Between 1908 and 1915, the Bend Bulletin and other papers in central Oregon printed article after article about dry farming in the Fort Rock country. Many of their promises were not true, but they worked.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Fort Rock IMG 7673 (37148340570).jpg",
+       "on_screen_text": "Fort Rock"
+      },
+      {
+       "type": "photo",
+       "at": "the Bend Bulletin and",
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 0f349a83330a1a9ee41aa3543c883036.jpg",
+       "on_screen_text": "A homestead cabin, Fort Rock museum"
+      },
+      {
+       "type": "photo",
+       "at": "printed article after article",
+       "photo": "File:Fort Rock (8491408857).jpg",
+       "on_screen_text": "Fort Rock"
+      },
+      {
+       "type": "photo",
+       "at": "Many of their promises",
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 7362a055e8f47960ba23d3bcc035d7b9.jpg",
+       "on_screen_text": "Fort Rock homestead museum"
+      }
+     ]
+    },
+    {
+     "text": "Families came from the East Coast and from Europe. Historians think that perhaps one in six of the dry-farm homesteaders in southeastern Oregon were young single women filing claims of their own. By 1910 about twelve hundred people lived on homestead claims around Fort Rock.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Fort Rock, Oregon, USA - Homestead Village - panoramio.jpg",
+       "on_screen_text": "Homestead cabins, Fort Rock"
+      },
+      {
+       "type": "stat",
+       "at": "perhaps one in six",
+       "stat": {
+        "value": "1 IN 6",
+        "label": "Dry-farm homesteaders who were single women (estimate)",
+        "source": "Oregon History Project"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "filing claims of their",
+       "photo": "File:Fort Rock IMG 7686 (37406039661).jpg",
+       "on_screen_text": "The Fort Rock Valley"
+      },
+      {
+       "type": "stat",
+       "at": "By 1910 about twelve",
+       "stat": {
+        "value": "~1,200",
+        "label": "People on homestead claims around Fort Rock, 1910",
+        "source": "Oregon History Project"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Little towns grew up across the basin, with post offices, schools and stores. Across southeastern Oregon there were several dozen of these hamlets.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.65,
+           "lat": 43.24,
+           "span": 0.25
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Christmas Valley today"
+      },
+      {
+       "type": "photo",
+       "at": "Across southeastern Oregon there",
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 779f5bfb4ff45ea178c862125fd8b557.jpg",
+       "on_screen_text": "Fort Rock homestead museum"
+      }
+     ]
+    },
+    {
+     "text": "The high desert had a different plan. Killing frosts came in the middle of the growing season. After about 1915 the dry years returned, and from 1918 a long drought settled over the region that lasted, on and off, for decades.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Alvord Desert (22608689215).jpg",
+       "on_screen_text": "Dry ground"
+      },
+      {
+       "type": "stat",
+       "at": "After about 1915 the",
+       "stat": {
+        "value": "1918",
+        "label": "A long drought begins",
+        "source": "Oregon History Project"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and from 1918 a",
+       "photo": "File:Day 48- Fort Rock rim (8481388641).jpg",
+       "on_screen_text": "The Fort Rock basin from the rim"
+      }
+     ]
+    },
+    {
+     "text": "Crops failed one year after the next. Families loaded their wagons again and left, many of them for the same Willamette Valley the trail had led to. By the 1930s, deserted cabins stood all over the basin, leaning in the winter winds and then falling down.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - dacbe0937c75dc6015314167e44705ce.jpg",
+       "on_screen_text": "A homestead cabin"
+      },
+      {
+       "type": "map",
+       "at": "many of them for",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.06,
+           "lat": 43.37,
+           "span": 0.1
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -121.06,
+           "lat": 43.37,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Fort Rock Valley today"
+      },
+      {
+       "type": "photo",
+       "at": "leaning in the winter",
+       "photo": "File:Former homestead, Malheur Refuge (7071607069).jpg",
+       "on_screen_text": "A former homestead, Malheur refuge"
+      }
+     ]
+    },
+    {
+     "text": "In the Depression the federal government came back and bought the abandoned claims. Its Fort Rock Valley resettlement project turned the farms back into grazing land.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Fort Rock, Oregon, USA - panoramio (1).jpg",
+       "on_screen_text": "The Fort Rock Valley"
+      },
+      {
+       "type": "map",
+       "at": "Its Fort Rock Valley",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.355,
+           "lat": 42.845,
+           "span": 7.713
+          },
+          "highlight": [
+           "file:lake.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Fort Rock",
+            "lon": -121.06,
+            "lat": 43.37,
+            "kind": "site",
+            "label": "Fort Rock"
+           },
+           {
+            "name": "Christmas Valley",
+            "lon": -120.66,
+            "lat": 43.24,
+            "kind": "site",
+            "label": "Christmas Valley"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "turned the farms back",
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (28958964544).jpg",
+       "on_screen_text": "Grazing land"
+      }
+     ]
+    },
+    {
+     "text": "Of the several dozen towns that the homestead boom built in southeastern Oregon, one is left. It is Fort Rock itself, a store, a few houses and a museum of homestead cabins.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 2cfb5cddfdb283aabadb3eaa5a7a2113.jpg",
+       "on_screen_text": "Fort Rock homestead museum"
+      },
+      {
+       "type": "photo",
+       "at": "It is Fort Rock",
+       "photo": "File:Fort Rock, Oregon, USA - Homestead Village - panoramio (1).jpg",
+       "on_screen_text": "Fort Rock homestead village"
+      },
+      {
+       "type": "map",
+       "at": "a store, a few",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.06,
+           "lat": 43.36,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Fort Rock village"
+      }
+     ]
+    },
+    {
+     "text": "The strangest part is that people had lived in this valley long before. In a cave near Fort Rock, archaeologists found sandals woven from sagebrush bark that are about nine thousand years old, from a time when the valley held a lake. The homesteaders came ten thousand years too late.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Fort Rock State Park, Oregon - View from top of Fort Rock - Cow Cave - 9000 yr. Sandals - panoramio.jpg",
+       "on_screen_text": "From Fort Rock toward the sandal cave"
+      },
+      {
+       "type": "photo",
+       "at": "In a cave near",
+       "photo": "File:Hart Lake, adjacent to the Warner Wetlands ACEC (24212694047).jpg",
+       "on_screen_text": "A lake in Lake County: Hart Lake"
+      },
+      {
+       "type": "stat",
+       "at": "archaeologists found sandals woven",
+       "stat": {
+        "value": "9,000+ YEARS",
+        "label": "Sagebrush-bark sandals from Fort Rock Cave",
+        "source": "University of Oregon"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "from a time when",
+       "photo": "File:Hart Lake, adjacent to the Warner Wetlands ACEC (38363720674).jpg",
+       "on_screen_text": "Hart Lake, Lake County"
+      },
+      {
+       "type": "photo",
+       "at": "The homesteaders came ten",
+       "photo": "File:Christmas Valley (8455109417).jpg",
+       "on_screen_text": "Christmas Valley"
+      }
+     ]
+    },
+    {
+     "text": "And the land they gave up did not go to their neighbours. Most of it ended up belonging to the government in Washington, D.C., three thousand miles away.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.0,
+           "lat": 43.3,
+           "span": 0.8
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Fort Rock basin"
+      },
+      {
+       "type": "map",
+       "at": "Most of it ended",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.791,
+           "lat": 39.911,
+           "span": 63.76
+          },
+          "highlight": [
+           "file:oregon.geojson@alt"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -120.0,
+             43.6
+            ],
+            "to": [
+             -77.03,
+             38.9
+            ],
+            "color": "red",
+            "label": "Washington, D.C.",
+            "bend": 0.15
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Owned From Far Away",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Reason four. About fifty-three percent of Oregon belongs to the federal government, more than half the state. In the east the share is far higher. In Harney County, about seven acres in ten are federal land, most of it run by the Bureau of Land Management.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.508,
+           "lat": 43.879,
+           "span": 17.257
+          },
+          "highlight": [
+           "file:oregon.geojson@alt",
+           "file:harney.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "About fifty-three percent of",
+       "stat": {
+        "value": "53 %",
+        "label": "Of Oregon is federal land",
+        "source": "Congressional Research Service, 2012"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In the east the",
+       "photo": "File:Catlow Valley Rd., Oregon - Flickr - Bonnie Moreland (free images).jpg",
+       "on_screen_text": "Federal range, Harney County"
+      },
+      {
+       "type": "stat",
+       "at": "In Harney County, about",
+       "stat": {
+        "value": "7 IN 10",
+        "label": "Acres in Harney County that are federal land",
+        "source": "BLM Burns District, 2016"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "most of it run",
+       "photo": "File:Big Indian Gorge on Steens Mountain (54686729792).jpg",
+       "on_screen_text": "Big Indian Gorge, Steens Mountain (BLM)"
+      }
+     ]
+    },
+    {
+     "text": "That means the ranchers graze their cattle on permits from federal agencies, and for most of the twentieth century the towns lived on logs cut from federal forests.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Cattle grazing on Steens Mountain (42084207980).jpg",
+       "on_screen_text": "Cattle on Steens Mountain"
+      },
+      {
+       "type": "photo",
+       "at": "and for most of",
+       "photo": "File:Truck load of ponderosa pine, Edward Hines Lumber Co, operations in Malheur National Forest, Grant County, Oregon, July 1942.jpg",
+       "on_screen_text": "Ponderosa pine for the Hines mill, Grant County, 1942"
+      }
+     ]
+    },
+    {
+     "text": "One of those towns was Hines, a company town next to Burns, built around the big sawmill of the Edward Hines Lumber Company. A railroad brought logs down from the Blue Mountains.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.074,
+           "lat": 42.889,
+           "span": 8.135
+          },
+          "highlight": [
+           "file:harney.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Burns",
+            "lon": -119.05,
+            "lat": 43.59,
+            "kind": "city",
+            "label": "Burns"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "a company town next",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.08,
+           "lat": 43.56,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Hines, next to Burns"
+      },
+      {
+       "type": "photo",
+       "at": "built around the big",
+       "photo": "File:Truck load of ponderosa pine, Edward Hines Lumber Co. operations in Malheur National Forest, Grant County, Oregon LCCN2017877600.jpg",
+       "on_screen_text": "Logs for the Edward Hines Lumber Company"
+      },
+      {
+       "type": "photo",
+       "at": "A railroad brought logs",
+       "photo": "File:Oregon - Blue Mountains - NARA - 68147264.jpg",
+       "on_screen_text": "The Blue Mountains"
+      }
+     ]
+    },
+    {
+     "text": "In 1980 the mill lost a bid for federal timber to a sawmill in Prineville, and the layoffs began. By February 1981 more than thirty percent of Harney County was out of work. That June the mill's machines were sold at auction.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Hines lumber mill, Oregon.jpg",
+       "on_screen_text": "The Hines mill site"
+      },
+      {
+       "type": "stat",
+       "at": "and the layoffs began",
+       "stat": {
+        "value": "1980",
+        "label": "The mill loses a federal timber bid; layoffs begin",
+        "source": "Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "more than thirty percent",
+       "stat": {
+        "value": "30 %+",
+        "label": "Harney County out of work, February 1981",
+        "source": "Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "That June the mill's",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.05,
+           "lat": 43.59,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Burns and Hines"
+      }
+     ]
+    },
+    {
+     "text": "A smaller mill limped on under new owners, until it closed for good in 2006, for lack of timber from the federal forests. Burns and Hines once had close to eight thousand people between them. In 2017 they had about forty-three hundred.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.08,
+           "lat": 43.565,
+           "span": 0.1
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Where the mill stood, Hines"
+      },
+      {
+       "type": "stat",
+       "at": "until it closed for",
+       "stat": {
+        "value": "2006",
+        "label": "The Hines mill closes for good",
+        "source": "Oregon Encyclopedia; Wikipedia"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Burns and Hines once",
+       "photo": "File:Silo in Burns, Oregon (13992031779).jpg",
+       "on_screen_text": "Burns"
+      },
+      {
+       "type": "stat",
+       "at": "In 2017 they had",
+       "stat": {
+        "value": "4,309",
+        "label": "People in Burns + Hines, 2017 (once close to 8,000)",
+        "source": "Capital Press"
+       }
+      }
+     ]
+    },
+    {
+     "text": "On the second of January 2016, about thirty miles south of Burns, armed men took over the headquarters of the Malheur National Wildlife Refuge. They said the federal land should be handed to the people who lived on it.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "2 JAN 2016",
+        "label": "Armed men occupy the Malheur refuge",
+        "source": "NBC News; SPLC"
+       }
+      },
+      {
+       "type": "map",
+       "at": "of Burns, armed men",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.231,
+           "lat": 42.889,
+           "span": 8.135
+          },
+          "highlight": [
+           "file:harney.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Burns",
+            "lon": -119.05,
+            "lat": 43.59,
+            "kind": "city",
+            "label": "Burns"
+           },
+           {
+            "name": "Refuge HQ",
+            "lon": -118.84,
+            "lat": 43.27,
+            "kind": "site",
+            "label": "Malheur refuge HQ",
+            "icon": "conflict"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "headquarters of the Malheur",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.84,
+           "lat": 43.27,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Malheur refuge headquarters"
+      },
+      {
+       "type": "photo",
+       "at": "They said the federal",
+       "photo": "File:Damage at Malheur NWR (25709376990).jpg",
+       "on_screen_text": "Malheur refuge, after the occupation"
+      },
+      {
+       "type": "photo",
+       "at": "handed to the people",
+       "photo": "File:Malheur National Wildlife Refuge, Oregon - Flickr - Bonnie Moreland (free images).jpg",
+       "on_screen_text": "Malheur National Wildlife Refuge"
+      }
+     ]
+    },
+    {
+     "text": "The occupation lasted forty-one days. One of its leaders, LaVoy Finicum, was shot dead by police at a roadblock on the highway. In October 2016 a federal jury in Portland acquitted the Bundy brothers and five others of conspiracy.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "41 DAYS",
+        "label": "The occupation, 2 January - 11 February 2016",
+        "source": "NBC News; SPLC"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "LaVoy Finicum, was shot",
+       "photo": "File:Mud Lake at the Narrows - DPLA - 28c9b40e410d3c0b42f9cd94094e381d.jpg",
+       "on_screen_text": "Malheur refuge"
+      },
+      {
+       "type": "photo",
+       "at": "at a roadblock on",
+       "photo": "File:Damage at Malheur NWR (25377217734).jpg",
+       "on_screen_text": "Damage left at the refuge"
+      },
+      {
+       "type": "stat",
+       "at": "In October 2016 a",
+       "stat": {
+        "value": "ACQUITTED",
+        "label": "Seven defendants, federal jury in Portland, Oct 2016",
+        "source": "NBC News"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The refuge itself is one of the oldest in America, created by Theodore Roosevelt in 1908 to protect birds. Its marshes still fill with migrating cranes and geese every spring, in a county where the people who run the land mostly live somewhere else.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:American White Pelican Malheur 1908.jpg",
+       "on_screen_text": "Pelicans at Malheur, 1908"
+      },
+      {
+       "type": "stat",
+       "at": "created by Theodore Roosevelt",
+       "stat": {
+        "value": "1908",
+        "label": "Malheur refuge created",
+        "source": "US Fish and Wildlife Service"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its marshes still fill",
+       "photo": "File:Birdwatching and wildlife viewing at Malheur NWR by George Gentry USFWS (54181963403).jpg",
+       "on_screen_text": "Malheur refuge today"
+      },
+      {
+       "type": "map",
+       "at": "in a county where",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.85,
+           "lat": 43.33,
+           "span": 0.4
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Malheur Lake"
+      }
+     ]
+    },
+    {
+     "text": "But thirty-five years before the takeover, eastern Oregon had already seen outsiders take over a town. That time, they built a city.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Man-made island in Malheur Lake 01.jpg",
+       "on_screen_text": "Malheur Lake"
+      },
+      {
+       "type": "map",
+       "at": "eastern Oregon had already",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.973,
+           "lat": 45.067,
+           "span": 4.629
+          },
+          "highlight": [
+           "file:wasco.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Rajneeshpuram",
+            "lon": -120.48,
+            "lat": 44.83,
+            "kind": "site",
+            "label": "Rajneeshpuram"
+           },
+           {
+            "name": "Antelope",
+            "lon": -120.72,
+            "lat": 44.91,
+            "kind": "site",
+            "label": "Antelope"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The City in the Desert",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Reason five is a strange one. When almost nobody lives in a place, a few thousand newcomers can take it over.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.47,
+           "lat": 44.83,
+           "span": 0.15
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -120.47,
+           "lat": 44.83,
+           "span": 0.093
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Big Muddy Ranch country"
+      }
+     ]
+    },
+    {
+     "text": "In 1981, followers of an Indian guru, Bhagwan Shree Rajneesh, bought a ranch of about sixty-four thousand acres in the hills of Wasco County, the Big Muddy Ranch, for about five point seven five million dollars.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Demonstranten dragen een portret van leider Baghwan Shree Rajneesh, Bestanddeelnr 932-4720.jpg",
+       "on_screen_text": "Followers with a portrait of Bhagwan Shree Rajneesh, 1983"
+      },
+      {
+       "type": "stat",
+       "at": "bought a ranch of",
+       "stat": {
+        "value": "64,000 ACRES",
+        "label": "The Big Muddy Ranch, bought 1981",
+        "source": "Oregon Encyclopedia; Wikipedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "in the hills of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.47,
+           "lat": 44.8,
+           "span": 0.22
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Big Muddy Ranch, Wasco County"
+      },
+      {
+       "type": "stat",
+       "at": "for about five point",
+       "stat": {
+        "value": "$5.75 MILLION",
+        "label": "Price of the ranch",
+        "source": "Wikipedia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "On land zoned for farming, they built a city. They called it Rajneeshpuram. It had its own houses, shops, an airstrip, its own police and its own city government. By 1984 about seven thousand people lived there, and a summer festival that year drew around fifteen thousand.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.48,
+           "lat": 44.84,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Rajneeshpuram's site"
+      },
+      {
+       "type": "photo",
+       "at": "It had its own",
+       "photo": "File:The Orange Full Moon Affair een internationaal Bhagwan festival in het Frans Ott, Bestanddeelnr 931-5920.jpg",
+       "on_screen_text": "Followers at a festival in the Netherlands, 1981"
+      },
+      {
+       "type": "stat",
+       "at": "By 1984 about seven",
+       "stat": {
+        "value": "~7,000",
+        "label": "People at Rajneeshpuram, 1984",
+        "source": "Wikipedia"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and a summer festival",
+       "stat": {
+        "value": "~15,000",
+        "label": "At the 1984 summer festival",
+        "source": "Bend Bulletin"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Twenty miles away was the old town of Antelope, home to about fifty people. The newcomers moved in, won a majority on the city council in 1982, and in September 1984 renamed the town Rajneesh.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.88,
+           "lat": 45.088,
+           "span": 4.474
+          },
+          "highlight": [
+           "file:wasco.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Antelope",
+            "lon": -120.72,
+            "lat": 44.91,
+            "kind": "site",
+            "label": "Antelope"
+           },
+           {
+            "name": "Rajneeshpuram",
+            "lon": -120.48,
+            "lat": 44.83,
+            "kind": "site",
+            "label": "Rajneeshpuram"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "home to about fifty",
+       "photo": "File:Antelope Oregon post office.jpg",
+       "on_screen_text": "Antelope post office"
+      },
+      {
+       "type": "photo",
+       "at": "won a majority on",
+       "photo": "File:The Orange Full Moon Affair een internationaal Bhagwanfestival in het Frans Otte, Bestanddeelnr 931-5921.jpg",
+       "on_screen_text": "Followers at a festival in the Netherlands, 1981"
+      },
+      {
+       "type": "stat",
+       "at": "and in September 1984",
+       "stat": {
+        "value": "SEPT 1984",
+        "label": "Antelope renamed Rajneesh",
+        "source": "Oregon Encyclopedia"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Then they wanted the county. In November 1984 two of the three seats on the Wasco County court, and the sheriff's office, were up for election. The commune bussed in thousands of homeless people from cities across America, hoping to register them as voters. The county clerk stopped new registrations.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.474,
+           "lat": 45.432,
+           "span": 5.208
+          },
+          "highlight": [
+           "file:wasco.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "The Dalles",
+            "lon": -121.18,
+            "lat": 45.6,
+            "kind": "city",
+            "label": "The Dalles"
+           },
+           {
+            "name": "Rajneeshpuram",
+            "lon": -120.48,
+            "lat": 44.83,
+            "kind": "site",
+            "label": "Rajneeshpuram"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In November 1984 two",
+       "stat": {
+        "value": "NOV 1984",
+        "label": "Two county court seats and the sheriff on the ballot",
+        "source": "Oregon Encyclopedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the sheriff's office",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.18,
+           "lat": 45.6,
+           "span": 0.2
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Dalles"
+      },
+      {
+       "type": "photo",
+       "at": "The commune bussed in",
+       "photo": "File:The Orange Full Moon Affair een internationaal Bhagwanfestival in het Frans Otte, Bestanddeelnr 931-5922.jpg",
+       "on_screen_text": "Followers at a festival in the Netherlands, 1981"
+      },
+      {
+       "type": "map",
+       "at": "hoping to register them",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.19,
+           "lat": 45.6,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farms around The Dalles, Wasco County"
+      },
+      {
+       "type": "stat",
+       "at": "The county clerk stopped",
+       "stat": {
+        "value": "10 OCT 1984",
+        "label": "Wasco County halts voter registration",
+        "source": "Pacific University archives"
+       }
+      }
+     ]
+    },
+    {
+     "text": "And in September and October, members of the commune spread salmonella on the salad bars in The Dalles, the county seat, where most of the voters lived. Seven hundred and fifty-one people fell sick and forty-five went to hospital. Nobody died. Investigators later found the same strain of bacteria in a laboratory on the ranch.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.18,
+           "lat": 45.6,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -121.18,
+           "lat": 45.6,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Dalles, the county seat"
+      },
+      {
+       "type": "photo",
+       "at": "Seven hundred and fifty-one",
+       "photo": "File:Second Street, The Dalles, Oregon (3227056548).jpg",
+       "on_screen_text": "The Dalles"
+      },
+      {
+       "type": "stat",
+       "at": "and forty-five went to",
+       "stat": {
+        "value": "45 IN HOSPITAL",
+        "label": "751 sick, none died",
+        "source": "JAMA 1997 (Torok et al.)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Investigators later found the",
+       "photo": "File:Mill Creek Auto Court, The Dalles, Oregon (77952).jpg",
+       "on_screen_text": "The Dalles"
+      }
+     ]
+    },
+    {
+     "text": "It was a test. The plan was to make enough voters sick on election day to swing the result. Instead the town was frightened and angry, and the voters turned out in force against the commune's candidates.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Dalles OR with Columbia River.jpg",
+       "on_screen_text": "The Dalles on the Columbia"
+      },
+      {
+       "type": "photo",
+       "at": "to make enough voters",
+       "photo": "File:Mt. Hood from Big Eddy on the Columbia River near The Dalles, Oregon (3387136415).jpg",
+       "on_screen_text": "The Columbia at The Dalles"
+      },
+      {
+       "type": "photo",
+       "at": "Instead the town was",
+       "photo": "File:The Dalles 1977.jpg",
+       "on_screen_text": "The Dalles"
+      },
+      {
+       "type": "map",
+       "at": "and the voters turned",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.17,
+           "lat": 45.59,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Downtown The Dalles"
+      }
+     ]
+    },
+    {
+     "text": "The city fell apart within a year. The guru's secretary, Ma Anand Sheela, fled in September 1985. In October the guru was arrested when his plane stopped to refuel in North Carolina. He pleaded guilty to two immigration felonies, paid four hundred thousand dollars, and left for India on the fourteenth of November. Sheela went to prison.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Bhagwan beweging gekwetst door reclame-affiche van het NRC met de tekst profeet, Bestanddeelnr 933-0734-cropped.jpg",
+       "on_screen_text": "A Dutch newspaper poster of the guru, 1984"
+      },
+      {
+       "type": "stat",
+       "at": "Ma Anand Sheela, fled",
+       "stat": {
+        "value": "SEPT 1985",
+        "label": "Sheela leaves the commune",
+        "source": "UPI; Wikipedia"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In October the guru",
+       "photo": "File:Demonstratie Bhagwan-aanhangers in Amsterdam tegen arrestatie Bhagwan in de VS e, Bestanddeelnr 933-4727.jpg",
+       "on_screen_text": "Followers in Amsterdam protest his arrest, Oct 1985"
+      },
+      {
+       "type": "photo",
+       "at": "He pleaded guilty to",
+       "photo": "File:Demonstratie Bhagwan-aanhangers in Amsterdam tegen arrestatie Bhagwan in de VS e, Bestanddeelnr 933-4728.jpg",
+       "on_screen_text": "Amsterdam, 31 October 1985"
+      },
+      {
+       "type": "stat",
+       "at": "paid four hundred thousand",
+       "stat": {
+        "value": "$400,000",
+        "label": "Fines and costs; he leaves for India 14 Nov 1985",
+        "source": "UPI, 15 Nov 1985"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Sheela went to prison",
+       "photo": "File:Demonstratie Bhagwan-aanhangers in Amsterdam tegen arrestatie Bhagwan in de VS e, Bestanddeelnr 933-4730.jpg",
+       "on_screen_text": "Amsterdam, 31 October 1985"
+      }
+     ]
+    },
+    {
+     "text": "Rajneeshpuram emptied. The ranch later became a Christian youth camp, and Antelope got its name back. It has a few dozen people again.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.47,
+           "lat": 44.83,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The ranch today"
+      },
+      {
+       "type": "photo",
+       "at": "and Antelope got its",
+       "photo": "File:Antelope OR - abandoned building.jpg",
+       "on_screen_text": "Antelope"
+      }
+     ]
+    },
+    {
+     "text": "The commune is gone, but the problem it exposed is not. In this country, what few resources there are can be taken by whoever is strongest, and the most precious of them is water.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.72,
+           "lat": 44.91,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Antelope and its creek"
+      },
+      {
+       "type": "photo",
+       "at": "In this country, what",
+       "photo": "File:Antelope Oregon post office.jpg",
+       "on_screen_text": "Antelope"
+      },
+      {
+       "type": "map",
+       "at": "and the most precious",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.921,
+           "lat": 42.889,
+           "span": 8.135
+          },
+          "highlight": [
+           "file:harney.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Burns",
+            "lon": -119.05,
+            "lat": 43.59,
+            "kind": "city",
+            "label": "Burns"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Water, and the New Divide",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Reason six. Out here, the water that people do have is running out, or is not safe to drink.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.482,
+           "lat": 43.758,
+           "span": 16.128
+          },
+          "highlight": [
+           "file:harney.geojson@red",
+           "file:morrow_umatilla.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Burns",
+            "lon": -119.05,
+            "lat": 43.59,
+            "kind": "city",
+            "label": "Burns"
+           },
+           {
+            "name": "Boardman",
+            "lon": -119.7,
+            "lat": 45.84,
+            "kind": "site",
+            "label": "Boardman"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "is running out, or",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.05,
+           "lat": 43.62,
+           "span": 0.5
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Harney Basin"
+      }
+     ]
+    },
+    {
+     "text": "In the Harney Basin around Burns, farmers pump groundwater to grow alfalfa and hay. In one part of the basin the water table has fallen more than a hundred feet, and it is still dropping by up to eight feet a year. At least seventy household and livestock wells have gone dry.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.05,
+           "lat": 43.62,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Fields around Burns"
+      },
+      {
+       "type": "stat",
+       "at": "In one part of",
+       "stat": {
+        "value": "100+ FT",
+        "label": "Groundwater drop in one part of the Harney Basin",
+        "source": "OWRD; USGS; OPB"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and it is still",
+       "stat": {
+        "value": "8 FT A YEAR",
+        "label": "Still falling where it is worst",
+        "source": "OPB, Dec 2025"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "At least seventy household",
+       "stat": {
+        "value": "70+ WELLS",
+        "label": "Household and livestock wells gone dry",
+        "source": "OPB"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In December 2025 the state declared the Harney Basin a critical groundwater area, which lets it cut back pumping. Farmers, the local tribe and county officials had all pushed back against the plan.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Man-made island in Malheur Lake 01.jpg",
+       "on_screen_text": "Malheur Lake, Harney Basin"
+      },
+      {
+       "type": "stat",
+       "at": "the state declared the",
+       "stat": {
+        "value": "DEC 2025",
+        "label": "Harney Basin declared a critical groundwater area",
+        "source": "Oregon Water Resources Commission; OPB"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Farmers, the local tribe",
+       "photo": "File:Cloud formations over Steens Mtn OR.jpg",
+       "on_screen_text": "Harney County"
+      }
+     ]
+    },
+    {
+     "text": "Up north along the Columbia, in Morrow and Umatilla counties, about twelve thousand people drink from private wells. Many of those wells are polluted with nitrate from farms and food processing. In 2022 Morrow County declared an emergency, and of the first four hundred and eighty-five wells tested, more than two hundred were over the federal safe limit.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.82,
+           "lat": 45.487,
+           "span": 4.956
+          },
+          "highlight": [
+           "file:morrow_umatilla.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Boardman",
+            "lon": -119.7,
+            "lat": 45.84,
+            "kind": "site",
+            "label": "Boardman"
+           },
+           {
+            "name": "Hermiston",
+            "lon": -119.29,
+            "lat": 45.84,
+            "kind": "city",
+            "label": "Hermiston"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "in Morrow and Umatilla",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.7,
+           "lat": 45.8,
+           "span": 0.4
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farms around Boardman"
+      },
+      {
+       "type": "stat",
+       "at": "Many of those wells",
+       "stat": {
+        "value": "~12,000",
+        "label": "People on private wells, Lower Umatilla Basin",
+        "source": "Oregon DEQ; OPB"
+       }
+      },
+      {
+       "type": "map",
+       "at": "In 2022 Morrow County",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.29,
+           "lat": 45.84,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -119.29,
+           "lat": 45.84,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Hermiston"
+      },
+      {
+       "type": "stat",
+       "at": "more than two hundred",
+       "stat": {
+        "value": "200+ OF 485",
+        "label": "Tested wells over the federal nitrate limit, Sept 2022",
+        "source": "Oregon Secretary of State audit"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Next door stood the Umatilla Chemical Depot. From 1962 it stored about twelve percent of America's chemical weapons. It took the Army seven years to burn them, and the last ton of mustard agent was destroyed in October 2011.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.43,
+           "lat": 45.83,
+           "span": 0.12
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The former Umatilla Chemical Depot"
+      },
+      {
+       "type": "stat",
+       "at": "it stored about twelve",
+       "stat": {
+        "value": "12 %",
+        "label": "Of America's original chemical weapons stockpile",
+        "source": "US Army; Oregon DEQ"
+       }
+      },
+      {
+       "type": "map",
+       "at": "It took the Army",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.4,
+           "lat": 45.84,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The depot and its farmland neighbours"
+      },
+      {
+       "type": "stat",
+       "at": "and the last ton",
+       "stat": {
+        "value": "OCT 2011",
+        "label": "Last mustard agent destroyed",
+        "source": "US Army"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The newest arrivals want water too. In 2006 Google opened its first data center in The Dalles, the same town that was poisoned in 1984. By 2024 Google's sites were using about a third of the city's water.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.21,
+           "lat": 45.63,
+           "span": 0.08
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Google's data centers at The Dalles"
+      },
+      {
+       "type": "stat",
+       "at": "In 2006 Google opened",
+       "stat": {
+        "value": "2006",
+        "label": "Google's first data center opens",
+        "source": "Google"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the same town that",
+       "photo": "File:The Dalles, Oregon from the air.jpg",
+       "on_screen_text": "The Dalles from the air"
+      },
+      {
+       "type": "stat",
+       "at": "By 2024 Google's sites",
+       "stat": {
+        "value": "1/3",
+        "label": "Of The Dalles' water used by Google's sites, 2024",
+        "source": "OPB, Jan 2026"
+       }
+      }
+     ]
+    },
+    {
+     "text": "And then there is Bend. On the eastern edge of the Cascades, with pine forest, a river, and a ski mountain, it grew from about fifty-two thousand people in 2000 to ninety-nine thousand in 2020. Deschutes County, around Bend, now holds a third of everyone in eastern Oregon.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Bend Old Mill District (52369765343).jpg",
+       "on_screen_text": "Bend, Old Mill District"
+      },
+      {
+       "type": "map",
+       "at": "with pine forest, a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.69,
+           "lat": 43.98,
+           "span": 0.2
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Mount Bachelor, above Bend"
+      },
+      {
+       "type": "stat",
+       "at": "it grew from about",
+       "stat": {
+        "value": "99,178",
+        "label": "Bend in 2020, up from 52,029 in 2000",
+        "source": "US Census Bureau, 2020 census"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Deschutes County, around Bend",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.04,
+           "lat": 44.1,
+           "span": 9.6
+          },
+          "highlight": [
+           "file:deschutes.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bend",
+            "lon": -121.31,
+            "lat": 44.06,
+            "kind": "city",
+            "label": "Bend"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "now holds a third",
+       "stat": {
+        "value": "1 IN 3",
+        "label": "Of eastern Oregon's people live in Deschutes County",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Add in Redmond, Klamath Falls, Hermiston and Pendleton, and more than half of the east's people live within about fifteen miles of five towns. The rest of the land is close to empty.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.644,
+           "lat": 43.757,
+           "span": 16.125
+          },
+          "highlight": [
+           "file:east.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bend",
+            "lon": -121.31,
+            "lat": 44.06,
+            "kind": "city",
+            "label": "Bend"
+           },
+           {
+            "name": "Redmond",
+            "lon": -121.17,
+            "lat": 44.27,
+            "kind": "city",
+            "label": "Redmond"
+           },
+           {
+            "name": "Klamath Falls",
+            "lon": -121.78,
+            "lat": 42.22,
+            "kind": "city",
+            "label": "Klamath Falls"
+           },
+           {
+            "name": "Hermiston",
+            "lon": -119.29,
+            "lat": 45.84,
+            "kind": "city",
+            "label": "Hermiston"
+           },
+           {
+            "name": "Pendleton",
+            "lon": -118.79,
+            "lat": 45.67,
+            "kind": "city",
+            "label": "Pendleton"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and more than half",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.78,
+           "lat": 42.22,
+           "span": 0.15
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Klamath Falls"
+      },
+      {
+       "type": "stat",
+       "at": "live within about fifteen",
+       "stat": {
+        "value": "54 %",
+        "label": "Of the east's people live within 25 km of five towns",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The rest of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.23,
+           "lat": 42.6,
+           "span": 0.35
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Lake Abert country"
+      }
+     ]
+    },
+    {
+     "text": "And that leads to the vote. Seven in ten Oregonians live in Portland and the Willamette Valley, on about a seventh of the state's land. Statewide votes are usually decided there. Between 2020 and 2024, thirteen eastern counties passed measures asking to move the border, so that they would become part of Idaho.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -120.311,
+           "lat": 43.842,
+           "span": 16.914
+          },
+          "highlight": [
+           "file:willamette.geojson@red",
+           "file:east.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Portland",
+            "lon": -122.68,
+            "lat": 45.52,
+            "kind": "city",
+            "label": "Portland"
+           },
+           {
+            "name": "Salem",
+            "lon": -123.03,
+            "lat": 44.94,
+            "kind": "capital",
+            "label": "Salem"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Seven in ten Oregonians",
+       "stat": {
+        "value": "7 IN 10",
+        "label": "Oregonians in Portland and the Willamette Valley (10 counties)",
+        "source": "Own count: 2020 census, Oregon counties (geo/measure_population.py)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "on about a seventh",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -123.0,
+           "lat": 44.95,
+           "span": 0.3
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Willamette Valley near Salem"
+      },
+      {
+       "type": "photo",
+       "at": "Statewide votes are usually",
+       "photo": "File:Portland, United States (Unsplash x8xsbx4zfYs).jpg",
+       "on_screen_text": "Portland"
+      },
+      {
+       "type": "map",
+       "at": "Between 2020 and 2024",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.747,
+           "lat": 43.758,
+           "span": 16.128
+          },
+          "highlight": [
+           "file:gi13.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Salem",
+            "lon": -123.03,
+            "lat": 44.94,
+            "kind": "capital",
+            "label": "Salem"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "thirteen eastern counties passed",
+       "stat": {
+        "value": "13",
+        "label": "Counties that passed Greater Idaho measures",
+        "source": "Ballotpedia"
+       }
+      },
+      {
+       "type": "map",
+       "at": "so that they would",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.67,
+           "lat": 45.125,
+           "span": 28.941
+          },
+          "highlight": [
+           "file:gi13.geojson@red",
+           "file:idaho.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Boise",
+            "lon": -116.2,
+            "lat": 43.62,
+            "kind": "capital",
+            "label": "Boise"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In February 2023 the Idaho House voted forty-one to twenty-eight to invite Oregon to talks. Oregon's legislature has not taken it up, and any new border would need both states and the United States Congress to agree.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:02 Idaho State Capitol Dome.jpg",
+       "on_screen_text": "Idaho State Capitol"
+      },
+      {
+       "type": "stat",
+       "at": "the Idaho House voted",
+       "stat": {
+        "value": "41 TO 28",
+        "label": "Idaho House vote, 15 Feb 2023 (non-binding)",
+        "source": "Idaho Capital Sun"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Oregon's legislature has not",
+       "photo": "File:01 Idaho State Capitol Dome.jpg",
+       "on_screen_text": "Idaho State Capitol, Boise"
+      },
+      {
+       "type": "map",
+       "at": "and any new border",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -111.525,
+           "lat": 44.261,
+           "span": 35.133
+          },
+          "highlight": [
+           "file:gi13.geojson@red",
+           "file:idaho.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Salem",
+            "lon": -123.03,
+            "lat": 44.94,
+            "kind": "capital",
+            "label": "Salem"
+           },
+           {
+            "name": "Boise",
+            "lon": -116.2,
+            "lat": 43.62,
+            "kind": "capital",
+            "label": "Boise"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ending",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So why does almost nobody live in eastern Oregon?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.858,
+           "lat": 43.879,
+           "span": 17.257
+          },
+          "highlight": [
+           "file:east.geojson@red",
+           "file:west.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Portland",
+            "lon": -122.68,
+            "lat": 45.52,
+            "kind": "city",
+            "label": "Portland"
+           },
+           {
+            "name": "Boise",
+            "lon": -116.2,
+            "lat": 43.62,
+            "kind": "capital",
+            "label": "Boise"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Because the Cascades take the rain. Because the great migration of the 1840s walked straight across it to greener land. Because the homesteaders who did come were beaten by frost and drought, and the government bought their farms back.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.77,
+           "lat": 44.13,
+           "span": 0.6
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Cascades"
+      },
+      {
+       "type": "photo",
+       "at": "Because the great migration",
+       "photo": "File:-mypubliclandsroadtrip 2016- Teacher Approved, National Historic Oregon Trail Interpretive Center (29504053791).jpg",
+       "on_screen_text": "Oregon Trail wagons"
+      },
+      {
+       "type": "photo",
+       "at": "Because the homesteaders who",
+       "photo": "File:Homestead Village Museum, Fort Rock - DPLA - 0f349a83330a1a9ee41aa3543c883036.jpg",
+       "on_screen_text": "Fort Rock homestead museum"
+      },
+      {
+       "type": "photo",
+       "at": "and the government bought",
+       "photo": "File:Fort Rock, Oregon, USA - Homestead Village - panoramio (1).jpg",
+       "on_screen_text": "Fort Rock homestead village"
+      }
+     ]
+    },
+    {
+     "text": "Because most of it is owned and run from far away, and when the mills closed, the towns shrank. Because a nearly empty county could be taken over by a few thousand newcomers. And because the water that is left is falling or fouled.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Hines lumber mill, Oregon.jpg",
+       "on_screen_text": "Hines"
+      },
+      {
+       "type": "photo",
+       "at": "and when the mills",
+       "photo": "File:Truck load of ponderosa pine, Edward Hines Lumber Co, operations in Malheur National Forest, Grant County, Oregon, July 1942.jpg",
+       "on_screen_text": "Hines Lumber logs, 1942"
+      },
+      {
+       "type": "photo",
+       "at": "Because a nearly empty",
+       "photo": "File:Bhagwan beweging gekwetst door reclame-affiche van het NRC met de tekst profeet, Bestanddeelnr 933-0734-cropped.jpg",
+       "on_screen_text": "Bhagwan Shree Rajneesh"
+      },
+      {
+       "type": "map",
+       "at": "And because the water",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.7,
+           "lat": 45.8,
+           "span": 0.25
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Wells and pivots near Boardman"
+      }
+     ]
+    },
+    {
+     "text": "What is left is a dry, beautiful country, two thirds of Oregon, with a booming city on one edge and thirteen counties asking to leave.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Alvord Desert (22595161812).jpg",
+       "on_screen_text": "The Alvord Desert"
+      },
+      {
+       "type": "photo",
+       "at": "two thirds of Oregon",
+       "photo": "File:Big Indian Gorge on Steens Mountain (54686729792).jpg",
+       "on_screen_text": "Steens Mountain"
+      },
+      {
+       "type": "map",
+       "at": "with a booming city",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.31,
+           "lat": 44.06,
+           "span": 0.15
+          },
+          "date": "2025-06-15/2025-09-10"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Bend"
+      }
+     ]
+    },
+    {
+     "text": "If you lived in eastern Oregon, would you rather stay in Oregon, or move the border and join Idaho?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -119.747,
+           "lat": 43.758,
+           "span": 16.128
+          },
+          "highlight": [
+           "file:gi13.geojson@red",
+           "file:east.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Salem",
+            "lon": -123.03,
+            "lat": 44.94,
+            "kind": "capital",
+            "label": "Salem"
+           },
+           {
+            "name": "Portland",
+            "lon": -122.68,
+            "lat": 45.52,
+            "kind": "city",
+            "label": "Portland"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "or move the border",
+       "photo": "File:Alvord Desert (21987528533).jpg",
+       "on_screen_text": "Eastern Oregon"
+      }
+     ],
+     "ask": {
+      "at": "If you lived in",
+      "text": "Stay in Oregon, or move the border and join Idaho?"
+     }
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in Eastern Oregon",
+  "title_candidates": [
+   "Why Almost Nobody Lives in Eastern Oregon",
+   "Why Eastern Oregon Is So Empty",
+   "The Empty Two Thirds of Oregon"
+  ],
+  "description": "Nearly seventy percent of Oregon lies east of the Cascades, yet only about one Oregonian in eight lives there, and fewer than one in eleven if you leave out Bend. We follow why: the Cascades rain shadow and the Alvord Desert, the Oregon Trail that crossed the east without stopping, the gold town of Auburn, the 1909 homestead rush in the Fort Rock Valley and the drought that emptied it, federal land and the Hines mill, the 2016 takeover of the Malheur refuge, Rajneeshpuram and the 1984 salmonella attack in The Dalles, falling groundwater in the Harney Basin, nitrate in Umatilla wells, Google's water, Bend's boom, and the thirteen counties that voted to join Idaho.",
+  "tags": [
+   "Eastern Oregon",
+   "Oregon",
+   "high desert",
+   "Cascades rain shadow",
+   "Alvord Desert",
+   "Oregon Trail",
+   "Fort Rock",
+   "Malheur refuge",
+   "Rajneeshpuram",
+   "The Dalles",
+   "Burns Oregon",
+   "Bend Oregon",
+   "Greater Idaho",
+   "geography",
+   "satellite images"
+  ],
+  "pinned_comment": "If you lived in eastern Oregon, would you rather stay in Oregon, or move the border and join Idaho?"
+ }
+}

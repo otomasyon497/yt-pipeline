@@ -188,7 +188,7 @@ P55: Up north along the Columbia, in Morrow and Umatilla counties, about twelve 
 P56: Next door stood the Umatilla Chemical Depot. From 1962 it stored about twelve percent of America's chemical weapons. It took the Army seven years to burn them, and the last ton of mustard agent was destroyed in October 2011.
 [ON SCREEN: Sentinel-2 of the depot; stat card "12 %"; stat card "OCT 2011"]
 
-P57: The newest arrivals want water too. In 2006 Google opened its first company-built data center in The Dalles, the same town that was poisoned in 1984. By 2024 Google's sites were using about a third of the city's water.
+P57: The newest arrivals want water too. In 2006 Google opened its first data center in The Dalles, the same town that was poisoned in 1984. By 2024 Google's sites were using about a third of the city's water.
 [ON SCREEN: Sentinel-2 of the data center campus at The Dalles; stat card "2006"; stat card "1/3 OF THE CITY'S WATER"]
 
 P58: And then there is Bend. On the eastern edge of the Cascades, with pine forest, a river, and a ski mountain, it grew from about fifty-two thousand people in 2000 to ninety-nine thousand in 2020. Deschutes County, around Bend, now holds a third of everyone in eastern Oregon.
@@ -197,11 +197,13 @@ P58: And then there is Bend. On the eastern edge of the Cascades, with pine fore
 P59: Add in Redmond, Klamath Falls, Hermiston and Pendleton, and more than half of the east's people live within about fifteen miles of five towns. The rest of the land is close to empty.
 [ON SCREEN: map, five circles; stat card "54 %" (M1)]
 
-P60: And that leads to the vote. Seven in ten Oregonians live in Portland and the Willamette Valley, on about a seventh of the state's land. Every statewide election is decided there. Between 2020 and 2024, thirteen eastern counties passed measures asking to move the border, so that they would become part of Idaho.
+P60: And that leads to the vote. Seven in ten Oregonians live in Portland and the Willamette Valley, on about a seventh of the state's land. Statewide votes are usually decided there. Between 2020 and 2024, thirteen eastern counties passed measures asking to move the border, so that they would become part of Idaho.
 [ON SCREEN: painted map, the Willamette Valley red, the 13 counties blue; stat card "7 IN 10"; stat card "13 COUNTIES"]
 
 P61: In February 2023 the Idaho House voted forty-one to twenty-eight to invite Oregon to talks. Oregon's legislature has not taken it up, and any new border would need both states and the United States Congress to agree.
 [ON SCREEN: stat card "41-28"; photo of the Idaho capitol]
+
+## Ending (calm)
 
 P62: So why does almost nobody live in eastern Oregon?
 [ON SCREEN: the cover's map view]

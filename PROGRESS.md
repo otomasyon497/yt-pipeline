@@ -1120,3 +1120,13 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-11-29: Eastern Oregon render 46190588201 fetched (release deleted); frame audit sheets 1-24 reviewed OK (count-ups and crossfades only). NEXT: sheets 25-34, --approve, upload --publish-at 2026-12-08T23:00:00Z. Parallel: second channel project C:\projeler\hundred-days (skill installed, .venv, ffmpeg via winget, model + kokoro installing); first episode gold-rush-1849 script.txt 1,460 words approved; voice = Kokoro, a different voice from Ink & Orbit.
 - 2026-11-29 Eastern Oregon DONE: render 46190588201 (16.8 min), audit 34 sheets approved, uploaded private SLezbWJOSdw, publishAt 2026-12-08T23:00Z (9 Dec 02:00 TR), playlist 'Why Almost Nobody Lives Here'. User to do: Test & Compare cover_A/B/C (Videos\yt-pipeline\eastern-oregon), pin 'If you lived in eastern Oregon, would you rather stay in Oregon, or move the border and join Idaho?' after it goes public. Next free slot: 9 Dec 23:00 UTC.
 - 2026-11-29: USER PAUSES Ink & Orbit after the scheduled uploads (last one: Eastern Oregon, 8 Dec 23:00 UTC). Do not propose new Ink & Orbit topics until the user resumes; focus is the second channel (C:\projeler\hundred-days, see its NOTES.md).
+- 2026-12-03: Channel check (API + Studio in Chrome, read-only; user changes nothing on the channel for now). 28 d: 3.6K views,
+  45.5 h, 772 subs (+1), 100 % new viewers. CTR 1.96 % (28 Oct-26 Nov) -> 1.47 % since 27 Nov; each new video gets one push
+  (300-1,700 impressions) then old videos get almost none; Canadian Shield 1 view in its first 19 h. Studio confirms 6 videos
+  scheduled 4-9 Dec (TR): Uruguay, Wyoming, Florida Keys, Namibia, N Idaho, E Oregon. Snapshot in memory channel-analysis-2026-12-03.
+- 2026-12-03: Hooks. Retention read: most loss is 0:30 -> 1:00 (Olympic 70 % -> 30 %), not in the first 30 s. docs/hook-guide.md
+  rules 9-14 (sentence one pays the title/cover, no background block after the question, 2nd open loop before 1:00, pictures
+  every 2-4 s, USER PICKS the opening from 3-5 options before narration, measure every video). New command
+  `python tools/yt_analytics.py early` (15 s / 30 s / 1:00 / 2:00 for uploads with 20+ views). Commit eb91113.
+  NEXT (when the user resumes Ink & Orbit): after 9 Dec compare N Idaho (old scale-fact opening) vs E Oregon (guide opening)
+  with `early`; packaging (titles with the place name, covers) before new topics. Ink & Orbit still paused.

@@ -53,3 +53,18 @@ The user watches a lesson (or plays it while Claude cannot listen) and writes 3-
 that into a gap table ("lesson says / we do / missing", per channel) in docs/course-notes/<lesson>.md and proposes
 concrete changes to the guides, tools and skills; the user approves each change. Text lessons Claude reads directly
 in the user's signed-in Chrome.
+
+## Study order (approved by the user 2026-12-03)
+~150 video lessons, ~53 h at 1x (live streams ~33 h); text lessons are read from the page, not recorded.
+1. Foundations + packaging (~5 h): Beyaz Sayfa (all); Mastery "Kanalınızı Şampiyonlar Ligine Taşıyın" (8); Mastery Rakip Analizi (3).
+2. Niche + audience (~6.5 h): Niş Sırları (all); YouTube'da Metin Yazarlığı (all).
+3. Tools + income (~5 h): Mastery Ozillo (12), Yapay Zeka (3), Para Kazanma (8); Shorts course (all).
+4. Live streams (~33 h): 21 Mastery lives, shortest and success stories first.
+5. Last: CapCut/Premiere/Photoshop editing, Otomasyon/Boost, VPN, live-stream setup.
+After each stage: per-lesson notes (our words), a stage summary and proposed changes for both channels; nothing applied without the user.
+
+Capture (C:/Users/MONSTER/.course-notes): Chrome opened from the desktop shortcut "Chrome (ders kaydı)"
+(--disable-features=CalculateNativeWinOcclusion); per lesson: open by URL, JS-focus the player.hotmart.com iframe,
+k = play/pause, Left arrow = rewind (j, l, m, 0, Home do nothing), f = fullscreen on/off; check 00:00 + sound on;
+record.py (WASAPI loopback + Windows Graphics Capture of the Chrome window, restores Chrome if minimised), verify.py,
+process.py (Whisper large-v3-turbo on the RTX 2050, crops the video area). Windows can stay muted: the capture is pre-volume.

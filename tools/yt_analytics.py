@@ -4,6 +4,7 @@
     python tools/yt_analytics.py videos                    # channel uploads with views, average % watched
     python tools/yt_analytics.py retention dubai-islands   # retention curve -> episodes/<slug>/retention.md
     python tools/yt_analytics.py retention --all           # every episode whose YouTube title matches an upload
+    python tools/yt_analytics.py early                     # 15 s / 30 s / 1:00 / 2:00 retention of every upload (20+ views)
 
 Credentials live in %USERPROFILE%\\.yt-pipeline\\ (client_secret.json from Google Cloud, token.json written by
 `auth`), never in the repo or the chat. Read-only scopes: the tool cannot change anything on the channel.
@@ -239,7 +240,7 @@ def report(slug: str, v: dict, ya) -> Path:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["auth", "videos", "retention"])
+    ap.add_argument("cmd", choices=["auth", "videos", "retention", "early"])
     ap.add_argument("slug", nargs="?")
     ap.add_argument("--all", action="store_true")
     a = ap.parse_args()
@@ -254,6 +255,15 @@ def main():
             print(f"{v['published']}  {v['id']}  {mmss(v['seconds']):>6}  {v['views']:>6} views  "
                   f"{s.get('averageViewPercentage', 0):5.1f} % watched  "
                   f"{'' if ctr is None else f'CTR {ctr}  '}{v['title']}")
+        return
+    if a.cmd == "early":  # the hook and the bridge (docs/hook-guide.md rules 9-14)
+        print("published    views   0:15   0:30   1:00   2:00  title")
+        for v in sorted(vids, key=lambda v: v["published"]):
+            if v["views"] < 20: continue
+            pts = curve(ya, v["id"], v["published"])
+            if not pts: continue
+            def w(sec): return min(pts, key=lambda p: abs(p[0] - sec / v["seconds"]))[1]
+            print(f"{v['published']}  {v['views']:5d}  " + "  ".join(f"{w(s_):5.0%}" for s_ in (15, 30, 60, 120)) + f"  {v['title'][:60]}")
         return
     if not a.all and not a.slug:
         ap.error("retention needs an episode slug or --all")

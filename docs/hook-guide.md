@@ -32,6 +32,26 @@ together with tools/hook_check.py. Never bend a fact to make a hook.
 8. Write five openings in this guide's patterns, score them with hookscore.py / hook_check.py, keep the best; record the
    choice and the 0:30 / 0:45 retention in the episode's retention.md once the video has 50+ views.
 
+## The bridge, 0:25-1:30 (added 2026-12-03 from our own retention)
+Our hooks mostly hold at 0:30 (62-90 % still watching); the loss comes between 0:30 and 1:00, when the hook hands
+over to the body. API reads on 3 Dec: Olympic 70 % -> 30 %, "40 Million" 55 % -> 20 %, Japan 62 % -> 50 %, while
+Mongolia (87 % -> 72 %) and the Mediterranean (90 % -> 71 %) kept a mystery open and went straight into a story.
+
+9. **Sentence one pays the title and cover.** The viewer clicked a promise ("the airport is sinking"); the first line
+   and the first picture show that very thing. A scene description without a person or stakes (moss, inches of
+   rain) is not a hook. (Ocean Reclaiming lost half its viewers by 0:15.)
+10. **After the question, no background block.** The line after the promise is the first story: a person, a date, a
+    consequence. History, geology and definitions come inside stories, never as a run of facts before 1:30.
+11. **A second open loop before 1:00** ("and that decision is why, in 2016, ... - but first"), and the hook's own
+    loop stays open until at least 2:30.
+12. **Pictures in the first 60 s change every 2-4 s** and each shows its sentence; no held wide map before 0:45.
+13. **The user picks the opening.** Before the narration is written, show the user 3-5 openings (first ~25 s each,
+    with the first picture named) and the hook_check scores; write the script from the one the user picks.
+14. **Measure every video.** `python tools/yt_analytics.py early` lists 15 s / 30 s / 1:00 / 2:00 retention for
+    every upload with 20+ views. Record the numbers in the episode's retention.md and compare with these rules.
+    First comparison due: Northern Idaho (8 Dec, scale-fact opening, written before this guide) against Eastern
+    Oregon (9 Dec, salad-bar attack opening, written with it).
+
 ## Example (Northern Idaho, written after the render; for comparison)
 Ours: "Northern Idaho is a quarter of the state, a block of mountains and forest bigger than Vermont and New Hampshire
 put together."

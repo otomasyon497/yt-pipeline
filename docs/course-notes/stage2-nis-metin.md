@@ -76,7 +76,7 @@ One text page was only a PDF attachment ("500+ niche list"). It was not download
 ## Stage 2 proposals for the user (nothing applied yet)
 1. **I&O focus:** one region frame (North America) for the next 10 videos, plus one fixed length (~17 min ±1). This adds to the stage 1 recognition package.
 2. **Map cover template test:** fixed place label in a box at bottom-left, a 2-3 word claim top, the same palette each time, and the first shot = the cover. Test it against the photo cover with Test & Compare.
-3. **Human rewrite step:** about 15 min per video where the user rewrites the cold open plus 2 paragraphs in their own words (Turkish is fine). The pipeline translates it and keeps their phrasing.
+3. **Human rewrite step** (**approved 2026-12-04**, now rule 13b in docs/hook-guide.md): about 15 min per video where the user rewrites the cold open plus 2 paragraphs in their own words (Turkish is fine). The pipeline translates it and keeps their phrasing.
 4. **Script checks** in yt-script / episode_check:
    - one or two two-option CTA questions;
    - a "but that's not all" bridge after each payoff;

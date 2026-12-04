@@ -47,6 +47,12 @@ Mongolia (87 % -> 72 %) and the Mediterranean (90 % -> 71 %) kept a mystery open
 12. **Pictures in the first 60 s change every 2-4 s** and each shows its sentence; no held wide map before 0:45.
 13. **The user picks the opening.** Before the narration is written, show the user 3-5 openings (first ~25 s each,
     with the first picture named) and the hook_check scores; write the script from the one the user picks.
+13b. **The user rewrites part of it (approved 2026-12-04, course stage 2).** After the draft is approved, the user
+    rewrites the cold open (first ~25 s) and 2 key paragraphs in their own words; Turkish is fine. Claude
+    translates it keeping the user's phrasing, ideas and order (fix only grammar and facts, say what was changed),
+    and puts it into script.json before the voice-over. About 15 min per video. Why: fully AI scripts get flagged
+    and the top channels hand-rewrite their drafts; this is the channel's human value. Applies to Ink & Orbit
+    (when resumed) and Day 100.
 14. **Measure every video.** `python tools/yt_analytics.py early` lists 15 s / 30 s / 1:00 / 2:00 retention for
     every upload with 20+ views. Record the numbers in the episode's retention.md and compare with these rules.
     First comparison due: Northern Idaho (8 Dec, scale-fact opening, written before this guide) against Eastern

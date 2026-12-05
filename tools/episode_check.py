@@ -20,7 +20,9 @@ from schema import load_script, words_of  # noqa: E402
 import timeline as tl  # noqa: E402
 
 SEC_PER_WORD = 0.425  # speaking time per word at the episode pace (pauses come from timeline.layout)
-HOLD_LIMIT = 6.5  # seconds without a new picture (stricter than prepare's 8 s note)
+# Stretches longer than this are printed as notes to review, not errors: pacing follows the story (a picture may stay
+# while the narration stays on it and something moves), per the course; the fixed 6.5-s limit was dropped 2026-12-05.
+HOLD_LIMIT = 6.5
 REPEAT_GAP = 60.0  # seconds before the same photo or map view may come back
 PHOTO_MAX_USES = 2  # times one photo may appear in an episode (3 until 2026-11-14: the user found repeats boring)
 VIEW_MAX_USES = 2  # times one map view may appear in an episode (4 until 2026-11-14)
@@ -106,8 +108,9 @@ def repeats(lay: dict) -> list[str]:
             run_start = s["steps"][-1] if s["steps"] else s["start"]
         if keys and i + 1 < len(shots) and _picture_keys(shots[i + 1]["src"])[:1] == keys[-1:]:
             pass  # the next shot continues this picture: judge the run where it ends
-        elif keys and end - run_start > HOLD_LIMIT + 1.5:
-            out.append(f"{s['id']}: the same picture for {end - run_start:.1f}s across shots (vary the view or cut away)")
+        elif keys and end - run_start > HOLD_LIMIT + 1.5:  # a note (see HOLD_LIMIT), marked for main() to split off
+            out.append(f"NOTE {s['id']}: the same picture for {end - run_start:.1f}s across shots (does the narration "
+                       f"stay on it and does something move?)")
         prev_last = keys[-1] if keys else None
         if s["src"].type == "stat" and end - s["start"] < STAT_MIN_SEC:
             out.append(f"{s['id']}: stat card on screen {end - s['start']:.1f}s (min {STAT_MIN_SEC}s to read it)")
@@ -209,8 +212,12 @@ def main():
             print("  legacy episode, not enforced: " + w)
     else:
         problems += wipes
-    problems += holds(script)
-    problems += repeats(lay)
+    notes = holds(script)
+    rep = repeats(lay)
+    notes += [r[5:] for r in rep if r.startswith("NOTE ")]
+    problems += [r for r in rep if not r.startswith("NOTE ")]
+    for n in notes:
+        print("  note (review, not an error): " + n)
     problems += compares(script)
     if not a.no_photos:
         problems += photos(script)

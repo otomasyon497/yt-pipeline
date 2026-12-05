@@ -16,9 +16,14 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   "here's where it gets interesting"; the humanizer pass removes them).
 - Set up, then pay off: name the number or the turn early, show it later.
 - Second-best point first, best point second.
-- A new picture at least every 8 s: a cut, a map step (place, route, highlight, compare), a question card or a new
-  shot type. prepare prints "holds ... without a cut, map step or question" for every longer stretch; fix them all
-  before the storyboard.
+- Pacing follows the story, not a clock (course stages 1 and 3; the user dropped the old fixed "a picture every
+  5-7 s" rule on 2026-12-05):
+  - every new place, number or idea gets its own picture, landing on its word;
+  - a picture may stay as long as the narration stays on it, while something on it moves (a map step, a push-in, a
+    label, a chart reveal); a long stretch of one motionless still is the failure case;
+  - cut faster where viewers would leave (the drop-prone segment types found in our retention data);
+  - match the cut rhythm of the main rivals, measured from their videos and noted in competitors.md.
+  prepare and episode_check print long stretches as notes to review, not as errors.
 
 ## Real pictures only (the user's decision, 2026-11-05)
 - No stock footage or images and no AI images in episodes: every shot shows the real place, thing, person or data.
@@ -47,8 +52,8 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   when the quote is spoken, a stat card for a number the chapter turns on.
 - Long quotes: start the clipping card a few words before the highlighted phrase (the marker sweeps about 2 s in).
 - Questions to the viewer: one or two quick cuts under the question card.
-- `holds` notes come from prepare; while writing, an estimate at about 0.4 s a word (150 words/min) keeps every
-  stretch under about 16 words.
+- `holds` notes come from prepare: for each one, check that the narration really stays on that picture and something
+  moves on it; otherwise add the picture for the new thing being named.
 
 ## Packaging
 - Title 35-50 characters: a question or stakes, plus a name or a number; yt-package scores the pairing.

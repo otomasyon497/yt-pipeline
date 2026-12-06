@@ -1134,3 +1134,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   (ses1-5 + extra/ses1b..ses5c, ids in voices.json), 910 credits spent, 130,090 left. Pace 143-176 w/min -> projected
   Texas length 20:07-16:28 (ses3 143 w/min is over 19:48 unless sped up). NEXT: user listens and picks; `eleven_design.py
   save sesN --name ...`; `eleven_voice.py sample texas-panhandle --voice <id>`; user OKs text; full read.
+- 2026-12-06: Narrator is MALE only (user). tools/eleven_design.py: 5 male descriptions, --model v2/v3/v4 (default
+  v4 = eleven_ttv_v4). v4 run -> build/voice-design/v4 (15 previews, 910 credits; 127,815 left). Paces 152-180 w/min,
+  Texas projection 16:09-18:59 (ses4b just under 16:12). Old v2 set (2 female) kept in build/voice-design but not offered.
+  NEXT: user picks; save sesN --model v4 --name ...; sample texas-panhandle with eleven_v4 (eleven_voice.py needs a model flag).

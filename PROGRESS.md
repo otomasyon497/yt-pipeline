@@ -1173,3 +1173,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   NEXT: gh run download 47695427403 -n texas-panhandle-storyboard to scratch, delete the artifact, review sheets,
   fix, full render, fetch_episode.ps1 texas-panhandle -Delete, frame_audit, then TELL THE USER (wants to watch the
   video before upload), upload private, schedule --publish-at 2026-12-13T23:00:00Z.
+- 2026-12-06 23:50 TR: storyboard 47695427403 failed at mc07p05s02: Landsat 1986-08-17 compare image (scene exists on Planetary
+  Computer, LT05 031035 0 % cloud -> network hiccup). maps._compare_images now retries 3x with a pause and puts the real error in
+  the message. Storyboard re-run.

@@ -8,6 +8,7 @@ import calendar
 import json
 import os
 import math
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -934,24 +935,29 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
     source = item.pop("source", "sentinel-2")
     for side, label in (("before", "labelBefore"), ("after", "labelAfter")):
         out = out_dir / f"{block_id}_cmp{n}_{side}.webp"
-        try:
-            if source == "modis":
-                r = gibs.backdrop("modis", bx, round(1.5 * WIDTH), out, True, None, when=item[side])
-                if r:
-                    r["dates"] = [item[side]]
-                    plan.credits.add(gibs.MODIS_CREDIT)
-            elif source == "landsat":  # 30 m, back to 1982: one day per side
-                r = landsat.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather)
-            else:
-                r = sentinel.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather, None)
-                if r:
-                    _note_mixed_days(r, f"{block_id} compare {side} ({item[side]})", plan)
-        except Exception as exc:
-            r = None
-            plan.warnings.append(f"compare {side} image failed ({exc})")
+        r, error = None, ""
+        for attempt in range(3):  # a network hiccup must not stop an hour-long render (Texas, 2026-12-06)
+            try:
+                if source == "modis":
+                    r = gibs.backdrop("modis", bx, round(1.5 * WIDTH), out, True, None, when=item[side])
+                    if r:
+                        r["dates"] = [item[side]]
+                        plan.credits.add(gibs.MODIS_CREDIT)
+                elif source == "landsat":  # 30 m, back to 1982: one day per side
+                    r = landsat.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather)
+                else:
+                    r = sentinel.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather, None)
+                    if r:
+                        _note_mixed_days(r, f"{block_id} compare {side} ({item[side]})", plan)
+                break  # None here means no usable day, not a network error: retrying will not help
+            except Exception as exc:
+                r, error = None, f"{type(exc).__name__}: {exc}"
+                print(f"  compare {side} {item[side]}: attempt {attempt + 1} failed ({error[:300]})")
+                time.sleep(20 * (attempt + 1))
         if r is None:
             # The narration is written to this picture ("1990. Now, 2026."): a silent drop leaves it talking over nothing.
-            raise RuntimeError(f"compare: no usable {source} image for {item[side]} in {block_id}; pick another date")
+            why = f" (download failed: {error[:300]})" if error else "; pick another date"
+            raise RuntimeError(f"compare: no usable {source} image for {item[side]} in {block_id}{why}")
         item[label] = item[label] or _month_label(r.pop("dates", []))
         item[side] = r
     return True

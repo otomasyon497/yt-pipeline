@@ -41,7 +41,7 @@ P8: In 1541, Francisco Vázquez de Coronado led an expedition across these plain
 P9: His men found grass, sky and almost nothing else. The expedition's chronicler, Pedro de Castañeda, wrote that men who went out hunting got lost for two or three days, and that the guide piled up stones and dried dung so the army could follow. [Castañeda, Winship tr. 1896 (PD); anthology excerpt open.maricopa.edu]
 [ON SCREEN: text card, short quote from the Winship translation (PD); Sentinel-2 flat plain, no features]
 
-P10: This is the Llano Estacado, one of the largest flat tablelands in North America, about thirty thousand square miles of it across Texas and New Mexico. [P4]
+P10: This is the Llano Estacado, one of the largest flat tablelands in North America, tens of thousands of square miles of it across Texas and New Mexico. [P4]
 [ON SCREEN: painted map, Llano Estacado red across the state line; area label]
 
 P11: On its eastern edge the land simply stops at a cliff called the Caprock, hundreds of feet high, and rivers have cut canyons into it, the largest of them Palo Duro. [P4, P9]
@@ -111,7 +111,7 @@ P23b: That same year, the legislature drew the twenty-six Panhandle counties on 
 P24: In 1879 the legislature had the land surveyed: three million and fifty thousand acres, the extra fifty thousand to pay the surveyors. When the deal was signed, Texas valued that land at about fifty cents an acre. Two years later the old capitol burned down anyway. [R6, C1]
 [ON SCREEN: map of the Capitol land reservation (Texas State Archives 07080, rights check) or our painted outline; stat "~50¢ AN ACRE" (R6)]
 
-P25: In 1882 the contract went to a builder from Illinois, who handed it, twelve days later, to a group of Chicago businessmen: the Farwell brothers, one of them a United States senator, and a congressman named Abner Taylor. [C2]
+P25: In 1882 the contract went to a builder from Illinois, who handed it, twelve days later, to a group of Chicago businessmen: the Farwell brothers, one of whom later became a United States senator, and Abner Taylor, who later sat in Congress. [Bioguide: C. B. Farwell US Rep 1881-83, Senator 1887-91; Abner Taylor US Rep 1889-93] [C2]
 [ON SCREEN: portrait John V. Farwell / Charles B. Farwell (PD); label "Capitol Syndicate, Chicago"]
 
 P26: The building was meant to be made of Texas stone. The local limestone turned out too soft for the outside, so the walls became red granite from the Texas Hill Country. [C4]
@@ -217,10 +217,10 @@ P46b: One of the people watching that cloud arrive was a young singer in the oil
 P47: In Dalhart, a newspaper editor named John McCarty started the Last Man Club. Its members promised to be the last to leave. [P16]
 [ON SCREEN: FSA photo of Dalhart street 1930s (PD, LoC); map pin Dalhart]
 
-P47b: Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left: drifted fences and houses standing alone on bare ground. [P16 region, LoC fsa2000001698]
+P47b: Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind. [P16 region, LoC fsa2000001698]
 [ON SCREEN: Lange "Dust Bowl, north of Dalhart" 1938 (PD), push-in]
 
-P48: Many kept that promise. About three in four farmers stayed. But about a quarter of the people in the region left. [P16, PBS]
+P48: Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left. [P16, PBS]
 [ON SCREEN: stat "1 IN 4 LEFT"; FSA photo of an abandoned farmhouse (PD)]
 
 P48b: Some of the land went back to grass for good. In the late 1930s and early 1940s the federal government bought damaged farmland and replanted it, and around Dalhart that ground is now the Rita Blanca National Grassland. [USFS Kiowa/Rita Blanca history; Land Utilization Program]
@@ -255,7 +255,7 @@ P54b: There were once about eighty-eight thousand wells in the High Plains water
 P55: That water is running down. Irrigated land on the Texas High Plains has shrunk by about forty percent from its peak, and in 2025 the water level in the High Plains district dropped again, by about eight inches on average. [P17, W1; 0.66 ft ≈ 8 in]
 [ON SCREEN: chart HPWD yearly average change; link card to our Ogallala video]
 
-P55b: Under the average farm in that district there are now about fifty feet of water-soaked sand left to pump from. We told the story of that aquifer in its own video on this channel. [W1]
+P55b: Across that district, the water-bearing layer is now only about fifty feet thick on average. We told the story of that aquifer in its own video on this channel. [W1]
 [ON SCREEN: cross-section card "51 FT LEFT (HPWD 2025)"; card linking the Ogallala video]
 
 P56: On those fields the Panhandle grows feed, and around them stand the feedlots. The High Plains fattens about nine in ten of the cattle fed in Texas. [P18]
@@ -264,7 +264,7 @@ P56: On those fields the Panhandle grows feed, and around them stand the feedlot
 P56b: On the first of January 2025 there were about two and a half million cattle on feed in the northern High Plains of Texas at once, many times more cattle than people. [P18, R1]
 [ON SCREEN: stat "2.48 MILLION ON FEED / ~438,000 PEOPLE"]
 
-P57: Northeast of Amarillo stands Pantex, the only place in America where nuclear weapons are put together and taken apart. And along the Caprock turn more than four thousand megawatts of wind turbines. [P19, E1]
+P57: Northeast of Amarillo stands Pantex, the only place in America where nuclear weapons are put together and taken apart. And across the Panhandle turn more than four thousand megawatts of wind turbines. [P19, E1]
 [ON SCREEN: Pantex aerial (government, PD); Sentinel-2 wind farm, turbine shadows]
 
 P57a: Pantex began in 1942 as an army plant that filled bombs and shells. It closed after the war and reopened in 1951 for the Atomic Energy Commission. [pantex.energy.gov history; DOE: ordnance plant 1942, closed 16 Aug 1945, reclaimed 1951]
@@ -290,10 +290,10 @@ P60b: In the little town of Canadian alone, more than fifty houses burned. [NPR 
 P61: It burned an area bigger than Rhode Island, and it touched only a handful of towns, because there were only a handful of towns to touch. [towns hit: Canadian, Fritch, Stinnett (news); 1,058,482 acres ≈ 1,654 sq mi > RI 1,545 sq mi total area]
 [ON SCREEN: Rhode Island outline over the burn scar at true size]
 
-P61b: Put the reasons together and the emptiness makes sense. On a flat, dry table, the people who lived well were people on horseback, and the army took their horses. Texas then paid for its capitol with the empty land, in one block of three million acres. The railroad let most of the old towns die, the dust storms sent a quarter of the people away, and the wealth under the ground could be reached by machines instead of crowds of workers. [recap: pays every hook teaser]
+P61b: Put the reasons together and the emptiness makes sense. On a flat, dry table, the people who lived well were people on horseback, and the army took their horses. Texas then paid for its capitol with the empty land, in one block of three million acres. The railroad let most of the old towns die, the dust years sent many of the newcomers away, and the wealth under the ground could be reached by machines instead of crowds of workers. [recap: pays every hook teaser]
 [ON SCREEN: six quick callbacks, one picture per reason, on the painted map]
 
-P62: Today six in ten of its people live in one city. Twenty-four of its twenty-six counties are shrinking. And the land around them is still worked the way the trade of 1882 set it up: in very big pieces, by very few hands. [R2, R3]
+P62: Today six in ten of its people live in and around one city. Twenty-four of its twenty-six counties have fewer people than in 2010. And the land around them is still worked the way the trade of 1882 set it up: in very big pieces, by very few hands. [R2, R3]
 [ON SCREEN: the 26-county map, Amarillo lit, the old XIT strip faintly red]
 
 P63: As the water drops, will the Panhandle keep emptying out, or will wind and cattle keep it going? Tell us which way you'd bet.

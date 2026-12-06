@@ -67,4 +67,4 @@ centre 1546 x 423 px. Profile picture: the same North America outline with one r
   playlists, then all playlists.
 - Upload defaults: visibility Private, old default tags (28 geopolitics terms) removed.
 - Not done yet: channel trailer (needs the voice), community posts (start with the relaunch), handle
-  "@ınkorbıt" has dotless-ı letters (hard to type) -> user decides on a new handle.
+  Handle: user changed it to @inkandorbitmaps on 2026-12-06 (was "@ınkorbıt", dotless ı, hard to type).

@@ -399,7 +399,8 @@ chapter(
       photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
       stat("captured about fourteen hundred", "~1,424", "Horses and mules captured, 28 Sept 1874; most were shot", THC)),
     P("P20",
-      sat(0, -101.70, 34.93, 0.4, "Palo Duro Canyon"),
+      # summer 2025 had clouds and their shadows in this wider view; 2024-06-13 is clear (checked on the PC 2026-12-07)
+      sat(0, -101.70, 34.93, 0.4, "Palo Duro Canyon", date="2024-06-01/2024-09-15"),
       m("came in to Fort", v(PLAINS, places=[FTSILL, PALODURO], arrows=TO_SILL))),
     P("P20b",
       photo(0, PH_QUANAH, "Quanah Parker, about 1890"),

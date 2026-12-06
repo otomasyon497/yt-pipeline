@@ -217,11 +217,11 @@ P46b: One of the people watching that cloud arrive was a young singer in the oil
 P47: In Dalhart, a newspaper editor named John McCarty started the Last Man Club. Its members promised to be the last to leave. [P16]
 [ON SCREEN: FSA photo of Dalhart street 1930s (PD, LoC); map pin Dalhart]
 
-P47b: Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind. [P16 region, LoC fsa2000001698]
-[ON SCREEN: Lange "Dust Bowl, north of Dalhart" 1938 (PD), push-in]
-
 P48: Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left. [P16, PBS]
 [ON SCREEN: stat "1 IN 4 LEFT"; FSA photo of an abandoned farmhouse (PD)]
+
+P47b: Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind. [P16 region, LoC fsa2000001698]
+[ON SCREEN: Lange "Dust Bowl, north of Dalhart" 1938 (PD), push-in]
 
 P48b: Some of the land went back to grass for good. In the late 1930s and early 1940s the federal government bought damaged farmland and replanted it, and around Dalhart that ground is now the Rita Blanca National Grassland. [USFS Kiowa/Rita Blanca history; Land Utilization Program]
 [ON SCREEN: USFS photo of Rita Blanca NG (PD); painted map, the grassland in green]

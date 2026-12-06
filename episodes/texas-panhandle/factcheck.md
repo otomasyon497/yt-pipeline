@@ -119,12 +119,12 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 113 | c06p05 | narration | One of the people watching that cloud arrive was a young singer in the oil town of Pampa, Woody Guthrie. | P46b: research.md Wikipedia song article: originally "Dusty Old Dust", 1935, Pampa, Gray County; title only, no lyrics | verified |
 | 114 | c06p05 | on screen | Woody Guthrie, 1943 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
 | 115 | c06p06 | on screen | Black clouds of dust over the Panhandle, 1936 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 116 | c06p07 | narration | Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind. | P47b: research.md P16 region, LoC fsa2000001698 | verified |
-| 117 | c06p07 | on screen | Dorothea Lange: north of Dalhart, June 1938 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 118 | c06p07 | on screen | 'This farm was abandoned in 1937', near Dalhart | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 119 | c06p08 | narration | Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left. | P48: research.md P16, PBS | attributed |
-| 120 | c06p08 | on screen | Abandoned farm near Dalhart, 1938 (Lange) | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
-| 121 | c06p08 | stat card | ~1 IN 4: People who left, across the Dust Bowl | PBS American Experience, 'The Dust Bowl'; P48: research.md P16, PBS | attributed |
+| 116 | c06p07 | narration | Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left. | P48: research.md P16, PBS | attributed |
+| 117 | c06p07 | on screen | Abandoned farm near Dalhart, 1938 (Lange) | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 118 | c06p07 | stat card | ~1 IN 4: People who left, across the Dust Bowl | PBS American Experience, 'The Dust Bowl'; P48: research.md P16, PBS | attributed |
+| 119 | c06p08 | narration | Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind. | P47b: research.md P16 region, LoC fsa2000001698 | verified |
+| 120 | c06p08 | on screen | Dorothea Lange: north of Dalhart, June 1938 | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
+| 121 | c06p08 | on screen | 'This farm was abandoned in 1937', near Dalhart | Caption of a Commons photo or a map label; place and date from the file description (visuals.md) or our own drawing | verified |
 | 122 | c06p09 | narration | In the late 1930s and early 1940s the federal government bought damaged farmland and replanted it, and around Dalhart that ground is now the Rita Blanca National Grassland. | P48b: research.md USFS Kiowa/Rita Blanca history; Land Utilization Program | verified |
 | 123 | c06p10 | narration | If you had been here in 1935, would you have joined the Last Man Club, or loaded the truck? | P49: framing / question, no factual claim | verified |
 | 124 | c06p11 | narration | The ones who stayed found something new to live on. | P50: framing / question, no factual claim | verified |

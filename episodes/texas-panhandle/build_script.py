@@ -531,12 +531,12 @@ chapter(
     P("P47",
       m(0, v(PHV, places=[DALHART])),
       photo("Its members promised to", PH_DUST_PH, "Black clouds of dust over the Panhandle, 1936")),
-    P("P47b",
-      photo(0, PH_LANGE1, "Dorothea Lange: north of Dalhart, June 1938"),
-      photo("and photographed what the", PH_LANGE2, "'This farm was abandoned in 1937', near Dalhart")),
     P("P48",
       photo(0, PH_LANGE3, "Abandoned farm near Dalhart, 1938 (Lange)"),
       stat("about a quarter of", "~1 IN 4", "People who left, across the Dust Bowl", PBS)),
+    P("P47b",
+      photo(0, PH_LANGE1, "Dorothea Lange: north of Dalhart, June 1938"),
+      photo("and photographed what the", PH_LANGE2, "'This farm was abandoned in 1937', near Dalhart")),
     P("P48b",
       photo(0, PH_RITA1, "Rita Blanca National Grassland, Dallam County"),
       m("and around Dalhart that", v(PHV, highlight=[DALLAM_C], places=[DALHART])),
@@ -725,7 +725,7 @@ prefit_views()
 TITLE = "Texas Traded This Land for One Building"
 script = {
     "title": TITLE,
-    "voice": "am_michael",  # placeholder: narration will be ElevenLabs (voice chosen with the user)
+    "voice": "eleven:UT7AugYlxWsVdrgk7TZr",  # Ink & Orbit Narrator (v4 design ses4), stored audio in voice/
     "voice_speed": 1.15,
     "music": "procedural",
     "map_style": "satellite",

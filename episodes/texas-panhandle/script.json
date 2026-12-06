@@ -1,6 +1,6 @@
 {
  "title": "Texas Traded This Land for One Building",
- "voice": "am_michael",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
  "voice_speed": 1.15,
  "music": "procedural",
  "map_style": "satellite",
@@ -3214,23 +3214,6 @@
      ]
     },
     {
-     "text": "Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind.",
-     "shots": [
-      {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Dust Bowl farm. Coldwater District, north of Dalhart, Texas.jpg",
-       "on_screen_text": "Dorothea Lange: north of Dalhart, June 1938"
-      },
-      {
-       "type": "photo",
-       "at": "and photographed what the",
-       "photo": "File:This farm was abandoned in 1937. Near Dalhart, Coldwater District, Texas, 8b32408.jpg",
-       "on_screen_text": "'This farm was abandoned in 1937', near Dalhart"
-      }
-     ]
-    },
-    {
      "text": "Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left.",
      "shots": [
       {
@@ -3247,6 +3230,23 @@
         "label": "People who left, across the Dust Bowl",
         "source": "PBS American Experience, 'The Dust Bowl'"
        }
+      }
+     ]
+    },
+    {
+     "text": "Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dust Bowl farm. Coldwater District, north of Dalhart, Texas.jpg",
+       "on_screen_text": "Dorothea Lange: north of Dalhart, June 1938"
+      },
+      {
+       "type": "photo",
+       "at": "and photographed what the",
+       "photo": "File:This farm was abandoned in 1937. Near Dalhart, Coldwater District, Texas, 8b32408.jpg",
+       "on_screen_text": "'This farm was abandoned in 1937', near Dalhart"
       }
      ]
     },

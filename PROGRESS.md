@@ -1197,3 +1197,15 @@ comment. Audio of the long render was never checked. No further work planned unl
   1.4x realtime; audit/upscale.json lets yt_upload accept the 4K file of the audited render). NEXT: storyboard review,
   full render, fetch_episode -Delete, frame_audit, logo corner mock (2 options for the user), mix check
   (sound_measure.json), upscale_4k, then TELL THE USER the video path (they watch before upload; nothing uploaded).
+
+## 2026-12-07 ~02:00 TR - channel check + Texas storyboard fixes
+- Channel check (user asked, Chrome + API): banner v3 uploaded via API (text centred, every dot whole on desktop and
+  phone, Texas dot), description "in under 20 minutes" (API), header "YouTube" sub_confirmation link removed and
+  Northern Maine set as channel trailer (Studio via Chrome; swap to Texas on 14 Dec). Watermark = new NA logo, whole
+  video, bottom right (relevant for the logo-corner choice). Contact email left empty.
+- Storyboard 47704091079 reviewed in full. Fixed: Palo Duro photo camera date stamp (new Shot.photo_crop, credit says
+  "cropped"); clouds in the wide Palo Duro sat (2024-06-13); Adobe Walls photo caption said "today" but it is from a
+  1908 magazine; Mobeetie highlight was Gray County -> Wheeler (geo/county_wheeler.geojson); same Lange farm photo
+  twice in 8 s -> Dust Bowl map; "CLOSE" chapter title -> "Why It Stays Empty"; nozzle photo captioned as a pivot.
+- Open: JA Ranch sat clouds (testing 2023/24/25 windows), second nozzle photo (c07p08s02) -> Castro County pivots sat
+  if clear. Then rebuild, commit, full render (run 47706398936 was cancelled to batch these fixes).

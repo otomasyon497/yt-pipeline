@@ -3,7 +3,7 @@
 Inputs (.cache/geo): cb_2023_us_county_5m.zip (Census cartographic boundary counties, public domain); ne/* (Natural Earth).
 Writes:
   panhandle.geojson      the 26 Panhandle counties as one region
-  county_<name>.geojson  single counties used on screen (Oldham, Hartley, Hutchinson, Hemphill, Gray, Dallam, Randall, Potter)
+  county_<name>.geojson  single counties used on screen (Oldham, Hartley, Hutchinson, Hemphill, Gray, Wheeler, Dallam, Randall, Potter)
   amarillo2.geojson      Potter + Randall (the Amarillo area: 60.5 % of the Panhandle's people, research R3)
   shrank.geojson         the 24 counties with fewer people in 2024 than in 2010 (research R2)
   xit10.geojson          the ten counties the XIT spread across (R7) - NOT the ranch outline; labelled as counties on screen
@@ -40,7 +40,7 @@ PANHANDLE = ["Dallam", "Sherman", "Hansford", "Ochiltree", "Lipscomb", "Hartley"
              "Collingsworth", "Parmer", "Castro", "Swisher", "Briscoe", "Hall", "Childress"]
 GREW = {"Randall", "Dallam"}  # the only two counties with more people in 2024 than in 2010 (R2)
 XIT = ["Dallam", "Hartley", "Oldham", "Deaf Smith", "Parmer", "Castro", "Bailey", "Lamb", "Cochran", "Hockley"]
-SINGLE = ["Oldham", "Hartley", "Hutchinson", "Hemphill", "Gray", "Dallam", "Randall", "Potter"]
+SINGLE = ["Oldham", "Hartley", "Hutchinson", "Hemphill", "Gray", "Wheeler", "Dallam", "Randall", "Potter"]
 FIRE_CENTRE = (-100.55, 35.85)  # approximate middle of the Smokehouse Creek burn (NASA EO image, 2 Mar 2024)
 
 

@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Wheeler County", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-100.540158, 35.619296], [-100.000392, 35.619115], [-100.000385, 35.182702], [-100.538978, 35.183144], [-100.540158, 35.619296]]]}}]}

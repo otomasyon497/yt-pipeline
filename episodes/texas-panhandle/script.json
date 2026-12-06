@@ -1087,7 +1087,7 @@
        "type": "photo",
        "at": "Inside were twenty-eight men",
        "photo": "File:Adobewalls battlefield.jpg",
-       "on_screen_text": "Adobe Walls battlefield today"
+       "on_screen_text": "The Adobe Walls battlefield, in a 1908 magazine"
       }
      ]
     },
@@ -2256,7 +2256,7 @@
            "lat": 34.85,
            "span": 0.4
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2024-06-01/2024-09-15"
          },
          {
           "at": 21,
@@ -2265,7 +2265,7 @@
            "lat": 34.85,
            "span": 0.248
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2024-06-01/2024-09-15"
          }
         ],
         "cut": true
@@ -2793,7 +2793,7 @@
            "span": 10.284
           },
           "highlight": [
-           "file:county_gray.geojson@alt"
+           "file:county_wheeler.geojson@alt"
           ],
           "places": [
            {
@@ -3289,10 +3289,38 @@
      "text": "Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:Dust Bowl farm, Coldwater District, north of Dalhart, Texas, 8b32396a.tif",
-       "on_screen_text": "Abandoned farm near Dalhart, 1938 (Lange)"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.55,
+           "lat": 36.78,
+           "span": 9.72
+          },
+          "places": [
+           {
+            "name": "Dalhart",
+            "lon": -102.52,
+            "lat": 36.06,
+            "kind": "city",
+            "label": "Dalhart"
+           }
+          ]
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -100.55,
+           "lat": 36.78,
+           "span": 8.262
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The heart of the Dust Bowl"
       },
       {
        "type": "stat",
@@ -3619,7 +3647,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Irrigation drop nozzle on center pivot sprinkler in Morton, Texas (25088071046).jpg",
-       "on_screen_text": "A center pivot on the High Plains"
+       "on_screen_text": "A center-pivot sprinkler nozzle, Morton, Texas"
       },
       {
        "type": "map",
@@ -3715,10 +3743,22 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "We told the story",
-       "photo": "File:Irrigation drop nozzle on center pivot sprinkler in Morton, Texas (25021127761).jpg",
-       "on_screen_text": "Center pivots on the High Plains"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.31,
+           "lat": 34.55,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Center pivots around Dimmitt, Castro County"
       }
      ]
     },
@@ -3998,7 +4038,7 @@
    ]
   },
   {
-   "title": "Close",
+   "title": "Why It Stays Empty",
    "mood": "calm",
    "paragraphs": [
     {

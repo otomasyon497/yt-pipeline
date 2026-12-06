@@ -276,7 +276,7 @@ P57b: The turbines came only after Texas built new power lines out to the Panhan
 P58: Oil, gas, irrigated grain, beef, weapons and wind are all real wealth, and nearly all of it runs on machines and small crews. The land pays without needing many people.
 [ON SCREEN: quick recap icons over the painted map; the population dots stay few]
 
-## Close (calm)
+## 7. Why It Stays Empty (calm)
 
 P59: On the twenty-sixth of February 2024, a fire started in Hutchinson County. Power lines were later found to have set it off. [F1]
 [ON SCREEN: map pin; NOAA GOES smoke loop or NASA image]

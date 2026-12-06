@@ -12,6 +12,7 @@ county_hartley.geojson     3,788 km2 =    1,462 sq mi       0 kB
 county_hutchinson.geojson     2,319 km2 =      896 sq mi       0 kB
 county_hemphill.geojson     2,364 km2 =      913 sq mi       0 kB
 county_gray.geojson        2,405 km2 =      928 sq mi       0 kB
+county_wheeler.geojson     2,371 km2 =      915 sq mi       0 kB
 county_dallam.geojson      3,899 km2 =    1,506 sq mi       0 kB
 county_randall.geojson     2,393 km2 =      924 sq mi       0 kB
 county_potter.geojson      2,388 km2 =      922 sq mi       0 kB

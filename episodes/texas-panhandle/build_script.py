@@ -383,7 +383,7 @@ chapter(
     P("P16",
       m(0, v(PHV, places=[ADOBE])),
       sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River"),
-      photo("Inside were twenty-eight men", PH_ADOBE_SITE, "Adobe Walls battlefield today")),
+      photo("Inside were twenty-eight men", PH_ADOBE_SITE, "The Adobe Walls battlefield, in a 1908 magazine")),
     P("P16b",
       photo(0, PH_ADOBE_ART, "The fight at Adobe Walls, in a Native drawing (c. 1884)")),
     P("P17",
@@ -471,7 +471,8 @@ chapter(
       stat("The last piece was", "1963", "The last XIT parcel is sold", "Wikipedia; NPS")),
     P("P33",
       m(0, v(PHV, places=[PALODURO])),
-      sat("in Palo Duro Canyon,", -101.40, 34.85, 0.4, "Palo Duro Canyon, JA Ranch country")),
+      sat("in Palo Duro Canyon,", -101.40, 34.85, 0.4, "Palo Duro Canyon, JA Ranch country",
+          date="2024-06-01/2024-09-15")),  # summer 2025 had clouds here; 2024-06-13 is clear (checked on the PC)
     P("P34",
       photo(0, PH_ROTUNDA, "The rotunda, Texas Capitol"),
       sat("A ranch of three", -102.90, 35.40, 0.5, "The old XIT range, Oldham County"),
@@ -504,7 +505,7 @@ chapter(
       m(0, v(PHV, places=[MOBEETIE], routes=RAIL1887)),
       sat("and the old town", -100.44, 35.53, 0.1, "Mobeetie")),
     P("P40b",
-      m(0, v(PHV, highlight=["file:county_gray.geojson@alt"], places=[MOBEETIE])),
+      m(0, v(PHV, highlight=["file:county_wheeler.geojson@alt"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
       stat("in 1879 it became", "1879", "Wheeler County, the first organized in the Panhandle; seat: Mobeetie", THC)),
     P("P41",
       photo(0, PH_AMA_1943, "Amarillo and the Santa Fe railroad, 1943"),
@@ -542,7 +543,8 @@ chapter(
       m(0, v(PHV, places=[DALHART])),
       photo("Its members promised to", PH_DUST_PH, "Black clouds of dust over the Panhandle, 1936")),
     P("P48",
-      photo(0, PH_LANGE3, "Abandoned farm near Dalhart, 1938 (Lange)"),
+      # was PH_LANGE3: the same Lange negative as PH_LANGE1 eight seconds later (a visible repeat)
+      m(0, v(DUST, places=[DALHART]), text="The heart of the Dust Bowl"),
       stat("about a quarter of", "~1 IN 4", "People who left, across the Dust Bowl", PBS)),
     P("P47b",
       photo(0, PH_LANGE1, "Dorothea Lange: north of Dalhart, June 1938"),
@@ -574,7 +576,7 @@ chapter(
     P("P53b",
       stat(0, "1929-1943", "The Amarillo plant made almost all of the world's helium", THC)),
     P("P54",
-      photo(0, PH_PIVOT2, "A center pivot on the High Plains"),
+      photo(0, PH_PIVOT2, "A center-pivot sprinkler nozzle, Morton, Texas"),  # the picture is the nozzle, not a pivot
       m("Farmers drilled into the", v(DALLAM_LS, date=W24, compare={"before": "1986-08-17", "after": "2024-08-17", "source": "landsat", "seconds": 2.6}), text="Dallam County: 1986 and 2024")),
     P("P54b",
       stat(0, "88,000 → 73,000", "Wells in the High Plains water district, then and now", "National Geographic; Texas Tribune")),
@@ -584,7 +586,8 @@ chapter(
       stat("by about eight inches", "−0.66 FT", "Average water-level change, 2025", HPWD)),
     P("P55b",
       stat(0, "51 FT", "Average saturated thickness left, 2025", HPWD),
-      photo("We told the story", PH_PIVOT, "Center pivots on the High Plains")),
+      # was PH_PIVOT, a second close-up of the same nozzle; real pivots instead (clear 2025 summer view, checked on the PC)
+      sat("We told the story", -102.31, 34.55, 0.2, "Center pivots around Dimmitt, Castro County")),
     P("P56",
       sat(0, -102.40, 34.82, 0.3, "Hereford and its fields"),
       photo("The High Plains fattens", PH_CATTLE, "Cattle near Canyon, Texas"),

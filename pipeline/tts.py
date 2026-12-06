@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+import voice_join
 from cache import cache_path, digest
 from config import TTS_SAMPLE_RATE, TTS_SPEED
 
@@ -71,29 +72,6 @@ def synth(text: str, voice: str, out_wav: Path, speed: float = TTS_SPEED) -> tup
     return info.frames / info.samplerate, meta["words"], meta["phonemes"]
 
 
-def clean_edges(audio: np.ndarray, rate: int, fade_ms: float = 8.0) -> np.ndarray:
-    """Stored narration edges: drop a stray burst after the closing silence (ElevenLabs sometimes appends the onset of
-    a next sound in the last few tens of ms), then a short fade in and out so paragraph joins never click. The cut
-    is only ever silence + the burst after it, so the word timings stay valid."""
-    x = audio.astype(np.float32) / 32768
-    w = int(rate * 0.02)
-    n = len(x) // w
-    if n > 20:
-        rms = np.sqrt(np.mean(x[: n * w].reshape(n, w) ** 2, axis=1))
-        quiet = rms < 0.003
-        tail = n - 1
-        while tail > n - 6 and not quiet[tail]:  # loud windows in the last 100 ms
-            tail -= 1
-        if tail < n - 1 and quiet[tail - 9: tail + 1].all():  # ...right after >= 200 ms of silence
-            x = x[: (tail + 1) * w]
-    f = min(int(rate * fade_ms / 1000), len(x) // 2)
-    if f:
-        ramp = np.linspace(0.0, 1.0, f, dtype=np.float32)
-        x[:f] *= ramp
-        x[-f:] *= ramp[::-1]
-    return np.clip(np.round(x * 32768), -32768, 32767).astype(np.int16)
-
-
 def prerecorded(slug: str, pid: str, text: str, out_wav: Path) -> tuple[float, list, str]:
     """Stored ElevenLabs paragraph `pid` (cXXpYY) -> `out_wav` (24 kHz mono). Same return shape as synth()."""
     import hashlib
@@ -111,7 +89,8 @@ def prerecorded(slug: str, pid: str, text: str, out_wav: Path) -> tuple[float, l
     audio, rate = sf.read(flac, dtype="int16")
     if rate != TTS_SAMPLE_RATE:
         raise RuntimeError(f"{flac.name}: {rate} Hz, expected {TTS_SAMPLE_RATE}")
-    audio = clean_edges(audio, rate)
+    audio, shift = voice_join.shape(audio, rate)  # joins sound like one continuous take (see voice_join.py)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(out_wav, audio, TTS_SAMPLE_RATE, subtype="PCM_16")
-    return len(audio) / TTS_SAMPLE_RATE, meta["words"], ""
+    dur = len(audio) / TTS_SAMPLE_RATE
+    return dur, voice_join.shift_words(meta["words"], shift, dur), ""

@@ -1162,3 +1162,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   real 17:35) and reads each chapter in ONE call, cut into paragraph clips in the pauses (--by chapter, default;
   tested on 3 short paragraphs: all cuts in silence). (2) Community posts: Claude publishes them via Chrome (no API
   for posts); skill community-post updated.
+- 2026-12-06: User: narration ONE PARAGRAPH PER CALL (chapter-per-call removed), joins must sound like one take.
+  tools/eleven_voice.py: request stitching (previous_request_ids from the "request-id" header, <2 h), seams
+  (joins vs the voice's own sentence breaks), listen. pipeline/voice_join.py shapes every paragraph at render
+  (joins 0.64-0.84 s instead of 0.38-1.30, level matched, end bursts cut). Texas: 5 joins beyond the sentence-break
+  95th pct (2:50, 3:19, 6:58, 10:53, 16:17 in build/eleven/texas-panhandle/texas-panhandle_full_listen.mp3, 17:19).
+  Channel pace 167 w/min. Render runs with photo_errors collected in one pass.

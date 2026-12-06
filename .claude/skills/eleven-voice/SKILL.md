@@ -29,27 +29,30 @@ Credits are money: every step below exists so the full read happens **once**.
 2. **Cost**: `python tools/eleven_voice.py cost <slug>` -> characters for the full read and for the hook sample.
 3. **Hard names**: add respellings to `episodes/<slug>/pronunciations.json` (`"eleven": "..."`) before any read.
 4. **No paid sample** (user, 2026-12-06): the length is projected from the channel pace in `docs/voice-pace.json`
-   (real words/second of the last full read; Texas: 165 words/min, projection 17:34 vs real 17:35). If the
-   projection is outside 16:12-19:48, fix the TEXT before any credit is spent. `sample` is only for a new voice/model.
-5. **Full read**: `python tools/eleven_voice.py full <slug> --yes` (run in the background). Default `--by chapter`:
-   the paragraphs of a chapter are read in ONE call, so the emotion runs through the whole chapter, then cut into
-   per-paragraph clips in the pauses (tested 2026-12-06: every cut in silence). After a complete read the
-   channel pace is updated automatically.
-6. **Seam check** (no credits): loudness per paragraph within ~2 dB, no burst after the closing silence, no
-   paragraph starting at full level. `pipeline/tts.py: clean_edges()` trims end bursts and fades 8 ms at render;
-   re-read a paragraph only if it is audibly wrong.
-7. **Listening file** for the user: join the paragraphs with PARA_PAUSE / CHAPTER_PAUSE through `clean_edges`
-   into `build/eleven/<slug>/<slug>_full_listen.mp3` and give the full Windows path.
+   (real pace of the last full read as played after shaping; Texas: 167 words/min, projection 17:20 vs real 17:19).
+   If the projection is outside 16:12-19:48, fix the TEXT before any credit is spent. `sample` = new voice/model only.
+5. **Full read, one paragraph per call** (user, 2026-12-06: NOT whole chapters in one call):
+   `python tools/eleven_voice.py full <slug> --yes` in the background (venv python). Each call is stitched to the
+   previous paragraphs' requests (previous_request_ids, <2 h, eleven_v4) and gets the next text, so it runs on
+   like one take. Read the whole episode in one sitting so the stitching chain is unbroken.
+6. **Joins must not be heard** (user: "like one take"): the render plays every paragraph through
+   `pipeline/voice_join.py: shape()` (lead-in 0.02-0.06 s, closing silence 0.24-0.40 s -> joins 0.64-0.84 s, a bit
+   longer than a full stop; level matched; end bursts cut; 8 ms edge fades). Then
+   `python tools/eleven_voice.py seams <slug>`: joins are measured against the voice's own sentence breaks inside
+   paragraphs; only steps beyond their 95th percentile are flagged, with the minute in the listening file.
+   Listen to every flagged join; re-read a paragraph (step 8) only if the join is audible.
+7. **Listening file**: `python tools/eleven_voice.py listen <slug>` -> `build/eleven/<slug>/<slug>_full_listen.mp3`
+   (exactly what the render plays); give the user the full Windows path and the flagged minutes.
 8. **Fix one paragraph**: `python tools/eleven_voice.py full <slug> --yes --only c05p04` (150-300 credits; read
    alone with the neighbouring text as context).
    A text change after voicing makes that paragraph "stale"; the render stops until it is re-read.
 9. Script must say `"voice": "eleven:UT7AugYlxWsVdrgk7TZr"`; commit `episodes/<slug>/voice/` (FLAC + JSON) and push
    before the render, because the runner never calls ElevenLabs.
 
-## Why chapters, cut into paragraphs
-One request could hold the whole script, but a fix would then cost the full read again and very long reads
-drift in tone. A chapter per call keeps the performance continuous; per-paragraph clips keep fixes cheap and
-the pictures timed to the words.
+## Why one paragraph per call
+The user's choice. Fixes stay cheap (one paragraph), pictures stay timed to the words, and request stitching +
+voice_join shaping make the joins behave like the voice's own sentence breaks (Texas: level step median 1.7 dB
+vs 1.3 inside paragraphs; pitch reset 36 % vs 31 %).
 
 ## Voice Design (only when the user asks for a new voice)
 `python tools/eleven_design.py make --model v4` -> `build/voice-design/v4/` (5 male descriptions x 3 previews,

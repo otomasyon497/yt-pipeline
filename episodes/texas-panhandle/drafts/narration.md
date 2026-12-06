@@ -82,7 +82,7 @@ P17: The hunters held out. One of them, Billy Dixon, is said to have knocked a w
 P18: The army answered with a campaign that became known as the Red River War. In September, Colonel Ranald Mackenzie's cavalry found the camps hidden deep in Palo Duro Canyon. [P6]
 [ON SCREEN: painted map, army columns converge on Palo Duro (arrows); Mackenzie portrait (PD)]
 
-P18b: Before dawn on the twenty-eighth, the soldiers led their horses down a narrow path into the canyon, single file, and by the time the camps woke up the cavalry was already among the lodges. [CHECK: TSHA "Palo Duro Canyon, Battle of"]
+P18b: At dawn on the twenty-eighth, the soldiers led their horses single file down a narrow path on the canyon wall, and the first troops reached the floor before the camps could flee. [THC marker "The Battle of Palo Duro Canyon" (silent dawn descent, south rim); Wikipedia (single file)]
 [ON SCREEN: Palo Duro Canyon wall photo; a dotted line descends the canyon side on the painted view]
 
 P19: Very few people died in that fight. Instead, the soldiers captured about fourteen hundred horses and mules, burned the lodges and the winter food, and then shot most of the horses. [P6]

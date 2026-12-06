@@ -1138,3 +1138,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   v4 = eleven_ttv_v4). v4 run -> build/voice-design/v4 (15 previews, 910 credits; 127,815 left). Paces 152-180 w/min,
   Texas projection 16:09-18:59 (ses4b just under 16:12). Old v2 set (2 female) kept in build/voice-design but not offered.
   NEXT: user picks; save sesN --model v4 --name ...; sample texas-panhandle with eleven_v4 (eleven_voice.py needs a model flag).
+- 2026-12-06: Credit check: the "spent 910" print was early; the balance settles later. Each design run really costs
+  5 x 455 = 2,275 credits (one text charge per description); both runs = 4,550 used, 126,450 left. Nothing else used the
+  account. User leans to v4 ses4.

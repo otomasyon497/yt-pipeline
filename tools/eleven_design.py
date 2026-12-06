@@ -85,7 +85,7 @@ def cmd_make(a) -> None:
             print(f"  {path.relative_to(OUT)}  {p.get('duration_secs', 0):.1f} s")
         meta_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
     after = balance()
-    print(f"credits left: {after:,}  (spent {before - after:,})")
+    print(f"credits left: {after:,}  (spent {before - after:,} so far; the balance settles later at ~1 x text length per description)")
 
 
 def cmd_save(a) -> None:

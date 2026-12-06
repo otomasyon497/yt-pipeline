@@ -1,0 +1,24 @@
+C:\projeler\yt-pipeline\episodes\texas-panhandle\geo\make_regions.py:48: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  return transform(alb, g).area / 1e6
+C:\projeler\yt-pipeline\episodes\texas-panhandle\geo\make_regions.py:85: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  return transform(a2, transform(a1, g))
+C:\projeler\yt-pipeline\episodes\texas-panhandle\geo\make_regions.py:95: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  d1, r1 = transform(aea, moved(de, c.x, c.y)), transform(aea, moved(ri, c.x, c.y))
+C:\projeler\yt-pipeline\episodes\texas-panhandle\geo\make_regions.py:99: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  write("dri_on_ph.geojson", "Delaware + Rhode Island (same scale)", transform(inv, pair), NE, 0.003)
+panhandle.geojson         67,097 km2 =   25,906 sq mi       0 kB
+county_oldham.geojson      3,904 km2 =    1,507 sq mi       0 kB
+county_hartley.geojson     3,788 km2 =    1,462 sq mi       0 kB
+county_hutchinson.geojson     2,319 km2 =      896 sq mi       0 kB
+county_hemphill.geojson     2,364 km2 =      913 sq mi       0 kB
+county_gray.geojson        2,405 km2 =      928 sq mi       0 kB
+county_dallam.geojson      3,899 km2 =    1,506 sq mi       0 kB
+county_randall.geojson     2,393 km2 =      924 sq mi       0 kB
+county_potter.geojson      2,388 km2 =      922 sq mi       0 kB
+amarillo2.geojson          4,773 km2 =    1,843 sq mi       0 kB
+shrank.geojson            60,670 km2 =   23,425 sq mi       1 kB
+xit10.geojson             29,221 km2 =   11,282 sq mi       1 kB
+wv_on_ph.geojson          62,750 km2 =   24,228 sq mi      12 kB
+dri_on_ph.geojson          7,994 km2 =    3,087 sq mi       9 kB
+ri_on_fire.geojson         2,825 km2 =    1,091 sq mi       6 kB
+Natural Earth land areas: WV 24,222, DE 1,997, RI 1,094 sq mi; 3,000,000 acres = 4,688 sq mi; Smokehouse Creek 1,058,482 acres = 1,654 sq mi

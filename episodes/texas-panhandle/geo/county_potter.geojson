@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Potter County", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-102.162752, 35.620035], [-101.6228, 35.620196], [-101.622941, 35.183117], [-102.167471, 35.183233], [-102.162752, 35.620035]]]}}]}

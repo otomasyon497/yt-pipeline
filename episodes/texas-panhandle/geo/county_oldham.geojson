@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Oldham County", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-103.042377, 35.183149], [-103.041554, 35.622487], [-102.162809, 35.627515], [-102.167471, 35.183233], [-103.042377, 35.183149]]]}}]}

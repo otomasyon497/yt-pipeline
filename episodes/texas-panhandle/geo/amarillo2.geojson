@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Potter and Randall counties", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-102.168839, 34.747417], [-102.162752, 35.620035], [-101.6228, 35.620196], [-101.622941, 35.183117], [-101.629257, 34.747649], [-102.168839, 34.747417]]]}}]}

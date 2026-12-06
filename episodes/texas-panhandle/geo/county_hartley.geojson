@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Hartley County", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-103.041554, 35.622487], [-103.040824, 36.055231], [-102.163015, 36.055249], [-102.162809, 35.627515], [-103.041554, 35.622487]]]}}]}

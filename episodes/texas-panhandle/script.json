@@ -1,0 +1,4298 @@
+{
+ "title": "Texas Traded This Land for One Building",
+ "voice": "am_michael",
+ "voice_speed": 1.15,
+ "music": "procedural",
+ "map_style": "satellite",
+ "look": "none",
+ "photo_upscale": true,
+ "sources": [
+  "episodes/texas-panhandle/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2024-2025",
+  "Landsat imagery courtesy of the US Geological Survey",
+  "Counties and population: US Census Bureau; states: Natural Earth (geo/make_regions.py)",
+  "XIT on maps: the ten counties it spread across, not the ranch outline",
+  "Routes (Coronado 1541, army columns 1874, railroad 1887-88) drawn through main points (approximate)"
+ ],
+ "thumbnail": {
+  "text": "TRADED FOR ONE BUILDING"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "In 1882, Texas wanted the grandest capitol building in America, but it had almost no cash to pay for it.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Texas State Capitol - Austin, Texas - DSC08268.jpg",
+       "on_screen_text": "The Texas Capitol, Austin"
+      },
+      {
+       "type": "photo",
+       "at": "but it had almost",
+       "photo": "File:INTERIOR OF DOME - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-20.tif",
+       "on_screen_text": "Inside the dome"
+      }
+     ]
+    },
+    {
+     "text": "So it paid with land: three million acres at the top of the state, bigger than Delaware and Rhode Island together.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -99.872,
+           "lat": 32.867,
+           "span": 22.514
+          },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -102.6,
+             35.0
+            ],
+            "to": [
+             -97.74,
+             30.27
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "Land for a building"
+           }
+          ],
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "three million acres",
+       "stat": {
+        "value": "3,000,000 ACRES",
+        "label": "Land Texas paid for its capitol",
+        "source": "Texas Legislative Reference Library"
+       }
+      },
+      {
+       "type": "map",
+       "at": "bigger than Delaware and",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 35.27,
+           "span": 7.8
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt",
+           "file:dri_on_ph.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Delaware and Rhode Island at the same scale"
+      }
+     ]
+    },
+    {
+     "text": "It still stands, nearly fifteen feet taller than the US Capitol.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:ROTUNDA - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-8.tif",
+       "on_screen_text": "The rotunda"
+      },
+      {
+       "type": "chart",
+       "at": "nearly fifteen feet taller",
+       "chart": {
+        "type": "bar",
+        "title": "Height to the top of the statue",
+        "unit": "ft",
+        "data": [
+         [
+          "Texas Capitol",
+          302.64
+         ],
+         [
+          "US Capitol",
+          288
+         ]
+        ],
+        "source": "Texas State Preservation Board",
+        "highlight": 0
+       }
+      }
+     ]
+    },
+    {
+     "text": "The land became the Texas Panhandle, and almost nobody lives there today.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.424
+          },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and almost nobody lives",
+       "photo": "File:Llano Estacado Caprock at Sunrise.jpg",
+       "on_screen_text": "The Llano Estacado"
+      }
+     ]
+    },
+    {
+     "text": "So why is this corner of Texas so empty? And what did one building in Austin have to do with it?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.1,
+           "lat": 35.45,
+           "span": 0.6
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Oldham County, the Texas Panhandle"
+      },
+      {
+       "type": "photo",
+       "at": "And what did one",
+       "photo": "File:Texas State Capitol dome (144940783).jpg",
+       "on_screen_text": "The dome"
+      }
+     ]
+    },
+    {
+     "text": "The Panhandle is bigger than West Virginia. Since 2010, nearly every one of its counties has lost people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.243,
+           "lat": 35.47,
+           "span": 12.266
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt",
+           "file:wv_on_ph.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "West Virginia at the same scale"
+      },
+      {
+       "type": "stat",
+       "at": "Since 2010, nearly every",
+       "stat": {
+        "value": "24 OF 26",
+        "label": "Panhandle counties with fewer people in 2024 than in 2010",
+        "source": "US Census Bureau (2010 census, 2024 estimates); own sums"
+       }
+      }
+     ]
+    },
+    {
+     "text": "This is a land where an army shot more than a thousand horses in one canyon. Where one Sunday afternoon the sky went black. And where, in 2024, a single fire burned more than a million acres.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Palo Duro canyon 5 14 2025.jpg",
+       "on_screen_text": "Palo Duro Canyon"
+      },
+      {
+       "type": "photo",
+       "at": "Where one Sunday afternoon",
+       "photo": "File:Dust storm in Spearman,Texas, Wea01422.jpg",
+       "on_screen_text": "Spearman, Texas, 14 April 1935"
+      },
+      {
+       "type": "photo",
+       "at": "And where, in 2024,",
+       "photo": "File:Texas burnscar tmo 20240302 smokehouse creek fire.jpg",
+       "on_screen_text": "The Panhandle from orbit, 2 March 2024"
+      }
+     ]
+    },
+    {
+     "text": "On Ink & Orbit today, we follow the land, all the way back to that building.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.072,
+           "lat": 33.018,
+           "span": 21.603
+          },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -102.6,
+             35.0
+            ],
+            "to": [
+             -97.74,
+             30.27
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "Land for a building"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The first reason is the one a Spanish army found almost five hundred years ago, when it got lost here.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Frederic Remington - Coronado's March.jpg",
+       "on_screen_text": "Coronado's march, painted by Frederic Remington"
+      },
+      {
+       "type": "map",
+       "at": "almost five hundred years",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.5,
+           "lat": 36.0,
+           "span": 16.0
+          },
+          "places": [
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.68,
+             35.57
+            ],
+            "via": [
+             [
+              -103.6,
+              35.0
+             ],
+             [
+              -102.2,
+              34.6
+             ],
+             [
+              -100.8,
+              35.4
+             ]
+            ],
+            "to": [
+             -98.2,
+             38.3
+            ],
+            "mode": "line",
+            "label": "Coronado, 1541 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Table With No Water on It",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "In 1541, Francisco Vázquez de Coronado led an expedition across these plains, looking for a rich city called Quivira.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -99.7,
+           "lat": 36.32,
+           "span": 17.28
+          },
+          "places": [
+           {
+            "name": "Quivira",
+            "lon": -98.2,
+            "lat": 38.3,
+            "kind": "label",
+            "label": "QUIVIRA"
+           },
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.68,
+             35.57
+            ],
+            "via": [
+             [
+              -103.6,
+              35.0
+             ],
+             [
+              -102.2,
+              34.6
+             ],
+             [
+              -100.8,
+              35.4
+             ]
+            ],
+            "to": [
+             -98.2,
+             38.3
+            ],
+            "mode": "line",
+            "label": "Coronado, 1541 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "looking for a rich",
+       "photo": "File:Frederic Remington - Coronado sets out to the north.jpg",
+       "on_screen_text": "Coronado sets out to the north (Remington)"
+      }
+     ]
+    },
+    {
+     "text": "His men found grass, sky and almost nothing else. The expedition's chronicler, Pedro de Castañeda, wrote that men who went out hunting got lost for two or three days, and that the guide piled up stones and dried dung so the army could follow.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.55,
+           "lat": 35.05,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Llano Estacado"
+      },
+      {
+       "type": "photo",
+       "at": "The expedition's chronicler, Pedro",
+       "photo": "File:Llano Estacado 1900.jpg",
+       "on_screen_text": "The Llano Estacado about 1900"
+      },
+      {
+       "type": "map",
+       "at": "and that the guide",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.3,
+           "lat": 34.75,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -102.3,
+           "lat": 34.75,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The plains west of Hereford"
+      }
+     ]
+    },
+    {
+     "text": "This is the Llano Estacado, one of the largest flat tablelands in North America, tens of thousands of square miles of it across Texas and New Mexico.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.088,
+           "lat": 30.597,
+           "span": 36.115
+          },
+          "places": [
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           }
+          ],
+          "highlight": [
+           "Texas@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "one of the largest",
+       "photo": "File:Llano Estacado Caprock at Sunrise.jpg",
+       "on_screen_text": "The Caprock edge of the Llano Estacado"
+      },
+      {
+       "type": "map",
+       "at": "tens of thousands of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.55,
+           "lat": 35.18,
+           "span": 9.72
+          },
+          "places": [
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "On its eastern edge the land simply stops at a cliff called the Caprock, hundreds of feet high, and rivers have cut canyons into it, the largest of them Palo Duro.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.06,
+           "lat": 34.43,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Caprock near Quitaque"
+      },
+      {
+       "type": "photo",
+       "at": "hundreds of feet high,",
+       "photo": "File:Public Lands Institute - Palo Duro Canyon State Park - 008.tif",
+       "on_screen_text": "The Caprock escarpment"
+      },
+      {
+       "type": "map",
+       "at": "the largest of them",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.66,
+           "lat": 34.97,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Palo Duro Canyon"
+      }
+     ]
+    },
+    {
+     "text": "The deep canyon is often called the second-largest in the United States: about a hundred and twenty miles long and up to eight hundred feet deep, cut into a land that looks perfectly flat until you reach the edge.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Palo Duro Canyon from CCC Overlook 2024.jpg",
+       "on_screen_text": "Palo Duro Canyon from the CCC overlook"
+      },
+      {
+       "type": "stat",
+       "at": "about a hundred and",
+       "stat": {
+        "value": "~120 MILES",
+        "label": "Length of Palo Duro Canyon; up to ~800 ft deep",
+        "source": "Texas Parks and Wildlife"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "cut into a land",
+       "photo": "File:Palo Duro Canyon 2.jpg",
+       "on_screen_text": "The rim of Palo Duro Canyon"
+      }
+     ]
+    },
+    {
+     "text": "Up on top there were almost no trees for lumber and almost no rivers. Amarillo gets about twenty inches of rain in a year. Much of it falls in a few storms and fills shallow lakes called playas, which dry out again after the storm passes.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.95,
+           "lat": 34.65,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Open plains south of Canyon"
+      },
+      {
+       "type": "stat",
+       "at": "Amarillo gets about twenty",
+       "stat": {
+        "value": "~20 IN",
+        "label": "Rain and snow a year, Amarillo (normal)",
+        "source": "National Weather Service Amarillo"
+       }
+      },
+      {
+       "type": "map",
+       "at": "fills shallow lakes called",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.12,
+           "lat": 34.92,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Playas among the fields"
+      },
+      {
+       "type": "photo",
+       "at": "which dry out again",
+       "photo": "File:Drought conditions have hurt the playa lakes area in Anson, Texas. (24992372152).jpg",
+       "on_screen_text": "A playa lake in dry years (Texas)"
+      }
+     ]
+    },
+    {
+     "text": "Even the Panhandle's borders were drawn far away. Its straight northern edge follows the parallel thirty-six degrees thirty minutes north, the old line of the Missouri Compromise, fixed for Texas in 1850 in an argument in Washington about slavery.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 9.672
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt"
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.0,
+             36.5
+            ],
+            "to": [
+             -100.0,
+             36.5
+            ],
+            "mode": "line",
+            "label": "36°30' N",
+            "color": "red",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "the old line of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -90.042,
+           "lat": 36.623,
+           "span": 34.889
+          },
+          "routes": [
+           {
+            "from": [
+             -89.53,
+             36.5
+            ],
+            "to": [
+             -103.0,
+             36.5
+            ],
+            "mode": "line",
+            "label": "36°30' N",
+            "color": "red",
+            "seconds": 2.5
+           }
+          ],
+          "places": [
+           {
+            "name": "Washington",
+            "lon": -77.04,
+            "lat": 38.9,
+            "kind": "capital",
+            "label": "Washington"
+           }
+          ],
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Nearly three centuries after Coronado, in 1820, an American expedition under Stephen Long crossed the southern plains, and the map that came out of it marked them as a Great Desert.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Great American Desert, mapped by Stephen H. Long.jpg",
+       "on_screen_text": "Stephen Long's map, 1823: 'Great Desert'"
+      }
+     ]
+    },
+    {
+     "text": "For a farmer with a mule and a plow, this was a hard place to stay. But the people who already lived here didn't need towns or rivers. They had horses.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.8,
+           "lat": 35.3,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -102.8,
+           "lat": 35.3,
+           "span": 0.186
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Range near the New Mexico line"
+      },
+      {
+       "type": "map",
+       "at": "But the people who",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.3,
+           "lat": 35.68,
+           "span": 18.56
+          },
+          "places": [
+           {
+            "name": "Comancheria",
+            "lon": -100.8,
+            "lat": 34.3,
+            "kind": "label",
+            "label": "COMANCHE COUNTRY"
+           }
+          ]
+         },
+         {
+          "at": 23,
+          "view": {
+           "lon": -101.3,
+           "lat": 35.68,
+           "span": 15.776
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Land Was Emptied by Force",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "For more than a century, the Southern Plains belonged to the Comanche, together with the Kiowa and their allies. On horseback they followed the bison herds across exactly this country.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.02,
+           "lat": 35.36,
+           "span": 19.84
+          },
+          "places": [
+           {
+            "name": "Comancheria",
+            "lon": -100.8,
+            "lat": 34.3,
+            "kind": "label",
+            "label": "COMANCHE COUNTRY"
+           },
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -100.02,
+           "lat": 35.36,
+           "span": 16.864
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "On horseback they followed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.3,
+           "lat": 35.75,
+           "span": 0.6
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Canadian River valley"
+      }
+     ]
+    },
+    {
+     "text": "In the early 1870s, hide hunters arrived with long-range rifles, and the herds began to disappear.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:\"Rath & Wright's buffalo hide yard in 1878, showing 40,000 buffalo hides, Dodge City, Kansas.\" - NARA - 520093.jpg",
+       "on_screen_text": "40,000 buffalo hides at Dodge City, Kansas, 1878"
+      }
+     ]
+    },
+    {
+     "text": "On the morning of the twenty-seventh of June 1874, several hundred Comanche, Kiowa and Cheyenne warriors attacked the hunters' trading post at Adobe Walls, on the Canadian River. Inside were twenty-eight men and one woman.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 8.736
+          },
+          "places": [
+           {
+            "name": "Adobe Walls",
+            "lon": -101.45,
+            "lat": 35.89,
+            "kind": "site",
+            "label": "Adobe Walls",
+            "icon": "conflict"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "several hundred Comanche, Kiowa",
+       "photo": "File:Battle at Adobe Walls MET page2.jpg",
+       "on_screen_text": "The fight at Adobe Walls, in a Native drawing (c. 1884)"
+      },
+      {
+       "type": "map",
+       "at": "at Adobe Walls, on",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.45,
+           "lat": 35.89,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Adobe Walls site, Canadian River"
+      },
+      {
+       "type": "photo",
+       "at": "Inside were twenty-eight men",
+       "photo": "File:Adobewalls battlefield.jpg",
+       "on_screen_text": "Adobe Walls battlefield today"
+      }
+     ]
+    },
+    {
+     "text": "They had been promised protection. A young Comanche medicine man named Isa-tai had told them that the hunters' bullets could not hurt them.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:White Eagle, Also Known as Isa-tai, Comanche Medicine Man and Chief (3966029309).jpg",
+       "on_screen_text": "Isa-tai, Comanche medicine man"
+      }
+     ]
+    },
+    {
+     "text": "The hunters held out. One of them, Billy Dixon, is said to have knocked a warrior off his horse at almost a mile.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.44,
+           "lat": 35.88,
+           "span": 0.25
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The plain around Adobe Walls"
+      },
+      {
+       "type": "stat",
+       "at": "knocked a warrior off",
+       "stat": {
+        "value": "~1,500 YD",
+        "label": "Billy Dixon's famous shot (as told; disputed)",
+        "source": "Plains Humanities (Encyclopedia of the Great Plains)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The army answered with a campaign that became known as the Red River War. In September, Colonel Ranald Mackenzie's cavalry found the camps hidden deep in Palo Duro Canyon.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.98,
+           "lat": 36.64,
+           "span": 17.92
+          },
+          "places": [
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon"
+           },
+           {
+            "name": "Fort Sill",
+            "lon": -98.4,
+            "lat": 34.67,
+            "kind": "site",
+            "label": "Fort Sill",
+            "icon": "military"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -98.4,
+             34.67
+            ],
+            "to": [
+             -101.66,
+             34.96
+            ],
+            "color": "blue",
+            "bend": 0.15
+           },
+           {
+            "from": [
+             -104.2,
+             35.2
+            ],
+            "to": [
+             -101.66,
+             34.96
+            ],
+            "color": "blue",
+            "bend": -0.1
+           },
+           {
+            "from": [
+             -99.6,
+             37.5
+            ],
+            "to": [
+             -101.66,
+             34.96
+            ],
+            "color": "blue",
+            "bend": 0.12
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Colonel Ranald Mackenzie's cavalry",
+       "photo": "File:Gen. Ranald S. Mackenzie - NARA - 529117.jpg",
+       "on_screen_text": "Ranald S. Mackenzie"
+      },
+      {
+       "type": "map",
+       "at": "hidden deep in Palo",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.68,
+           "lat": 34.95,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Palo Duro Canyon"
+      }
+     ]
+    },
+    {
+     "text": "At dawn on the twenty-eighth, the soldiers led their horses single file down a narrow path on the canyon wall, and the first troops reached the floor before the camps could flee.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Public Lands Institute - Palo Duro Canyon State Park - 013.tif",
+       "on_screen_text": "The walls of Palo Duro Canyon"
+      }
+     ]
+    },
+    {
+     "text": "Very few people died in that fight. Instead, the soldiers captured about fourteen hundred horses and mules, burned the lodges and the winter food, and then shot most of the horses.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Palo Duro canyon 5 14 2025.jpg",
+       "on_screen_text": "Palo Duro Canyon"
+      },
+      {
+       "type": "stat",
+       "at": "captured about fourteen hundred",
+       "stat": {
+        "value": "~1,424",
+        "label": "Horses and mules captured, 28 Sept 1874; most were shot",
+        "source": "Texas Historical Commission"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Without horses, a people who lived on horseback could not hunt or move. Within a year, the last free Comanche band, led by Quanah Parker, came in to Fort Sill, in Indian Territory, in June 1875.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.7,
+           "lat": 34.93,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -101.7,
+           "lat": 34.93,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Palo Duro Canyon"
+      },
+      {
+       "type": "map",
+       "at": "came in to Fort",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -99.38,
+           "lat": 36.0,
+           "span": 19.2
+          },
+          "places": [
+           {
+            "name": "Fort Sill",
+            "lon": -98.4,
+            "lat": 34.67,
+            "kind": "site",
+            "label": "Fort Sill",
+            "icon": "military"
+           },
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -101.66,
+             34.96
+            ],
+            "to": [
+             -98.4,
+             34.67
+            ],
+            "color": "red",
+            "bend": 0.15,
+            "label": "June 1875"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Quanah lived another thirty-six years and led the Comanche in peacetime. He became a rancher himself and helped Texas cattlemen lease reservation grass, more than a million acres of it.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Chief Quanah Parker of the Kwahadi Comanche.jpg",
+       "on_screen_text": "Quanah Parker, about 1890"
+      },
+      {
+       "type": "photo",
+       "at": "He became a rancher",
+       "photo": "File:Quanah Parker, Comanche chief, in the buggy.jpg",
+       "on_screen_text": "Quanah Parker in his buggy, 1901"
+      }
+     ]
+    },
+    {
+     "text": "The bison went next. By 1878 the southern herd was gone. Charles Goodnight, a rancher in Palo Duro Canyon, kept a few calves alive, and their descendants still graze at Caprock Canyons as the Texas State Bison Herd.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.05,
+           "lat": 34.4,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -101.05,
+           "lat": 34.4,
+           "span": 0.186
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Caprock Canyons"
+      },
+      {
+       "type": "map",
+       "at": "their descendants still graze",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 9.36
+          },
+          "places": [
+           {
+            "name": "Caprock Canyons",
+            "lon": -101.05,
+            "lat": 34.43,
+            "kind": "site",
+            "label": "Caprock Canyons"
+           },
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "as the Texas State",
+       "photo": "File:Bison in Caprock Canyons State Park Texas.jpg",
+       "on_screen_text": "The Texas State Bison Herd, Caprock Canyons"
+      }
+     ]
+    },
+    {
+     "text": "So by 1880 the people who had lived here were gone, and so was the animal they lived on. The state of Texas now held millions of acres of empty plains and had very little money. You already know what it did with them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.112
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "You already know what",
+       "photo": "File:Texas State Capitol - Austin, Texas - DSC07601.jpg",
+       "on_screen_text": "The Texas Capitol"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Given Away in Pieces Too Big for Towns",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Here is the trade from the beginning. In 1876, Texas wrote into its new constitution that three million acres of public land would pay for a new capitol.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -99.732,
+           "lat": 33.018,
+           "span": 21.603
+          },
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ],
+          "highlight": [
+           "file:xit10.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "three million acres of",
+       "stat": {
+        "value": "3,000,000 ACRES",
+        "label": "Set aside for a new capitol (1876)",
+        "source": "Texas Legislative Reference Library"
+       }
+      }
+     ]
+    },
+    {
+     "text": "That same year, the legislature drew the twenty-six Panhandle counties on the map, although almost nobody lived in them yet.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 9.984
+          },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "although almost nobody lived",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.8,
+           "lat": 35.85,
+           "span": 0.6
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Roberts County today"
+      }
+     ]
+    },
+    {
+     "text": "In 1879 the legislature had the land surveyed: three million and fifty thousand acres, the extra fifty thousand to pay the surveyors. When the deal was signed, Texas valued that land at about fifty cents an acre. Two years later the old capitol burned down anyway.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "3,050,000 ACRES",
+        "label": "Surveyed for the capitol, 1879 (50,000 paid the survey)",
+        "source": "Texas Legislative Reference Library"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Texas valued that land",
+       "stat": {
+        "value": "~50¢ AN ACRE",
+        "label": "The state's own value of the land, 1882",
+        "source": "Texas Legislative Reference Library"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Two years later the",
+       "photo": "File:TexasStateCapitol-2010-01.JPG",
+       "on_screen_text": "The capitol that replaced it"
+      }
+     ]
+    },
+    {
+     "text": "In 1882 the contract went to a builder from Illinois, who handed it, twelve days later, to a group of Chicago businessmen: the Farwell brothers, one of whom later became a United States senator, and Abner Taylor, who later sat in Congress.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:HALLWAY - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-9.tif",
+       "on_screen_text": "The capitol's halls"
+      },
+      {
+       "type": "map",
+       "at": "a group of Chicago",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -97.0,
+           "lat": 36.837,
+           "span": 52.791
+          },
+          "places": [
+           {
+            "name": "Chicago",
+            "lon": -87.63,
+            "lat": 41.88,
+            "kind": "city",
+            "label": "Chicago"
+           },
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ]
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -97.0,
+           "lat": 39.5,
+           "span": 52.7
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Capitol Syndicate: the Farwell brothers and Abner Taylor"
+      }
+     ]
+    },
+    {
+     "text": "The building was meant to be made of Texas stone. The local limestone turned out too soft for the outside, so the walls became red granite from the Texas Hill Country.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -97.9,
+           "lat": 30.6,
+           "span": 3.0
+          },
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           },
+           {
+            "name": "Granite Mountain",
+            "lon": -98.3,
+            "lat": 30.57,
+            "kind": "site",
+            "label": "Granite Mountain",
+            "icon": "mine"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -97.9,
+           "lat": 30.6,
+           "span": 2.55
+          }
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -97.9,
+           "lat": 30.6,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1882 the owners of Granite Mountain, near Marble Falls, offered the stone for free, on condition that the state build a railroad to the quarry and supply the labor. The line reached the quarry in 1885. Prisoners at the state prison in Rusk cast the iron for the dome.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Granite Mountain in 1890.jpg",
+       "on_screen_text": "Granite Mountain, near Marble Falls, 1890"
+      },
+      {
+       "type": "map",
+       "at": "build a railroad to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -97.75,
+           "lat": 30.66,
+           "span": 3.24
+          },
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           },
+           {
+            "name": "Granite Mountain",
+            "lon": -98.3,
+            "lat": 30.57,
+            "kind": "site",
+            "label": "Granite Mountain",
+            "icon": "mine"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -98.3,
+             30.57
+            ],
+            "to": [
+             -97.74,
+             30.27
+            ],
+            "mode": "line",
+            "label": "Railroad to the quarry, 1885",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The line reached the",
+       "photo": "File:Metapth703957 xl ASPL AR-X-016-E104 01.jpg",
+       "on_screen_text": "The granite quarry"
+      },
+      {
+       "type": "map",
+       "at": "Prisoners at the state",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -98.875,
+           "lat": 31.69,
+           "span": 15.66
+          },
+          "places": [
+           {
+            "name": "Rusk",
+            "lon": -95.15,
+            "lat": 31.8,
+            "kind": "site",
+            "label": "Rusk prison",
+            "icon": "factory"
+           },
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The state let the builder use up to five hundred convicts in the quarries. When the granite cutters' union boycotted the job, the contractor brought in stonecutters from Aberdeen, in Scotland. Most of them soon walked off too, and the builders were fined under a federal law against importing contract labor.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "UP TO 500",
+        "label": "State convicts allowed to work the quarries",
+        "source": "KUT Austin; Texas State Library and Archives"
+       }
+      },
+      {
+       "type": "map",
+       "at": "brought in stonecutters from",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -49.92,
+           "lat": 43.117,
+           "span": 128.319
+          },
+          "places": [
+           {
+            "name": "Aberdeen",
+            "lon": -2.1,
+            "lat": 57.15,
+            "kind": "city",
+            "label": "Aberdeen"
+           },
+           {
+            "name": "New York",
+            "lon": -74.0,
+            "lat": 40.71,
+            "kind": "city",
+            "label": "New York"
+           },
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -2.1,
+             57.15
+            ],
+            "to": [
+             -74.0,
+             40.71
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "Stonecutters, 1886"
+           },
+           {
+            "from": [
+             -74.0,
+             40.71
+            ],
+            "to": [
+             -97.74,
+             30.27
+            ],
+            "color": "red",
+            "bend": -0.1
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Most of them soon",
+       "photo": "File:INTERIOR OF DOME - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-20.tif",
+       "on_screen_text": "The dome"
+      }
+     ]
+    },
+    {
+     "text": "Eighty-eight Scots reached New York. Two years later, only fifteen of them were still on the job.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "88 → 15",
+        "label": "Scottish stonecutters: arrived in New York / still working in 1887",
+        "source": "KUT Austin; Texas State Library and Archives"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In May 1888 the new capitol opened with a week of celebrations, and Texas had its building.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Texas State Capitol dome (144940895).jpg",
+       "on_screen_text": "The Texas Capitol dome"
+      }
+     ]
+    },
+    {
+     "text": "It had cost about three point seven million dollars, most of it paid by the syndicate. The state was slow to accept it, though, because the copper roof leaked.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "$3.7 MILLION",
+        "label": "Cost of the capitol, mostly paid by the syndicate",
+        "source": "Plains Humanities (Encyclopedia of the Great Plains)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The syndicate had started making the land pay long before. In 1885 the Farwells raised money in London through a company set up there, and the first cattle arrived that summer.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -51.265,
+           "lat": 44.022,
+           "span": 137.214
+          },
+          "places": [
+           {
+            "name": "London",
+            "lon": -0.13,
+            "lat": 51.51,
+            "kind": "capital",
+            "label": "London"
+           },
+           {
+            "name": "Chicago",
+            "lon": -87.63,
+            "lat": 41.88,
+            "kind": "city",
+            "label": "Chicago"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -0.13,
+             51.51
+            ],
+            "to": [
+             -102.4,
+             35.2
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "London money, 1885"
+           },
+           {
+            "from": [
+             -87.63,
+             41.88
+            ],
+            "to": [
+             -102.4,
+             35.2
+            ],
+            "color": "blue",
+            "bend": -0.15,
+            "label": "Chicago owners"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the first cattle",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.75,
+           "lat": 35.7,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "XIT range, Hartley County"
+      }
+     ]
+    },
+    {
+     "text": "The ranch was called the XIT. It ran in one long strip down the New Mexico line, about two hundred miles from end to end, across parts of ten of today's counties.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.45,
+           "lat": 34.82,
+           "span": 10.44
+          },
+          "highlight": [
+           "file:xit10.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The ten counties the XIT spread across"
+      },
+      {
+       "type": "stat",
+       "at": "about two hundred miles",
+       "stat": {
+        "value": "~200 MILES",
+        "label": "Length of the XIT, along the New Mexico line",
+        "source": "XIT Ranch history; Texas Tech"
+       }
+      }
+     ]
+    },
+    {
+     "text": "At its peak the XIT ran about a hundred and fifty thousand cattle, and its outer fence alone ran for nearly six hundred miles.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:XIT cowboys.jpg",
+       "on_screen_text": "XIT cowboys at the Escabada bunkhouse, 1891"
+      },
+      {
+       "type": "stat",
+       "at": "and its outer fence",
+       "stat": {
+        "value": "~575 MILES",
+        "label": "The XIT's outer fence",
+        "source": "Plains Humanities (Encyclopedia of the Great Plains)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Cowboys on the older Panhandle ranches had already felt the change. In March 1883 more than three hundred of them walked off seven big ranches, asking for steady wages. Within about two months the strike had collapsed, and the open range closed behind the wire.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.2,
+           "lat": 35.52,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Canadian River at Tascosa"
+      },
+      {
+       "type": "stat",
+       "at": "more than three hundred",
+       "stat": {
+        "value": "300+ COWBOYS",
+        "label": "On strike at seven ranches, March 1883",
+        "source": "Plains Humanities (Encyclopedia of the Great Plains)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The plan was never to keep it. The syndicate meant to sell the land to farmers once they arrived, and to run cattle on it until then.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.95,
+           "lat": 35.1,
+           "span": 0.25
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Former XIT range, Deaf Smith County"
+      },
+      {
+       "type": "photo",
+       "at": "The syndicate meant to",
+       "photo": "File:Title- Hereford, Tex. (7163451143).jpg",
+       "on_screen_text": "Hereford, Texas, 1909"
+      }
+     ]
+    },
+    {
+     "text": "The ranch's headquarters went up at Channing in 1890, and a town on the New Mexico line was named Farwell after the men who owned it all.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Statement of significance - XIT Ranch Headquarters, Fifth and West Railroad Avenue, Channing, Hartley County, TX HABS TX-3537 (sheet 1 of 10).tif",
+       "on_screen_text": "The XIT headquarters at Channing (HABS)"
+      },
+      {
+       "type": "map",
+       "at": "and a town on",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.73,
+           "lat": 34.64,
+           "span": 11.16
+          },
+          "highlight": [
+           "file:xit10.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Channing",
+            "lon": -102.33,
+            "lat": 35.68,
+            "kind": "site",
+            "label": "Channing (XIT headquarters)"
+           },
+           {
+            "name": "Farwell",
+            "lon": -103.03,
+            "lat": 34.38,
+            "kind": "site",
+            "label": "Farwell"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The farmers took their time. The XIT ran as a ranch for sixteen years before the first big sales in 1901, made to pay back the London bonds, and most of those sales went to other cattlemen in blocks of tens of thousands of acres. The last piece was sold in 1963.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dalhart, Texas (circa 1910-1930).jpg",
+       "on_screen_text": "Dalhart, founded 1901"
+      },
+      {
+       "type": "stat",
+       "at": "ran as a ranch",
+       "stat": {
+        "value": "1885 → 1901",
+        "label": "Ranching years before the first big land sales",
+        "source": "Plains Humanities (Encyclopedia of the Great Plains)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and most of those",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.6,
+           "lat": 34.95,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -102.6,
+           "lat": 34.95,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Deaf Smith County from orbit"
+      },
+      {
+       "type": "stat",
+       "at": "The last piece was",
+       "stat": {
+        "value": "1963",
+        "label": "The last XIT parcel is sold",
+        "source": "Wikipedia; NPS"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The XIT wasn't alone. Charles Goodnight's JA Ranch, in Palo Duro Canyon, began the same way in 1877, with money from an Irish investor named John Adair, and the Adair family still runs it today.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.296
+          },
+          "places": [
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "in Palo Duro Canyon,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.4,
+           "lat": 34.85,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 21,
+          "view": {
+           "lon": -101.4,
+           "lat": 34.85,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Palo Duro Canyon, JA Ranch country"
+      }
+     ]
+    },
+    {
+     "text": "That is what one building in Austin did to the Panhandle. A ranch of three million acres needs cowboys, fences and water wells, and it has no use for a main street.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:ROTUNDA - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-8.tif",
+       "on_screen_text": "The rotunda, Texas Capitol"
+      },
+      {
+       "type": "map",
+       "at": "A ranch of three",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.9,
+           "lat": 35.4,
+           "span": 0.5
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The old XIT range, Oldham County"
+      },
+      {
+       "type": "map",
+       "at": "and it has no",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.7,
+           "lat": 35.35,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Oldham County, close up"
+      }
+     ]
+    },
+    {
+     "text": "You can still see it in the numbers. In Oldham County, in the middle of the old XIT, there's about one person per square mile. Hartley County, next door, has lost about one person in six since 2010.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.677
+          },
+          "highlight": [
+           "file:county_oldham.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "there's about one person",
+       "stat": {
+        "value": "1.2 PER SQ MI",
+        "label": "Oldham County, 2024",
+        "source": "US Census Bureau (2010 census, 2024 estimates); own sums"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Hartley County, next door,",
+       "stat": {
+        "value": "−17.6 %",
+        "label": "Hartley County population, 2010 → 2024",
+        "source": "US Census Bureau (2010 census, 2024 estimates); own sums"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Where the few towns would stand was decided by something else: the railroad.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.319
+          },
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Railroad Picked the Winners",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "In the 1880s, the wildest town in the Panhandle was Tascosa, on the Canadian River, the cowboy capital of the region, with its own Boot Hill cemetery.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 9.962
+          },
+          "places": [
+           {
+            "name": "Tascosa",
+            "lon": -102.25,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Tascosa"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "on the Canadian River,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.25,
+           "lat": 35.53,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Tascosa, on the Canadian River"
+      },
+      {
+       "type": "photo",
+       "at": "with its own Boot",
+       "photo": "File:Canadian River Valley north of Texas State Highway 33.jpg",
+       "on_screen_text": "The Canadian River valley"
+      }
+     ]
+    },
+    {
+     "text": "In the fall of 1878 Billy the Kid rode into Tascosa with a herd of stolen horses to sell to the big ranches.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Billy the Kid, by Ben Wittick, crop.jpg",
+       "on_screen_text": "Billy the Kid"
+      },
+      {
+       "type": "map",
+       "at": "with a herd of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.25,
+           "lat": 35.5,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Tascosa country"
+      }
+     ]
+    },
+    {
+     "text": "In 1887 the Fort Worth and Denver City Railroad came through, and it passed Tascosa by. At the same time the XIT and the Frying Pan ranches fenced in the range around it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 8.998
+          },
+          "places": [
+           {
+            "name": "Tascosa",
+            "lon": -102.25,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Tascosa"
+           },
+           {
+            "name": "Channing",
+            "lon": -102.33,
+            "lat": 35.68,
+            "kind": "site",
+            "label": "Channing (XIT headquarters)"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "At the same time",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.051,
+           "lat": 34.748,
+           "span": 10.984
+          },
+          "highlight": [
+           "file:xit10.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Tascosa",
+            "lon": -102.25,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Tascosa"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The trade went to the new stations on the line. When the county seat finally moved away in 1915, about fifteen people were left in Tascosa. Today the site is a boys' ranch.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.27,
+           "lat": 35.55,
+           "span": 0.25
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -102.27,
+           "lat": 35.55,
+           "span": 0.155
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Tascosa and the Canadian River"
+      },
+      {
+       "type": "stat",
+       "at": "about fifteen people were",
+       "stat": {
+        "value": "~15",
+        "label": "People left in Tascosa when the county seat moved, 1915",
+        "source": "Texas Historical Commission"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Today the site is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.25,
+           "lat": 35.53,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Cal Farley's Boys Ranch, on the Tascosa site"
+      }
+     ]
+    },
+    {
+     "text": "Mobeetie, one of the oldest towns in the Panhandle, went the same way. The railroad missed it, and the old town became a ghost town.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.355
+          },
+          "places": [
+           {
+            "name": "Mobeetie",
+            "lon": -100.44,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Mobeetie"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the old town",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.44,
+           "lat": 35.53,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Mobeetie"
+      }
+     ]
+    },
+    {
+     "text": "It had grown up beside the army's Fort Elliott, and in 1879 it became the seat of Wheeler County, the first county organized in the Panhandle.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.284
+          },
+          "highlight": [
+           "file:county_gray.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Mobeetie",
+            "lon": -100.44,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Mobeetie"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "in 1879 it became",
+       "stat": {
+        "value": "1879",
+        "label": "Wheeler County, the first organized in the Panhandle; seat: Mobeetie",
+        "source": "Texas Historical Commission"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Meanwhile a cattle-shipping stop on the new line grew into the only real city in the Panhandle: Amarillo.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:General view of the city and the Atchison, Topeka, and Santa Fe Railroad1a34718v.jpg",
+       "on_screen_text": "Amarillo and the Santa Fe railroad, 1943"
+      },
+      {
+       "type": "map",
+       "at": "into the only real",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.605
+          },
+          "places": [
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Even Amarillo moved once. A rancher named Henry Sanborn argued that the first townsite sat on low ground that would flood, and after heavy rains in 1889 the town moved a mile east, onto his land.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Map of Amarillo, Texas 1936.jpg",
+       "on_screen_text": "Amarillo, 1936"
+      },
+      {
+       "type": "map",
+       "at": "after heavy rains in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.842,
+           "lat": 35.206,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15",
+          "arrows": [
+           {
+            "from": [
+             -101.86,
+             35.21
+            ],
+            "to": [
+             -101.83,
+             35.2
+            ],
+            "color": "red",
+            "bend": 0.4,
+            "label": "1889: a mile east"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Downtown Amarillo"
+      }
+     ]
+    },
+    {
+     "text": "Today about two hundred and seventy thousand people live in and around Amarillo, more than half of everyone in the Panhandle.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.85,
+           "lat": 35.19,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Amarillo"
+      },
+      {
+       "type": "photo",
+       "at": "more than half of",
+       "photo": "File:Amarillo skyline, 2007.jpg",
+       "on_screen_text": "Amarillo"
+      }
+     ]
+    },
+    {
+     "text": "In a land this dry, a town lived only where the trains stopped, and there were very few trains. For a few years, though, it looked like that was about to change.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.937
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt"
+          ],
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "For a few years,",
+       "photo": "File:Dalhart TX.jpg",
+       "on_screen_text": "Dalhart, about 1920"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The One Time People Came",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "After 1901 the big ranches began to sell land. Land companies and railroads advertised the Panhandle and the South Plains to farm families, and by 1917 more than a hundred and seventy-five thousand settlers had come.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Title- Hereford, Tex. (7163451143).jpg",
+       "on_screen_text": "Hereford, Texas, 1909"
+      },
+      {
+       "type": "stat",
+       "at": "and by 1917 more",
+       "stat": {
+        "value": "175,000+",
+        "label": "Settlers drawn to the Panhandle and South Plains, 1890-1917",
+        "source": "Land-promotion study (UT Press)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "They came, and they plowed. Wheat spread across the plains, and in the wet years of the 1920s more and more of the old grassland went under the plow.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.4,
+           "lat": 36.1,
+           "span": 0.5
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farmland, Hansford County"
+      },
+      {
+       "type": "map",
+       "at": "in the wet years",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.8,
+           "lat": 36.25,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -101.8,
+           "lat": 36.25,
+           "span": 0.217
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farmland, Sherman County"
+      }
+     ]
+    },
+    {
+     "text": "Then, in the 1930s, the rain stopped coming, and the soil had nothing left to hold it down.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dust bowl, Texas Panhandle, TX fsa.8b27276 edit.jpg",
+       "on_screen_text": "Dust over the Texas Panhandle, 1936"
+      },
+      {
+       "type": "map",
+       "at": "and the soil had",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.122,
+           "lat": 35.665,
+           "span": 11.055
+          },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "On Sunday, the fourteenth of April 1935, a wall of dust rolled across the Panhandle so thick that people could not see their own hands. The next day, a reporter for the Associated Press wrote about the \"dust bowl\", and the name stuck.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dust storm in Spearman,Texas, Wea01422.jpg",
+       "on_screen_text": "Dust storm approaching Spearman, Texas, 14 April 1935"
+      },
+      {
+       "type": "map",
+       "at": "rolled across the Panhandle",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.599
+          },
+          "places": [
+           {
+            "name": "Spearman",
+            "lon": -101.19,
+            "lat": 36.2,
+            "kind": "city",
+            "label": "Spearman"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           },
+           {
+            "name": "Dalhart",
+            "lon": -102.52,
+            "lat": 36.06,
+            "kind": "city",
+            "label": "Dalhart"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The next day, a",
+       "photo": "File:Dust storm, Amarillo, Texas, 8b27554a.jpg",
+       "on_screen_text": "Dust storm, Amarillo, 1936"
+      }
+     ]
+    },
+    {
+     "text": "One of the people watching that cloud arrive was a young singer in the oil town of Pampa, Woody Guthrie. Out of that afternoon came his song \"So Long, It's Been Good to Know Yuh\".",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.261
+          },
+          "places": [
+           {
+            "name": "Pampa",
+            "lon": -100.96,
+            "lat": 35.54,
+            "kind": "city",
+            "label": "Pampa"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 8.722
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Woody Guthrie.",
+       "photo": "File:Woody Guthrie 2.jpg",
+       "on_screen_text": "Woody Guthrie, 1943"
+      }
+     ]
+    },
+    {
+     "text": "In Dalhart, a newspaper editor named John McCarty started the Last Man Club. Its members promised to be the last to leave.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.268
+          },
+          "places": [
+           {
+            "name": "Dalhart",
+            "lon": -102.52,
+            "lat": 36.06,
+            "kind": "city",
+            "label": "Dalhart"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its members promised to",
+       "photo": "File:Heavy black clouds of dust rising over the Texas Panhandle, Texas.jpg",
+       "on_screen_text": "Black clouds of dust over the Panhandle, 1936"
+      }
+     ]
+    },
+    {
+     "text": "Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dust Bowl farm. Coldwater District, north of Dalhart, Texas.jpg",
+       "on_screen_text": "Dorothea Lange: north of Dalhart, June 1938"
+      },
+      {
+       "type": "photo",
+       "at": "and photographed what the",
+       "photo": "File:This farm was abandoned in 1937. Near Dalhart, Coldwater District, Texas, 8b32408.jpg",
+       "on_screen_text": "'This farm was abandoned in 1937', near Dalhart"
+      }
+     ]
+    },
+    {
+     "text": "Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dust Bowl farm, Coldwater District, north of Dalhart, Texas, 8b32396a.tif",
+       "on_screen_text": "Abandoned farm near Dalhart, 1938 (Lange)"
+      },
+      {
+       "type": "stat",
+       "at": "about a quarter of",
+       "stat": {
+        "value": "~1 IN 4",
+        "label": "People who left, across the Dust Bowl",
+        "source": "PBS American Experience, 'The Dust Bowl'"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Some of the land went back to grass for good. In the late 1930s and early 1940s the federal government bought damaged farmland and replanted it, and around Dalhart that ground is now the Rita Blanca National Grassland.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Rita Blanca National Grassland, West High Lonesome Lane, Dallam County, Texas.jpg",
+       "on_screen_text": "Rita Blanca National Grassland, Dallam County"
+      },
+      {
+       "type": "map",
+       "at": "and around Dalhart that",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 9.93
+          },
+          "highlight": [
+           "file:county_dallam.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Dalhart",
+            "lon": -102.52,
+            "lat": 36.06,
+            "kind": "city",
+            "label": "Dalhart"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Rita Blanca National Grassland.",
+       "photo": "File:Rita Blanca NG Pronghorn.jpg",
+       "on_screen_text": "Pronghorn on the Rita Blanca grassland"
+      }
+     ]
+    },
+    {
+     "text": "If you had been here in 1935, would you have joined the Last Man Club, or loaded the truck? Tell us which you'd have done.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.45,
+           "lat": 36.2,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -102.45,
+           "lat": 36.2,
+           "span": 0.186
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farms north of Dalhart"
+      }
+     ],
+     "ask": {
+      "at": "would you have joined",
+      "text": "Join the Last Man Club, or load the truck?"
+     }
+    },
+    {
+     "text": "The ones who stayed found something new to live on. It was under their feet, and it would need very few of them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.606
+          },
+          "places": [
+           {
+            "name": "Borger",
+            "lon": -101.4,
+            "lat": 35.67,
+            "kind": "city",
+            "label": "Borger",
+            "icon": "oil"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           },
+           {
+            "name": "Hereford",
+            "lon": -102.4,
+            "lat": 34.82,
+            "kind": "city",
+            "label": "Hereford"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 7.315
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wealth That Needs Few Hands",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "First came oil. In 1926 a promoter named Ace Borger founded a town on a new oil field and named it after himself. Within months, thousands of people lived there.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.592
+          },
+          "places": [
+           {
+            "name": "Borger",
+            "lon": -101.4,
+            "lat": 35.67,
+            "kind": "city",
+            "label": "Borger",
+            "icon": "oil"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "founded a town on",
+       "photo": "File:Borger, Texas. March 8, 1927, one year old (6938050356).jpg",
+       "on_screen_text": "Borger, 8 March 1927: one year old"
+      },
+      {
+       "type": "map",
+       "at": "Within months, thousands of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.4,
+           "lat": 35.67,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Borger today"
+      }
+     ]
+    },
+    {
+     "text": "Borger grew so lawless that in 1929, after the district attorney was shot dead, the governor of Texas put the town under martial law.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Sanborn Fire Insurance Map from Borger, Hutchinson County, Texas, 1933, Plate 0005.jpg",
+       "on_screen_text": "Borger, Sanborn fire insurance map, 1933"
+      },
+      {
+       "type": "stat",
+       "at": "the governor of Texas",
+       "stat": {
+        "value": "MARTIAL LAW",
+        "label": "Borger, Hutchinson County, autumn 1929",
+        "source": "Texas State Library and Archives Commission"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Under the Panhandle lies part of the Hugoton-Panhandle gas field, the largest natural gas field in North America. Some of its gas carried helium, and near Amarillo the federal government kept the country's helium reserve until it sold it to a private company in 2024.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.27,
+           "lat": 35.36,
+           "span": 10.08
+          },
+          "places": [
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           },
+           {
+            "name": "Helium plant",
+            "lon": -101.95,
+            "lat": 35.25,
+            "kind": "site",
+            "label": "Helium plant (approx.)",
+            "icon": "factory"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -101.27,
+           "lat": 35.36,
+           "span": 8.568
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Some of its gas",
+       "photo": "File:Helium Production Process - U.S. Bureau of Mines, Helium Plants, Amarillo Helium Plant, 10001 Interchange 552, Amarillo, Potter County, TX HAER TX-105-A (sheet 3 of 4).png",
+       "on_screen_text": "The Amarillo helium plant (HAER drawing)"
+      },
+      {
+       "type": "stat",
+       "at": "until it sold it",
+       "stat": {
+        "value": "2024",
+        "label": "Federal Helium Reserve sold to a private company",
+        "source": "Bureau of Land Management"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The government's helium plant at Amarillo opened in 1929, and until 1943 it supplied almost all of the world's helium.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "1929-1943",
+        "label": "The Amarillo plant made almost all of the world's helium",
+        "source": "Texas Historical Commission"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The biggest change came after the Second World War, from the water under the ground. Farmers drilled into the Ogallala Aquifer and set up center-pivot sprinklers, and the High Plains turned green in circles.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Irrigation drop nozzle on center pivot sprinkler in Morton, Texas (25088071046).jpg",
+       "on_screen_text": "A center pivot on the High Plains"
+      },
+      {
+       "type": "map",
+       "at": "Farmers drilled into the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.6,
+           "lat": 36.1,
+           "span": 0.28
+          },
+          "date": "2024-07-01/2024-08-31",
+          "compare": {
+           "before": "1986-08-17",
+           "after": "2024-08-17",
+           "source": "landsat",
+           "seconds": 2.6
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Dallam County: 1986 and 2024"
+      }
+     ]
+    },
+    {
+     "text": "There were once about eighty-eight thousand wells in the High Plains water district alone. Today about seventy-three thousand still pump.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "88,000 → 73,000",
+        "label": "Wells in the High Plains water district, then and now",
+        "source": "National Geographic; Texas Tribune"
+       }
+      }
+     ]
+    },
+    {
+     "text": "That water is running down. Irrigated land on the Texas High Plains has shrunk by about forty percent from its peak, and in 2025 the water level in the High Plains district dropped again, by about eight inches on average.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.45,
+           "lat": 34.7,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Fields near Hereford"
+      },
+      {
+       "type": "stat",
+       "at": "has shrunk by about",
+       "stat": {
+        "value": "−40 %",
+        "label": "Irrigated land on the Texas High Plains, from its peak",
+        "source": "NOAA"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "by about eight inches",
+       "stat": {
+        "value": "−0.66 FT",
+        "label": "Average water-level change, 2025",
+        "source": "High Plains Underground Water Conservation District"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Across that district, the water-bearing layer is now only about fifty feet thick on average. We told the story of that aquifer in its own video on this channel.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "51 FT",
+        "label": "Average saturated thickness left, 2025",
+        "source": "High Plains Underground Water Conservation District"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "We told the story",
+       "photo": "File:Irrigation drop nozzle on center pivot sprinkler in Morton, Texas (25021127761).jpg",
+       "on_screen_text": "Center pivots on the High Plains"
+      }
+     ]
+    },
+    {
+     "text": "On those fields the Panhandle grows feed, and around them stand the feedlots. The High Plains fattens about nine in ten of the cattle fed in Texas.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.4,
+           "lat": 34.82,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Hereford and its fields"
+      },
+      {
+       "type": "photo",
+       "at": "The High Plains fattens",
+       "photo": "File:Cattle in Canyon, Texas (9383).jpg",
+       "on_screen_text": "Cattle near Canyon, Texas"
+      },
+      {
+       "type": "stat",
+       "at": "about nine in ten",
+       "stat": {
+        "value": "~9 IN 10",
+        "label": "Share of Texas fed cattle finished on the High Plains",
+        "source": "Texas A&M AgriLife"
+       }
+      }
+     ]
+    },
+    {
+     "text": "On the first of January 2025 there were about two and a half million cattle on feed in the northern High Plains of Texas at once, many times more cattle than people.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Northern High Plains of Texas",
+        "unit": "",
+        "data": [
+         [
+          "Cattle on feed, 1 Jan 2025",
+          2480000
+         ],
+         [
+          "Panhandle people, 2024",
+          438048
+         ]
+        ],
+        "source": "USDA NASS, Cattle on Feed; US Census Bureau (2010 census, 2024 estimates); own sums",
+        "highlight": 0
+       }
+      }
+     ]
+    },
+    {
+     "text": "Northeast of Amarillo stands Pantex, the only place in America where nuclear weapons are put together and taken apart. And across the Panhandle turn more than four thousand megawatts of wind turbines.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.923
+          },
+          "places": [
+           {
+            "name": "Pantex",
+            "lon": -101.56,
+            "lat": 35.32,
+            "kind": "site",
+            "label": "Pantex",
+            "icon": "military"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "the only place in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.56,
+           "lat": 35.32,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Pantex"
+      },
+      {
+       "type": "photo",
+       "at": "And across the Panhandle",
+       "photo": "File:Part of a large wind farm in rural Carson County in the Texas panhandle LCCN2014633726.tif",
+       "on_screen_text": "A wind farm in Carson County"
+      },
+      {
+       "type": "stat",
+       "at": "more than four thousand",
+       "stat": {
+        "value": "4,000+ MW",
+        "label": "Wind power in the Panhandle",
+        "source": "ERCOT seasonal assessments 2022-2023"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Pantex began in 1942 as an army plant that filled bombs and shells. It closed after the war and reopened in 1951 for the Atomic Energy Commission.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pantex Plant West Fence Line.png",
+       "on_screen_text": "Pantex, 1957"
+      },
+      {
+       "type": "stat",
+       "at": "reopened in 1951 for",
+       "stat": {
+        "value": "1942 → 1951",
+        "label": "Army bomb plant, then the Atomic Energy Commission",
+        "source": "Pantex (DOE) history"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The turbines came only after Texas built new power lines out to the Panhandle, starting in 2008, because before that there was no way to send the power to the cities.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.245,
+           "lat": 32.581,
+           "span": 24.25
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -101.6,
+             35.3
+            ],
+            "to": [
+             -96.8,
+             32.8
+            ],
+            "color": "red",
+            "bend": 0.08,
+            "label": "New lines from 2008"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Oil, gas, irrigated grain, beef, weapons and wind are all real wealth, and nearly all of it runs on machines and small crews. The land pays without needing many people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.95,
+           "lat": 34.95,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Fields near Canyon"
+      },
+      {
+       "type": "map",
+       "at": "and nearly all of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 9.205
+          },
+          "places": [
+           {
+            "name": "Borger",
+            "lon": -101.4,
+            "lat": 35.67,
+            "kind": "city",
+            "label": "Borger",
+            "icon": "oil"
+           },
+           {
+            "name": "Pantex",
+            "lon": -101.56,
+            "lat": 35.32,
+            "kind": "site",
+            "label": "Pantex",
+            "icon": "military"
+           },
+           {
+            "name": "Hereford",
+            "lon": -102.4,
+            "lat": 34.82,
+            "kind": "city",
+            "label": "Hereford"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
+         },
+         {
+          "at": 21,
+          "view": {
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 7.824
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Close",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "On the twenty-sixth of February 2024, a fire started in Hutchinson County. Power lines were later found to have set it off.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.887
+          },
+          "highlight": [
+           "file:county_hutchinson.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Stinnett",
+            "lon": -101.44,
+            "lat": 35.83,
+            "kind": "city",
+            "label": "Stinnett",
+            "icon": "fire"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Power lines were later",
+       "photo": "File:Smoke from the Smokehouse Creek Fire (2024-02-27).jpg",
+       "on_screen_text": "Smoke from the Smokehouse Creek fire, 27 Feb 2024"
+      }
+     ]
+    },
+    {
+     "text": "In three weeks, the Smokehouse Creek fire burned one million fifty-eight thousand acres, the largest wildfire in Texas history. Two people died, and thousands of cattle.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Burn Scar from the Smokehouse Creek Fire (MODIS 2024-03-05).jpg",
+       "on_screen_text": "The burn scar from orbit (MODIS, 5 March 2024)"
+      },
+      {
+       "type": "stat",
+       "at": "burned one million fifty-eight",
+       "stat": {
+        "value": "1,058,482 ACRES",
+        "label": "Smokehouse Creek fire, the largest in Texas history",
+        "source": "Texas A&M Forest Service"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the little town of Canadian alone, more than fifty houses burned.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.38,
+           "lat": 35.91,
+           "span": 0.12
+          },
+          "date": "2024-03-04/2024-03-20"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Canadian, March 2024"
+      }
+     ]
+    },
+    {
+     "text": "It burned an area bigger than Rhode Island, and it touched only a handful of towns, because there were only a handful of towns to touch.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.569
+          },
+          "highlight": [
+           "file:ri_on_fire.geojson@red",
+           "file:county_hemphill.geojson@alt"
+          ],
+          "places": [
+           {
+            "name": "Canadian",
+            "lon": -100.38,
+            "lat": 35.91,
+            "kind": "city",
+            "label": "Canadian"
+           },
+           {
+            "name": "Stinnett",
+            "lon": -101.44,
+            "lat": 35.83,
+            "kind": "city",
+            "label": "Stinnett",
+            "icon": "fire"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Rhode Island at the same scale"
+      }
+     ]
+    },
+    {
+     "text": "Put the reasons together and the emptiness makes sense. On a flat, dry table, the people who lived well were people on horseback, and the army took their horses. Texas then paid for its capitol with the empty land, in one block of three million acres. The railroad let most of the old towns die, the dust years sent many of the newcomers away, and the wealth under the ground could be reached by machines instead of crowds of workers.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.546
+          },
+          "highlight": [
+           "file:panhandle.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and the army took",
+       "photo": "File:Public Lands Institute - Palo Duro Canyon State Park - 013.tif",
+       "on_screen_text": "Palo Duro Canyon"
+      },
+      {
+       "type": "photo",
+       "at": "Texas then paid for",
+       "photo": "File:Texas State Capitol - Austin, Texas - DSC07601.jpg",
+       "on_screen_text": "The Texas Capitol"
+      },
+      {
+       "type": "map",
+       "at": "The railroad let most",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 10.228
+          },
+          "routes": [
+           {
+            "from": [
+             -100.2,
+             34.43
+            ],
+            "via": [
+             [
+              -100.54,
+              34.72
+             ],
+             [
+              -100.89,
+              34.94
+             ],
+             [
+              -101.36,
+              35.11
+             ],
+             [
+              -101.83,
+              35.2
+             ],
+             [
+              -102.33,
+              35.68
+             ],
+             [
+              -102.52,
+              36.06
+             ]
+            ],
+            "to": [
+             -103.02,
+             36.38
+            ],
+            "mode": "line",
+            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Tascosa",
+            "lon": -102.25,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Tascosa"
+           },
+           {
+            "name": "Mobeetie",
+            "lon": -100.44,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Mobeetie"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the dust years sent",
+       "photo": "File:Dust Bowl farm, Coldwater District, north of Dalhart, Texas, 8b32396a.tif",
+       "on_screen_text": "Near Dalhart, 1938"
+      },
+      {
+       "type": "photo",
+       "at": "and the wealth under",
+       "photo": "File:Part of a large wind farm in rural Carson County in the Texas panhandle LCCN2014633726.tif",
+       "on_screen_text": "Carson County"
+      }
+     ]
+    },
+    {
+     "text": "Today six in ten of its people live in and around one city. Twenty-four of its twenty-six counties have fewer people than in 2010. And the land around them is still worked the way the trade of 1882 set it up: in very big pieces, by very few hands.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.864
+          },
+          "highlight": [
+           "file:amarillo2.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Twenty-four of its twenty-six",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.91
+          },
+          "highlight": [
+           "file:shrank.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And the land around",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.633,
+           "lat": 34.748,
+           "span": 10.984
+          },
+          "highlight": [
+           "file:xit10.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "As the water drops, will the Panhandle keep emptying out, or will wind and cattle keep it going? Tell us which way you'd bet.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Texas State Capitol - Austin, Texas - DSC08268.jpg",
+       "on_screen_text": "The Texas Capitol"
+      }
+     ],
+     "ask": {
+      "at": "will the Panhandle keep",
+      "text": "Will the Panhandle keep emptying out, or hold on?"
+     }
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Texas Traded This Land for One Building",
+  "title_candidates": [
+   "Texas Traded This Land for One Building",
+   "Why Is the Texas Panhandle So Empty?",
+   "The Land Texas Gave Away, and Everyone Who Left It"
+  ],
+  "description": "In 1882 Texas paid for its capitol building with three million acres of the Texas Panhandle. Today 26 counties bigger than West Virginia hold about 438,000 people, and 24 of them have fewer people than in 2010. Why is the Panhandle so empty? We follow the land: the Llano Estacado, the Comanche and the horses shot in Palo Duro Canyon, the XIT Ranch that paid for the Capitol, the railroad that killed Tascosa, Black Sunday and the Dust Bowl, Borger's oil, helium, the Ogallala Aquifer, feedlots, Pantex, wind power and the 2024 Smokehouse Creek fire.",
+  "tags": [
+   "Texas Panhandle",
+   "why nobody lives in the Texas Panhandle",
+   "Amarillo",
+   "XIT Ranch",
+   "Texas Capitol",
+   "Palo Duro Canyon",
+   "Dust Bowl",
+   "Llano Estacado",
+   "Texas panhandel"
+  ],
+  "hashtags": [
+   "TexasPanhandle",
+   "Texas",
+   "Geography"
+  ],
+  "related": [
+   "Why Kansas and Texas Are Running Out of Water: https://youtu.be/903F5prq9EM"
+  ],
+  "pinned_comment": "As the water drops, will the Panhandle keep emptying out, or will wind and cattle keep it going?"
+ }
+}

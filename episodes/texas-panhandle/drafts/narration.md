@@ -62,7 +62,7 @@ P12c: Nearly three centuries after Coronado, in 1820, an American expedition und
 P13: For a farmer with a mule and a plow, this was a hard place to stay. But the people who already lived here didn't need towns or rivers. They had horses.
 [ON SCREEN: painted map, the Comanche range appears over the plateau]
 
-## 2. The Land Was Emptied by Force (tense)
+## 2. The Land Was Emptied by Force (tension)
 
 P14: For more than a century, the Southern Plains belonged to the Comanche, together with the Kiowa and their allies. On horseback they followed the bison herds across exactly this country. [P5; Coordinate X 'by the 1700s' + OK Hist. Soc.]
 [ON SCREEN: painted map "Comancheria" label; Commons painting/photo of Comanche riders (PD)]
@@ -100,7 +100,7 @@ P21: The bison went next. By 1878 the southern herd was gone. Charles Goodnight,
 P22: So by 1880 the people who had lived here were gone, and so was the animal they lived on. The state of Texas now held millions of acres of empty plains and had very little money. You already know what it did with them. [re-tease of the hook]
 [ON SCREEN: painted Panhandle, all counties outlined and empty; the Capitol photo returns small in a corner]
 
-## 3. Given Away in Pieces Too Big for Towns (revealing)
+## 3. Given Away in Pieces Too Big for Towns (curious)
 
 P23: Here is the trade from the beginning. In 1876, Texas wrote into its new constitution that three million acres of public land would pay for a new capitol. [R6]
 [ON SCREEN: document card: the 1876 Constitution / 1879 act (PD), key line marked]
@@ -197,7 +197,7 @@ P41c: Today about two hundred and seventy thousand people live in and around Ama
 P42: In a land this dry, a town lived only where the trains stopped, and there were very few trains. For a few years, though, it looked like that was about to change.
 [ON SCREEN: painted map, the Panhandle in green, farm plots appear]
 
-## 5. The One Time People Came (sad)
+## 5. The One Time People Came (calm)
 
 P43: After 1901 the big ranches began to sell land. Land companies and railroads advertised the Panhandle and the South Plains to farm families, and by 1917 more than a hundred and seventy-five thousand settlers had come. [C11; study of Panhandle/South Plains land promotion 1890-1917 (UT Press)]
 [ON SCREEN: PD land-company poster / brochure (Commons, check); pins of new farm towns]
@@ -232,7 +232,7 @@ P49: If you had been here in 1935, would you have joined the Last Man Club, or l
 P50: The ones who stayed found something new to live on. It was under their feet, and it would need very few of them.
 [ON SCREEN: painted map, cross-section: the plain, then oil, gas and the aquifer below]
 
-## 6. Wealth That Needs Few Hands (revealing)
+## 6. Wealth That Needs Few Hands (curious)
 
 P51: First came oil. In 1926 a promoter named Ace Borger founded a town on a new oil field and named it after himself. Within months, thousands of people lived there. [P13]
 [ON SCREEN: "Borger, Texas. March 8, 1927, one year old" (no restrictions); Sanborn map 1933]

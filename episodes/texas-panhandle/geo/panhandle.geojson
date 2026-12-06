@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Texas Panhandle (26 counties)", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-103.043978936987, 34.312749083575], [-103.041924, 36.500439], [-100.000406, 36.499702], [-99.99772, 34.311829], [-103.043978936987, 34.312749083575]]]}}]}

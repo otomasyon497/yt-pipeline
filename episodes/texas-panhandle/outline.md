@@ -95,5 +95,5 @@ stretch bigger than Delaware and Rhode Island together. Today that corner of Tex
 the country. The trade is a big part of the reason."
 C (the land first): "Drive across the top of Texas and you can go an hour without passing a town. Twenty-six counties,
 bigger than West Virginia, and twenty-four of them have fewer people than they did in 2010. Part of the reason sits
-two hundred miles to the south of here, in Austin: a pink granite capitol that Texas paid for with three million acres
+about four hundred miles south of here, in Austin (Amarillo-Austin ~415 mi straight line): a pink granite capitol that Texas paid for with three million acres
 of this land."

@@ -188,7 +188,7 @@ def main():
         minutes = a.words / WORDS_PER_SEC / 60
         need_lo, need_hi = round(LONG_MIN_SEC * WORDS_PER_SEC, -1), round(LONG_MAX_SEC * WORDS_PER_SEC, -1)
         ok = lo <= minutes <= hi
-        print(f"{a.words} words -> about {minutes:.1f} min. 15-20 min needs {need_lo:.0f}-{need_hi:.0f} words: "
+        print(f"{a.words} words -> about {minutes:.1f} min. {LONG_MIN_SEC // 60}:{LONG_MIN_SEC % 60:02d}-{LONG_MAX_SEC // 60}:{LONG_MAX_SEC % 60:02d} needs {need_lo:.0f}-{need_hi:.0f} words: "
               f"{'OK' if ok else 'CHANGE THE BUDGET'}")
         sys.exit(0 if ok else 1)
     if not a.slug:

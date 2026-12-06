@@ -19,9 +19,10 @@ if FORMAT not in ("long", "short"):
     raise ValueError(f"YTP_FORMAT must be 'long' or 'short', not {FORMAT!r}")
 SHORT = FORMAT == "short"
 SHORT_MAX_SEC = 180  # YouTube files square / vertical uploads up to 3 minutes as Shorts
-# Long-form length (the user's requirement, 2026-11-08: 15-20 minutes, consistently). prepare stops outside it.
-LONG_MIN_SEC = 15 * 60
-LONG_MAX_SEC = 20 * 60 + 30
+# Long-form length band (user, 2026-12-06): 18 min +-10 %, from the rival pass (docs/rivals.md; course: +-10 % of the
+# rivals' winning length). Was 15-20 min from 2026-11-08. prepare stops outside it.
+LONG_MIN_SEC = 16 * 60 + 12
+LONG_MAX_SEC = 19 * 60 + 48
 # Effective pace of a finished long-form episode, pauses and beats included (neom-the-line: 1,354 words in 610 s).
 # tools/episode_check.py uses it to estimate the length from a script or an outline before any rendering.
 WORDS_PER_SEC = 2.65  # was 2.22 (episode 6); Louisiana ran 2.46 and Kansai 2.74 words a second at speed 1.08

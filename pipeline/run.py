@@ -190,8 +190,8 @@ def prepare(slug: str) -> None:
     if not SHORT and not script.legacy_length:
         seconds = lay["total_frames"] / FPS
         if not LONG_MIN_SEC <= seconds <= LONG_MAX_SEC:
-            raise ValueError(f"the episode runs {seconds / 60:.1f} min; long form must be {LONG_MIN_SEC // 60}-"
-                             f"{LONG_MAX_SEC / 60:.0f} min (the user's rule). Change the script (research, chapters), "
+            raise ValueError(f"the episode runs {seconds / 60:.1f} min; long form must be "
+                             f"{LONG_MIN_SEC // 60}:{LONG_MIN_SEC % 60:02d}-{LONG_MAX_SEC // 60}:{LONG_MAX_SEC % 60:02d} (the user's rule). Change the script (research, chapters), "
                              f"not the pace. tools/episode_check.py estimates it before rendering.")
         print(f"  length: {seconds / 60:.1f} min")
     if SHORT:

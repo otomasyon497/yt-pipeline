@@ -36,7 +36,7 @@ word list. Everything in sections 3-4 that says "from rivals" waits for this.
 | Item | Status |
 |---|---|
 | Narrow frame: "why almost nobody lives in X / why X is empty", one region (North America) for 10 videos | USER confirms |
-| Length: one band ±10 % from rivals (config LONG_MIN/MAX_SEC changes then) | after section 2 |
+| Length: 18 min ±10 % = 16:12-19:48 (config LONG_MIN/MAX_SEC) | DONE (user, 2026-12-06) |
 | Tease early, pay late, re-tease (hook-guide 15) | DONE |
 | Branded second at the end of the hook (16); first picture = cover palette/object (17) | DONE |
 | Two-option questions, "but that's not all" bridges (18-19) | DONE |
@@ -73,4 +73,5 @@ a Spanish/German twin channel (niche-playbook.md).
 ## Order
 1. User: section 1 (A or B) and the region frame. 2. Claude: rival pass (section 2). 3. User: palette/cover
 template choice. 4. ElevenLabs voice together. 5. Banner/About/playlists texts -> user approves -> Studio.
-6. 3 new videos ready, then relaunch with the weekly fixed day.
+6. 3 new videos ready, then relaunch: weekly on a fixed day, 2 a week once production is fast (user, 2026-12-06).
+Rival pass 1: DONE (docs/rivals.md).

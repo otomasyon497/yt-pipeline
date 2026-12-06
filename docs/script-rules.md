@@ -74,8 +74,8 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   playlist, then 3 hashtags at the end (`youtube.hashtags`, `youtube.related`; pipeline/youtube_meta.py builds it).
 - **Tags:** ~3-8 core phrases plus common misspellings of the place names (youtube_meta warns above 12).
 - **File name:** the upload goes up as "<title>.mp4" (tools/yt_upload.py makes a hard link).
-- **Length:** one band, ±10 % around the rivals' last-month winning length (docs/rivals.md); not 15-20 min
-  loosely. Until the rival measurement is done the old 15-20 band stays in config.
+- **Length:** 18 min ±10 % = 16:12-19:48 (user, 2026-12-06, from docs/rivals.md); config LONG_MIN/MAX_SEC.
+- **Pace:** one fixed weekday, weekly at first; 2 a week once production is fast (rivals post ~2 a week).
 - **Captions:** burned-in text only at the retention dips (from yt_analytics / yt-retention), not the whole video.
 
 ## Pace

@@ -1211,3 +1211,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   if clear. Then rebuild, commit, full render (run 47706398936 was cancelled to batch these fixes).
 - Done 02:30 TR: JA Ranch view on 2024-06-13 (clear), c07p08s02 -> Dimmitt pivots sat. Commit ca22381. Full render
   run 47706998630 started; next: fetch -Delete, frame_audit, mix check, upscale_4k, tell the user the path.
+- 03:05 TR: render 47706998630 fetched (-Delete done): 17:22, LUFS -14.1, true peak -0.6 dBTP (course: voice peaks ~-3).
+  frame_audit ran: 35 sheets in Videos/yt-pipeline/texas-panhandle/audit; flags = stat<->map 'flash' (dark cards),
+  soft = stat cards, wide maps, Granite Mountain 1890 photo (c04p06s01), smoke photo (c08p01s02). NEXT: look at all 35
+  sheets, then --approve (+ --accept-flags), mix check, upscale_4k, logo-corner mocks. User told the mp4 path at 03:05.

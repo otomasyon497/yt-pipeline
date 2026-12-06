@@ -1176,3 +1176,7 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-06 23:50 TR: storyboard 47695427403 failed at mc07p05s02: Landsat 1986-08-17 compare image (scene exists on Planetary
   Computer, LT05 031035 0 % cloud -> network hiccup). maps._compare_images now retries 3x with a pause and puts the real error in
   the message. Storyboard re-run.
+- 2026-12-07 00:00 TR: re-run 47699500086 failed again at the same compare: KeyError 'token' = Planetary Computer's SAS API
+  refuses GitHub runners (the PC gets tokens). landsat.py: token retries honour the wait the API asks for; a committed store
+  assets/landsat/ (made on the PC with tools/landsat_fetch.py, exact command printed when a runner download fails) is
+  looked up first. Texas Dallam 1986-08-17 / 2024-08-17 pair stored (checked: clean, cloud-free). Storyboard re-run.

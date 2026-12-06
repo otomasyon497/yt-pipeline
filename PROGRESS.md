@@ -1130,3 +1130,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   `python tools/yt_analytics.py early` (15 s / 30 s / 1:00 / 2:00 for uploads with 20+ views). Commit eb91113.
   NEXT (when the user resumes Ink & Orbit): after 9 Dec compare N Idaho (old scale-fact opening) vs E Oregon (guide opening)
   with `early`; packaging (titles with the place name, covers) before new topics. Ink & Orbit still paused.
+- 2026-12-06: ElevenLabs Voice Design run (tools/eleven_design.py make): 15 previews on the Texas hook in build/voice-design
+  (ses1-5 + extra/ses1b..ses5c, ids in voices.json), 910 credits spent, 130,090 left. Pace 143-176 w/min -> projected
+  Texas length 20:07-16:28 (ses3 143 w/min is over 19:48 unless sped up). NEXT: user listens and picks; `eleven_design.py
+  save sesN --name ...`; `eleven_voice.py sample texas-panhandle --voice <id>`; user OKs text; full read.

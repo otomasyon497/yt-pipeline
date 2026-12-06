@@ -1180,3 +1180,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   refuses GitHub runners (the PC gets tokens). landsat.py: token retries honour the wait the API asks for; a committed store
   assets/landsat/ (made on the PC with tools/landsat_fetch.py, exact command printed when a runner download fails) is
   looked up first. Texas Dallam 1986-08-17 / 2024-08-17 pair stored (checked: clean, cloud-free). Storyboard re-run.
+- 2026-12-07 00:45 TR: user asked for skipped course items; approved all 4 gap fixes before Texas goes live (memory
+  texas-prelaunch-adds). Done: Texas covers on template C (place box + NA locator; A text 124 so it clears the inset);
+  tools/rival_grid.py (our covers 3rd among real search results; Texas covers all stand apart); signature sound: user
+  chose tools/sting_lab.py candidate 1 "orbit chime" -> sfx.sound("sting"), timeline.brand_sting() puts its first bell
+  on the first "Ink & Orbit" of the hook (Texas ~1:00). NEXT: logo corner mock (2 options), channel showcase texts,
+  4K + mix test, polls.

@@ -1,7 +1,9 @@
 """Procedural sound effects (numpy only: no samples, so no licence terms and no Content ID matches).
 
 Kinds: whoosh (camera flights), whoosh_long (globe dive), swoosh (lines drawing), pop (markers),
-thump (highlights), hit (chapter / title cards), ticks (numbers counting up).
+thump (highlights), hit (chapter / title cards), ticks (numbers counting up), sting (the channel's signature
+sound, chosen by the user 2026-12-07 from tools/sting_lab.py: candidate 1 "orbit chime"; plays once, under the
+branded "Ink & Orbit" line at the end of the hook, see timeline.card_sfx).
 build_track() places them on one track that media.mix_audio() lays under the narration.
 
 bank="earshot" (script.sfx_bank, 2026-11-19) takes the same kinds from earshot's bank of designed effects instead
@@ -17,8 +19,9 @@ from config import SFX_LEVEL_DB
 
 SR = 48000
 # Peak level of each kind relative to SFX_LEVEL_DB (dB).
-BASE_DB = {"whoosh": -1.0, "whoosh_long": 0.0, "swoosh": -4.0, "pop": -5.0, "thump": -2.0, "hit": 0.0, "ticks": -7.0}
-MIN_GAP = {"pop": 0.12, "whoosh": 0.5, "swoosh": 0.4, "thump": 0.3, "hit": 1.0, "whoosh_long": 1.0, "ticks": 0.5}
+BASE_DB = {"whoosh": -1.0, "whoosh_long": 0.0, "swoosh": -4.0, "pop": -5.0, "thump": -2.0, "hit": 0.0, "ticks": -7.0,
+           "sting": 3.0}  # sting: peak ~12 dB under the voice's peaks, as the user heard it in sting_1.mp3
+MIN_GAP = {"sting": 60.0, "pop": 0.12, "whoosh": 0.5, "swoosh": 0.4, "thump": 0.3, "hit": 1.0, "whoosh_long": 1.0, "ticks": 0.5}
 
 
 def _band_noise(n: int, centers: np.ndarray, width_oct: float, seed: int) -> np.ndarray:
@@ -86,8 +89,63 @@ def _earshot(sound_id: str, seed: int) -> np.ndarray:
     return y / (np.max(np.abs(y)) + 1e-12)
 
 
+def _sting() -> np.ndarray:
+    """Signature 'orbit chime' (stereo, peak 1): a 0.55 s rise, then two FM bell notes a fifth apart (D5 at 0.5 s,
+    A5 at 0.72 s) over a soft D3/A3 pad, in a 1.4 s room. Same maths as tools/sting_lab.py candidate 1: keep in step."""
+    def adsr(n, a, d):
+        t = np.arange(n) / SR
+        return np.minimum(1.0, t / a) * np.exp(-np.maximum(0.0, t - a) / d)
+
+    def bell(f, seconds, ratio=1.4, index=2.2, decay=0.9):
+        n = int(seconds * SR)
+        t = np.arange(n) / SR
+        mod = index * np.exp(-t / (decay * 0.35)) * np.sin(2 * np.pi * f * ratio * t)
+        return np.sin(2 * np.pi * f * t + mod) * adsr(n, 0.004, decay)
+
+    def band(n, lo, hi, seed):
+        spec = np.fft.rfft(np.random.default_rng(seed).standard_normal(n))
+        fr = np.fft.rfftfreq(n, 1 / SR)
+        spec[(fr < lo) | (fr > hi)] = 0
+        return np.fft.irfft(spec, n)
+
+    def place(total, part, at, gain):
+        i = int(at * SR)
+        seg = part[: len(total) - i]
+        total[i:i + len(seg)] += gain * seg
+
+    def room(x, seconds, mix, seed):
+        n = int(seconds * SR)
+        ir = np.random.default_rng(seed).standard_normal(n) * np.exp(-np.arange(n) / (seconds * SR / 6.0))
+        ir[0] = 0
+        m = len(x) + n
+        wet = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(ir / np.abs(ir).sum() * 40, m), m)
+        return np.concatenate([x, np.zeros(n)]) + mix * wet / (np.abs(wet).max() + 1e-9) * np.abs(x).max()
+
+    total = np.zeros(int(2.2 * SR))
+    n = int(0.55 * SR)
+    t = np.linspace(0, 1, n)
+    hi, lo = band(n, 300, 4500, 11), band(n, 150, 900, 12)
+    rise = ((1 - t) * lo / (np.abs(lo).max() + 1e-9) + t * hi / (np.abs(hi).max() + 1e-9)) * np.sin(0.5 * np.pi * t) ** 3
+    place(total, rise, 0.0, 0.22)
+    place(total, bell(587.33, 1.6), 0.5, 0.55)
+    place(total, bell(880.0, 1.6), 0.72, 0.5)
+    m = int(1.6 * SR)
+    tt = np.arange(m) / SR
+    pad = sum(np.sin(2 * np.pi * f * tt + 0.3 * np.sin(2 * np.pi * 0.7 * tt)) for f in (146.83, 220.0)) * adsr(m, 0.25, 0.6)
+    place(total, pad, 0.5, 0.18)
+    st = np.stack([room(total, 1.4, 0.55, 101), room(total, 1.4, 0.55, 151)], axis=1)
+    fade = int(0.25 * SR)
+    st[-fade:] *= np.linspace(1, 0, fade)[:, None]
+    return st / np.abs(st).max()
+
+
+STING_LEAD = 0.5  # seconds from the start of the sting to its first bell: the bell lands on "Ink"
+
+
 @lru_cache(maxsize=None)
 def sound(kind: str) -> np.ndarray:
+    if kind == "sting":
+        return _sting()
     if kind == "whoosh":
         return _whoosh(0.85, 0.55, 260, 1900, 650, seed=1)
     if kind == "whoosh_long":
@@ -151,8 +209,10 @@ def build_track(events: list[tuple[float, str, float]], total_sec: float, out_wa
             s = _earshot(ids[k % len(ids)], 1 + k // len(ids) % 3) * 10 ** ((db + offset) / 20)
         else:
             s = sound(kind) * 10 ** (db / 20)
-            if stereo:
+            if stereo and s.ndim == 1:
                 s = np.stack([s, s], axis=1)
+            elif not stereo and s.ndim == 2:  # the stereo sting on a mono track
+                s = s.mean(axis=1)
         i = int(t * SR)
         seg = s[: len(track) - i]
         track[i:i + len(seg)] += seg

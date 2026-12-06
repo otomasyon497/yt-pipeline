@@ -285,7 +285,23 @@ def card_sfx(timeline: dict) -> list[tuple[float, str, float]]:
                 events.append(((s["startFrame"] + text["from"]) / FPS, "pop", -1.0))
             if text["countUp"]:
                 events.append(((s["startFrame"] + text["from"]) / FPS + 0.3, "ticks", 0.0))
-    return events
+    return events + brand_sting(timeline)
+
+
+STING_LEAD = 0.5   # = sfx.STING_LEAD: the sting's first bell comes 0.5 s after it starts
+STING_WITHIN = 180  # the branded line closes the hook (hook-guide rule 16): look only in the first 3 minutes
+
+
+def brand_sting(timeline: dict) -> list[tuple[float, str, float]]:
+    """The channel's signature sound, once: its first bell on the first "Ink & Orbit" the narrator says in the hook."""
+    ws = timeline["words"]
+    norm = [re.sub(r"[^a-z&]", "", w["text"].lower()) for w in ws]
+    for i, w in enumerate(norm):
+        if ws[i]["start"] / FPS > STING_WITHIN:
+            break
+        if w == "ink" and "orbit" in norm[i + 1:i + 3]:
+            return [(max(0.0, ws[i]["start"] / FPS - STING_LEAD), "sting", 0.0)]
+    return []
 
 
 def build_narration_track(wavs: list, lay: dict, out_wav) -> float:

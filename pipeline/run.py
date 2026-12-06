@@ -242,7 +242,8 @@ def prepare(slug: str) -> None:
                 media_files[u["id"]] = f"{u['id']}.jpg"
                 try:
                     photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
-                                                         strict=not script.legacy_length, upscale=script.photo_upscale)
+                                                         strict=not script.legacy_length, upscale=script.photo_upscale,
+                                                         crop=src.photo_crop)
                 except ValueError as exc:  # collect every refused photo, so one run lists them all
                     photo_errors.append(f"{u['id']}: {exc}")
                     continue
@@ -250,7 +251,7 @@ def prepare(slug: str) -> None:
                     import photo_enhance
                     photo_enhance.depth(PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_depth.png")
                     photo_depth[u["id"]] = f"{u['id']}_depth.png"
-                photo_credits.append(credit)
+                photo_credits.append(f"{credit} (cropped)" if src.photo_crop else credit)
             elif src.type == "film":
                 path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:") else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"

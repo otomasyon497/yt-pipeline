@@ -181,16 +181,23 @@ def check_quality(img: Image.Image, ref: str) -> dict:
     return q
 
 
-def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool = True, upscale: bool = False) -> str:
+def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool = True, upscale: bool = False,
+            crop: tuple[float, float, float, float] | None = None) -> str:
     """Write the photo (fit inside the frame, with headroom for a slow push-in) and a blurred, darkened
     full-frame background from the same picture. Returns "cover" for near-16:9 pictures, else "contain".
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
-    UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other."""
+    UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
+    crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off."""
     img = Image.open(src).convert("RGB")
     if upscale and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
         import photo_enhance
         img = Image.open(photo_enhance.upscale(src)).convert("RGB")
+    if crop:
+        l, t, r, b = crop
+        if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
+            raise ValueError(f"photo_crop {crop}: needs 0 <= left < right <= 1 and 0 <= top < bottom <= 1")
+        img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
     try:
         q = check_quality(img, ref or src.name)
     except ValueError as e:

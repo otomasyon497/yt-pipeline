@@ -259,7 +259,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Palo Duro canyon 5 14 2025.jpg",
-       "on_screen_text": "Palo Duro Canyon"
+       "on_screen_text": "Palo Duro Canyon",
+       "photo_crop": [
+        0.19,
+        0.0,
+        1.0,
+        0.81
+       ]
       },
       {
        "type": "photo",
@@ -1246,7 +1252,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Palo Duro canyon 5 14 2025.jpg",
-       "on_screen_text": "Palo Duro Canyon"
+       "on_screen_text": "Palo Duro Canyon",
+       "photo_crop": [
+        0.19,
+        0.0,
+        1.0,
+        0.81
+       ]
       },
       {
        "type": "stat",

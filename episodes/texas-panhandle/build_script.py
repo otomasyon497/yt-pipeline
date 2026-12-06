@@ -70,10 +70,12 @@ def sat(at, lon, lat, span, label=None, date=None, **kw):
     return m(at, v(near(lon, lat, max(span, SAT_MIN_SPAN)), date=date, **kw), text=label)
 
 
-def photo(at, name, text=None):
+def photo(at, name, text=None, crop=None):
     d = {"type": "photo", "at": at, "photo": name if name.startswith("File:") else "File:" + name}
     if text:
         d["on_screen_text"] = text
+    if crop:
+        d["photo_crop"] = list(crop)
     return d
 
 
@@ -187,6 +189,7 @@ PH_TAYLOR = "Abner Taylor (Illinois Congressman).jpg"
 PH_LLANO = "Llano Estacado Caprock at Sunrise.jpg"
 PH_LLANO1900 = "Llano Estacado 1900.jpg"
 PH_PD1 = "Palo Duro canyon 5 14 2025.jpg"
+PD1_CROP = (0.19, 0.0, 1.0, 0.81)  # the camera printed its date stamp bottom right: cut it off, keep 16:9
 PH_PD2 = "Palo Duro Canyon from CCC Overlook 2024.jpg"
 PH_PD3 = "Public Lands Institute - Palo Duro Canyon State Park - 008.tif"
 PH_PD4 = "Palo Duro Canyon 2.jpg"
@@ -322,7 +325,7 @@ chapter(
       m(0, v(PHV, highlight=[PH_ALT, WV_ON]), text="West Virginia at the same scale"),
       stat("Since 2010, nearly every", "24 OF 26", "Panhandle counties with fewer people in 2024 than in 2010", CENSUS)),
     P("P5",
-      photo(0, PH_PD1, "Palo Duro Canyon"),
+      photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
       photo("Where one Sunday afternoon", PH_SPEARMAN, "Spearman, Texas, 14 April 1935"),
       photo("And where, in 2024,", PH_FIRE_TMO, "The Panhandle from orbit, 2 March 2024")),
     P("P6",
@@ -393,7 +396,7 @@ chapter(
     P("P18b",
       photo(0, PH_PD5, "The walls of Palo Duro Canyon")),
     P("P19",
-      photo(0, PH_PD1, "Palo Duro Canyon"),
+      photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
       stat("captured about fourteen hundred", "~1,424", "Horses and mules captured, 28 Sept 1874; most were shot", THC)),
     P("P20",
       sat(0, -101.70, 34.93, 0.4, "Palo Duro Canyon"),

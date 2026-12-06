@@ -262,6 +262,9 @@ class Shot(BaseModel):
     source: Literal["auto", "pexels", "pixabay"] = "auto"  # stock: auto = Pexels, then Pixabay if nothing fits
     prompt: Optional[str] = None  # ai_image
     photo: Optional[str] = None  # photo: Wikimedia Commons "File:..." (public domain / CC0 / CC BY only) or "nasa:<nasa_id>"
+    # photo: keep only this part, as fractions (left, top, right, bottom), e.g. to cut a camera's date stamp off.
+    # The credit then says "cropped" (CC BY asks us to mark changes).
+    photo_crop: Optional[tuple[float, float, float, float]] = None
     # film: a Commons video "File:....webm" or "nasa:<nasa_id>" (archival film; same licence rules), from
     # `film_start` seconds in, as long as the shot lasts
     film: Optional[str] = None

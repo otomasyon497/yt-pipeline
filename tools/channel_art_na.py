@@ -21,9 +21,9 @@ PLACES = {
     "northern-maine-empty": (-68.9, 46.8), "nevada-empty": (-116.6, 39.3), "wyoming-empty": (-107.5, 43.0),
     "northern-idaho": (-116.3, 47.4), "eastern-oregon": (-118.5, 43.8), "canadian-shield": (-85.0, 52.0),
     "florida-big-bend": (-83.6, 29.9), "olympic-peninsula": (-123.6, 47.8), "louisiana-land-loss": (-90.5, 29.5),
-    "outer-banks": (-75.6, 35.5), "florida-keys": (-81.3, 24.8), "chesapeake-bay-bridge-tunnel": (-76.1, 37.0),
+    "outer-banks": (-75.6, 35.25), "florida-keys": (-81.3, 24.8), "chesapeake-bay-bridge-tunnel": (-76.1, 37.0),
     "great-salt-lake": (-112.5, 41.1), "colorado-river": (-112.1, 36.1), "ogallala-aquifer": (-101.0, 37.5),
-    "permian-basin": (-102.5, 31.9), "mississippi-old-river": (-91.7, 31.1),
+    "permian-basin": (-102.5, 31.9), "mississippi-old-river": (-91.7, 31.1), "texas-panhandle": (-101.8, 35.1),
 }
 BOUNDS = (-135, 18, -55, 60)
 
@@ -64,21 +64,56 @@ def fade_edges(img: Image.Image, frac: float = 0.16) -> Image.Image:
 
 
 def banner() -> Image.Image:
+    """Text left, map right, both inside the band every device shows (2560x423 desktop, 1546x423 phone).
+
+    2026-12-07 fix: the tagline sat on the band's bottom edge and some dots were half cut on desktop. Now the text
+    block is centred in the band with even margins, and the map is scaled so every dot south of 50 N sits fully
+    inside the phone-safe area (Canadian Shield's dot falls fully outside: TV only), never across an edge.
+    """
     W, H = 2560 * SS, 1440 * SS
     img = Image.new("RGB", (W, H), NAVY)
-    # map on the right half of the TV-safe band, text in the 1546x423 centre safe area
-    # bounds chosen so every cut edge is in the ocean or off the canvas: north and east run off the frame
-    m = land_layer(1500 * SS, bounds=(-135, 14, -50, 70), dot_r=12 * SS)
-    img.paste(m, (1250 * SS, 1250 * SS - m.height), m)
+    band_top, band_h = (1440 - 423) // 2, 423
+    safe_l, safe_r = (2560 - 1546) // 2, (2560 + 1546) // 2
     d = ImageDraw.Draw(img)
-    f1 = ImageFont.truetype(str(ANTON), 112 * SS)
-    f2 = ImageFont.truetype(str(ANTON), 54 * SS)
-    left = (W - 1546 * SS) // 2 + 10 * SS
-    top = (H - 423 * SS) // 2
-    d.text((left, top + 20 * SS), "WHY ALMOST NOBODY", font=f1, fill=CREAM)
-    d.text((left, top + 170 * SS), "LIVES HERE", font=f1, fill=CREAM)
-    d.rectangle([left, top + 318 * SS, left + 560 * SS, top + 330 * SS], fill=AMBER)  # the brand stroke
-    d.text((left, top + 345 * SS), "NEW VIDEO EVERY SUNDAY", font=f2, fill=AMBER)
+    f1 = ImageFont.truetype(str(ANTON), 90 * SS)
+    f2 = ImageFont.truetype(str(ANTON), 46 * SS)
+    left = safe_l + 12
+    lines = [("WHY ALMOST NOBODY", f1, CREAM, 0), ("LIVES HERE", f1, CREAM, 16), (None, None, AMBER, 26),
+             ("NEW VIDEO EVERY SUNDAY", f2, AMBER, 22)]
+    # measure the block (real ink boxes), then centre it in the band
+    parts, y, text_r = [], 0, left
+    for text, font, colour, gap in lines:
+        y += gap
+        if text is None:
+            parts.append((None, None, colour, y))
+            y += 11
+            continue
+        bb = d.textbbox((0, 0), text, font=font)
+        parts.append((text, font, colour, y - bb[1] / SS))
+        y += (bb[3] - bb[1]) / SS
+        text_r = max(text_r, left + (bb[2] - bb[0]) / SS)
+    y0 = band_top + (band_h - y) / 2
+    for text, font, colour, dy in parts:
+        if text is None:
+            d.rectangle([left * SS, (y0 + dy) * SS, (left + 450) * SS, (y0 + dy + 11) * SS], fill=colour)
+        else:
+            d.text((left * SS, (y0 + dy) * SS), text, font=font, fill=colour)
+    # map: fit the dots (south of 50 N) into the box right of the text, inside the phone-safe band
+    r = 10
+    pts = [ll for ll in PLACES.values() if ll[1] < 50]
+    lo0, lo1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    la0, la1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    bx0, bx1 = text_r + 80 + r, safe_r - 12 - r
+    by0, by1 = band_top + 20 + r, band_top + band_h - 20 - r
+    sc = min((bx1 - bx0) / float(geo.mx(lo1) - geo.mx(lo0)), (by1 - by0) / float(geo.my(la0) - geo.my(la1)))
+    bounds = (-175, 14, -10, 80)  # wide, so every cut edge falls off the canvas or in the sea
+    width = int(float(geo.mx(bounds[2]) - geo.mx(bounds[0])) * sc)
+    m = land_layer(width * SS, bounds=bounds, dot_r=r * SS)
+    cx = (float(geo.mx((lo0 + lo1) / 2)) - float(geo.mx(bounds[0]))) * sc
+    mid_y = (float(geo.my(la0)) + float(geo.my(la1))) / 2
+    cy = (mid_y - float(geo.my(bounds[3]))) * sc
+    ox, oy = (bx0 + bx1) / 2 - cx, (by0 + by1) / 2 - cy
+    img.paste(m, (int(ox * SS), int(oy * SS)), m)
     return img.resize((2560, 1440), Image.LANCZOS)
 
 

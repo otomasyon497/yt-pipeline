@@ -59,7 +59,56 @@ Length target 16:12-19:48 = 2,580-3,150 words. Research depth: rich (see spine) 
 Tease-and-pay (hook-guide 15): open with the horses or the Capitol trade, pay "why it matters for who lives here
 today" in chapter 3; re-tease at 0:25 and after chapter 2.
 
-## Open for round 2
+## Round 2 (2026-12-06): opening = THE CAPITOL TRADE (user's pick, hook b)
+
+Rivals read (competitors.md): both give the Capitol deal one line; The Hidden States gets its size wrong
+("larger than Connecticut"). So the deal is our open space: open with it, tease "what that one trade did to
+who lives here", pay it in chapter 3.
+
+| # | Fact | Source | Strength |
+|---|---|---|---|
+| C1 | The 1879 legislature approved the new Capitol and set aside Panhandle land to pay for it; the old capitol burned in 1881 (it was already due to be replaced) | KUT 2015 (Weber), TSLAC "Fear, Force, and Leather" | good |
+| C2 | 1882: the contract went to Mattheas Schnell of Illinois, who passed it 12 days later to the syndicate of Sen. Charles B. Farwell, John V. Farwell and Rep. Abner Taylor (Chicago); builder Gustav Wilke | KUT (citing SWHQ) | good |
+| C3 | Payment: "more than three million acres" (KUT); 3,050,000 acres (Wikipedia/Plains Humanities); in 10 Panhandle counties | KUT, Plains Humanities | say "three million acres" |
+| C4 | The Capitol was to use native stone; limestone was too soft for the outside -> red granite from the Burnet/Marble Falls area (TSLAC: near Burnet; KUT: Marble Falls), adding $613,865 | TSLAC, KUT | say "red granite from the Texas Hill Country" |
+| C5 | Up to 500 state convicts were allowed to work the quarries (KUT, Austin library); prisoners at the Rusk prison iron works made the dome, columns and decorative iron (TSLAC) | KUT, TSLAC | good; Texas Highways: mostly African American (403 on fetch -> attribute or skip) |
+| C6 | The granite cutters' union boycotted; the builder recruited in Aberdeen, Scotland (1885); 88 arrived in New York (KUT; TSLAC says 88 recruited); by May 1887 only 15 remained | KUT, TSLAC | say "dozens of stonecutters from Scotland" |
+| C7 | Federal charge under the Alien Contract Labor Act (indicted July 1886): $64,000 reduced to $8,000 + $500 to the union (KUT) vs $65,000 reduced to $9,000 (TSLAC) | KUT, TSLAC | conflict -> "a fine of tens of thousands, later cut to a few thousand" or skip numbers |
+| C8 | Cornerstone March 1885; completed and celebrated May 1888 (formal acceptance delayed by a leaking roof); cost $3,744,630.60 total | KUT, Wikipedia XIT/Capitol | good |
+| C9 | Stands 14.64 ft taller than the US Capitol (302.64 ft vs 288 ft, measured from different points) | Texas State Preservation Board "Myths and Legends" | primary; attribute "the state says" |
+| C10 | The syndicate raised money in London: Capitol Freehold Land and Investment Company, Ltd. (1885), British and US investors; cattle arrived summer 1885 | Plains Humanities, Wikipedia XIT | good |
+| C11 | The plan was colonisation: ranch only "until farmers arrived"; sales began 1901 to repay the London bonds; mostly big blocks to cattlemen (Littlefield bought ~236,000-275,000 acres), small lots to farmers; 320,000 acres left by the 1930s; last sold 1963 | Plains Humanities, NPS Prospector, Wikipedia | good; Littlefield figure conflicts -> "a quarter of a million acres" |
+| C12 | Dalhart founded 1901 ("XIT City"); headquarters at Channing from 1890; the town of Farwell named for the investors | Wikipedia Dalhart, THC Atlas | good |
+| W1 | High Plains Water District 2025: average change -0.66 ft, average saturated thickness 51 ft (2024: -0.90 ft, 52 ft); ~1,340 wells measured each winter | hpwd.org "2025 water level measurements are complete" | primary (district is south of the Panhandle's top tier: say "on the Texas High Plains") |
+| F1 | Smokehouse Creek: Texas A&M Forest Service final update 16 Mar 2024, 1,058,482 acres, 100 % contained; 2 deaths; 500+ structures; state count 7,350 animals killed (other estimates to 15,000 cattle); legislative committee: impact could exceed $1 billion; power lines (Xcel) | TAMFS via Dallas News, Fox Weather, NPR 2025, Farm Policy News | good; "thousands of cattle" |
+| E1 | Panhandle wind: ERCOT Sept 2023 assessment ~4,410 MW installed | ERCOT seasonal assessment | dated; current figure not found (ERCOT PDFs 403) -> "more than 4,000 megawatts" |
+
+### Opening draft (user picks the final wording in the 2-minute human touch)
+"In 1879 Texas wanted the grandest capitol building in America, and it had almost no money to pay for it [check: "land-rich, cash-poor" needs a source]. So it
+paid in land: three million acres of the Panhandle, an area bigger than Delaware and Rhode Island put together.
+The building still stands in Austin, taller than the Capitol in Washington. The land went to a group of Chicago
+investors with London money behind them. And that one trade is a big part of why, a century and a half later,
+almost nobody lives up here." [tease: what the trade did -> paid in chapter 3; branded line at ~0:25]
+
+## Pictures (real only; rights to confirm per file at download)
+| Need | Source | Rights note |
+|---|---|---|
+| Capitol today, dome, Goddess of Liberty | Wikimedia Commons (many CC/PD) | per file |
+| Capitol under construction (derricks c. 1887; convicts at the granite columns c. 1885) | TSLAC (1965/089-14 etc.), Briscoe Center di_04188, TSPB historic photos | courtesy lines, not PD statements -> ask/verify; 1880s unpublished photos may still be PD in the US (author d. >70 y) - check |
+| XIT cowboys and brand | LoC: W. D. Harper 1903-04 "Men on day herd with the XIT, FDW and JA" | check LoC rights field; Erwin E. Smith (1905-12) is Amon Carter copyright -> no |
+| Map of the Capitol land reservation | Texas State Archives map 07080 | state archive; check |
+| Dust Bowl | LoC FSA (public domain): Rothstein, "Dust storm over the Panhandle and the town of Amarillo" 1936 (2004674150); "Heavy black clouds of dust rising over the Texas Panhandle" Mar 1936 (fsa.8b27276); Lange "Dust Bowl, north of Dalhart" Jun 1938 | PD (FSA) |
+| 2024 fire scar | NASA Earth Observatory "Fires Char Cattle Country" (Terra MODIS 2 Mar 2024, Landsat) | NASA, credit line |
+| Pivots then and now | Landsat (USGS, PD) 1984 vs 2025 | PD |
+| Palo Duro Canyon, Caprock | Commons | per file |
+| Our own maps | the 26 counties, the XIT outline, Capitol -> Panhandle line, rail lines 1887, Amarillo share | ours |
+
+## Open for round 3 (before gate 1)
+- Census 2020 per-county table (data.census.gov) for the "X counties under 2,000 people" line; county peak years.
+- XIT outline geometry (THC/ Texas State Archives map) for our map.
+- Current ERCOT Panhandle wind MW (PDF blocked: try the ERCOT site in Chrome).
+
+## Open for round 2 (done above, kept for the record)
 - Rival transcripts (Coordinate X YIM4rJRD0FA, The Hidden States p2vcBFok3bU) -> competitors.md: what they cover,
   so our angle (the land given away + the water) stays different.
 - Primary pages: Census 2020 county sums, TSHA Handbook entries (XIT, Tascosa, Borger, Palo Duro), High Plains

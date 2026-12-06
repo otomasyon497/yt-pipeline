@@ -27,7 +27,58 @@ import commons  # noqa: E402
 W, H, SS = 1280, 720, 2
 FONTS = [Path(__file__).parent / "assets" / "Anton-Regular.ttf", Path("C:/Windows/Fonts/impact.ttf"),
          Path(__file__).parent / "assets" / "BebasNeue-Regular.ttf"]
-COLORS = {"white": (255, 255, 255), "yellow": (255, 214, 10), "red": (232, 36, 30)}
+COLORS = {"white": (255, 255, 255), "yellow": (255, 214, 10), "red": (232, 36, 30), "amber": (245, 166, 35)}
+# Brand (overhaul 2026-12-06, docs/io-overhaul-plan.md): navy 60 / cream 30 / amber 10, as remotion/src/theme.ts.
+NAVY, CREAM, AMBER = (11, 15, 26), (244, 241, 234), (245, 166, 35)
+
+
+def place_tag(img: Image.Image, text: str) -> None:
+    """Fixed place label: amber box, navy capitals, bottom-LEFT (bottom-right stays free for the duration badge)."""
+    f = font(64 * SS)
+    d = ImageDraw.Draw(img)
+    bb = f.getbbox(text)
+    pad_x, pad_y = 22 * SS, 14 * SS
+    x, y = 40 * SS, H * SS - 40 * SS - (bb[3] - bb[1]) - 2 * pad_y
+    d.rectangle([x, y, x + bb[2] + 2 * pad_x, y + (bb[3] - bb[1]) + 2 * pad_y], fill=AMBER, outline=NAVY, width=5 * SS)
+    d.text((x + pad_x, y + pad_y - bb[1]), text, font=f, fill=NAVY)
+
+
+def locator(img: Image.Image, spec: dict) -> None:
+    """North America locator inset, top-right: cream land on navy, the subject in red (admin-1 name or lon/lat)."""
+    import geo
+    from shapely.geometry import box
+    clip = box(*spec.get("bounds", (-135, 18, -55, 60)))  # lon/lat; default: the US, southern Canada, northern Mexico
+    land = [geo.country_geom(c, "50m").intersection(clip) for c in ("USA", "CAN", "MEX")]
+    bx0, by0, bx1, by1 = clip.bounds
+    x0, x1 = float(geo.mx(bx0)), float(geo.mx(bx1))
+    y0, y1 = float(geo.my(by1)), float(geo.my(by0))
+    size = 300 * SS
+    sx = size / (x1 - x0)
+    hgt = int((y1 - y0) * sx)
+    inset = Image.new("RGB", (size, hgt), NAVY)
+    d = ImageDraw.Draw(inset)
+
+    def polys(g):
+        for p in getattr(g, "geoms", [g]):
+            if p.geom_type == "Polygon":
+                yield [((float(geo.mx(lo)) - x0) * sx, (float(geo.my(la)) - y0) * sx) for lo, la in p.exterior.coords]
+    for g in land:
+        for pts in polys(g):
+            d.polygon(pts, fill=CREAM)
+    if spec.get("admin1"):
+        hit = geo.admin1(spec["admin1"])
+        if hit:
+            for pts in polys(hit[1]):
+                d.polygon(pts, fill=COLORS["red"])
+    if spec.get("lonlat"):
+        lo, la = spec["lonlat"]
+        cx, cy = (float(geo.mx(lo)) - x0) * sx, (float(geo.my(la)) - y0) * sx
+        r = 13 * SS
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=COLORS["red"], outline=NAVY, width=3 * SS)
+    border = 6 * SS
+    framed = Image.new("RGB", (size + 2 * border, hgt + 2 * border), AMBER)
+    framed.paste(inset, (border, border))
+    img.paste(framed, (W * SS - framed.width - 36 * SS, 36 * SS))
 VIDEOS = Path.home() / "Videos" / "yt-pipeline"
 
 
@@ -81,6 +132,10 @@ def build(cfg: dict) -> Image.Image:
         th = 26 * SS
         d.polygon([(lx + 6 * SS, y_line), (x_end, y_line - th * 0.6), (x_end + 10 * SS, y_line + th * 0.2),
                    (lx + 10 * SS, y_line + th)], fill=COLORS["red"], outline=(8, 8, 10))
+    if cfg.get("place"):
+        place_tag(img, cfg["place"])
+    if cfg.get("locator"):
+        locator(img, cfg["locator"])
     return img.resize((W, H), Image.LANCZOS)
 
 

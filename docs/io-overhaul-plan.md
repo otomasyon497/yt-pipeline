@@ -35,7 +35,7 @@ word list. Everything in sections 3-4 that says "from rivals" waits for this.
 ## 4. Format and script
 | Item | Status |
 |---|---|
-| Narrow frame: "why almost nobody lives in X / why X is empty", one region (North America) for 10 videos | USER confirms |
+| Narrow frame: "why almost nobody lives in X / why X is empty", one region (North America) for 10 videos | DONE (user, 2026-12-06) |
 | Length: 18 min ±10 % = 16:12-19:48 (config LONG_MIN/MAX_SEC) | DONE (user, 2026-12-06) |
 | Tease early, pay late, re-tease (hook-guide 15) | DONE |
 | Branded second at the end of the hook (16); first picture = cover palette/object (17) | DONE |

@@ -5,7 +5,7 @@ never edited. Sources: docs/course-notes/stage1-5, mastery notes, niche-playbook
 Status keys: DONE (in repo), USER (needs the user's decision), STUDIO (a YouTube-side change, needs approval),
 VOICE (waits for ElevenLabs with the user at the PC), NEXT (Claude can do it without approval).
 
-## 1. The old videos: decision needed (USER)
+## 1. The old videos: DECIDED 2026-12-06 -> option A (same channel, new era; nothing hidden or deleted)
 The user wanted to hide the old videos. The course is firm: deleting, hiding or unlisting videos hurts a channel
 (broken links and engagement, reviewers still see hidden videos). Two clean options:
 - **A. Same channel, new era:** keep every old video public; the new style takes over through a new banner, profile,

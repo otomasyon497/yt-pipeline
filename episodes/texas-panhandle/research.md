@@ -1,6 +1,6 @@
 # Texas Panhandle: research (round 1, 2026-12-06) — new-era episode 1
 
-Working title options (5 typed, user picks; must differ from Coordinate X's "Why Almost NOBODY Lives On Texas' Panhandle"):
+TITLE (user, 2026-12-06): **Texas Traded This Land for One Building**. Options were (5 typed; must differ from Coordinate X's "Why Almost NOBODY Lives On Texas' Panhandle"):
 1. Question: **Why Is the Texas Panhandle So Empty?** (37)
 2. Shock: **Texas Traded This Land for One Building** (40)
 3. Paradox: **America's Richest Farmland Is Emptying Out** (43) [check: "richest" must be sourced or dropped]
@@ -84,7 +84,7 @@ who lives here", pay it in chapter 3.
 | E1 | Panhandle wind: ERCOT Sept 2023 assessment ~4,410 MW installed | ERCOT seasonal assessment | dated; current figure not found (ERCOT PDFs 403) -> "more than 4,000 megawatts" |
 
 ### Opening draft (user picks the final wording in the 2-minute human touch)
-"In 1879 Texas wanted the grandest capitol building in America, and it had almost no money to pay for it [check: "land-rich, cash-poor" needs a source]. So it
+"In the 1880s Texas wanted the grandest capitol building in America, and it had almost no money to pay for it (R6). So it
 paid in land: three million acres of the Panhandle, an area bigger than Delaware and Rhode Island put together.
 The building still stands in Austin, taller than the Capitol in Washington. The land went to a group of Chicago
 investors with London money behind them. And that one trade is a big part of why, a century and a half later,
@@ -103,7 +103,39 @@ almost nobody lives up here." [tease: what the trade did -> paid in chapter 3; b
 | Palo Duro Canyon, Caprock | Commons | per file |
 | Our own maps | the 26 counties, the XIT outline, Capitol -> Panhandle line, rail lines 1887, Amarillo share | ours |
 
-## Open for round 3 (before gate 1)
+## Round 3 (2026-12-06)
+
+| # | Fact | Source | Strength |
+|---|---|---|---|
+| R1 | 26 counties: 427,927 (2010 census) -> 434,381 (2020 base) -> 438,048 (2024 est.); land 25,754 sq mi; 17.0 people/sq mi | Census popest co-est2020/co-est2024, 2020 Gazetteer (our sums; scratch table below) | primary |
+| R2 | 24 of the 26 counties have fewer people in 2024 than in 2010; only Randall (+24.7 %, Amarillo's south side and Canyon) and Dallam (+12.3 %) grew | same | primary; strong line |
+| R3 | Potter + Randall (Amarillo) = 60.5 % of all Panhandle people (2024) -> settles the 60 vs 72 % conflict (P3): "six in ten" | same | primary |
+| R4 | Roberts County: 837 people on 924 sq mi (< 1 per sq mi); 4 counties under 2,000 (Roberts, Briscoe, Armstrong, Oldham); 12 of 26 under 5,000 | same | primary |
+| R5 | The Panhandle = ~9.9 % of Texas land, ~1.4 % of its people (2024) | same | primary |
+| R6 | "Cash-poor and land-rich": the 1875 constitutional convention ordinance appropriated 3 million acres for a new capitol, carried into the 1876 Constitution; SB 21 (16th Legislature, 1879) designated, surveyed and sold 3,050,000 acres (the extra 50,000 paid for the survey); the state valued the 3 million acres at $1.5 million in 1882 (~50 cents an acre) | Texas Legislative Reference Library "Legislative Foundations for the Capitol" (2018); TSPB Capitol history; Texas Co-op Power | good; the 50-cents line is a hook detail |
+| R7 | XIT = parts of 10 counties along the New Mexico line: Dallam, Hartley, Oldham, Deaf Smith, Parmer, Castro, Bailey, Lamb, Cochran, Hockley (TTU lists 9, no Cochran); ~200-220 miles long, ~30 wide. "XIT = Ten in Texas" is a myth -> do not say it | xitranch.com history, TTU SW Collection, Plains Humanities | good |
+| R8 | The old XIT counties inside the Panhandle today: Dallam 7,526, Hartley 4,996, Oldham 1,823 (1.2/sq mi), Deaf Smith 18,495, Parmer 9,669, Castro 7,380 (2024); Hartley -17.6 %, Oldham -11.2 % since 2010 | R1 table | primary; map: these counties highlighted, "approximate outline" |
+| R9 | Panhandle wind (ERCOT): 4,247 MW (fall 2022), ~4,410 MW (Sept 2023); current figure not published in a form we can read | ERCOT SARA/MORA | say "more than 4,000 megawatts" |
+
+Not used (unverified): "many counties peaked around 1930" (Coordinate X, no source found) -> drop, or check
+Texas Almanac historical county tables in round 4 if the script needs it.
+
+County table (2010 census / 2020 base / 2024 est / land sq mi / density 2024 / change 2010-24):
+Roberts 929/829/837/924/0.9/-9.9 % · Briscoe 1,637/1,437/1,494/900/1.7/-8.7 % · Armstrong 1,901/1,848/1,809/909/2.0/-4.8 %
+· Oldham 2,052/1,758/1,823/1,501/1.2/-11.2 % · Collingsworth 3,057/2,653/2,611/918/2.8/-14.6 % · Sherman 3,034/2,784/2,771/923/3.0/-8.7 %
+· Hall 3,353/2,819/2,828/883/3.2/-15.7 % · Lipscomb 3,302/3,061/2,880/932/3.1/-12.8 % · Hemphill 3,807/3,384/3,134/906/3.5/-17.7 %
+· Donley 3,677/3,262/3,193/927/3.4/-13.2 % · Wheeler 5,410/4,987/4,824/915/5.3/-10.8 % · Hartley 6,062/5,366/4,996/1,462/3.4/-17.6 %
+· Hansford 5,613/5,273/5,006/920/5.4/-10.8 % · Carson 6,182/5,801/5,822/920/6.3/-5.8 % · Childress 7,041/6,667/6,679/697/9.6/-5.1 %
+· Swisher 7,854/6,973/6,877/890/7.7/-12.4 % · Castro 8,062/7,372/7,380/894/8.3/-8.5 % · Dallam 6,703/7,134/7,526/1,503/5.0/+12.3 %
+· Parmer 10,269/9,870/9,669/881/11.0/-5.8 % · Ochiltree 10,223/10,013/9,717/918/10.6/-4.9 % · Deaf Smith 19,372/18,584/18,495/1,497/12.4/-4.5 %
+· Hutchinson 22,150/20,620/19,721/887/22.2/-11.0 % · Gray 22,535/21,225/20,888/926/22.6/-7.3 % · Moore 21,904/21,363/21,872/900/24.3/-0.1 %
+· Potter 121,073/118,557/114,649/908/126.2/-5.3 % · Randall 120,725/140,741/150,547/913/164.9/+24.7 %
+
+## Research status
+Rounds 1-3 done. Enough for 2,580-3,150 words. Next: episode-plan gate 1 (outline, word budget, picture counts),
+then 3 openings for the user's 2-minute touch, then the script and fact-check.
+
+## Open for round 3 (done above, kept for the record)
 - Census 2020 per-county table (data.census.gov) for the "X counties under 2,000 people" line; county peak years.
 - XIT outline geometry (THC/ Texas State Archives map) for our map.
 - Current ERCOT Panhandle wind MW (PDF blocked: try the ERCOT site in Chrome).

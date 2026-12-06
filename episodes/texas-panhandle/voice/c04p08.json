@@ -1,0 +1,100 @@
+{
+ "text": "Eighty-eight Scots reached New York. Two years later, only fifteen of them were still on the job.",
+ "text_hash": "6cfede4202af8d6f",
+ "words": [
+  [
+   "Eighty-eight",
+   0.0,
+   0.48
+  ],
+  [
+   "Scots",
+   0.56,
+   1.04
+  ],
+  [
+   "reached",
+   1.08,
+   1.36
+  ],
+  [
+   "New",
+   1.44,
+   1.52
+  ],
+  [
+   "York.",
+   2.0,
+   2.533
+  ],
+  [
+   "Two",
+   2.587,
+   2.64
+  ],
+  [
+   "years",
+   2.72,
+   2.88
+  ],
+  [
+   "later,",
+   2.96,
+   3.56
+  ],
+  [
+   "only",
+   3.6,
+   4.0
+  ],
+  [
+   "fifteen",
+   4.04,
+   4.56
+  ],
+  [
+   "of",
+   4.6,
+   4.64
+  ],
+  [
+   "them",
+   4.72,
+   4.8
+  ],
+  [
+   "were",
+   4.88,
+   5.04
+  ],
+  [
+   "still",
+   5.12,
+   5.28
+  ],
+  [
+   "on",
+   5.32,
+   5.36
+  ],
+  [
+   "the",
+   5.44,
+   5.52
+  ],
+  [
+   "job.",
+   5.6,
+   6.56
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

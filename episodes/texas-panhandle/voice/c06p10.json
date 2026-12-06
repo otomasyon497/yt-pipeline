@@ -1,0 +1,140 @@
+{
+ "text": "If you had been here in 1935, would you have joined the Last Man Club, or loaded the truck? Tell us which you'd have done.",
+ "text_hash": "ceb6751d55ed175d",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.2,
+   0.24
+  ],
+  [
+   "had",
+   0.32,
+   0.4
+  ],
+  [
+   "been",
+   0.52,
+   0.64
+  ],
+  [
+   "here",
+   0.72,
+   0.8
+  ],
+  [
+   "in",
+   0.88,
+   0.96
+  ],
+  [
+   "1935,",
+   1.04,
+   2.36
+  ],
+  [
+   "would",
+   2.4,
+   2.48
+  ],
+  [
+   "you",
+   2.56,
+   2.6
+  ],
+  [
+   "have",
+   2.64,
+   2.8
+  ],
+  [
+   "joined",
+   2.92,
+   3.04
+  ],
+  [
+   "the",
+   3.12,
+   3.2
+  ],
+  [
+   "Last",
+   3.36,
+   3.52
+  ],
+  [
+   "Man",
+   3.6,
+   3.84
+  ],
+  [
+   "Club,",
+   4.08,
+   4.36
+  ],
+  [
+   "or",
+   4.4,
+   4.64
+  ],
+  [
+   "loaded",
+   4.76,
+   4.88
+  ],
+  [
+   "the",
+   4.92,
+   4.96
+  ],
+  [
+   "truck?",
+   5.04,
+   5.88
+  ],
+  [
+   "Tell",
+   5.92,
+   6.0
+  ],
+  [
+   "us",
+   6.08,
+   6.24
+  ],
+  [
+   "which",
+   6.36,
+   6.48
+  ],
+  [
+   "you'd",
+   6.52,
+   6.64
+  ],
+  [
+   "have",
+   6.72,
+   6.8
+  ],
+  [
+   "done.",
+   7.32,
+   7.92
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

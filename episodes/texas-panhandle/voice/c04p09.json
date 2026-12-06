@@ -1,0 +1,100 @@
+{
+ "text": "In May 1888 the new capitol opened with a week of celebrations, and Texas had its building.",
+ "text_hash": "c40b59b3e1c39259",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "May",
+   0.32,
+   0.48
+  ],
+  [
+   "1888",
+   0.56,
+   1.76
+  ],
+  [
+   "the",
+   1.84,
+   1.92
+  ],
+  [
+   "new",
+   2.0,
+   2.08
+  ],
+  [
+   "capitol",
+   2.16,
+   2.64
+  ],
+  [
+   "opened",
+   2.72,
+   2.96
+  ],
+  [
+   "with",
+   3.04,
+   3.12
+  ],
+  [
+   "a",
+   3.36,
+   3.44
+  ],
+  [
+   "week",
+   3.52,
+   3.6
+  ],
+  [
+   "of",
+   3.68,
+   3.76
+  ],
+  [
+   "celebrations,",
+   3.88,
+   4.84
+  ],
+  [
+   "and",
+   4.88,
+   5.2
+  ],
+  [
+   "Texas",
+   5.28,
+   5.68
+  ],
+  [
+   "had",
+   5.76,
+   5.84
+  ],
+  [
+   "its",
+   5.92,
+   6.0
+  ],
+  [
+   "building.",
+   6.44,
+   6.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

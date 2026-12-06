@@ -1,0 +1,120 @@
+{
+ "text": "Today about two hundred and seventy thousand people live in and around Amarillo, more than half of everyone in the Panhandle.",
+ "text_hash": "85ad3a33377be049",
+ "words": [
+  [
+   "Today",
+   0.0,
+   0.48
+  ],
+  [
+   "about",
+   0.64,
+   0.96
+  ],
+  [
+   "two",
+   1.04,
+   1.12
+  ],
+  [
+   "hundred",
+   1.2,
+   1.44
+  ],
+  [
+   "and",
+   1.56,
+   1.68
+  ],
+  [
+   "seventy",
+   1.76,
+   2.16
+  ],
+  [
+   "thousand",
+   2.24,
+   2.64
+  ],
+  [
+   "people",
+   2.72,
+   3.12
+  ],
+  [
+   "live",
+   3.2,
+   3.44
+  ],
+  [
+   "in",
+   3.6,
+   3.76
+  ],
+  [
+   "and",
+   3.84,
+   3.92
+  ],
+  [
+   "around",
+   4.0,
+   4.32
+  ],
+  [
+   "Amarillo,",
+   4.4,
+   5.24
+  ],
+  [
+   "more",
+   5.28,
+   5.44
+  ],
+  [
+   "than",
+   5.56,
+   5.68
+  ],
+  [
+   "half",
+   5.76,
+   6.0
+  ],
+  [
+   "of",
+   6.12,
+   6.24
+  ],
+  [
+   "everyone",
+   6.32,
+   6.72
+  ],
+  [
+   "in",
+   6.76,
+   6.8
+  ],
+  [
+   "the",
+   6.84,
+   6.88
+  ],
+  [
+   "Panhandle.",
+   6.96,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

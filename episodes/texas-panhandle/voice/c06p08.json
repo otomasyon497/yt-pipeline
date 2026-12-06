@@ -1,0 +1,120 @@
+{
+ "text": "Three years after Black Sunday, the photographer Dorothea Lange drove north of Dalhart and photographed what the dust had left behind.",
+ "text_hash": "341d96a8193cfa6d",
+ "words": [
+  [
+   "Three",
+   0.0,
+   0.24
+  ],
+  [
+   "years",
+   0.4,
+   0.72
+  ],
+  [
+   "after",
+   0.8,
+   0.96
+  ],
+  [
+   "Black",
+   1.04,
+   1.28
+  ],
+  [
+   "Sunday,",
+   1.36,
+   2.0
+  ],
+  [
+   "the",
+   2.08,
+   2.16
+  ],
+  [
+   "photographer",
+   2.28,
+   2.8
+  ],
+  [
+   "Dorothea",
+   2.88,
+   3.36
+  ],
+  [
+   "Lange",
+   3.44,
+   3.84
+  ],
+  [
+   "drove",
+   3.92,
+   4.16
+  ],
+  [
+   "north",
+   4.24,
+   4.48
+  ],
+  [
+   "of",
+   4.52,
+   4.56
+  ],
+  [
+   "Dalhart",
+   4.64,
+   5.2
+  ],
+  [
+   "and",
+   5.32,
+   5.44
+  ],
+  [
+   "photographed",
+   5.52,
+   6.08
+  ],
+  [
+   "what",
+   6.12,
+   6.16
+  ],
+  [
+   "the",
+   6.24,
+   6.32
+  ],
+  [
+   "dust",
+   6.4,
+   6.64
+  ],
+  [
+   "had",
+   6.72,
+   6.8
+  ],
+  [
+   "left",
+   6.88,
+   7.04
+  ],
+  [
+   "behind.",
+   7.12,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

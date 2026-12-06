@@ -1,0 +1,125 @@
+{
+ "text": "Many kept that promise. Across the Dust Bowl, about three in four farmers stayed, but about a quarter of the people left.",
+ "text_hash": "ab0444ed9d352e94",
+ "words": [
+  [
+   "Many",
+   0.0,
+   0.32
+  ],
+  [
+   "kept",
+   0.4,
+   0.64
+  ],
+  [
+   "that",
+   0.76,
+   0.88
+  ],
+  [
+   "promise.",
+   1.12,
+   1.76
+  ],
+  [
+   "Across",
+   1.96,
+   2.16
+  ],
+  [
+   "the",
+   2.24,
+   2.32
+  ],
+  [
+   "Dust",
+   2.4,
+   2.64
+  ],
+  [
+   "Bowl,",
+   2.72,
+   3.12
+  ],
+  [
+   "about",
+   3.32,
+   3.52
+  ],
+  [
+   "three",
+   3.64,
+   3.76
+  ],
+  [
+   "in",
+   3.88,
+   4.0
+  ],
+  [
+   "four",
+   4.08,
+   4.32
+  ],
+  [
+   "farmers",
+   4.4,
+   4.8
+  ],
+  [
+   "stayed,",
+   4.88,
+   5.56
+  ],
+  [
+   "but",
+   5.6,
+   5.84
+  ],
+  [
+   "about",
+   5.92,
+   6.08
+  ],
+  [
+   "a",
+   6.24,
+   6.347
+  ],
+  [
+   "quarter",
+   6.453,
+   6.56
+  ],
+  [
+   "of",
+   6.64,
+   6.72
+  ],
+  [
+   "the",
+   6.76,
+   6.8
+  ],
+  [
+   "people",
+   6.88,
+   7.2
+  ],
+  [
+   "left.",
+   7.68,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

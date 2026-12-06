@@ -1,0 +1,145 @@
+{
+ "text": "It had grown up beside the army's Fort Elliott, and in 1879 it became the seat of Wheeler County, the first county organized in the Panhandle.",
+ "text_hash": "dafcd5a0539adad1",
+ "words": [
+  [
+   "It",
+   0.0,
+   0.08
+  ],
+  [
+   "had",
+   0.16,
+   0.24
+  ],
+  [
+   "grown",
+   0.32,
+   0.56
+  ],
+  [
+   "up",
+   0.64,
+   0.72
+  ],
+  [
+   "beside",
+   0.84,
+   1.04
+  ],
+  [
+   "the",
+   1.12,
+   1.2
+  ],
+  [
+   "army's",
+   1.28,
+   1.6
+  ],
+  [
+   "Fort",
+   1.68,
+   1.92
+  ],
+  [
+   "Elliott,",
+   2.0,
+   2.6
+  ],
+  [
+   "and",
+   2.64,
+   2.88
+  ],
+  [
+   "in",
+   2.96,
+   3.04
+  ],
+  [
+   "1879",
+   3.12,
+   4.4
+  ],
+  [
+   "it",
+   4.48,
+   4.56
+  ],
+  [
+   "became",
+   4.64,
+   4.88
+  ],
+  [
+   "the",
+   4.96,
+   5.04
+  ],
+  [
+   "seat",
+   5.12,
+   5.36
+  ],
+  [
+   "of",
+   5.44,
+   5.52
+  ],
+  [
+   "Wheeler",
+   5.6,
+   5.92
+  ],
+  [
+   "County,",
+   6.24,
+   6.6
+  ],
+  [
+   "the",
+   6.64,
+   6.8
+  ],
+  [
+   "first",
+   6.96,
+   7.12
+  ],
+  [
+   "county",
+   7.32,
+   7.52
+  ],
+  [
+   "organized",
+   7.6,
+   8.08
+  ],
+  [
+   "in",
+   8.12,
+   8.16
+  ],
+  [
+   "the",
+   8.2,
+   8.24
+  ],
+  [
+   "Panhandle.",
+   8.36,
+   9.52
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

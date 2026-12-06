@@ -1,0 +1,130 @@
+{
+ "text": "They had been promised protection. A young Comanche medicine man named Isa-tai had told them that the hunters' bullets could not hurt them.",
+ "text_hash": "4c35deb35878b3a9",
+ "words": [
+  [
+   "They",
+   0.0,
+   0.16
+  ],
+  [
+   "had",
+   0.24,
+   0.32
+  ],
+  [
+   "been",
+   0.44,
+   0.56
+  ],
+  [
+   "promised",
+   0.64,
+   1.12
+  ],
+  [
+   "protection.",
+   1.24,
+   2.52
+  ],
+  [
+   "A",
+   2.56,
+   2.6
+  ],
+  [
+   "young",
+   2.64,
+   2.88
+  ],
+  [
+   "Comanche",
+   2.96,
+   3.36
+  ],
+  [
+   "medicine",
+   3.44,
+   3.76
+  ],
+  [
+   "man",
+   3.84,
+   4.08
+  ],
+  [
+   "named",
+   4.16,
+   4.4
+  ],
+  [
+   "Isa-tai",
+   4.56,
+   5.2
+  ],
+  [
+   "had",
+   5.28,
+   5.36
+  ],
+  [
+   "told",
+   5.44,
+   5.68
+  ],
+  [
+   "them",
+   5.76,
+   5.84
+  ],
+  [
+   "that",
+   5.92,
+   6.0
+  ],
+  [
+   "the",
+   6.08,
+   6.16
+  ],
+  [
+   "hunters'",
+   6.28,
+   6.64
+  ],
+  [
+   "bullets",
+   6.72,
+   7.12
+  ],
+  [
+   "could",
+   7.24,
+   7.36
+  ],
+  [
+   "not",
+   7.48,
+   7.6
+  ],
+  [
+   "hurt",
+   7.68,
+   7.84
+  ],
+  [
+   "them.",
+   7.92,
+   8.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "text": "On the twenty-sixth of February 2024, a fire started in Hutchinson County. Power lines were later found to have set it off.",
+ "text_hash": "1406f4fe24fbf33d",
+ "words": [
+  [
+   "On",
+   0.0,
+   0.08
+  ],
+  [
+   "the",
+   0.16,
+   0.24
+  ],
+  [
+   "twenty-sixth",
+   0.32,
+   0.88
+  ],
+  [
+   "of",
+   0.96,
+   1.04
+  ],
+  [
+   "February",
+   1.36,
+   1.68
+  ],
+  [
+   "2024,",
+   1.76,
+   3.0
+  ],
+  [
+   "a",
+   3.12,
+   3.16
+  ],
+  [
+   "fire",
+   3.2,
+   3.52
+  ],
+  [
+   "started",
+   3.6,
+   3.92
+  ],
+  [
+   "in",
+   4.0,
+   4.08
+  ],
+  [
+   "Hutchinson",
+   4.16,
+   4.64
+  ],
+  [
+   "County.",
+   4.72,
+   5.56
+  ],
+  [
+   "Power",
+   5.6,
+   5.84
+  ],
+  [
+   "lines",
+   5.92,
+   6.16
+  ],
+  [
+   "were",
+   6.24,
+   6.4
+  ],
+  [
+   "later",
+   6.56,
+   6.72
+  ],
+  [
+   "found",
+   6.8,
+   7.04
+  ],
+  [
+   "to",
+   7.08,
+   7.12
+  ],
+  [
+   "have",
+   7.2,
+   7.28
+  ],
+  [
+   "set",
+   7.36,
+   7.44
+  ],
+  [
+   "it",
+   7.52,
+   7.6
+  ],
+  [
+   "off.",
+   7.68,
+   8.56
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

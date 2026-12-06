@@ -1,0 +1,140 @@
+{
+ "text": "Mobeetie, one of the oldest towns in the Panhandle, went the same way. The railroad missed it, and the old town became a ghost town.",
+ "text_hash": "cf3e8093c53fb421",
+ "words": [
+  [
+   "Mobeetie,",
+   0.0,
+   0.92
+  ],
+  [
+   "one",
+   0.96,
+   1.04
+  ],
+  [
+   "of",
+   1.08,
+   1.12
+  ],
+  [
+   "the",
+   1.2,
+   1.36
+  ],
+  [
+   "oldest",
+   1.44,
+   1.84
+  ],
+  [
+   "towns",
+   1.96,
+   2.12
+  ],
+  [
+   "in",
+   2.16,
+   2.2
+  ],
+  [
+   "the",
+   2.24,
+   2.32
+  ],
+  [
+   "Panhandle,",
+   2.4,
+   3.16
+  ],
+  [
+   "went",
+   3.2,
+   3.28
+  ],
+  [
+   "the",
+   3.36,
+   3.44
+  ],
+  [
+   "same",
+   3.56,
+   3.68
+  ],
+  [
+   "way.",
+   3.76,
+   4.52
+  ],
+  [
+   "The",
+   4.56,
+   4.64
+  ],
+  [
+   "railroad",
+   4.76,
+   5.12
+  ],
+  [
+   "missed",
+   5.2,
+   5.44
+  ],
+  [
+   "it,",
+   5.6,
+   5.787
+  ],
+  [
+   "and",
+   5.813,
+   5.84
+  ],
+  [
+   "the",
+   5.92,
+   6.0
+  ],
+  [
+   "old",
+   6.08,
+   6.24
+  ],
+  [
+   "town",
+   6.32,
+   6.56
+  ],
+  [
+   "became",
+   6.64,
+   6.88
+  ],
+  [
+   "a",
+   7.04,
+   7.08
+  ],
+  [
+   "ghost",
+   7.12,
+   7.36
+  ],
+  [
+   "town.",
+   7.44,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

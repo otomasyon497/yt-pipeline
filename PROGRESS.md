@@ -1146,3 +1146,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   channel voice, pace.json records model and full reuses it. Texas hook sample (8 paras, 823 chars) on eleven_v4:
   162 words/min -> projected 17:49, OK (v4 accepts previous_text + with-timestamps). Sample:
   build/eleven/texas-panhandle/sample_UT7AugYlxWsVdrgk7TZr_1.0.wav. NEXT: user listens; user OKs the text; full --yes.
+- 2026-12-06: Texas narration DONE on ElevenLabs (eleven_v4, Ink & Orbit Narrator): 93/93 paragraphs ok, 0 missing/stale,
+  1,015 s of speech -> video ~17:35; word alignment matches the text in every paragraph; FLAC 28 MB in voice/.
+  Credits: 15,339 charged (balance settles late; 119,787 shown right after). Proposed to the user: Skeleton Coast tonight
+  (Sunday in US/UK), N Idaho/E Oregon stay, Texas = Sunday 13 Dec 23:00 UTC (channel description says every Sunday).
+  NEXT: user confirms date; storyboard render, review, full render, frame audit, cover, upload --publish-at 2026-12-13T23:00:00Z.

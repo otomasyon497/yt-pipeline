@@ -1,0 +1,130 @@
+{
+ "text": "The ones who stayed found something new to live on. It was under their feet, and it would need very few of them.",
+ "text_hash": "9da3ff71eff6e187",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.08
+  ],
+  [
+   "ones",
+   0.16,
+   0.4
+  ],
+  [
+   "who",
+   0.48,
+   0.56
+  ],
+  [
+   "stayed",
+   0.64,
+   1.12
+  ],
+  [
+   "found",
+   1.2,
+   1.44
+  ],
+  [
+   "something",
+   1.64,
+   1.84
+  ],
+  [
+   "new",
+   1.92,
+   2.16
+  ],
+  [
+   "to",
+   2.24,
+   2.32
+  ],
+  [
+   "live",
+   2.4,
+   2.48
+  ],
+  [
+   "on.",
+   2.56,
+   3.24
+  ],
+  [
+   "It",
+   3.28,
+   3.36
+  ],
+  [
+   "was",
+   3.44,
+   3.52
+  ],
+  [
+   "under",
+   3.6,
+   3.76
+  ],
+  [
+   "their",
+   3.84,
+   4.0
+  ],
+  [
+   "feet,",
+   4.08,
+   4.587
+  ],
+  [
+   "and",
+   4.613,
+   4.64
+  ],
+  [
+   "it",
+   4.72,
+   4.76
+  ],
+  [
+   "would",
+   4.8,
+   4.88
+  ],
+  [
+   "need",
+   4.96,
+   5.2
+  ],
+  [
+   "very",
+   5.28,
+   5.6
+  ],
+  [
+   "few",
+   5.68,
+   5.76
+  ],
+  [
+   "of",
+   5.84,
+   5.92
+  ],
+  [
+   "them.",
+   6.32,
+   6.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

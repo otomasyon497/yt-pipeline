@@ -1,0 +1,130 @@
+{
+ "text": "The hunters held out. One of them, Billy Dixon, is said to have knocked a warrior off his horse at almost a mile.",
+ "text_hash": "0864696b6ed5cb22",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "hunters",
+   0.24,
+   0.72
+  ],
+  [
+   "held",
+   0.84,
+   0.96
+  ],
+  [
+   "out.",
+   1.04,
+   1.84
+  ],
+  [
+   "One",
+   1.92,
+   2.0
+  ],
+  [
+   "of",
+   2.08,
+   2.16
+  ],
+  [
+   "them,",
+   2.24,
+   2.56
+  ],
+  [
+   "Billy",
+   2.68,
+   2.8
+  ],
+  [
+   "Dixon,",
+   2.88,
+   3.52
+  ],
+  [
+   "is",
+   3.6,
+   3.68
+  ],
+  [
+   "said",
+   3.76,
+   3.92
+  ],
+  [
+   "to",
+   3.96,
+   4.0
+  ],
+  [
+   "have",
+   4.08,
+   4.24
+  ],
+  [
+   "knocked",
+   4.32,
+   4.56
+  ],
+  [
+   "a",
+   4.64,
+   4.72
+  ],
+  [
+   "warrior",
+   4.8,
+   5.2
+  ],
+  [
+   "off",
+   5.28,
+   5.44
+  ],
+  [
+   "his",
+   5.52,
+   5.6
+  ],
+  [
+   "horse",
+   5.68,
+   6.0
+  ],
+  [
+   "at",
+   6.08,
+   6.24
+  ],
+  [
+   "almost",
+   6.32,
+   6.64
+  ],
+  [
+   "a",
+   6.72,
+   6.88
+  ],
+  [
+   "mile.",
+   6.96,
+   7.92
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

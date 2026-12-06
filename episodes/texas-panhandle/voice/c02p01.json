@@ -1,0 +1,110 @@
+{
+ "text": "In 1541, Francisco Vázquez de Coronado led an expedition across these plains, looking for a rich city called Quivira.",
+ "text_hash": "6672a50716149b73",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.08
+  ],
+  [
+   "1541,",
+   0.24,
+   1.64
+  ],
+  [
+   "Francisco",
+   1.68,
+   2.24
+  ],
+  [
+   "Vázquez",
+   2.32,
+   2.72
+  ],
+  [
+   "de",
+   2.8,
+   2.88
+  ],
+  [
+   "Coronado",
+   2.96,
+   3.6
+  ],
+  [
+   "led",
+   3.68,
+   3.76
+  ],
+  [
+   "an",
+   3.84,
+   3.92
+  ],
+  [
+   "expedition",
+   4.04,
+   4.56
+  ],
+  [
+   "across",
+   4.64,
+   4.96
+  ],
+  [
+   "these",
+   5.04,
+   5.2
+  ],
+  [
+   "plains,",
+   5.28,
+   5.96
+  ],
+  [
+   "looking",
+   6.0,
+   6.24
+  ],
+  [
+   "for",
+   6.32,
+   6.4
+  ],
+  [
+   "a",
+   6.48,
+   6.56
+  ],
+  [
+   "rich",
+   6.64,
+   6.88
+  ],
+  [
+   "city",
+   6.96,
+   7.28
+  ],
+  [
+   "called",
+   7.36,
+   7.6
+  ],
+  [
+   "Quivira.",
+   7.64,
+   8.64
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

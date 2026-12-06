@@ -1,0 +1,115 @@
+{
+ "text": "The first reason is the one a Spanish army found almost five hundred years ago, when it got lost here.",
+ "text_hash": "f59a86e00eefd4e9",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.08
+  ],
+  [
+   "first",
+   0.16,
+   0.4
+  ],
+  [
+   "reason",
+   0.48,
+   0.88
+  ],
+  [
+   "is",
+   0.96,
+   1.04
+  ],
+  [
+   "the",
+   1.08,
+   1.12
+  ],
+  [
+   "one",
+   1.2,
+   1.28
+  ],
+  [
+   "a",
+   1.36,
+   1.44
+  ],
+  [
+   "Spanish",
+   1.52,
+   1.92
+  ],
+  [
+   "army",
+   2.0,
+   2.24
+  ],
+  [
+   "found",
+   2.32,
+   2.56
+  ],
+  [
+   "almost",
+   2.64,
+   3.04
+  ],
+  [
+   "five",
+   3.12,
+   3.36
+  ],
+  [
+   "hundred",
+   3.4,
+   3.76
+  ],
+  [
+   "years",
+   3.88,
+   4.0
+  ],
+  [
+   "ago,",
+   4.08,
+   4.507
+  ],
+  [
+   "when",
+   4.533,
+   4.56
+  ],
+  [
+   "it",
+   4.6,
+   4.64
+  ],
+  [
+   "got",
+   4.72,
+   4.88
+  ],
+  [
+   "lost",
+   5.04,
+   5.2
+  ],
+  [
+   "here.",
+   5.6,
+   6.08
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

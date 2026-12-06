@@ -1,0 +1,95 @@
+{
+ "text": "On Ink & Orbit today, we follow the land, all the way back to that building.",
+ "text_hash": "88a5d985f54f8e55",
+ "words": [
+  [
+   "On",
+   0.0,
+   0.16
+  ],
+  [
+   "Ink",
+   0.32,
+   0.48
+  ],
+  [
+   "&",
+   0.52,
+   0.56
+  ],
+  [
+   "Orbit",
+   0.64,
+   0.96
+  ],
+  [
+   "today,",
+   1.28,
+   1.64
+  ],
+  [
+   "we",
+   1.68,
+   1.84
+  ],
+  [
+   "follow",
+   1.92,
+   2.24
+  ],
+  [
+   "the",
+   2.32,
+   2.4
+  ],
+  [
+   "land,",
+   2.48,
+   3.2
+  ],
+  [
+   "all",
+   3.28,
+   3.36
+  ],
+  [
+   "the",
+   3.44,
+   3.52
+  ],
+  [
+   "way",
+   3.64,
+   3.76
+  ],
+  [
+   "back",
+   3.84,
+   4.08
+  ],
+  [
+   "to",
+   4.2,
+   4.32
+  ],
+  [
+   "that",
+   4.4,
+   4.64
+  ],
+  [
+   "building.",
+   5.12,
+   5.68
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

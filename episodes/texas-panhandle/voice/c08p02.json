@@ -1,0 +1,145 @@
+{
+ "text": "In three weeks, the Smokehouse Creek fire burned one million fifty-eight thousand acres, the largest wildfire in Texas history. Two people died, and thousands of cattle.",
+ "text_hash": "49e8e54014633c04",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.24
+  ],
+  [
+   "three",
+   0.4,
+   0.56
+  ],
+  [
+   "weeks,",
+   0.64,
+   1.16
+  ],
+  [
+   "the",
+   1.2,
+   1.28
+  ],
+  [
+   "Smokehouse",
+   1.36,
+   1.92
+  ],
+  [
+   "Creek",
+   1.96,
+   2.16
+  ],
+  [
+   "fire",
+   2.24,
+   2.56
+  ],
+  [
+   "burned",
+   2.64,
+   2.96
+  ],
+  [
+   "one",
+   3.04,
+   3.2
+  ],
+  [
+   "million",
+   3.44,
+   3.68
+  ],
+  [
+   "fifty-eight",
+   3.76,
+   4.4
+  ],
+  [
+   "thousand",
+   4.48,
+   4.88
+  ],
+  [
+   "acres,",
+   4.96,
+   5.72
+  ],
+  [
+   "the",
+   5.76,
+   5.92
+  ],
+  [
+   "largest",
+   6.04,
+   6.4
+  ],
+  [
+   "wildfire",
+   6.48,
+   7.04
+  ],
+  [
+   "in",
+   7.12,
+   7.28
+  ],
+  [
+   "Texas",
+   7.48,
+   7.68
+  ],
+  [
+   "history.",
+   7.76,
+   8.92
+  ],
+  [
+   "Two",
+   8.96,
+   9.12
+  ],
+  [
+   "people",
+   9.28,
+   9.44
+  ],
+  [
+   "died,",
+   9.48,
+   10.12
+  ],
+  [
+   "and",
+   10.16,
+   10.4
+  ],
+  [
+   "thousands",
+   10.48,
+   10.8
+  ],
+  [
+   "of",
+   10.88,
+   10.96
+  ],
+  [
+   "cattle.",
+   11.04,
+   12.08
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

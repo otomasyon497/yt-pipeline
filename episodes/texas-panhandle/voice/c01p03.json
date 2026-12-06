@@ -1,0 +1,70 @@
+{
+ "text": "It still stands, nearly fifteen feet taller than the US Capitol.",
+ "text_hash": "8557e4a6220e7031",
+ "words": [
+  [
+   "It",
+   0.0,
+   0.24
+  ],
+  [
+   "still",
+   0.4,
+   0.56
+  ],
+  [
+   "stands,",
+   1.0,
+   1.56
+  ],
+  [
+   "nearly",
+   1.68,
+   1.92
+  ],
+  [
+   "fifteen",
+   1.96,
+   2.48
+  ],
+  [
+   "feet",
+   2.52,
+   2.8
+  ],
+  [
+   "taller",
+   2.88,
+   3.2
+  ],
+  [
+   "than",
+   3.28,
+   3.36
+  ],
+  [
+   "the",
+   3.44,
+   3.52
+  ],
+  [
+   "US",
+   3.6,
+   3.84
+  ],
+  [
+   "Capitol.",
+   3.96,
+   4.88
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

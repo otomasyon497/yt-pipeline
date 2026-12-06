@@ -1,0 +1,75 @@
+{
+ "text": "In the little town of Canadian alone, more than fifty houses burned.",
+ "text_hash": "9f1125651e54afa4",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.08
+  ],
+  [
+   "the",
+   0.12,
+   0.16
+  ],
+  [
+   "little",
+   0.24,
+   0.48
+  ],
+  [
+   "town",
+   0.6,
+   0.72
+  ],
+  [
+   "of",
+   0.8,
+   0.88
+  ],
+  [
+   "Canadian",
+   1.12,
+   1.36
+  ],
+  [
+   "alone,",
+   1.52,
+   2.2
+  ],
+  [
+   "more",
+   2.24,
+   2.4
+  ],
+  [
+   "than",
+   2.56,
+   2.72
+  ],
+  [
+   "fifty",
+   2.76,
+   3.12
+  ],
+  [
+   "houses",
+   3.36,
+   3.6
+  ],
+  [
+   "burned.",
+   3.72,
+   4.56
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "text": "As the water drops, will the Panhandle keep emptying out, or will wind and cattle keep it going? Tell us which way you'd bet.",
+ "text_hash": "e06b3feeb1f331d4",
+ "words": [
+  [
+   "As",
+   0.0,
+   0.24
+  ],
+  [
+   "the",
+   0.28,
+   0.32
+  ],
+  [
+   "water",
+   0.4,
+   0.64
+  ],
+  [
+   "drops,",
+   0.72,
+   1.52
+  ],
+  [
+   "will",
+   1.56,
+   1.6
+  ],
+  [
+   "the",
+   1.68,
+   1.76
+  ],
+  [
+   "Panhandle",
+   1.88,
+   2.4
+  ],
+  [
+   "keep",
+   2.48,
+   2.64
+  ],
+  [
+   "emptying",
+   2.72,
+   3.12
+  ],
+  [
+   "out,",
+   3.2,
+   3.72
+  ],
+  [
+   "or",
+   3.76,
+   4.0
+  ],
+  [
+   "will",
+   4.08,
+   4.32
+  ],
+  [
+   "wind",
+   4.48,
+   4.64
+  ],
+  [
+   "and",
+   4.72,
+   4.8
+  ],
+  [
+   "cattle",
+   4.88,
+   5.2
+  ],
+  [
+   "keep",
+   5.28,
+   5.44
+  ],
+  [
+   "it",
+   5.48,
+   5.52
+  ],
+  [
+   "going?",
+   5.6,
+   6.4
+  ],
+  [
+   "Tell",
+   6.48,
+   6.56
+  ],
+  [
+   "us",
+   6.64,
+   6.72
+  ],
+  [
+   "which",
+   6.8,
+   6.88
+  ],
+  [
+   "way",
+   6.96,
+   7.12
+  ],
+  [
+   "you'd",
+   7.2,
+   7.36
+  ],
+  [
+   "bet.",
+   7.44,
+   8.08
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

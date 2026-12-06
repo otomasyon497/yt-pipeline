@@ -1,0 +1,115 @@
+{
+ "text": "In 1882, Texas wanted the grandest capitol building in America, but it had almost no cash to pay for it.",
+ "text_hash": "5c814b16ab7f82c0",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "1882,",
+   0.24,
+   1.44
+  ],
+  [
+   "Texas",
+   1.52,
+   1.92
+  ],
+  [
+   "wanted",
+   2.0,
+   2.24
+  ],
+  [
+   "the",
+   2.32,
+   2.4
+  ],
+  [
+   "grandest",
+   2.48,
+   3.04
+  ],
+  [
+   "capitol",
+   3.16,
+   3.44
+  ],
+  [
+   "building",
+   3.6,
+   3.76
+  ],
+  [
+   "in",
+   3.84,
+   3.92
+  ],
+  [
+   "America,",
+   4.2,
+   4.88
+  ],
+  [
+   "but",
+   4.96,
+   5.2
+  ],
+  [
+   "it",
+   5.28,
+   5.36
+  ],
+  [
+   "had",
+   5.44,
+   5.6
+  ],
+  [
+   "almost",
+   5.8,
+   6.0
+  ],
+  [
+   "no",
+   6.16,
+   6.32
+  ],
+  [
+   "cash",
+   6.4,
+   6.72
+  ],
+  [
+   "to",
+   6.76,
+   6.8
+  ],
+  [
+   "pay",
+   6.88,
+   7.04
+  ],
+  [
+   "for",
+   7.12,
+   7.2
+  ],
+  [
+   "it.",
+   7.28,
+   7.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

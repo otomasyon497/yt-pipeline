@@ -1,0 +1,120 @@
+{
+ "text": "So why is this corner of Texas so empty? And what did one building in Austin have to do with it?",
+ "text_hash": "18f4d07b539505b2",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "why",
+   0.48,
+   0.64
+  ],
+  [
+   "is",
+   0.72,
+   0.8
+  ],
+  [
+   "this",
+   0.88,
+   1.04
+  ],
+  [
+   "corner",
+   1.2,
+   1.36
+  ],
+  [
+   "of",
+   1.44,
+   1.52
+  ],
+  [
+   "Texas",
+   1.76,
+   2.0
+  ],
+  [
+   "so",
+   2.08,
+   2.32
+  ],
+  [
+   "empty?",
+   2.4,
+   3.16
+  ],
+  [
+   "And",
+   3.2,
+   3.44
+  ],
+  [
+   "what",
+   3.52,
+   3.6
+  ],
+  [
+   "did",
+   3.68,
+   3.92
+  ],
+  [
+   "one",
+   4.0,
+   4.16
+  ],
+  [
+   "building",
+   4.24,
+   4.48
+  ],
+  [
+   "in",
+   4.56,
+   4.72
+  ],
+  [
+   "Austin",
+   4.8,
+   5.2
+  ],
+  [
+   "have",
+   5.28,
+   5.36
+  ],
+  [
+   "to",
+   5.44,
+   5.52
+  ],
+  [
+   "do",
+   5.6,
+   5.68
+  ],
+  [
+   "with",
+   5.72,
+   5.76
+  ],
+  [
+   "it?",
+   5.84,
+   6.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

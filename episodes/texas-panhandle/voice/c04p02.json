@@ -1,0 +1,115 @@
+{
+ "text": "That same year, the legislature drew the twenty-six Panhandle counties on the map, although almost nobody lived in them yet.",
+ "text_hash": "0f0b128b975d0c2b",
+ "words": [
+  [
+   "That",
+   0.0,
+   0.32
+  ],
+  [
+   "same",
+   0.48,
+   0.64
+  ],
+  [
+   "year,",
+   0.84,
+   1.08
+  ],
+  [
+   "the",
+   1.12,
+   1.2
+  ],
+  [
+   "legislature",
+   1.32,
+   1.92
+  ],
+  [
+   "drew",
+   2.0,
+   2.16
+  ],
+  [
+   "the",
+   2.24,
+   2.32
+  ],
+  [
+   "twenty-six",
+   2.4,
+   3.04
+  ],
+  [
+   "Panhandle",
+   3.16,
+   3.6
+  ],
+  [
+   "counties",
+   3.68,
+   4.0
+  ],
+  [
+   "on",
+   4.08,
+   4.16
+  ],
+  [
+   "the",
+   4.2,
+   4.24
+  ],
+  [
+   "map,",
+   4.32,
+   4.92
+  ],
+  [
+   "although",
+   4.96,
+   5.36
+  ],
+  [
+   "almost",
+   5.44,
+   5.84
+  ],
+  [
+   "nobody",
+   5.92,
+   6.32
+  ],
+  [
+   "lived",
+   6.36,
+   6.56
+  ],
+  [
+   "in",
+   6.6,
+   6.64
+  ],
+  [
+   "them",
+   6.72,
+   6.8
+  ],
+  [
+   "yet.",
+   7.24,
+   7.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

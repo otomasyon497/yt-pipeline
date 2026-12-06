@@ -1,0 +1,115 @@
+{
+ "text": "There were once about eighty-eight thousand wells in the High Plains water district alone. Today about seventy-three thousand still pump.",
+ "text_hash": "ff73b334d94d10a7",
+ "words": [
+  [
+   "There",
+   0.0,
+   0.16
+  ],
+  [
+   "were",
+   0.24,
+   0.32
+  ],
+  [
+   "once",
+   0.4,
+   0.56
+  ],
+  [
+   "about",
+   0.64,
+   0.96
+  ],
+  [
+   "eighty-eight",
+   1.04,
+   1.6
+  ],
+  [
+   "thousand",
+   1.68,
+   2.08
+  ],
+  [
+   "wells",
+   2.16,
+   2.48
+  ],
+  [
+   "in",
+   2.52,
+   2.56
+  ],
+  [
+   "the",
+   2.6,
+   2.64
+  ],
+  [
+   "High",
+   2.72,
+   2.88
+  ],
+  [
+   "Plains",
+   2.96,
+   3.28
+  ],
+  [
+   "water",
+   3.36,
+   3.6
+  ],
+  [
+   "district",
+   3.8,
+   4.0
+  ],
+  [
+   "alone.",
+   4.48,
+   5.0
+  ],
+  [
+   "Today",
+   5.04,
+   5.52
+  ],
+  [
+   "about",
+   5.68,
+   6.0
+  ],
+  [
+   "seventy-three",
+   6.08,
+   6.8
+  ],
+  [
+   "thousand",
+   6.84,
+   7.2
+  ],
+  [
+   "still",
+   7.36,
+   7.6
+  ],
+  [
+   "pump.",
+   7.64,
+   8.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

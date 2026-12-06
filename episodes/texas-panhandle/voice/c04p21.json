@@ -1,0 +1,80 @@
+{
+ "text": "Where the few towns would stand was decided by something else: the railroad.",
+ "text_hash": "8096e6d93c3d9df2",
+ "words": [
+  [
+   "Where",
+   0.0,
+   0.24
+  ],
+  [
+   "the",
+   0.32,
+   0.4
+  ],
+  [
+   "few",
+   0.48,
+   0.64
+  ],
+  [
+   "towns",
+   0.72,
+   1.0
+  ],
+  [
+   "would",
+   1.04,
+   1.2
+  ],
+  [
+   "stand",
+   1.28,
+   1.76
+  ],
+  [
+   "was",
+   1.84,
+   1.92
+  ],
+  [
+   "decided",
+   2.0,
+   2.4
+  ],
+  [
+   "by",
+   2.48,
+   2.64
+  ],
+  [
+   "something",
+   2.72,
+   3.04
+  ],
+  [
+   "else:",
+   3.12,
+   3.88
+  ],
+  [
+   "the",
+   3.92,
+   4.08
+  ],
+  [
+   "railroad.",
+   4.24,
+   5.2
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

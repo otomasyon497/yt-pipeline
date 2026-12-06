@@ -1,0 +1,130 @@
+{
+ "text": "In the fall of 1878 Billy the Kid rode into Tascosa with a herd of stolen horses to sell to the big ranches.",
+ "text_hash": "f3e53fffcf089747",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.08
+  ],
+  [
+   "the",
+   0.16,
+   0.24
+  ],
+  [
+   "fall",
+   0.32,
+   0.56
+  ],
+  [
+   "of",
+   0.64,
+   0.72
+  ],
+  [
+   "1878",
+   0.8,
+   2.16
+  ],
+  [
+   "Billy",
+   2.24,
+   2.48
+  ],
+  [
+   "the",
+   2.56,
+   2.64
+  ],
+  [
+   "Kid",
+   2.72,
+   2.96
+  ],
+  [
+   "rode",
+   3.04,
+   3.2
+  ],
+  [
+   "into",
+   3.28,
+   3.52
+  ],
+  [
+   "Tascosa",
+   3.56,
+   4.24
+  ],
+  [
+   "with",
+   4.32,
+   4.4
+  ],
+  [
+   "a",
+   4.44,
+   4.48
+  ],
+  [
+   "herd",
+   4.56,
+   4.72
+  ],
+  [
+   "of",
+   4.8,
+   4.96
+  ],
+  [
+   "stolen",
+   5.04,
+   5.36
+  ],
+  [
+   "horses",
+   5.44,
+   5.92
+  ],
+  [
+   "to",
+   6.0,
+   6.08
+  ],
+  [
+   "sell",
+   6.16,
+   6.32
+  ],
+  [
+   "to",
+   6.4,
+   6.48
+  ],
+  [
+   "the",
+   6.56,
+   6.64
+  ],
+  [
+   "big",
+   6.72,
+   6.8
+  ],
+  [
+   "ranches.",
+   6.88,
+   8.0
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

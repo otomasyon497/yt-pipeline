@@ -1,0 +1,105 @@
+{
+ "text": "The Panhandle is bigger than West Virginia. Since 2010, nearly every one of its counties has lost people.",
+ "text_hash": "4f88dee91ebe08b0",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.08
+  ],
+  [
+   "Panhandle",
+   0.24,
+   0.88
+  ],
+  [
+   "is",
+   0.96,
+   1.2
+  ],
+  [
+   "bigger",
+   1.24,
+   1.44
+  ],
+  [
+   "than",
+   1.52,
+   1.68
+  ],
+  [
+   "West",
+   1.8,
+   1.92
+  ],
+  [
+   "Virginia.",
+   2.48,
+   3.12
+  ],
+  [
+   "Since",
+   3.2,
+   3.28
+  ],
+  [
+   "2010,",
+   3.36,
+   4.2
+  ],
+  [
+   "nearly",
+   4.32,
+   4.56
+  ],
+  [
+   "every",
+   4.64,
+   4.96
+  ],
+  [
+   "one",
+   5.04,
+   5.12
+  ],
+  [
+   "of",
+   5.2,
+   5.24
+  ],
+  [
+   "its",
+   5.28,
+   5.44
+  ],
+  [
+   "counties",
+   5.56,
+   5.84
+  ],
+  [
+   "has",
+   5.92,
+   6.08
+  ],
+  [
+   "lost",
+   6.16,
+   6.48
+  ],
+  [
+   "people.",
+   6.92,
+   7.44
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

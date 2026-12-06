@@ -1,0 +1,95 @@
+{
+ "text": "In the early 1870s, hide hunters arrived with long-range rifles, and the herds began to disappear.",
+ "text_hash": "4e28cf8e0f3a4610",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.08
+  ],
+  [
+   "the",
+   0.16,
+   0.24
+  ],
+  [
+   "early",
+   0.32,
+   0.56
+  ],
+  [
+   "1870s,",
+   0.64,
+   1.84
+  ],
+  [
+   "hide",
+   2.0,
+   2.16
+  ],
+  [
+   "hunters",
+   2.28,
+   2.56
+  ],
+  [
+   "arrived",
+   2.64,
+   2.96
+  ],
+  [
+   "with",
+   3.04,
+   3.2
+  ],
+  [
+   "long-range",
+   3.28,
+   3.84
+  ],
+  [
+   "rifles,",
+   4.0,
+   4.6
+  ],
+  [
+   "and",
+   4.64,
+   4.68
+  ],
+  [
+   "the",
+   4.72,
+   4.8
+  ],
+  [
+   "herds",
+   4.88,
+   5.28
+  ],
+  [
+   "began",
+   5.387,
+   5.6
+  ],
+  [
+   "to",
+   5.64,
+   5.68
+  ],
+  [
+   "disappear.",
+   5.76,
+   6.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "text": "Then, in the 1930s, the rain stopped coming, and the soil had nothing left to hold it down.",
+ "text_hash": "44abd3c24d79ef52",
+ "words": [
+  [
+   "Then,",
+   0.0,
+   0.56
+  ],
+  [
+   "in",
+   0.6,
+   0.64
+  ],
+  [
+   "the",
+   0.72,
+   0.8
+  ],
+  [
+   "1930s,",
+   0.84,
+   2.04
+  ],
+  [
+   "the",
+   2.08,
+   2.16
+  ],
+  [
+   "rain",
+   2.24,
+   2.56
+  ],
+  [
+   "stopped",
+   2.64,
+   2.96
+  ],
+  [
+   "coming,",
+   3.04,
+   3.707
+  ],
+  [
+   "and",
+   3.733,
+   3.76
+  ],
+  [
+   "the",
+   3.84,
+   3.92
+  ],
+  [
+   "soil",
+   4.0,
+   4.32
+  ],
+  [
+   "had",
+   4.4,
+   4.64
+  ],
+  [
+   "nothing",
+   4.72,
+   5.04
+  ],
+  [
+   "left",
+   5.12,
+   5.28
+  ],
+  [
+   "to",
+   5.36,
+   5.44
+  ],
+  [
+   "hold",
+   5.52,
+   5.6
+  ],
+  [
+   "it",
+   5.68,
+   5.76
+  ],
+  [
+   "down.",
+   6.28,
+   6.88
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

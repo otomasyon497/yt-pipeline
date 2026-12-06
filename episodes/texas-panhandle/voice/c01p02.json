@@ -1,0 +1,120 @@
+{
+ "text": "So it paid with land: three million acres at the top of the state, bigger than Delaware and Rhode Island together.",
+ "text_hash": "ce32dd4315a7d1df",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.16
+  ],
+  [
+   "it",
+   0.4,
+   0.56
+  ],
+  [
+   "paid",
+   0.68,
+   0.8
+  ],
+  [
+   "with",
+   0.88,
+   0.96
+  ],
+  [
+   "land:",
+   1.04,
+   1.92
+  ],
+  [
+   "three",
+   2.04,
+   2.16
+  ],
+  [
+   "million",
+   2.4,
+   2.8
+  ],
+  [
+   "acres",
+   2.96,
+   3.28
+  ],
+  [
+   "at",
+   3.32,
+   3.36
+  ],
+  [
+   "the",
+   3.44,
+   3.52
+  ],
+  [
+   "top",
+   3.6,
+   3.76
+  ],
+  [
+   "of",
+   3.84,
+   3.92
+  ],
+  [
+   "the",
+   3.96,
+   4.0
+  ],
+  [
+   "state,",
+   4.08,
+   4.72
+  ],
+  [
+   "bigger",
+   4.8,
+   5.04
+  ],
+  [
+   "than",
+   5.12,
+   5.28
+  ],
+  [
+   "Delaware",
+   5.36,
+   5.84
+  ],
+  [
+   "and",
+   5.92,
+   6.0
+  ],
+  [
+   "Rhode",
+   6.08,
+   6.32
+  ],
+  [
+   "Island",
+   6.4,
+   6.72
+  ],
+  [
+   "together.",
+   6.84,
+   7.84
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

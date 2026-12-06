@@ -1,0 +1,125 @@
+{
+ "text": "In Dalhart, a newspaper editor named John McCarty started the Last Man Club. Its members promised to be the last to leave.",
+ "text_hash": "0ae2ec4fcd537502",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "Dalhart,",
+   0.28,
+   0.96
+  ],
+  [
+   "a",
+   1.0,
+   1.04
+  ],
+  [
+   "newspaper",
+   1.12,
+   1.6
+  ],
+  [
+   "editor",
+   1.68,
+   2.0
+  ],
+  [
+   "named",
+   2.08,
+   2.32
+  ],
+  [
+   "John",
+   2.4,
+   2.56
+  ],
+  [
+   "McCarty",
+   2.64,
+   3.2
+  ],
+  [
+   "started",
+   3.28,
+   3.6
+  ],
+  [
+   "the",
+   3.68,
+   3.76
+  ],
+  [
+   "Last",
+   3.84,
+   4.16
+  ],
+  [
+   "Man",
+   4.24,
+   4.48
+  ],
+  [
+   "Club.",
+   4.56,
+   5.32
+  ],
+  [
+   "Its",
+   5.36,
+   5.52
+  ],
+  [
+   "members",
+   5.76,
+   6.0
+  ],
+  [
+   "promised",
+   6.08,
+   6.48
+  ],
+  [
+   "to",
+   6.52,
+   6.56
+  ],
+  [
+   "be",
+   6.64,
+   6.72
+  ],
+  [
+   "the",
+   6.8,
+   6.88
+  ],
+  [
+   "last",
+   6.96,
+   7.2
+  ],
+  [
+   "to",
+   7.28,
+   7.36
+  ],
+  [
+   "leave.",
+   7.44,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "text": "The land became the Texas Panhandle, and almost nobody lives there today.",
+ "text_hash": "4f3238091abb6984",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "land",
+   0.24,
+   0.48
+  ],
+  [
+   "became",
+   0.6,
+   0.88
+  ],
+  [
+   "the",
+   0.96,
+   1.04
+  ],
+  [
+   "Texas",
+   1.12,
+   1.52
+  ],
+  [
+   "Panhandle,",
+   1.6,
+   2.36
+  ],
+  [
+   "and",
+   2.4,
+   2.64
+  ],
+  [
+   "almost",
+   2.72,
+   3.12
+  ],
+  [
+   "nobody",
+   3.2,
+   3.52
+  ],
+  [
+   "lives",
+   3.6,
+   3.76
+  ],
+  [
+   "there",
+   3.84,
+   3.92
+  ],
+  [
+   "today.",
+   4.0,
+   4.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

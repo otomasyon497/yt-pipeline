@@ -1,0 +1,135 @@
+{
+ "text": "At its peak the XIT ran about a hundred and fifty thousand cattle, and its outer fence alone ran for nearly six hundred miles.",
+ "text_hash": "ab5842c2f7bfa271",
+ "words": [
+  [
+   "At",
+   0.0,
+   0.16
+  ],
+  [
+   "its",
+   0.24,
+   0.32
+  ],
+  [
+   "peak",
+   0.4,
+   0.8
+  ],
+  [
+   "the",
+   0.88,
+   1.04
+  ],
+  [
+   "XIT",
+   1.28,
+   1.76
+  ],
+  [
+   "ran",
+   1.84,
+   2.0
+  ],
+  [
+   "about",
+   2.08,
+   2.16
+  ],
+  [
+   "a",
+   2.32,
+   2.36
+  ],
+  [
+   "hundred",
+   2.4,
+   2.64
+  ],
+  [
+   "and",
+   2.76,
+   2.88
+  ],
+  [
+   "fifty",
+   2.92,
+   3.36
+  ],
+  [
+   "thousand",
+   3.44,
+   3.84
+  ],
+  [
+   "cattle,",
+   3.92,
+   4.507
+  ],
+  [
+   "and",
+   4.533,
+   4.56
+  ],
+  [
+   "its",
+   4.64,
+   4.72
+  ],
+  [
+   "outer",
+   4.8,
+   5.04
+  ],
+  [
+   "fence",
+   5.08,
+   5.28
+  ],
+  [
+   "alone",
+   5.56,
+   5.84
+  ],
+  [
+   "ran",
+   5.96,
+   6.08
+  ],
+  [
+   "for",
+   6.16,
+   6.24
+  ],
+  [
+   "nearly",
+   6.4,
+   6.72
+  ],
+  [
+   "six",
+   6.8,
+   7.04
+  ],
+  [
+   "hundred",
+   7.12,
+   7.52
+  ],
+  [
+   "miles.",
+   7.6,
+   8.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ }
+}

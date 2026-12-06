@@ -3,10 +3,11 @@
     python tools/eleven_voice.py credits                          # characters left on the account
     python tools/eleven_voice.py voices                           # voice ids on the account
     python tools/eleven_voice.py cost   <slug>                    # characters the whole narration needs
-    python tools/eleven_voice.py sample <slug> --voice ID [--paras 8] [--speed 1.0]
+    python tools/eleven_voice.py sample <slug> [--voice ID] [--model v4] [--paras 8] [--speed 1.0]
         reads the first paragraphs (the hook), measures the real pace and projects the video length against the
-        16:12-19:48 band; writes episodes/<slug>/voice/pace.json
-    python tools/eleven_voice.py full   <slug> --voice ID --yes [--only c02p03,c05p01] [--force]
+        16:12-19:48 band; writes episodes/<slug>/voice/pace.json (voice, model, settings); full reuses them.
+        Default voice = the channel narrator (CHANNEL_VOICE), default model = eleven_v4
+    python tools/eleven_voice.py full   <slug> [--voice ID] --yes [--only c02p03,c05p01] [--force]
         reads every paragraph that is missing or whose text changed; refuses to start when the projected length
         (from pace.json) is outside the band, unless --force
     python tools/eleven_voice.py check  <slug>                    # which paragraphs are stored, missing or stale
@@ -40,7 +41,9 @@ from config import CHAPTER_PAUSE, LONG_MAX_SEC, LONG_MIN_SEC, PARA_PAUSE, TTS_SA
 from schema import load_script  # noqa: E402
 
 API = "https://api.elevenlabs.io/v1"
-MODEL = "eleven_multilingual_v2"
+MODELS = {"v2": "eleven_multilingual_v2", "v3": "eleven_v3", "v4": "eleven_v4"}
+MODEL = MODELS["v4"]  # set per run from --model (full: from pace.json)
+CHANNEL_VOICE = "UT7AugYlxWsVdrgk7TZr"  # "Ink & Orbit Narrator": v4 Voice Design ses4, chosen by the user 2026-12-06
 RATE = 24000  # pcm_24000 = 16-bit mono 24 kHz, the pipeline's TTS rate
 assert RATE == TTS_SAMPLE_RATE
 DEFAULT_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
@@ -186,7 +189,7 @@ def cmd_sample(a) -> None:
     ok = LONG_MIN_SEC <= length <= LONG_MAX_SEC
     vdir = ROOT / "episodes" / a.slug / "voice"
     vdir.mkdir(parents=True, exist_ok=True)
-    (vdir / "pace.json").write_text(json.dumps({"voice_id": a.voice, "settings": settings, "words_per_sec": round(wps, 3),
+    (vdir / "pace.json").write_text(json.dumps({"voice_id": a.voice, "model_id": MODEL, "settings": settings, "words_per_sec": round(wps, 3),
                                                  "projected_sec": round(length), "sample_words": nwords}, indent=1), encoding="utf-8")
     print(f"sample: {nwords} words in {talk:.1f}s of speech = {wps * 60:.0f} words/min -> projected video {mmss(length)} "
           f"(band {mmss(LONG_MIN_SEC)}-{mmss(LONG_MAX_SEC)}): {'OK' if ok else 'OUTSIDE THE BAND'}")
@@ -225,6 +228,8 @@ def cmd_full(a) -> None:
     if not pace.exists():
         sys.exit("No pace.json: run 'sample' first so the length is known before the full read.")
     p = json.loads(pace.read_text(encoding="utf-8"))
+    global MODEL
+    MODEL = p.get("model_id", MODELS["v2"])
     if p["voice_id"] != a.voice:
         sys.exit(f"pace.json was measured with voice {p['voice_id']}, not {a.voice}: run 'sample' with this voice.")
     length = project(a.slug, p["words_per_sec"])
@@ -235,7 +240,7 @@ def cmd_full(a) -> None:
     only = set(a.only.split(",")) if a.only else None
     todo = [(i, pid, text) for i, (pid, text, s) in enumerate(st) if (s != "ok" if only is None else pid in only)]
     chars = sum(len(spoken(a.slug, t)) for _, _, t in todo)
-    print(f"reading {len(todo)} paragraph(s), {chars:,} characters, voice {a.voice}, settings {settings}")
+    print(f"reading {len(todo)} paragraph(s), {chars:,} characters, voice {a.voice}, model {MODEL}, settings {settings}")
     vdir = ROOT / "episodes" / a.slug / "voice"
     total = 0.0
     for i, pid, text in todo:
@@ -257,16 +262,20 @@ def main() -> None:
         sub.add_parser(name).add_argument("slug")
     s = sub.add_parser("sample")
     s.add_argument("slug")
-    s.add_argument("--voice", required=True)
+    s.add_argument("--voice", default=CHANNEL_VOICE)
+    s.add_argument("--model", choices=MODELS, default="v4")
     s.add_argument("--paras", type=int, default=8)
     s.add_argument("--speed", type=float, default=1.0)
     f = sub.add_parser("full")
     f.add_argument("slug")
-    f.add_argument("--voice", required=True)
+    f.add_argument("--voice", default=CHANNEL_VOICE)
     f.add_argument("--yes", action="store_true")
     f.add_argument("--only")
     f.add_argument("--force", action="store_true")
     a = ap.parse_args()
+    global MODEL
+    if getattr(a, "model", None):
+        MODEL = MODELS[a.model]
     {"credits": cmd_credits, "voices": cmd_voices, "cost": cmd_cost, "sample": cmd_sample, "full": cmd_full, "check": cmd_check}[a.cmd](a)
 
 

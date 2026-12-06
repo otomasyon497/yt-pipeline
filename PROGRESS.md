@@ -1141,3 +1141,8 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-06: Credit check: the "spent 910" print was early; the balance settles later. Each design run really costs
   5 x 455 = 2,275 credits (one text charge per description); both runs = 4,550 used, 126,450 left. Nothing else used the
   account. User leans to v4 ses4.
+- 2026-12-06: CHANNEL VOICE chosen by the user: v4 Voice Design ses4 (young, energetic male), saved as "Ink & Orbit
+  Narrator" voice_id UT7AugYlxWsVdrgk7TZr. tools/eleven_voice.py: --model (default eleven_v4), voice defaults to the
+  channel voice, pace.json records model and full reuses it. Texas hook sample (8 paras, 823 chars) on eleven_v4:
+  162 words/min -> projected 17:49, OK (v4 accepts previous_text + with-timestamps). Sample:
+  build/eleven/texas-panhandle/sample_UT7AugYlxWsVdrgk7TZr_1.0.wav. NEXT: user listens; user OKs the text; full --yes.

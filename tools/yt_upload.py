@@ -84,7 +84,13 @@ def audit_status(folder: Path, video: Path) -> str | None:
     rep = json.loads(rep_path.read_text(encoding="utf-8"))
     sys.path.insert(0, str(ROOT / "tools"))
     from video_fingerprint import fingerprint  # the same fingerprint the audit recorded
-    if rep.get("fingerprint") != fingerprint(video):
+    fp = fingerprint(video)
+    up_path = folder / "audit" / "upscale.json"  # tools/upscale_4k.py: same picture, scaled to 4K
+    if fp != rep.get("fingerprint") and up_path.exists():
+        up = json.loads(up_path.read_text(encoding="utf-8"))
+        if up.get("out") == fp and up.get("source") == rep.get("fingerprint"):
+            fp = rep.get("fingerprint")
+    if rep.get("fingerprint") != fp:
         return "the audit belongs to another render of this video: audit the new file"
     if not rep.get("approved"):
         return f"the audit is not approved yet ({len(rep.get('flags', []))} automatic flag(s), {len(rep.get('sheets', []))} sheets to review)"

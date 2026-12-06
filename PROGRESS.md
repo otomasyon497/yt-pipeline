@@ -1191,3 +1191,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Gutenberg 50448 ch. 21, factcheck row 18); Isa-tai portrait (only a 725-px scan exists) -> the Native Adobe Walls drawing
   moved from P16 to P16b (no repeat). Channel keywords 16 -> 3 done in Studio (API-verified); shelf drag failed in
   Chrome (2 tries), viewers already see the NA shelf 3rd (empty shelves hidden). Storyboard re-run.
+- 2026-12-07 01:50 TR: storyboard run 47704091079 running (after the 2 photo fixes). Community drafts (NOT posted, user OK
+  needed): episodes/{skeleton-coast,northern-idaho,eastern-oregon,texas-panhandle}/community.md (link posts 23:30 UTC on
+  release days, E Oregon poll 10 Dec, Texas teaser poll 12 Dec). tools/upscale_4k.py (CPU Lanczos -> hevc_nvenc ~21-40 Mbps,
+  1.4x realtime; audit/upscale.json lets yt_upload accept the 4K file of the audited render). NEXT: storyboard review,
+  full render, fetch_episode -Delete, frame_audit, logo corner mock (2 options for the user), mix check
+  (sound_measure.json), upscale_4k, then TELL THE USER the video path (they watch before upload; nothing uploaded).

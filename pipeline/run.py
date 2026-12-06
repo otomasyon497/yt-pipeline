@@ -213,6 +213,7 @@ def prepare(slug: str) -> None:
     photo_fit, photo_credits, locs, photo_depth = {}, [], {}, {}
     docs, doc_credits, film_credits = {}, [], []
     with step("media"):
+        photo_errors = []
         for u in lay["units"]:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
             if u["kind"] == "map":
@@ -239,8 +240,12 @@ def prepare(slug: str) -> None:
             elif src.type == "photo":
                 path, credit = (nasa_media.fetch if src.photo.lower().startswith("nasa:") else commons.fetch)(src.photo)
                 media_files[u["id"]] = f"{u['id']}.jpg"
-                photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
-                                                             strict=not script.legacy_length, upscale=script.photo_upscale)
+                try:
+                    photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
+                                                         strict=not script.legacy_length, upscale=script.photo_upscale)
+                except ValueError as exc:  # collect every refused photo, so one run lists them all
+                    photo_errors.append(f"{u['id']}: {exc}")
+                    continue
                 if script.photo_motion == "parallax":  # full-frame and framed photos alike
                     import photo_enhance
                     photo_enhance.depth(PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_depth.png")
@@ -267,6 +272,8 @@ def prepare(slug: str) -> None:
                 lon, lat, label, _ = maps.resolve_point(src.where)
                 locs[u["id"]] = {"src": f"{u['id']}_loc.png", "label": src.where_label or label or ""}
                 locator.make(lon, lat, PUBLIC_MEDIA / locs[u["id"]]["src"])
+        if photo_errors:
+            raise ValueError(f"{len(photo_errors)} photo(s) refused: " + " | ".join(photo_errors))
         card_bg = {}
         for u, nxt in zip(lay["units"], lay["units"][1:]):  # chapter cards over a blurred look at what comes next
             if u["kind"] != "chapter_card" or nxt["id"] not in media_files:

@@ -461,10 +461,66 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "looking for a rich",
-       "photo": "File:Frederic Remington - Coronado sets out to the north.jpg",
-       "on_screen_text": "Coronado sets out to the north (Remington)"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.94,
+           "lat": 35.998,
+           "span": 14.712
+          },
+          "places": [
+           {
+            "name": "Quivira",
+            "lon": -98.2,
+            "lat": 38.3,
+            "kind": "label",
+            "label": "QUIVIRA"
+           },
+           {
+            "name": "Llano Estacado",
+            "lon": -102.6,
+            "lat": 34.2,
+            "kind": "label",
+            "label": "LLANO ESTACADO"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.68,
+             35.57
+            ],
+            "via": [
+             [
+              -103.6,
+              35.0
+             ],
+             [
+              -102.2,
+              34.6
+             ],
+             [
+              -100.8,
+              35.4
+             ]
+            ],
+            "to": [
+             -98.2,
+             38.3
+            ],
+            "mode": "line",
+            "label": "Coronado, 1541 (approx.)",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       }
      ]
     },

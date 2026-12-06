@@ -331,7 +331,7 @@ chapter(
 chapter(
     P("P8",
       m(0, v(PLAINS, places=[QUIVIRA, LLANO_L], routes=CORONADO)),
-      photo("looking for a rich", PH_CORONADO2, "Coronado sets out to the north (Remington)")),
+      m("looking for a rich", v(near(-99.6, 37.0, 6.5), places=[QUIVIRA, LLANO_L], routes=CORONADO))),
     P("P9",
       sat(0, -102.55, 35.05, 0.35, "The Llano Estacado"),
       photo("The expedition's chronicler, Pedro", PH_LLANO1900, "The Llano Estacado about 1900"),

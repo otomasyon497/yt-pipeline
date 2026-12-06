@@ -2,7 +2,7 @@
 name: community-post
 description: >-
   Draft Ink & Orbit Community tab posts: the release-day link post, and 3-4 weekly polls, map quizzes and
-  image questions tied to our episodes, ready for the user to paste. Use on release day, when planning the
+  image questions tied to our episodes, published by Claude through Chrome. Use on release day, when planning the
   week, when the user asks for community posts, or when a video needs a push.
 ---
 

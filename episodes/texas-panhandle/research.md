@@ -149,3 +149,5 @@ then 3 openings for the user's 2-minute touch, then the script and fact-check.
   Panhandle), TSHA/Commons PD photos of the XIT and Capitol, Sentinel-2 of the fire scar (Mar 2024) and
   center-pivot fields, Landsat 1984 vs 2025 of irrigated circles, Palo Duro Canyon photos (Commons), NASA
   imagery of the 2024 fire smoke.
+
+- Castañeda, tr. G. P. Winship, The Coronado Expedition 1540-1542 (1896, public domain), part 1 ch. 21 p. 508-509: "Many fellows were lost at this time who went out hunting and did not get back to the army for two or three days" (Project Gutenberg 50448, read 2026-12-07; on-screen card c02p02).

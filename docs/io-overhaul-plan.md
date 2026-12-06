@@ -26,7 +26,7 @@ word list. Everything in sections 3-4 that says "from rivals" waits for this.
 |---|---|---|
 | Palette 60/30/10 + one font on banner, profile, covers, captions | one identity, recognisable in 1.5 s | USER picks from 2-3 proposals (after section 2) |
 | Cover template frozen | same font/position/palette; 2-4 huge outlined words; real picture; varied image; bottom-right empty; no "subscribe" | rules DONE (script-rules.md); template NEXT after section 2 |
-| Banner, profile, About | understood in 3 s; About's first lines from ~50 searched phrases | STUDIO |
+| Banner, profile, About | understood in 3 s; About's first lines from ~50 searched phrases | DONE (checked 2026-12-07: NA map banner, globe profile, new About) |
 | Channel trailer + 3-4 SEO'd playlists with real descriptions | brand signals for viewers and reviewers | STUDIO (texts NEXT) |
 | Narrator voice | Voice Design, ours alone, same speed forever | VOICE (blind test together) |
 | Signature sound + fixed logo corner + branded hook line | fixed points in every video | rule DONE (hook-guide 16); sound/logo NEXT in renderer |

@@ -1186,3 +1186,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   chose tools/sting_lab.py candidate 1 "orbit chime" -> sfx.sound("sting"), timeline.brand_sting() puts its first bell
   on the first "Ink & Orbit" of the hook (Texas ~1:00). NEXT: logo corner mock (2 options), channel showcase texts,
   4K + mix test, polls.
+- 2026-12-07 01:20 TR: storyboard 47700974734: Landsat pair now from assets/landsat (fix works), but 2 photos refused as
+  soft after upscale: Llano Estacado 1900 (c02p02) -> our clipping card with Castañeda's verbatim line (Winship 1896,
+  Gutenberg 50448 ch. 21, factcheck row 18); Isa-tai portrait (only a 725-px scan exists) -> the Native Adobe Walls drawing
+  moved from P16 to P16b (no repeat). Channel keywords 16 -> 3 done in Studio (API-verified); shelf drag failed in
+  Chrome (2 tries), viewers already see the NA shelf 3rd (empty shelves hidden). Storyboard re-run.

@@ -546,10 +546,12 @@
        "on_screen_text": "The Llano Estacado"
       },
       {
-       "type": "photo",
+       "type": "document",
        "at": "The expedition's chronicler, Pedro",
-       "photo": "File:Llano Estacado 1900.jpg",
-       "on_screen_text": "The Llano Estacado about 1900"
+       "document": {
+        "text": "Many fellows were lost at this time who went out hunting and did not get back to the army for two or three days...",
+        "source": "Pedro de Castañeda, translated by G. P. Winship (1896)"
+       }
       },
       {
        "type": "map",
@@ -1044,16 +1046,18 @@
             "icon": "conflict"
            }
           ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 7.426
+          }
          }
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "several hundred Comanche, Kiowa",
-       "photo": "File:Battle at Adobe Walls MET page2.jpg",
-       "on_screen_text": "The fight at Adobe Walls, in a Native drawing (c. 1884)"
       },
       {
        "type": "map",
@@ -1087,8 +1091,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:White Eagle, Also Known as Isa-tai, Comanche Medicine Man and Chief (3966029309).jpg",
-       "on_screen_text": "Isa-tai, Comanche medicine man"
+       "photo": "File:Battle at Adobe Walls MET page2.jpg",
+       "on_screen_text": "The fight at Adobe Walls, in a Native drawing (c. 1884)"
       }
      ]
     },

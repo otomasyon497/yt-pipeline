@@ -77,6 +77,11 @@ def photo(at, name, text=None):
     return d
 
 
+def doc(at, text, source):
+    """Our own clipping card: a short verbatim line from a public-domain source, with its source."""
+    return {"type": "document", "at": at, "document": {"text": text, "source": source}}
+
+
 def stat(at, value, label, source, note=None):
     s = {"value": value, "label": label, "source": source}
     if note:
@@ -334,7 +339,9 @@ chapter(
       m("looking for a rich", v(near(-99.6, 37.0, 6.5), places=[QUIVIRA, LLANO_L], routes=CORONADO))),
     P("P9",
       sat(0, -102.55, 35.05, 0.35, "The Llano Estacado"),
-      photo("The expedition's chronicler, Pedro", PH_LLANO1900, "The Llano Estacado about 1900"),
+      doc("The expedition's chronicler, Pedro",
+          "Many fellows were lost at this time who went out hunting and did not get back to the army for two or three days...",
+          "Pedro de Castañeda, translated by G. P. Winship (1896)"),
       sat("and that the guide", -102.30, 34.75, 0.2, "The plains west of Hereford")),
     P("P10",
       m(0, v(PHW, places=[LLANO_L], highlight=[TX_ALT])),
@@ -372,11 +379,10 @@ chapter(
       photo(0, PH_HIDES, "40,000 buffalo hides at Dodge City, Kansas, 1878")),
     P("P16",
       m(0, v(PHV, places=[ADOBE])),
-      photo("several hundred Comanche, Kiowa", PH_ADOBE_ART, "The fight at Adobe Walls, in a Native drawing (c. 1884)"),
       sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River"),
       photo("Inside were twenty-eight men", PH_ADOBE_SITE, "Adobe Walls battlefield today")),
     P("P16b",
-      photo(0, PH_ISATAI, "Isa-tai, Comanche medicine man")),
+      photo(0, PH_ADOBE_ART, "The fight at Adobe Walls, in a Native drawing (c. 1884)")),
     P("P17",
       sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls"),
       stat("knocked a warrior off", "~1,500 YD", "Billy Dixon's famous shot (as told; disputed)", PH_EN)),

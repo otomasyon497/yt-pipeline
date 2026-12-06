@@ -242,8 +242,17 @@ def sync_playlists(yt, only: dict | None = None, dry: bool = False) -> None:
         todo = [v for v in want if v not in inside]
         print(f"  playlist '{p['title']}': {len(inside)} inside, adding {len(todo)}")
         for v in todo if not dry else []:
-            yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pl,
-                                      "resourceId": {"kind": "youtube#video", "videoId": v}}}).execute()
+            from googleapiclient.errors import HttpError
+            for attempt in range(6):  # a new playlist answers 409 "operation aborted" for a while (2026-12-06)
+                try:
+                    yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": pl,
+                                              "resourceId": {"kind": "youtube#video", "videoId": v}}}).execute()
+                    break
+                except HttpError as e:
+                    if e.resp.status not in (409, 500, 503) or attempt == 5:
+                        raise
+                    time.sleep(5 * (attempt + 1))
+            time.sleep(1)
 
 
 def repackage(yt, vid: str, slug: str, dry: bool) -> None:

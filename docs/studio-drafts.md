@@ -57,3 +57,14 @@ centre 1546 x 423 px. Profile picture: the same North America outline with one r
   - "Which state has fewer people: Vermont or Wyoming?" (quiz; answer in the next post)
   - "Which empty place should we explain next?" (3-4 options from the topic list)
   - Image post: one frame from the coming video, "Guess where this is."
+
+## Applied 2026-12-06 (user asked: "update everything on the channel via Chrome")
+- User uploaded banner_na + profile_na (round 1) themselves.
+- About replaced with section 2 text; channel keywords replaced (16 North America terms); watermark = round
+  profile picture, shown for the whole video.
+- Playlists created by `yt_upload.py playlists`: Why Almost Nobody Lives Here: North America (8), America's
+  Vanishing Coasts (5), Water Wars of the American West (4); Home tab turned on: For you, Videos, the three new
+  playlists, then all playlists.
+- Upload defaults: visibility Private, old default tags (28 geopolitics terms) removed.
+- Not done yet: channel trailer (needs the voice), community posts (start with the relaunch), handle
+  "@ınkorbıt" has dotless-ı letters (hard to type) -> user decides on a new handle.

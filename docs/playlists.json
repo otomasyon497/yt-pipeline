@@ -2,6 +2,41 @@
   "_doc": "Channel playlists (user's decision 2026-11-23). `python tools/yt_upload.py playlists` creates missing ones (public) and adds missing videos in this order; `yt_upload.py <slug>` adds a new upload to every playlist that lists its slug. Entries are slugs; `video_ids` maps a slug to its YouTube id.",
   "playlists": [
     {
+      "title": "Why Almost Nobody Lives Here: North America",
+      "description": "Empty states, provinces and regions of North America, one question each: why does almost nobody live here? Satellite images, maps and sourced numbers. This playlist grows every week.",
+      "slugs": [
+        "northern-maine-empty",
+        "nevada-empty",
+        "wyoming-empty",
+        "northern-idaho",
+        "eastern-oregon",
+        "canadian-shield",
+        "florida-big-bend",
+        "olympic-peninsula"
+      ]
+    },
+    {
+      "title": "America's Vanishing Coasts",
+      "description": "Louisiana, the Outer Banks, the Florida Keys and Chesapeake Bay: the North American coasts the sea is taking back, and what people are doing about it.",
+      "slugs": [
+        "louisiana-land-loss",
+        "outer-banks",
+        "florida-keys",
+        "chesapeake-bay-bridge-tunnel",
+        "mississippi-old-river"
+      ]
+    },
+    {
+      "title": "Water Wars of the American West",
+      "description": "The Colorado River, the Ogallala Aquifer, the Great Salt Lake: who gets the water in the dry West, and what happens when it runs out.",
+      "slugs": [
+        "colorado-river",
+        "ogallala-aquifer",
+        "great-salt-lake",
+        "permian-basin"
+      ]
+    },
+    {
       "title": "Why Almost Nobody Lives Here",
       "description": "Empty places on the map and the reasons behind them: climate, rock, water, history and money. Satellite images, maps and sourced numbers.",
       "slugs": [
@@ -98,6 +133,7 @@
     "florida-keys": "n2rTnSIlBmg",
     "skeleton-coast": "A9ClOEqdqVE",
     "northern-idaho": "Fx0_dqEPbPw",
-    "eastern-oregon": "SLezbWJOSdw"
+    "eastern-oregon": "SLezbWJOSdw",
+    "canadian-shield": "iSSzUGINFfI"
   }
 }

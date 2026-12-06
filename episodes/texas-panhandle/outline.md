@@ -97,3 +97,6 @@ C (the land first): "Drive across the top of Texas and you can go an hour withou
 bigger than West Virginia, and twenty-four of them have fewer people than they did in 2010. Part of the reason sits
 about four hundred miles south of here, in Austin (Amarillo-Austin ~415 mi straight line): a pink granite capitol that Texas paid for with three million acres
 of this land."
+
+## Gate 1 decision (user, 2026-12-06)
+Outline approved. Opening A (the money) chosen; no one-sentence reaction given. Next: script to the 2,870 budget, then fact-check.

@@ -1209,3 +1209,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   twice in 8 s -> Dust Bowl map; "CLOSE" chapter title -> "Why It Stays Empty"; nozzle photo captioned as a pivot.
 - Open: JA Ranch sat clouds (testing 2023/24/25 windows), second nozzle photo (c07p08s02) -> Castro County pivots sat
   if clear. Then rebuild, commit, full render (run 47706398936 was cancelled to batch these fixes).
+- Done 02:30 TR: JA Ranch view on 2024-06-13 (clear), c07p08s02 -> Dimmitt pivots sat. Commit ca22381. Full render
+  run 47706998630 started; next: fetch -Delete, frame_audit, mix check, upscale_4k, tell the user the path.

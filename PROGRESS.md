@@ -1151,3 +1151,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Credits: 15,339 charged (balance settles late; 119,787 shown right after). Proposed to the user: Skeleton Coast tonight
   (Sunday in US/UK), N Idaho/E Oregon stay, Texas = Sunday 13 Dec 23:00 UTC (channel description says every Sunday).
   NEXT: user confirms date; storyboard render, review, full render, frame audit, cover, upload --publish-at 2026-12-13T23:00:00Z.
+- 2026-12-06: Skills (user approved all): new eleven-voice, rival-tracker (+ tools/rival_tracker.py, docs/rivals.json,
+  first report docs/rival-report-2026-12-06.md), community-post. All installed skills committed (.agents/skills real
+  copies, .claude/skills; absolute symlinks and remotion-best-practices (no upstream licence) ignored, restorable from
+  skills-lock.json). Texas listening file build/eleven/texas-panhandle/texas_full_listen.mp3 (17:33).
+  Rival note: Coordinate X "Why Almost NOBODY Lives On Texas' Panhandle" 320 k in 17 days (243x its median) -> our
+  Texas angle (the capitol trade) must stay distinct in title and cover.

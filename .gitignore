@@ -10,3 +10,12 @@ remotion/public/media/
 client_secret*.json
 *.token
 youtube-transcript/
+# skills: absolute-path links into .agents/skills (the real copies are committed there)
+.claude/skills/baoyu-youtube-transcript
+.claude/skills/threejs-geometry
+.claude/skills/threejs-react-three-fiber
+.claude/skills/threejs-textures
+.claude/skills/thumbnail-design
+.claude/skills/youtube-scriptwriting
+# no licence upstream: restore with skills-lock.json, do not redistribute
+.claude/skills/remotion-best-practices/

@@ -1,9 +1,10 @@
 # Studio drafts for the Ink & Orbit relaunch (2026-12-06) — NOT applied; the user approves each item first
 
+Upload slot: Sunday 23:00 UTC = Monday 02:00 TR = Sunday 6 pm US Eastern, so English texts say "Sunday".
 Frame (user, 2026-12-06): same channel, new era (option A); North America for the next 10 videos; 18 min ±10 %;
 weekly on a fixed day. Brand: navy 60 / cream 30 / amber 10, Anton capitals on covers, banner and captions.
 
-## 1. Cover template (pick one; renders in the scratchpad, tools/cover_photo.py `place` / `locator`)
+## 1. Cover template: DECIDED C (place tag + locator), user 2026-12-06 ( renders in the scratchpad, tools/cover_photo.py `place` / `locator`)
 - **A. Place tag:** 2-3 claim words top-left (white + one amber line), amber place box bottom-left.
 - **B. Locator:** same claim words, a North America inset top-right with the subject in red.
 - **C. Both:** claim words + place box + locator. Most recognisable, busiest.
@@ -17,7 +18,7 @@ Every week we pick one place, from the Texas Panhandle and Wyoming to northern C
 answer a single question: why is it like this? The land, the water, the history and the money, in about 18
 minutes. Every number in our videos is sourced; we never stage events or bend facts.
 
-New video every [DAY]. Questions and place requests are welcome in the comments.
+New video every Sunday. Questions and place requests are welcome in the comments.
 
 (Search words used: why nobody lives, empty states, ghost towns, geography, North America, satellite images,
 maps, Wyoming, Texas Panhandle, Canada, Gulf Coast. To be refined with the autocomplete word list in rivals.md.)
@@ -44,9 +45,9 @@ satellite images, maps and the real numbers. Next: [NEXT TOPIC]. Subscribe so yo
 4. The existing world playlists stay, moved below these three.
 Later: translate titles and descriptions of these playlists into our top audience languages.
 
-## 5. Banner (render after the cover template is chosen; tools/channel_art.py gets a new layout)
+## 5. Banner + profile: RENDERED by tools/channel_art_na.py (Videos/yt-pipeline/_relaunch-art), awaiting approval
 Navy background; North America in cream with a red dot on each place we covered; one amber line (the brand
-stroke); text: "WHY ALMOST NOBODY LIVES HERE" (Anton, cream) and "New video every [DAY]" (amber, small). Safe area
+stroke); text: "WHY ALMOST NOBODY LIVES HERE" (Anton, cream) and "New video every Sunday" (amber, small). Safe area
 centre 1546 x 423 px. Profile picture: the same North America outline with one red dot on navy, amber ring.
 
 ## 6. Community posts (user posts them; Claude drafts each week)

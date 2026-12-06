@@ -156,9 +156,13 @@ def prepare(slug: str) -> None:
     with step("tts"):
         wavs, durs, tts_words = [], [], []
         for ci, pi, para in flat:
-            text, used = pronounce.apply(para.text, table)
             wav = work / "audio" / f"c{ci + 1:02d}p{pi + 1:02d}.wav"
-            dur, words, phonemes = tts.synth(text, voice, wav, speed=speed)
+            if voice.startswith("eleven:"):  # stored narration only; the API is never called from a render
+                used = []
+                dur, words, phonemes = tts.prerecorded(slug, wav.stem, para.text, wav)
+            else:
+                text, used = pronounce.apply(para.text, table)
+                dur, words, phonemes = tts.synth(text, voice, wav, speed=speed)
             wavs.append(wav)
             durs.append(dur)
             tts_words.append(words)
@@ -314,10 +318,12 @@ def prepare(slug: str) -> None:
         print(f"  total video length: {total_sec:.1f}s ({timeline['totalFrames']} frames, "
               f"{len(timeline['shots'])} units from {len(lay['shots'])} shots, {len(timeline['chapters'])} chapters)")
 
-    if os.environ.get("VOICE_SAMPLES") == "1":  # voice is decided (am_michael); samples are opt-in
+    if voice.startswith("eleven:"):  # samples would need Kokoro voices; ElevenLabs samples come from tools/eleven_voice.py
+        pass
+    elif os.environ.get("VOICE_SAMPLES") == "1":  # voice is decided (am_michael); samples are opt-in
         with step("voice-samples"):
             voice_samples(script, work / "voice_samples")
-    if os.environ.get("PACE_SAMPLES") == "1":  # into out/<slug>/ so the stills / storyboard artifact carries them
+    if os.environ.get("PACE_SAMPLES") == "1" and not voice.startswith("eleven:"):  # into out/<slug>/ so the stills / storyboard artifact carries them
         with step("pace-samples"):
             pace_samples(script, voice, table, OUT_DIR / slug / "pace_samples")
 

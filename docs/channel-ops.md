@@ -39,3 +39,11 @@ done by the user in Studio or by an approved tool run; Claude drafts.
 - Planted mistakes, fake comments, bought traffic, conditional threats ("subscribe or ...").
 - The "altered content" label is not needed for our AI narration over real maps and photos; it is needed only if a
   video imitates a real person or shows invented events as real.
+
+## Narration (ElevenLabs, from the Texas Panhandle episode on)
+- `tools/eleven_voice.py` is the only place that calls ElevenLabs, on the user's PC, with the key the user sets in
+  `ELEVENLABS_API_KEY` (never stored). Order: `cost` -> `sample` (8 hook paragraphs, real pace, projected length
+  against 16:12-19:48) -> the user OKs text and sample -> `full --yes` (refuses outside the band) -> `check`.
+- Audio is stored in `episodes/<slug>/voice/` (FLAC + word timings); script.json gets `"voice": "eleven:<voice_id>"`.
+  The render only copies those files and stops if a paragraph is missing or its text changed, so a render never
+  spends credits. A changed paragraph is re-read alone: `full <slug> --voice ID --yes --only cXXpYY`.

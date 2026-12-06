@@ -1,4 +1,8 @@
-"""Kokoro TTS (Apache 2.0) on CPU with a content-addressed cache.
+"""Kokoro TTS (Apache 2.0) on CPU with a content-addressed cache, or stored ElevenLabs narration.
+
+ElevenLabs ("voice": "eleven:<voice_id>" in script.json) is never called here: tools/eleven_voice.py reads the
+narration once on the user's PC into episodes/<slug>/voice/; prerecorded() only copies those files and stops the
+render when a paragraph is missing or its text changed, so a render can never spend credits.
 
 Also returns Kokoro's own word timestamps when the installed version provides them (Result.tokens with
 start_ts/end_ts); otherwise None and captions fall back to faster-whisper.
@@ -65,3 +69,25 @@ def synth(text: str, voice: str, out_wav: Path, speed: float = TTS_SPEED) -> tup
     meta = json.loads(meta_c.read_text(encoding="utf-8"))
     info = sf.info(out_wav)
     return info.frames / info.samplerate, meta["words"], meta["phonemes"]
+
+
+def prerecorded(slug: str, pid: str, text: str, out_wav: Path) -> tuple[float, list, str]:
+    """Stored ElevenLabs paragraph `pid` (cXXpYY) -> `out_wav` (24 kHz mono). Same return shape as synth()."""
+    import hashlib
+
+    from config import ROOT
+
+    vdir = ROOT / "episodes" / slug / "voice"
+    meta_p, flac = vdir / f"{pid}.json", vdir / f"{pid}.flac"
+    if not (meta_p.exists() and flac.exists()):
+        raise RuntimeError(f"ElevenLabs narration missing for {pid}: run tools/eleven_voice.py full {slug} on the PC")
+    meta = json.loads(meta_p.read_text(encoding="utf-8"))
+    if meta["text_hash"] != hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]:
+        raise RuntimeError(f"ElevenLabs narration for {pid} was read from another text: re-read it "
+                           f"(tools/eleven_voice.py full {slug} --only {pid}) or restore the text")
+    audio, rate = sf.read(flac, dtype="int16")
+    if rate != TTS_SAMPLE_RATE:
+        raise RuntimeError(f"{flac.name}: {rate} Hz, expected {TTS_SAMPLE_RATE}")
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(out_wav, audio, TTS_SAMPLE_RATE, subtype="PCM_16")
+    return len(audio) / TTS_SAMPLE_RATE, meta["words"], ""

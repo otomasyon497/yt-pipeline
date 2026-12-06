@@ -18,8 +18,8 @@ Credits are money: every step below exists so the full read happens **once**.
 - Key: the user's environment variable `ELEVENLABS_API_KEY` (user scope). Claude never types, prints or stores it.
   In a session started before `setx`, load it in the same PowerShell call:
   `$env:ELEVENLABS_API_KEY = [Environment]::GetEnvironmentVariable('ELEVENLABS_API_KEY','User')`.
-- Python: system `python` works for the tools; `build_script.py` / pipeline code need
-  `%USERPROFILE%\.yt-pipeline\venv\Scripts\python.exe`.
+- Python: use `%USERPROFILE%\.yt-pipeline\venv\Scripts\python.exe` for these tools (numpy + requests); the system
+  python has no numpy.
 - The credit balance settles minutes after a call: do not trust a before/after difference read immediately.
 
 ## Steps

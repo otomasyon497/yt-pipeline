@@ -32,3 +32,10 @@ episode-plan (demand check, research depth, real pictures) and the user's choice
 
 ## Never
 Copy a rival's script, pictures, cover or exact title; use paid tools without the user's OK.
+
+## Cover grid (before every upload)
+`python tools/rival_grid.py <slug> "<main search>" ["<second search>"]` (system python; 200 quota units per search)
+puts each of our covers (A/B/C from package.py) 3rd among the real top results, desktop + phone size, in
+`%USERPROFILE%\Videos\yt-pipeline\<slug>\rival_grid_q*_*.jpg`. A cover that blends in (same photo type, colours or
+words as the rivals) is changed before upload. Texas (2026-12-07): rivals = road-trip faces, empty streets, yellow/red
+Texas maps; our capitol / B&W cowboys / dust storm all stand apart.

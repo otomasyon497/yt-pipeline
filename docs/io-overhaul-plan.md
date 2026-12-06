@@ -52,7 +52,7 @@ word list. Everything in sections 3-4 that says "from rivals" waits for this.
 | Tags 3-8 + misspellings (warning above 12) | DONE |
 | Upload file named after the title (tools/yt_upload.py; prints what YouTube recorded) | DONE |
 | 5 typed title options, user picks | DONE (rule) |
-| 3 covers + rival grid check (package.py) | grid NEXT |
+| 3 covers + rival grid check (package.py, tools/rival_grid.py) | DONE 2026-12-07 |
 
 ## 6. Operations
 docs/channel-ops.md (DONE): private upload -> checks -> publish; queue ≤3; link-only community post per video +

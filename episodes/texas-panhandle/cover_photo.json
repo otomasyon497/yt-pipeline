@@ -1,0 +1,15 @@
+{
+ "photo": "File:Texas State Capitol - Austin, Texas - DSC08268.jpg",
+ "focus": [0.5, 0.45],
+ "zoom": 1.0,
+ "lines": [{"t": "3 MILLION ACRES", "color": "white"}, {"t": "FOR THIS?", "color": "yellow"}],
+ "text_at": [0.04, 0.05],
+ "text_size": 150,
+ "underline": true,
+ "variants": [
+  {"photo": "File:XIT cowboys.jpg", "focus": [0.5, 0.5], "text_size": 160,
+   "lines": [{"t": "ONE RANCH", "color": "white"}, {"t": "3M ACRES", "color": "yellow"}]},
+  {"photo": "File:Dust storm in Spearman,Texas, Wea01422.jpg", "focus": [0.5, 0.5], "text_size": 160,
+   "lines": [{"t": "THE SKY", "color": "white"}, {"t": "WENT BLACK", "color": "yellow"}]}
+ ]
+}

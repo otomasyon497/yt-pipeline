@@ -1168,3 +1168,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   (joins 0.64-0.84 s instead of 0.38-1.30, level matched, end bursts cut). Texas: 5 joins beyond the sentence-break
   95th pct (2:50, 3:19, 6:58, 10:53, 16:17 in build/eleven/texas-panhandle/texas-panhandle_full_listen.mp3, 17:19).
   Channel pace 167 w/min. Render runs with photo_errors collected in one pass.
+- 2026-12-06 23:20 TR: Texas storyboard run 47695427403 (retry after the soft Remington photo -> Quivira map).
+  Joins approved by the user ("geçişler iyi"). Covers drafted (cover_photo.json A capitol / B XIT / C Spearman).
+  NEXT: gh run download 47695427403 -n texas-panhandle-storyboard to scratch, delete the artifact, review sheets,
+  fix, full render, fetch_episode.ps1 texas-panhandle -Delete, frame_audit, then TELL THE USER (wants to watch the
+  video before upload), upload private, schedule --publish-at 2026-12-13T23:00:00Z.

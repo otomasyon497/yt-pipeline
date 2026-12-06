@@ -8,7 +8,17 @@ description: >-
 
 # community-post
 
-Course rule: steady Community use protects reach. Claude drafts; the **user posts** in Studio (no API for posts).
+Course rule: steady Community use protects reach. **Claude writes AND publishes the posts** (user, 2026-12-06).
+The YouTube Data API has no endpoint for Community posts, so Claude posts through the user's signed-in Chrome
+(claude-in-chrome skill first): youtube.com/@inkandorbitmaps -> Posts -> Create post (text, poll, quiz or image),
+or the scheduling option in the post composer for posts that should go out at a set time.
+
+## Posting via Chrome
+1. Load the Chrome tools in one ToolSearch call, open a NEW tab, go to the channel's Posts tab.
+2. Check the signed-in channel is Ink & Orbit (@inkandorbitmaps) before typing anything; stop if it is not.
+3. Paste the drafted text / options exactly as in `episodes/<slug>/community.md`; images via file upload.
+4. Publish (or schedule), then open the post and confirm it is live; write its URL and time into community.md.
+5. Never delete or edit other posts, never touch comments or settings in the same session.
 
 ## Release day (docs/channel-ops.md)
 - The bare video link only (`https://youtu.be/<id>`): no text, no image. YouTube shows the title and cover in the
@@ -29,6 +39,6 @@ Course rule: steady Community use protects reach. Claude drafts; the **user post
 - Images: our own renders, maps or covers only.
 - Track: Analytics -> Content -> Posts; note which type works in docs/channel-ops.md once a month.
 
-## Output for the user (Turkish explanation, English post text)
-For each post: type, day, the exact text to paste, options, which image file (full Windows path), and the answer
-comment if it is a quiz. Keep posts in `episodes/<slug>/community.md` so nothing is lost.
+## Record and report
+Keep every post (type, day, exact text, options, image path, quiz answer, URL once live) in
+`episodes/<slug>/community.md`. Tell the user in Turkish what was posted and when.

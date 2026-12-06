@@ -1,0 +1,15 @@
+{
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "words_per_sec": 2.743,
+ "measured_from": "texas-panhandle",
+ "words": 2783,
+ "seconds": 1014.6
+}

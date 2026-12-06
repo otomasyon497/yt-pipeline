@@ -28,24 +28,28 @@ Credits are money: every step below exists so the full read happens **once**.
    label your own descriptions as yours, never as narration).
 2. **Cost**: `python tools/eleven_voice.py cost <slug>` -> characters for the full read and for the hook sample.
 3. **Hard names**: add respellings to `episodes/<slug>/pronunciations.json` (`"eleven": "..."`) before any read.
-4. **Sample** (~800 credits): `python tools/eleven_voice.py sample <slug>` (defaults: channel voice, v4).
-   It prints words/min and the projected length against 16:12-19:48. Outside the band -> change the text or
-   `--speed` (0.7-1.2), re-sample. The user listens to `build/eleven/<slug>/sample_*.wav`.
-5. **Full read**: `python tools/eleven_voice.py full <slug> --yes` (refuses without pace.json or outside the band).
-   Run it in the background; each paragraph is sent with the previous and next text for continuous tone.
+4. **No paid sample** (user, 2026-12-06): the length is projected from the channel pace in `docs/voice-pace.json`
+   (real words/second of the last full read; Texas: 165 words/min, projection 17:34 vs real 17:35). If the
+   projection is outside 16:12-19:48, fix the TEXT before any credit is spent. `sample` is only for a new voice/model.
+5. **Full read**: `python tools/eleven_voice.py full <slug> --yes` (run in the background). Default `--by chapter`:
+   the paragraphs of a chapter are read in ONE call, so the emotion runs through the whole chapter, then cut into
+   per-paragraph clips in the pauses (tested 2026-12-06: every cut in silence). After a complete read the
+   channel pace is updated automatically.
 6. **Seam check** (no credits): loudness per paragraph within ~2 dB, no burst after the closing silence, no
    paragraph starting at full level. `pipeline/tts.py: clean_edges()` trims end bursts and fades 8 ms at render;
    re-read a paragraph only if it is audibly wrong.
 7. **Listening file** for the user: join the paragraphs with PARA_PAUSE / CHAPTER_PAUSE through `clean_edges`
    into `build/eleven/<slug>/<slug>_full_listen.mp3` and give the full Windows path.
-8. **Fix one paragraph**: `python tools/eleven_voice.py full <slug> --yes --only c05p04` (150-300 credits).
+8. **Fix one paragraph**: `python tools/eleven_voice.py full <slug> --yes --only c05p04` (150-300 credits; read
+   alone with the neighbouring text as context).
    A text change after voicing makes that paragraph "stale"; the render stops until it is re-read.
 9. Script must say `"voice": "eleven:UT7AugYlxWsVdrgk7TZr"`; commit `episodes/<slug>/voice/` (FLAC + JSON) and push
    before the render, because the runner never calls ElevenLabs.
 
-## Why paragraphs, not one request
-One request could hold the whole script, but a single wrong word would then cost the full read again, the
-pipeline needs per-paragraph audio for picture timing, and long single reads drift in tone.
+## Why chapters, cut into paragraphs
+One request could hold the whole script, but a fix would then cost the full read again and very long reads
+drift in tone. A chapter per call keeps the performance continuous; per-paragraph clips keep fixes cheap and
+the pictures timed to the words.
 
 ## Voice Design (only when the user asks for a new voice)
 `python tools/eleven_design.py make --model v4` -> `build/voice-design/v4/` (5 male descriptions x 3 previews,

@@ -7,9 +7,12 @@
         reads the first paragraphs (the hook), measures the real pace and projects the video length against the
         16:12-19:48 band; writes episodes/<slug>/voice/pace.json (voice, model, settings); full reuses them.
         Default voice = the channel narrator (CHANNEL_VOICE), default model = eleven_v4
-    python tools/eleven_voice.py full   <slug> [--voice ID] --yes [--only c02p03,c05p01] [--force]
-        reads every paragraph that is missing or whose text changed; refuses to start when the projected length
-        (from pace.json) is outside the band, unless --force
+    python tools/eleven_voice.py full   <slug> [--voice ID] --yes [--only c02p03,c05p01] [--force] [--by paragraph]
+        reads every paragraph that is missing or whose text changed. Default --by chapter: the consecutive
+        paragraphs of a chapter go in ONE call (one continuous performance, tone and emotion carry over) and are
+        cut into per-paragraph clips in the silences between them. The length is projected from the channel pace
+        (docs/voice-pace.json, measured from the last full read; no paid sample); it refuses outside the band.
+        The sample command is only for a NEW voice or model.
     python tools/eleven_voice.py check  <slug>                    # which paragraphs are stored, missing or stale
 
 Storage: episodes/<slug>/voice/cXXpYY.flac (24 kHz mono) + cXXpYY.json {text, text_hash, words [[word, s, e]],
@@ -46,6 +49,7 @@ MODEL = MODELS["v4"]  # set per run from --model (full: from pace.json)
 CHANNEL_VOICE = "UT7AugYlxWsVdrgk7TZr"  # "Ink & Orbit Narrator": v4 Voice Design ses4, chosen by the user 2026-12-06
 RATE = 24000  # pcm_24000 = 16-bit mono 24 kHz, the pipeline's TTS rate
 assert RATE == TTS_SAMPLE_RATE
+PACE_FILE = ROOT / "docs" / "voice-pace.json"  # channel voice pace, measured from real full reads (no paid samples)
 DEFAULT_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
 
 
@@ -79,25 +83,31 @@ def spoken(slug: str, text: str) -> str:
     return pat.sub(lambda m: table[m.group(1)], text)
 
 
-def tts(text: str, voice: str, settings: dict, prev: str = "", nxt: str = "") -> tuple[bytes, list]:
-    """One paid call. Returns (16-bit mono PCM bytes, [[word, start, end], ...]) from the character alignment."""
+def tts_raw(text: str, voice: str, settings: dict, prev: str = "", nxt: str = "") -> tuple[bytes, dict]:
+    """One paid call. Returns (16-bit mono PCM bytes, character alignment {characters, starts, ends})."""
     body = {"text": text, "model_id": MODEL, "voice_settings": settings}
     if prev:
         body["previous_text"] = prev
     if nxt:
         body["next_text"] = nxt
     r = requests.post(f"{API}/text-to-speech/{voice}/with-timestamps", params={"output_format": "pcm_24000"},
-                      headers={"xi-api-key": key(), "Content-Type": "application/json"}, json=body, timeout=300)
+                      headers={"xi-api-key": key(), "Content-Type": "application/json"}, json=body, timeout=600)
     if r.status_code != 200:
         sys.exit(f"ElevenLabs error {r.status_code}: {r.text[:300]}")
     d = r.json()
-    pcm = base64.b64decode(d["audio_base64"])
     al = d.get("alignment") or d.get("normalized_alignment") or {}
+    return base64.b64decode(d["audio_base64"]), {"characters": al.get("characters", []),
+                                                  "starts": al.get("character_start_times_seconds", []),
+                                                  "ends": al.get("character_end_times_seconds", [])}
+
+
+def words_of(chars: list, starts: list, ends: list, shift: float = 0.0) -> list:
+    """[[word, start, end], ...] from a character alignment, times moved by -shift."""
     words, cur, s0, e0 = [], "", None, None
-    for ch, s, e in zip(al.get("characters", []), al.get("character_start_times_seconds", []), al.get("character_end_times_seconds", [])):
+    for ch, s, e in zip(chars, starts, ends):
         if ch.isspace():
             if cur:
-                words.append([cur, s0, e0])
+                words.append([cur, round(s0 - shift, 3), round(e0 - shift, 3)])
             cur, s0 = "", None
             continue
         if not cur:
@@ -105,8 +115,50 @@ def tts(text: str, voice: str, settings: dict, prev: str = "", nxt: str = "") ->
         cur += ch
         e0 = e
     if cur:
-        words.append([cur, s0, e0])
-    return pcm, words
+        words.append([cur, round(s0 - shift, 3), round(e0 - shift, 3)])
+    return words
+
+
+def tts(text: str, voice: str, settings: dict, prev: str = "", nxt: str = "") -> tuple[bytes, list]:
+    """One paid call for one paragraph. Returns (PCM bytes, [[word, start, end], ...])."""
+    pcm, al = tts_raw(text, voice, settings, prev, nxt)
+    return pcm, words_of(al["characters"], al["starts"], al["ends"])
+
+
+SEP = "\n\n"
+
+
+def tts_chapter(texts: list[str], voice: str, settings: dict, prev: str = "", nxt: str = "") -> list[tuple[bytes, list]] | None:
+    """Several paragraphs in ONE paid call (one continuous performance, so tone and emotion carry across the
+    paragraph joins), then cut into one clip per paragraph at the middle of the silence between them.
+    Returns None when the alignment does not map back onto the sent text (caller falls back to per paragraph)."""
+    joined = SEP.join(texts)
+    pcm, al = tts_raw(joined, voice, settings, prev, nxt)
+    chars, st, en = al["characters"], al["starts"], al["ends"]
+    # map every non-space character of the sent text onto the alignment (whitespace may come back normalised)
+    sent = [i for i, c in enumerate(joined) if not c.isspace()]
+    got = [i for i, c in enumerate(chars) if not c.isspace()]
+    if len(sent) != len(got) or any(joined[i] != chars[j] for i, j in zip(sent, got)):
+        print("  alignment does not match the text: cutting the clips by paragraph is not possible")
+        return None
+    to_al = dict(zip(sent, got))
+    total = len(pcm) / 2 / RATE
+    spans, pos = [], 0
+    for t in texts:
+        first = pos + (len(t) - len(t.lstrip()))
+        last = pos + len(t.rstrip()) - 1
+        spans.append((to_al[first], to_al[last]))
+        pos += len(t) + len(SEP)
+    cuts = [0.0]
+    for (_, a1), (b0, _) in zip(spans, spans[1:]):
+        cuts.append((en[a1] + st[b0]) / 2)
+    cuts.append(total)
+    out = []
+    for k, (a0, a1) in enumerate(spans):
+        s0 = int(cuts[k] * RATE)
+        clip = pcm[s0 * 2:int(cuts[k + 1] * RATE) * 2]
+        out.append((clip, words_of(chars[a0:a1 + 1], st[a0:a1 + 1], en[a0:a1 + 1], shift=s0 / RATE)))
+    return out
 
 
 def project(slug: str, wps: float) -> float:
@@ -145,7 +197,8 @@ def write_flac(path: Path, pcm: bytes) -> None:
 def store(vdir: Path, pid: str, text: str, pcm: bytes, words: list, voice: str, settings: dict) -> float:
     vdir.mkdir(parents=True, exist_ok=True)
     write_flac(vdir / f"{pid}.flac", pcm)
-    meta = {"text": text, "text_hash": text_hash(text), "words": words, "voice_id": voice, "model_id": MODEL, "settings": settings}
+    meta = {"text": text, "text_hash": text_hash(text), "words": words, "voice_id": voice, "model_id": MODEL,
+            "settings": settings, "seconds": round(secs(pcm), 3)}
     (vdir / f"{pid}.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     return secs(pcm)
 
@@ -221,36 +274,88 @@ def cmd_check(a) -> None:
         print(f"{s:8s} {len(ids):3d}  {' '.join(ids) if s != 'ok' else ''}")
 
 
+def channel_pace(voice: str) -> dict | None:
+    if PACE_FILE.exists():
+        p = json.loads(PACE_FILE.read_text(encoding="utf-8"))
+        if p.get("voice_id") == voice:
+            return p
+    return None
+
+
+def update_channel_pace(slug: str, voice: str, settings: dict) -> None:
+    """Real pace of a finished read (words / stored seconds), so the next episode needs no paid sample."""
+    vdir = ROOT / "episodes" / slug / "voice"
+    words = secs_total = 0.0
+    for pid, text, s in status(slug):
+        if s == "ok":
+            words += len(text.split())
+            meta = json.loads((vdir / f"{pid}.json").read_text(encoding="utf-8"))
+            secs_total += meta.get("seconds") or 0
+    if words and secs_total:
+        PACE_FILE.write_text(json.dumps({"voice_id": voice, "model_id": MODEL, "settings": settings,
+                                         "words_per_sec": round(words / secs_total, 3), "measured_from": slug,
+                                         "words": int(words), "seconds": round(secs_total, 1)}, indent=1), encoding="utf-8")
+        print(f"channel pace updated: {words / secs_total * 60:.0f} words/min ({PACE_FILE.relative_to(ROOT)})")
+
+
 def cmd_full(a) -> None:
-    if not a.yes:
-        sys.exit("Spends credits: add --yes after the user has approved the text and the sample.")
-    pace = ROOT / "episodes" / a.slug / "voice" / "pace.json"
-    if not pace.exists():
-        sys.exit("No pace.json: run 'sample' first so the length is known before the full read.")
-    p = json.loads(pace.read_text(encoding="utf-8"))
     global MODEL
-    MODEL = p.get("model_id", MODELS["v2"])
+    if not a.yes:
+        sys.exit("Spends credits: add --yes after the user has approved the text.")
+    pace = ROOT / "episodes" / a.slug / "voice" / "pace.json"
+    p = json.loads(pace.read_text(encoding="utf-8")) if pace.exists() else channel_pace(a.voice)
+    if not p:
+        sys.exit(f"No pace for voice {a.voice}: docs/voice-pace.json is for another voice. A new voice needs one "
+                 f"'sample' run first.")
     if p["voice_id"] != a.voice:
-        sys.exit(f"pace.json was measured with voice {p['voice_id']}, not {a.voice}: run 'sample' with this voice.")
+        sys.exit(f"pace was measured with voice {p['voice_id']}, not {a.voice}.")
+    MODEL = p.get("model_id", MODELS["v2"])
     length = project(a.slug, p["words_per_sec"])
+    print(f"projected length {mmss(length)} at {p['words_per_sec'] * 60:.0f} words/min (no paid sample)")
     if not (LONG_MIN_SEC <= length <= LONG_MAX_SEC) and not a.force:
-        sys.exit(f"Projected length {mmss(length)} is outside {mmss(LONG_MIN_SEC)}-{mmss(LONG_MAX_SEC)}: fix the text or the speed.")
+        sys.exit(f"Projected length {mmss(length)} is outside {mmss(LONG_MIN_SEC)}-{mmss(LONG_MAX_SEC)}: fix the text "
+                 f"(about {abs(length - (LONG_MIN_SEC + LONG_MAX_SEC) / 2) * p['words_per_sec']:.0f} words) before spending credits.")
     settings = p["settings"]
     st = status(a.slug)
     only = set(a.only.split(",")) if a.only else None
-    todo = [(i, pid, text) for i, (pid, text, s) in enumerate(st) if (s != "ok" if only is None else pid in only)]
-    chars = sum(len(spoken(a.slug, t)) for _, _, t in todo)
+    todo = {i for i, (pid, _, s) in enumerate(st) if (s != "ok" if only is None else pid in only)}
+    chars = sum(len(spoken(a.slug, st[i][1])) for i in todo)
     print(f"reading {len(todo)} paragraph(s), {chars:,} characters, voice {a.voice}, model {MODEL}, settings {settings}")
     vdir = ROOT / "episodes" / a.slug / "voice"
+    chap = {pid: c for pid, _, c in paragraphs(a.slug)}
     total = 0.0
-    for i, pid, text in todo:
+    i = 0
+    while i < len(st):
+        if i not in todo:
+            i += 1
+            continue
+        # a run of paragraphs to read inside one chapter -> one call (unless --by paragraph)
+        j = i + 1
+        while a.by == "chapter" and j < len(st) and j in todo and chap[st[j][0]] == chap[st[i][0]] \
+                and sum(len(st[k][1]) for k in range(i, j + 1)) < 4500:
+            j += 1
         prev = st[i - 1][1] if i else ""
-        nxt = st[i + 1][1] if i + 1 < len(st) else ""
-        pcm, words = tts(spoken(a.slug, text), a.voice, settings, prev, nxt)
-        total += store(vdir, pid, text, pcm, words, a.voice, settings)
-        print(f"  {pid}: {secs(pcm):.1f}s")
+        nxt = st[j][1] if j < len(st) else ""
+        group = list(range(i, j))
+        if len(group) > 1:
+            res = tts_chapter([spoken(a.slug, st[k][1]) for k in group], a.voice, settings, prev, nxt)
+            if res is None:  # never pay twice silently
+                sys.exit(f"stopped at {st[i][0]}: could not cut that read into paragraphs; the paragraphs stored so far "
+                         f"are kept. Re-run with --by paragraph for the rest.")
+        else:
+            res = []
+            for k in group:
+                pv = st[k - 1][1] if k else ""
+                nx = st[k + 1][1] if k + 1 < len(st) else ""
+                res.append(tts(spoken(a.slug, st[k][1]), a.voice, settings, pv, nx))
+        for k, (pcm, words) in zip(group, res):
+            total += store(vdir, st[k][0], st[k][1], pcm, words, a.voice, settings)
+            print(f"  {st[k][0]}: {secs(pcm):.1f}s" + (f"  (part of a {len(group)}-paragraph read)" if len(group) > 1 else ""))
+        i = j
     print(f"done: {total:.0f}s of new narration in {vdir}")
     cmd_check(a)
+    if only is None and all(s == "ok" for _, _, s in status(a.slug)):
+        update_channel_pace(a.slug, a.voice, settings)
 
 
 def main() -> None:
@@ -272,6 +377,8 @@ def main() -> None:
     f.add_argument("--yes", action="store_true")
     f.add_argument("--only")
     f.add_argument("--force", action="store_true")
+    f.add_argument("--by", choices=("chapter", "paragraph"), default="chapter",
+                   help="chapter: consecutive paragraphs of a chapter in one call, cut at the pauses (default)")
     a = ap.parse_args()
     global MODEL
     if getattr(a, "model", None):

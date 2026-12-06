@@ -1157,3 +1157,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   skills-lock.json). Texas listening file build/eleven/texas-panhandle/texas_full_listen.mp3 (17:33).
   Rival note: Coordinate X "Why Almost NOBODY Lives On Texas' Panhandle" 320 k in 17 days (243x its median) -> our
   Texas angle (the capitol trade) must stay distinct in title and cover.
+- 2026-12-06: User rules: (1) the channel voice is always Ink & Orbit Narrator; no paid sample/pace test any more:
+  tools/eleven_voice.py projects length from docs/voice-pace.json (Texas real read: 165 w/min; projection 17:34 vs
+  real 17:35) and reads each chapter in ONE call, cut into paragraph clips in the pauses (--by chapter, default;
+  tested on 3 short paragraphs: all cuts in silence). (2) Community posts: Claude publishes them via Chrome (no API
+  for posts); skill community-post updated.

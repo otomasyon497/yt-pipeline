@@ -142,6 +142,22 @@ def existing_with_title(yt, title: str) -> list[str]:
             return found
 
 
+def titled_copy(video: Path, title: str) -> Path:
+    """The render under the video's title as its file name (course, stage 1-2: export with the title, never
+    'final_v3'). A hard link in the same folder, so no extra disk; falls back to the original file."""
+    name = re.sub(r'[\\/:*?"<>|]', "", title).strip().rstrip(".")[:120] or video.stem
+    dst = video.with_name(name + ".mp4")
+    if dst == video:
+        return video
+    try:
+        if dst.exists():
+            dst.unlink()
+        dst.hardlink_to(video)
+        return dst
+    except OSError:
+        return video
+
+
 def upload(yt, video: Path, body: dict) -> str:
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
@@ -341,8 +357,13 @@ def main() -> None:
     if dupes and not a.force:
         sys.exit("Not uploading a duplicate. Use --force if it is meant.")
 
-    vid = upload(yt, video, body)
+    vid = upload(yt, titled_copy(video, meta["title"]), body)
     print(f"Uploaded: https://studio.youtube.com/video/{vid}/edit")
+    try:  # did YouTube keep the title-named file name? (course: the file name is the first metadata it reads)
+        fd = yt.videos().list(part="fileDetails", id=vid).execute()["items"][0].get("fileDetails", {})
+        print(f"  file name YouTube recorded: {fd.get('fileName') or '(none)'}")
+    except Exception:
+        pass
     thumb_ok = thumb.exists() and set_thumbnail(yt, vid, thumb)
     got = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     print(f"  thumbnail set: {thumb_ok}; YouTube says: privacy {got['privacyStatus']}, processing {got.get('uploadStatus')}, "

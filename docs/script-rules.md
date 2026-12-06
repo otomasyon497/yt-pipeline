@@ -64,6 +64,20 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 - Thumbnail: our own imagery first (variant D, the before | after split when the episode has a compare), 1-3 words,
   a consistent template (amber wipe line). AI variants A-C are the fallback.
 
+## Packaging, course version (2026-12-06; replaces the older lines above where they differ)
+- **Title:** 5 typed options (shock, question, paradox, emotional, number) from rival patterns; the place name or
+  search keyword always in the title; one title pattern for the channel; no hashtags in titles.
+- **Cover:** one frozen template (same font, palette 60/30/10, text position); 2-4 huge words with a dark outline
+  (TV and older viewers); bottom-right empty; a real picture from the video's world, never the same picture on
+  every cover; no "subscribe" text; 3 variants per video for Test & Compare, checked beside 8-10 rival covers.
+- **Description:** summary of the script first (the search words in line one), chapters, related videos or the
+  playlist, then 3 hashtags at the end (`youtube.hashtags`, `youtube.related`; pipeline/youtube_meta.py builds it).
+- **Tags:** ~3-8 core phrases plus common misspellings of the place names (youtube_meta warns above 12).
+- **File name:** the upload goes up as "<title>.mp4" (tools/yt_upload.py makes a hard link).
+- **Length:** one band, ±10 % around the rivals' last-month winning length (docs/rivals.md); not 15-20 min
+  loosely. Until the rival measurement is done the old 15-20 band stays in config.
+- **Captions:** burned-in text only at the retention dips (from yt_analytics / yt-retention), not the whole video.
+
 ## Pace
 - Narration speed per episode (`voice_speed`); similar channels run 165-185 words/min, ours ran about 136 at 1.0.
   Choose by ear from the pace samples (render.yml `pace_samples`).

@@ -58,6 +58,21 @@ Mongolia (87 % -> 72 %) and the Mediterranean (90 % -> 71 %) kept a mystery open
     First comparison due: Northern Idaho (8 Dec, scale-fact opening, written before this guide) against Eastern
     Oregon (9 Dec, salad-bar attack opening, written with it).
 
+## Course rules added 2026-12-06 (training finished; docs/io-overhaul-plan.md)
+15. **Tease, then pay late.** Sentence one shows the *start* of the title's moment (rule 9), but the full answer comes
+    later: cut away before the payoff, re-tease it once or twice ("we'll come back to that crater"), and pay it
+    between ~40 % and the last chapter. A title answered in the first minute releases the viewer.
+16. **Branded second at the end of the hook** (~0:25-0:30): one line that names the channel inside a sentence
+    ("...and on Ink & Orbit today, we find out why."), always in the same spot, with the signature sound.
+17. **The first picture carries the cover's palette and object**, so the click feels continuous (stage 1-4 notes).
+18. **Two-option questions** for engagement, born from the moment ("Would you take the ranch or the town?"), one or
+    two per video; never "like and subscribe" at the end, never conditional threats.
+19. **"But that's not all" bridges** right after each payoff line, where viewers would otherwise leave.
+20. **Rule 13b is now the 2-minute human touch** (user, 2026-12-05): the user picks 1 of 3 openings and adds a
+    one-sentence reaction; Claude then does the human-style edit (humanizer skill) and keeps the user's words.
+21. **Mood is fixed**: curious, calm, authoritative "why" voice in every video; same narrator (Voice Design, chosen
+    with the user) and the same speed setting, never changed between episodes.
+
 ## Example (Northern Idaho, written after the render; for comparison)
 Ours: "Northern Idaho is a quarter of the state, a block of mountains and forest bigger than Vermont and New Hampshire
 put together."

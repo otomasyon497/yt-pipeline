@@ -395,8 +395,11 @@ class Thumbnail(BaseModel):
 
 class YouTubeMeta(BaseModel):
     title: str = Field(max_length=100)
-    description: str  # intro text; chapters and credits are appended automatically
+    description: str  # summary first (the search words up top); chapters, related links and hashtags are appended
+    # Course (2026-12): ~3-8 core search phrases plus common misspellings of the place names, never a 500-char dump.
     tags: list[str] = Field(default_factory=list)
+    hashtags: list[str] = Field(default_factory=list, max_length=3)  # at the END of the description; never in titles
+    related: list[str] = Field(default_factory=list)  # "Title: https://youtu.be/ID" lines (related videos / playlist)
     pinned_comment: Optional[str] = None  # posted and pinned by hand after upload
     video_id: Optional[str] = None  # the uploaded video's id (tools/yt_analytics.py; else matched by title)
 

@@ -34,6 +34,17 @@ def write(path: Path, script, timeline: dict) -> list[str]:
         parts.append(meta.description.strip())
     if chapters:
         parts.append("Chapters:\n" + "\n".join(chapters))
+    # Course template (2026-12, docs/io-overhaul-plan.md): summary -> chapters -> related videos -> 3 hashtags at the end.
+    related = meta.related if meta else []
+    if related:
+        parts.append("Watch next:\n" + "\n".join(related))
+    hashtags = ["#" + h.lstrip("#").replace(" ", "") for h in (meta.hashtags if meta else [])]
+    if hashtags:
+        parts.append(" ".join(hashtags))
+    elif meta:
+        warnings.append("no hashtags: add up to 3 matching the title and cover (youtube.hashtags)")
+    if "#" in title:
+        warnings.append("hashtags in the title add no search value (course): keep the keyword itself in the title")
     # No source list: the user's decision (2026-11-09), taken knowing CC BY and Copernicus ask for credit. credits.txt
     # still records every source for each episode.
     description = "\n\n".join(parts) + "\n"
@@ -50,6 +61,8 @@ def write(path: Path, script, timeline: dict) -> list[str]:
     tag_chars = sum(len(t) + (2 if " " in t else 0) for t in tags) + max(len(tags) - 1, 0)
     if tag_chars > 500:
         warnings.append(f"tags use {tag_chars} characters (limit 500)")
+    if len(tags) > 12:
+        warnings.append(f"{len(tags)} tags: the course uses ~3-8 core phrases plus misspellings of the key names")
     pinned = meta.pinned_comment if meta else None
     extra = f"\nPINNED COMMENT (post it under the video and pin it)\n{pinned}\n" if pinned else ""
     path.write_text(f"TITLE\n{title}\n\nDESCRIPTION\n{description}\nTAGS\n{', '.join(tags)}\n{extra}", encoding="utf-8")

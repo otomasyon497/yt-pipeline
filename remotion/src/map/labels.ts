@@ -23,11 +23,43 @@ export type LabelReq = {
 	h: number;
 	r: number; // marker radius (0 = centred label, no marker)
 	priority: number; // lower is placed first
+	cands?: Placement[]; // own candidate offsets (route labels: beside the line), tried in order
 };
+// A drawn line (screen px, flat x0,y0,x1,y1,...) labels keep off when they can; `id` = the label it belongs to (its own leader).
+export type LabelLine = {id: string; pts: number[]};
 export type Placement = {dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; visible: boolean};
 
 type Box = [number, number, number, number];
 const overlaps = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
+// Liang-Barsky: does the segment touch the box?
+const segHits = (x0: number, y0: number, x1: number, y1: number, b: Box): boolean => {
+	let t0 = 0;
+	let t1 = 1;
+	const dx = x1 - x0;
+	const dy = y1 - y0;
+	const ps = [-dx, dx, -dy, dy];
+	const qs = [x0 - b[0], b[2] - x0, y0 - b[1], b[3] - y0];
+	for (let i = 0; i < 4; i++) {
+		if (ps[i] === 0) {
+			if (qs[i] < 0) return false;
+			continue;
+		}
+		const t = qs[i] / ps[i];
+		if (ps[i] < 0) {
+			if (t > t1) return false;
+			if (t > t0) t0 = t;
+		} else {
+			if (t < t0) return false;
+			if (t < t1) t1 = t;
+		}
+	}
+	return true;
+};
+export const lineHitsBox = (pts: number[], b: Box): boolean => {
+	for (let i = 0; i + 3 < pts.length; i += 2) if (segHits(pts[i], pts[i + 1], pts[i + 2], pts[i + 3], b)) return true;
+	return false;
+};
 
 // Candidate offsets around a marker (text baseline at dy): right, left, above, below, then diagonals.
 const candidates = (req: LabelReq): Placement[] => {
@@ -52,29 +84,51 @@ const candidates = (req: LabelReq): Placement[] => {
 	];
 };
 
-const boxOf = (req: LabelReq, p: Placement): Box => {
+export const boxOf = (req: LabelReq, p: Placement): Box => {
 	const x0 = p.anchor === 'start' ? req.x + p.dx : p.anchor === 'end' ? req.x + p.dx - req.w : req.x + p.dx - req.w / 2;
 	const yb = req.y + p.dy; // baseline
 	return [x0 - 6, yb - req.h * 0.9 - 4, x0 + req.w + 6, yb + req.h * 0.25 + 4];
 };
 
 // Greedy placement inside `bounds` (screen px). `previous` keeps a label where it was if that spot is still free (no jumping).
-export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string, Placement>): Map<string, Placement> => {
+// Lines (routes, leaders) are avoided when a free spot off them exists; otherwise the label still shows (2026-12-07).
+export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string, Placement>, lines: LabelLine[] = []): Map<string, Placement> => {
 	const out = new Map<string, Placement>();
 	const taken: Box[] = [];
 	const inside = (b: Box) => b[0] >= bounds[0] && b[1] >= bounds[1] && b[2] <= bounds[2] && b[3] <= bounds[3];
 	// Markers are obstacles for every label but their own.
 	const markers = reqs.filter((r) => r.r > 0).map((r) => ({id: r.id, box: [r.x - r.r - 2, r.y - r.r - 2, r.x + r.r + 2, r.y + r.r + 2] as Box}));
 	const free = (b: Box, id: string) => inside(b) && !taken.some((t) => overlaps(t, b)) && !markers.some((m) => m.id !== id && overlaps(m.box, b));
+	const hits = (b: Box, id: string) => {
+		const pad: Box = [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6];
+		let n = 0;
+		for (const l of lines) if (l.id !== id && lineHitsBox(l.pts, pad)) n++;
+		return n;
+	};
 	for (const req of [...reqs].sort((a, b) => a.priority - b.priority)) {
 		const prev = previous.get(req.id);
-		const options = prev && prev.visible ? [prev, ...candidates(req)] : candidates(req);
-		const hit = options.find((p) => free(boxOf(req, p), req.id));
+		const own = req.cands ?? candidates(req);
+		// Own candidates depend on the view: keep the old spot only if it is still one of them.
+		const keep = prev && prev.visible && (!req.cands || req.cands.some((c) => Math.abs(c.dx - prev.dx) < 2 && Math.abs(c.dy - prev.dy) < 2));
+		const options = keep && prev ? [prev, ...own] : own;
+		// The first free spot touching no line; failing that, the free spot touching the fewest.
+		let hit: Placement | undefined;
+		let best = Infinity;
+		for (const p of options) {
+			const b = boxOf(req, p);
+			if (!free(b, req.id)) continue;
+			const n = hits(b, req.id);
+			if (n < best) {
+				best = n;
+				hit = p;
+				if (n === 0) break;
+			}
+		}
 		if (hit) {
 			taken.push(boxOf(req, hit));
 			out.set(req.id, {...hit, visible: true});
 		} else {
-			out.set(req.id, {...(prev ?? candidates(req)[0]), visible: false});
+			out.set(req.id, {...(prev ?? own[0]), visible: false});
 		}
 	}
 	return out;

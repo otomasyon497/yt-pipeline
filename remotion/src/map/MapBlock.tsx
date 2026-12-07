@@ -25,7 +25,7 @@ import {
 import {Globe} from './Globe';
 import {ChapterWindow} from '../components/ChapterTag';
 import {ICONS} from './icons';
-import {placeLabels, textWidth, type LabelReq, type Placement} from './labels';
+import {lineHitsBox, placeLabels, textWidth, type LabelLine, type LabelReq, type Placement} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
 import type {ArrowEl, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
 
@@ -80,8 +80,10 @@ const rasterFilterOf = (base: string, blur: number) => [base, blur > 0 ? `blur($
 // Overlays fade in and out over FADE frames, except at the block's edges: what is there from frame 0 is there on the
 // first frame (a before/after's 'before' image must hide the present-day imagery under it), and what lasts to the end
 // stays to the last frame (a Short loops straight back to its first frame).
+// An overlay fades out over the FADE frames after its end, so a switch (merged shot, clear step) crossfades into the
+// next overlays instead of leaving the bare map for a moment (2026-12-07: "the map reloads").
 const life = (e: {in: number; out: number}, f: number, frames: number) =>
-	(e.in <= 0 ? 1 : clamp01((f - e.in) / FADE)) * (e.out >= frames ? 1 : clamp01((e.out - f) / FADE));
+	(e.in <= 0 ? 1 : clamp01((f - e.in) / FADE)) * (e.out >= frames ? 1 : clamp01((e.out + FADE - f) / FADE));
 // Before/after wipe: the line sweeps right to left, so the old image stays on the left (reading order).
 // Satellite images are placed with a transform at their own pixel size, not with left/top/width/height: layout boxes
 // snap to whole pixels, so a slow camera drift made every image jump a pixel now and then (visible jitter).
@@ -199,8 +201,24 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 			const r = sea ? 0 : el.icon ? 29 : 11; // icon badges are 27 px across the halo
 			out.push({id, el, text: el.label, size: sea ? 27 : 30, spacing: sea ? 3 : 0.5, upper: false, italic: sea, x: el.x, y: el.y, r, priority: sea ? 3 : 1});
 		} else if (el.kind === 'route' && el.label) {
-			const n = el.pts.length;
-			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: el.pts[n - 2], y: el.pts[n - 1], r: 9, priority: 2});
+			// Anchor at the middle of the line (by length); the label sits beside it (own candidates per view).
+			const pts = el.pts;
+			let total = 0;
+			for (let j = 2; j < pts.length; j += 2) total += Math.hypot(pts[j] - pts[j - 2], pts[j + 1] - pts[j - 1]);
+			let acc = 0;
+			let mx = pts[0];
+			let my = pts[1];
+			for (let j = 2; j < pts.length; j += 2) {
+				const seg = Math.hypot(pts[j] - pts[j - 2], pts[j + 1] - pts[j - 1]);
+				if (acc + seg >= total / 2 && seg > 0) {
+					const u = (total / 2 - acc) / seg;
+					mx = pts[j - 2] + (pts[j] - pts[j - 2]) * u;
+					my = pts[j - 1] + (pts[j + 1] - pts[j - 1]) * u;
+					break;
+				}
+				acc += seg;
+			}
+			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: mx, y: my, r: 0, priority: 2});
 		} else if (el.kind === 'arrow' && el.label) {
 			// On the outside of the arc's middle, clear of the line and of the place labels at its ends (2026-12-07).
 			const [ax, ay] = el.from;
@@ -292,6 +310,55 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	return {mode: 'out', side, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
 };
 
+// Label spots beside a line (screen px), from its middle outwards, above/left first: offsets from the anchor (sx, sy).
+const besideLine = (pts: number[], sx: number, sy: number, w: number, h: number): Placement[] => {
+	const cum = [0];
+	for (let j = 2; j < pts.length; j += 2) cum.push(cum[cum.length - 1] + Math.hypot(pts[j] - pts[j - 2], pts[j + 1] - pts[j - 1]));
+	const total = cum[cum.length - 1];
+	const at = (d: number): [number, number] => {
+		const t = Math.min(Math.max(d, 0), total);
+		let k = 1;
+		while (k < cum.length - 1 && cum[k] < t) k++;
+		const seg = cum[k] - cum[k - 1] || 1e-9;
+		const u = (t - cum[k - 1]) / seg;
+		return [pts[2 * k - 2] + (pts[2 * k] - pts[2 * k - 2]) * u, pts[2 * k - 1] + (pts[2 * k + 1] - pts[2 * k - 1]) * u];
+	};
+	const out: Placement[] = [];
+	for (const t of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8]) {
+		const [px, py] = at(t * total);
+		const [x0, y0] = at(t * total - 60);
+		const [x1, y1] = at(t * total + 60);
+		const len = Math.hypot(x1 - x0, y1 - y0) || 1e-9;
+		const nx = -(y1 - y0) / len;
+		const ny = (x1 - x0) / len;
+		const d = (w / 2 + 6) * Math.abs(nx) + (0.575 * h + 4) * Math.abs(ny) + 12;
+		for (const sd of ny <= 0 ? [1, -1] : [-1, 1]) {
+			out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+		}
+	}
+	// Beyond the ends (outside a region the line crosses), then further from the middle.
+	for (const [t0, t1] of [[total, total - 60], [0, 60]]) {
+		const [ex, ey] = at(t0);
+		const [bx, by] = at(t1);
+		const len = Math.hypot(ex - bx, ey - by) || 1e-9;
+		const ux = (ex - bx) / len;
+		const uy = (ey - by) / len;
+		const d = (w / 2 + 6) * Math.abs(ux) + (0.575 * h + 4) * Math.abs(uy) + 16;
+		out.push({dx: ex + ux * d - sx, dy: ey + uy * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+	}
+	for (const t of [0.5, 0.35, 0.65]) {
+		const [px, py] = at(t * total);
+		const [x0, y0] = at(t * total - 60);
+		const [x1, y1] = at(t * total + 60);
+		const len = Math.hypot(x1 - x0, y1 - y0) || 1e-9;
+		const nx = -(y1 - y0) / len;
+		const ny = (x1 - x0) / len;
+		const d = (w / 2 + 6) * Math.abs(nx) + (0.575 * h + 4) * Math.abs(ny) + 12 + 90;
+		for (const sd of [1, -1]) out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+	}
+	return out;
+};
+
 // ------------------------------------------------------------------ the map
 
 const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
@@ -347,6 +414,40 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 			const cam = camera.at(arrivalOf(f));
 			const xf = xfOf(cam);
 			const hl = new Map<string, HlLayout>();
+			// Route lines on screen: labels keep off them (and region names move outside when one crosses them).
+			const lines: LabelLine[] = [];
+			const routePts = new Map<number, number[]>();
+			data.elements.forEach((el, i) => {
+				if (el.kind !== 'route' || el.in > f || el.out <= f + 4) return;
+				const line = (decoded[i] as {line: Float64Array}).line;
+				const pts: number[] = [];
+				for (let j = 0; j < line.length; j += 2) {
+					const [sx, sy] = toScreen(xf, line[j], line[j + 1]);
+					pts.push(sx, sy);
+				}
+				routePts.set(i, pts);
+				lines.push({id: `line${i}`, pts});
+			});
+			// Region outlines too: a name or a line label should not sit across a shape's edge.
+			data.elements.forEach((el, i) => {
+				if (el.kind !== 'highlight' || el.in > f || el.out <= f + 4) return;
+				for (const r of (decoded[i] as {rings: Ring[]}).rings) {
+					const [x0, y0] = toScreen(xf, r.x0, r.y0);
+					const [x1, y1] = toScreen(xf, r.x1, r.y1);
+					if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+					const pts: number[] = [];
+					for (let j = 0; j < r.pts.length; j += 2) {
+						const [sx, sy] = toScreen(xf, r.pts[j], r.pts[j + 1]);
+						pts.push(sx, sy);
+					}
+					pts.push(pts[0], pts[1]);
+					lines.push({id: `outline${i}`, pts});
+				}
+			});
+			const crossed = (cx: number, cy: number, w: number, h: number) => {
+				const b: [number, number, number, number] = [cx - w / 2 - 8, cy - h / 2 - 8, cx + w / 2 + 8, cy + h / 2 + 8];
+				return lines.some((ln) => lineHitsBox(ln.pts, b));
+			};
 			const reqs: LabelReq[] = labelEls
 				.filter((l) => l.el.in <= f && l.el.out > f + 4)
 				.map((l) => {
@@ -354,15 +455,30 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 						const i = data.elements.indexOf(l.el);
 						// A subject sharing the view with a comparison shape: both names outside, on opposite sides.
 						const withCmp = !isComparison(l.el) && labelEls.some((o) => o.el.kind === 'highlight' && isComparison(o.el) && o.el.in <= f && o.el.out > f + 4);
-						const lay = hlLayout(l, l.el, (decoded[i] as {rings: Ring[]}).rings, xf, box, withCmp ? -1 : isComparison(l.el) ? 1 : 0);
+						const rings = (decoded[i] as {rings: Ring[]}).rings;
+						let lay = hlLayout(l, l.el, rings, xf, box, withCmp ? -1 : isComparison(l.el) ? 1 : 0);
+						const at = (y: HlLayout) => toScreen(xf, y.cx, y.cy);
+						if (lay.mode === 'in' && crossed(...at(lay), lay.w, lay.h)) {
+							// A route runs through the name: put it outside, on the side the line leaves free.
+							const alts = ([-1, 1] as const).map((sd) => hlLayout(l, l.el as HighlightEl, rings, xf, box, sd));
+							lay = alts.find((y) => !crossed(...at(y), y.w, y.h)) ?? lay;
+						}
 						hl.set(l.id, lay);
 						const [sx, sy] = toScreen(xf, lay.cx, lay.cy);
+						if (lay.mode === 'out') {
+							const [ax, ay] = toScreen(xf, lay.ax, lay.ay);
+							lines.push({id: l.id, pts: [ax, ay, sx - lay.side * (lay.w / 2), sy]});
+						}
 						return {id: l.id, x: sx, y: sy, w: lay.w, h: lay.h, r: 0, priority: 0};
 					}
 					const [sx, sy] = toScreen(xf, l.x, l.y);
-					return {id: l.id, x: sx, y: sy, w: textWidth(l.text, l.size, l.spacing, l.upper), h: l.size, r: l.r, priority: l.priority};
+					const w = textWidth(l.text, l.size, l.spacing, l.upper);
+					const h = l.size;
+					const rp = l.el.kind === 'route' ? routePts.get(data.elements.indexOf(l.el)) : undefined;
+					if (rp && rp.length >= 4) return {id: l.id, x: sx, y: sy, w, h, r: 0, priority: l.priority, cands: besideLine(rp, sx, sy, w, h)};
+					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority};
 				});
-			prev = placeLabels(reqs, box, prev);
+			prev = placeLabels(reqs, box, prev, lines);
 			return {f, placements: prev, hl};
 		});
 	}, [camera, labelEls, data, decoded]);

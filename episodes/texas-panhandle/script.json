@@ -936,8 +936,8 @@
           "places": [
            {
             "name": "Comancheria",
-            "lon": -100.8,
-            "lat": 34.3,
+            "lon": -99.4,
+            "lat": 35.4,
             "kind": "label",
             "label": "COMANCHE COUNTRY"
            }
@@ -980,8 +980,8 @@
           "places": [
            {
             "name": "Comancheria",
-            "lon": -100.8,
-            "lat": 34.3,
+            "lon": -99.4,
+            "lat": 35.4,
             "kind": "label",
             "label": "COMANCHE COUNTRY"
            },
@@ -1735,7 +1735,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Granite Mountain in 1890.jpg",
-       "on_screen_text": "Granite Mountain, near Marble Falls, 1890"
+       "on_screen_text": "Granite Mountain, near Marble Falls, 1890",
+       "photo_crop": [
+        0.042,
+        0.05,
+        0.978,
+        0.92
+       ]
       },
       {
        "type": "map",
@@ -1904,12 +1910,6 @@
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "Most of them soon",
-       "photo": "File:INTERIOR OF DOME - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-20.tif",
-       "on_screen_text": "The dome"
       }
      ]
     },
@@ -2136,17 +2136,20 @@
            "span": 0.25
           },
           "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -102.95,
+           "lat": 35.1,
+           "span": 0.155
+          },
+          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true
        },
        "on_screen_text": "Former XIT range, Deaf Smith County"
-      },
-      {
-       "type": "photo",
-       "at": "The syndicate meant to",
-       "photo": "File:Title- Hereford, Tex. (7163451143).jpg",
-       "on_screen_text": "Hereford, Texas, 1909"
       }
      ]
     },
@@ -2316,10 +2319,32 @@
      "text": "That is what one building in Austin did to the Panhandle. A ranch of three million acres needs cowboys, fences and water wells, and it has no use for a main street.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:ROTUNDA - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-8.tif",
-       "on_screen_text": "The rotunda, Texas Capitol"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -99.313,
+           "lat": 32.799,
+           "span": 28.575
+          },
+          "highlight": [
+           "file:xit10.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       },
       {
        "type": "map",
@@ -2760,7 +2785,7 @@
              36.38
             ],
             "mode": "line",
-            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "label": "Railroad, 1887-88 (approx.)",
             "color": "accent",
             "seconds": 0.8
            }
@@ -2839,7 +2864,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:General view of the city and the Atchison, Topeka, and Santa Fe Railroad1a34718v.jpg",
-       "on_screen_text": "Amarillo and the Santa Fe railroad, 1943"
+       "on_screen_text": "Amarillo and the Santa Fe railroad, 1943",
+       "photo_crop": [
+        0.055,
+        0.07,
+        0.945,
+        0.94
+       ]
       },
       {
        "type": "map",
@@ -2898,7 +2929,7 @@
              36.38
             ],
             "mode": "line",
-            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "label": "Railroad, 1887-88 (approx.)",
             "color": "accent",
             "seconds": 0.8
            }
@@ -3037,7 +3068,7 @@
              36.38
             ],
             "mode": "line",
-            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "label": "Railroad, 1887-88 (approx.)",
             "color": "accent",
             "seconds": 0.8
            }
@@ -3068,7 +3099,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Title- Hereford, Tex. (7163451143).jpg",
-       "on_screen_text": "Hereford, Texas, 1909"
+       "on_screen_text": "Hereford, Texas, 1909",
+       "photo_crop": [
+        0.03,
+        0.03,
+        1.0,
+        1.0
+       ]
       },
       {
        "type": "stat",
@@ -3637,7 +3674,13 @@
        "type": "photo",
        "at": "Some of its gas",
        "photo": "File:Helium Production Process - U.S. Bureau of Mines, Helium Plants, Amarillo Helium Plant, 10001 Interchange 552, Amarillo, Potter County, TX HAER TX-105-A (sheet 3 of 4).png",
-       "on_screen_text": "The Amarillo helium plant (HAER drawing)"
+       "on_screen_text": "The Amarillo helium plant (HAER drawing)",
+       "photo_crop": [
+        0.0,
+        0.16,
+        1.0,
+        1.0
+       ]
       },
       {
        "type": "stat",
@@ -3951,9 +3994,9 @@
         "steps": [
          {
           "view": {
-           "lon": -99.306,
-           "lat": 32.799,
-           "span": 28.575
+           "lon": -100.035,
+           "lat": 33.461,
+           "span": 23.556
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -4272,7 +4315,7 @@
              36.38
             ],
             "mode": "line",
-            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "label": "Railroad, 1887-88 (approx.)",
             "color": "accent",
             "seconds": 0.8
            }
@@ -4356,16 +4399,7 @@
           "highlight": [
            "file:shrank.geojson@red"
           ]
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
-       "type": "map",
-       "at": "And the land around",
-       "map": {
-        "steps": [
+         },
          {
           "view": {
            "lon": -100.633,
@@ -4374,7 +4408,9 @@
           },
           "highlight": [
            "file:xit10.geojson@red"
-          ]
+          ],
+          "clear": true,
+          "at": "And the land around"
          }
         ],
         "cut": true

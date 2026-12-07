@@ -273,7 +273,7 @@ CHICAGO = place("Chicago", -87.63, 41.88, "Chicago", "city")
 LONDON = place("London", -0.13, 51.51, "London", "capital")
 QUIVIRA = place("Quivira", -98.2, 38.3, "QUIVIRA", "label")
 LLANO_L = place("Llano Estacado", -102.6, 34.2, "LLANO ESTACADO", "label")
-COMANCHERIA = place("Comancheria", -100.8, 34.3, "COMANCHE COUNTRY", "label")
+COMANCHERIA = place("Comancheria", -99.4, 35.4, "COMANCHE COUNTRY", "label")  # apart from LLANO ESTACADO (they stacked at 3:07)
 WASHINGTON = place("Washington", -77.04, 38.90, "Washington", "capital")
 
 CORONADO = [{"from": [-105.68, 35.57], "via": [[-103.6, 35.0], [-102.2, 34.6], [-100.8, 35.4]], "to": [-98.2, 38.3], "mode": "line",
@@ -292,7 +292,7 @@ LONDON_MONEY = [{"from": [-0.13, 51.51], "to": [-102.4, 35.2], "color": "red", "
                 {"from": [-87.63, 41.88], "to": [-102.4, 35.2], "color": "blue", "bend": -0.15, "label": "Chicago owners"}]
 RAIL1887 = [{"from": [-100.20, 34.43], "via": [[-100.54, 34.72], [-100.89, 34.94], [-101.36, 35.11], [-101.83, 35.20], [-102.33, 35.68], [-102.52, 36.06]],
              "to": [-103.02, 36.38], "mode": "line", "label": "Fort Worth & Denver City, 1887-88 (approx.)", "color": "accent", "seconds": 3.0}]
-RAIL_SEEN = [{**RAIL1887[0], "seconds": 0.8}]
+RAIL_SEEN = [{**RAIL1887[0], "seconds": 0.8, "label": "Railroad, 1887-88 (approx.)"}]  # the full name only on its first map
 RAIL_TASCOSA = [{"from": [-101.83, 35.20], "to": [-102.33, 35.68], "mode": "line", "label": "Railroad, 1887-88 (approx.)", "color": "accent", "seconds": 1.2}]  # the line again later: it is already known, no slow redraw
 SANBORN = [{"from": [-101.86, 35.21], "to": [-101.83, 35.20], "color": "red", "bend": 0.4, "label": "1889: a mile east"}]
 CREZ = [{"from": [-101.6, 35.3], "to": [-96.8, 32.8], "color": "red", "bend": 0.08, "label": "New lines from 2008"}]
@@ -436,14 +436,13 @@ chapter(
     P("P26",
       m(0, v(HILL, places=[AUSTIN, GRANITEMTN]))),
     P("P26b",
-      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890"),  # cropping its scan border made it too small (render 3)
+      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890", crop=(0.042, 0.05, 0.978, 0.92)),  # card mount off; 1404 px wide, checked
       m("build a railroad to", v(HILL, places=[AUSTIN, GRANITEMTN], routes=GRANITE_RAIL)),
       photo("The line reached the", PH_GRANITE2, "The granite quarry"),
       m("Prisoners at the state", v(TXV, places=[RUSK, AUSTIN]))),
     P("P27",
       stat(0, "UP TO 500", "State convicts allowed to work the quarries", KUT),
-      m("brought in stonecutters from", v(WORLD, places=[ABERDEEN, NEWYORK, AUSTIN], arrows=SCOTS)),
-      photo("Most of them soon", PH_DOME_IN, "The dome")),
+      m("brought in stonecutters from", v(WORLD, places=[ABERDEEN, NEWYORK, AUSTIN], arrows=SCOTS))),  # dome interior was a repeat of 0:05
     P("P27b",
       stat(0, "88 → 15", "Scottish stonecutters: arrived in New York / still working in 1887", KUT)),
     P("P28",
@@ -463,8 +462,7 @@ chapter(
       sat(0, -102.20, 35.52, 0.3, "The Canadian River at Tascosa"),
       stat("more than three hundred", "300+ COWBOYS", "On strike at seven ranches, March 1883", PH_EN)),
     P("P31",
-      sat(0, -102.95, 35.10, 0.25, "Former XIT range, Deaf Smith County"),
-      photo("The syndicate meant to", PH_HEREFORD_1909, "Hereford, Texas, 1909")),
+      sat(0, -102.95, 35.10, 0.25, "Former XIT range, Deaf Smith County")),  # Hereford 1909 moved to ch. 5 only (was a repeat)
     P("P31b",
       photo(0, PH_XIT_HQ, "The XIT headquarters at Channing (HABS)"),
       m("and a town on", v(PHW, highlight=[XIT10_ALT], places=[CHANNING, FARWELL]))),
@@ -480,7 +478,7 @@ chapter(
       sat("in Palo Duro Canyon,", -101.40, 34.85, 0.4, "Palo Duro Canyon, JA Ranch country",
           date="2024-06-01/2024-09-15")),  # summer 2025 had clouds here; 2024-06-13 is clear (checked on the PC)
     P("P34",
-      photo(0, PH_ROTUNDA, "The rotunda, Texas Capitol"),
+      m(0, v(TXV, highlight=[XIT10], places=[AUSTIN])),  # one building in Austin -> the XIT counties (rotunda was a repeat of 0:16)
       sat("A ranch of three", -102.90, 35.40, 0.5, "The old XIT range, Oldham County"),
       sat("and it has no", -102.70, 35.35, 0.15, "Oldham County, close up")),
     P("P35",
@@ -515,7 +513,7 @@ chapter(
       m(0, v(PHV, highlight=["file:county_wheeler.geojson@red"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
       stat("in 1879 it became", "1879", "Wheeler County, the first organized in the Panhandle; seat: Mobeetie", THC)),
     P("P41",
-      photo(0, PH_AMA_1943, "Amarillo and the Santa Fe railroad, 1943"),
+      photo(0, PH_AMA_1943, "Amarillo and the Santa Fe railroad, 1943", crop=(0.055, 0.07, 0.945, 0.94)),  # slide border off
       m("into the only real", v(PHV, places=[AMARILLO], routes=RAIL_SEEN))),
     P("P41b",
       photo(0, PH_AMA_MAP36, "Amarillo, 1936"),
@@ -531,7 +529,7 @@ chapter(
 # ================================================================== 5. The One Time People Came
 chapter(
     P("P43",
-      photo(0, PH_HEREFORD_1909, "Hereford, Texas, 1909"),
+      photo(0, PH_HEREFORD_1909, "Hereford, Texas, 1909", crop=(0.03, 0.03, 1.0, 1.0)),  # scan edge off
       stat("and by 1917 more", "175,000+", "Settlers drawn to the Panhandle and South Plains, 1890-1917", "Land-promotion study (UT Press)")),
     P("P44",
       sat(0, -101.40, 36.10, 0.5, "Farmland, Hansford County"),
@@ -578,7 +576,7 @@ chapter(
       stat("the governor of Texas", "MARTIAL LAW", "Borger, Hutchinson County, autumn 1929", TSLAC)),
     P("P53",
       m(0, v(PHW, places=[AMARILLO, HELIUM])),
-      photo("Some of its gas", PH_HELIUM, "The Amarillo helium plant (HAER drawing)"),
+      photo("Some of its gas", PH_HELIUM, "The Amarillo helium plant (HAER drawing)", crop=(0.0, 0.16, 1.0, 1.0)),  # printed title off (it sat under our tag)
       stat("until it sold it", "2024", "Federal Helium Reserve sold to a private company", "Bureau of Land Management")),
     P("P53b",
       stat(0, "1929-1943", "The Amarillo plant made almost all of the world's helium", THC)),
@@ -637,8 +635,8 @@ chapter(
       photo("and the wealth under", PH_BORGER27, "Borger, 1927: the oil boom")),
     P("P62",
       m(0, v(PHV, highlight=[AMA2], places=[AMARILLO])),
-      m("Twenty-four of its twenty-six", v(PHV, highlight=[SHRANK])),
-      m("And the land around", v(PHW, highlight=[XIT10_ALT]))),
+      m("Twenty-four of its twenty-six", v(PHV, highlight=[SHRANK]),
+        v(PHW, at="And the land around", highlight=[XIT10_ALT], clear=True))),  # one map: the XIT step no longer reloads the map (17:03)
     P("P63",
       photo(0, PH_CAP_DUSK, "The Texas Capitol"),
       ask=("will the Panhandle keep", "Will the Panhandle keep emptying out, or hold on?")),

@@ -50,8 +50,8 @@
          {
           "view": {
            "lon": -99.872,
-           "lat": 32.867,
-           "span": 22.514
+           "lat": 33.255,
+           "span": 25.125
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -102,8 +102,8 @@
          {
           "view": {
            "lon": -101.52,
-           "lat": 35.27,
-           "span": 7.8
+           "lat": 35.395,
+           "span": 8.668
           },
           "highlight": [
            "file:panhandle.geojson@red",
@@ -228,8 +228,8 @@
          {
           "view": {
            "lon": -101.243,
-           "lat": 35.47,
-           "span": 12.266
+           "lat": 35.675,
+           "span": 13.689
           },
           "highlight": [
            "file:panhandle.geojson@red",
@@ -292,8 +292,8 @@
          {
           "view": {
            "lon": -100.072,
-           "lat": 33.018,
-           "span": 21.603
+           "lat": 33.389,
+           "span": 24.107
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -474,8 +474,8 @@
          {
           "view": {
            "lon": -101.94,
-           "lat": 35.998,
-           "span": 14.712
+           "lat": 36.242,
+           "span": 16.418
           },
           "places": [
            {
@@ -598,9 +598,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.088,
-           "lat": 30.597,
-           "span": 36.115
+           "lon": -101.0,
+           "lat": 35.0,
+           "span": 9.0
           },
           "places": [
            {
@@ -610,9 +610,6 @@
             "kind": "label",
             "label": "LLANO ESTACADO"
            }
-          ],
-          "highlight": [
-           "Texas@alt"
           ]
          }
         ],
@@ -622,8 +619,8 @@
       {
        "type": "photo",
        "at": "one of the largest",
-       "photo": "File:Llano Estacado Caprock at Sunrise.jpg",
-       "on_screen_text": "The Caprock edge of the Llano Estacado"
+       "photo": "File:Llano Estacado 1900.jpg",
+       "on_screen_text": "The Llano Estacado, about 1900"
       },
       {
        "type": "map",
@@ -799,11 +796,11 @@
          {
           "view": {
            "lon": -101.286,
-           "lat": 34.958,
-           "span": 9.672
+           "lat": 35.27,
+           "span": 9.646
           },
           "highlight": [
-           "file:panhandle.geojson@alt"
+           "file:panhandle.geojson@red"
           ],
           "routes": [
            {
@@ -834,7 +831,7 @@
          {
           "view": {
            "lon": -90.042,
-           "lat": 36.623,
+           "lat": 37.204,
            "span": 34.889
           },
           "routes": [
@@ -1249,16 +1246,22 @@
      "text": "Very few people died in that fight. Instead, the soldiers captured about fourteen hundred horses and mules, burned the lodges and the winter food, and then shot most of the horses.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:Palo Duro canyon 5 14 2025.jpg",
-       "on_screen_text": "Palo Duro Canyon",
-       "photo_crop": [
-        0.19,
-        0.0,
-        1.0,
-        0.81
-       ]
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.55,
+           "lat": 34.9,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Palo Duro Canyon from orbit"
       },
       {
        "type": "stat",
@@ -1448,20 +1451,23 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
-           "lat": 35.27,
-           "span": 8.112
+           "lon": -101.843,
+           "lat": 35.395,
+           "span": 8.668
           },
           "highlight": [
-           "file:panhandle.geojson@alt"
+           "file:panhandle.geojson@red"
           ]
          },
          {
           "view": {
-           "lon": -98.875,
-           "lat": 31.69,
-           "span": 15.66
+           "lon": -99.393,
+           "lat": 33.344,
+           "span": 24.447
           },
+          "highlight": [
+           "file:panhandle.geojson@red"
+          ],
           "places": [
            {
             "name": "Austin",
@@ -1502,8 +1508,8 @@
          {
           "view": {
            "lon": -99.732,
-           "lat": 33.018,
-           "span": 21.603
+           "lat": 33.389,
+           "span": 24.107
           },
           "places": [
            {
@@ -1621,8 +1627,8 @@
          {
           "view": {
            "lon": -97.0,
-           "lat": 36.837,
-           "span": 52.791
+           "lat": 37.7,
+           "span": 58.911
           },
           "places": [
            {
@@ -1717,7 +1723,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Granite Mountain in 1890.jpg",
-       "on_screen_text": "Granite Mountain, near Marble Falls, 1890"
+       "on_screen_text": "Granite Mountain, near Marble Falls, 1890",
+       "photo_crop": [
+        0.07,
+        0.02,
+        0.98,
+        0.98
+       ]
       },
       {
        "type": "map",
@@ -1829,7 +1841,7 @@
          {
           "view": {
            "lon": -49.92,
-           "lat": 43.117,
+           "lat": 45.037,
            "span": 128.319
           },
           "places": [
@@ -1945,7 +1957,7 @@
          {
           "view": {
            "lon": -51.265,
-           "lat": 44.022,
+           "lat": 46.042,
            "span": 137.214
           },
           "places": [
@@ -2028,8 +2040,8 @@
          {
           "view": {
            "lon": -101.45,
-           "lat": 34.82,
-           "span": 10.44
+           "lat": 34.933,
+           "span": 12.257
           },
           "highlight": [
            "file:xit10.geojson@red"
@@ -2148,12 +2160,12 @@
         "steps": [
          {
           "view": {
-           "lon": -100.73,
-           "lat": 34.64,
-           "span": 11.16
+           "lon": -100.777,
+           "lat": 34.933,
+           "span": 12.257
           },
           "highlight": [
-           "file:xit10.geojson@alt"
+           "file:xit10.geojson@red"
           ],
           "places": [
            {
@@ -2545,9 +2557,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.61,
-           "lat": 35.279,
-           "span": 6.921
+           "lon": -102.1,
+           "lat": 35.45,
+           "span": 2.8
           },
           "places": [
            {
@@ -2575,43 +2587,17 @@
           "routes": [
            {
             "from": [
-             -100.2,
-             34.43
-            ],
-            "via": [
-             [
-              -100.54,
-              34.72
-             ],
-             [
-              -100.89,
-              34.94
-             ],
-             [
-              -101.36,
-              35.11
-             ],
-             [
-              -101.83,
-              35.2
-             ],
-             [
-              -102.33,
-              35.68
-             ],
-             [
-              -102.52,
-              36.06
-             ]
+             -101.83,
+             35.2
             ],
             "to": [
-             -103.02,
-             36.38
+             -102.33,
+             35.68
             ],
             "mode": "line",
-            "label": "Fort Worth & Denver City, 1887-88 (approx.)",
+            "label": "Railroad, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 0.8
+            "seconds": 1.2
            }
           ]
          }
@@ -2627,11 +2613,11 @@
          {
           "view": {
            "lon": -101.754,
-           "lat": 34.748,
-           "span": 10.984
+           "lat": 34.933,
+           "span": 12.257
           },
           "highlight": [
-           "file:xit10.geojson@alt"
+           "file:xit10.geojson@red"
           ],
           "places": [
            {
@@ -2813,7 +2799,7 @@
            "span": 8.355
           },
           "highlight": [
-           "file:county_wheeler.geojson@alt"
+           "file:county_wheeler.geojson@red"
           ],
           "places": [
            {
@@ -2935,7 +2921,7 @@
          {
           "view": {
            "lon": -101.842,
-           "lat": 35.206,
+           "lat": 35.207,
            "span": 0.08
           },
           "date": "2025-06-01/2025-09-15",
@@ -3002,11 +2988,11 @@
          {
           "view": {
            "lon": -101.52,
-           "lat": 34.88,
-           "span": 10.605
+           "lat": 35.186,
+           "span": 10.291
           },
           "highlight": [
-           "file:panhandle.geojson@alt"
+           "file:panhandle.geojson@red"
           ],
           "routes": [
            {
@@ -3156,8 +3142,8 @@
          {
           "view": {
            "lon": -101.122,
-           "lat": 35.665,
-           "span": 11.055
+           "lat": 35.849,
+           "span": 12.337
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -3298,10 +3284,22 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "Its members promised to",
-       "photo": "File:Heavy black clouds of dust rising over the Texas Panhandle, Texas.jpg",
-       "on_screen_text": "Black clouds of dust over the Panhandle, 1936"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.52,
+           "lat": 36.06,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Dalhart today"
       }
      ]
     },
@@ -3948,11 +3946,11 @@
          {
           "view": {
            "lon": -99.306,
-           "lat": 32.356,
-           "span": 25.606
+           "lat": 32.799,
+           "span": 28.575
           },
           "highlight": [
-           "file:panhandle.geojson@alt"
+           "file:panhandle.geojson@red"
           ],
           "arrows": [
            {
@@ -4158,7 +4156,6 @@
            "lat": 35.114,
            "span": 9.887
           },
-          "date": "2024-03-05",
           "highlight": [
            "file:ri_on_fire.geojson@neutral"
           ],
@@ -4202,7 +4199,7 @@
            "span": 10.569
           },
           "highlight": [
-           "file:panhandle.geojson@alt"
+           "file:panhandle.geojson@red"
           ]
          }
         ],
@@ -4292,7 +4289,13 @@
        "type": "photo",
        "at": "the dust years sent",
        "photo": "File:Dust Bowl farm, Coldwater District, north of Dalhart, Texas, 8b32396a.tif",
-       "on_screen_text": "Near Dalhart, 1938"
+       "on_screen_text": "Near Dalhart, 1938",
+       "photo_crop": [
+        0.06,
+        0.06,
+        0.94,
+        0.94
+       ]
       },
       {
        "type": "photo",
@@ -4360,11 +4363,11 @@
          {
           "view": {
            "lon": -100.633,
-           "lat": 34.748,
-           "span": 10.984
+           "lat": 34.933,
+           "span": 12.257
           },
           "highlight": [
-           "file:xit10.geojson@alt"
+           "file:xit10.geojson@red"
           ]
          }
         ],

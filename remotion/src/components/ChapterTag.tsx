@@ -21,14 +21,14 @@ export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = (
 				style={{
 					position: 'absolute',
 					left: 0,
-					bottom: 120,
-					width: 1100,
+					bottom: 190,
+					width: 1400,
 					height: 230,
 					opacity: opacity * 0.9,
 					background: 'linear-gradient(90deg, rgba(5,9,18,0.82) 0%, rgba(5,9,18,0.55) 45%, rgba(5,9,18,0) 100%)',
 				}}
 			/>
-			<div style={{position: 'absolute', left: 96, bottom: 170, display: 'flex', alignItems: 'stretch', opacity}}>
+			<div style={{position: 'absolute', left: 96, bottom: 245, display: 'flex', alignItems: 'stretch', opacity}}>
 				<div style={{width: 8, backgroundColor: colors.accent, transformOrigin: 'bottom', transform: `scaleY(${bar})`}} />
 				<div style={{paddingLeft: 26, transform: `translateX(${(1 - inP) * -40 + out * -30}px)`}}>
 					{n ? (
@@ -36,7 +36,7 @@ export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = (
 							{`CHAPTER ${n}`}
 						</div>
 					) : null}
-					<div style={{fontFamily: display, fontSize: 76, lineHeight: 0.95, letterSpacing: 2, color: colors.text, textShadow: '0 3px 14px rgba(0,0,0,0.55)', maxWidth: 1000}}>
+					<div style={{fontFamily: display, fontSize: 70, lineHeight: 0.95, letterSpacing: 2, color: colors.text, textShadow: '0 3px 14px rgba(0,0,0,0.55)', maxWidth: 1500, whiteSpace: 'nowrap'}}>
 						{text}
 					</div>
 				</div>

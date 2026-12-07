@@ -137,10 +137,10 @@ CENTRAL = {"lon": -97.0, "lat": 37.5, "span": 30.0}     # the Missouri Compromis
 HILL = {"lon": -97.9, "lat": 30.6, "span": 3.0}         # Austin to Marble Falls
 DUST = {"lon": -101.0, "lat": 36.6, "span": 9.0}        # the Dust Bowl heart: Panhandles, SW Kansas, SE Colorado
 
-PH_RED, PH_ALT = "file:panhandle.geojson@red", "file:panhandle.geojson@alt"
+PH_RED = PH_ALT = "file:panhandle.geojson@red"  # one colour per subject (was red/teal alternating)
 SHRANK = "file:shrank.geojson@red"
 AMA2 = "file:amarillo2.geojson@red"
-XIT10, XIT10_ALT = "file:xit10.geojson@red", "file:xit10.geojson@alt"
+XIT10 = XIT10_ALT = "file:xit10.geojson@red"
 WV_ON = "file:wv_on_ph.geojson@neutral"
 DRI_ON = "file:dri_on_ph.geojson@neutral"
 RI_FIRE = "file:ri_on_fire.geojson@neutral"
@@ -292,7 +292,8 @@ LONDON_MONEY = [{"from": [-0.13, 51.51], "to": [-102.4, 35.2], "color": "red", "
                 {"from": [-87.63, 41.88], "to": [-102.4, 35.2], "color": "blue", "bend": -0.15, "label": "Chicago owners"}]
 RAIL1887 = [{"from": [-100.20, 34.43], "via": [[-100.54, 34.72], [-100.89, 34.94], [-101.36, 35.11], [-101.83, 35.20], [-102.33, 35.68], [-102.52, 36.06]],
              "to": [-103.02, 36.38], "mode": "line", "label": "Fort Worth & Denver City, 1887-88 (approx.)", "color": "accent", "seconds": 3.0}]
-RAIL_SEEN = [{**RAIL1887[0], "seconds": 0.8}]  # the line again later: it is already known, no slow redraw
+RAIL_SEEN = [{**RAIL1887[0], "seconds": 0.8}]
+RAIL_TASCOSA = [{"from": [-101.83, 35.20], "to": [-102.33, 35.68], "mode": "line", "label": "Railroad, 1887-88 (approx.)", "color": "accent", "seconds": 1.2}]  # the line again later: it is already known, no slow redraw
 SANBORN = [{"from": [-101.86, 35.21], "to": [-101.83, 35.20], "color": "red", "bend": 0.4, "label": "1889: a mile east"}]
 CREZ = [{"from": [-101.6, 35.3], "to": [-96.8, 32.8], "color": "red", "bend": 0.08, "label": "New lines from 2008"}]
 
@@ -349,8 +350,8 @@ chapter(
           "Pedro de Castañeda, translated by G. P. Winship (1896)"),
       sat("and that the guide", -102.30, 34.75, 0.2, "The plains west of Hereford")),
     P("P10",
-      m(0, v(PHW, places=[LLANO_L], highlight=[TX_ALT])),
-      photo("one of the largest", PH_LLANO, "The Caprock edge of the Llano Estacado"),
+      m(0, v(PHW, places=[LLANO_L])),
+      photo("one of the largest", PH_LLANO1900, "The Llano Estacado, about 1900"),
       m("tens of thousands of", v(PHW, places=[LLANO_L, AMARILLO]))),
     P("P11",
       sat(0, -101.06, 34.43, 0.35, "The Caprock near Quitaque"),
@@ -398,7 +399,7 @@ chapter(
     P("P18b",
       photo(0, PH_PD5, "The walls of Palo Duro Canyon")),
     P("P19",
-      photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
+      sat(0, -101.55, 34.90, 0.3, "Palo Duro Canyon from orbit"),
       stat("captured about fourteen hundred", "~1,424", "Horses and mules captured, 28 Sept 1874; most were shot", THC)),
     P("P20",
       # summer 2025 had clouds and their shadows in this wider view; 2024-06-13 is clear (checked on the PC 2026-12-07)
@@ -413,7 +414,7 @@ chapter(
       photo("as the Texas State", PH_BISON1, "The Texas State Bison Herd, Caprock Canyons")),
     P("P22",
       # 2026-12-07: a 12 s hold on one view; pull back to the whole state when the narration turns to it
-      m(0, v(PHV, highlight=[PH_ALT]), v(TXV, at="The state of Texas", places=[AUSTIN])),
+      m(0, v(PHV, highlight=[PH_ALT]), v(TXV, at="The state of Texas", highlight=[PH_ALT], places=[AUSTIN])),
       photo("You already know what", PH_CAP_DAY, "The Texas Capitol")),
 )
 
@@ -435,7 +436,7 @@ chapter(
     P("P26",
       m(0, v(HILL, places=[AUSTIN, GRANITEMTN]))),
     P("P26b",
-      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890"),
+      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890", crop=(0.07, 0.02, 0.98, 0.98)),  # scan border off
       m("build a railroad to", v(HILL, places=[AUSTIN, GRANITEMTN], routes=GRANITE_RAIL)),
       photo("The line reached the", PH_GRANITE2, "The granite quarry"),
       m("Prisoners at the state", v(TXV, places=[RUSK, AUSTIN]))),
@@ -501,7 +502,7 @@ chapter(
       sat("with a herd of", -102.25, 35.50, 0.3, "Tascosa country")),
     P("P38",
       # closer view: at 7.8 degrees the line seemed to run through Tascosa under "passed Tascosa by"
-      m(0, v(near(-102.1, 35.45, 2.8), places=[TASCOSA, CHANNING, AMARILLO], routes=RAIL_SEEN)),
+      m(0, v(near(-102.1, 35.45, 2.8), places=[TASCOSA, CHANNING, AMARILLO], routes=RAIL_TASCOSA)),
       m("At the same time", v(PHV, highlight=[XIT10_ALT], places=[TASCOSA]))),
     P("P39",
       sat(0, -102.27, 35.55, 0.25, "Tascosa and the Canadian River"),
@@ -511,7 +512,7 @@ chapter(
       m(0, v(PHV, places=[MOBEETIE], routes=RAIL_SEEN)),
       sat("and the old town", -100.44, 35.53, 0.1, "Mobeetie")),
     P("P40b",
-      m(0, v(PHV, highlight=["file:county_wheeler.geojson@alt"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
+      m(0, v(PHV, highlight=["file:county_wheeler.geojson@red"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
       stat("in 1879 it became", "1879", "Wheeler County, the first organized in the Panhandle; seat: Mobeetie", THC)),
     P("P41",
       photo(0, PH_AMA_1943, "Amarillo and the Santa Fe railroad, 1943"),
@@ -547,7 +548,7 @@ chapter(
       photo("Woody Guthrie.", PH_GUTHRIE, "Woody Guthrie, 1943")),
     P("P47",
       m(0, v(PHV, places=[DALHART])),
-      photo("Its members promised to", PH_DUST_PH, "Black clouds of dust over the Panhandle, 1936")),
+      sat("Its members promised to", -102.52, 36.06, 0.12, "Dalhart today")),  # the dust photo was a near-twin of 11:39
     P("P48",
       # was PH_LANGE3: the same Lange negative as PH_LANGE1 eight seconds later (a visible repeat)
       m(0, v(DUST, places=[DALHART]), text="The heart of the Dust Bowl"),
@@ -626,13 +627,13 @@ chapter(
     P("P60b",
       sat(0, -100.38, 35.91, 0.12, "Canadian, March 2024", date=FIRE)),
     P("P61",
-      m(0, v(PHV, date="2024-03-05", highlight=[RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),
+      m(0, v(PHV, highlight=[RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),  # the 5 March MODIS day had cloud bands
     P("P61b",
       m(0, v(PHV, highlight=[PH_ALT])),
       photo("and the army took", PH_PD5, "Palo Duro Canyon"),
       photo("Texas then paid for", PH_CAP_DAY, "The Texas Capitol"),
       m("The railroad let most", v(PHV, routes=RAIL_SEEN, places=[MOBEETIE])),
-      photo("the dust years sent", PH_LANGE3, "Near Dalhart, 1938"),
+      photo("the dust years sent", PH_LANGE3, "Near Dalhart, 1938", crop=(0.06, 0.06, 0.94, 0.94)),  # negative border off
       photo("and the wealth under", PH_BORGER27, "Borger, 1927: the oil boom")),
     P("P62",
       m(0, v(PHV, highlight=[AMA2], places=[AMARILLO])),

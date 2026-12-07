@@ -72,7 +72,7 @@ MAP_STYLES = ("satellite", "atlas", "midnight")
 # px kept clear when framing. Long: the bottom holds the captions. Short: the hook line sits on top, and YouTube's own
 # title and buttons cover the bottom and the right edge.
 MAP_SAFE = ({"left": 60, "right": 150, "top": 300, "bottom": 480} if SHORT else
-            {"left": 130, "right": 130, "top": 110, "bottom": 200})
+            {"left": 130, "right": 130, "top": 190, "bottom": 200})  # top 190: clear of the on-screen text box (2026-12-07)
 # Map label area. Long: down to just under the framing area. Short: above the captions band (y ~1290-1400 of 1920).
 LABEL_INSET = {"left": 40, "top": 400, "right": 150, "bottom": 670} if SHORT else {"left": 24, "top": 24, "right": 24}
 MAP_DRIFT = 0.009  # slow push-in per second while the camera holds (keeps maps alive)

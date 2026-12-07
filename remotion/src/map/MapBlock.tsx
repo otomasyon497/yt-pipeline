@@ -202,7 +202,15 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 			const n = el.pts.length;
 			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: el.pts[n - 2], y: el.pts[n - 1], r: 9, priority: 2});
 		} else if (el.kind === 'arrow' && el.label) {
-			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: el.from[0], y: el.from[1], r: 10, priority: 2});
+			// On the outside of the arc's middle, clear of the line and of the place labels at its ends (2026-12-07).
+			const [ax, ay] = el.from;
+			const [bx, by] = el.to;
+			const len = Math.hypot(bx - ax, by - ay) || 1e-9;
+			const nx = -(by - ay) / len;
+			const ny = (bx - ax) / len;
+			const sgn = el.bend === 0 ? (ny < 0 ? 1 : -1) : Math.sign(el.bend);
+			const k = 0.5 * Math.abs(el.bend) * len + 0.07 * len;
+			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: (ax + bx) / 2 + nx * sgn * k, y: (ay + by) / 2 + ny * sgn * k, r: 0, priority: 2});
 		} else if (el.kind === 'context') {
 			const country = el.level === 'country';
 			out.push({id, el, text: el.text, size: country ? 23 : 22, spacing: country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
@@ -412,6 +420,14 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
 	const chapterWin = React.useContext(ChapterWindow);
+	const chapterOn = chapterWin ? smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 0;
+	// The chapter opener's band (bottom left): a label anchored there would sit under or against it.
+	const underBand = (l: LabelEl, p: Placement) => {
+		const lay = l.el.kind === 'highlight' ? hlOf(l.id) : undefined;
+		const xfNow = xfOf(camera.at(frame));
+		const [sx, sy] = lay ? toScreen(xfNow, lay.cx, lay.cy) : toScreen(xfNow, l.x, l.y);
+		return sx + p.dx < 1250 && sy + p.dy > H - 500;
+	};
 
 	// Chained before/after wipes (one ends as the next begins, e.g. 2021 -> 2022, then 2022 -> 2023) cut straight from one
 	// to the next: fading them would let the present-day imagery underneath show through for a few frames.
@@ -561,15 +577,15 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 									height={step}
 									patternTransform={`translate(${(xf.ox % step).toFixed(2)} ${(xf.oy % step).toFixed(2)}) rotate(45)`}
 								>
-									<line x1={0} y1={0} x2={0} y2={step} stroke={color} strokeWidth={1.7 * S} />
+									<line x1={0} y1={0} x2={0} y2={step} stroke={color} strokeWidth={2.1 * S} />
 								</pattern>
 							</defs>
 							{isComparison(el) ? (
 								<path d={d} fill="#ffffff" fillOpacity={0.1 * fill} />
 							) : (
 								<>
-									<path d={d} fill={color} fillOpacity={0.13 * fill} />
-									<path d={d} fill={`url(#${uid}hatch${i})`} opacity={0.3 * fill} />
+									<path d={d} fill={color} fillOpacity={0.06 * fill} />
+									<path d={d} fill={`url(#${uid}hatch${i})`} opacity={0.5 * fill} />
 								</>
 							)}
 							<g clipPath={`url(#${uid}clip${i})`}>
@@ -641,9 +657,11 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 						const el = l.el as RouteEl;
 						if (frame - el.in < el.draw * 0.85) return null; // label once the line has arrived
 					}
-					if (l.el.kind === 'arrow' && frame - l.el.in < 6) return null;
-					const {p, vis} = placement(l.id);
-					if (!p || vis <= 0) return null;
+					if (l.el.kind === 'arrow' && frame - l.el.in < 12) return null;
+					const {p, vis: vis0} = placement(l.id);
+					if (!p || vis0 <= 0) return null;
+					const vis = vis0 * (1 - chapterOn * (underBand(l, p) ? 1 : 0));
+					if (vis <= 0) return null;
 					if (l.el.kind === 'highlight') {
 						const el = l.el as HighlightEl;
 						const lay = hlOf(l.id);

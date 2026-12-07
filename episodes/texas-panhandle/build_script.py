@@ -749,6 +749,7 @@ script = {
     "map_style": "satellite",
     "look": "none",
     "photo_upscale": True,
+    "photo_motion": "parallax",  # user's choice 2026-12-07: 2.5D depth moves on the archive photos
     "sources": ["episodes/texas-panhandle/research.md and factcheck.md", "Contains modified Copernicus Sentinel data 2024-2025",
                 "Landsat imagery courtesy of the US Geological Survey",
                 "Counties and population: US Census Bureau; states: Natural Earth (geo/make_regions.py)",

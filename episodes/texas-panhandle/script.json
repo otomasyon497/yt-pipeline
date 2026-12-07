@@ -6,6 +6,7 @@
  "map_style": "satellite",
  "look": "none",
  "photo_upscale": true,
+ "photo_motion": "parallax",
  "sources": [
   "episodes/texas-panhandle/research.md and factcheck.md",
   "Contains modified Copernicus Sentinel data 2024-2025",

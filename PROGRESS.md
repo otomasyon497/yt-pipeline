@@ -1244,3 +1244,4 @@ comment. Audio of the long render was never checked. No further work planned unl
   COMANCHE COUNTRY/LLANO ESTACADO, 10:23 Mobeetie vs WHEELER label, 13:39 tag over the drawing's title.
   Sound OK: -14.1 LUFS, true peak -1.0 dBTP. Then render 4, audit, tell the user.
 - 2026-12-07: render 3 fixes committed 8a68ddb (local stills checked: rail labels, Tascosa, Wheeler, 17:03 crossfade); render 4 started. NEXT: fetch -Delete, frame_audit, subagent audit, tell the user.
+- 2026-12-07: render 4 = run 47762238619 fetched (-Delete, 0 artifacts left): 17:24, -14.1 LUFS, true peak -1.0 dBTP; frame_audit run (35 sheets). Subagent audit running. NEXT: read its report, fix or tell the user.

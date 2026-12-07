@@ -78,13 +78,25 @@ export const ParallaxPhoto: React.FC<{media: string; depth: string; durationFram
 				d = dd[di * 4] / 255 - 0.5;
 				u -= (sx * d) / cover;
 				v -= (sy * d) / cover;
-				const ix = Math.min(iw - 1, Math.max(0, u | 0));
-				const iy = Math.min(ih - 1, Math.max(0, v | 0));
-				const si = (iy * iw + ix) * 4;
+				// bilinear: the photo is enlarged, and nearest-pixel lookups shimmer while the camera moves
+				const fu = Math.min(iw - 1.001, Math.max(0, u - 0.5));
+				const fv = Math.min(ih - 1.001, Math.max(0, v - 0.5));
+				const x0 = fu | 0;
+				const y0 = fv | 0;
+				const ax = fu - x0;
+				const ay = fv - y0;
+				const s00 = (y0 * iw + x0) * 4;
+				const s10 = s00 + 4;
+				const s01 = s00 + iw * 4;
+				const s11 = s01 + 4;
+				const w00 = (1 - ax) * (1 - ay);
+				const w10 = ax * (1 - ay);
+				const w01 = (1 - ax) * ay;
+				const w11 = ax * ay;
 				const oi = (y * CW + x) * 4;
-				o[oi] = id[si];
-				o[oi + 1] = id[si + 1];
-				o[oi + 2] = id[si + 2];
+				o[oi] = id[s00] * w00 + id[s10] * w10 + id[s01] * w01 + id[s11] * w11;
+				o[oi + 1] = id[s00 + 1] * w00 + id[s10 + 1] * w10 + id[s01 + 1] * w01 + id[s11 + 1] * w11;
+				o[oi + 2] = id[s00 + 2] * w00 + id[s10 + 2] * w10 + id[s01 + 2] * w01 + id[s11 + 2] * w11;
 				o[oi + 3] = 255;
 			}
 		}

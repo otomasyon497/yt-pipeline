@@ -38,7 +38,7 @@ WORLD_BANK = "https://api.worldbank.org/v2/country/all/indicator/{code}?date={ye
 WORLD_BANK_CREDIT = "Data: World Bank, World Development Indicators (CC BY 4.0)."
 _WORLD_IMAGES: dict[str, dict] = {}
 MIN_VISIBLE = 1.6  # seconds an overlay stays up even if the next shot starts sooner
-S2_MAX_SPAN = 2.0  # views narrower than this (degrees) get Sentinel-2 10 m imagery; wider mosaics mixed dates into a patchwork
+S2_MAX_SPAN = 3.5  # views narrower than this (degrees) get Sentinel-2 imagery (2.0 until 2026-12-07: 2-3 degree county views sat on blurry Blue Marble, "broken" to the user; a seam between days is the lesser evil)
 S2_FIRST_DAY = "2016-01-01"  # dated views before this use Landsat (Sentinel-2 coverage starts mid-2015, sparse that year)
 S2_SEA_SPAN = 1.5  # wider than this: Sentinel-2 on land only (sea from Blue Marble, no patchwork of days)  # out_dir -> world image placements already written in this run
 
@@ -325,8 +325,10 @@ class Plan:
             return f
         s = flight_length(cur, target)
         # 2026-11-05: about 30 % quicker (was 0.75 + 0.42 s, 0.9-2.8 s): the user found the moves heavy next to the feature demo
-        seconds = min(max(0.6 + 0.3 * s, 0.7), 1.9)
-        start = max(f - round(0.25 * FPS), self.cams[-1]["start"] + 1, 0)
+        seconds = min(max(0.6 + 0.3 * s, 0.8), 1.9)
+        # Not before the last move is mostly done: a move starting inside another one jerked the view (1:08, 2026-12-07)
+        last = self.cams[-1]
+        start = max(f - round(0.25 * FPS), last["start"] + max(1, round(last["frames"] * 0.85)), 0)
         frames = round(seconds * FPS)
         self.cams.append({"start": start, "frames": frames, **target})
         if s > 0.35:
@@ -406,7 +408,8 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             label = p.name
             kind = p.kind or ("site" if kind == "country" else kind)
         x, y = unit_pt(lon, lat)
-        places.append({"label": p.name if p.label is None else p.label, "marker": kind, "x": x, "y": y, "icon": p.icon})
+        places.append({"label": p.name if p.label is None else p.label, "marker": kind, "x": x, "y": y, "icon": p.icon,
+                       "tint": p.tint})
         frame_items.append(("pt", (x, y, kind)))
     routes = []
     for r in step.routes:
@@ -549,6 +552,41 @@ def _arrow_hull(p0, p1, bend: float) -> list[tuple[float, float]]:
     return [(x0, y0), ((x0 + cx) / 2, (y0 + cy) / 2), ((cx + x1) / 2, (cy + y1) / 2), (x1, y1)]
 
 
+STATE_SPAN = 22.0  # views narrower than this (degrees) name the states / provinces in them
+STATE_COUNTRIES = {"USA", "CAN", "MEX", "AUS", "BRA", "IND", "ARG", "CHN", "RUS"}
+
+
+def _state_names(c: dict, span: float, k: float) -> list[tuple]:
+    """(area, NAME, x, y, country) for the states in a view, each named at the middle of its visible part.
+    2026-12-07 (user): regional maps looked empty, with only one or two of our labels on bare land; the
+    neighbouring states give the viewer the surroundings."""
+    from shapely.ops import polylabel
+    x0, y0, x1, y1 = view_box(c, 0.8)
+    lon0, lat0, lon1, lat1 = unit_box_to_lonlat((x0, y0, x1, y1))
+    view = shapely.box(x0, y0, x1, y1)
+    out = []
+    for p, g in geo.ne_geoms("ne_10m_admin_1_states_provinces"):
+        a3 = p.get("adm0_a3")
+        if a3 not in STATE_COUNTRIES:
+            continue
+        b = g.bounds
+        if b[2] < lon0 or b[0] > lon1 or b[3] < lat0 or b[1] > lat1:
+            continue
+        part = geo.to_unit(g).intersection(view)
+        if part.is_empty:
+            continue
+        poly = max(getattr(part, "geoms", [part]), key=lambda q: q.area)
+        if poly.geom_type != "Polygon":
+            continue
+        name = (p.get("name_en") or p.get("name") or "").upper()
+        pb = poly.bounds
+        if (pb[2] - pb[0]) * k < len(name) * 17 * UI_SCALE + 60 or (pb[3] - pb[1]) * k < 70 * UI_SCALE:
+            continue  # too little of it on screen for its name
+        pt = polylabel(poly, tolerance=(x1 - x0) / 400)
+        out.append((poly.area, name, pt.x, pt.y, a3))
+    return sorted(out, reverse=True)[:7]
+
+
 def _context_labels(plan: Plan, frames: int) -> list[dict]:
     """Quiet names of the countries and big cities around each camera stop, so viewers know where they are.
 
@@ -583,8 +621,16 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
             bx = geo.to_unit(geo.main_body(g)).bounds
             if (bx[2] - bx[0]) * k < len(name) * 15 * UI_SCALE + 40:
                 continue  # too small on screen for its name
-            shown.append(((bx[2] - bx[0]) * (bx[3] - bx[1]), name, lx, ly))
-        for _, name, lx, ly in sorted(shown, reverse=True)[:10 if span > 40 else 8]:  # the biggest on screen
+            shown.append(((bx[2] - bx[0]) * (bx[3] - bx[1]), name, lx, ly, code))
+        states = _state_names(c, span, k) if span <= STATE_SPAN else []
+        by_country: dict[str, int] = {}
+        for _, _, _, _, a3 in states:
+            by_country[a3] = by_country.get(a3, 0) + 1
+        for _, name, lx, ly, a3 in states:
+            out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
+                        "level": "state"})
+        shown = [s_ for s_ in shown if by_country.get(s_[4], 0) < 2]  # its states are named: no country name across them
+        for _, name, lx, ly, _ in sorted(shown, reverse=True)[:10 if span > 40 else 8]:  # the biggest on screen
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
                         "level": "country"})
         rank = 1 if span > 25 else 3 if span > 10 else 5 if span > 4 else 6 if span > 1.5 else 8
@@ -681,6 +727,8 @@ def _region(cams: list[dict]):
 def _layers_for(lod: str, region, w_finest: float, vector: bool) -> dict:
     out = {}
     specs = [("borders", f"ne_{lod}_admin_0_boundary_lines_land", False)]
+    if lod in ("10m", "50m"):  # state / province lines: regional maps name and show the neighbours (2026-12-07)
+        specs.append(("states", f"ne_{lod}_admin_1_states_provinces_lines", False))
     if vector:
         specs = [("land", f"ne_{lod}_land", True), ("lakes", f"ne_{lod}_lakes", True),
                  ("rivers", f"ne_{lod}_rivers_lake_centerlines", False), ("coast", f"ne_{lod}_coastline", False)] + specs

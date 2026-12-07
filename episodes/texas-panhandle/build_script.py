@@ -18,10 +18,12 @@ def near(lon, lat, span):
     return {"lon": lon, "lat": lat, "span": span}
 
 
-def place(name, lon, lat, label=None, kind="site", icon=None):
+def place(name, lon, lat, label=None, kind="site", icon=None, tint=None):
     d = {"name": name, "lon": lon, "lat": lat, "kind": kind, "label": label if label is not None else name}
     if icon:
         d["icon"] = icon
+    if tint:
+        d["tint"] = tint
     return d
 
 
@@ -67,7 +69,7 @@ SAT_MIN_SPAN = 0.08
 
 def sat(at, lon, lat, span, label=None, date=None, **kw):
     date = date or SU
-    return m(at, v(near(lon, lat, max(span, SAT_MIN_SPAN)), date=date, **kw), text=label)
+    return m(at, v(near(lon, lat, max(span, SAT_MIN_SPAN)), date=date, **kw), text=label)  # locator: run.py, all episodes
 
 
 def photo(at, name, text=None, crop=None):
@@ -205,10 +207,10 @@ PH_DIXON = "Billydixon.jpg"
 PH_ISATAI = "White Eagle, Also Known as Isa-tai, Comanche Medicine Man and Chief (3966029309).jpg"
 PH_HIDES = "\"Rath & Wright's buffalo hide yard in 1878, showing 40,000 buffalo hides, Dodge City, Kansas.\" - NARA - 520093.jpg"
 PH_VILLAGE = "William S. Soule - Arapaho or Kiowa village.jpg"
-PH_MACKENZIE = "Gen. Ranald S. Mackenzie - NARA - 529117.jpg"
+PH_MACKENZIE = "Gen. Ranald S. Mackenzie - NARA - 526920.jpg"
 PH_QUANAH = "Chief Quanah Parker of the Kwahadi Comanche.jpg"
 PH_QUANAH_HORSE = "Chief Quanah Parker of the Kwahadi Comanche2.jpg"
-PH_QUANAH_BUGGY = "Quanah Parker, Comanche chief, in the buggy.jpg"
+PH_QUANAH_WIFE = "Chief Quanah and squaw, Comanches.jpg"
 PH_GOODNIGHT = "Goodnite.jpg"
 PH_BISON1 = "Bison in Caprock Canyons State Park Texas.jpg"
 PH_BISON2 = "Bison Caprock Canyons SP Texas 2023.jpg"
@@ -248,8 +250,8 @@ PH_CANADIAN_RIVER = "Canadian River Valley north of Texas State Highway 33.jpg"
 # ------------------------------------------------------------------ places, routes and arrows
 AUSTIN = place("Austin", -97.74, 30.27, "Austin", "capital")
 AMARILLO = place("Amarillo", -101.83, 35.20, "Amarillo", "city")
-PALODURO = place("Palo Duro Canyon", -101.66, 34.96, "Palo Duro Canyon", "site")
-CAPROCKC = place("Caprock Canyons", -101.05, 34.43, "Caprock Canyons", "site")
+PALODURO = place("Palo Duro Canyon", -101.66, 34.96, "Palo Duro Canyon", "site", tint="green")
+CAPROCKC = place("Caprock Canyons", -101.05, 34.43, "Caprock Canyons", "site", tint="green")
 ADOBE = place("Adobe Walls", -101.45, 35.89, "Adobe Walls", "site", icon="conflict")
 FTSILL = place("Fort Sill", -98.40, 34.67, "Fort Sill", "site", icon="military")
 TASCOSA = place("Tascosa", -102.25, 35.53, "Tascosa", "site")
@@ -280,9 +282,19 @@ CORONADO = [{"from": [-105.68, 35.57], "via": [[-103.6, 35.0], [-102.2, 34.6], [
              "label": "Coronado, 1541 (approx.)", "color": "accent", "seconds": 3.0}]
 LINE3630 = [{"from": [-89.53, 36.5], "to": [-103.0, 36.5], "mode": "line", "label": "36°30' N", "color": "red", "seconds": 2.5}]
 PH_TOP = [{"from": [-103.0, 36.5], "to": [-100.0, 36.5], "mode": "line", "label": "36°30' N", "color": "red", "seconds": 2.0}]
-ARMY = [{"from": [-98.40, 34.67], "to": [-101.66, 34.96], "color": "blue", "bend": 0.15},
-        {"from": [-104.2, 35.2], "to": [-101.66, 34.96], "color": "blue", "bend": -0.1},
-        {"from": [-99.6, 37.5], "to": [-101.66, 34.96], "color": "blue", "bend": 0.12}]
+# Red River War, 1874: five columns converged on the Panhandle (Fort Dodge, Fort Bascom, Fort Concho, Fort Griffin,
+# Fort Sill; Wikipedia "Red River War"). Mackenzie's (from Fort Concho) found the camps in Palo Duro Canyon.
+# 2026-12-07 (user): the arrows' starting points must be named.
+FT_DODGE = place("Fort Dodge", -99.95, 37.75, "Fort Dodge", "site", icon="military")
+FT_BASCOM = place("Fort Bascom", -103.60, 35.19, "Fort Bascom", "site", icon="military")
+FT_CONCHO = place("Fort Concho", -100.43, 31.45, "Fort Concho", "site", icon="military")
+FT_GRIFFIN = place("Fort Griffin", -99.23, 32.93, "Fort Griffin", "site", icon="military")
+ARMY = [{"from": [-99.95, 37.75], "to": [-101.2, 35.6], "color": "blue", "bend": 0.08},
+        {"from": [-103.60, 35.19], "to": [-102.2, 35.1], "color": "blue", "bend": -0.08},
+        {"from": [-100.43, 31.45], "to": [-101.66, 34.96], "color": "blue", "bend": 0.1, "label": "Mackenzie, Sept. 1874"},
+        {"from": [-99.23, 32.93], "to": [-100.9, 34.5], "color": "blue", "bend": -0.08},
+        {"from": [-98.40, 34.67], "to": [-100.6, 35.2], "color": "blue", "bend": 0.08}]
+ARMY_V = {"lon": -100.8, "lat": 34.6, "span": 12.0}      # the five forts around the Panhandle
 TO_SILL = [{"from": [-101.66, 34.96], "to": [-98.40, 34.67], "color": "red", "bend": 0.15, "label": "June 1875"}]
 CAP_LAND = [{"from": [-102.6, 35.0], "to": [-97.74, 30.27], "color": "red", "bend": 0.12, "label": "Land for a building"}]
 GRANITE_RAIL = [{"from": [-98.30, 30.57], "to": [-97.74, 30.27], "mode": "line", "label": "Railroad to the quarry, 1885", "color": "accent", "seconds": 2.0}]
@@ -329,10 +341,11 @@ chapter(
       stat("Since 2010, nearly every", "24 OF 26", "Panhandle counties with fewer people in 2024 than in 2010", CENSUS)),
     P("P5",
       photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
-      photo("Where one Sunday afternoon", PH_SPEARMAN, "Spearman, Texas, 14 April 1935"),
+      photo("Where one Sunday afternoon", PH_SPEARMAN, "Spearman, Texas, 14 April 1935", crop=(0.0, 0.0, 1.0, 0.865)),
       photo("And where, in 2024,", PH_FIRE_TMO, "The Panhandle from orbit, 2 March 2024")),
-    P("P6",
-      m(0, v(CAPLINE, highlight=[PH_RED], places=[AUSTIN], arrows=CAP_LAND))),
+    P("P6",  # the channel ident ("On Ink & Orbit today"): a globe that dives into the Panhandle (was a third
+             # Panhandle-to-Austin arrow frame, after 0:08 and before 5:15; the user allows a frame twice at most)
+      {**m(0, v(PHV, highlight=[PH_RED], places=[AMARILLO])), "map": {"steps": [v(PHV, highlight=[PH_RED], places=[AMARILLO])], "cut": True, "globe": True}}),
     P("P7",
       photo(0, PH_CORONADO, "Coronado's march, painted by Frederic Remington"),
       m("almost five hundred years", v(PLAINS, places=[LLANO_L], routes=CORONADO))),
@@ -384,17 +397,17 @@ chapter(
     P("P15",
       photo(0, PH_HIDES, "40,000 buffalo hides at Dodge City, Kansas, 1878")),
     P("P16",
-      m(0, v(PHV, places=[ADOBE])),
-      sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River"),
-      photo("Inside were twenty-eight men", PH_ADOBE_SITE, "The Adobe Walls battlefield, in a 1908 magazine")),
+      # 3:23 looked empty to the user (two names on bare land): the Panhandle's outline and the towns around
+      m(0, v(PHV, highlight=["file:panhandle.geojson@neutral"], places=[ADOBE, AMARILLO, BORGER, PAMPA, SPEARMAN])),
+      sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River")),  # 1908 magazine photo dropped (2026-12-07): 600 px source, too soft once its caption is cut off
     P("P16b",
       photo(0, PH_ADOBE_ART, "The fight at Adobe Walls, in a Native drawing (c. 1884)")),
     P("P17",
       sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls"),
       stat("knocked a warrior off", "~1,500 YD", "Billy Dixon's famous shot (as told; disputed)", PH_EN)),
     P("P18",
-      m(0, v(PLAINS, places=[PALODURO, FTSILL], arrows=ARMY)),
-      photo("Colonel Ranald Mackenzie's cavalry", PH_MACKENZIE, "Ranald S. Mackenzie"),
+      m(0, v(ARMY_V, places=[PALODURO, FTSILL, FT_DODGE, FT_BASCOM, FT_CONCHO, FT_GRIFFIN], arrows=ARMY)),
+      photo("Colonel Ranald Mackenzie's cavalry", PH_MACKENZIE, "Ranald S. Mackenzie", crop=(0.20, 0.15, 0.835, 0.835)),
       sat("hidden deep in Palo", -101.68, 34.95, 0.2, "Palo Duro Canyon")),
     P("P18b",
       photo(0, PH_PD5, "The walls of Palo Duro Canyon")),
@@ -407,7 +420,7 @@ chapter(
       m("came in to Fort", v(PLAINS, places=[FTSILL, PALODURO], arrows=TO_SILL))),
     P("P20b",
       photo(0, PH_QUANAH, "Quanah Parker, about 1890"),
-      photo("He became a rancher", PH_QUANAH_BUGGY, "Quanah Parker in his buggy, 1901")),
+      photo("He became a rancher", PH_QUANAH_WIFE, "Quanah Parker and his wife, 1888", crop=(0.12, 0.12, 0.98, 1.0))),
     P("P21",
       sat(0, -101.05, 34.40, 0.3, "Caprock Canyons"),
       m("their descendants still graze", v(PHV, places=[CAPROCKC, PALODURO])),
@@ -431,14 +444,14 @@ chapter(
       stat("Texas valued that land", "~50¢ AN ACRE", "The state's own value of the land, 1882", LRL),
       photo("Two years later the", PH_CAP_DOME2, "The capitol that replaced it")),
     P("P25",
-      photo(0, PH_HALL, "The capitol's halls"),
+      photo(0, PH_HALL, "The capitol's halls", crop=(0.05, 0.075, 0.955, 0.935)),
       m("a group of Chicago", v(US, places=[CHICAGO, AUSTIN]), text="The Capitol Syndicate: the Farwell brothers and Abner Taylor")),
     P("P26",
       m(0, v(HILL, places=[AUSTIN, GRANITEMTN]))),
     P("P26b",
       photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890", crop=(0.042, 0.05, 0.978, 0.92)),  # card mount off; 1404 px wide, checked
       m("build a railroad to", v(HILL, places=[AUSTIN, GRANITEMTN], routes=GRANITE_RAIL)),
-      photo("The line reached the", PH_GRANITE2, "The granite quarry"),
+      photo("The line reached the", PH_GRANITE2, "The granite quarry", crop=(0.025, 0.03, 0.975, 0.97)),
       m("Prisoners at the state", v(TXV, places=[RUSK, AUSTIN]))),
     P("P27",
       stat(0, "UP TO 500", "State convicts allowed to work the quarries", KUT),
@@ -453,10 +466,12 @@ chapter(
       m(0, v(WORLD, places=[LONDON, CHICAGO], arrows=LONDON_MONEY)),
       sat("and the first cattle", -102.75, 35.70, 0.4, "XIT range, Hartley County")),
     P("P30",
-      m(0, v(PHW, highlight=[XIT10]), text="The ten counties the XIT spread across"),
+      # Starts on the close-up the last paragraph ended on, then pulls back to the strip: one move with context
+      # instead of a bare close-up and the strip drawn in again (user, 7:32-7:35, 2026-12-07)
+      m(0, v(PHW, at="It ran in one", highlight=[XIT10]), cut=False),  # no title: it showed over the close-up; the label says it
       stat("about two hundred miles", "~200 MILES", "Length of the XIT, along the New Mexico line", "XIT Ranch history; Texas Tech")),
     P("P30b",
-      photo(0, PH_XIT_COWBOYS, "XIT cowboys at the Escabada bunkhouse, 1891"),
+      photo(0, PH_XIT_COWBOYS, "XIT cowboys at the Escabada bunkhouse, 1891", crop=(0.025, 0.0, 0.985, 0.895)),
       stat("and its outer fence", "~575 MILES", "The XIT's outer fence", PH_EN)),
     P("P30c",
       sat(0, -102.20, 35.52, 0.3, "The Canadian River at Tascosa"),
@@ -464,7 +479,7 @@ chapter(
     P("P31",
       sat(0, -102.95, 35.10, 0.25, "Former XIT range, Deaf Smith County")),  # Hereford 1909 moved to ch. 5 only (was a repeat)
     P("P31b",
-      photo(0, PH_XIT_HQ, "The XIT headquarters at Channing (HABS)"),
+      photo(0, PH_XIT_HQ, "The XIT headquarters at Channing (HABS)", crop=(0.568, 0.585, 0.937, 0.89)),
       m("and a town on", v(PHW, highlight=[XIT10_ALT], places=[CHANNING, FARWELL]))),
     P("P32",
       photo(0, PH_DALHART_1910, "Dalhart, founded 1901"),
@@ -529,7 +544,7 @@ chapter(
 # ================================================================== 5. The One Time People Came
 chapter(
     P("P43",
-      photo(0, PH_HEREFORD_1909, "Hereford, Texas, 1909", crop=(0.03, 0.03, 1.0, 1.0)),  # scan edge off
+      photo(0, PH_HEREFORD_1909, "Hereford, Texas, 1909", crop=(0.03, 0.03, 0.955, 0.97)),  # scan edge and the number on the right edge off
       stat("and by 1917 more", "175,000+", "Settlers drawn to the Panhandle and South Plains, 1890-1917", "Land-promotion study (UT Press)")),
     P("P44",
       sat(0, -101.40, 36.10, 0.5, "Farmland, Hansford County"),
@@ -538,7 +553,7 @@ chapter(
       photo(0, PH_DUST_PH2, "Dust over the Texas Panhandle, 1936"),
       m("and the soil had", v(DUST, highlight=[PH_RED]))),
     P("P46",
-      photo(0, PH_SPEARMAN, "Dust storm approaching Spearman, Texas, 14 April 1935"),
+      photo(0, PH_SPEARMAN, "Dust storm approaching Spearman, Texas, 14 April 1935", crop=(0.0, 0.0, 1.0, 0.865)),
       m("rolled across the Panhandle", v(PHV, places=[SPEARMAN, AMARILLO, DALHART])),
       photo("The next day, a", PH_DUST_AMA, "Dust storm, Amarillo, 1936")),
     P("P46b",
@@ -569,14 +584,14 @@ chapter(
 chapter(
     P("P51",
       m(0, v(PHV, places=[BORGER])),
-      photo("founded a town on", PH_BORGER27, "Borger, 8 March 1927: one year old"),
+      photo("founded a town on", PH_BORGER27, "Borger, 8 March 1927: one year old", crop=(0.07, 0.04, 0.97, 0.855)),
       sat("Within months, thousands of", -101.40, 35.67, 0.15, "Borger today")),
     P("P52",
       photo(0, PH_BORGER_MAP, "Borger, Sanborn fire insurance map, 1933"),
       stat("the governor of Texas", "MARTIAL LAW", "Borger, Hutchinson County, autumn 1929", TSLAC)),
     P("P53",
       m(0, v(PHW, places=[AMARILLO, HELIUM])),
-      photo("Some of its gas", PH_HELIUM, "The Amarillo helium plant (HAER drawing)", crop=(0.0, 0.16, 1.0, 1.0)),  # printed title off (it sat under our tag)
+      photo("Some of its gas", PH_HELIUM, "The Amarillo helium plant (HAER drawing)", crop=(0.16, 0.21, 0.86, 0.535)),  # plant drawing only: title, notes, flow chart, text and title block off
       stat("until it sold it", "2024", "Federal Helium Reserve sold to a private company", "Bureau of Land Management")),
     P("P53b",
       stat(0, "1929-1943", "The Amarillo plant made almost all of the world's helium", THC)),
@@ -632,7 +647,7 @@ chapter(
       photo("Texas then paid for", PH_CAP_DAY, "The Texas Capitol"),
       m("The railroad let most", v(PHV, routes=RAIL_SEEN, places=[MOBEETIE])),
       photo("the dust years sent", PH_LANGE3, "Near Dalhart, 1938", crop=(0.06, 0.06, 0.94, 0.94)),  # negative border off
-      photo("and the wealth under", PH_BORGER27, "Borger, 1927: the oil boom")),
+      photo("and the wealth under", PH_BORGER27, "Borger, 1927: the oil boom", crop=(0.07, 0.04, 0.97, 0.855))),
     P("P62",
       m(0, v(PHV, highlight=[AMA2], places=[AMARILLO])),
       m("Twenty-four of its twenty-six", v(PHV, highlight=[SHRANK]),

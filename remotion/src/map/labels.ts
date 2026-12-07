@@ -24,10 +24,13 @@ export type LabelReq = {
 	r: number; // marker radius (0 = centred label, no marker)
 	priority: number; // lower is placed first
 	cands?: Placement[]; // own candidate offsets (route labels: beside the line), tried in order
+	strict?: boolean; // shown only on a spot no line crosses (quiet context names): else hidden
 };
 // A drawn line (screen px, flat x0,y0,x1,y1,...) labels keep off when they can; `id` = the label it belongs to (its own leader).
 export type LabelLine = {id: string; pts: number[]};
-export type Placement = {dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; visible: boolean};
+// key: a view-independent name for an own candidate (e.g. "the middle of the line, above it"), so a label keeps
+// its spot when the camera moves and the offsets change (2026-12-07: labels slid about while the map zoomed).
+export type Placement = {dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; visible: boolean; key?: string};
 
 type Box = [number, number, number, number];
 const overlaps = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -108,9 +111,9 @@ export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string,
 	for (const req of [...reqs].sort((a, b) => a.priority - b.priority)) {
 		const prev = previous.get(req.id);
 		const own = req.cands ?? candidates(req);
-		// Own candidates depend on the view: keep the old spot only if it is still one of them.
-		const keep = prev && prev.visible && (!req.cands || req.cands.some((c) => Math.abs(c.dx - prev.dx) < 2 && Math.abs(c.dy - prev.dy) < 2));
-		const options = keep && prev ? [prev, ...own] : own;
+		// Own candidates depend on the view: keep the same named spot (recomputed for this view) when there is one.
+		const same = req.cands && prev?.visible ? req.cands.find((c) => (prev.key !== undefined ? c.key === prev.key : Math.abs(c.dx - prev.dx) < 2 && Math.abs(c.dy - prev.dy) < 2)) : undefined;
+		const options = req.cands ? (same ? [same, ...own] : own) : prev && prev.visible ? [prev, ...own] : own;
 		// The first free spot touching no line; failing that, the free spot touching the fewest.
 		let hit: Placement | undefined;
 		let best = Infinity;
@@ -124,6 +127,7 @@ export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string,
 				if (n === 0) break;
 			}
 		}
+		if (hit && req.strict && best > 0) hit = undefined; // a quiet name crossed by a line is left out
 		if (hit) {
 			taken.push(boxOf(req, hit));
 			out.set(req.id, {...hit, visible: true});

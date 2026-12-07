@@ -98,6 +98,8 @@ class Place(BaseModel):
     label: Optional[str] = None  # None -> name, "" -> marker only
     kind: Optional[Literal["city", "capital", "port", "site", "event", "sea", "label"]] = None  # default from the gazetteer; label = text only
     icon: Optional[IconName] = None  # badge with an icon instead of the dot (not for sea / label kinds)
+    # marker colour (2026-12-07, user: "marked places in different colours"); default from the icon
+    tint: Optional[Literal["red", "blue", "green", "gold", "purple", "teal", "white"]] = None
 
     @model_validator(mode="after")
     def _coords(self):
@@ -296,8 +298,8 @@ class Shot(BaseModel):
         }[self.type]
         if not need:
             raise ValueError(f"shot type '{self.type}' is missing its required field")
-        if self.where is not None and self.type not in ("stock", "photo", "ai_image", "film"):
-            raise ValueError("'where' (locator inset) is for stock, photo, film and ai_image shots")
+        if self.where is not None and self.type not in ("stock", "photo", "ai_image", "film", "map"):
+            raise ValueError("'where' (locator inset) is for stock, photo, film, ai_image and map (close-up) shots")
         return self
 
 

@@ -31,6 +31,7 @@ import credits
 import documents
 import landsat
 import locator
+LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inset
 import maps
 import media
 import music
@@ -226,6 +227,15 @@ def prepare(slug: str) -> None:
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]
                 extra_credits |= res["credits"]
                 map_warnings += res["warnings"]
+                # A close-up on its own gets a corner map of where it is, in every episode (user, 2026-12-07: a
+                # satellite close-up alone was "only a bird's-eye view"). One shot, every view narrower than
+                # LOCATOR_CLOSE degrees, no 'where' of its own (that one is drawn below).
+                if len(u["subs"]) == 1 and getattr(src, "where", None) is None:
+                    cams = json.loads((PUBLIC_MEDIA / res["file"]).read_text(encoding="utf-8")).get("cams") or []
+                    if cams and max(c["w"] for c in cams) * 360 <= LOCATOR_CLOSE:
+                        lon, lat = maps.geo.unmerc(cams[-1]["x"], cams[-1]["y"])
+                        locs[u["id"]] = {"src": f"{u['id']}_loc.png", "label": ""}
+                        locator.make(lon, lat, PUBLIC_MEDIA / locs[u["id"]]["src"])
             elif src is None:
                 continue
             elif src.type == "stock":

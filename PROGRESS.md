@@ -1245,3 +1245,40 @@ comment. Audio of the long render was never checked. No further work planned unl
   Sound OK: -14.1 LUFS, true peak -1.0 dBTP. Then render 4, audit, tell the user.
 - 2026-12-07: render 3 fixes committed 8a68ddb (local stills checked: rail labels, Tascosa, Wheeler, 17:03 crossfade); render 4 started. NEXT: fetch -Delete, frame_audit, subagent audit, tell the user.
 - 2026-12-07: render 4 = run 47762238619 fetched (-Delete, 0 artifacts left): 17:24, -14.1 LUFS, true peak -1.0 dBTP; frame_audit run (35 sheets). Subagent audit running. NEXT: read its report, fix or tell the user.
+- 2026-12-07: user picked 2.5D parallax photos (only option chosen of 4). Commit 1c8202c: bilinear sampling in ParallaxPhoto, Texas photo_motion parallax. Stills test run 47777348043 (60 photo frames at 80 %). Render 4 subagent audit resumed after the rate limit. NEXT: check parallax stills + audit report -> fixes -> render 5.
+- 2026-12-07 (after render 4): subagent audit (scratchpad full/) + the user's own list (watched render 4: maps empty,
+  bare satellite close-ups, arrow origins unlabelled, arrowhead under Fort Sill, scale bar jumps, labels slide while
+  zooming, 8:40/9:52 blurry county imagery, 1:08 and 9:30 harsh changes, 3:02 label vanishes under the chapter band,
+  colours per kind wanted; first comment question must come by min 2-4 in future scripts). Parallax stills checked OK.
+  DONE (uncommitted): labels.ts strict + stable keys; MapBlock: arrows as label obstacles + arrow labels beside the
+  arc, outside-name anchor on the outer edge, stable sides, label crossfade on epoch change, precise chapter band
+  (markers too), s2 fade over 10 frames, scale bar holds the stop's value and hides during moves/block ends, arrow
+  head stops at the marker. NEXT: state lines + state names (maps.py _layers_for/context), marker colours by kind,
+  S2 for 2-4.5 deg views (test running), camera min move time (1:08), Texas script: annotate sat close-ups + locator,
+  Red River War column origins, photo crops/swaps, repeats; local stills test; render 5.
+- 2026-12-07 later (uncommitted, tsc OK): + state lines/names (maps.py _state_names, STATE_SPAN 22; Lod.states;
+  dashed white lines), marker tints (schema Place.tint, MARK/ICON_TINT in MapBlock), S2_MAX_SPAN 2.0 -> 3.5
+  (renderer s2 fade 3.6-5.0; test mosaic 3 deg sharp with a faint seam), camera move not before 85 % of the last,
+  min 0.8 s; run.py: single-shot map close-ups <= 1 deg get a locator inset automatically (LOCATOR_CLOSE), schema
+  allows 'where' on map shots. User rule saved: every fix in shared code for all videos. Texas: five Red River War
+  forts + arrows (ARMY_V view, research C-RRW), Palo Duro/Caprock green.
+  TODO: Texas photo crops/swaps (Adobe Walls 1908 caption, Mackenzie 4-pose plate, Quanah buggy halftone, XIT
+  cowboys caption, Spearman x2, Borger x2, capitol halls HABS border, HABS XIT sheet, granite quarry mount,
+  Quanah 1890 edge, HAER helium sheet, Hereford lettering); 3:23 Adobe Walls map: add Panhandle + towns; repeats
+  (XIT strip 7:35 vs 5:23, Panhandle-Austin wide x3); local test (zz-maptest: c01p09, c03p03, c03p06, c03p10,
+  c04p11, c04p17, c05p03, c08p06) -> stills check -> commit -> render 5 -> audit -> tell the user.
+- 2026-12-07 later: Texas script: 3:23 map + Panhandle outline (neutral) + towns; P6 (0:55) = globe dive into the
+  Panhandle (no 3rd Panhandle-to-Austin frame); P30 XIT map merges with the 7:32 close-up (cut=False) and pulls
+  back at "It ran in one". Photo-crop subagent running (edits only photo lines in build_script). NEXT: its report,
+  local map test (zz-maptest), commit, render 5.
+- 2026-12-07 later: photo subagent done (report summary): Mackenzie -> NARA 526920 single pose; Quanah buggy ->
+  "Chief Quanah and squaw, Comanches.jpg" text "Quanah Parker and his wife, 1888"; crops for XIT cowboys, Spearman
+  x2, Borger x2, capitol halls, XIT HQ (house drawing only), granite quarry, helium (plant drawing only), Hereford
+  (lettering stays, it is inside the picture), Quanah 1890 unchanged (tick marks; crop fails detail). Adobe Walls
+  1908 magazine photo DROPPED (too soft). XIT cowboys/Borger/Hereford pass only via the Actions upscale.
+  Local test zz-maptest prepare running in background (log scratchpad/maptest5.log; 9 paras: c01p01 globe,
+  c02p01 Adobe Walls map, c02p02 five forts, c02p03 Fort Sill arrow, c03p01 London/Chicago + 7:32 sat, c03p02 XIT
+  pull-back, c03p03 Deaf Smith zoom, c04p01 Channing 9:52, c05p01 17:01). NEXT: stills (cd remotion && node
+  stills.mjs ../build/zz-maptest/timeline.json <outdir> "<frames>"), check, delete zz-maptest, commit, render 5
+  (gh workflow run render.yml -f slug=texas-panhandle), fetch -Delete, frame_audit + subagent audit, tell the user
+  (Turkish) with answers already given: chapter text kept (recommend), first question by min 2-4 from next episode.

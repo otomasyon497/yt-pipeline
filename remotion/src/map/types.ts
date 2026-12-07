@@ -28,6 +28,7 @@ export type PlaceEl = Base & {
 	x: number;
 	y: number;
 	icon?: string | null; // key of map/icons.ts: a round badge with the icon instead of the dot
+	tint?: 'red' | 'blue' | 'green' | 'gold' | 'purple' | 'teal' | 'white' | null; // marker colour (default from the icon)
 };
 export type RouteEl = Base & {kind: 'route'; pts: number[]; mode: 'sea' | 'air' | 'line'; tint: Tint; label: string | null; draw: number};
 export type ArrowEl = Base & {
@@ -54,7 +55,7 @@ export type TrueSizeEl = Base & {kind: 'truesize'; from: [number, number]; to: [
 // Sentinel-2 before/after: `after` wipes in over `before` (frames relative to `in`).
 export type CompareEl = Base & {kind: 'compare'; before: Raster; after: Raster; labelBefore: string; labelAfter: string; hold: number; wipe: number};
 // Quiet orientation labels (neighbouring countries, big cities) placed after every story label.
-export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'city'};
+export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'};
 export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | TrueSizeEl | CompareEl | ContextEl;
 
 export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'night' | 'relief'; px: number};
@@ -68,6 +69,7 @@ export type Lod = {
 	rivers?: number[][];
 	coast?: number[][];
 	borders: number[][];
+	states?: number[][]; // state / province lines (regional views)
 };
 
 export type GlobeSpec = {

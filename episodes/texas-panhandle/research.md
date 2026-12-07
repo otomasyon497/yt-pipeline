@@ -151,3 +151,4 @@ then 3 openings for the user's 2-minute touch, then the script and fact-check.
   imagery of the 2024 fire smoke.
 
 - Castañeda, tr. G. P. Winship, The Coronado Expedition 1540-1542 (1896, public domain), part 1 ch. 21 p. 508-509: "Many fellows were lost at this time who went out hunting and did not get back to the army for two or three days" (Project Gutenberg 50448, read 2026-12-07; on-screen card c02p02).
+| C-RRW | Red River War 1874: five army columns converged on the Panhandle from Fort Dodge (Miles), Fort Bascom (Price), Fort Concho (Mackenzie), Fort Griffin (Buell) and Fort Sill (Davidson); Mackenzie's column struck the camps in Palo Duro Canyon on 28 Sept 1874 | Wikipedia 'Red River War'; TSHA 'Red River War' | added 2026-12-07 for the map's labelled arrows |

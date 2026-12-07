@@ -230,8 +230,9 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 			const k = 0.5 * Math.abs(el.bend) * len + 0.07 * len;
 			out.push({id, el, text: el.label, size: 27, spacing: 0.5, upper: false, italic: false, x: (ax + bx) / 2 + nx * sgn * k, y: (ay + by) / 2 + ny * sgn * k, r: 0, priority: 2});
 		} else if (el.kind === 'context') {
-			const country = el.level === 'country';
-			out.push({id, el, text: el.text, size: country ? 23 : 22, spacing: country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
+			const country = el.level !== 'city'; // states are named like countries, a little smaller
+			const state = el.level === 'state';
+			out.push({id, el, text: el.text, size: state ? 21 : country ? 23 : 22, spacing: state ? 3.5 : country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
 		}
 	});
 	return out.map((l) => ({...l, size: l.size * S, spacing: l.spacing * S, r: l.r * S}));
@@ -291,14 +292,23 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	const band = Math.max(12 * S, 0.22 * (by1 - by0));
 	let ax = side > 0 ? -Infinity : Infinity;
 	let ay = cy;
+	// Vertices in the band and the edges' crossings of its middle line: a long straight edge has no vertex there
+	// (17:01: the leader went to a corner of the hole inside the region instead of to its outer edge).
+	const consider = (x: number, y: number) => {
+		if (Math.abs(y - cy) > band || x < 0 || x > W) return;
+		if ((side > 0 && x > ax) || (side < 0 && x < ax)) {
+			ax = x;
+			ay = y;
+		}
+	};
 	for (const r of rings) {
-		for (let i = 0; i < r.pts.length; i += 2) {
-			const [x, y] = toScreen(xf, r.pts[i], r.pts[i + 1]);
-			if (Math.abs(y - cy) > band || x < 0 || x > W) continue;
-			if ((side > 0 && x > ax) || (side < 0 && x < ax)) {
-				ax = x;
-				ay = y;
-			}
+		const n = r.pts.length / 2;
+		for (let i = 0; i < n; i++) {
+			const [x0, y0] = toScreen(xf, r.pts[2 * i], r.pts[2 * i + 1]);
+			const j = (i + 1) % n;
+			const [x1, y1] = toScreen(xf, r.pts[2 * j], r.pts[2 * j + 1]);
+			consider(x0, y0);
+			if ((y0 - cy) * (y1 - cy) < 0) consider(x0 + ((cy - y0) / (y1 - y0)) * (x1 - x0), cy);
 		}
 	}
 	if (!Number.isFinite(ax)) ax = side > 0 ? bx1 : bx0;
@@ -333,7 +343,7 @@ const besideLine = (pts: number[], sx: number, sy: number, w: number, h: number)
 		const ny = (x1 - x0) / len;
 		const d = (w / 2 + 6) * Math.abs(nx) + (0.575 * h + 4) * Math.abs(ny) + 12;
 		for (const sd of ny <= 0 ? [1, -1] : [-1, 1]) {
-			out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+			out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true, key: `m${t}${sd}`});
 		}
 	}
 	// Beyond the ends (outside a region the line crosses), then further from the middle.
@@ -344,7 +354,7 @@ const besideLine = (pts: number[], sx: number, sy: number, w: number, h: number)
 		const ux = (ex - bx) / len;
 		const uy = (ey - by) / len;
 		const d = (w / 2 + 6) * Math.abs(ux) + (0.575 * h + 4) * Math.abs(uy) + 16;
-		out.push({dx: ex + ux * d - sx, dy: ey + uy * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+		out.push({dx: ex + ux * d - sx, dy: ey + uy * d + 0.33 * h - sy, anchor: 'middle', visible: true, key: `e${t0 === 0 ? 0 : 1}`});
 	}
 	for (const t of [0.5, 0.35, 0.65]) {
 		const [px, py] = at(t * total);
@@ -354,7 +364,23 @@ const besideLine = (pts: number[], sx: number, sy: number, w: number, h: number)
 		const nx = -(y1 - y0) / len;
 		const ny = (x1 - x0) / len;
 		const d = (w / 2 + 6) * Math.abs(nx) + (0.575 * h + 4) * Math.abs(ny) + 12 + 90;
-		for (const sd of [1, -1]) out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true});
+		for (const sd of [1, -1]) out.push({dx: px + nx * sd * d - sx, dy: py + ny * sd * d + 0.33 * h - sy, anchor: 'middle', visible: true, key: `f${t}${sd}`});
+	}
+	return out;
+};
+
+// An arrow's curve on screen (the same curve Arrow draws).
+const arcPts = (el: ArrowEl, xf: Xf, n = 24): number[] | null => {
+	const [ax, ay] = toScreen(xf, el.from[0], el.from[1]);
+	const [bx, by] = toScreen(xf, el.to[0], el.to[1]);
+	const len = Math.hypot(bx - ax, by - ay);
+	if (len < 4) return null;
+	const cx = (ax + bx) / 2 - ((by - ay) / len) * el.bend * len;
+	const cy = (ay + by) / 2 + ((bx - ax) / len) * el.bend * len;
+	const out: number[] = [];
+	for (let k = 0; k <= n; k++) {
+		const t = k / n;
+		out.push((1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx, (1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by);
 	}
 	return out;
 };
@@ -377,6 +403,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 				riversR: decodeAll(l.rivers, q),
 				coastR: decodeAll(l.coast, q),
 				bordersR: decodeAll(l.borders, q),
+				statesR: decodeAll(l.states, q),
 			})),
 		[data, q],
 	);
@@ -409,6 +436,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		};
 		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in)])).sort((a, b) => a - b);
 		let prev = new Map<string, Placement>();
+		let prevHl = new Map<string, HlLayout>();
 		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
 		return frames.map((f) => {
 			const cam = camera.at(arrivalOf(f));
@@ -444,6 +472,15 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					lines.push({id: `outline${i}`, pts});
 				}
 			});
+			// Arrows too (7:26: a label sat on its own arrow, and a country name under two of them).
+			const arrowPts = new Map<number, number[]>();
+			data.elements.forEach((el, i) => {
+				if (el.kind !== 'arrow' || el.in > f || el.out <= f + 4) return;
+				const pts = arcPts(el, xf);
+				if (!pts) return;
+				arrowPts.set(i, pts);
+				lines.push({id: `arrowline${i}`, pts});
+			});
 			const crossed = (cx: number, cy: number, w: number, h: number) => {
 				const b: [number, number, number, number] = [cx - w / 2 - 8, cy - h / 2 - 8, cx + w / 2 + 8, cy + h / 2 + 8];
 				return lines.some((ln) => lineHitsBox(ln.pts, b));
@@ -458,8 +495,14 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 						const rings = (decoded[i] as {rings: Ring[]}).rings;
 						let lay = hlLayout(l, l.el, rings, xf, box, withCmp ? -1 : isComparison(l.el) ? 1 : 0);
 						const at = (y: HlLayout) => toScreen(xf, y.cx, y.cy);
-						if (lay.mode === 'in' && crossed(...at(lay), lay.w, lay.h)) {
-							// A route runs through the name: put it outside, on the side the line leaves free.
+						// An outside name keeps its side from the last view while that side is clear (no hopping about).
+						const before = prevHl.get(l.id);
+						if (before && before.mode === 'out' && lay.mode === 'out' && before.side !== lay.side && !withCmp) {
+							const same = hlLayout(l, l.el, rings, xf, box, before.side);
+							if (!crossed(...at(same), same.w, same.h)) lay = same;
+						}
+						if (crossed(...at(lay), lay.w, lay.h)) {
+							// A line or an edge runs through the name: outside, on the side left free.
 							const alts = ([-1, 1] as const).map((sd) => hlLayout(l, l.el as HighlightEl, rings, xf, box, sd));
 							lay = alts.find((y) => !crossed(...at(y), y.w, y.h)) ?? lay;
 						}
@@ -474,11 +517,13 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					const [sx, sy] = toScreen(xf, l.x, l.y);
 					const w = textWidth(l.text, l.size, l.spacing, l.upper);
 					const h = l.size;
-					const rp = l.el.kind === 'route' ? routePts.get(data.elements.indexOf(l.el)) : undefined;
+					const k = data.elements.indexOf(l.el);
+					const rp = l.el.kind === 'route' ? routePts.get(k) : l.el.kind === 'arrow' ? arrowPts.get(k) : undefined;
 					if (rp && rp.length >= 4) return {id: l.id, x: sx, y: sy, w, h, r: 0, priority: l.priority, cands: besideLine(rp, sx, sy, w, h)};
-					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority};
+					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority, strict: l.el.kind === 'context'};
 				});
 			prev = placeLabels(reqs, box, prev, lines);
+			prevHl = hl;
 			return {f, placements: prev, hl};
 		});
 	}, [camera, labelEls, data, decoded]);
@@ -519,30 +564,70 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		for (let i = 0; i < epochs.length; i++) if (epochs[i].f <= frame) k = i;
 		return k;
 	})();
-	const placement = (id: string): {p: Placement | undefined; vis: number} => {
-		const cur = epochs[epochIdx]?.placements.get(id);
-		const prev = epochIdx > 0 ? epochs[epochIdx - 1].placements.get(id) : undefined;
-		const now = cur?.visible ? 1 : 0;
-		const before = prev?.visible ? 1 : now;
-		const blend = clamp01((frame - (epochs[epochIdx]?.f ?? 0)) / 6);
-		return {p: cur ?? prev, vis: before + (now - before) * blend};
-	};
-	const hlOf = (id: string): HlLayout | undefined => {
-		for (let k = epochIdx; k >= 0; k--) {
-			const lay = epochs[k]?.hl.get(id);
+	const hlAt = (k: number, id: string): HlLayout | undefined => {
+		for (let j = k; j >= 0; j--) {
+			const lay = epochs[j]?.hl.get(id);
 			if (lay) return lay;
 		}
 		return undefined;
 	};
+	// Where a label is drawn now. When the camera arrives and a label takes another spot, the old spot fades out
+	// while the new one fades in (8 frames): before, the label jumped across in one frame ("the labels slide").
+	const placementsOf = (id: string, isHl: boolean): {p: Placement; lay?: HlLayout; a: number}[] => {
+		const e = epochs[epochIdx];
+		const cur = e?.placements.get(id);
+		const prev = epochIdx > 0 ? epochs[epochIdx - 1].placements.get(id) : undefined;
+		const now = cur?.visible ? 1 : 0;
+		const before = prev?.visible ? 1 : now;
+		const blend = clamp01((frame - (e?.f ?? 0)) / 8);
+		const curLay = isHl ? hlAt(epochIdx, id) : undefined;
+		const prevLay = isHl && epochIdx > 0 ? hlAt(epochIdx - 1, id) : undefined;
+		if (cur && prev && cur.visible && prev.visible && blend < 1) {
+			let moved = Math.hypot(cur.dx - prev.dx, cur.dy - prev.dy) > 6 || cur.anchor !== prev.anchor;
+			if (isHl && curLay && prevLay) {
+				const [ax, ay] = toScreen(xf, curLay.cx, curLay.cy);
+				const [bx, by] = toScreen(xf, prevLay.cx, prevLay.cy);
+				moved = moved || curLay.mode !== prevLay.mode || curLay.side !== prevLay.side || Math.hypot(ax - bx, ay - by) > 6;
+			}
+			if (moved) return [{p: prev, lay: prevLay, a: 1 - blend}, {p: cur, lay: curLay, a: blend}];
+		}
+		const p = cur ?? prev;
+		return p ? [{p, lay: curLay ?? prevLay, a: before + (now - before) * blend}] : [];
+	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+	// The scale bar shows the stop the camera is heading for and steps aside while it moves: its length and
+	// distance used to jump between round values during zooms and at cuts between maps (bottom left).
+	const arrivalAt = (f: number) => {
+		for (const k of data.cams) if (f > k.start && f < k.start + k.frames) return k.start + k.frames;
+		return f;
+	};
+	const still = data.cams.reduce(
+		(a, k) => (k.frames <= 0 ? a : a * (1 - smooth(k.start - 6, k.start, frame) * (1 - smooth(k.start + k.frames, k.start + k.frames + 10, frame)))),
+		1,
+	);
 	const chapterWin = React.useContext(ChapterWindow);
 	const chapterOn = chapterWin ? smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 0;
-	// The chapter opener's band (bottom left): a label anchored there would sit under or against it.
-	const underBand = (l: LabelEl, p: Placement) => {
-		const lay = l.el.kind === 'highlight' ? hlOf(l.id) : undefined;
-		const xfNow = xfOf(camera.at(frame));
-		const [sx, sy] = lay ? toScreen(xfNow, lay.cx, lay.cy) : toScreen(xfNow, l.x, l.y);
-		return sx + p.dx < 1250 && sy + p.dy > H - 500;
+	// The chapter opener's band (ChapterTag: 230 px high, its bottom 190 px above the frame's, fading out to the
+	// right): only what really sits under it hides while it shows. A whole corner used to empty out (3:02: a name
+	// above the band vanished for 4 s and came back), and a marker could stay without its name (5:23).
+	const BAND: [number, number, number, number] = [0, H - 190 - 230 - 8, 1250, H - 190 + 8];
+	const inBand = (x0: number, y0: number, x1: number, y1: number) => x0 < BAND[2] && x1 > BAND[0] && y0 < BAND[3] && y1 > BAND[1];
+	const underBand = (l: LabelEl, p: Placement, lay?: HlLayout) => {
+		if (lay) {
+			const [cx, cy] = toScreen(xf, lay.cx, lay.cy);
+			const mx = cx + p.dx;
+			const my = cy + p.dy - lay.h * 0.35;
+			return inBand(mx - lay.w / 2, my - lay.h / 2, mx + lay.w / 2, my + lay.h / 2);
+		}
+		const [sx, sy] = toScreen(xf, l.x, l.y);
+		const w = textWidth(l.text, l.size, l.spacing, l.upper);
+		const x0 = p.anchor === 'start' ? sx + p.dx : p.anchor === 'end' ? sx + p.dx - w : sx + p.dx - w / 2;
+		const yb = sy + p.dy;
+		return inBand(x0, yb - l.size * 0.9, x0 + w, yb + l.size * 0.25);
+	};
+	const markerUnderBand = (el: PlaceEl) => {
+		const [x, y] = toScreen(xf, el.x, el.y);
+		return inBand(x - 14, y - 14, x + 14, y + 14);
 	};
 
 	// Chained before/after wipes (one ends as the next begins, e.g. 2021 -> 2022, then 2022 -> 2023) cut straight from one
@@ -557,6 +642,19 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		const fadeOut = toChain ? (frame < el.out ? 1 : 0) : el.out >= data.frames ? 1 : clamp01((el.out - frame) / FADE);
 		return fadeIn * fadeOut;
 	});
+	// An arrow pointing at a marked place ends at the marker's edge: its head used to hide under the badge (4:36).
+	const arrowGap = (a: ArrowEl) => {
+		const [bx, by] = toScreen(xf, a.to[0], a.to[1]);
+		let g = 0;
+		data.elements.forEach((o, j) => {
+			if (o.kind !== 'place' || o.marker === 'sea' || o.marker === 'label' || visible[j] <= 0) return;
+			const [x, y] = toScreen(xf, o.x, o.y);
+			const r = (o.icon && ICONS[o.icon] ? 27 : o.marker === 'capital' ? 13 : o.marker === 'event' ? 12 : o.marker === 'city' ? 8 : 10) * S + 7 * S;
+			const dist = Math.hypot(x - bx, y - by);
+			if (dist < r) g = Math.max(g, r - dist);
+		});
+		return g;
+	};
 	const highlights = data.elements
 		.map((el, i) => ({el, i}))
 		.filter((x): x is {el: HighlightEl; i: number} => x.el.kind === 'highlight' && visible[x.i] > 0);
@@ -579,20 +677,34 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 	// around it (another day, another tone) go sooner, at 2.0-2.6 degrees: at 3.1 degrees Lake Powell showed
 	// a sharp rectangle around Glen Canyon Dam. Blended by the share of the frame MODIS covers, so nothing jumps
 	// when its edge comes into view during a move.
-	const modisCover = Math.max(
-		0,
-		...rasters
-			.filter((r) => r.layer === 'modis')
-			.map((r) => {
-				const [x0, y0] = toScreen(xf, r.x0, r.y0);
-				const [x1, y1] = toScreen(xf, r.x1, r.y1);
-				return (Math.max(0, Math.min(x1, W) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, H) - Math.max(y0, 0))) / (W * H);
-			}),
-	);
-	const s2FadeWide = clamp01((4.5 - span) / (4.5 - 2.6));
-	const s2Span = s2FadeWide + (clamp01((2.6 - span) / (2.6 - 2.0)) - s2FadeWide) * modisCover;
-	// ...and it only shows once it fills the frame (Kashmir Short: a 0.09-degree image sat on the 2.2-degree view).
-	const s2Fade = s2Span * smooth(0.8, 1, s2FrameCover(rasters.filter((r) => r.layer === 's2'), xf, cam.w));
+	const s2Imgs = rasters.filter((r) => r.layer === 's2');
+	const s2FadeOf = (c: View) => {
+		const x = xfOf(c);
+		const sp = c.w * 360;
+		const modisCover = Math.max(
+			0,
+			...rasters
+				.filter((r) => r.layer === 'modis')
+				.map((r) => {
+					const [x0, y0] = toScreen(x, r.x0, r.y0);
+					const [x1, y1] = toScreen(x, r.x1, r.y1);
+					return (Math.max(0, Math.min(x1, W) - Math.max(x0, 0)) * Math.max(0, Math.min(y1, H) - Math.max(y0, 0))) / (W * H);
+				}),
+		);
+		const s2FadeWide = clamp01((5.0 - sp) / (5.0 - 3.6)); // pipeline S2_MAX_SPAN 3.5
+		const s2Span = s2FadeWide + (clamp01((2.6 - sp) / (2.6 - 2.0)) - s2FadeWide) * modisCover;
+		// ...and it only shows once it fills the frame (Kashmir Short: a 0.09-degree image sat on the 2.2-degree view).
+		return s2Span * smooth(0.8, 1, s2FrameCover(s2Imgs, x, c.w));
+	};
+	// A fast zoom crosses those thresholds within a frame or two: the sharp image then popped in at once, brighter
+	// than the one under it (8:40). It now fades in over the last 10 frames; going away stays immediate (no edges).
+	const pastCams = Array.from({length: 10}, (_, k) => (k === 0 ? cam : camera.at(Math.max(0, frame - k))));
+	const s2Now = s2FadeOf(cam);
+	const s2Fade = s2Imgs.length ? Math.min(s2Now, pastCams.reduce((a, c, k) => a + (k === 0 ? s2Now : s2FadeOf(c)), 0) / 10) : 0;
+	const s2Op = (r: Raster) => {
+		const now = s2ImageOpacity(r, cam.w);
+		return now <= 0 ? 0 : Math.min(now, pastCams.reduce((a, c) => a + s2ImageOpacity(r, c.w), 0) / 10);
+	};
 
 	return (
 		<AbsoluteFill style={{backgroundColor: style.ocean, overflow: 'hidden'}}>
@@ -618,7 +730,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 									src={staticFile(`media/${r.src}`)}
 									style={{
 										...placeStyle(r, xf),
-										opacity: !onScreen ? 0 : layer === 's2' ? s2ImageOpacity(r, cam.w) : 1,
+										opacity: !onScreen ? 0 : layer === 's2' ? s2Op(r) : 1,
 										filter: rasterFilterOf(layer === 'relief' || style.rasterFilter === 'none' ? '' : style.rasterFilter, (layer === 'day' || layer === 'modis') && s2Fade < 1 ? stretchBlur(r, xf, cam.w, layer) : 0),
 									}}
 								/>
@@ -722,6 +834,17 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					strokeWidth={style.borderWidth}
 					strokeLinejoin="round"
 				/>
+				{lod.statesR.length && span < 30 ? (
+					<path
+						d={pathOf(lod.statesR, xf, offsets, false)}
+						fill="none"
+						stroke="#ffffff"
+						strokeOpacity={0.42 * clamp01((30 - span) / 8)}
+						strokeWidth={1.5 * S}
+						strokeDasharray={`${7 * S} ${5 * S}`}
+						strokeLinejoin="round"
+					/>
+				) : null}
 				{highlights.map(({el, i}) =>
 					isComparison(el) ? (
 						<path
@@ -758,11 +881,11 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					) : null,
 				)}
 				{data.elements.map((el, i) =>
-					el.kind === 'arrow' && visible[i] > 0 ? <Arrow key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i]} /> : null,
+					el.kind === 'arrow' && visible[i] > 0 ? <Arrow key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i]} gap={arrowGap(el)} /> : null,
 				)}
 				{data.elements.map((el, i) =>
 					el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
-						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i]} />
+						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - chapterOn * (markerUnderBand(el) ? 1 : 0))} />
 					) : null,
 				)}
 				{labelEls.map((l) => {
@@ -774,13 +897,14 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 						if (frame - el.in < el.draw * 0.85) return null; // label once the line has arrived
 					}
 					if (l.el.kind === 'arrow' && frame - l.el.in < 12) return null;
-					const {p, vis: vis0} = placement(l.id);
-					if (!p || vis0 <= 0) return null;
-					const vis = vis0 * (1 - chapterOn * (underBand(l, p) ? 1 : 0));
+					return placementsOf(l.id, l.el.kind === 'highlight').map(({p, lay: lay0, a: vis0}, k) => {
+					const key = `${l.id}-${k}`;
+					if (vis0 <= 0) return null;
+					const vis = vis0 * (1 - chapterOn * (underBand(l, p, lay0) ? 1 : 0));
 					if (vis <= 0) return null;
 					if (l.el.kind === 'highlight') {
 						const el = l.el as HighlightEl;
-						const lay = hlOf(l.id);
+						const lay = lay0;
 						if (!lay) return null;
 						const age = frame - el.in;
 						const show = smooth(14, 26, age) * fade * vis;
@@ -812,7 +936,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 							);
 						}
 						return (
-							<g key={l.id}>
+							<g key={key}>
 								{leader}
 								<g opacity={show}>
 									<text x={tx} y={mainBase} textAnchor={anchor} fontFamily={body} fontWeight={700} fontSize={l.size} letterSpacing={l.spacing} fill={style.label} stroke={style.labelHalo} strokeOpacity={0.75} strokeWidth={6 * S} strokeLinejoin="round" paintOrder="stroke">
@@ -833,7 +957,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					if (l.el.kind === 'context') {
 						const city = (l.el as ContextEl).level === 'city';
 						return (
-							<g key={l.id} opacity={fade * vis * 0.82}>
+							<g key={key} opacity={fade * vis * 0.82}>
 								{city ? <circle cx={sx} cy={sy} r={4.5 * S} fill={style.label} stroke={style.labelHalo} strokeWidth={2} /> : null}
 								<text
 									x={sx + p.dx}
@@ -856,7 +980,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					}
 					return (
 						<text
-							key={l.id}
+							key={key}
 							x={sx + p.dx}
 							y={sy + p.dy}
 							textAnchor={p.anchor}
@@ -875,11 +999,17 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 							{l.upper ? l.text.toUpperCase() : l.text}
 						</text>
 					);
+					});
 				})}
 			</svg>
 			{H < W && span > 0.1 && span < 34 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
-					<ScaleBar cam={cam} style={style} opacity={0.9 * clamp01((frame - 10) / 12) * (1 - clamp01((span - 26) / 8)) * (1 - globeFade) * (chapterWin ? 1 - smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 1)} />
+					<ScaleBar
+						cam={cam}
+						hold={camera.at(arrivalAt(frame))}
+						style={style}
+						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - clamp01((span - 26) / 8)) * (1 - globeFade) * (chapterWin ? 1 - smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 1)}
+					/>
 				</svg>
 			) : null}
 			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i]} bottom={data.safeBottom} /> : null))}
@@ -895,12 +1025,12 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 
 // Scale bar bottom left (2026-12-07 look): a round distance in miles at the view's centre latitude.
 const NICE_MI = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
-const ScaleBar: React.FC<{cam: View; style: MapStyle; opacity: number}> = ({cam, style, opacity}) => {
+const ScaleBar: React.FC<{cam: View; hold: View; style: MapStyle; opacity: number}> = ({cam, hold, style, opacity}) => {
 	if (opacity <= 0) return null;
-	const lat = unmerc(cam.x, cam.y)[1];
-	const miPerPx = (40075.017 * Math.cos((lat * Math.PI) / 180) * cam.w) / W / 1.609344;
+	const perPx = (c: View) => (40075.017 * Math.cos((unmerc(c.x, c.y)[1] * Math.PI) / 180) * c.w) / W / 1.609344;
+	const miPerPx = perPx(cam);
 	let mi = NICE_MI[0];
-	for (const v of NICE_MI) if (v / miPerPx <= 220 * S) mi = v;
+	for (const v of NICE_MI) if (v / perPx(hold) <= 220 * S) mi = v;
 	const len = mi / miPerPx;
 	if (len < 70 * S) return null;
 	const x = 76 * S;
@@ -942,10 +1072,19 @@ const Outline: React.FC<{rings: Ring[]; xf: Xf; offsets: number[]; color: string
 	);
 };
 
+// Marker colours by kind (2026-12-07, user: "the places we mark in different colours look better"):
+// battles red, forts blue, nature green, industry gold, money and power purple, people teal.
+const MARK: Record<string, string> = {red: '#e5484d', blue: '#4a9df8', green: '#3fbf74', gold: '#e9b23c', purple: '#a57cf2', teal: '#27bdc6', white: '#f4f1ea'};
+const ICON_TINT: Record<string, string> = {
+	conflict: 'red', fire: 'red', warning: 'red', military: 'blue', ship: 'blue', plane: 'blue', port: 'blue', train: 'blue',
+	mountain: 'green', water: 'teal', crops: 'green', farm: 'green', oil: 'gold', mine: 'gold', factory: 'gold', power: 'gold',
+	money: 'purple', government: 'purple', people: 'teal', refugees: 'teal', city: 'teal', sea: 'blue',
+};
 const Marker: React.FC<{el: PlaceEl; xf: Xf; style: MapStyle; frame: number; fade: number}> = ({el, xf, style, frame, fade}) => {
 	const [x, y] = toScreen(xf, el.x, el.y);
 	const s = popIn(frame - el.in) * S;
-	const accent = style.tints.accent;
+	const tint = el.tint ?? (el.icon ? ICON_TINT[el.icon] : undefined);
+	const accent = tint ? MARK[tint] : style.tints.accent;
 	if (el.icon && ICONS[el.icon]) {
 		// Badge: accent disc with a white Lucide icon (24 x 24 viewBox, stroke-drawn), dark ring for contrast.
 		return (
@@ -982,7 +1121,7 @@ const Marker: React.FC<{el: PlaceEl; xf: Xf; style: MapStyle; frame: number; fad
 			</g>
 		);
 	}
-	const fill = el.marker === 'city' ? style.label : accent;
+	const fill = el.marker === 'city' && !el.tint ? style.label : accent;
 	return (
 		<g opacity={fade} transform={`translate(${x} ${y}) scale(${s})`}>
 			<circle r={el.marker === 'city' ? 8 : 10} fill={fill} stroke={el.marker === 'city' ? style.labelHalo : '#ffffff'} strokeWidth={3} />
@@ -1010,8 +1149,11 @@ const Route: React.FC<{el: RouteEl; line: {line: Float64Array; cum: Float64Array
 	);
 };
 
-const Arrow: React.FC<{el: ArrowEl; xf: Xf; style: MapStyle; frame: number; fade: number}> = ({el, xf, style, frame, fade}) => {
-	const p = 1 - Math.pow(1 - clamp01((frame - el.in) / el.draw), 3);
+const Arrow: React.FC<{el: ArrowEl; xf: Xf; style: MapStyle; frame: number; fade: number; gap?: number}> = ({el, xf, style, frame, fade, gap = 0}) => {
+	const [gx, gy] = toScreen(xf, el.from[0], el.from[1]);
+	const [hx, hy] = toScreen(xf, el.to[0], el.to[1]);
+	const full = Math.hypot(hx - gx, hy - gy);
+	const p = (1 - Math.pow(1 - clamp01((frame - el.in) / el.draw), 3)) * (full > 0 ? Math.max(0.2, 1 - gap / full) : 1);
 	const [ax, ay] = toScreen(xf, el.from[0], el.from[1]);
 	const [bx, by] = toScreen(xf, el.to[0], el.to[1]);
 	const len = Math.hypot(bx - ax, by - ay);

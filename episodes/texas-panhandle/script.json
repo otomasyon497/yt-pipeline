@@ -272,7 +272,13 @@
        "type": "photo",
        "at": "Where one Sunday afternoon",
        "photo": "File:Dust storm in Spearman,Texas, Wea01422.jpg",
-       "on_screen_text": "Spearman, Texas, 14 April 1935"
+       "on_screen_text": "Spearman, Texas, 14 April 1935",
+       "photo_crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.865
+       ]
       },
       {
        "type": "photo",
@@ -292,40 +298,26 @@
         "steps": [
          {
           "view": {
-           "lon": -100.072,
-           "lat": 33.389,
-           "span": 24.107
+           "lon": -101.749,
+           "lat": 35.395,
+           "span": 8.668
           },
           "highlight": [
            "file:panhandle.geojson@red"
           ],
           "places": [
            {
-            "name": "Austin",
-            "lon": -97.74,
-            "lat": 30.27,
-            "kind": "capital",
-            "label": "Austin"
-           }
-          ],
-          "arrows": [
-           {
-            "from": [
-             -102.6,
-             35.0
-            ],
-            "to": [
-             -97.74,
-             30.27
-            ],
-            "color": "red",
-            "bend": 0.12,
-            "label": "Land for a building"
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
            }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "globe": true
        }
       }
      ]
@@ -808,9 +800,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
+           "lon": -100.974,
            "lat": 35.27,
-           "span": 9.646
+           "span": 9.36
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -1048,10 +1040,13 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 8.736
+           "lon": -101.843,
+           "lat": 35.395,
+           "span": 8.668
           },
+          "highlight": [
+           "file:panhandle.geojson@neutral"
+          ],
           "places": [
            {
             "name": "Adobe Walls",
@@ -1060,16 +1055,37 @@
             "kind": "site",
             "label": "Adobe Walls",
             "icon": "conflict"
+           },
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           },
+           {
+            "name": "Borger",
+            "lon": -101.4,
+            "lat": 35.67,
+            "kind": "city",
+            "label": "Borger",
+            "icon": "oil"
+           },
+           {
+            "name": "Pampa",
+            "lon": -100.96,
+            "lat": 35.54,
+            "kind": "city",
+            "label": "Pampa"
+           },
+           {
+            "name": "Spearman",
+            "lon": -101.19,
+            "lat": 36.2,
+            "kind": "city",
+            "label": "Spearman"
            }
           ]
-         },
-         {
-          "at": 10,
-          "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 7.426
-          }
          }
         ],
         "cut": true
@@ -1092,12 +1108,6 @@
         "cut": true
        },
        "on_screen_text": "The Adobe Walls site, Canadian River"
-      },
-      {
-       "type": "photo",
-       "at": "Inside were twenty-eight men",
-       "photo": "File:Adobewalls battlefield.jpg",
-       "on_screen_text": "The Adobe Walls battlefield, in a 1908 magazine"
       }
      ]
     },
@@ -1154,9 +1164,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.98,
-           "lat": 36.64,
-           "span": 17.92
+           "lon": -101.0,
+           "lat": 34.607,
+           "span": 24.729
           },
           "places": [
            {
@@ -1164,7 +1174,8 @@
             "lon": -101.66,
             "lat": 34.96,
             "kind": "site",
-            "label": "Palo Duro Canyon"
+            "label": "Palo Duro Canyon",
+            "tint": "green"
            },
            {
             "name": "Fort Sill",
@@ -1173,44 +1184,101 @@
             "kind": "site",
             "label": "Fort Sill",
             "icon": "military"
+           },
+           {
+            "name": "Fort Dodge",
+            "lon": -99.95,
+            "lat": 37.75,
+            "kind": "site",
+            "label": "Fort Dodge",
+            "icon": "military"
+           },
+           {
+            "name": "Fort Bascom",
+            "lon": -103.6,
+            "lat": 35.19,
+            "kind": "site",
+            "label": "Fort Bascom",
+            "icon": "military"
+           },
+           {
+            "name": "Fort Concho",
+            "lon": -100.43,
+            "lat": 31.45,
+            "kind": "site",
+            "label": "Fort Concho",
+            "icon": "military"
+           },
+           {
+            "name": "Fort Griffin",
+            "lon": -99.23,
+            "lat": 32.93,
+            "kind": "site",
+            "label": "Fort Griffin",
+            "icon": "military"
            }
           ],
           "arrows": [
+           {
+            "from": [
+             -99.95,
+             37.75
+            ],
+            "to": [
+             -101.2,
+             35.6
+            ],
+            "color": "blue",
+            "bend": 0.08
+           },
+           {
+            "from": [
+             -103.6,
+             35.19
+            ],
+            "to": [
+             -102.2,
+             35.1
+            ],
+            "color": "blue",
+            "bend": -0.08
+           },
+           {
+            "from": [
+             -100.43,
+             31.45
+            ],
+            "to": [
+             -101.66,
+             34.96
+            ],
+            "color": "blue",
+            "bend": 0.1,
+            "label": "Mackenzie, Sept. 1874"
+           },
+           {
+            "from": [
+             -99.23,
+             32.93
+            ],
+            "to": [
+             -100.9,
+             34.5
+            ],
+            "color": "blue",
+            "bend": -0.08
+           },
            {
             "from": [
              -98.4,
              34.67
             ],
             "to": [
-             -101.66,
-             34.96
-            ],
-            "color": "blue",
-            "bend": 0.15
-           },
-           {
-            "from": [
-             -104.2,
+             -100.6,
              35.2
             ],
-            "to": [
-             -101.66,
-             34.96
-            ],
             "color": "blue",
-            "bend": -0.1
-           },
-           {
-            "from": [
-             -99.6,
-             37.5
-            ],
-            "to": [
-             -101.66,
-             34.96
-            ],
-            "color": "blue",
-            "bend": 0.12
+            "bend": 0.08
            }
           ]
          }
@@ -1221,8 +1289,14 @@
       {
        "type": "photo",
        "at": "Colonel Ranald Mackenzie's cavalry",
-       "photo": "File:Gen. Ranald S. Mackenzie - NARA - 529117.jpg",
-       "on_screen_text": "Ranald S. Mackenzie"
+       "photo": "File:Gen. Ranald S. Mackenzie - NARA - 526920.jpg",
+       "on_screen_text": "Ranald S. Mackenzie",
+       "photo_crop": [
+        0.2,
+        0.15,
+        0.835,
+        0.835
+       ]
       },
       {
        "type": "map",
@@ -1324,9 +1398,9 @@
         "steps": [
          {
           "view": {
-           "lon": -99.38,
-           "lat": 36.0,
-           "span": 19.2
+           "lon": -100.98,
+           "lat": 36.64,
+           "span": 17.92
           },
           "places": [
            {
@@ -1342,7 +1416,8 @@
             "lon": -101.66,
             "lat": 34.96,
             "kind": "site",
-            "label": "Palo Duro Canyon"
+            "label": "Palo Duro Canyon",
+            "tint": "green"
            }
           ],
           "arrows": [
@@ -1379,8 +1454,14 @@
       {
        "type": "photo",
        "at": "He became a rancher",
-       "photo": "File:Quanah Parker, Comanche chief, in the buggy.jpg",
-       "on_screen_text": "Quanah Parker in his buggy, 1901"
+       "photo": "File:Chief Quanah and squaw, Comanches.jpg",
+       "on_screen_text": "Quanah Parker and his wife, 1888",
+       "photo_crop": [
+        0.12,
+        0.12,
+        0.98,
+        1.0
+       ]
       }
      ]
     },
@@ -1421,9 +1502,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 9.36
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 9.984
           },
           "places": [
            {
@@ -1431,14 +1512,16 @@
             "lon": -101.05,
             "lat": 34.43,
             "kind": "site",
-            "label": "Caprock Canyons"
+            "label": "Caprock Canyons",
+            "tint": "green"
            },
            {
             "name": "Palo Duro Canyon",
             "lon": -101.66,
             "lat": 34.96,
             "kind": "site",
-            "label": "Palo Duro Canyon"
+            "label": "Palo Duro Canyon",
+            "tint": "green"
            }
           ]
          }
@@ -1464,9 +1547,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.843,
-           "lat": 35.395,
-           "span": 8.668
+           "lon": -101.52,
+           "lat": 35.201,
+           "span": 10.179
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -1520,7 +1603,7 @@
         "steps": [
          {
           "view": {
-           "lon": -99.732,
+           "lon": -100.078,
            "lat": 33.389,
            "span": 24.107
           },
@@ -1562,9 +1645,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 9.984
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.677
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -1630,7 +1713,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:HALLWAY - Texas State Capitol, Eleventh Street at Congress Avenue, Austin, Travis County, TX HABS TEX,227-AUST,13-9.tif",
-       "on_screen_text": "The capitol's halls"
+       "on_screen_text": "The capitol's halls",
+       "photo_crop": [
+        0.05,
+        0.075,
+        0.955,
+        0.935
+       ]
       },
       {
        "type": "map",
@@ -1797,7 +1886,13 @@
        "type": "photo",
        "at": "The line reached the",
        "photo": "File:Metapth703957 xl ASPL AR-X-016-E104 01.jpg",
-       "on_screen_text": "The granite quarry"
+       "on_screen_text": "The granite quarry",
+       "photo_crop": [
+        0.025,
+        0.03,
+        0.975,
+        0.97
+       ]
       },
       {
        "type": "map",
@@ -2052,12 +2147,11 @@
           },
           "highlight": [
            "file:xit10.geojson@red"
-          ]
+          ],
+          "at": "It ran in one"
          }
-        ],
-        "cut": true
-       },
-       "on_screen_text": "The ten counties the XIT spread across"
+        ]
+       }
       },
       {
        "type": "stat",
@@ -2077,7 +2171,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:XIT cowboys.jpg",
-       "on_screen_text": "XIT cowboys at the Escabada bunkhouse, 1891"
+       "on_screen_text": "XIT cowboys at the Escabada bunkhouse, 1891",
+       "photo_crop": [
+        0.025,
+        0.0,
+        0.985,
+        0.895
+       ]
       },
       {
        "type": "stat",
@@ -2161,7 +2261,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Statement of significance - XIT Ranch Headquarters, Fifth and West Railroad Avenue, Channing, Hartley County, TX HABS TX-3537 (sheet 1 of 10).tif",
-       "on_screen_text": "The XIT headquarters at Channing (HABS)"
+       "on_screen_text": "The XIT headquarters at Channing (HABS)",
+       "photo_crop": [
+        0.568,
+        0.585,
+        0.937,
+        0.89
+       ]
       },
       {
        "type": "map",
@@ -2269,9 +2375,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 34.88,
-           "span": 10.296
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.319
           },
           "places": [
            {
@@ -2279,7 +2385,8 @@
             "lon": -101.66,
             "lat": 34.96,
             "kind": "site",
-            "label": "Palo Duro Canyon"
+            "label": "Palo Duro Canyon",
+            "tint": "green"
            }
           ]
          }
@@ -2395,9 +2502,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 8.677
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 9.962
           },
           "highlight": [
            "file:county_oldham.geojson@red"
@@ -2437,9 +2544,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 9.319
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 8.998
           },
           "routes": [
            {
@@ -2506,9 +2613,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 9.962
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 9.641
           },
           "places": [
            {
@@ -2644,7 +2751,7 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
+           "lon": -102.066,
            "lat": 34.933,
            "span": 12.257
           },
@@ -2736,9 +2843,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 9.641
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.284
           },
           "places": [
            {
@@ -2826,9 +2933,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
-           "lat": 35.27,
-           "span": 8.355
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.605
           },
           "highlight": [
            "file:county_wheeler.geojson@red"
@@ -2880,9 +2987,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 10.284
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.937
           },
           "places": [
            {
@@ -3025,9 +3132,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.186,
-           "span": 10.291
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.599
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -3104,8 +3211,8 @@
        "photo_crop": [
         0.03,
         0.03,
-        1.0,
-        1.0
+        0.955,
+        0.97
        ]
       },
       {
@@ -3206,7 +3313,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Dust storm in Spearman,Texas, Wea01422.jpg",
-       "on_screen_text": "Dust storm approaching Spearman, Texas, 14 April 1935"
+       "on_screen_text": "Dust storm approaching Spearman, Texas, 14 April 1935",
+       "photo_crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.865
+       ]
       },
       {
        "type": "map",
@@ -3215,9 +3328,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 8.937
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.261
           },
           "places": [
            {
@@ -3265,9 +3378,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 9.599
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.268
           },
           "places": [
            {
@@ -3282,9 +3395,9 @@
          {
           "at": 9,
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 8.159
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 7.878
           }
          }
         ],
@@ -3309,9 +3422,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 10.261
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 9.93
           },
           "places": [
            {
@@ -3428,9 +3541,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 9.268
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.606
           },
           "highlight": [
            "file:county_dallam.geojson@red"
@@ -3503,9 +3616,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 9.93
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.592
           },
           "places": [
            {
@@ -3535,9 +3648,9 @@
          {
           "at": 11,
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 8.441
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 9.003
           }
          }
         ],
@@ -3562,9 +3675,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
-           "lat": 35.27,
-           "span": 8.606
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.923
           },
           "places": [
            {
@@ -3585,7 +3698,13 @@
        "type": "photo",
        "at": "founded a town on",
        "photo": "File:Borger, Texas. March 8, 1927, one year old (6938050356).jpg",
-       "on_screen_text": "Borger, 8 March 1927: one year old"
+       "on_screen_text": "Borger, 8 March 1927: one year old",
+       "photo_crop": [
+        0.07,
+        0.04,
+        0.97,
+        0.855
+       ]
       },
       {
        "type": "map",
@@ -3677,10 +3796,10 @@
        "photo": "File:Helium Production Process - U.S. Bureau of Mines, Helium Plants, Amarillo Helium Plant, 10001 Interchange 552, Amarillo, Potter County, TX HAER TX-105-A (sheet 3 of 4).png",
        "on_screen_text": "The Amarillo helium plant (HAER drawing)",
        "photo_crop": [
-        0.0,
         0.16,
-        1.0,
-        1.0
+        0.21,
+        0.86,
+        0.535
        ]
       },
       {
@@ -3904,9 +4023,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 10.592
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 9.205
           },
           "places": [
            {
@@ -4052,9 +4171,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 34.88,
-           "span": 10.923
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.887
           },
           "places": [
            {
@@ -4092,9 +4211,9 @@
          {
           "at": 21,
           "view": {
-           "lon": -101.52,
-           "lat": 34.88,
-           "span": 9.285
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 8.404
           }
          }
         ],
@@ -4119,9 +4238,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 9.205
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.569
           },
           "highlight": [
            "file:county_hutchinson.geojson@red"
@@ -4202,9 +4321,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 9.887
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.546
           },
           "highlight": [
            "file:ri_on_fire.geojson@neutral"
@@ -4244,9 +4363,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 10.569
+           "lon": -100.974,
+           "lat": 35.27,
+           "span": 10.228
           },
           "highlight": [
            "file:panhandle.geojson@red"
@@ -4275,9 +4394,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 9.546
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.864
           },
           "routes": [
            {
@@ -4351,7 +4470,13 @@
        "type": "photo",
        "at": "and the wealth under",
        "photo": "File:Borger, Texas. March 8, 1927, one year old (6938050356).jpg",
-       "on_screen_text": "Borger, 1927: the oil boom"
+       "on_screen_text": "Borger, 1927: the oil boom",
+       "photo_crop": [
+        0.07,
+        0.04,
+        0.97,
+        0.855
+       ]
       }
      ]
     },
@@ -4365,9 +4490,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 10.228
+           "lon": -101.52,
+           "lat": 35.66,
+           "span": 10.91
           },
           "highlight": [
            "file:amarillo2.geojson@red"
@@ -4393,9 +4518,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
-           "lat": 35.27,
-           "span": 8.864
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 11.251
           },
           "highlight": [
            "file:shrank.geojson@red"

@@ -1243,3 +1243,4 @@ comment. Audio of the long render was never checked. No further work planned unl
   interior 0:05/6:51, rotunda 0:16/9:01, Spearman 0:46/11:45, Capitol 5:18/16:36; (5) medium: 3:07 stacked
   COMANCHE COUNTRY/LLANO ESTACADO, 10:23 Mobeetie vs WHEELER label, 13:39 tag over the drawing's title.
   Sound OK: -14.1 LUFS, true peak -1.0 dBTP. Then render 4, audit, tell the user.
+- 2026-12-07: render 3 fixes committed 8a68ddb (local stills checked: rail labels, Tascosa, Wheeler, 17:03 crossfade); render 4 started. NEXT: fetch -Delete, frame_audit, subagent audit, tell the user.

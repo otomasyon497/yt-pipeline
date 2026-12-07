@@ -1233,3 +1233,13 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-07 ~05:40 TR: commit 26886fe pushed; full render run 47747941845 started. NEXT: fetch_episode.ps1 texas-panhandle -Delete, frame_audit, look at ALL sheets (new look: labels, spotlight, merges), mix check, tell the user.
 - 2026-12-07 ~07:00 TR: render 2 (47747941845) audited by 2 subagents (reports in scratchpad audit2_*.md); fixes commit 9cff77a; render 3 started. NEXT: fetch -Delete, frame_audit, check sheets (spot-check the fixed times: 0:16, 1:10, 2:31, 5:13, 6:27, 7:25, 9:51, 12:19, 16:18, chapter openers), tell the user.
 - 2026-12-07: render 3 = run 47754043514 fetched (-Delete), frame_audit run. NEXT: spot-check fixed times + sheets (subagent), tell the user.
+- 2026-12-07 render 3 audit (subagent; full report scratchpad audit3.md): 10/12 fixes landed. NOT yet shown to the user.
+  TODO before showing: (1) scan edges left side: Granite Mountain 6:22 (crop made it too small -> other file
+  PH_GRANITE2 or keep a tighter Ken Burns), Hereford 1909 11:13 (also repeats 8:13 -> swap), Amarillo 1943 slide
+  10:33 film border; (2) route labels: rail label always at the line's end (9:30-16:45) and through words
+  (11:02 through "TEXAS PANHANDLE", 9:51 through "Tascosa", 2:33 36°30' on its line, 6:30 glued to Austin) ->
+  place route labels like arrow labels (mid-line, off the line) and add route lines as label obstacles;
+  (3) 17:03 overlays drop ~0.4 s between steps (clear + re-add) -> no clear / continue; (4) repeats: dome
+  interior 0:05/6:51, rotunda 0:16/9:01, Spearman 0:46/11:45, Capitol 5:18/16:36; (5) medium: 3:07 stacked
+  COMANCHE COUNTRY/LLANO ESTACADO, 10:23 Mobeetie vs WHEELER label, 13:39 tag over the drawing's title.
+  Sound OK: -14.1 LUFS, true peak -1.0 dBTP. Then render 4, audit, tell the user.

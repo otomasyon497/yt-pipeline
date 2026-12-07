@@ -2,9 +2,10 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, display, easeOut, formatNumber} from '../theme';
 import type {StatSpec} from '../types';
+import {Graticule} from '../components/Graticule';
 
-// One big number on its own screen: the figure counts up, an accent bar draws under it, then the label, the note
-// and the source fade in. Everything stays above y ~ 880 (captions).
+// One big number on its own screen: the figure counts up, an accent bar draws under it, then the label and the note
+// fade in. No source line on screen (user, 2026-12-07: sources stay in factcheck.md). Everything stays above y ~ 880.
 export const StatScene: React.FC<{stat: StatSpec}> = ({stat}) => {
 	const frame = useCurrentFrame();
 	const c = stat.countUp;
@@ -17,6 +18,7 @@ export const StatScene: React.FC<{stat: StatSpec}> = ({stat}) => {
 	return (
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 25% 30%, rgba(245,166,35,0.10), transparent 60%)'}} />
+			<Graticule />
 			<AbsoluteFill style={{justifyContent: 'center', padding: '0 150px 140px'}}>
 				<div
 					style={{
@@ -41,11 +43,6 @@ export const StatScene: React.FC<{stat: StatSpec}> = ({stat}) => {
 					</div>
 				) : null}
 			</AbsoluteFill>
-			{stat.source ? (
-				<div style={{position: 'absolute', left: 150, top: 860, fontFamily: body, fontWeight: 500, fontSize: 28, color: colors.muted, opacity: noteP}}>
-					{`Source: ${stat.source}`}
-				</div>
-			) : null}
 		</AbsoluteFill>
 	);
 };

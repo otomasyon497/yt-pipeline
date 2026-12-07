@@ -133,6 +133,7 @@ def prepare_geom(geom_ll, region, w_finest: float, polygons: bool):
 # ---------------------------------------------------------------- name resolution
 
 FILE_CREDITS: dict[str, str] = {}  # "file:<name>.geojson" -> its "credit" property
+FILE_INNER: dict[str, object] = {}  # "file:<name>.geojson" -> its line features (drawn thin inside the region)
 
 
 def resolve_area(name: str, episode_dir: Path | None = None):
@@ -162,11 +163,16 @@ def resolve_area(name: str, episode_dir: Path | None = None):
         feats = data["features"] if data.get("type") == "FeatureCollection" else [data]
         # Simplified or reprojected polygons (rounded coordinates) can self-touch; repair them before the union, and
         # keep only the polygonal parts make_valid returns.
-        parts = []
+        parts, lines = [], []
         for f in feats:
             if f.get("geometry"):
+                if f["geometry"]["type"] in ("LineString", "MultiLineString"):
+                    lines.append(shape(f["geometry"]))  # e.g. county borders inside the region
+                    continue
                 fixed = shapely.make_valid(shape(f["geometry"]))
                 parts += [p for p in getattr(fixed, "geoms", [fixed]) if p.geom_type in ("Polygon", "MultiPolygon")]
+        if lines:
+            FILE_INNER[name] = shapely.union_all(lines)
         if not parts:
             raise ValueError(f"{name!r}: no polygons in {path}")
         g = shapely.union_all(parts)
@@ -271,6 +277,7 @@ class Element:
     geom: object = None  # lon/lat geometry, built into the JSON at the end (needs the final camera plan)
     sub: int = 0
     bounds: tuple | None = None  # unit-Mercator box the camera keeps in frame while the element is on screen
+    inner: object = None  # lon/lat lines drawn thin inside a highlight (e.g. its county borders)
 
 
 @dataclass
@@ -296,6 +303,17 @@ class Plan:
         for e in self.elements:
             if e.end > at and (sub is None or e.sub == sub):
                 e.end = max(at, e.start + grace)
+
+    def add(self, el: "Element") -> bool:
+        """Add an overlay. One identical to an overlay still up, or cleared moments ago (the next shot of a merged
+        block repeating it), continues that one instead of drawing in again: no reload at the shot change
+        (user, 2026-12-07: "the same map loads again, the markings repeat"). Returns True if it is new."""
+        for e in self.elements:
+            if e.kind == el.kind and e.data == el.data and e.start <= el.start <= e.end + round(1.5 * FPS):
+                e.end = max(e.end, el.end)
+                return False
+        self.elements.append(el)
+        return True
 
     def move_to(self, target: dict, f: int, *, instant: bool = False) -> int:
         """Add a camera keyframe; returns the frame by which the move is mostly done."""
@@ -480,30 +498,34 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
 
     # Overlays, staggered so they land one after another.
     k = 0
+    new_area = False
     for code_kind, code, geom, label, pt in highlights:
         x, y = unit_pt(*pt)
         body = geo.main_body(geom) if code_kind == "country" else geom
-        plan.elements.append(Element("highlight", {"id": code, "name": label, "lx": x, "ly": y, "dim": step.dim, "tint": tint_of.get(code)},
-                                     appear + 3 * k, geom=geom, sub=sub, bounds=_bounds_of([("geom", body)])))
-        k += 1
-    if highlights:
+        if plan.add(Element("highlight", {"id": code, "name": label, "lx": x, "ly": y, "dim": step.dim, "tint": tint_of.get(code)},
+                            appear + 3 * k, geom=geom, sub=sub, bounds=_bounds_of([("geom", body)]), inner=FILE_INNER.get(code))):
+            new_area = True
+            k += 1
+    if new_area:
         plan.events.append((appear, "thump", SFX_GAIN["thump"]))
-    for i, p in enumerate(places):
+    i = 0
+    for p in places:
         start = appear + 4 + 6 * i
-        plan.elements.append(Element("place", p, start, sub=sub, bounds=(p["x"], p["y"], p["x"], p["y"])))
-        if p["marker"] not in ("sea", "label"):
-            plan.events.append((start, "pop", SFX_GAIN["pop"]))
+        if plan.add(Element("place", p, start, sub=sub, bounds=(p["x"], p["y"], p["x"], p["y"]))):
+            i += 1
+            if p["marker"] not in ("sea", "label"):
+                plan.events.append((start, "pop", SFX_GAIN["pop"]))
     for r, pts in routes:
         draw = round(r.seconds * FPS)
-        plan.elements.append(Element("route", {"pts": [round(v * Q) for xy in pts for v in xy], "mode": r.mode,
-                                               "tint": r.color, "label": r.label, "draw": draw}, appear, sub=sub,
-                                     bounds=_bounds_of([("line", pts)])))
-        plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"]))
+        if plan.add(Element("route", {"pts": [round(v * Q) for xy in pts for v in xy], "mode": r.mode,
+                                      "tint": r.color, "label": r.label, "draw": draw}, appear, sub=sub,
+                            bounds=_bounds_of([("line", pts)]))):
+            plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"]))
     for a, p0, p1 in arrows:
-        plan.elements.append(Element("arrow", {"from": p0, "to": p1, "tint": a.color, "label": a.label, "bend": a.bend,
-                                               "draw": round(0.9 * FPS)}, appear, sub=sub,
-                                     bounds=_bounds_of([("line", _arrow_hull(p0, p1, a.bend))])))
-        plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 2))
+        if plan.add(Element("arrow", {"from": p0, "to": p1, "tint": a.color, "label": a.label, "bend": a.bend,
+                                      "draw": round(0.9 * FPS)}, appear, sub=sub,
+                            bounds=_bounds_of([("line", _arrow_hull(p0, p1, a.bend))]))):
+            plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 2))
     if step.choropleth:
         plan.elements.append(Element("choropleth", {"spec": step.choropleth}, appear, sub=sub))
         plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
@@ -768,6 +790,9 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             g = prepare_geom(geo.country_geom(e.data["id"], lod) if geo.country_code(e.data["id"]) else e.geom,
                              _region(cams), w, True)
             item["rings"] = encode(g) if g is not None else []
+            if e.inner is not None:
+                gi = prepare_geom(e.inner, _region(cams), w, False)
+                item["inner"] = encode(gi) if gi is not None else []
         elif e.kind == "choropleth":
             item.update(_choropleth(e.data["spec"], cams))
         elif e.kind == "truesize":

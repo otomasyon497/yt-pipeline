@@ -141,15 +141,16 @@ PH_RED, PH_ALT = "file:panhandle.geojson@red", "file:panhandle.geojson@alt"
 SHRANK = "file:shrank.geojson@red"
 AMA2 = "file:amarillo2.geojson@red"
 XIT10, XIT10_ALT = "file:xit10.geojson@red", "file:xit10.geojson@alt"
-WV_ON = "file:wv_on_ph.geojson@red"
-DRI_ON = "file:dri_on_ph.geojson@red"
-RI_FIRE = "file:ri_on_fire.geojson@red"
+WV_ON = "file:wv_on_ph.geojson@neutral"
+DRI_ON = "file:dri_on_ph.geojson@neutral"
+RI_FIRE = "file:ri_on_fire.geojson@neutral"
 OLDHAM = "file:county_oldham.geojson@red"
 HARTLEY = "file:county_hartley.geojson@red"
 HUTCH = "file:county_hutchinson.geojson@red"
 HEMP = "file:county_hemphill.geojson@red"
 DALLAM_C = "file:county_dallam.geojson@red"
 GRAY = "file:county_gray.geojson@red"
+DEAF = "file:county_deaf_smith.geojson@red"
 TX_ALT = "Texas@alt"
 
 # ------------------------------------------------------------------ sources (research.md)
@@ -291,6 +292,7 @@ LONDON_MONEY = [{"from": [-0.13, 51.51], "to": [-102.4, 35.2], "color": "red", "
                 {"from": [-87.63, 41.88], "to": [-102.4, 35.2], "color": "blue", "bend": -0.15, "label": "Chicago owners"}]
 RAIL1887 = [{"from": [-100.20, 34.43], "via": [[-100.54, 34.72], [-100.89, 34.94], [-101.36, 35.11], [-101.83, 35.20], [-102.33, 35.68], [-102.52, 36.06]],
              "to": [-103.02, 36.38], "mode": "line", "label": "Fort Worth & Denver City, 1887-88 (approx.)", "color": "accent", "seconds": 3.0}]
+RAIL_SEEN = [{**RAIL1887[0], "seconds": 0.8}]  # the line again later: it is already known, no slow redraw
 SANBORN = [{"from": [-101.86, 35.21], "to": [-101.83, 35.20], "color": "red", "bend": 0.4, "label": "1889: a mile east"}]
 CREZ = [{"from": [-101.6, 35.3], "to": [-96.8, 32.8], "color": "red", "bend": 0.08, "label": "New lines from 2008"}]
 
@@ -311,7 +313,7 @@ chapter(
     P("P1",
       m(0, v(TXV, highlight=[PH_RED], arrows=CAP_LAND, places=[AUSTIN])),
       stat("three million acres", "3,000,000 ACRES", "Land Texas paid for its capitol", LRL),
-      m("bigger than Delaware and", v(PHV, highlight=[PH_ALT, DRI_ON]), text="Delaware and Rhode Island at the same scale")),
+      m("bigger than Delaware and", v(PHV, highlight=[PH_RED, DRI_ON]), text="Delaware and Rhode Island at the same scale")),
     P("P2",
       photo(0, PH_ROTUNDA, "The rotunda"),
       chart("nearly fifteen feet taller", "Height to the top of the statue", "ft", [["Texas Capitol", 302.64], ["US Capitol", 288]], TSPB, highlight=0)),
@@ -322,7 +324,7 @@ chapter(
       sat(0, -102.10, 35.45, 0.6, "Oldham County, the Texas Panhandle"),
       photo("And what did one", PH_CAP_DOME, "The dome")),
     P("P4b",
-      m(0, v(PHV, highlight=[PH_ALT, WV_ON]), text="West Virginia at the same scale"),
+      m(0, v(PHV, highlight=[PH_RED, WV_ON]), text="West Virginia at the same scale"),
       stat("Since 2010, nearly every", "24 OF 26", "Panhandle counties with fewer people in 2024 than in 2010", CENSUS)),
     P("P5",
       photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
@@ -410,7 +412,8 @@ chapter(
       m("their descendants still graze", v(PHV, places=[CAPROCKC, PALODURO])),
       photo("as the Texas State", PH_BISON1, "The Texas State Bison Herd, Caprock Canyons")),
     P("P22",
-      m(0, v(PHV, highlight=[PH_ALT])),
+      # 2026-12-07: a 12 s hold on one view; pull back to the whole state when the narration turns to it
+      m(0, v(PHV, highlight=[PH_ALT]), v(TXV, at="The state of Texas", places=[AUSTIN])),
       photo("You already know what", PH_CAP_DAY, "The Texas Capitol")),
 )
 
@@ -467,7 +470,9 @@ chapter(
     P("P32",
       photo(0, PH_DALHART_1910, "Dalhart, founded 1901"),
       stat("ran as a ranch", "1885 → 1901", "Ranching years before the first big land sales", PH_EN),
-      sat("and most of those", -102.60, 34.95, 0.4, "Deaf Smith County from orbit"),
+      # 2026-12-07: the close fields alone were hard to read (user): first the county on the map, then down to its fields
+      m("and most of those", v(near(-102.55, 34.95, 2.6), highlight=[DEAF]),
+        v(near(-102.60, 34.95, 0.4), at="in blocks of", date=SU, clear=True), text="Former XIT land, Deaf Smith County"),
       stat("The last piece was", "1963", "The last XIT parcel is sold", "Wikipedia; NPS")),
     P("P33",
       m(0, v(PHV, places=[PALODURO])),
@@ -495,21 +500,22 @@ chapter(
       photo(0, PH_BILLY, "Billy the Kid"),
       sat("with a herd of", -102.25, 35.50, 0.3, "Tascosa country")),
     P("P38",
-      m(0, v(PHV, places=[TASCOSA, CHANNING, AMARILLO], routes=RAIL1887)),
+      # closer view: at 7.8 degrees the line seemed to run through Tascosa under "passed Tascosa by"
+      m(0, v(near(-102.1, 35.45, 2.8), places=[TASCOSA, CHANNING, AMARILLO], routes=RAIL_SEEN)),
       m("At the same time", v(PHV, highlight=[XIT10_ALT], places=[TASCOSA]))),
     P("P39",
       sat(0, -102.27, 35.55, 0.25, "Tascosa and the Canadian River"),
       stat("about fifteen people were", "~15", "People left in Tascosa when the county seat moved, 1915", THC),
       sat("Today the site is", -102.25, 35.53, 0.08, "Cal Farley's Boys Ranch, on the Tascosa site")),
     P("P40",
-      m(0, v(PHV, places=[MOBEETIE], routes=RAIL1887)),
+      m(0, v(PHV, places=[MOBEETIE], routes=RAIL_SEEN)),
       sat("and the old town", -100.44, 35.53, 0.1, "Mobeetie")),
     P("P40b",
       m(0, v(PHV, highlight=["file:county_wheeler.geojson@alt"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
       stat("in 1879 it became", "1879", "Wheeler County, the first organized in the Panhandle; seat: Mobeetie", THC)),
     P("P41",
       photo(0, PH_AMA_1943, "Amarillo and the Santa Fe railroad, 1943"),
-      m("into the only real", v(PHV, places=[AMARILLO], routes=RAIL1887))),
+      m("into the only real", v(PHV, places=[AMARILLO], routes=RAIL_SEEN))),
     P("P41b",
       photo(0, PH_AMA_MAP36, "Amarillo, 1936"),
       sat("after heavy rains in", -101.84, 35.21, 0.08, "Downtown Amarillo", arrows=SANBORN)),
@@ -517,7 +523,7 @@ chapter(
       sat(0, -101.85, 35.19, 0.35, "Amarillo"),
       photo("more than half of", PH_AMA_SKY, "Amarillo")),
     P("P42",
-      m(0, v(PHV, highlight=[PH_ALT], routes=RAIL1887)),
+      m(0, v(PHV, highlight=[PH_ALT], routes=RAIL_SEEN)),
       photo("For a few years,", PH_DALHART_1920, "Dalhart, about 1920")),
 )
 
@@ -583,7 +589,7 @@ chapter(
     P("P55",
       sat(0, -102.45, 34.70, 0.4, "Fields near Hereford"),
       stat("has shrunk by about", "−40 %", "Irrigated land on the Texas High Plains, from its peak", "NOAA"),
-      stat("by about eight inches", "−0.66 FT", "Average water-level change, 2025", HPWD)),
+      stat("by about eight inches", "~8 INCHES", "Average water-level drop, 2025", HPWD)),
     P("P55b",
       stat(0, "51 FT", "Average saturated thickness left, 2025", HPWD),
       # was PH_PIVOT, a second close-up of the same nozzle; real pivots instead (clear 2025 summer view, checked on the PC)
@@ -620,14 +626,14 @@ chapter(
     P("P60b",
       sat(0, -100.38, 35.91, 0.12, "Canadian, March 2024", date=FIRE)),
     P("P61",
-      m(0, v(PHV, highlight=[RI_FIRE, HEMP.replace("@red", "@alt")], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),
+      m(0, v(PHV, date="2024-03-05", highlight=[RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),
     P("P61b",
       m(0, v(PHV, highlight=[PH_ALT])),
       photo("and the army took", PH_PD5, "Palo Duro Canyon"),
       photo("Texas then paid for", PH_CAP_DAY, "The Texas Capitol"),
-      m("The railroad let most", v(PHV, routes=RAIL1887, places=[TASCOSA, MOBEETIE])),
+      m("The railroad let most", v(PHV, routes=RAIL_SEEN, places=[MOBEETIE])),
       photo("the dust years sent", PH_LANGE3, "Near Dalhart, 1938"),
-      photo("and the wealth under", PH_WIND, "Carson County")),
+      photo("and the wealth under", PH_BORGER27, "Borger, 1927: the oil boom")),
     P("P62",
       m(0, v(PHV, highlight=[AMA2], places=[AMARILLO])),
       m("Twenty-four of its twenty-six", v(PHV, highlight=[SHRANK])),

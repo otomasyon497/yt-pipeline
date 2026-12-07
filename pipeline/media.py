@@ -36,7 +36,8 @@ def loudness(wav: Path) -> float:
 def mix_audio(narration_wav: Path, music: Path | None, total_sec: float, out_m4a: Path, sfx_wav: Path | None = None,
               target_lufs: float = -14.0, music_gain_db: float = -6.9) -> None:
     """Narration (+ optional music ducked under it, + optional sound effects), fade-out, then one constant gain
-    to about -14 LUFS with a -1 dBFS limiter. (Single-pass dynamic loudnorm pumped quiet passages up, so
+    to about -14 LUFS with a -1.5 dBFS limiter (true peak about -1 dBTP after AAC; it was -0.6 at -1 dBFS,
+    Texas 2026-12-07). (Single-pass dynamic loudnorm pumped quiet passages up, so
     effects on silent chapter cards ended up louder than the voice.)
 
     Input order: 0 = narration, 1 = sfx (if any), then music (looped). Effects are not ducked: they are
@@ -73,10 +74,10 @@ def mix_audio(narration_wav: Path, music: Path | None, total_sec: float, out_m4a
     run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(parts), "-map", "[out]",
          "-t", f"{total_sec:.3f}", "-ar", 48000, "-c:a", "pcm_s16le", raw])
     gain = target_lufs - loudness(raw)
-    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.891:level=false",
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.841:level=false",
          "-ar", 48000, "-c:a", "aac", "-b:a", "192k", out_m4a])
     raw.unlink()
-    print(f"  audio: {gain:+.1f} dB to {target_lufs} LUFS (linear gain + -1 dBFS limiter)")
+    print(f"  audio: {gain:+.1f} dB to {target_lufs} LUFS (linear gain + -1.5 dBFS limiter)")
 
 
 def mux(video: Path, audio: Path, out: Path) -> None:

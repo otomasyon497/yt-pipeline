@@ -40,7 +40,7 @@ PANHANDLE = ["Dallam", "Sherman", "Hansford", "Ochiltree", "Lipscomb", "Hartley"
              "Collingsworth", "Parmer", "Castro", "Swisher", "Briscoe", "Hall", "Childress"]
 GREW = {"Randall", "Dallam"}  # the only two counties with more people in 2024 than in 2010 (R2)
 XIT = ["Dallam", "Hartley", "Oldham", "Deaf Smith", "Parmer", "Castro", "Bailey", "Lamb", "Cochran", "Hockley"]
-SINGLE = ["Oldham", "Hartley", "Hutchinson", "Hemphill", "Gray", "Wheeler", "Dallam", "Randall", "Potter"]
+SINGLE = ["Oldham", "Hartley", "Hutchinson", "Hemphill", "Gray", "Wheeler", "Dallam", "Randall", "Potter", "Deaf Smith"]
 FIRE_CENTRE = (-100.55, 35.85)  # approximate middle of the Smokehouse Creek burn (NASA EO image, 2 Mar 2024)
 
 
@@ -48,10 +48,13 @@ def km2(g):
     return transform(alb, g).area / 1e6
 
 
-def write(name, label, g, credit, tol=0.003):
+def write(name, label, g, credit, tol=0.003, inner=None):
+    """inner: lines drawn thin inside the region on screen (county borders), stored as a line feature."""
     g = shapely.make_valid(g.simplify(tol))
-    (HERE / name).write_text(json.dumps({"type": "FeatureCollection", "features": [
-        {"type": "Feature", "properties": {"name": label, "credit": credit}, "geometry": mapping(g)}]}), encoding="utf-8")
+    feats = [{"type": "Feature", "properties": {"name": label, "credit": credit}, "geometry": mapping(g)}]
+    if inner is not None:
+        feats.append({"type": "Feature", "properties": {"role": "inner"}, "geometry": mapping(inner.simplify(tol))})
+    (HERE / name).write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
     print(f"{name:22s} {km2(g):9,.0f} km2 = {km2(g)/SQMI:8,.0f} sq mi  {(HERE / name).stat().st_size/1e3:6.0f} kB")
     return g
 
@@ -69,12 +72,19 @@ for sr in r.shapeRecords():
 missing = [c for c in PANHANDLE + XIT if c not in tx]
 assert not missing, missing
 
-ph = write("panhandle.geojson", "Texas Panhandle (26 counties)", unary_union([tx[c] for c in PANHANDLE]), CEN)
+def county_lines(names):
+    """Borders between the given counties (their shared edges), without the region's outer edge."""
+    region = unary_union([tx[c] for c in names])
+    return unary_union([tx[c].boundary for c in names]).difference(region.boundary.buffer(0.004))
+
+
+ph = write("panhandle.geojson", "Texas Panhandle (26 counties)", unary_union([tx[c] for c in PANHANDLE]), CEN,
+           inner=county_lines(PANHANDLE))
 for c in SINGLE:
     write(f"county_{c.lower().replace(' ', '_')}.geojson", f"{c} County", tx[c], CEN)
 write("amarillo2.geojson", "Potter and Randall counties", unary_union([tx["Potter"], tx["Randall"]]), CEN)
 write("shrank.geojson", "Fewer people than in 2010 (24 of 26)", unary_union([tx[c] for c in PANHANDLE if c not in GREW]), CEN)
-write("xit10.geojson", "Counties the XIT spread across", unary_union([tx[c] for c in XIT]), CEN)
+write("xit10.geojson", "XIT Ranch counties (the ranch covered parts of all ten)", unary_union([tx[c] for c in XIT]), CEN, inner=county_lines(XIT))
 
 
 def moved(g, to_lon, to_lat):

@@ -1,34 +1,45 @@
-import React from 'react';
+import React, {createContext} from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {clamp01, colors, display, easeOut} from '../theme';
+import {body, clamp01, colors, display, easeOut} from '../theme';
 
-// Chapter title over the chapter's first picture (instead of a full-screen chapter card, which stopped the video for
-// a second and a half): centred above the captions (the top holds on-screen labels and date tags), an accent line
-// draws under it, then it fades. YouTube's chapters come from the
-// description's timestamps.
-export const ChapterTag: React.FC<{text: string; hold?: number}> = ({text, hold = 84}) => {
+// Chapter opener over the chapter's first picture (2026-12-07 look): bottom left above the captions, clear of map
+// labels in the middle. A kicker ("CHAPTER 2") and the title slide in behind an accent bar that grows, on a dark
+// gradient; then it slides out. YouTube's chapters come from the description's timestamps.
+// Frames (shot-relative) while a chapter opener is up: the map's scale bar, in the same corner, steps aside.
+export const ChapterWindow = createContext<[number, number] | null>(null);
+
+export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = ({text, n, hold = 84}) => {
 	const frame = useCurrentFrame();
-	const inP = easeOut(frame / 12);
+	const inP = easeOut(frame / 14);
 	const out = clamp01((frame - hold) / 12);
 	const opacity = inP * (1 - out);
 	if (opacity <= 0) return null;
+	const bar = easeOut((frame - 2) / 12);
 	return (
-		<AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 150}}>
-			<div style={{opacity, transform: `translateY(${(1 - inP) * 18}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-				<div
-					style={{
-						fontFamily: display,
-						fontSize: 58,
-						letterSpacing: 3,
-						color: colors.text,
-						padding: '6px 26px 2px',
-						backgroundColor: 'rgba(8,10,18,0.62)',
-						textShadow: '0 2px 10px rgba(0,0,0,0.5)',
-					}}
-				>
-					{text}
+		<AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'flex-start'}}>
+			<div
+				style={{
+					position: 'absolute',
+					left: 0,
+					bottom: 120,
+					width: 1100,
+					height: 230,
+					opacity: opacity * 0.9,
+					background: 'linear-gradient(90deg, rgba(5,9,18,0.82) 0%, rgba(5,9,18,0.55) 45%, rgba(5,9,18,0) 100%)',
+				}}
+			/>
+			<div style={{position: 'absolute', left: 96, bottom: 170, display: 'flex', alignItems: 'stretch', opacity}}>
+				<div style={{width: 8, backgroundColor: colors.accent, transformOrigin: 'bottom', transform: `scaleY(${bar})`}} />
+				<div style={{paddingLeft: 26, transform: `translateX(${(1 - inP) * -40 + out * -30}px)`}}>
+					{n ? (
+						<div style={{fontFamily: body, fontWeight: 700, fontSize: 26, letterSpacing: 7, color: colors.accent, marginBottom: 4}}>
+							{`CHAPTER ${n}`}
+						</div>
+					) : null}
+					<div style={{fontFamily: display, fontSize: 76, lineHeight: 0.95, letterSpacing: 2, color: colors.text, textShadow: '0 3px 14px rgba(0,0,0,0.55)', maxWidth: 1000}}>
+						{text}
+					</div>
 				</div>
-				<div style={{height: 5, width: 120, marginTop: 8, backgroundColor: colors.accent, transform: `scaleX(${easeOut((frame - 6) / 14)})`}} />
 			</div>
 		</AbsoluteFill>
 	);

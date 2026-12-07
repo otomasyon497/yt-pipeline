@@ -1215,3 +1215,18 @@ comment. Audio of the long render was never checked. No further work planned unl
   frame_audit ran: 35 sheets in Videos/yt-pipeline/texas-panhandle/audit; flags = stat<->map 'flash' (dark cards),
   soft = stat cards, wide maps, Granite Mountain 1890 photo (c04p06s01), smoke photo (c08p01s02). NEXT: look at all 35
   sheets, then --approve (+ --accept-flags), mix check, upscale_4k, logo-corner mocks. User told the mp4 path at 03:05.
+
+## 2026-12-07 ~05:00 TR - Texas rejected by the user (maps), new map look + re-render
+- User watched to 9:29: flat red/cyan squares (0:14, 5:12, 5:32, 7:35, 8:25), overlapping labels/shapes (0:34), same map
+  reloading with markings redrawn (1:04-1:16, 3:02), unclear close view (8:40 Deaf Smith fields), "Source:" lines on
+  cards (9:15), maps "only zoom". Wants a visibly upgraded new-era look; re-render from scratch. Memory map-look-feedback.
+- Engine (all episodes): MapBlock region look = spotlight outside + light hatch + inner glow + drawn outline + inner
+  lines (geojson line features, e.g. county borders); tint 'neutral' = comparison (dashed white, label outside on a
+  leader line); region labels: inside if they fit, else outside on a leader, two lines "NAME" + (sub); slimmer arrows;
+  scale bar (miles) bottom left; ChapterTag = "CHAPTER n" + title bottom left; faint graticule on stat/chart cards;
+  no source lines on cards/legends. timeline.group_units merges a map shot into the previous map unit when the views
+  are close (even with cut); maps.Plan.add continues identical overlays instead of redrawing them. Limiter -1.5 dBFS.
+- Texas: comparisons on PH_RED with WV/DRI/RI @neutral; county lines in panhandle.geojson / xit10.geojson; XIT label
+  "XIT Ranch counties (the ranch covered parts of all ten)"; 8:40 -> Deaf Smith County map then zoom to its fields;
+  P22 pull-back to all Texas. Local test episode episodes/zz-maptest (chapters 1-3; delete, never commit).
+- NEXT: local stills check -> fix -> commit -> full render -> fetch -Delete -> frame_audit (all sheets) -> tell user.

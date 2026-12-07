@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Sequence, useCurrentFrame} from 'remotion';
 import {Captions} from './components/Captions';
-import {ChapterTag} from './components/ChapterTag';
+import {ChapterTag, ChapterWindow} from './components/ChapterTag';
 import {Locator} from './components/Locator';
 import {OnScreenText} from './components/OnScreenText';
 import {QuestionCard} from './components/QuestionCard';
@@ -59,7 +59,9 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string}> = ({sho
 	const tin = Math.max(1, shot.transitionIn);
 	const p = index === 0 ? 1 : Math.min(frame / tin, 1);
 	const scale = shot.visual === 'chapter_card' && index > 0 ? 1.14 - 0.14 * easeOut(p) : 1;
+	const ch = shot.texts.find((t) => t.kind === 'chapter');
 	return (
+		<ChapterWindow.Provider value={ch ? [ch.from, ch.from + (ch.hold ?? 84) + 12] : null}>
 		<AbsoluteFill style={{opacity: p, transform: scale !== 1 ? `scale(${scale})` : undefined, backgroundColor: colors.bg}}>
 			{FOOTAGE.has(shot.visual) && LOOKS[look] ? (
 				<AbsoluteFill style={{filter: LOOKS[look]}}>
@@ -81,7 +83,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string}> = ({sho
 				if (t.kind === 'chapter') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">
-							<ChapterTag text={t.text} hold={t.hold ?? 84} />
+							<ChapterTag text={t.text} n={t.n} hold={t.hold ?? 84} />
 						</Sequence>
 					);
 				}
@@ -94,6 +96,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string}> = ({sho
 				) : null;
 			})}
 		</AbsoluteFill>
+		</ChapterWindow.Provider>
 	);
 };
 

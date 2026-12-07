@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useId, useMemo, useState} from 'react';
 import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {body, bodyItalic} from '../theme';
 import {easeInOut, makeCamera, type View} from './camera';
@@ -16,12 +16,14 @@ import {
 	ringPaths,
 	sphereMover,
 	toScreen,
+	unmerc,
 	wrapOffsets,
 	xfOf,
 	type Ring,
 	type Xf,
 } from './geometry';
 import {Globe} from './Globe';
+import {ChapterWindow} from '../components/ChapterTag';
 import {ICONS} from './icons';
 import {placeLabels, textWidth, type LabelReq, type Placement} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
@@ -33,6 +35,7 @@ const smooth = (a: number, b: number, t: number) => {
 	return u * u * (3 - 2 * u);
 };
 const FADE = 8;
+const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
 // An image narrower than the frame is a patch, whatever is under it: a close view's image must not sit on a wider view.
@@ -187,7 +190,7 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 	elements.forEach((el, i) => {
 		const id = `${el.kind}${i}`;
 		if (el.kind === 'highlight') {
-			out.push({id, el, text: el.name, size: 32, spacing: 5, upper: true, italic: false, x: el.lx, y: el.ly, r: 0, priority: 0});
+			out.push({id, el, text: el.name, size: 29, spacing: 5, upper: true, italic: false, x: el.lx, y: el.ly, r: 0, priority: 0});
 		} else if (el.kind === 'place' && el.label && el.marker === 'label') {
 			// text-only callout (e.g. a ship name above it): uppercase, centred, placed first
 			out.push({id, el, text: el.label, size: 34, spacing: 6, upper: true, italic: false, x: el.x, y: el.y, r: 0, priority: 0});
@@ -206,6 +209,79 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 		}
 	});
 	return out.map((l) => ({...l, size: l.size * S, spacing: l.spacing * S, r: l.r * S}));
+};
+
+// ------------------------------------------------------------------ region labels (2026-12-07 look)
+
+const isComparison = (el: HighlightEl) => el.tint === 'neutral';
+const isSubject = (el: HighlightEl) => !!el.tint && el.tint !== 'neutral';
+// "Texas Panhandle (26 counties)" -> a main line in spaced capitals and a smaller line under it.
+const splitName = (name: string): [string, string | null] => {
+	const m = name.match(/^(.*?)\s*\((.*)\)\s*$/);
+	return m ? [m[1], m[2]] : [name, null];
+};
+const SUB = 0.6; // sub line size, share of the main line
+const labelSize = (l: LabelEl, el: HighlightEl) => {
+	const [main, sub] = splitName(el.name);
+	const w = Math.max(textWidth(main, l.size, l.spacing, true), sub ? textWidth(sub, l.size * SUB, 0.5 * S, false) : 0);
+	return {main, sub, w, h: sub ? l.size * (1 + SUB + 0.25) : l.size};
+};
+// Where a region's name goes, in unit coordinates (so it moves with the camera): inside the shape when it fits with room
+// around it, otherwise outside on a leader line from the shape's edge (narrow strips, comparison shapes, small regions).
+type HlLayout = {mode: 'in' | 'out'; side: 1 | -1; ax: number; ay: number; cx: number; cy: number; w: number; h: number};
+const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [number, number, number, number], forceSide: 1 | -1 | 0 = 0): HlLayout => {
+	const {w, h} = labelSize(l, el);
+	let bx0 = Infinity;
+	let by0 = Infinity;
+	let bx1 = -Infinity;
+	let by1 = -Infinity;
+	for (const r of rings) {
+		const [x0, y0] = toScreen(xf, r.x0, r.y0);
+		const [x1, y1] = toScreen(xf, r.x1, r.y1);
+		if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+		bx0 = Math.min(bx0, x0);
+		by0 = Math.min(by0, y0);
+		bx1 = Math.max(bx1, x1);
+		by1 = Math.max(by1, y1);
+	}
+	const unit = (sx: number, sy: number): [number, number] => [(sx - xf.ox) / xf.k, (sy - xf.oy) / xf.k];
+	const [px, py] = toScreen(xf, l.x, l.y);
+	if (!Number.isFinite(bx0)) {
+		const [ux, uy] = unit(px, py);
+		return {mode: 'in', side: 1, ax: ux, ay: uy, cx: ux, cy: uy, w, h};
+	}
+	const bw = Math.min(bx1, W) - Math.max(bx0, 0);
+	const bh = Math.min(by1, H) - Math.max(by0, 0);
+	if (!forceSide && !isComparison(el) && bw >= w + 110 * S && bh >= h + 90 * S) {
+		const [ux, uy] = unit(Math.min(Math.max(px, bx0 + w / 2 + 40 * S), bx1 - w / 2 - 40 * S), py);
+		return {mode: 'in', side: 1, ax: ux, ay: uy, cx: ux, cy: uy, w, h};
+	}
+	const gap = 96 * S;
+	const roomR = box[2] - (bx1 + gap + w);
+	const roomL = bx0 - gap - w - box[0];
+	const side: 1 | -1 = forceSide || (roomR >= 0 || roomR >= roomL ? 1 : -1);
+	// Anchor: the shape's outermost point on that side within the middle band of its height (a real edge, not the box).
+	const cy = (Math.max(by0, box[1]) + Math.min(by1, box[3])) / 2;
+	const band = Math.max(12 * S, 0.22 * (by1 - by0));
+	let ax = side > 0 ? -Infinity : Infinity;
+	let ay = cy;
+	for (const r of rings) {
+		for (let i = 0; i < r.pts.length; i += 2) {
+			const [x, y] = toScreen(xf, r.pts[i], r.pts[i + 1]);
+			if (Math.abs(y - cy) > band || x < 0 || x > W) continue;
+			if ((side > 0 && x > ax) || (side < 0 && x < ax)) {
+				ax = x;
+				ay = y;
+			}
+		}
+	}
+	if (!Number.isFinite(ax)) ax = side > 0 ? bx1 : bx0;
+	ax = Math.min(Math.max(ax, 8 * S), W - 8 * S);
+	const ly = Math.min(Math.max(ay - 38 * S, box[1] + h), box[3] - h);
+	const lx = side > 0 ? Math.min(ax + gap + w / 2, box[2] - w / 2) : Math.max(ax - gap - w / 2, box[0] + w / 2);
+	const [uax, uay] = unit(ax, ay);
+	const [ucx, ucy] = unit(lx, ly);
+	return {mode: 'out', side, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
 };
 
 // ------------------------------------------------------------------ the map
@@ -232,7 +308,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 	const decoded = useMemo(
 		() =>
 			data.elements.map((el) => {
-				if (el.kind === 'highlight') return {rings: decodeAll(el.rings, q)};
+				if (el.kind === 'highlight') return {rings: decodeAll(el.rings, q), inner: decodeAll(el.inner, q)};
 				if (el.kind === 'choropleth') return {items: el.items.map((it) => ({t: it.t, rings: decodeAll(it.rings, q)}))};
 				if (el.kind === 'route') {
 					const r = decode(el.pts, q);
@@ -258,19 +334,30 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		};
 		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in)])).sort((a, b) => a - b);
 		let prev = new Map<string, Placement>();
+		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
 		return frames.map((f) => {
 			const cam = camera.at(arrivalOf(f));
 			const xf = xfOf(cam);
+			const hl = new Map<string, HlLayout>();
 			const reqs: LabelReq[] = labelEls
 				.filter((l) => l.el.in <= f && l.el.out > f + 4)
 				.map((l) => {
+					if (l.el.kind === 'highlight') {
+						const i = data.elements.indexOf(l.el);
+						// A subject sharing the view with a comparison shape: both names outside, on opposite sides.
+						const withCmp = !isComparison(l.el) && labelEls.some((o) => o.el.kind === 'highlight' && isComparison(o.el) && o.el.in <= f && o.el.out > f + 4);
+						const lay = hlLayout(l, l.el, (decoded[i] as {rings: Ring[]}).rings, xf, box, withCmp ? -1 : isComparison(l.el) ? 1 : 0);
+						hl.set(l.id, lay);
+						const [sx, sy] = toScreen(xf, lay.cx, lay.cy);
+						return {id: l.id, x: sx, y: sy, w: lay.w, h: lay.h, r: 0, priority: 0};
+					}
 					const [sx, sy] = toScreen(xf, l.x, l.y);
 					return {id: l.id, x: sx, y: sy, w: textWidth(l.text, l.size, l.spacing, l.upper), h: l.size, r: l.r, priority: l.priority};
 				});
-			prev = placeLabels(reqs, data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40], prev);
-			return {f, placements: prev};
+			prev = placeLabels(reqs, box, prev);
+			return {f, placements: prev, hl};
 		});
-	}, [camera, labelEls, data]);
+	}, [camera, labelEls, data, decoded]);
 
 	const cam: View = camera.at(frame);
 	const xf = xfOf(cam);
@@ -316,6 +403,15 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		const blend = clamp01((frame - (epochs[epochIdx]?.f ?? 0)) / 6);
 		return {p: cur ?? prev, vis: before + (now - before) * blend};
 	};
+	const hlOf = (id: string): HlLayout | undefined => {
+		for (let k = epochIdx; k >= 0; k--) {
+			const lay = epochs[k]?.hl.get(id);
+			if (lay) return lay;
+		}
+		return undefined;
+	};
+	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+	const chapterWin = React.useContext(ChapterWindow);
 
 	// Chained before/after wipes (one ends as the next begins, e.g. 2021 -> 2022, then 2022 -> 2023) cut straight from one
 	// to the next: fading them would let the present-day imagery underneath show through for a few frames.
@@ -332,7 +428,8 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 	const highlights = data.elements
 		.map((el, i) => ({el, i}))
 		.filter((x): x is {el: HighlightEl; i: number} => x.el.kind === 'highlight' && visible[x.i] > 0);
-	const dimLevel = Math.max(0, ...highlights.filter((h) => h.el.dim).map((h) => visible[h.i]));
+	// Spotlight: the land around a subject region dims, so the region reads without a heavy fill (2026-12-07 look).
+	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) ? SPOT : 0)));
 
 	const rasters = useMemo(
 		() =>
@@ -416,27 +513,72 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					) : null,
 				)}
 				{dimLevel > 0 ? (
-					<path
-						d={`M0 0H${W}V${H}H0Z` + highlights.filter((h) => h.el.dim).map((h) => pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true)).join('')}
-						fill={style.dim}
-						fillRule="evenodd"
-						opacity={dimLevel}
-					/>
+					<>
+						<defs>
+							<mask id={`${uid}spot`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+								<rect x={0} y={0} width={W} height={H} fill="#ffffff" />
+								{highlights
+									.filter((h) => h.el.dim || h.el.tint)
+									.map((h) => (
+										<path key={h.i} d={pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true)} fill="#000000" />
+									))}
+							</mask>
+						</defs>
+						<rect x={0} y={0} width={W} height={H} fill={style.dim} opacity={dimLevel} mask={`url(#${uid}spot)`} />
+					</>
 				) : null}
 				{highlights.map(({el, i}) => {
-					// A country that fills the whole frame (close-ups) gets a lighter wash so the imagery shows.
+					// A region that fills the whole frame (close-ups) gets a lighter wash so the imagery shows.
 					const big = clamp01(((el.bb[2] - el.bb[0]) * xf.k) / W / 0.8 - 0.9 / 0.8);
+					const dec = decoded[i] as {rings: Ring[]; inner: Ring[]};
+					const d = pathOf(dec.rings, xf, offsets, true);
+					if (!d) return null;
+					if (!el.tint) {
+						return (
+							<path
+								key={`hf${i}`}
+								d={d}
+								fill={style.tints.accent}
+								fillOpacity={style.highlightFill * (1 - 0.75 * big) * visible[i] * (0.8 + 0.2 * Math.sin((frame - el.in) / 9))}
+							/>
+						);
+					}
+					const color = isComparison(el) ? '#ffffff' : style.tints[el.tint];
+					const age = frame - el.in;
+					const fill = smooth(8, 26, age) * visible[i] * (1 - 0.6 * big);
+					const inner = dec.inner.length ? pathOf(dec.inner, xf, offsets, false) : '';
+					const step = 13 * S;
 					return (
-						<path
-							key={`hf${i}`}
-							d={pathOf((decoded[i] as {rings: Ring[]}).rings, xf, offsets, true)}
-							fill={el.tint ? style.tints[el.tint] : style.tints.accent}
-							stroke={el.tint ? '#ffffff' : 'none'}
-							strokeWidth={el.tint ? 2.5 : 0}
-							strokeOpacity={0.9 * visible[i]}
-							// A tinted region is painted solid (0.78) and does not pulse: it must read as "this place" at a glance.
-							fillOpacity={el.tint ? 0.78 * (1 - 0.6 * big) * visible[i] : style.highlightFill * (1 - 0.75 * big) * visible[i] * (0.8 + 0.2 * Math.sin((frame - el.in) / 9))}
-						/>
+						<g key={`hf${i}`}>
+							<defs>
+								<clipPath id={`${uid}clip${i}`}>
+									<path d={d} />
+								</clipPath>
+								<pattern
+									id={`${uid}hatch${i}`}
+									patternUnits="userSpaceOnUse"
+									width={step}
+									height={step}
+									patternTransform={`translate(${(xf.ox % step).toFixed(2)} ${(xf.oy % step).toFixed(2)}) rotate(45)`}
+								>
+									<line x1={0} y1={0} x2={0} y2={step} stroke={color} strokeWidth={1.7 * S} />
+								</pattern>
+							</defs>
+							{isComparison(el) ? (
+								<path d={d} fill="#ffffff" fillOpacity={0.1 * fill} />
+							) : (
+								<>
+									<path d={d} fill={color} fillOpacity={0.13 * fill} />
+									<path d={d} fill={`url(#${uid}hatch${i})`} opacity={0.3 * fill} />
+								</>
+							)}
+							<g clipPath={`url(#${uid}clip${i})`}>
+								{/* Inner glow along the edge (the outer half of the strokes is clipped away). */}
+								<path d={d} fill="none" stroke={color} strokeOpacity={0.16 * fill} strokeWidth={26 * S} strokeLinejoin="round" />
+								<path d={d} fill="none" stroke={color} strokeOpacity={0.26 * fill} strokeWidth={10 * S} strokeLinejoin="round" />
+								{inner ? <path d={inner} fill="none" stroke="#ffffff" strokeOpacity={0.5 * fill} strokeWidth={1.3 * S} strokeLinejoin="round" /> : null}
+							</g>
+						</g>
 					);
 				})}
 				{style.vector ? <path d={pathOf(lod.coastR, xf, offsets, false)} fill="none" stroke={style.coast} strokeWidth={style.coastWidth} strokeLinejoin="round" /> : null}
@@ -448,9 +590,31 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					strokeWidth={style.borderWidth}
 					strokeLinejoin="round"
 				/>
-				{highlights.map(({el, i}) => (
-					<Outline key={`ho${i}`} rings={(decoded[i] as {rings: Ring[]}).rings} xf={xf} offsets={offsets} color={style.tints.accent} age={frame - el.in} fade={visible[i]} />
-				))}
+				{highlights.map(({el, i}) =>
+					isComparison(el) ? (
+						<path
+							key={`ho${i}`}
+							d={pathOf((decoded[i] as {rings: Ring[]}).rings, xf, offsets, true)}
+							fill="none"
+							stroke="#ffffff"
+							strokeWidth={3 * S}
+							strokeDasharray={`${14 * S} ${9 * S}`}
+							strokeLinejoin="round"
+							opacity={smooth(0, 14, frame - el.in) * visible[i]}
+						/>
+					) : (
+						<Outline
+							key={`ho${i}`}
+							rings={(decoded[i] as {rings: Ring[]}).rings}
+							xf={xf}
+							offsets={offsets}
+							color={el.tint ? style.tints[el.tint] : style.tints.accent}
+							age={frame - el.in}
+							fade={visible[i]}
+							halo={el.tint ? style.labelHalo : undefined}
+						/>
+					),
+				)}
 				{data.elements.map((el, i) =>
 					el.kind === 'truesize' && visible[i] > 0 ? (
 						<TrueSize key={i} el={el} mover={(decoded[i] as {mover: ReturnType<typeof sphereMover>}).mover} xf={xf} style={style} frame={frame} fade={visible[i]} />
@@ -480,6 +644,56 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					if (l.el.kind === 'arrow' && frame - l.el.in < 6) return null;
 					const {p, vis} = placement(l.id);
 					if (!p || vis <= 0) return null;
+					if (l.el.kind === 'highlight') {
+						const el = l.el as HighlightEl;
+						const lay = hlOf(l.id);
+						if (!lay) return null;
+						const age = frame - el.in;
+						const show = smooth(14, 26, age) * fade * vis;
+						if (show <= 0) return null;
+						const {main, sub} = labelSize(l, el);
+						const [cx0, cy0] = toScreen(xf, lay.cx, lay.cy);
+						const cx = cx0 + p.dx;
+						const cy = cy0 + p.dy - lay.h * 0.35; // the label's vertical middle (first candidate: dy = 0.35 h)
+						const mainBase = cy - lay.h / 2 + l.size * 0.8;
+						const subBase = mainBase + l.size * (SUB + 0.32);
+						const out = lay.mode === 'out';
+						const anchor = !out ? 'middle' : lay.side > 0 ? 'start' : 'end';
+						const tx = !out ? cx : lay.side > 0 ? cx - lay.w / 2 : cx + lay.w / 2;
+						const color = isComparison(el) ? '#ffffff' : style.tints[el.tint ?? 'accent'];
+						let leader: React.ReactNode = null;
+						if (out) {
+							const [ax, ay] = toScreen(xf, lay.ax, lay.ay);
+							const ex = tx - lay.side * 14 * S;
+							const kx = ax + lay.side * Math.min(Math.abs(cy - ay), Math.abs(ex - ax) * 0.6);
+							const len = Math.hypot(kx - ax, cy - ay) + Math.abs(ex - kx);
+							const lp = smooth(8, 22, age);
+							const ld = `M${ax.toFixed(1)} ${ay.toFixed(1)}L${kx.toFixed(1)} ${cy.toFixed(1)}L${ex.toFixed(1)} ${cy.toFixed(1)}`;
+							leader = (
+								<g opacity={fade * vis}>
+									<path d={ld} fill="none" stroke={style.labelHalo} strokeOpacity={0.55} strokeWidth={5 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${len} ${len}`} strokeDashoffset={len * (1 - lp)} />
+									<path d={ld} fill="none" stroke="#ffffff" strokeWidth={2 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={`${len} ${len}`} strokeDashoffset={len * (1 - lp)} />
+									<circle cx={ax} cy={ay} r={6 * S} fill={color} stroke="#ffffff" strokeWidth={2 * S} opacity={smooth(6, 12, age)} />
+								</g>
+							);
+						}
+						return (
+							<g key={l.id}>
+								{leader}
+								<g opacity={show}>
+									<text x={tx} y={mainBase} textAnchor={anchor} fontFamily={body} fontWeight={700} fontSize={l.size} letterSpacing={l.spacing} fill={style.label} stroke={style.labelHalo} strokeOpacity={0.75} strokeWidth={6 * S} strokeLinejoin="round" paintOrder="stroke">
+										{main.toUpperCase()}
+									</text>
+									{sub ? (
+										<text x={tx} y={subBase} textAnchor={anchor} fontFamily={body} fontWeight={700} fontSize={l.size * SUB} letterSpacing={0.6 * S} fill="#e8edf4" stroke={style.labelHalo} strokeOpacity={0.8} strokeWidth={5 * S} strokeLinejoin="round" paintOrder="stroke">
+											{sub}
+										</text>
+									) : null}
+									{!out ? <rect x={cx - 26 * S} y={(sub ? subBase : mainBase) + 11 * S} width={52 * S} height={3 * S} fill={color} /> : null}
+								</g>
+							</g>
+						);
+					}
 					const [sx, sy] = toScreen(xf, l.x, l.y);
 					const color = l.el.kind === 'place' && (l.el as PlaceEl).marker === 'sea' ? style.seaLabel : style.label;
 					if (l.el.kind === 'context') {
@@ -514,7 +728,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 							textAnchor={p.anchor}
 							fontFamily={l.italic ? bodyItalic : body}
 							fontStyle={l.italic ? 'italic' : 'normal'}
-							fontWeight={l.el.kind === 'highlight' ? 700 : l.italic ? 500 : 700}
+							fontWeight={l.italic ? 500 : 700}
 							fontSize={l.size}
 							letterSpacing={l.spacing}
 							fill={color}
@@ -529,6 +743,11 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					);
 				})}
 			</svg>
+			{H < W && span > 0.1 && span < 34 ? (
+				<svg width={W} height={H} style={{position: 'absolute'}}>
+					<ScaleBar cam={cam} style={style} opacity={0.9 * clamp01((frame - 10) / 12) * (1 - clamp01((span - 26) / 8)) * (1 - globeFade) * (chapterWin ? 1 - smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 1)} />
+				</svg>
+			) : null}
 			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i]} bottom={data.safeBottom} /> : null))}
 			<AbsoluteFill
 				style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,${style.vignette}) 100%)`, pointerEvents: 'none'}}
@@ -540,13 +759,47 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 
 // ------------------------------------------------------------------ overlay pieces
 
+// Scale bar bottom left (2026-12-07 look): a round distance in miles at the view's centre latitude.
+const NICE_MI = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
+const ScaleBar: React.FC<{cam: View; style: MapStyle; opacity: number}> = ({cam, style, opacity}) => {
+	if (opacity <= 0) return null;
+	const lat = unmerc(cam.x, cam.y)[1];
+	const miPerPx = (40075.017 * Math.cos((lat * Math.PI) / 180) * cam.w) / W / 1.609344;
+	let mi = NICE_MI[0];
+	for (const v of NICE_MI) if (v / miPerPx <= 220 * S) mi = v;
+	const len = mi / miPerPx;
+	if (len < 70 * S) return null;
+	const x = 76 * S;
+	const y = H - 132 * S;
+	const h = 7 * S;
+	const txt = {fontFamily: body, fontWeight: 700, fontSize: 21 * S, fill: '#ffffff', stroke: style.labelHalo, strokeWidth: 5 * S, paintOrder: 'stroke' as const, strokeLinejoin: 'round' as const};
+	return (
+		<g opacity={opacity}>
+			<rect x={x - 2} y={y - 2} width={len + 4} height={h + 4} fill={style.labelHalo} opacity={0.65} />
+			{[0, 1, 2, 3].map((k) => (
+				<rect key={k} x={x + (len * k) / 4} y={y} width={len / 4} height={h} fill={k % 2 ? 'rgba(255,255,255,0.12)' : '#ffffff'} />
+			))}
+			<rect x={x} y={y} width={len} height={h} fill="none" stroke="#ffffff" strokeWidth={1.5} />
+			<text x={x} y={y - 11 * S} textAnchor="middle" {...txt}>
+				0
+			</text>
+			<text x={x + len} y={y - 11 * S} textAnchor="middle" {...txt}>
+				{`${mi} mi`}
+			</text>
+		</g>
+	);
+};
+
 // Country outline that draws itself in, then breathes slightly.
-const Outline: React.FC<{rings: Ring[]; xf: Xf; offsets: number[]; color: string; age: number; fade: number}> = ({rings, xf, offsets, color, age, fade}) => {
+const Outline: React.FC<{rings: Ring[]; xf: Xf; offsets: number[]; color: string; age: number; fade: number; halo?: string}> = ({rings, xf, offsets, color, age, fade, halo}) => {
 	const p = easeInOut(clamp01(age / 22));
 	return (
 		<g opacity={fade}>
 			{ringPaths(rings, xf, offsets).map((r, k) => (
 				<g key={k}>
+					{halo ? (
+						<path d={r.d} fill="none" stroke={halo} strokeOpacity={0.55} strokeWidth={7 * S} strokeLinejoin="round" strokeDasharray={`${r.len} ${r.len}`} strokeDashoffset={r.len * (1 - p)} />
+					) : null}
 					<path d={r.d} fill="none" stroke={color} strokeOpacity={0.28} strokeWidth={9 * S} strokeLinejoin="round" strokeDasharray={`${r.len} ${r.len}`} strokeDashoffset={r.len * (1 - p)} />
 					<path d={r.d} fill="none" stroke={color} strokeWidth={3 * S} strokeLinejoin="round" strokeDasharray={`${r.len} ${r.len}`} strokeDashoffset={r.len * (1 - p)} />
 				</g>
@@ -635,7 +888,7 @@ const Arrow: React.FC<{el: ArrowEl; xf: Xf; style: MapStyle; frame: number; fade
 		(1 - t) * (1 - t) * ax + 2 * (1 - t) * t * cx + t * t * bx,
 		(1 - t) * (1 - t) * ay + 2 * (1 - t) * t * cy + t * t * by,
 	];
-	const head = Math.min(34 * S, len * 0.3);
+	const head = Math.min(28 * S, len * 0.3);
 	const tEnd = Math.max(0.001, p * (1 - head / len / 1.2));
 	let d = '';
 	for (let k = 0; k <= 32; k++) {
@@ -655,9 +908,12 @@ const Arrow: React.FC<{el: ArrowEl; xf: Xf; style: MapStyle; frame: number; fade
 		.join(' ');
 	return (
 		<g opacity={fade}>
-			<path d={d} fill="none" stroke={style.labelHalo} strokeWidth={19 * S} strokeLinecap="round" />
-			<path d={d} fill="none" stroke={color} strokeWidth={13 * S} strokeLinecap="round" />
-			<polygon points={tri} fill={color} stroke={style.labelHalo} strokeWidth={3} strokeLinejoin="round" />
+			{/* 2026-12-07 look: a slimmer line with a soft glow instead of a thick bar. */}
+			<path d={d} fill="none" stroke={color} strokeOpacity={0.16} strokeWidth={26 * S} strokeLinecap="round" />
+			<path d={d} fill="none" stroke={style.labelHalo} strokeOpacity={0.7} strokeWidth={11 * S} strokeLinecap="round" />
+			<path d={d} fill="none" stroke={color} strokeWidth={6 * S} strokeLinecap="round" />
+			<path d={d} fill="none" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={1.6 * S} strokeLinecap="round" />
+			<polygon points={tri} fill={color} stroke={style.labelHalo} strokeOpacity={0.7} strokeWidth={3} strokeLinejoin="round" />
 		</g>
 	);
 };
@@ -748,7 +1004,6 @@ const Legend: React.FC<{el: ChoroplethEl; style: MapStyle; fade: number; bottom:
 					{el.unit}
 				</span>
 			</div>
-			{el.source ? <div style={{fontWeight: 500, fontSize: 18, opacity: 0.75, marginTop: 6}}>Source: {el.source}</div> : null}
 		</div>
 	);
 };

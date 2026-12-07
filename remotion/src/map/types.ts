@@ -7,7 +7,20 @@ export type CamKey = {start: number; frames: number; x: number; y: number; w: nu
 type Base = {in: number; out: number};
 
 // bb: the country's main body (no far overseas territories), unit Mercator floats
-export type HighlightEl = Base & {kind: 'highlight'; id: string; name: string; tint?: Tint | null; lx: number; ly: number; dim: boolean; bb: [number, number, number, number]; rings: number[][]};
+// tint 'neutral' = a comparison shape (dashed white outline, label outside); other tints = the subject (spotlight,
+// hatched fill, drawn outline). inner: lines inside the region (e.g. county borders), drawn thin.
+export type HighlightEl = Base & {
+	kind: 'highlight';
+	id: string;
+	name: string;
+	tint?: Tint | null;
+	lx: number;
+	ly: number;
+	dim: boolean;
+	bb: [number, number, number, number];
+	rings: number[][];
+	inner?: number[][];
+};
 export type PlaceEl = Base & {
 	kind: 'place';
 	label: string;

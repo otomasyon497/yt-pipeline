@@ -106,8 +106,8 @@
            "span": 7.8
           },
           "highlight": [
-           "file:panhandle.geojson@alt",
-           "file:dri_on_ph.geojson@red"
+           "file:panhandle.geojson@red",
+           "file:dri_on_ph.geojson@neutral"
           ]
          }
         ],
@@ -232,8 +232,8 @@
            "span": 12.266
           },
           "highlight": [
-           "file:panhandle.geojson@alt",
-           "file:wv_on_ph.geojson@red"
+           "file:panhandle.geojson@red",
+           "file:wv_on_ph.geojson@neutral"
           ]
          }
         ],
@@ -1455,6 +1455,23 @@
           "highlight": [
            "file:panhandle.geojson@alt"
           ]
+         },
+         {
+          "view": {
+           "lon": -98.875,
+           "lat": 31.69,
+           "span": 15.66
+          },
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -97.74,
+            "lat": 30.27,
+            "kind": "capital",
+            "label": "Austin"
+           }
+          ],
+          "at": "The state of Texas"
          }
         ],
         "cut": true
@@ -1764,9 +1781,9 @@
         "steps": [
          {
           "view": {
-           "lon": -98.875,
-           "lat": 31.69,
-           "span": 15.66
+           "lon": -100.325,
+           "lat": 31.11,
+           "span": 16.82
           },
           "places": [
            {
@@ -2186,25 +2203,28 @@
         "steps": [
          {
           "view": {
+           "lon": -102.55,
+           "lat": 34.95,
+           "span": 2.6
+          },
+          "highlight": [
+           "file:county_deaf_smith.geojson@red"
+          ]
+         },
+         {
+          "view": {
            "lon": -102.6,
            "lat": 34.95,
            "span": 0.4
           },
-          "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 36,
-          "view": {
-           "lon": -102.6,
-           "lat": 34.95,
-           "span": 0.248
-          },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "clear": true,
+          "at": "in blocks of"
          }
         ],
         "cut": true
        },
-       "on_screen_text": "Deaf Smith County from orbit"
+       "on_screen_text": "Former XIT land, Deaf Smith County"
       },
       {
        "type": "stat",
@@ -2525,9 +2545,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 8.998
+           "lon": -101.61,
+           "lat": 35.279,
+           "span": 6.921
           },
           "places": [
            {
@@ -2591,7 +2611,7 @@
             "mode": "line",
             "label": "Fort Worth & Denver City, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 3.0
+            "seconds": 0.8
            }
           ]
          }
@@ -2606,7 +2626,7 @@
         "steps": [
          {
           "view": {
-           "lon": -101.051,
+           "lon": -101.754,
            "lat": 34.748,
            "span": 10.984
           },
@@ -2698,9 +2718,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
+           "lon": -100.974,
            "lat": 35.27,
-           "span": 8.355
+           "span": 9.641
           },
           "places": [
            {
@@ -2750,7 +2770,7 @@
             "mode": "line",
             "label": "Fort Worth & Denver City, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 3.0
+            "seconds": 0.8
            }
           ]
          }
@@ -2788,9 +2808,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 10.284
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.355
           },
           "highlight": [
            "file:county_wheeler.geojson@alt"
@@ -2837,8 +2857,8 @@
          {
           "view": {
            "lon": -101.52,
-           "lat": 34.88,
-           "span": 10.605
+           "lat": 35.66,
+           "span": 10.284
           },
           "places": [
            {
@@ -2888,7 +2908,7 @@
             "mode": "line",
             "label": "Fort Worth & Denver City, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 3.0
+            "seconds": 0.8
            }
           ]
          }
@@ -2981,9 +3001,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 8.937
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.605
           },
           "highlight": [
            "file:panhandle.geojson@alt"
@@ -3027,7 +3047,7 @@
             "mode": "line",
             "label": "Fort Worth & Denver City, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 3.0
+            "seconds": 0.8
            }
           ]
          }
@@ -3165,9 +3185,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 9.599
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 8.937
           },
           "places": [
            {
@@ -3215,9 +3235,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 10.261
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.599
           },
           "places": [
            {
@@ -3232,9 +3252,9 @@
          {
           "at": 9,
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 8.722
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 8.159
           }
          }
         ],
@@ -3259,9 +3279,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 9.268
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.261
           },
           "places": [
            {
@@ -3366,9 +3386,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 9.93
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.268
           },
           "highlight": [
            "file:county_dallam.geojson@red"
@@ -3441,9 +3461,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
+           "lon": -100.974,
            "lat": 35.27,
-           "span": 8.606
+           "span": 9.93
           },
           "places": [
            {
@@ -3473,9 +3493,9 @@
          {
           "at": 11,
           "view": {
-           "lon": -102.066,
+           "lon": -100.974,
            "lat": 35.27,
-           "span": 7.315
+           "span": 8.441
           }
          }
         ],
@@ -3500,9 +3520,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 10.592
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.606
           },
           "places": [
            {
@@ -3723,8 +3743,8 @@
        "type": "stat",
        "at": "by about eight inches",
        "stat": {
-        "value": "−0.66 FT",
-        "label": "Average water-level change, 2025",
+        "value": "~8 INCHES",
+        "label": "Average water-level drop, 2025",
         "source": "High Plains Underground Water Conservation District"
        }
       }
@@ -3837,8 +3857,8 @@
          {
           "view": {
            "lon": -101.52,
-           "lat": 34.88,
-           "span": 10.923
+           "lat": 35.66,
+           "span": 10.592
           },
           "places": [
            {
@@ -3927,9 +3947,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.245,
-           "lat": 32.581,
-           "span": 24.25
+           "lon": -99.306,
+           "lat": 32.356,
+           "span": 25.606
           },
           "highlight": [
            "file:panhandle.geojson@alt"
@@ -3984,9 +4004,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 9.205
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 10.923
           },
           "places": [
            {
@@ -4024,9 +4044,9 @@
          {
           "at": 21,
           "view": {
-           "lon": -101.13,
-           "lat": 35.426,
-           "span": 7.824
+           "lon": -101.52,
+           "lat": 34.88,
+           "span": 9.285
           }
          }
         ],
@@ -4051,9 +4071,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.91,
-           "lat": 35.114,
-           "span": 9.887
+           "lon": -101.13,
+           "lat": 35.426,
+           "span": 9.205
           },
           "highlight": [
            "file:county_hutchinson.geojson@red"
@@ -4134,13 +4154,13 @@
         "steps": [
          {
           "view": {
-           "lon": -101.286,
-           "lat": 34.958,
-           "span": 10.569
+           "lon": -101.91,
+           "lat": 35.114,
+           "span": 9.887
           },
+          "date": "2024-03-05",
           "highlight": [
-           "file:ri_on_fire.geojson@red",
-           "file:county_hemphill.geojson@alt"
+           "file:ri_on_fire.geojson@neutral"
           ],
           "places": [
            {
@@ -4177,9 +4197,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 9.546
+           "lon": -101.286,
+           "lat": 34.958,
+           "span": 10.569
           },
           "highlight": [
            "file:panhandle.geojson@alt"
@@ -4208,9 +4228,9 @@
         "steps": [
          {
           "view": {
-           "lon": -100.974,
-           "lat": 35.27,
-           "span": 10.228
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 9.546
           },
           "routes": [
            {
@@ -4251,17 +4271,10 @@
             "mode": "line",
             "label": "Fort Worth & Denver City, 1887-88 (approx.)",
             "color": "accent",
-            "seconds": 3.0
+            "seconds": 0.8
            }
           ],
           "places": [
-           {
-            "name": "Tascosa",
-            "lon": -102.25,
-            "lat": 35.53,
-            "kind": "site",
-            "label": "Tascosa"
-           },
            {
             "name": "Mobeetie",
             "lon": -100.44,
@@ -4284,8 +4297,8 @@
       {
        "type": "photo",
        "at": "and the wealth under",
-       "photo": "File:Part of a large wind farm in rural Carson County in the Texas panhandle LCCN2014633726.tif",
-       "on_screen_text": "Carson County"
+       "photo": "File:Borger, Texas. March 8, 1927, one year old (6938050356).jpg",
+       "on_screen_text": "Borger, 1927: the oil boom"
       }
      ]
     },
@@ -4299,9 +4312,9 @@
         "steps": [
          {
           "view": {
-           "lon": -102.066,
+           "lon": -100.974,
            "lat": 35.27,
-           "span": 8.864
+           "span": 10.228
           },
           "highlight": [
            "file:amarillo2.geojson@red"
@@ -4327,9 +4340,9 @@
         "steps": [
          {
           "view": {
-           "lon": -101.52,
-           "lat": 35.66,
-           "span": 10.91
+           "lon": -102.066,
+           "lat": 35.27,
+           "span": 8.864
           },
           "highlight": [
            "file:shrank.geojson@red"

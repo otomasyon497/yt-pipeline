@@ -157,6 +157,29 @@ def wipe_problems(lay: dict, clear_sec: float) -> list[str]:
     return out
 
 
+def _last_view(unit: dict):
+    for s in reversed(unit["subs"]):
+        for st in reversed(s["src"].map.steps):
+            if st.view is not None:
+                return st.view
+    return None
+
+
+def _close_views(a, b) -> bool:
+    """Two hand-picked views near enough for the camera to glide between them (no flight through coarse imagery)."""
+    if a is None or b is None:
+        return False
+    r = a.span / b.span
+    return 0.55 <= r <= 1.8 and ((a.lon - b.lon) ** 2 + (a.lat - b.lat) ** 2) ** 0.5 <= 0.45 * max(a.span, b.span)
+
+
+def _continues(unit: dict, s: dict) -> bool:
+    """A map shot right after a map unit of about the same view joins it even when it asks for a cut: a new block
+    there reloaded the same map and drew its markings in again (user, 2026-12-07)."""
+    st = s["src"].map.steps
+    return bool(st) and st[0].compare is None and _close_views(_last_view(unit), st[0].view)
+
+
 def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = None) -> list[dict]:
     """Consecutive map shots -> one map block (a new block starts on `globe`). Adds transitions and draw lengths.
 
@@ -164,7 +187,8 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
     """
     units: list[dict] = []
     for s in shots:
-        if s["kind"] == "map" and units and units[-1]["kind"] == "map" and not s["src"].map.globe and not s["src"].map.cut:
+        if (s["kind"] == "map" and units and units[-1]["kind"] == "map" and not s["src"].map.globe
+                and (not s["src"].map.cut or _continues(units[-1], s))):
             units[-1]["subs"].append(s)
             continue
         units.append({"id": ("m" + s["id"]) if s["kind"] == "map" else s["id"], "kind": s["kind"], "subs": [s],
@@ -218,7 +242,7 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
             if u["startFrame"] <= first_f < u["startFrame"] + u["frames"]:
                 off = first_f - u["startFrame"]
                 texts.append({"text": ch["title"], "from": off + (u["transitionIn"] if off == 0 else 0), "countUp": None,
-                              "kind": "chapter", "hold": CHAPTER_TAG_FRAMES})
+                              "kind": "chapter", "hold": CHAPTER_TAG_FRAMES, "n": ci})
         texts.sort(key=lambda x: x["from"])
         shots.append({
             "id": u["id"],

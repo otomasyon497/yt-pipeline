@@ -1,3 +1,4 @@
+import {Graticule} from '../components/Graticule';
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, display, easeOut} from '../theme';
@@ -32,13 +33,6 @@ const num = (v: number, dec = 0, keep = false) => {
 	return (d ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 };
 const fmt = (v: number, unit: string, dec = 0, keep = false) => `${num(v, dec, keep)}${unit}`;
-
-const Source: React.FC<{text?: string | null; p: number}> = ({text, p}) =>
-	text ? (
-		<text x={150} y={250} fontFamily={body} fontWeight={500} fontSize={28} fill={colors.muted} opacity={p}>
-			{`Source: ${text}`}
-		</text>
-	) : null;
 
 const Bars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	const refV = chart.ref ? chart.ref[0] : 0;
@@ -173,11 +167,11 @@ export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
 	return (
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 20%, rgba(245,166,35,0.07), transparent 60%)'}} />
+			<Graticule />
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
 				<Title text={chart.title} p={easeOut((frame - 4) / 18)} />
 				<rect x={150} y={190} width={220 * easeOut((frame - 8) / 24)} height={6} fill={colors.accent} />
 				{chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
-				<Source text={chart.source} p={clamp01((frame - 30) / 16)} />
 			</svg>
 		</AbsoluteFill>
 	);

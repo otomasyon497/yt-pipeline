@@ -834,16 +834,21 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					strokeWidth={style.borderWidth}
 					strokeLinejoin="round"
 				/>
+				{/* State lines: a dark halo under a bright dashed line, so they read on any imagery (2026-12-07: the user saw
+				    the state names but not their borders; the old 42 % thin white dash vanished on satellite land). */}
 				{lod.statesR.length && span < 30 ? (
-					<path
-						d={pathOf(lod.statesR, xf, offsets, false)}
-						fill="none"
-						stroke="#ffffff"
-						strokeOpacity={0.42 * clamp01((30 - span) / 8)}
-						strokeWidth={1.5 * S}
-						strokeDasharray={`${7 * S} ${5 * S}`}
-						strokeLinejoin="round"
-					/>
+					<g opacity={clamp01((30 - span) / 8)}>
+						<path d={pathOf(lod.statesR, xf, offsets, false)} fill="none" stroke="#000000" strokeOpacity={0.5} strokeWidth={4.5 * S} strokeLinejoin="round" />
+						<path
+							d={pathOf(lod.statesR, xf, offsets, false)}
+							fill="none"
+							stroke="#ffffff"
+							strokeOpacity={0.88}
+							strokeWidth={2.2 * S}
+							strokeDasharray={`${12 * S} ${6 * S}`}
+							strokeLinejoin="round"
+						/>
+					</g>
 				) : null}
 				{highlights.map(({el, i}) =>
 					isComparison(el) ? (

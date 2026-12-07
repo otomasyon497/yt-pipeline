@@ -1230,3 +1230,4 @@ comment. Audio of the long render was never checked. No further work planned unl
   "XIT Ranch counties (the ranch covered parts of all ten)"; 8:40 -> Deaf Smith County map then zoom to its fields;
   P22 pull-back to all Texas. Local test episode episodes/zz-maptest (chapters 1-3; delete, never commit).
 - NEXT: local stills check -> fix -> commit -> full render -> fetch -Delete -> frame_audit (all sheets) -> tell user.
+- 2026-12-07 ~05:40 TR: commit 26886fe pushed; full render run 47747941845 started. NEXT: fetch_episode.ps1 texas-panhandle -Delete, frame_audit, look at ALL sheets (new look: labels, spotlight, merges), mix check, tell the user.

@@ -1232,3 +1232,4 @@ comment. Audio of the long render was never checked. No further work planned unl
 - NEXT: local stills check -> fix -> commit -> full render -> fetch -Delete -> frame_audit (all sheets) -> tell user.
 - 2026-12-07 ~05:40 TR: commit 26886fe pushed; full render run 47747941845 started. NEXT: fetch_episode.ps1 texas-panhandle -Delete, frame_audit, look at ALL sheets (new look: labels, spotlight, merges), mix check, tell the user.
 - 2026-12-07 ~07:00 TR: render 2 (47747941845) audited by 2 subagents (reports in scratchpad audit2_*.md); fixes commit 9cff77a; render 3 started. NEXT: fetch -Delete, frame_audit, check sheets (spot-check the fixed times: 0:16, 1:10, 2:31, 5:13, 6:27, 7:25, 9:51, 12:19, 16:18, chapter openers), tell the user.
+- 2026-12-07: render 3 = run 47754043514 fetched (-Delete), frame_audit run. NEXT: spot-check fixed times + sheets (subagent), tell the user.

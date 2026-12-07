@@ -617,10 +617,22 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "one of the largest",
-       "photo": "File:Llano Estacado 1900.jpg",
-       "on_screen_text": "The Llano Estacado, about 1900"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.25,
+           "lat": 34.55,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Caprock edge of the Llano Estacado"
       },
       {
        "type": "map",
@@ -1723,13 +1735,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Granite Mountain in 1890.jpg",
-       "on_screen_text": "Granite Mountain, near Marble Falls, 1890",
-       "photo_crop": [
-        0.07,
-        0.02,
-        0.98,
-        0.98
-       ]
+       "on_screen_text": "Granite Mountain, near Marble Falls, 1890"
       },
       {
        "type": "map",

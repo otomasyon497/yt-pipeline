@@ -351,7 +351,7 @@ chapter(
       sat("and that the guide", -102.30, 34.75, 0.2, "The plains west of Hereford")),
     P("P10",
       m(0, v(PHW, places=[LLANO_L])),
-      photo("one of the largest", PH_LLANO1900, "The Llano Estacado, about 1900"),
+      sat("one of the largest", -101.25, 34.55, 0.35, "The Caprock edge of the Llano Estacado"),  # Llano 1900 photo too soft; sunset photo was a repeat
       m("tens of thousands of", v(PHW, places=[LLANO_L, AMARILLO]))),
     P("P11",
       sat(0, -101.06, 34.43, 0.35, "The Caprock near Quitaque"),
@@ -436,7 +436,7 @@ chapter(
     P("P26",
       m(0, v(HILL, places=[AUSTIN, GRANITEMTN]))),
     P("P26b",
-      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890", crop=(0.07, 0.02, 0.98, 0.98)),  # scan border off
+      photo(0, PH_GRANITE1, "Granite Mountain, near Marble Falls, 1890"),  # cropping its scan border made it too small (render 3)
       m("build a railroad to", v(HILL, places=[AUSTIN, GRANITEMTN], routes=GRANITE_RAIL)),
       photo("The line reached the", PH_GRANITE2, "The granite quarry"),
       m("Prisoners at the state", v(TXV, places=[RUSK, AUSTIN]))),

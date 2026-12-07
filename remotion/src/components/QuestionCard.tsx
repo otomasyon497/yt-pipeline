@@ -3,8 +3,15 @@ import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from 'remoti
 import {body, clamp01, colors, easeOut} from '../theme';
 
 // Engagement question asked by the narrator: a comment card that slides in on the right
-// (in a Short: drops in at the top centre, clear of YouTube's buttons on the right).
-export const QuestionCard: React.FC<{text: string; hold: number}> = ({text, hold}) => {
+// (in a Short: drops in at the top centre, clear of YouTube's buttons on the right). `top`: below the locator inset
+// when one shares the corner (CornerTag's stacking rule).
+export const QUESTION_TOP = 96;
+// Room the card takes (for the map's labels under it): 640 px wide at most, two to three lines of 44 px text.
+export const questionBox = (text: string, top: number, W: number): [number, number, number, number] => {
+	const lines = Math.max(1, Math.ceil((text.length * 44 * 0.52) / (640 - 60)));
+	return [W - 96 - 640, top - 10, W - 60, top + 22 + 40 + lines * 52 + 26 + 10];
+};
+export const QuestionCard: React.FC<{text: string; hold: number; top?: number}> = ({text, hold, top = QUESTION_TOP}) => {
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
 	const vertical = height > width;
@@ -17,7 +24,7 @@ export const QuestionCard: React.FC<{text: string; hold: number}> = ({text, hold
 			style={
 				vertical
 					? {justifyContent: 'flex-start', alignItems: 'center', padding: '170px 60px 0'}
-					: {justifyContent: 'flex-start', alignItems: 'flex-end', padding: '96px 96px'}
+					: {justifyContent: 'flex-start', alignItems: 'flex-end', padding: `${top}px 96px 96px`}
 			}
 		>
 			<div

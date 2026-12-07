@@ -1,4 +1,5 @@
-"""Checks an episode on the PC before anything is rendered: length, wipes, picture holds and photo quality.
+"""Checks an episode on the PC before anything is rendered: length, wipes, picture holds, photo quality and the
+spread of the documentary devices (pipeline/devices.py: caps and spacing of from_map, now, year, sfx).
 
     python tools/episode_check.py neom-the-line          # a script.json
     python tools/episode_check.py --words 1650           # an outline's word budget -> estimated minutes
@@ -17,6 +18,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 
 from config import FPS, LONG_MAX_SEC, LONG_MIN_SEC, WIPE_CLEAR_SEC, WORDS_PER_SEC  # noqa: E402
 from schema import load_script, words_of  # noqa: E402
+import devices  # noqa: E402
 import timeline as tl  # noqa: E402
 
 SEC_PER_WORD = 0.425  # speaking time per word at the episode pace (pauses come from timeline.layout)
@@ -27,6 +29,10 @@ REPEAT_GAP = 60.0  # seconds before the same photo or map view may come back
 PHOTO_MAX_USES = 2  # times one photo may appear in an episode (3 until 2026-11-14: the user found repeats boring)
 VIEW_MAX_USES = 2  # times one map view may appear in an episode (4 until 2026-11-14)
 STAT_MIN_SEC = 2.5  # a stat card shorter than this is a flash: the label never becomes readable
+STAT_LONG_SEC = 9.0  # a stat card held longer than this is a note: a still number card that long drags (Texas 5b)
+# A photo shot shorter than this flashes past: its on-screen title waits for the transition and TEXT_DELAY and then
+# needs ~0.9 s to be read, so it never appeared (Texas render 5b: rotunda 2.0 s, feedlot 1.6 s, wind farm 2.0 s).
+PHOTO_MIN_SEC = 3.0
 
 
 def fake_timings(script):
@@ -114,6 +120,12 @@ def repeats(lay: dict) -> list[str]:
         prev_last = keys[-1] if keys else None
         if s["src"].type == "stat" and end - s["start"] < STAT_MIN_SEC:
             out.append(f"{s['id']}: stat card on screen {end - s['start']:.1f}s (min {STAT_MIN_SEC}s to read it)")
+        if s["src"].type == "stat" and end - s["start"] > STAT_LONG_SEC:
+            out.append(f"NOTE {s['id']}: stat card held {end - s['start']:.1f}s (over {STAT_LONG_SEC:.0f}s: cut to a "
+                       f"picture of what the number is about)")
+        if s["src"].type == "photo" and end - s["start"] < PHOTO_MIN_SEC:
+            out.append(f"{s['id']}: photo on screen {end - s['start']:.1f}s (min {PHOTO_MIN_SEC}s: shorter, it flashes "
+                       f"past and its title never appears; move the next shot's anchor later or drop the photo)")
     return out
 
 
@@ -219,6 +231,7 @@ def main():
     for n in notes:
         print("  note (review, not an error): " + n)
     problems += compares(script)
+    problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += photos(script)
     for pr in problems:

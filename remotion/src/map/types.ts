@@ -55,7 +55,8 @@ export type TrueSizeEl = Base & {kind: 'truesize'; from: [number, number]; to: [
 // Sentinel-2 before/after: `after` wipes in over `before` (frames relative to `in`).
 export type CompareEl = Base & {kind: 'compare'; before: Raster; after: Raster; labelBefore: string; labelAfter: string; hold: number; wipe: number};
 // Quiet orientation labels (neighbouring countries, big cities) placed after every story label.
-export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'};
+// small: a state name on a country-wide view (maps.STATE_SPAN_WIDE), drawn smaller.
+export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'; small?: boolean};
 export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | TrueSizeEl | CompareEl | ContextEl;
 
 export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'night' | 'relief'; px: number};

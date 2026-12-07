@@ -7,6 +7,7 @@ import re
 
 from config import (CARD_SEC, CARD_TRANSITION_FRAMES, CHAPTER_PAUSE, CUT_LEAD, END_PAD, FPS, HEIGHT, LEAD_IN,
                     MIN_SHOT, PARA_PAUSE, SHORT, TRANSITION_FRAMES, TTS_SAMPLE_RATE, UI_SCALE, WIDTH)
+import devices
 
 # Deterministic Ken Burns variations: (zoom_from, zoom_to, pan_x_from, pan_x_to, pan_y_from, pan_y_to) in % of frame.
 _KB = [
@@ -89,7 +90,8 @@ def layout(script, durations: list[list[float]], words: list[list[list[dict]]]) 
             t += LEAD_IN
         for pi, para in enumerate(ch.paragraphs):
             start, ws = t, words[ci][pi]
-            paras.append({"start": start, "chapter": ci})
+            # t0: when the paragraph's first word lands on screen (a year stamp of the paragraph starts there)
+            paras.append({"start": start, "chapter": ci, "year": para.year, "t0": start + ws[0]["s"] - CUT_LEAD})
             p_index = len(paras) - 1
             all_words += [{"text": w["t"], "s": start + w["s"], "e": start + w["e"], "p": p_index} for w in ws]
             step_idx = para.step_indices()
@@ -196,6 +198,9 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
     for i, u in enumerate(units):
         u["frames"] = (units[i + 1]["startFrame"] if i + 1 < len(units) else total_frames) - u["startFrame"]
         u["transitionIn"] = 0 if i == 0 else CARD_TRANSITION_FRAMES if u["kind"] == "chapter_card" else TRANSITION_FRAMES
+        # A photo born from the map grows out of the map shot before it (devices.BORN_FRAMES; the map stays drawn).
+        if i and u["kind"] == "photo" and u["subs"][0]["src"].from_map is not None and units[i - 1]["kind"] == "map":
+            u["transitionIn"], u["born"] = devices.BORN_FRAMES, True
     long_holds = 0
     for i, u in enumerate(units):
         u["drawFrames"] = u["frames"] + (units[i + 1]["transitionIn"] if i + 1 < len(units) else 0)
@@ -214,9 +219,13 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
 
 def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict | None = None,
                 locs: dict | None = None, card_bg: dict | None = None, docs: dict | None = None,
-                photo_depth: dict | None = None) -> dict:
-    """JSON props for the Remotion `Episode` composition."""
+                photo_depth: dict | None = None, extra: dict | None = None) -> dict:
+    """JSON props for the Remotion `Episode` composition. `extra`: unit id -> the devices' media from run.py
+    ("born": the map card, "now": {"src", "year"} of today's satellite view)."""
     shots = []
+    stamps, notes = devices.place_stamps(lay)
+    for n in notes:
+        print(f"  note: {n}")
     for i, u in enumerate(lay["units"]):
         first = u["subs"][0]
         src, kb = first["src"], _KB[i % len(_KB)]
@@ -243,7 +252,12 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
                 off = first_f - u["startFrame"]
                 texts.append({"text": ch["title"], "from": off + (u["transitionIn"] if off == 0 else 0), "countUp": None,
                               "kind": "chapter", "hold": CHAPTER_TAG_FRAMES, "n": ci})
+        texts += stamps.get(u["id"], [])
         texts.sort(key=lambda x: x["from"])
+        ex = dict((extra or {}).get(u["id"], {}))
+        if "now" in ex:  # then and now: the wipe's timing and the THEN tag (the shot's year unless now.then says)
+            ex["now"] = {**ex["now"], "at": round(devices.now_start(first) * FPS), "wipe": round(devices.NOW_WIPE * FPS),
+                         "then": src.now.then or (str(src.year) if src.year else None), "label": src.now.label}
         shots.append({
             "id": u["id"],
             "visual": u["kind"],
@@ -270,6 +284,7 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
             "depth": (photo_depth or {}).get(u["id"]),
             "where": (locs or {}).get(u["id"]),
             "cardBg": (card_bg or {}).get(u["id"]),
+            **ex,
         })
     words = []
     for w in lay["words"]:

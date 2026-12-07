@@ -6,6 +6,10 @@ sound, chosen by the user 2026-12-07 from tools/sting_lab.py: candidate 1 "orbit
 branded "Ink & Orbit" line at the end of the hook, see timeline.card_sfx).
 build_track() places them on one track that media.mix_audio() lays under the narration.
 
+Documentary-device sounds (user, 2026-12-07; placed by devices.plan_sfx, never on every cut): air (a soft whoosh on
+large map moves), paper (an archive print laid down), wind (dust storms, weather; opt-in per shot). They are set by
+loudness against the narration (DEVICE_DB), well under the voice, not by peak like the others.
+
 bank="earshot" (script.sfx_bank, 2026-11-19) takes the same kinds from earshot's bank of designed effects instead
 (github.com/Leonxlnx/earshot, MIT, sounds made in code: no samples, no Content ID), in stereo, cycling through a few
 members per kind so repeated flights do not sound identical. "ticks" stay procedural (a counter roll).
@@ -21,7 +25,10 @@ SR = 48000
 # Peak level of each kind relative to SFX_LEVEL_DB (dB).
 BASE_DB = {"whoosh": -1.0, "whoosh_long": 0.0, "swoosh": -4.0, "pop": -5.0, "thump": -2.0, "hit": 0.0, "ticks": -7.0,
            "sting": 3.0}  # sting: peak ~12 dB under the voice's peaks, as the user heard it in sting_1.mp3
-MIN_GAP = {"sting": 60.0, "pop": 0.12, "whoosh": 0.5, "swoosh": 0.4, "thump": 0.3, "hit": 1.0, "whoosh_long": 1.0, "ticks": 0.5}
+MIN_GAP = {"sting": 60.0, "pop": 0.12, "whoosh": 0.5, "swoosh": 0.4, "thump": 0.3, "hit": 1.0, "whoosh_long": 1.0, "ticks": 0.5,
+           "air": 5.0, "paper": 3.0, "wind": 10.0}
+# Device sounds: loudness of the sound's body (RMS of its louder half) in dB relative to the narration's LUFS.
+DEVICE_DB = {"air": -28.0, "paper": -30.0, "wind": -31.0}
 
 
 def _band_noise(n: int, centers: np.ndarray, width_oct: float, seed: int) -> np.ndarray:
@@ -142,10 +149,66 @@ def _sting() -> np.ndarray:
 STING_LEAD = 0.5  # seconds from the start of the sting to its first bell: the bell lands on "Ink"
 
 
+def _bandpass(x: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    """Soft band-pass (4th-order-like shoulders) in the frequency domain."""
+    spec = np.fft.rfft(x)
+    fr = np.maximum(np.fft.rfftfreq(len(x), 1 / SR), 1.0)
+    spec *= 1 / (1 + (lo / fr) ** 4) / (1 + (fr / hi) ** 4)
+    return np.fft.irfft(spec, len(x))
+
+
+def _paper(seed: int = 21) -> np.ndarray:
+    """An archive print laid down (0.8 s): a soft slide of airy noise with a few small crinkles."""
+    n = int(0.8 * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    slide = _norm(_band_noise(n, _sweep(n, [(0, 1600), (0.45, 3000), (1, 2200)]), 1.1, seed))
+    slide *= np.minimum(1.0, t / 0.07) * np.exp(-np.maximum(0.0, t - 0.1) / 0.2)
+    crinkle = np.zeros(n)
+    tt = 0.03
+    while tt < 0.55:
+        i, m = int(tt * SR), int(rng.uniform(0.002, 0.006) * SR)
+        burst = rng.standard_normal(m) * np.exp(-np.arange(m) / (0.0012 * SR))
+        crinkle[i:i + m] += burst[: n - i] * rng.uniform(0.25, 1.0) * np.exp(-tt / 0.22)
+        tt += rng.exponential(0.03)
+    return _norm(slide + 0.45 * _norm(_bandpass(crinkle, 1800, 7000)))
+
+
+def _wind(seconds: float = 6.5, seed: int = 31) -> np.ndarray:
+    """Wind over open ground: low moving noise in slow gusts with a faint airy whistle, long fades."""
+    n = int(seconds * SR)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    g = sum(a * np.sin(2 * np.pi * f * t + rng.uniform(0, 2 * np.pi)) for a, f in ((1.0, 0.13), (0.6, 0.29), (0.3, 0.61)))
+    g = 0.6 + 0.4 * g / np.max(np.abs(g))
+    centers = 300.0 * np.exp(0.9 * (g - 0.6))
+    low = _norm(_band_noise(n, centers, 1.4, seed))
+    whistle = _norm(_band_noise(n, centers * 3.4, 0.3, seed + 1))
+    x = low * g + 0.1 * whistle * g ** 2
+    return _norm(x * np.minimum(1.0, t / 1.5) * np.minimum(1.0, (seconds - t) / 2.4))
+
+
+@lru_cache(maxsize=None)
+def _body_db(kind: str) -> float:
+    """Loudness of a sound's body: RMS (dBFS) of its louder half, in 10-ms frames."""
+    x = sound(kind)
+    x = x.mean(axis=1) if x.ndim == 2 else x
+    m = int(0.01 * SR)
+    frames = (x[: len(x) // m * m].reshape(-1, m) ** 2).mean(axis=1)
+    top = np.sort(frames)[len(frames) // 2:]
+    return float(10 * np.log10(top.mean() + 1e-12))
+
+
 @lru_cache(maxsize=None)
 def sound(kind: str) -> np.ndarray:
     if kind == "sting":
         return _sting()
+    if kind == "air":  # the devices' soft whoosh: lower, slower and smoother than the flight whoosh
+        return _whoosh(1.3, 0.5, 200, 1000, 360, seed=41, width=1.2)
+    if kind == "paper":
+        return _paper()
+    if kind == "wind":
+        return _wind()
     if kind == "whoosh":
         return _whoosh(0.85, 0.55, 260, 1900, 650, seed=1)
     if kind == "whoosh_long":
@@ -201,8 +264,12 @@ def build_track(events: list[tuple[float, str, float]], total_sec: float, out_wa
         if t < 0 or t >= total_sec or t - last.get(kind, -1e9) < MIN_GAP.get(kind, 0.2):
             continue
         last[kind] = t
-        db = SFX_LEVEL_DB + BASE_DB[kind] + gain + shift
-        if stereo and kind in EARSHOT:
+        db = SFX_LEVEL_DB + BASE_DB.get(kind, 0.0) + gain + shift
+        if kind in DEVICE_DB:  # by loudness against the measured narration
+            s = sound(kind) * 10 ** ((voice_lufs + DEVICE_DB[kind] + gain - _body_db(kind)) / 20)
+            if stereo:
+                s = np.stack([s, s], axis=1)
+        elif stereo and kind in EARSHOT:
             ids, offset = EARSHOT[kind]
             k = uses.get(kind, 0)
             uses[kind] = k + 1

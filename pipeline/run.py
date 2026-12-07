@@ -28,10 +28,13 @@ import captions
 import cf_images
 import commons
 import credits
+import devices
 import documents
 import landsat
 import locator
 LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inset
+LOCATOR_MIN_RUN = 36  # frames: a shorter close stretch gets no inset (it would only blink)
+LOCATOR_GAP = 24  # frames: close stretches nearer than this share one inset
 import maps
 import media
 import music
@@ -45,12 +48,37 @@ import thumbnails
 import timeline as tl
 import tts
 import youtube_meta
-from config import (BUILD_DIR, DEFAULT_VOICE, FORMAT, FPS, MAP_STYLE, MAP_STYLES, MUSIC_DIR, OUT_DIR,
+from config import (BUILD_DIR, DEFAULT_VOICE, FORMAT, FPS, HEIGHT, MAP_STYLE, MAP_STYLES, MUSIC_DIR, OUT_DIR,
                     PACE_SAMPLE_SECONDS, PACE_SPEEDS, PUBLIC_MEDIA, ROOT, SAMPLE_MIN_SECONDS, SAMPLE_VOICES, SHORT,
-                    SHORT_MAX_SEC, TTS_SAMPLE_RATE, TTS_SPEED, LONG_MIN_SEC, LONG_MAX_SEC, WIPE_CLEAR_SEC)
+                    SHORT_MAX_SEC, TTS_SAMPLE_RATE, TTS_SPEED, LONG_MIN_SEC, LONG_MAX_SEC, WIDTH, WIPE_CLEAR_SEC)
 from schema import load_script
 
 _timings: dict[str, float] = {}
+
+
+def _locator_windows(cams: list[dict], frames: int) -> list[tuple[int, int, float, float]]:
+    """Stretches of a map block where its camera (as the renderer moves it) is narrower than LOCATOR_CLOSE degrees:
+    (from, to, lon, lat of the view in the middle), at least LOCATOR_MIN_RUN frames long, near ones joined."""
+    runs: list[list[int]] = []
+    start = None
+    for f in range(0, frames + 2, 2):
+        close = f < frames and maps.camera_at(cams, f)["w"] * 360 <= LOCATOR_CLOSE
+        if close and start is None:
+            start = f
+        elif not close and start is not None:
+            if runs and start - runs[-1][1] < LOCATOR_GAP:
+                runs[-1][1] = min(f, frames)
+            else:
+                runs.append([start, min(f, frames)])
+            start = None
+    out = []
+    for a, b in runs:
+        if b - a < LOCATOR_MIN_RUN:
+            continue
+        c = maps.camera_at(cams, (a + b) / 2)
+        lon, lat = maps.geo.unmerc(c["x"], c["y"])
+        out.append((a, b, lon, lat))
+    return out
 
 
 @contextmanager
@@ -140,6 +168,44 @@ def pace_samples(script, voice: str, table: dict, out_dir: Path) -> None:
         print(f"  pace {speed:.2f}: {seconds:.1f}s, {wpm:.0f} words/min")
 
 
+def born_from_map(prev: dict, u: dict, src, block: Path, photo: Path, fit: str) -> tuple[dict | None, str | None]:
+    """The card of a photo born from the map shot before it (renderer: BornFromMap), or why it cannot be."""
+    from PIL import Image
+    if src.from_map is True:  # the last place that map shot marks
+        places = [p for s in prev["subs"] for st in s["src"].map.steps for p in st.places if p.kind not in ("sea", "label")]
+        if not places:
+            return None, "from_map is true but the map shot before marks no place"
+        p = places[-1]
+        lon, lat = (p.lon, p.lat) if p.lon is not None else maps.resolve_point(p.name)[:2]
+    else:
+        lon, lat = maps.resolve_point(src.from_map)[:2]
+    x, y = maps.unit_pt(lon, lat)
+    offset = u["startFrame"] - prev["startFrame"]
+    cams = sorted(json.loads(block.read_text(encoding="utf-8"))["cams"], key=lambda c: c["start"])
+    cam = ([c for c in cams if c["start"] <= offset + devices.BORN_FRAMES // 2] or cams[:1])[-1]
+    k = WIDTH / cam["w"]
+    sx, sy = (x - cam["x"]) * k + WIDTH / 2, (y - cam["y"]) * k + HEIGHT / 2
+    if not (90 <= sx <= WIDTH - 90 and 90 <= sy <= HEIGHT - 170):
+        return None, f"the place ({lon:.3f}, {lat:.3f}) is off the map's frame ({sx:.0f}, {sy:.0f} px)"
+    with Image.open(photo) as im:
+        size = im.size
+    return {"block": block.name, "offset": offset, "x": x, "y": y, "aspect": round(size[0] / size[1], 4), "px": size[0],
+            "fit": fit}, None
+
+
+def now_view(uid: str, now) -> tuple[dict | None, str | None]:
+    """Today's Sentinel-2 view of a then-and-now photo's spot (16:9 around lon/lat, `span` degrees wide)."""
+    cx, cy = maps.unit_pt(now.lon, now.lat)
+    w = now.span / 360.0
+    h = w * HEIGHT / WIDTH
+    r = sentinel.mosaic((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
+    if r is None:
+        return None, f"no clear Sentinel-2 view for 'now' at {now.lon}, {now.lat}"
+    years = sorted({d[:4] for d in r.get("dates", [])})
+    label = years[-1] if len(years) < 2 else f"{years[0]}-{years[-1][2:]}"
+    return {"src": r["src"], "year": label}, None
+
+
 def prepare(slug: str) -> None:
     script = load_script(ROOT / "episodes" / slug / "script.json")
     if script.format != FORMAT:
@@ -212,11 +278,15 @@ def prepare(slug: str) -> None:
     clips, media_files, used_ids, used_ai = [], {}, set(), False
     sfx_events, extra_credits, map_warnings = [], {"Map data: Natural Earth (public domain)."}, []
     photo_fit, photo_credits, locs, photo_depth = {}, [], {}, {}
+    extra, flights = {}, []  # the devices' media per unit (born cards, today's views); map moves for the whoosh
     docs, doc_credits, film_credits = {}, [], []
     with step("media"):
         photo_errors = []
+        last_cam = None  # the camera a map unit ends on, while the next unit is a map too
         for u in lay["units"]:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
+            if u["kind"] != "map":
+                last_cam = None
             if u["kind"] == "map":
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
                          "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
@@ -225,17 +295,29 @@ def prepare(slug: str) -> None:
                                        ROOT / "episodes" / slug)
                 media_files[u["id"]] = res["file"]
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]
+                flights += [((u["startFrame"] + f) / FPS, size) for f, size in res.get("flights", [])]
+                block_cams = sorted(json.loads((PUBLIC_MEDIA / res["file"]).read_text(encoding="utf-8")).get("cams") or [],
+                                    key=lambda c: c["start"])
+                # A cut from one map straight to another is a move as well (a jump in scale or place): it counts for
+                # the devices' whoosh like a camera flight of that length.
+                if last_cam is not None and block_cams:
+                    flights.append((u["startFrame"] / FPS, maps.flight_length(last_cam, block_cams[0])))
+                last_cam = block_cams[-1] if block_cams else None
                 extra_credits |= res["credits"]
                 map_warnings += res["warnings"]
-                # A close-up on its own gets a corner map of where it is, in every episode (user, 2026-12-07: a
-                # satellite close-up alone was "only a bird's-eye view"). One shot, every view narrower than
-                # LOCATOR_CLOSE degrees, no 'where' of its own (that one is drawn below).
-                if len(u["subs"]) == 1 and getattr(src, "where", None) is None:
-                    cams = json.loads((PUBLIC_MEDIA / res["file"]).read_text(encoding="utf-8")).get("cams") or []
-                    if cams and max(c["w"] for c in cams) * 360 <= LOCATOR_CLOSE:
-                        lon, lat = maps.geo.unmerc(cams[-1]["x"], cams[-1]["y"])
-                        locs[u["id"]] = {"src": f"{u['id']}_loc.png", "label": ""}
-                        locator.make(lon, lat, PUBLIC_MEDIA / locs[u["id"]]["src"])
+                # A close-up gets a corner map of where it is, in every episode (user, 2026-12-07: a satellite
+                # close-up alone was "only a bird's-eye view"): while the camera is narrower than LOCATOR_CLOSE
+                # degrees, also inside a shot that zooms in from a wider map (Texas render 5b, 7:33 and 8:38 had
+                # none). No 'where' of its own (that one is drawn below).
+                if block_cams and not any(getattr(s["src"], "where", None) is not None for s in u["subs"]):
+                    wins = _locator_windows(block_cams, u["drawFrames"])
+                    if wins:
+                        out_w = []
+                        for k, (a, b, lon, lat) in enumerate(wins):
+                            name = f"{u['id']}_loc.png" if k == 0 else f"{u['id']}_loc{k + 1}.png"
+                            locator.make(lon, lat, PUBLIC_MEDIA / name)
+                            out_w.append({"src": name, "from": a, "to": b})
+                        locs[u["id"]] = {"src": out_w[0]["src"], "label": "", "windows": out_w}
             elif src is None:
                 continue
             elif src.type == "stock":
@@ -262,6 +344,21 @@ def prepare(slug: str) -> None:
                     photo_enhance.depth(PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_depth.png")
                     photo_depth[u["id"]] = f"{u['id']}_depth.png"
                 photo_credits.append(f"{credit} (cropped)" if src.photo_crop else credit)
+                if u.get("born"):  # the card at its place on the map shot before (devices: photo born from the map)
+                    k = lay["units"].index(u)
+                    prev = lay["units"][k - 1]
+                    spec, why = born_from_map(prev, u, src, PUBLIC_MEDIA / media_files[prev["id"]],
+                                              PUBLIC_MEDIA / f"{u['id']}.jpg", photo_fit[u["id"]])
+                    if spec:
+                        extra.setdefault(u["id"], {})["born"] = spec
+                    else:
+                        print(f"  device warning: {u['id']}: not born from the map ({why}); a slow dissolve instead")
+                if src.now is not None:  # then and now: today's satellite view of the same spot
+                    spec, why = now_view(u["id"], src.now)
+                    if spec:
+                        extra.setdefault(u["id"], {})["now"] = spec
+                    else:
+                        photo_errors.append(f"{u['id']}: {why}")
             elif src.type == "film":
                 path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:") else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"
@@ -298,14 +395,22 @@ def prepare(slug: str) -> None:
         print(f"  map style: {style}")
 
     with step("timeline+audio"):
-        timeline = tl.to_timeline(lay, script, media_files, style, photo_fit, locs, card_bg, docs, photo_depth)
+        timeline = tl.to_timeline(lay, script, media_files, style, photo_fit, locs, card_bg, docs, photo_depth, extra)
+        for pr in devices.problems(lay, script):  # tools/episode_check.py reports these as FIX lines
+            print(f"  device note: {pr}")
         (work / "timeline.json").write_text(json.dumps(timeline, indent=1), encoding="utf-8")
         total_sec = tl.build_narration_track(wavs, lay, work / "narration.wav")
         voice_lufs = media.loudness(work / "narration.wav")
         effects = None
         if os.environ.get("SFX", "1") != "0":
             effects = work / "sfx.wav"
-            n = sfx.build_track(sfx_events + tl.card_sfx(timeline), total_sec, effects, voice_lufs, script.sfx_bank)
+            if script.devices:  # the devices' soft whoosh on large moves only, instead of one on every camera flight
+                sfx_events = [e for e in sfx_events if e[1] != "whoosh"]
+            events = sfx_events + tl.card_sfx(timeline)
+            added, notes = devices.plan_sfx(lay, script, photo_fit, flights, events)
+            for note in notes:
+                print(f"  {note}")
+            n = sfx.build_track(events + added, total_sec, effects, voice_lufs, script.sfx_bank)
             print(f"  sound effects: {n} placed (narration {voice_lufs:.1f} LUFS)")
         track = pick_music(script.music, slug)
         if script.music == "library":  # ACE-Step beds from music/library/<mood>/, one per chapter mood

@@ -42,17 +42,165 @@ BANDS = ("red", "green", "blue", "scl")
 YEARS_USED: set[int] = set()  # for the credit line
 
 
-def _post(body: dict) -> list[dict]:
+def _post_page(body: dict) -> dict:
     for attempt in range(4):
         try:
             r = requests.post(STAC, json=body, timeout=90)
             r.raise_for_status()
-            return r.json()["features"]
+            return r.json()
         except requests.RequestException:
             if attempt == 3:
                 raise
             time.sleep(4 * (attempt + 1))
-    return []
+    return {"features": []}
+
+
+def _post(body: dict) -> list[dict]:
+    return _post_page(body)["features"]
+
+
+# ---------------------------------------------------------------- pass planning (seamless wide mosaics)
+# A view 2-3.5 degrees wide (its image 1.5 x that) needs two or three satellite passes: one swath is ~290 km. The
+# least cloudy scene of each tile came from any day of a two-year window, so winter and spring tiles met in straight
+# seams, a pass edge left a strip of Blue Marble between two swaths, and the colours changed block by block (Texas
+# render 5b: Granite Mountain 6:14, Channing 9:52, Hartley County 7:34). Now the mosaic takes the fewest passes that
+# cover the view, from days as close together as the clouds allow, colour-matched where they overlap and feathered
+# across the seam; mosaic() reports what is left (quality: no-data share, seam strength) for maps.py to act on.
+PASS_WINDOWS = (10, 20, 35, 60, 120, 800)  # days from the first pass the others may come from, tried in order
+PASS_FIELDS = {"include": ["id", "geometry", "properties.datetime", "properties.eo:cloud_cover",
+                           "properties.view:sun_elevation", "properties.s2:nodata_pixel_percentage",
+                           "properties.grid:code"], "exclude": ["assets", "links"]}
+FEATHER_FRAC = 1 / 30  # seam feather, share of the image width
+SEAM_FIX = 0.022  # reflectance: a seam still this strong after matching is reported (and wide views drop S2)
+NODATA_FIX = 0.004  # share of the view's coverable ground left without Sentinel-2 data
+
+
+def _pass_of(it: dict) -> str:
+    return it["id"][:3] + it["properties"]["datetime"][:10]
+
+
+def _all_items(lonlat_box, start: str, end: str, max_cloud: float, cap: int = 4000) -> list[dict]:
+    """Every scene (light records, no assets) touching the box in the window, under max_cloud."""
+    body = {"collections": ["sentinel-2-c1-l2a"], "bbox": list(lonlat_box),
+            "datetime": f"{start}T00:00:00Z/{end}T23:59:59Z", "limit": 1000,
+            "query": {"eo:cloud_cover": {"lt": max_cloud}}, "fields": PASS_FIELDS}
+    out: list[dict] = []
+    while body is not None and len(out) < cap:
+        page = _post_page(body)
+        out += page.get("features", [])
+        nxt = next((l for l in page.get("links", []) if l.get("rel") == "next" and l.get("body")), None)
+        body = {**body, **nxt["body"]} if nxt and page.get("features") else None
+    return out
+
+
+def _plan_passes(items: list[dict], lonlat_box) -> tuple[list[str], list[str]]:
+    """(chosen pass keys in fill order, reserve pass keys for holes): the fewest passes that cover the box, from the
+    narrowest spread of days around one reference pass, clearest and highest sun first."""
+    gx, gy = np.meshgrid(np.linspace(lonlat_box[0], lonlat_box[2], 56), np.linspace(lonlat_box[1], lonlat_box[3], 32))
+    gx, gy = gx.ravel(), gy.ravel()
+    target = shp_box(*lonlat_box)
+    passes: dict[str, list[dict]] = {}
+    for it in items:
+        if it["properties"].get("s2:nodata_pixel_percentage", 0) >= 99.5 or not shape(it["geometry"]).intersects(target):
+            continue
+        passes.setdefault(_pass_of(it), []).append(it)
+    if not passes:
+        return [], []
+    cover = {k: shapely.contains_xy(shapely.union_all([shape(i["geometry"]) for i in v]), gx, gy) for k, v in passes.items()}
+    coverable = np.zeros(gx.size, dtype=bool)
+    for c in cover.values():
+        coverable |= c
+    n = max(1, int(coverable.sum()))
+    day = {k: date.fromisoformat(k[3:]) for k in passes}
+    cloud = {k: max(float(i["properties"].get("eo:cloud_cover", 0)) for i in v) for k, v in passes.items()}
+    sun = {k: min(float(i["properties"].get("view:sun_elevation", 0) or 0) for i in v) for k, v in passes.items()}
+    share = {k: (cover[k] & coverable).sum() / n for k in passes}
+    refs = sorted(passes, key=lambda k: (-(round(share[k], 1)), int(cloud[k]), -sun[k]))[:14]
+    best = None
+    for ref in refs:
+        for win in PASS_WINDOWS:
+            chosen, got = [ref], cover[ref].copy()
+            pool = [k for k in passes if k != ref and abs((day[k] - day[ref]).days) <= win]
+            while (coverable & ~got).sum() > 0.003 * n:
+                gains = [(int((cover[k] & coverable & ~got).sum()), k) for k in pool if k not in chosen]
+                gains = [(g, k) for g, k in gains if g > 0]
+                if not gains:
+                    break
+                top = max(g for g, _ in gains)
+                # among passes that add nearly as much, the closest in date, then the clearest
+                g, k = min((x for x in gains if x[0] >= 0.8 * top), key=lambda x: (abs((day[x[1]] - day[ref]).days), int(cloud[x[1]])))
+                chosen.append(k)
+                got |= cover[k]
+            full = (coverable & ~got).sum() <= 0.003 * n
+            if full:
+                break
+        spread = max(abs((day[k] - day[ref]).days) for k in chosen)
+        key = (not full, next(w for w in PASS_WINDOWS if spread <= w), len(chosen), int(max(cloud[k] for k in chosen)),
+               -sun[ref], spread)
+        if best is None or key < best[0]:
+            best = (key, chosen, ref)
+    _, chosen, ref = best
+    reserve = sorted((k for k in passes if k not in chosen), key=lambda k: (abs((day[k] - day[ref]).days), cloud[k]))[:8]
+    print(f"  sentinel-2: {len(chosen)} pass(es) {', '.join(k[3:] + ' ' + k[:3] for k in chosen)} cover the view"
+          f" ({len(passes)} candidates)")
+    return chosen, reserve
+
+
+def _items_by_id(ids: list[str]) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    for i in range(0, len(ids), 100):
+        for it in _post({"collections": ["sentinel-2-c1-l2a"], "ids": ids[i:i + 100], "limit": 100}):
+            out[it["id"]] = it
+    return out
+
+
+def _planned(lonlat_box, start: str, end: str, max_cloud: float) -> list[dict]:
+    """Full scene items in fill order: the planned passes (each pass's widest scene first), then reserves for holes."""
+    light = _all_items(lonlat_box, start, end, max_cloud)
+    chosen, reserve = _plan_passes(light, lonlat_box)
+    if not chosen:
+        return []
+    target = shp_box(*lonlat_box)
+    order = []
+    for k in chosen + reserve:
+        scenes = [i for i in light if _pass_of(i) == k]
+        order += sorted(scenes, key=lambda i: -shape(i["geometry"]).intersection(target).area)
+    full = _items_by_id([i["id"] for i in order])
+    return [full[i["id"]] for i in order if i["id"] in full]
+
+
+def _feather_into(acc: np.ndarray, rgb: np.ndarray, ok: np.ndarray, radius: float) -> None:
+    """Blend a new scene into the mosaic near the edges of what is already there, where both see the ground, so the
+    seam fades over `radius` px instead of cutting straight (the new scene then fills the rest as usual)."""
+    have = np.isfinite(acc[..., 0])
+    both = have & ok
+    if not both.any() or have.all():
+        return
+    blur = Image.fromarray((have * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius / 2))
+    keep = np.clip((np.asarray(blur, dtype=np.float32) / 255.0 - 0.5) * 2.0, 0.0, 1.0)  # 0 at the edge, 1 inside
+    mix = both & (keep < 1.0)
+    if mix.any():
+        k = keep[mix][:, None]
+        acc[mix] = acc[mix] * k + rgb[mix] * (1.0 - k)
+
+
+def _seam_of(acc: np.ndarray, rgb: np.ndarray, ok: np.ndarray) -> float | None:
+    """How different a scene still is from the mosaic where both see the ground (after colour matching): the 75th
+    percentile of the mean channel difference on a 4x smoothed grid (reflectance). None for a sliver of overlap."""
+    both = ok & np.isfinite(acc[..., 0])
+    if both.sum() < 2000:
+        return None
+    h, w = (both.shape[0] // 4) * 4, (both.shape[1] // 4) * 4
+    if h == 0 or w == 0:
+        return None
+
+    def small(a):
+        return a[:h, :w].reshape(h // 4, 4, w // 4, 4, *a.shape[2:]).mean(axis=(1, 3))
+    b = small(both.astype(np.float32)) > 0.99
+    if b.sum() < 100:
+        return None
+    d = np.abs(small(np.where(both[..., None], acc, 0)) - small(np.where(both[..., None], rgb, 0))).mean(-1)[b]
+    return float(np.percentile(d, 75))
 
 
 def _search(lonlat_box, start: str, end: str, max_cloud: float) -> list[dict]:
@@ -252,18 +400,22 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
     # A one-day window "D/D" is a clear day picked by hand: normal tone, and no cloud mask either (Sen2Cor's false
     # cloud on bright ground would be filled from the other satellite's pass, in its colours).
     picked_day = bool(when) and "/" in when and len(set(when.split("/"))) == 1
-    version = "v4m" if picked_day else "v4"  # m: tiles colour-matched in their overlap; v3: brighter tone (TONE_GAMMA); v4: widest scene first (_by_pass)
+    # v5: planned passes (fewest, closest days), every scene colour-matched and feathered in (seamless wide views);
+    # v4m: tiles colour-matched in their overlap; v3: brighter tone (TONE_GAMMA); v4: widest scene first (_by_pass)
+    version = "v5"
     key = hashlib.sha1(json.dumps([round(v, 7) for v in (x0, y0, x1, y1)] + [width, when, version]).encode()).hexdigest()
     cache = CACHE_DIR / "s2" / f"{key}.png"
     meta = cache.with_suffix(".json")
     if not cache.exists():
-        if when and not event:
+        if picked_day:
             items = _search(lonlat, *when.split("/"), 10)
+        elif when and not event:
+            items = _planned(lonlat, *when.split("/"), 10) or _search(lonlat, *when.split("/"), 10)
         elif when:
             d = date.fromisoformat(when)
             items = _search(lonlat, str(d - timedelta(days=1)), str(d + timedelta(days=1)), 70)
         else:
-            items = _search(lonlat, *RECENT, 12)
+            items = _planned(lonlat, *RECENT, 12) or _search(lonlat, *RECENT, 12)
         scenes = _candidates(items, lonlat)
         if not scenes:
             return None
@@ -294,8 +446,9 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
                     time.sleep(3 * (attempt + 1))
             return buf
 
-        used, read = [], []
+        used, read, seams = [], [], []
         raw = np.full_like(acc, np.nan)  # each pixel's first observation, before the cloud mask
+        radius = max(24.0, width * FEATHER_FRAC)
         with ThreadPoolExecutor(max_workers=4) as pool:
             for it, foot in zip(scenes, feet):
                 missing = coverable & np.isnan(acc[py, px, 0])
@@ -314,8 +467,10 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
                     bands.append(np.where(buf > 0, buf * scale + offset, np.nan))
                 rgb = np.stack(bands, -1)
                 ok = np.isfinite(rgb).all(-1)
-                if picked_day and read:
-                    rgb = _match_overlap(rgb, ok, raw)
+                # The outermost pixels of a scene's data (swath and tile edges) are often darker or half-filled.
+                ok &= np.asarray(Image.fromarray((ok * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(5))) > 0
+                if read and not event:  # every later scene in the colours of the mosaic so far (cloud-free part)
+                    rgb = _match_overlap(rgb, ok, acc if np.isfinite(acc[..., 0]).sum() >= 2000 else raw)
                 first = ok & np.isnan(raw[..., 0])
                 raw[first] = rgb[first]
                 read.append(it)
@@ -324,6 +479,11 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
                     ok &= ~np.isin(scl.astype(np.int32), list(CLOUD_SCL))
                 fill = ok & np.isnan(acc[..., 0])
                 if fill.any():
+                    seam = _seam_of(acc, rgb, ok)
+                    if seam is not None:
+                        seams.append(seam)
+                    if not event:
+                        _feather_into(acc, rgb, ok, radius)
                     acc[fill] = rgb[fill]
                     used.append(it)
         # Pixels the cloud mask removed and no other scene filled keep their first observation: Sen2Cor flags bright
@@ -351,9 +511,10 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
         YEARS_USED.update(int(i["properties"]["datetime"][:4]) for i in scenes)
         meta.write_text(json.dumps({"years": sorted({int(i["properties"]["datetime"][:4]) for i in scenes}),
                                     "scenes": [i["id"] for i in scenes],
-                                    "dates": sorted({i["properties"]["datetime"][:10] for i in scenes})}), encoding="utf-8")
+                                    "dates": sorted({i["properties"]["datetime"][:10] for i in scenes}),
+                                    "seam": round(max(seams), 4) if seams else None}), encoding="utf-8")
         print(f"  sentinel-2: {len(scenes)} scene(s) for {width}x{height} px at {ground_res:.0f} m/px"
-              f"{' on ' + when if when else ''}")
+              f"{' on ' + when if when else ''}; seam {max(seams) if seams else 0:.3f}")
     meta_d = json.loads(meta.read_text(encoding="utf-8"))
     YEARS_USED.update(meta_d["years"])
     img = Image.open(cache).convert("RGBA")
@@ -365,7 +526,7 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "WEBP", quality=86, method=4)
     return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": "s2", "px": width,
-            "dates": meta_d.get("dates", [])}
+            "dates": meta_d.get("dates", []), "seam": meta_d.get("seam")}
 
 
 def credit() -> str | None:

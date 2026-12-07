@@ -132,3 +132,23 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   paragraph must answer the episode's question in its first sentence; a side story gets two sentences at most.
 - From about 60 % of the video the curve is flat at ~20 %: the people who reach the middle stay. The fight is
   still the first five minutes.
+
+## Documentary devices (the user's toolkit, 2026-12-07)
+Four quiet devices, the SAME set in every video, varied and spread through it: never one device again and again,
+never two at once. Rules and numbers live in `pipeline/devices.py`; `tools/episode_check.py` prints a FIX line when
+a script breaks them, `prepare` repeats them as "device note" lines. Facts only: a year, a place or a sound must
+match the narration and the research.
+
+| Device | Script field (shot unless noted) | Spread rule |
+|---|---|---|
+| Photo born from the map | `"from_map": [lon, lat]` or `"from_map": "Gazetteer name"` or `"from_map": true` (= the last place marked in the map shot before) on a photo shot that directly follows a map shot | 4-8 per long video, >= 60 s apart; the photo shot lasts >= 3.5 s; only photos whose place is known |
+| Then and now | `"now": {"lon": -98.3011, "lat": 30.5883, "span": 0.1, "at": "near Marble Falls,", "then": "1890", "date": "2024-06-01/2024-09-30"}` on a photo shot (`span` 0.04-1.0 deg, default 0.12; `at` default a third into the shot; `then` default the shot's `year`; `date` default the least cloudy recent Sentinel-2 scenes) | 2-4 per long video, >= 120 s apart; photo alone >= 2 s before the wipe (2.4 s), today's view >= 2.5 s after; on a chapter's first picture not before the chapter title has gone (about 4.3 s in); only where the spot is exactly known |
+| Year stamp | `"year": 1874` on a shot, or on a paragraph (stamped as its first word lands) | only when the year changes, >= 30 s apart, never while a question card is up (same corner); at least 1 per long video |
+| Light sound effects | `"sfx": "wind"` (dust storms, weather), `"paper"`, `"whoosh"`, or `"none"` (no automatic sound on this shot) | with `"devices": true` the pipeline adds them itself: a soft whoosh only on map moves (camera flights, or a cut from one map to another) of flight length >= 1.6 (about a 7x zoom or a long pan), >= 15 s apart; paper on archive prints (framed photos, or with `year` / `now`), at most one photo in three and >= 20 s apart; wind >= 45 s apart. Levels by loudness under the voice: whoosh -28, paper -30, wind -31 dB (sfx.DEVICE_DB) |
+
+- Script level: `"devices": true` turns on the automatic sounds (and drops the old whoosh on every camera flight) and
+  makes the check ask for each device's minimum. Episodes without it render exactly as before.
+- A photo born from the map and a then-and-now stay >= 15 s apart. A then-and-now photo's year is its THEN tag (no
+  second stamp). The corner tags sit top right, under the locator inset when one is up; map labels under them step
+  aside while they show.
+- Sounds are synthesized in `pipeline/sfx.py` (numpy noise shaping: no samples, no licence terms, no Content ID).

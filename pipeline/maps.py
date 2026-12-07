@@ -39,7 +39,9 @@ WORLD_BANK_CREDIT = "Data: World Bank, World Development Indicators (CC BY 4.0).
 _WORLD_IMAGES: dict[str, dict] = {}
 MIN_VISIBLE = 1.6  # seconds an overlay stays up even if the next shot starts sooner
 S2_MAX_SPAN = 3.5  # views narrower than this (degrees) get Sentinel-2 imagery (2.0 until 2026-12-07: 2-3 degree county views sat on blurry Blue Marble, "broken" to the user; a seam between days is the lesser evil)
+S2_CLEAN_SPAN = 2.0  # wider views keep Sentinel-2 only when the mosaic is clean (no seam, no hole): see _s2_problems
 S2_FIRST_DAY = "2016-01-01"  # dated views before this use Landsat (Sentinel-2 coverage starts mid-2015, sparse that year)
+GLOBE_HAND_SPAN = 40.0  # degrees: the globe intro hands over to the flat map at this width (see _step)
 S2_SEA_SPAN = 1.5  # wider than this: Sentinel-2 on land only (sea from Blue Marble, no patchwork of days)  # out_dir -> world image placements already written in this run
 
 
@@ -93,6 +95,78 @@ def flight_length(a: dict, b: dict) -> float:
     r0 = math.log(math.sqrt(b0 * b0 + 1) - b0)
     r1 = math.log(math.sqrt(b1 * b1 + 1) - b1)
     return abs(r1 - r0) / RHO
+
+
+def _flight(a: dict, b: dict):
+    """The zoom-and-pan path from view a to view b, t in [0, 1] -> view (port of camera.ts flight())."""
+    dx, dy = b["x"] - a["x"], b["y"] - a["y"]
+    d2 = dx * dx + dy * dy
+    rho2 = RHO * RHO
+    if d2 < 1e-18:
+        S = math.log(b["w"] / a["w"]) / RHO
+        return lambda t: {"x": a["x"] + t * dx, "y": a["y"] + t * dy, "w": a["w"] * math.exp(RHO * t * S)}
+    d1 = math.sqrt(d2)
+    b0 = (b["w"] ** 2 - a["w"] ** 2 + rho2 * rho2 * d2) / (2 * a["w"] * rho2 * d1)
+    b1 = (b["w"] ** 2 - a["w"] ** 2 - rho2 * rho2 * d2) / (2 * b["w"] * rho2 * d1)
+    r0 = math.log(math.sqrt(b0 * b0 + 1) - b0)
+    r1 = math.log(math.sqrt(b1 * b1 + 1) - b1)
+    S = (r1 - r0) / RHO
+    c0 = math.cosh(r0)
+
+    def at(t: float) -> dict:
+        u = a["w"] / (rho2 * d1) * (c0 * math.tanh(RHO * t * S + r0) - math.sinh(r0))
+        return {"x": a["x"] + u * dx, "y": a["y"] + u * dy, "w": a["w"] * c0 / math.cosh(RHO * t * S + r0)}
+    return at
+
+
+def _ease(t: float) -> float:
+    return 4 * t * t * t if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
+
+
+def camera_at(cams: list[dict], f: float) -> dict:
+    """The block camera at frame f, as the renderer moves it (camera.ts makeCamera: eased flights, slow push-in)."""
+    keys = sorted(cams, key=lambda c: c["start"])
+    if not keys:
+        return dict(WORLD)
+    paths: list = []
+
+    def segment(k: int, fr: float) -> dict:
+        key = keys[k]
+        t = min(1.0, max(0.0, (fr - key["start"]) / key["frames"])) if key["frames"] > 0 else 1.0
+        v = paths[k](_ease(t)) if t < 1 else {"x": key["x"], "y": key["y"], "w": key["w"]}
+        held = max(0.0, fr - key["start"] - key["frames"]) / FPS
+        return {"x": v["x"], "y": v["y"], "w": v["w"] * math.exp(-MAP_DRIFT * min(held, 9))}
+
+    for k, key in enumerate(keys):
+        start = {"x": key["x"], "y": key["y"], "w": key["w"]} if k == 0 else segment(k - 1, key["start"])
+        paths.append(_flight(start, key))
+    k = max((i for i, c in enumerate(keys) if c["start"] <= f), default=-1)
+    if k < 0:
+        return {"x": keys[0]["x"], "y": keys[0]["y"], "w": keys[0]["w"]}
+    return segment(k, f)
+
+
+def flight_views(cams: list[dict], step: float = 2.0) -> list[dict]:
+    """Views the camera passes through on its big zooms (more than `step` x between two stops), about `step` x apart,
+    so imagery can be fetched for them too. Without them a pull-back from a 0.4-degree close-up to a 12-degree map
+    crossed 1-3 degrees on Blue Marble's 500 m pixels alone, the whole frame blurred (Texas render 5b, 7:37), and
+    the globe's dive landed through the same coarse pixels (0:59)."""
+    keys = sorted(cams, key=lambda c: c["start"])
+    out = []
+    for a, b in zip(keys, keys[1:]):
+        lo, hi = sorted((a["w"], b["w"]))
+        if hi / lo <= step * 1.1:
+            continue
+        path = _flight(a, b)
+        samples = [path(i / 240) for i in range(241)]
+        w = lo * step
+        while w < hi / 1.3:
+            best = min(samples, key=lambda v: abs(math.log(v["w"] / w)))
+            narrow = a if a["w"] < b["w"] else b  # the imagery of the close end (its day or window)
+            out.append({"x": best["x"], "y": best["y"], "w": best["w"], "start": -1, "frames": 0,
+                        **({"date": narrow["date"]} if narrow.get("date") else {})})
+            w *= step
+    return out
 
 
 def encode(geom) -> list[list[int]]:
@@ -290,6 +364,7 @@ class Plan:
     layers: list = field(default_factory=list)  # {"f", "layer"}
     globe: dict | None = None
     events: list = field(default_factory=list)  # (frame, kind, gain_db)
+    flights: list = field(default_factory=list)  # (frame, flight length) of every camera move (devices: big-move whoosh)
     credits: set = field(default_factory=set)
     warnings: list = field(default_factory=list)
     episode_dir: Path | None = None
@@ -331,6 +406,7 @@ class Plan:
         start = max(f - round(0.25 * FPS), last["start"] + max(1, round(last["frames"] * 0.85)), 0)
         frames = round(seconds * FPS)
         self.cams.append({"start": start, "frames": frames, **target})
+        self.flights.append((start, s))
         if s > 0.35:
             self.events.append((start, "whoosh", SFX_GAIN["whoosh"] + min(0.0, (s - 2.0) * 1.5)))
         return start + round(frames * 0.55)
@@ -478,8 +554,22 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     if globe and target is not None:
         g_frames = min(max(round(3.4 * FPS), 1), max(sub_end - f - 12, round(2.0 * FPS)))
         lon, lat = geo.unmerc(target["x"], target["y"])
-        plan.globe = {"frames": f + g_frames, "toLon": lon, "toLat": lat, "fromLon": lon - 75.0, "fromLat": 18.0}
-        plan.move_to(target, f + g_frames, instant=True)
+        # The globe hands over to the flat map at GLOBE_HAND_SPAN, where its world texture is still sharp, and the
+        # flat map zooms the rest of the way on its own imagery straight into the first view. Diving all the way on
+        # the globe went through its texture's 10 km pixels and landed beside the target while it still spun
+        # (Texas render 5b, 0:58-1:00: blocky, over Baja California instead of the Panhandle).
+        hand = {"x": target["x"], "y": target["y"], "w": max(target["w"], GLOBE_HAND_SPAN / 360.0)}
+        zoom = 0
+        if hand["w"] > target["w"] * 1.3:
+            zoom = round(min(max(0.6 + 0.3 * flight_length(hand, target), 0.8), 1.4) * FPS)
+            zoom = min(zoom, max(0, g_frames - round(1.4 * FPS)))
+        g_glob = g_frames - zoom
+        plan.globe = {"frames": f + g_glob, "toLon": lon, "toLat": lat, "fromLon": lon - 75.0, "fromLat": 18.0}
+        if zoom:
+            plan.cams.append({"start": f + g_glob, "frames": 0, **hand})
+            plan.cams.append({"start": f + g_glob + 1, "frames": zoom, **target})
+        else:
+            plan.move_to(target, f + g_frames, instant=True)
         plan.events.append((f, "whoosh_long", SFX_GAIN["whoosh_long"]))
         appear = f + g_frames - 4
     elif target is not None:
@@ -552,8 +642,17 @@ def _arrow_hull(p0, p1, bend: float) -> list[tuple[float, float]]:
     return [(x0, y0), ((x0 + cx) / 2, (y0 + cy) / 2), ((cx + x1) / 2, (cy + y1) / 2), (x1, y1)]
 
 
-STATE_SPAN = 22.0  # views narrower than this (degrees) name the states / provinces in them
+STATE_SPAN = 22.0  # views narrower than this (degrees) name the states / provinces in them, every country's
+# Wider views, up to a whole country (the US at 59 degrees), name the biggest states of the country at the view's
+# centre only, fewer of them and smaller (Texas render 5b: the Missouri Compromise, the Capitol Syndicate and the
+# whole-Texas map showed no state at all).
+STATE_SPAN_WIDE = 70.0
 STATE_COUNTRIES = {"USA", "CAN", "MEX", "AUS", "BRA", "IND", "ARG", "CHN", "RUS"}
+
+
+def _state_limit(span: float) -> int:
+    """How many state names a view of `span` degrees carries (thinned for the scale)."""
+    return 7 if span <= STATE_SPAN else 6 if span <= 40 else 5
 
 
 def _state_names(c: dict, span: float, k: float) -> list[tuple]:
@@ -564,10 +663,20 @@ def _state_names(c: dict, span: float, k: float) -> list[tuple]:
     x0, y0, x1, y1 = view_box(c, 0.8)
     lon0, lat0, lon1, lat1 = unit_box_to_lonlat((x0, y0, x1, y1))
     view = shapely.box(x0, y0, x1, y1)
+    home = None
+    if span > STATE_SPAN:  # wide views: only the states of the country the camera is over
+        clon, clat = geo.unmerc(c["x"], c["y"])
+        centre = shapely.Point(clon, clat)
+        for p, g in geo.ne_geoms("ne_50m_admin_0_countries"):
+            if p.get("ADM0_A3") in STATE_COUNTRIES and g.contains(centre):
+                home = p.get("ADM0_A3")
+                break
+        if home is None:
+            return []
     out = []
     for p, g in geo.ne_geoms("ne_10m_admin_1_states_provinces"):
         a3 = p.get("adm0_a3")
-        if a3 not in STATE_COUNTRIES:
+        if a3 not in STATE_COUNTRIES or (home is not None and a3 != home):
             continue
         b = g.bounds
         if b[2] < lon0 or b[0] > lon1 or b[3] < lat0 or b[1] > lat1:
@@ -584,7 +693,7 @@ def _state_names(c: dict, span: float, k: float) -> list[tuple]:
             continue  # too little of it on screen for its name
         pt = polylabel(poly, tolerance=(x1 - x0) / 400)
         out.append((poly.area, name, pt.x, pt.y, a3))
-    return sorted(out, reverse=True)[:7]
+    return sorted(out, reverse=True)[:_state_limit(span)]
 
 
 def _context_labels(plan: Plan, frames: int) -> list[dict]:
@@ -622,13 +731,13 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
             if (bx[2] - bx[0]) * k < len(name) * 15 * UI_SCALE + 40:
                 continue  # too small on screen for its name
             shown.append(((bx[2] - bx[0]) * (bx[3] - bx[1]), name, lx, ly, code))
-        states = _state_names(c, span, k) if span <= STATE_SPAN else []
+        states = _state_names(c, span, k) if span <= STATE_SPAN_WIDE else []
         by_country: dict[str, int] = {}
         for _, _, _, _, a3 in states:
             by_country[a3] = by_country.get(a3, 0) + 1
         for _, name, lx, ly, a3 in states:
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
-                        "level": "state"})
+                        "level": "state", **({"small": True} if span > STATE_SPAN else {})})
         shown = [s_ for s_ in shown if by_country.get(s_[4], 0) < 2]  # its states are named: no country name across them
         for _, name, lx, ly, _ in sorted(shown, reverse=True)[:10 if span > 40 else 8]:  # the biggest on screen
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
@@ -791,7 +900,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 episode_dir: Path | None = None) -> dict:
     """subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame]}].
 
-    Returns {"file", "events": [(block frame, kind, gain_db)], "credits": set, "warnings": list}.
+    Returns {"file", "events": [(block frame, kind, gain_db)], "credits": set, "warnings": list,
+    "flights": [(block frame, flight length)]}.
     """
     plan = Plan(style, captions, frames, episode_dir=episode_dir)
     for si, sub in enumerate(subs):
@@ -891,7 +1001,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 if any((view_box(c)[2] > 1.0) if side > 0 else (view_box(c)[0] < 0.0) for c in plan.cams):
                     rasters.append({**world, "x0": world["x0"] + side, "x1": world["x1"] + side})
         done: list[dict] = []
-        for c in (plan.cams if layer != "night" else _night_cams(plan)):
+        for c in (plan.cams + flight_views(plan.cams) if layer != "night" else _night_cams(plan)):
             if c["w"] > 0.45:  # the world image is sharp enough for continent-sized views
                 continue
             bx = view_box(c, 1.6)
@@ -924,7 +1034,9 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 done_modis.append((bx, day))
                 plan.credits.add(gibs.MODIS_CREDIT)
         done_s2: list[tuple] = []
-        for c in plan.cams:
+        # The stops, then the views the camera passes on a big zoom between them (flight_views): a pull-back from a
+        # close-up stays on Sentinel-2 until the frame is wide enough for Blue Marble.
+        for c in plan.cams + [v for v in flight_views(plan.cams) if v["w"] * 360 <= S2_MAX_SPAN]:
             span = c["w"] * 360
             if span > S2_MAX_SPAN:
                 continue
@@ -951,7 +1063,18 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 plan.warnings.append(f"Sentinel-2 image failed ({exc}); Blue Marble only for this view")
                 continue
             if r:
-                _note_mixed_days(r, f"{block_id} view ({span:.2f} degrees, {c.get('date') or 'recent'})", plan)
+                what = f"{block_id} view ({span:.2f} degrees{', passed on a zoom' if c['start'] < 0 else ''}, "                        f"{c.get('date') or 'recent'})"
+                bad = _s2_problems(r, c, out_dir)
+                if bad and span > S2_CLEAN_SPAN:
+                    # A seam or a hole on a wide view: Blue Marble instead (the view's S2_MAX_SPAN falls back to
+                    # S2_CLEAN_SPAN) rather than a patchwork of days on screen.
+                    plan.warnings.append(f"FIX: {what}: Sentinel-2 left out ({bad}); Blue Marble there. Narrow the view "
+                                         f"to {S2_CLEAN_SPAN:g} degrees or less, or give it a date window")
+                    (out_dir / r["src"]).unlink(missing_ok=True)
+                    continue
+                if bad:
+                    plan.warnings.append(f"FIX: {what}: Sentinel-2 image has {bad}; check it, or give the view a "
+                                         f"date window 'YYYY-MM-DD/YYYY-MM-DD'")
                 rasters.append(r)
     plan.credits.add(gibs.CREDIT)  # the Sentinel-2 line is added once by run.py, with the years of every block
 
@@ -981,7 +1104,36 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     out.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     print(f"  {block_id}: {len(plan.cams)} camera moves, {len(out_elements)} overlays, {len(rasters)} images, "
           f"{out.stat().st_size / 1e6:.2f} MB json, lods {[l['lod'] for l in lods]}")
-    return {"file": out.name, "events": plan.events, "credits": plan.credits, "warnings": plan.warnings}
+    return {"file": out.name, "events": plan.events, "credits": plan.credits, "warnings": plan.warnings,
+            "flights": plan.flights}
+
+
+def _s2_problems(r: dict, c: dict, out_dir: Path) -> str:
+    """What is wrong with a Sentinel-2 image inside its view (empty if nothing): a seam still strong after the colour
+    match (sentinel.mosaic's measure), or land in the view the image leaves without data (Blue Marble would show
+    through: the dark strip between two swaths at Granite Mountain, Texas render 5b)."""
+    out = []
+    if r.get("seam") is not None and r["seam"] > sentinel.SEAM_FIX:
+        out.append(f"a seam between days (difference {r['seam']:.3f} after matching)")
+    try:
+        img = Image.open(out_dir / r["src"])
+        alpha = np.asarray(img.getchannel("A").resize((480, max(1, round(480 * img.height / img.width)))), dtype=np.float32)
+    except (OSError, ValueError):
+        return "; ".join(out)
+    ih, iw = alpha.shape
+    v = view_box(c)
+    sx, sy = iw / (r["x1"] - r["x0"]), ih / (r["y1"] - r["y0"])
+    px0, py0 = max(0, int((v[0] - r["x0"]) * sx)), max(0, int((v[1] - r["y0"]) * sy))
+    px1, py1 = min(iw, int((v[2] - r["x0"]) * sx)), min(ih, int((v[3] - r["y0"]) * sy))
+    if px1 - px0 < 8 or py1 - py0 < 8:
+        return "; ".join(out)
+    land = np.asarray(land_mask((r["x0"], r["y0"], r["x1"], r["y1"]), (iw, ih), lakes=False), dtype=np.float32)
+    a, m = alpha[py0:py1, px0:px1], land[py0:py1, px0:px1] > 200
+    if m.sum() > 100:
+        hole = float(((a < 100) & m).sum() / m.sum())
+        if hole > sentinel.NODATA_FIX:
+            out.append(f"{hole:.1%} of the land in view without data")
+    return "; ".join(out)
 
 
 def _note_mixed_days(r: dict, what: str, plan: Plan) -> None:

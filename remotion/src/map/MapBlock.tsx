@@ -23,7 +23,9 @@ import {
 	type Xf,
 } from './geometry';
 import {Globe} from './Globe';
+import {BornNext, bornFrame, bornLayout} from '../components/bornCard';
 import {ChapterWindow} from '../components/ChapterTag';
+import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
 import {lineHitsBox, placeLabels, textWidth, type LabelLine, type LabelReq, type Placement} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
@@ -110,12 +112,13 @@ const onScreenOf = (r: Raster, xf: Xf) => {
 const PlacedImg: React.FC<{r: Raster; xf: Xf; filter?: string}> = ({r, xf, filter}) => (
 	<Img src={staticFile(`media/${r.src}`)} style={{...placeStyle(r, xf), filter}} />
 );
-const DateTag: React.FC<{text: string; side: 'left' | 'right'; opacity: number}> = ({text, side, opacity}) =>
+const DATE_TOP = 196; // below the on-screen text (a Short's hook line sits higher and runs to two lines: 410)
+const DateTag: React.FC<{text: string; side: 'left' | 'right'; opacity: number; top?: number}> = ({text, side, opacity, top = DATE_TOP}) =>
 	text && opacity > 0 ? (
 		<div
 			style={{
 				position: 'absolute',
-				top: H > W ? 410 : 196, // below the on-screen text (a Short's hook line sits higher and runs to two lines)
+				top: H > W ? 410 : top,
 				[side]: 64,
 				padding: '10px 22px',
 				borderRadius: 6,
@@ -134,6 +137,8 @@ const DateTag: React.FC<{text: string; side: 'left' | 'right'; opacity: number}>
 const Compare: React.FC<{el: CompareEl; xf: Xf; frame: number; fade: number; filter?: string}> = ({el, xf, frame, fade, filter}) => {
 	const t = clamp01((frame - el.in - el.hold) / Math.max(el.wipe, 1));
 	const lineX = W * (1 - easeInOut(t));
+	// The date on the right shares the top-right corner with the locator inset: below it while it is up.
+	const rightTop = belowLocator(React.useContext(TopRight), el.in, el.out + 8, DATE_TOP);
 	return (
 		<AbsoluteFill style={{opacity: fade}}>
 			<PlacedImg r={el.before} xf={xf} filter={filter} />
@@ -144,7 +149,7 @@ const Compare: React.FC<{el: CompareEl; xf: Xf; frame: number; fade: number; fil
 				<div style={{position: 'absolute', left: lineX - 2, top: 0, width: 4, height: H, background: 'rgba(255,255,255,0.92)', boxShadow: '0 0 16px rgba(0,0,0,0.6)'}} />
 			) : null}
 			<DateTag text={el.labelBefore} side="left" opacity={clamp01((lineX - W * 0.32) / (W * 0.08))} />
-			<DateTag text={el.labelAfter} side="right" opacity={clamp01((W * 0.86 - lineX) / (W * 0.08))} />
+			<DateTag text={el.labelAfter} side="right" opacity={clamp01((W * 0.86 - lineX) / (W * 0.08))} top={rightTop} />
 		</AbsoluteFill>
 	);
 };
@@ -161,7 +166,7 @@ const compact = (v: number) => {
 
 const cache = new Map<string, MapBlockData>();
 
-const useBlockData = (file: string): MapBlockData | null => {
+export const useBlockData = (file: string): MapBlockData | null => {
 	const [data, setData] = useState<MapBlockData | null>(cache.get(file) ?? null);
 	const [handle] = useState(() => (cache.has(file) ? null : delayRender(`map block ${file}`)));
 	useEffect(() => {
@@ -178,9 +183,27 @@ const useBlockData = (file: string): MapBlockData | null => {
 	return data;
 };
 
+// The map shots dissolving into / out of this one (Episode): block files and transition frames.
+export const MapNeighbours = React.createContext<{prev: string | null; next: string | null; tin: number; tout: number; dur: number} | null>(null);
+// Two maps whose views differ dissolve imagery into imagery, but their lines and names one after the other: the old
+// ones fade out over the first half of the transition, the new ones in over the second (Texas render 5b, 9:32: two
+// sets of dashed borders, offset, at once). Same view on both sides (a continued camera): nothing changes.
+const sameView = (a: View, b: View) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / Math.min(a.w, b.w) < 0.03 && Math.abs(Math.log(a.w / b.w)) < 0.03;
+const viewAt = (d: MapBlockData, f: number) => makeCamera(d.cams, d.rho, d.drift, d.fps).at(Math.max(0, Math.min(d.frames, f)));
+export type OverlayFade = {tin: number; tout: number; dur: number};
+
 export const MapBlock: React.FC<{file: string}> = ({file}) => {
 	const data = useBlockData(file);
-	return data ? <MapView data={data} /> : null;
+	const nb = React.useContext(MapNeighbours);
+	const prev = useBlockData(nb?.prev ?? file);
+	const next = useBlockData(nb?.next ?? file);
+	const fade = useMemo<OverlayFade | null>(() => {
+		if (!nb || !data || !prev || !next) return null;
+		const tin = nb.prev && !sameView(viewAt(prev, prev.frames - nb.tin / 2), viewAt(data, nb.tin / 2)) ? nb.tin : 0;
+		const tout = nb.next && !sameView(viewAt(data, nb.dur - nb.tout / 2), viewAt(next, nb.tout / 2)) ? nb.tout : 0;
+		return {tin, tout, dur: nb.dur};
+	}, [nb, data, prev, next]);
+	return data ? <MapView data={data} overlayFade={fade} /> : null;
 };
 
 // ------------------------------------------------------------------ labels
@@ -232,7 +255,8 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 		} else if (el.kind === 'context') {
 			const country = el.level !== 'city'; // states are named like countries, a little smaller
 			const state = el.level === 'state';
-			out.push({id, el, text: el.text, size: state ? 21 : country ? 23 : 22, spacing: state ? 3.5 : country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
+			const small = state && el.small; // a whole country's states (maps.STATE_SPAN_WIDE): smaller, quieter
+			out.push({id, el, text: el.text, size: small ? 18 : state ? 21 : country ? 23 : 22, spacing: small ? 2.6 : state ? 3.5 : country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
 		}
 	});
 	return out.map((l) => ({...l, size: l.size * S, spacing: l.spacing * S, r: l.r * S}));
@@ -315,9 +339,26 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	ax = Math.min(Math.max(ax, 8 * S), W - 8 * S);
 	const ly = Math.min(Math.max(ay - 38 * S, box[1] + h), box[3] - h);
 	const lx = side > 0 ? Math.min(ax + gap + w / 2, box[2] - w / 2) : Math.max(ax - gap - w / 2, box[0] + w / 2);
+	// A leader must reach from the edge to the name: pushed against the frame's edge, the name came back over the
+	// region and its leader shrank to a stub pointing nowhere. Then the other side, else the name goes inside.
+	const reach = side > 0 ? lx - w / 2 - ax : ax - (lx + w / 2);
+	if (reach < MIN_LEADER * S) {
+		if (!forceSide) {
+			const alt = hlLayout(l, el, rings, xf, box, side > 0 ? -1 : 1);
+			if (alt.mode === 'out' && leaderReach(alt, xf) >= MIN_LEADER * S) return alt;
+		}
+		const [ux, uy] = unit(Math.min(Math.max(px, Math.max(bx0, 0) + w / 2 + 20 * S), Math.min(bx1, W) - w / 2 - 20 * S), Math.min(Math.max(py, box[1] + h), box[3] - h));
+		return {mode: 'in', side: 1, ax: ux, ay: uy, cx: ux, cy: uy, w, h};
+	}
 	const [uax, uay] = unit(ax, ay);
 	const [ucx, ucy] = unit(lx, ly);
 	return {mode: 'out', side, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
+};
+const MIN_LEADER = 44; // px between a region's edge and its outside name
+const leaderReach = (y: HlLayout, xf: Xf) => {
+	const [cx] = toScreen(xf, y.cx, y.cy);
+	const [ax] = toScreen(xf, y.ax, y.ay);
+	return y.side > 0 ? cx - y.w / 2 - ax : ax - (cx + y.w / 2);
 };
 
 // Label spots beside a line (screen px), from its middle outwards, above/left first: offsets from the anchor (sx, sy).
@@ -387,7 +428,7 @@ const arcPts = (el: ArrowEl, xf: Xf, n = 24): number[] | null => {
 
 // ------------------------------------------------------------------ the map
 
-const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
+const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> = ({data, overlayFade}) => {
 	const frame = useCurrentFrame();
 	const style: MapStyle = STYLES[data.style] ?? STYLES.satellite;
 	const q = data.q;
@@ -438,7 +479,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		let prev = new Map<string, Placement>();
 		let prevHl = new Map<string, HlLayout>();
 		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
-		return frames.map((f) => {
+		const list = frames.map((f) => {
 			const cam = camera.at(arrivalOf(f));
 			const xf = xfOf(cam);
 			const hl = new Map<string, HlLayout>();
@@ -526,6 +567,38 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 			prevHl = hl;
 			return {f, placements: prev, hl};
 		});
+		// Hysteresis for the quiet context names (states, countries, cities): a name shows for at least 1.5 s or not at
+		// all, and once gone it stays away for at least 1.25 s (of two showings closer than that, the longer stays). A
+		// name that lost its spot to an arriving label and got it back a moment later blinked in and out (Texas render
+		// 5b, 15:47-15:49: TEXAS).
+		const at = (k: number) => (k < list.length ? list[k].f : Infinity);
+		for (const l of labelEls) {
+			if (l.el.kind !== 'context') continue;
+			let runs: [number, number][] = [];
+			for (let k = 0; k < list.length; k++) {
+				if (!list[k].placements.get(l.id)?.visible) continue;
+				let j = k;
+				while (j + 1 < list.length && list[j + 1].placements.get(l.id)?.visible) j++;
+				runs.push([k, j]);
+				k = j;
+			}
+			const len = ([k, j]: [number, number]) => Math.min(at(j + 1), l.el.out) - Math.max(at(k), l.el.in);
+			const keep = runs.filter((r) => len(r) >= 36);
+			for (let changed = true; changed; ) {
+				changed = false;
+				for (let k = 0; k + 1 < keep.length; k++) {
+					if (at(keep[k + 1][0]) - at(keep[k][1] + 1) >= 30) continue;
+					keep.splice(len(keep[k]) >= len(keep[k + 1]) ? k + 1 : k, 1);
+					changed = true;
+					break;
+				}
+			}
+			runs = runs.filter((r) => !keep.includes(r));
+			for (const r of runs) {
+				for (let m = r[0]; m <= r[1]; m++) list[m].placements.set(l.id, {...list[m].placements.get(l.id)!, visible: false});
+			}
+		}
+		return list;
 	}, [camera, labelEls, data, decoded]);
 
 	const cam: View = camera.at(frame);
@@ -533,6 +606,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 	const offsets = wrapOffsets(cam);
 	const span = cam.w * 360;
 
+	const wideStates = clamp01((span - 30) / 40); // 0 at a region, 1 at a whole country
 	// Level of detail: the finest one that covers the view at this zoom.
 	const halfH = (cam.w * H) / W / 2;
 	const lod =
@@ -601,17 +675,42 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		for (const k of data.cams) if (f > k.start && f < k.start + k.frames) return k.start + k.frames;
 		return f;
 	};
+	// Whether a stop has a scale bar is decided by the stop's own width (the camera's keyframe), not by the slowly
+	// drifting view: a 35-degree stop crossed the old 26-34 degree fade during its push-in and showed a ghost "200 mi"
+	// (Texas render 5b, 2:36) next to stops with none (2:33).
+	const stopKey = data.cams.reduce<(typeof data.cams)[number] | null>((a, k) => (k.start <= frame && (!a || k.start >= a.start) ? k : a), null) ?? data.cams[0];
+	const stopSpan = stopKey ? stopKey.w * 360 : span;
 	const still = data.cams.reduce(
 		(a, k) => (k.frames <= 0 ? a : a * (1 - smooth(k.start - 6, k.start, frame) * (1 - smooth(k.start + k.frames, k.start + k.frames + 10, frame)))),
 		1,
 	);
 	const chapterWin = React.useContext(ChapterWindow);
-	const chapterOn = chapterWin ? smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 0;
-	// The chapter opener's band (ChapterTag: 230 px high, its bottom 190 px above the frame's, fading out to the
-	// right): only what really sits under it hides while it shows. A whole corner used to empty out (3:02: a name
-	// above the band vanished for 4 s and came back), and a marker could stay without its name (5:23).
-	const BAND: [number, number, number, number] = [0, H - 190 - 230 - 8, 1250, H - 190 + 8];
-	const inBand = (x0: number, y0: number, x1: number, y1: number) => x0 < BAND[2] && x1 > BAND[0] && y0 < BAND[3] && y1 > BAND[1];
+	const chapterOn = chapterWin ? smooth(chapterWin.from - 8, chapterWin.from, frame) * (1 - smooth(chapterWin.to, chapterWin.to + 8, frame)) : 0;
+	// The chapter opener (ChapterTag): only what really sits under its words hides while it shows (chapterBox). A whole
+	// corner used to empty out (3:02: a name above the band vanished for 4 s and came back; 13:10 in render 5b: TEXAS
+	// under the band's empty, faded right half), and a marker could stay without its name (5:23).
+	const BAND: [number, number, number, number] = chapterWin?.box ?? [0, 0, 0, 0];
+	// The top-right corner's overlays (locator inset, question card, year / THEN-NOW tags; components/CornerTag): what
+	// sits under one steps aside the same way while it shows. Returns how far a box is hidden (0-1).
+	const corner = React.useContext(CornerWindow);
+	// A photo born from this map (the next shot) sits on it as a small card first: the labels it covers fade out
+	// instead of being cut by its edge (BornFromMap; the card's geometry from components/bornCard).
+	const bornNext = React.useContext(BornNext);
+	const bornLay = useMemo(() => (bornNext ? bornLayout(bornNext.born, data, camera, bornNext.fill) : null), [bornNext, data, camera]);
+	const card = bornNext && bornLay && frame >= bornNext.from - 1 ? bornFrame(bornNext.born, bornLay, camera, Math.max(0, frame - bornNext.from), bornNext.tin) : null;
+	const inBand = (x0: number, y0: number, x1: number, y1: number) => {
+		let hide = chapterOn > 0 && x0 < BAND[2] && x1 > BAND[0] && y0 < BAND[3] && y1 > BAND[1] ? chapterOn : 0;
+		for (const c of corner) {
+			const on = smooth(c.from - 8, c.from, frame) * (1 - smooth(c.to, c.to + 8, frame));
+			if (on > hide && x0 < c.box[2] && x1 > c.box[0] && y0 < c.box[3] && y1 > c.box[1]) hide = on;
+		}
+		if (card) {
+			const [c0, c1, c2, c3] = card.card;
+			const on = clamp01((frame - bornNext!.from + 2) / 6);
+			if (on > hide && x0 < c2 + 10 && x1 > c0 - 10 && y0 < c3 + 10 && y1 > c1 - 10) hide = on;
+		}
+		return hide;
+	};
 	const underBand = (l: LabelEl, p: Placement, lay?: HlLayout) => {
 		if (lay) {
 			const [cx, cy] = toScreen(xf, lay.cx, lay.cy);
@@ -706,6 +805,11 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 		return now <= 0 ? 0 : Math.min(now, pastCams.reduce((a, c) => a + s2ImageOpacity(r, c.w), 0) / 10);
 	};
 
+	// Lines and names hand over one after the other to a map with another view (MapNeighbours above).
+	const overlay = overlayFade
+		? (overlayFade.tin > 0 ? clamp01((frame - overlayFade.tin / 2) / (overlayFade.tin / 2)) : 1) *
+			(overlayFade.tout > 0 ? 1 - clamp01((frame - (overlayFade.dur - overlayFade.tout)) / (overlayFade.tout / 2)) : 1)
+		: 1;
 	return (
 		<AbsoluteFill style={{backgroundColor: style.ocean, overflow: 'hidden'}}>
 			{style.vector ? (
@@ -744,7 +848,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					<Compare key={`cmp${i}`} el={el} xf={xf} frame={frame} fade={visible[i]} filter={style.rasterFilter === 'none' ? undefined : style.rasterFilter} />
 				) : null,
 			)}
-			<svg width={W} height={H} style={{position: 'absolute'}}>
+			<svg width={W} height={H} style={{position: 'absolute', opacity: overlay}}>
 				{style.vector ? (
 					<>
 						<path d={pathOf(lod.lakesR, xf, offsets, true)} fill={style.lake} />
@@ -836,16 +940,18 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 				/>
 				{/* State lines: a dark halo under a bright dashed line, so they read on any imagery (2026-12-07: the user saw
 				    the state names but not their borders; the old 42 % thin white dash vanished on satellite land). */}
-				{lod.statesR.length && span < 30 ? (
-					<g opacity={clamp01((30 - span) / 8)}>
-						<path d={pathOf(lod.statesR, xf, offsets, false)} fill="none" stroke="#000000" strokeOpacity={0.5} strokeWidth={4.5 * S} strokeLinejoin="round" />
+				{lod.statesR.length && span < STATE_LINES_MAX ? (
+					// State lines up to a whole country (US or Texas scale, with the state names: maps.STATE_SPAN_WIDE),
+					// thinner and quieter the wider the view so they do not net the map over.
+					<g opacity={clamp01((STATE_LINES_MAX - span) / 8)}>
+						<path d={pathOf(lod.statesR, xf, offsets, false)} fill="none" stroke="#000000" strokeOpacity={0.5 - 0.15 * wideStates} strokeWidth={(4.5 - 1.5 * wideStates) * S} strokeLinejoin="round" />
 						<path
 							d={pathOf(lod.statesR, xf, offsets, false)}
 							fill="none"
 							stroke="#ffffff"
-							strokeOpacity={0.88}
-							strokeWidth={2.2 * S}
-							strokeDasharray={`${12 * S} ${6 * S}`}
+							strokeOpacity={0.88 - 0.28 * wideStates}
+							strokeWidth={(2.2 - 0.8 * wideStates) * S}
+							strokeDasharray={`${(12 - 4 * wideStates) * S} ${(6 - 2 * wideStates) * S}`}
 							strokeLinejoin="round"
 						/>
 					</g>
@@ -890,7 +996,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 				)}
 				{data.elements.map((el, i) =>
 					el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
-						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - chapterOn * (markerUnderBand(el) ? 1 : 0))} />
+						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el))} />
 					) : null,
 				)}
 				{labelEls.map((l) => {
@@ -905,7 +1011,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					return placementsOf(l.id, l.el.kind === 'highlight').map(({p, lay: lay0, a: vis0}, k) => {
 					const key = `${l.id}-${k}`;
 					if (vis0 <= 0) return null;
-					const vis = vis0 * (1 - chapterOn * (underBand(l, p, lay0) ? 1 : 0));
+					const vis = vis0 * (1 - underBand(l, p, lay0));
 					if (vis <= 0) return null;
 					if (l.el.kind === 'highlight') {
 						const el = l.el as HighlightEl;
@@ -952,7 +1058,7 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 											{sub}
 										</text>
 									) : null}
-									{!out ? <rect x={cx - 26 * S} y={(sub ? subBase : mainBase) + 11 * S} width={52 * S} height={3 * S} fill={color} /> : null}
+									{/* No accent bar under an inside name any more: it read as a stub leader pointing nowhere (render 5b). */}
 								</g>
 							</g>
 						);
@@ -1007,13 +1113,13 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 					});
 				})}
 			</svg>
-			{H < W && span > 0.1 && span < 34 ? (
+			{H < W && span > 0.1 && stopSpan < SCALE_MAX_SPAN ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
 					<ScaleBar
 						cam={cam}
 						hold={camera.at(arrivalAt(frame))}
 						style={style}
-						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - clamp01((span - 26) / 8)) * (1 - globeFade) * (chapterWin ? 1 - smooth(chapterWin[0] - 8, chapterWin[0], frame) * (1 - smooth(chapterWin[1], chapterWin[1] + 8, frame)) : 1)}
+						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay}
 					/>
 				</svg>
 			) : null}
@@ -1028,7 +1134,10 @@ const MapView: React.FC<{data: MapBlockData}> = ({data}) => {
 
 // ------------------------------------------------------------------ overlay pieces
 
-// Scale bar bottom left (2026-12-07 look): a round distance in miles at the view's centre latitude.
+// Scale bar bottom left (2026-12-07 look): a round distance in miles at the view's centre latitude, on stops narrower
+// than SCALE_MAX_SPAN degrees (all or nothing per stop).
+const SCALE_MAX_SPAN = 40;
+const STATE_LINES_MAX = 75; // widest view (degrees) with state / province lines
 const NICE_MI = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
 const ScaleBar: React.FC<{cam: View; hold: View; style: MapStyle; opacity: number}> = ({cam, hold, style, opacity}) => {
 	if (opacity <= 0) return null;

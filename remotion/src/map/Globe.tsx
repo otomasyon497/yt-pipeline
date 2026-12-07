@@ -71,14 +71,29 @@ const RasterGlobe: React.FC<{tex: Texture; lon: number; lat: number; r: number}>
 				const vx = x * e[0] + y * n[0] + z * c[0];
 				const vy = x * e[1] + y * n[1] + z * c[1];
 				const vz = x * e[2] + y * n[2] + z * c[2];
-				const u = Math.floor(((Math.atan2(vy, vx) + Math.PI) / (2 * Math.PI)) * tw) % tw;
-				const v = Math.min(th - 1, Math.floor(((Math.PI / 2 - Math.asin(vz)) / Math.PI) * th));
-				const ti = (v * tw + u) * 4;
+				// bilinear texture sampling: at the end of the dive a texel covers several pixels, and nearest
+				// sampling showed blocks (Texas render 5b, 0:58-1:00)
+				const uf = ((Math.atan2(vy, vx) + Math.PI) / (2 * Math.PI)) * tw - 0.5;
+				const vf = Math.min(th - 1.001, Math.max(0, ((Math.PI / 2 - Math.asin(vz)) / Math.PI) * th - 0.5));
+				const u0 = Math.floor(uf);
+				const v0 = Math.floor(vf);
+				const fu = uf - u0;
+				const fv = vf - v0;
+				const ua = ((u0 % tw) + tw) % tw;
+				const ub = (ua + 1) % tw;
+				const t00 = (v0 * tw + ua) * 4;
+				const t01 = (v0 * tw + ub) * 4;
+				const t10 = ((v0 + 1) * tw + ua) * 4;
+				const t11 = ((v0 + 1) * tw + ub) * 4;
+				const w00 = (1 - fu) * (1 - fv);
+				const w01 = fu * (1 - fv);
+				const w10 = (1 - fu) * fv;
+				const w11 = fu * fv;
 				const shade = 0.42 + 0.58 * Math.pow(z, 0.55);
 				const oi = (py * cw + px) * 4;
-				o[oi] = data[ti] * shade;
-				o[oi + 1] = data[ti + 1] * shade;
-				o[oi + 2] = data[ti + 2] * shade;
+				o[oi] = (data[t00] * w00 + data[t01] * w01 + data[t10] * w10 + data[t11] * w11) * shade;
+				o[oi + 1] = (data[t00 + 1] * w00 + data[t01 + 1] * w01 + data[t10 + 1] * w10 + data[t11 + 1] * w11) * shade;
+				o[oi + 2] = (data[t00 + 2] * w00 + data[t01 + 2] * w01 + data[t10 + 2] * w10 + data[t11 + 2] * w11) * shade;
 				o[oi + 3] = 255;
 			}
 		}
@@ -88,7 +103,9 @@ const RasterGlobe: React.FC<{tex: Texture; lon: number; lat: number; r: number}>
 };
 
 // Globe intro: spins from (fromLon, fromLat) to the first view's centre while diving in, then fades out
-// over the flat map, whose scale it matches at the end.
+// over the flat map, whose scale it matches at the end (a wide view: maps.GLOBE_HAND_SPAN; the flat map's own
+// camera takes the zoom on from there, on sharp imagery).
+const SPIN_DONE = 0.78; // share of the dive by which the spin is over
 export const Globe: React.FC<{spec: GlobeSpec; style: MapStyle; frame: number; endW: number; fade: number}> = ({spec, style, frame, endW, fade}) => {
 	const tex = useTexture(spec.texture);
 	const land = useMemo(() => {
@@ -104,9 +121,13 @@ export const Globe: React.FC<{spec: GlobeSpec; style: MapStyle; frame: number; e
 	}, [spec.land]);
 	const graticule = useMemo(() => geoGraticule10(), []);
 
-	const t = easeInOut(Math.min(1, Math.max(0, frame / spec.frames)));
-	const lon = spec.fromLon + (spec.toLon - spec.fromLon) * t;
-	const lat = spec.fromLat + (spec.toLat - spec.fromLat) * t;
+	const raw = Math.min(1, Math.max(0, frame / spec.frames));
+	const t = easeInOut(raw);
+	// The spin settles on the target before the last part of the dive: spinning and diving together, the close end of
+	// the dive passed over the wrong place (Texas render 5b: Baja California on the way to Texas).
+	const tp = easeInOut(Math.min(1, raw / SPIN_DONE));
+	const lon = spec.fromLon + (spec.toLon - spec.fromLon) * tp;
+	const lat = spec.fromLat + (spec.toLat - spec.fromLat) * tp;
 	const r0 = H * 0.4;
 	const r1 = W / endW / (2 * Math.PI * Math.cos((spec.toLat * Math.PI) / 180));
 	const r = r0 * Math.pow(r1 / r0, t);

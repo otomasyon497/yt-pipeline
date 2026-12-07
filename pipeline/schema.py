@@ -257,6 +257,26 @@ class MapSpec(BaseModel):
         return self
 
 
+class Now(BaseModel):
+    """Then and now (documentary device, 2026-12-07): the archive photo slowly turns into today's Sentinel-2 view of
+    the same spot (a soft wipe), with a THEN / NOW corner tag. Only where the photo's place is exactly known."""
+    lon: float
+    lat: float
+    span: float = Field(0.12, ge=0.04, le=1.0)  # degrees of longitude across the frame (10 m imagery: 0.08-0.3 reads best)
+    at: Optional[Union[int, str]] = None  # word / phrase where the turn starts; None = a third into the shot
+    then: Optional[str] = Field(None, max_length=12)  # tag over the photo, e.g. "1927"; default: the shot's 'year'
+    date: Optional[str] = None  # imagery window "YYYY-MM-DD/YYYY-MM-DD"; default: the least cloudy recent scenes
+    # short name beside the ring at the exact spot on today's view, e.g. "DALHART"; default "HERE IN <then>"
+    label: Optional[str] = Field(None, max_length=24)
+
+    @model_validator(mode="after")
+    def _date(self):
+        if self.date:
+            for part in self.date.split("/"):
+                date.fromisoformat(part)
+        return self
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -281,6 +301,14 @@ class Shot(BaseModel):
     author: Optional[str] = None
     where: Optional[PlaceRef] = None  # stock / photo / ai_image: "where are we" mini map in the corner
     where_label: Optional[str] = None  # default: the place name
+    # Documentary devices (user, 2026-12-07; spread rules in pipeline/devices.py, checked by tools/episode_check.py).
+    # photo right after a map shot: it first sits as a small card pinned at this place on that map, then grows to
+    # fill the screen. true = the last place marked in that map shot; a gazetteer name or [lon, lat] otherwise.
+    from_map: Optional[Union[Literal[True], str, tuple[float, float]]] = None
+    now: Optional[Now] = None  # photo: turns into today's satellite view of the same spot (then and now)
+    year: Optional[int] = Field(None, ge=1, le=2100)  # quiet year stamp (top right) when the story jumps in time
+    # sound under this shot (opt-in): wind (dust storms, weather), paper, whoosh; none = no automatic sound here
+    sfx: Optional[Literal["wind", "paper", "whoosh", "none"]] = None
 
     @model_validator(mode="after")
     def _required(self):
@@ -300,6 +328,8 @@ class Shot(BaseModel):
             raise ValueError(f"shot type '{self.type}' is missing its required field")
         if self.where is not None and self.type not in ("stock", "photo", "ai_image", "film", "map"):
             raise ValueError("'where' (locator inset) is for stock, photo, film, ai_image and map (close-up) shots")
+        if (self.from_map is not None or self.now is not None) and self.type != "photo":
+            raise ValueError("'from_map' and 'now' are for photo shots")
         return self
 
 
@@ -313,6 +343,7 @@ class Paragraph(BaseModel):
     text: str
     shots: list[Shot] = Field(default_factory=list)
     ask: Optional[Ask] = None
+    year: Optional[int] = Field(None, ge=1, le=2100)  # year stamp as the paragraph starts (see Shot.year)
 
     def _find(self, at: Union[int, str], start: int) -> int:
         """Word index of an anchor; phrases are searched from word `start` on."""
@@ -355,6 +386,12 @@ class Paragraph(BaseModel):
                         raise ValueError(f"chart reveal anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
                     idxs.append(idx)
                 out.append(idxs)
+                continue
+            if shot.now is not None and shot.now.at is not None:  # then and now: the turn is the photo's one step
+                idx = self._find(shot.now.at, start + 1)
+                if not start < idx < end:
+                    raise ValueError(f"now.at {shot.now.at!r} is outside its photo shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
+                out.append([idx])
                 continue
             for j, step in enumerate(shot.map.steps if shot.type == "map" and shot.map else []):
                 if step.at is None:
@@ -424,6 +461,10 @@ class Script(BaseModel):
     photo_motion: Literal["kenburns", "parallax"] = "kenburns"  # parallax: full-frame photos get a 2.5D move (depth map)
     sfx_bank: Literal["procedural", "earshot"] = "procedural"  # sound effects: own numpy ones or earshot's designed bank
     look: Literal["none", "warm", "cool"] = "none"  # one colour grade + vignette on every stock / photo / AI shot
+    # The documentary devices as a toolkit (user, 2026-12-07): automatic sounds (soft whoosh on large map moves only,
+    # paper on some archive photos; pipeline/devices.py) and episode_check demands each device within its per-video
+    # range. The explicit fields (from_map, now, year, sfx) work without it.
+    devices: bool = False
     # Episodes made before 2026-11-05 may keep their stock and AI shots when re-rendered; new ones may not.
     legacy_stock: bool = False
     # Episodes made before 2026-11-08 may stay outside 15-20 minutes when re-rendered; new ones may not (run.prepare).

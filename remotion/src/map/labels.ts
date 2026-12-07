@@ -93,6 +93,9 @@ export const boxOf = (req: LabelReq, p: Placement): Box => {
 	return [x0 - 6, yb - req.h * 0.9 - 4, x0 + req.w + 6, yb + req.h * 0.25 + 4];
 };
 
+const GAP_X = 18;
+const GAP_Y = 3;
+
 // Greedy placement inside `bounds` (screen px). `previous` keeps a label where it was if that spot is still free (no jumping).
 // Lines (routes, leaders) are avoided when a free spot off them exists; otherwise the label still shows (2026-12-07).
 export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string, Placement>, lines: LabelLine[] = []): Map<string, Placement> => {
@@ -101,7 +104,10 @@ export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string,
 	const inside = (b: Box) => b[0] >= bounds[0] && b[1] >= bounds[1] && b[2] <= bounds[2] && b[3] <= bounds[3];
 	// Markers are obstacles for every label but their own.
 	const markers = reqs.filter((r) => r.r > 0).map((r) => ({id: r.id, box: [r.x - r.r - 2, r.y - r.r - 2, r.x + r.r + 2, r.y + r.r + 2] as Box}));
-	const free = (b: Box, id: string) => inside(b) && !taken.some((t) => overlaps(t, b)) && !markers.some((m) => m.id !== id && overlaps(m.box, b));
+	// Two names keep a clear gap (GAP_X / GAP_Y on top of boxOf's padding): side by side on one line at 12 px they read
+	// as one label (Texas render 5b, 11:04: "TEXAS PANHANDLE Santa Fe").
+	const near = (t: Box, b: Box) => overlaps([t[0] - GAP_X, t[1] - GAP_Y, t[2] + GAP_X, t[3] + GAP_Y], b);
+	const free = (b: Box, id: string) => inside(b) && !taken.some((t) => near(t, b)) && !markers.some((m) => m.id !== id && overlaps(m.box, b));
 	const hits = (b: Box, id: string) => {
 		const pad: Box = [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6];
 		let n = 0;

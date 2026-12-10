@@ -6,7 +6,7 @@
  "map_style": "satellite",
  "look": "none",
  "photo_upscale": true,
- "photo_motion": "parallax",
+ "photo_motion": "kenburns",
  "devices": true,
  "sources": [
   "episodes/texas-panhandle/research.md and factcheck.md",
@@ -260,16 +260,42 @@
        ]
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "in 2024, a single",
-       "photo": "File:Burn Scar from the Smokehouse Creek Fire (MODIS 2024-03-05).jpg",
-       "on_screen_text": "The burn scars from orbit, 2 March 2024",
-       "photo_crop": [
-        0.1,
-        0.27,
-        0.86,
-        0.79
-       ]
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.72,
+           "lat": 35.8,
+           "span": 2.0
+          },
+          "highlight": [
+           "file:smokehouse_fire.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Canadian",
+            "lon": -100.38,
+            "lat": 35.91,
+            "kind": "city",
+            "label": "Canadian"
+           },
+           {
+            "name": "Stinnett",
+            "lon": -101.44,
+            "lat": 35.83,
+            "kind": "city",
+            "label": "Stinnett",
+            "icon": "fire"
+           }
+          ],
+          "date": "2024-03-04/2024-03-20"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "After the fire, March 2024"
       }
      ]
     },
@@ -1156,11 +1182,11 @@
         -101.45,
         35.89
        ],
-       "on_screen_text": "The fight at Adobe Walls, in a Native drawing (c. 1884)",
+       "on_screen_text": "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist",
        "photo_crop": [
-        0.02,
+        0.12,
         0.18,
-        0.975,
+        0.66,
         0.93
        ]
       }
@@ -2286,20 +2312,8 @@
      "text": "The ranch's headquarters went up at Channing in 1890, and a town on the New Mexico line was named Farwell after the men who owned it all.",
      "shots": [
       {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Statement of significance - XIT Ranch Headquarters, Fifth and West Railroad Avenue, Channing, Hartley County, TX HABS TX-3537 (sheet 1 of 10).tif",
-       "on_screen_text": "The XIT headquarters at Channing (HABS)",
-       "photo_crop": [
-        0.568,
-        0.585,
-        0.937,
-        0.89
-       ]
-      },
-      {
        "type": "map",
-       "at": "and a town on",
+       "at": 0,
        "map": {
         "steps": [
          {
@@ -2315,7 +2329,12 @@
             "lat": 35.68,
             "kind": "site",
             "label": "Channing (XIT headquarters)"
-           },
+           }
+          ]
+         },
+         {
+          "at": "and a town on",
+          "places": [
            {
             "name": "Hereford",
             "lon": -102.4,
@@ -2726,10 +2745,12 @@
      "text": "In the fall of 1878 Billy the Kid rode into Tascosa with a herd of stolen horses to sell to the big ranches.",
      "shots": [
       {
-       "type": "photo",
+       "type": "document",
        "at": 0,
-       "photo": "File:Billy the Kid, by Ben Wittick, crop.jpg",
-       "on_screen_text": "Billy the Kid"
+       "document": {
+        "text": "I do hereby sell and deliver to Henry F. Hoyt one Sorrel Horse ... for the sum of Seventy five dollars",
+        "source": "Bill of sale signed W. H. Bonney (Billy the Kid), Tascosa, 24 October 1878"
+       }
       }
      ]
     },
@@ -4379,10 +4400,40 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "the largest wildfire in",
-       "photo": "File:Burn Scar from the Smokehouse Creek Fire (MODIS 2024-03-05).jpg",
-       "on_screen_text": "The burn scars from orbit (MODIS, 2 March 2024)"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.754,
+           "lat": 35.582,
+           "span": 8.998
+          },
+          "highlight": [
+           "file:smokehouse_fire.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Canadian",
+            "lon": -100.38,
+            "lat": 35.91,
+            "kind": "city",
+            "label": "Canadian"
+           },
+           {
+            "name": "Stinnett",
+            "lon": -101.44,
+            "lat": 35.83,
+            "kind": "city",
+            "label": "Stinnett",
+            "icon": "fire"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       }
      ]
     },
@@ -4419,11 +4470,12 @@
         "steps": [
          {
           "view": {
-           "lon": -101.754,
-           "lat": 35.582,
-           "span": 8.998
+           "lon": -100.716,
+           "lat": 35.748,
+           "span": 3.464
           },
           "highlight": [
+           "file:smokehouse_fire.geojson@neutral",
            "file:ri_on_fire.geojson@neutral"
           ],
           "places": [

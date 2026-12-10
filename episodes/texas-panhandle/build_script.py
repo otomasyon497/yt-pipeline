@@ -149,6 +149,8 @@ XIT10 = XIT10_ALT = "file:xit10.geojson@red"
 WV_ON = "file:wv_on_ph.geojson@neutral"
 DRI_ON = "file:dri_on_ph.geojson@neutral"
 RI_FIRE = "file:ri_on_fire.geojson@neutral"
+FIRE_AREA = "file:smokehouse_fire.geojson@red"  # NIFC final perimeter (geo/make_fire.py); replaces the MODIS scar photo (user 2026-12-10: unreadable)
+FIRE_AREA_N = "file:smokehouse_fire.geojson@neutral"
 OLDHAM = "file:county_oldham.geojson@red"
 HARTLEY = "file:county_hartley.geojson@red"
 HUTCH = "file:county_hutchinson.geojson@red"
@@ -220,7 +222,7 @@ PH_BISON2 = "Bison Caprock Canyons SP Texas 2023.jpg"
 PH_XIT_COWBOYS = "XIT cowboys.jpg"
 PH_XIT_HQ = "Statement of significance - XIT Ranch Headquarters, Fifth and West Railroad Avenue, Channing, Hartley County, TX HABS TX-3537 (sheet 1 of 10).tif"
 PH_BILLY = "Billy the Kid, by Ben Wittick, crop.jpg"
-PH_BILLY_SALE = "Billy the Kid's Bill of Sale, October 24, 1878, Tascosa, Texas.jpg"
+PH_BILLY_SALE = "Billy the Kid's Bill of Sale, October 24, 1878, Tascosa, Texas.jpg 2.jpg"  # 440 px scan (the 352 px one is the same paper)
 PH_AMA_1943 = "General view of the city and the Atchison, Topeka, and Santa Fe Railroad1a34718v.jpg"
 PH_AMA_MAP36 = "Map of Amarillo, Texas 1936.jpg"
 PH_AMA_SKY = "Amarillo skyline, 2007.jpg"
@@ -391,8 +393,9 @@ chapter(
     P("P5",
       photo(0, PH_PD1, "Palo Duro Canyon", crop=PD1_CROP),
       photo("Where one Sunday afternoon", PH_SPEARMAN, "Spearman, Texas, 14 April 1935", crop=(0.0, 0.0, 1.0, 0.865), sfx="wind"),
-      # was the TMO image with NASA's labels, a "Detail" box and a cut "Oklahom[a]": the clean MODIS scene, scars only
-      photo("in 2024, a single", PH_FIRE_SCAR, "The burn scars from orbit, 2 March 2024", crop=FIRE_SCAR_CROP)),
+      # the burned land itself, right after the fire, with the official perimeter (the MODIS false-colour scene was unreadable, user 2026-12-10)
+      m("in 2024, a single", v(near(-100.72, 35.80, 2.0), highlight=[FIRE_AREA], places=[CANADIAN, STINNETT], date=FIRE),
+        text="After the fire, March 2024")),
     P("P6",  # the channel ident ("On Ink & Orbit today"): a globe that dives into the land around Amarillo;
              # the land itself (the red Panhandle frame was on screen ~9 times, audit 5b; a Texas-wide view would be a 3rd twin of 0:08)
       {**m(0), "map": {"steps": [v(near(-101.75, 35.1, 3.0), places=[AMARILLO, CANYON_T, PALODURO])], "cut": True, "globe": True}}),
@@ -452,8 +455,10 @@ chapter(
       m(0, v(PHV, highlight=["file:panhandle.geojson@neutral"], places=[ADOBE, AMARILLO, BORGER, PAMPA, SPEARMAN])),
       sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River"), year=1874),  # 1908 magazine photo dropped (2026-12-07): 600 px source, too soft once its caption is cut off
     P("P16b",
-      photo(0, PH_ADOBE_ART, "The fight at Adobe Walls, in a Native drawing (c. 1884)", crop=(0.02, 0.18, 0.975, 0.93),
-            from_map=[-101.45, 35.89])),  # born from the site on the close-up before  # handwritten inscription top right off
+      # user 2026-12-10 could not tell what the thin strip showed: the wagon and the first building, full frame, plain label
+      # (no Isa-tai photo is large enough: 299-444 px; Adobe Walls photos are CC BY-SA)
+      photo(0, PH_ADOBE_ART, "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist", crop=(0.12, 0.18, 0.66, 0.93),
+            from_map=[-101.45, 35.89])),  # born from the site on the close-up before
     P("P17",
       sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls"),
       stat("knocked a warrior off", "~1,500 YD", "Billy Dixon's famous shot (as told; disputed)", PH_EN)),
@@ -543,9 +548,10 @@ chapter(
     P("P31",
       sat(0, -102.95, 35.10, 0.25, "Former XIT range, Deaf Smith County")),  # Hereford 1909 moved to ch. 5 only (was a repeat)
     P("P31b",
-      photo(0, PH_XIT_HQ, "The XIT headquarters at Channing (HABS)", crop=(0.568, 0.585, 0.937, 0.89)),
-      # along the New Mexico line, with the towns around (the XIT strip was on screen 5 times, audit 5b)
-      m("and a town on", v(near(-102.6, 35.0, 4.2), places=[CHANNING, HEREFORD, AMARILLO]), step("named Farwell after", places=[FARWELL])), year=1890),
+      # the HABS drawing read as a technical sheet (user 2026-12-10); no PD photo of the building: Channing marked on the map
+      # first, then the towns around along the New Mexico line (the XIT strip was on screen 5 times, audit 5b)
+      m(0, v(near(-102.6, 35.0, 4.2), places=[CHANNING]), step("and a town on", places=[HEREFORD, AMARILLO]),
+        step("named Farwell after", places=[FARWELL])), year=1890),
     P("P32",
       photo(0, PH_DALHART_1910, "Dalhart, founded 1901"),
       stat("for sixteen years before", "1885 → 1901", "Ranching years before the first big land sales", PH_EN),
@@ -576,7 +582,10 @@ chapter(
       # one close-up that holds through Boot Hill (the valley photo was east of Canadian, not Tascosa)
       sat("on the Canadian River,", -102.25, 35.53, 0.3, "Tascosa, on the Canadian River")),
     P("P37b",
-      photo(0, PH_BILLY, "Billy the Kid")),  # the "Tascosa country" close-up was one of five
+      # the tintype pushed viewers away (user 2026-12-10); his only certain photo, so his own handwriting in Tascosa that fall
+      # (the 440 px scan is too small for the frame: his words as a clipping card, transcribed from the scan)
+      doc(0, "I do hereby sell and deliver to Henry F. Hoyt one Sorrel Horse ... for the sum of Seventy five dollars",
+          "Bill of sale signed W. H. Bonney (Billy the Kid), Tascosa, 24 October 1878")),
     P("P38",
       # closer view: at 7.8 degrees the line seemed to run through Tascosa under "passed Tascosa by";
       # the two ranches are named on the same map (the XIT strip was on screen 5 times)
@@ -713,11 +722,11 @@ chapter(
       photo("Power lines were later", PH_FIRE_SMOKE, "Smoke from the Smokehouse Creek fire, 27 Feb 2024"), year=2024),
     P("P60",  # the smoke photo goes on; the scene was taken 2 March (NASA's photo id is 2024-03-05)
       stat("the Smokehouse Creek fire", "1,058,482 ACRES", "Smokehouse Creek fire, the largest in Texas history", TAMFS),
-      photo("the largest wildfire in", PH_FIRE_SCAR, "The burn scars from orbit (MODIS, 2 March 2024)")),
+      m("the largest wildfire in", v(PHV, highlight=[FIRE_AREA], places=[CANADIAN, STINNETT]))),  # its size in the Panhandle
     P("P60b",
       sat(0, -100.38, 35.91, 0.12, "Canadian, March 2024", date=FIRE)),
     P("P61",
-      m(0, v(PHV, highlight=[RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),  # the 5 March MODIS day had cloud bands
+      m(0, v(near(-100.72, 35.80, 2.6), highlight=[FIRE_AREA_N, RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),  # the 5 March MODIS day had cloud bands
     P("P61b",
       # one picture per reason, each seen once before (the red Panhandle and the rail map were repeats, audit 5b)
       photo(0, PH_LLANO, "The Llano Estacado"),
@@ -842,8 +851,8 @@ script = {
     "map_style": "satellite",
     "look": "none",
     "photo_upscale": True,
-    "photo_motion": "parallax",
-    "devices": True,  # documentary devices (user, 2026-12-07): born-from-map, then and now, year stamps, light sounds  # user's choice 2026-12-07: 2.5D depth moves on the archive photos
+    "photo_motion": "kenburns",  # user 2026-12-10: the 2.5D depth move is disliked (it was their choice on 2026-12-07)
+    "devices": True,  # documentary devices (user, 2026-12-07): born-from-map, then and now, year stamps, light sounds
     "sources": ["episodes/texas-panhandle/research.md and factcheck.md", "Contains modified Copernicus Sentinel data 2024-2025",
                 "Landsat imagery courtesy of the US Geological Survey",
                 "Counties and population: US Census Bureau; states: Natural Earth (geo/make_regions.py)",

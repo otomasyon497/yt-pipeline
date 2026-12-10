@@ -171,3 +171,8 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 165 | c08p06 | narration | Today six in ten of its people live in and around one city. | P62: research.md R2, R3 | verified |
 | 166 | c08p06 | narration | Twenty-four of its twenty-six counties have fewer people than in 2010. | P62: research.md R2, R3 | verified |
 | 167 | c08p06 | narration | And the land around them is still worked the way the trade of 1882 set it up: in very big pieces, by very few hands. | P62: research.md R2, R3 | verified |
+
+## 2026-12-10 picture changes (user notes on the final render)
+- "After the fire, March 2024" + fire area: NIFC WFIGS Interagency Perimeters, 'Smokehouse Creek' final perimeter, 1,054,153 GIS acres (the official 1,058,482 acres is TAMFS, unchanged on the stat card). Imagery date range 2024-03-04/20 (after containment began; fire started 26 Feb). OK.
+- "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist": Commons 'Battle at Adobe Walls MET page2.jpg' (CC0), MET metadata "Cheyenne or Arapaho; Drawing". The old "(c. 1884)" date was dropped (not in the source metadata). OK.
+- Billy the Kid bill of sale card: transcribed from Commons 'Billy the Kid's Bill of Sale, October 24, 1878, Tascosa, Texas.jpg 2.jpg' (PD): "Toscosa Texas Thursday Oct 24th 1878 ... I do hereby sell and deliver to Henry F. Hoyt one Sorrel Horse Branded BB on left hip ... for the Sum of Seventy five dollars in hand received. W H Bonney". Commons notes it was a gift written up as a sale (Wallis, p. 224); the card claims only what the paper says. Narration P37b (stolen horses to sell) is unchanged and sourced separately. OK.

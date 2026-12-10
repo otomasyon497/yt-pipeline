@@ -14,7 +14,7 @@ import soundfile as sf
 
 from config import ROOT
 
-CROSSFADE = 2.0  # seconds two chapter beds overlap
+CROSSFADE = 4.0  # seconds two chapter beds overlap: as long as music_lab's 4 s fade-out (2.0 left a ~9 dB hole at every chapter start, Texas 1:07, 2026-12-10)
 BED_UNDER_VOICE_DB = 10.0  # bed loudness below the narration (sidechain ducking takes ~9 dB more while speaking)
 
 

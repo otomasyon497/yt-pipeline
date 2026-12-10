@@ -457,9 +457,11 @@ chapter(
       m(0, v(PHV, highlight=["file:panhandle.geojson@neutral"], places=[ADOBE, AMARILLO, BORGER, PAMPA, SPEARMAN])),
       sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River", places=[ADOBE]), year=1874),  # 1908 magazine photo dropped (2026-12-07): 600 px source, too soft once its caption is cut off
     P("P16b",
-      # user 2026-12-10 could not tell what the thin strip showed: the wagon and the first building, full frame, plain label
+      # user 2026-12-10 could not tell what the thin strip showed: the whole page with its handwritten note ("Adobe Wall
+      # fight 1874 on Canadian River, Panhandle of Texas"), plain label. A full-frame crop of the wagon is not possible:
+      # the original is only 1000x405 px, so that crop was 1296 px after the 4x upscale and render 7 refused it.
       # (no Isa-tai photo is large enough: 299-444 px; Adobe Walls photos are CC BY-SA)
-      photo(0, PH_ADOBE_ART, "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist", crop=(0.12, 0.18, 0.66, 0.93),
+      photo(0, PH_ADOBE_ART, "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist", crop=(0.02, 0.02, 0.985, 0.94),
             from_map=[-101.45, 35.89])),  # born from the site on the close-up before
     P("P17",
       sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls", places=[ADOBE]),

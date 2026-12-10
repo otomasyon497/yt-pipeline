@@ -165,9 +165,12 @@ def photos(script) -> list[str]:
     for ch in script.chapters:
         for p in ch.paragraphs:
             for s in p.shots:
-                if s.type != "photo" or s.photo in seen:
+                if s.type != "photo" or (s.photo, s.photo_crop) in seen:
                     continue
-                seen.add(s.photo)
+                seen.add((s.photo, s.photo_crop))
+                # prepare crops AFTER the upscale and checks the cut-out (Texas render 7, 2026-12-10: a 1000x405
+                # drawing -> 2400 px upscale -> a 0.54-wide crop of 1296 px was refused 30 min into the run)
+                l, t, r, b = s.photo_crop or (0.0, 0.0, 1.0, 1.0)
                 try:
                     path, _ = (nasa_media.fetch if s.photo.lower().startswith("nasa:") else commons.fetch)(s.photo)
                     img = Image.open(path).convert("RGB")
@@ -175,12 +178,17 @@ def photos(script) -> list[str]:
                         # photo_enhance.upscale: 4x, then fitted into 2400 px; quality() measures edges at 1600 px
                         # WIDTH, so a portrait that stays narrower than that is always "soft" (Venice storyboard
                         # 2026-11-20: a 546x1024 diagram -> 1280 px wide failed prepare on the runner).
-                        width_after = img.width * min(4.0, 2400 / max(img.size))
+                        k = min(4.0, 2400 / max(img.size))
+                        width_after = img.width * k * (r - l)
                         if width_after < 1600:
+                            cut = " once photo_crop is applied" if s.photo_crop else ""
                             raise ValueError(f"{s.photo}: {img.width}x{img.height} px is only ~{width_after:.0f} px wide "
-                                             f"after the upscale (quality is measured at 1600 px): choose a wider file")
+                                             f"after the upscale{cut} (quality is measured at 1600 px): choose a wider "
+                                             f"file or a wider crop")
                         print(f"  photo upscale: {s.photo[:60]} {img.width}x{img.height} -> Real-ESRGAN 4x on the runner")
                         continue  # judged after the upscale, in prepare
+                    if s.photo_crop:
+                        img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
                     q = commons.check_quality(img, s.photo)
                     hazy = " (hazy: levels will be stretched)" if q["contrast"] < commons.HAZY else ""
                     print(f"  photo ok: {s.photo[:60]} detail {q['detail']:.2f}{hazy}")

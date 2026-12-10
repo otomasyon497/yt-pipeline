@@ -24,6 +24,10 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   - cut faster where viewers would leave (the drop-prone segment types found in our retention data);
   - match the cut rhythm of the main rivals, measured from their videos and noted in competitors.md.
   prepare and episode_check print long stretches as notes to review, not as errors.
+- Engagement questions (paragraph `ask`, a two-option question born from the moment): the first by minute 2-4, then
+  about one per chapter after the hook (user, 2026-12-07: Texas's first question came at minute 13, too late; its
+  narration was already recorded, so the rule starts with the next episode). Write them into the script before the
+  narration is recorded. episode_check: a missing or late first question is a FIX, a chapter without one is a note.
 
 ## Real pictures only (the user's decision, 2026-11-05)
 - No stock footage or images and no AI images in episodes: every shot shows the real place, thing, person or data.
@@ -32,6 +36,16 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
   cards; public-domain photos and film of the subject itself (US federal agencies, NARA, the Library of Congress,
   Commons PD / CC0 / CC BY; tools/find_media.py); documents.
 - A sentence that cannot be shown with a real picture gets rewritten around something that can be shown.
+- Every picture is understood at a glance (user's review of the Texas final render, 2026-12-10). Rejected there, so
+  not chosen again: false-colour satellite images (a MODIS burn scar in green/red: show the place with the event's
+  outline drawn on a normal map instead), a small drawing that cannot be read on screen (a ledger drawing shown as a
+  small card), technical drawings that viewers do not read as the thing (a HABS architectural sheet: mark the place on
+  the map instead), and grim or off-putting portraits (Billy the Kid's tintype: a clipping of a document he left
+  instead). Prefer a clear, appealing picture of the same subject; when none is good enough, a map or a card.
+- Photo motion is a plain Ken Burns push or pan (`photo_motion` default "kenburns"): the user rejected the 2.5D
+  depth move twice (2026-12-10). Do not set "parallax".
+- A small original stays small: a crop of a 1,000-px archive picture cannot fill a 1080p frame, even after the 4x
+  upscale (Texas render 7 stopped on it). Show such a picture whole; episode_check now measures the crop.
 - Gate 1 shows the visual inventory with counts (archive photos and film, satellite views, own graphics) and the word
   budget: 15-20 minutes is 2,300-3,000 words at our pace; say so when the research cannot carry that.
 

@@ -10,6 +10,7 @@ repeats the length and wipe checks on the real narration and stops the render wh
 Exit code 1 when anything must change before rendering.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -157,6 +158,55 @@ def compares(script) -> list[str]:
     return out
 
 
+ASK_FIRST_BY = 4 * 60  # seconds: the first comment question comes by minute 2-4 (user, 2026-12-07: Texas's at 13 min was too late)
+
+
+def asks(lay: dict, script, slug: str) -> tuple[list[str], list[str]]:
+    """(problems, notes) for the engagement questions (paragraph `ask`) of a long video: the first by 4:00, then about
+    one per chapter after the hook. Once the narration is recorded the text is locked, so a late first question is only
+    a note there (it applies from the next episode)."""
+    if script.format != "long":
+        return [], []
+    ts = sorted(q["t"] for q in lay["asks"])
+    problems, notes = [], []
+    if not ts:
+        problems.append("no engagement question (paragraph 'ask'): the first comes by 4:00, then about one per chapter")
+    elif ts[0] > ASK_FIRST_BY:
+        problems.append(f"first engagement question at ~{int(ts[0]) // 60}:{int(ts[0]) % 60:02d}: bring one in by 2:00-4:00 "
+                        f"(then about one per chapter)")
+    chs = lay["chapters"]
+    for i, c in enumerate(chs[1:], 1):  # the hook chapter is too short for one
+        end = chs[i + 1]["start"] if i + 1 < len(chs) else lay["total_frames"] / FPS
+        if not any(c["start"] <= t < end for t in ts):
+            notes.append(f"chapter {i + 1} '{c['title']}' has no engagement question (about one per chapter)")
+    voice = ROOT / "episodes" / slug / "voice"
+    if problems and any(f.suffix in (".flac", ".mp3", ".wav") for f in voice.glob("*")):
+        notes += [f"{p} - the narration is already recorded, so this applies from the next episode" for p in problems]
+        problems = []
+    return problems, notes
+
+
+# Picture kinds the user rejected in the Texas final render (2026-12-10, docs/script-rules.md "Real pictures only"):
+# false-colour satellite scenes, technical drawing sheets, grim tintype portraits. Only a note: a name cannot prove it.
+# HABS/HAER photographs are fine; their measured drawings (elevations, sections, plans, "sheet N of M") are not.
+RISKY_PICTURE = re.compile(r"MODIS|false[ -]?colou?r|burn scar|\bsheet \d+ of\b|\belevation\b|\bsection\b|floor plan|tintype", re.I)
+
+
+def picture_rules(script) -> tuple[list[str], list[str]]:
+    """(problems, notes): 2.5D photo motion is refused (rejected twice, 2026-12-10); risky picture kinds are listed."""
+    problems = ["photo_motion 'parallax' (2.5D depth move): the user rejected it twice (2026-12-10); use 'kenburns'"] \
+        if script.photo_motion == "parallax" else []
+    notes, seen = [], set()
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for s in p.shots:
+                if s.type == "photo" and s.photo not in seen and RISKY_PICTURE.search(s.photo or ""):
+                    seen.add(s.photo)
+                    notes.append(f"c{ci:02d}p{pi:02d}: {s.photo[:70]} - is it clear at a glance? (false-colour scenes, "
+                                 f"drawing sheets and grim portraits were rejected on 2026-12-10)")
+    return problems, notes
+
+
 def photos(script) -> list[str]:
     import commons
     import nasa_media
@@ -236,6 +286,12 @@ def main():
     rep = repeats(lay)
     notes += [r[5:] for r in rep if r.startswith("NOTE ")]
     problems += [r for r in rep if not r.startswith("NOTE ")]
+    ask_problems, ask_notes = asks(lay, script, a.slug)
+    notes += ask_notes
+    problems += ask_problems
+    pic_problems, pic_notes = picture_rules(script)
+    notes += pic_notes
+    problems += pic_problems
     for n in notes:
         print("  note (review, not an error): " + n)
     problems += compares(script)

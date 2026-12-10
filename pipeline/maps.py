@@ -9,6 +9,7 @@ from datetime import date
 import json
 import os
 import math
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -734,6 +735,9 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
         story = [e for e in plan.elements if e.start < end and e.end > start]
         named = {e.data.get("id") for e in story if e.kind == "highlight"}
         marks = [(e.data["x"], e.data["y"]) for e in story if e.kind == "place"]
+        # Texas render 8 (user, 2026-12-11): AMARILLO twice on close-ups - the story's point (35.20 N) and Natural
+        # Earth's (35.23 N) are 3 km apart, which is more than 60 px once zoomed in. A story name always wins.
+        marked_names = {_town_key(e.data.get("label") or "") for e in story if e.kind == "place"}
         shown = []
         for p, g in countries:
             code = p.get("ADM0_A3")
@@ -771,10 +775,17 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
                 continue
             if any(math.hypot((ux - mx_) * k, (uy - my_) * k) < 60 * UI_SCALE for mx_, my_ in marks + picked):
                 continue  # a story marker (or another city) is already there
+            if _town_key(p.get("NAME_EN") or p.get("NAME") or "") in marked_names:
+                continue  # the story marks this town already (its own point may sit a few km away)
             picked.append((ux, uy))
             out.append({"kind": "context", "in": start, "out": end, "text": p.get("NAME_EN") or p.get("NAME") or "", "x": round(ux, 7),
                         "y": round(uy, 7), "level": "city"})
     return out
+
+
+def _town_key(name: str) -> str:
+    """'Amarillo, 7:20 pm' / 'Panhandle (town)' / 'AMARILLO' -> 'amarillo' / 'panhandle': compares town names."""
+    return " ".join(re.split(r"[,(]", name, maxsplit=1)[0].lower().replace(".", " ").split())
 
 
 def _place_or_none(name: str):

@@ -707,7 +707,17 @@
            "lat": 34.43,
            "span": 0.35
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Caprock Canyons",
+            "lon": -101.05,
+            "lat": 34.43,
+            "kind": "site",
+            "label": "Caprock Canyons",
+            "tint": "green"
+           }
+          ]
          }
         ],
         "cut": true
@@ -731,7 +741,17 @@
            "lat": 34.97,
            "span": 0.3
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon",
+            "tint": "green"
+           }
+          ]
          }
         ],
         "cut": true
@@ -1161,7 +1181,17 @@
            "lat": 35.89,
            "span": 0.12
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Adobe Walls",
+            "lon": -101.45,
+            "lat": 35.89,
+            "kind": "site",
+            "label": "Adobe Walls",
+            "icon": "conflict"
+           }
+          ]
          }
         ],
         "cut": true
@@ -1206,7 +1236,17 @@
            "lat": 35.88,
            "span": 0.25
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Adobe Walls",
+            "lon": -101.45,
+            "lat": 35.89,
+            "kind": "site",
+            "label": "Adobe Walls",
+            "icon": "conflict"
+           }
+          ]
          }
         ],
         "cut": true
@@ -1391,11 +1431,21 @@
         "steps": [
          {
           "view": {
-           "lon": -101.55,
-           "lat": 34.9,
-           "span": 0.3
+           "lon": -101.575,
+           "lat": 34.915,
+           "span": 0.345
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Palo Duro Canyon",
+            "lon": -101.66,
+            "lat": 34.96,
+            "kind": "site",
+            "label": "Palo Duro Canyon",
+            "tint": "green"
+           }
+          ]
          }
         ],
         "cut": true
@@ -1513,7 +1563,17 @@
            "lat": 34.4,
            "span": 0.3
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Caprock Canyons",
+            "lon": -101.05,
+            "lat": 34.43,
+            "kind": "site",
+            "label": "Caprock Canyons",
+            "tint": "green"
+           }
+          ]
          },
          {
           "at": 12,
@@ -2175,7 +2235,16 @@
            "lat": 35.7,
            "span": 0.4
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "XIT Ranch",
+            "lon": -102.75,
+            "lat": 35.7,
+            "kind": "site",
+            "label": "XIT Ranch, Texas"
+           }
+          ]
          }
         ],
         "cut": true
@@ -2723,7 +2792,16 @@
            "lat": 35.53,
            "span": 0.3
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Tascosa",
+            "lon": -102.25,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Tascosa"
+           }
+          ]
          },
          {
           "at": 19,
@@ -2898,7 +2976,16 @@
            "lat": 35.53,
            "span": 0.08
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Boys Ranch",
+            "lon": -102.256,
+            "lat": 35.533,
+            "kind": "site",
+            "label": "Cal Farley's Boys Ranch"
+           }
+          ]
          }
         ],
         "cut": true
@@ -2997,7 +3084,16 @@
            "lat": 35.53,
            "span": 0.1
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Mobeetie",
+            "lon": -100.44,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Mobeetie"
+           }
+          ]
          }
         ],
         "cut": true
@@ -3204,7 +3300,16 @@
            "lat": 35.19,
            "span": 0.35
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Amarillo",
+            "lon": -101.83,
+            "lat": 35.2,
+            "kind": "city",
+            "label": "Amarillo"
+           }
+          ]
          }
         ],
         "cut": true
@@ -3233,7 +3338,16 @@
            "lat": 35.68,
            "span": 0.1
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Channing",
+            "lon": -102.33,
+            "lat": 35.68,
+            "kind": "site",
+            "label": "Channing (XIT headquarters)"
+           }
+          ]
          },
          {
           "at": 9,
@@ -3518,7 +3632,16 @@
            "lat": 36.06,
            "span": 0.12
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Dalhart",
+            "lon": -102.52,
+            "lat": 36.06,
+            "kind": "city",
+            "label": "Dalhart"
+           }
+          ]
          }
         ],
         "cut": true
@@ -3977,7 +4100,16 @@
            "lat": 34.55,
            "span": 0.2
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Dimmitt",
+            "lon": -102.31,
+            "lat": 34.55,
+            "kind": "city",
+            "label": "Dimmitt"
+           }
+          ]
          }
         ],
         "cut": true
@@ -4055,7 +4187,16 @@
            "lat": 34.82,
            "span": 0.3
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Hereford",
+            "lon": -102.4,
+            "lat": 34.82,
+            "kind": "city",
+            "label": "Hereford"
+           }
+          ]
          }
         ],
         "cut": true
@@ -4162,7 +4303,17 @@
            "lat": 35.32,
            "span": 0.1
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Pantex",
+            "lon": -101.56,
+            "lat": 35.32,
+            "kind": "site",
+            "label": "Pantex",
+            "icon": "military"
+           }
+          ]
          }
         ],
         "cut": true
@@ -4275,7 +4426,16 @@
            "lat": 34.95,
            "span": 0.3
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Canyon",
+            "lon": -101.92,
+            "lat": 34.99,
+            "kind": "city",
+            "label": "Canyon"
+           }
+          ]
          }
         ],
         "cut": true
@@ -4451,7 +4611,16 @@
            "lat": 35.91,
            "span": 0.12
           },
-          "date": "2024-03-04/2024-03-20"
+          "date": "2024-03-04/2024-03-20",
+          "places": [
+           {
+            "name": "Canadian",
+            "lon": -100.38,
+            "lat": 35.91,
+            "kind": "city",
+            "label": "Canadian"
+           }
+          ]
          }
         ],
         "cut": true
@@ -4535,7 +4704,16 @@
            "lat": 35.53,
            "span": 0.1
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Mobeetie",
+            "lon": -100.44,
+            "lat": 35.53,
+            "kind": "site",
+            "label": "Mobeetie"
+           }
+          ]
          }
         ],
         "cut": true

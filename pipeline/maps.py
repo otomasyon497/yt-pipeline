@@ -5,6 +5,7 @@ Mercator coordinates (see geo.py) and frames relative to the block start: camera
 per level of detail, highlights, places, routes, arrows, choropleths and true-size outlines.
 """
 import calendar
+from datetime import date
 import json
 import os
 import math
@@ -24,7 +25,9 @@ import bathy
 import geo
 import gibs
 import landsat
+import naip
 import sentinel
+import worldcover
 from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, UI_SCALE, WIDTH
 
 Q = 10_000_000  # unit Mercator -> int quantisation (0.07 px at a 1-degree view)
@@ -42,7 +45,15 @@ S2_MAX_SPAN = 3.5  # views narrower than this (degrees) get Sentinel-2 imagery (
 S2_CLEAN_SPAN = 2.0  # wider views keep Sentinel-2 only when the mosaic is clean (no seam, no hole): see _s2_problems
 S2_FIRST_DAY = "2016-01-01"  # dated views before this use Landsat (Sentinel-2 coverage starts mid-2015, sparse that year)
 GLOBE_HAND_SPAN = 40.0  # degrees: the globe intro hands over to the flat map at this width (see _step)
-S2_SEA_SPAN = 1.5  # wider than this: Sentinel-2 on land only (sea from Blue Marble, no patchwork of days)  # out_dir -> world image placements already written in this run
+S2_SEA_SPAN = 1.5  # wider than this: Sentinel-2 on land only (sea from Blue Marble, no patchwork of days)
+# 2026-12-10 (Texas render 6, "blurry maps"): the ESA WorldCover composite (worldcover.py, 10 m, one seamless year)
+# replaces Blue Marble on every view up to WC_MAX_SPAN degrees, in blocks whose camera never goes wider (a wider frame
+# would show its edge on Blue Marble: the renderer fades only 's2' images by size). Views up to S2_MAX_SPAN carry it on
+# the 's2' layer (the renderer blurs 'day' images at close zoom to hide Blue Marble's pixels).
+WC_MAX_SPAN = 16.0
+NAIP_MAX_SPAN = 0.3  # US views narrower than this: NAIP aerial photographs (naip.py, ~1 m) instead of Sentinel-2's 10 m
+SEASON_DAYS = 60  # a date window this long or longer picks a season's look (summer fields), not an event
+WC_MATCH = 0.6  # how far Sentinel-2 / NAIP close-ups are pulled to the composite's light (worldcover.match)  # out_dir -> world image placements already written in this run
 
 
 # ---------------------------------------------------------------- small geometry helpers
@@ -602,12 +613,14 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     if new_area:
         plan.events.append((appear, "thump", SFX_GAIN["thump"]))
     i = 0
+    popped = []  # (x, y) of this step's marked places: an arrow ending at one starts after it (MapBlock.tidy)
     for p in places:
         start = appear + 4 + 6 * i
         if plan.add(Element("place", p, start, sub=sub, bounds=(p["x"], p["y"], p["x"], p["y"]))):
             i += 1
             if p["marker"] not in ("sea", "label"):
                 plan.events.append((start, "pop", SFX_GAIN["pop"]))
+                popped.append((p["x"], p["y"]))
     for r, pts in routes:
         draw = round(r.seconds * FPS)
         if plan.add(Element("route", {"pts": [round(v * Q) for xy in pts for v in xy], "mode": r.mode,
@@ -618,7 +631,11 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         if plan.add(Element("arrow", {"from": p0, "to": p1, "tint": a.color, "label": a.label, "bend": a.bend,
                                       "draw": round(0.9 * FPS)}, appear, sub=sub,
                             bounds=_bounds_of([("line", _arrow_hull(p0, p1, a.bend))]))):
-            plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 2))
+            # The renderer pops the places at the arrow's ends first (4 + 6 k frames in) and starts the arrow
+            # ARROW_AFTER = 10 frames after the last of them: the swoosh goes with the arrow, not the step start.
+            tol = plan.view["w"] * 0.005
+            ends = sum(1 for x, y in popped if any(math.hypot(x - q[0], y - q[1]) < tol for q in (p0, p1)))
+            plan.events.append((appear + (4 + 6 * (ends - 1) + 10 if ends else 0), "swoosh", SFX_GAIN["swoosh"] - 2))
     if step.choropleth:
         plan.elements.append(Element("choropleth", {"spec": step.choropleth}, appear, sub=sub))
         plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
@@ -896,6 +913,67 @@ def _choropleth(spec, cams: list[dict]) -> dict:
     return {"title": spec.title, "unit": spec.unit, "source": spec.source, "min": lo, "max": hi, "scale": spec.scale, "items": items}
 
 
+def _season_or_recent(day: str | None) -> bool:
+    """No date, or a window of SEASON_DAYS or more since Sentinel-2 began: a look, not an event or a past state."""
+    if not day:
+        return True
+    if "/" not in day:
+        return False
+    a, b = day.split("/")
+    try:
+        long_enough = (date.fromisoformat(b) - date.fromisoformat(a)).days >= SEASON_DAYS
+    except ValueError:
+        return False
+    return long_enough and a >= S2_FIRST_DAY
+
+
+def _covers(r: dict, v: dict, need_px: float) -> bool:
+    """True if raster r holds the whole frame of view v with at least need_px pixels per unit."""
+    b = view_box(v, 1.08)  # the image's 7 % feather must stay outside the frame
+    return (r["x0"] <= b[0] and r["y0"] <= b[1] and r["x1"] >= b[2] and r["y1"] >= b[3]
+            and r["px"] / (r["x1"] - r["x0"]) >= need_px)
+
+
+def _composites(plan: Plan, frames: int, block_id: str, out_dir: Path, rasters: list[dict]) -> list[dict]:
+    """ESA WorldCover composite images for the block: every stop, every view a big zoom passes (flight_views) and any
+    frame of the camera's path (pans zoom out mid-flight) that no image covers yet, so the composite fills every frame
+    up to WC_MAX_SPAN in one tone. Wider blocks get it only on views up to S2_MAX_SPAN (the renderer fades those)."""
+    path = [camera_at(plan.cams, f) for f in range(0, frames + 1, 6)]
+    widest = max([v["w"] for v in path] + [c["w"] for c in plan.cams]) * 360
+    if plan.globe:
+        widest = max(widest, GLOBE_HAND_SPAN)
+    top = WC_MAX_SPAN if widest <= WC_MAX_SPAN else S2_MAX_SPAN
+    made: list[dict] = []
+    for c in sorted(plan.cams + flight_views(plan.cams) + path, key=lambda v: -v["w"]):
+        span = c["w"] * 360
+        if span > top:
+            continue
+        layer = "day" if span > S2_MAX_SPAN else "s2"
+        need = 0.7 * WIDTH / c["w"]
+        if any(r["layer"] == layer and _covers(r, c, need) for r in made):
+            continue
+        bx = view_box(c, 1.6)
+        try:
+            r = worldcover.mosaic(bx, round(1.6 * WIDTH * 1.1), out_dir / f"{block_id}_{len(rasters) + 1}_wc.webp", layer,
+                                  gibs._feather, (lambda b, s: land_mask(b, s, lakes=False)) if span > S2_SEA_SPAN else None,
+                                  finest=2 if span >= 0.5 else 4)
+        except Exception as exc:  # imagery is decoration: Blue Marble stays under this view
+            plan.warnings.append(f"WorldCover image failed ({type(exc).__name__}: {exc}); Blue Marble for this view")
+            continue
+        if r:
+            rasters.append(r)
+            made.append(r)
+            plan.credits.add(worldcover.CREDIT)
+    return made
+
+
+def _match_file(r: dict, out_dir: Path) -> None:
+    """worldcover.match on a saved close-up (Sentinel-2 or NAIP) in place."""
+    path = out_dir / r["src"]
+    img = worldcover.match(Image.open(path).convert("RGBA"), (r["x0"], r["y0"], r["x1"], r["y1"]), WC_MATCH)
+    img.save(path, "WEBP", quality=88, method=4)
+
+
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
                 episode_dir: Path | None = None) -> dict:
     """subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame]}].
@@ -985,6 +1063,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     relief_on_satellite = style == "satellite" and os.environ.get("MAP_RELIEF") == "1"
     if relief_on_satellite:
         layers_used.append("relief")
+    wc = _composites(plan, frames, block_id, out_dir, rasters) if style == "satellite" else []
     for layer in layers_used:
         world_name = f"world_{layer}.webp"
         if layer == "relief":
@@ -1006,6 +1085,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 continue
             bx = view_box(c, 1.6)
             need = 1.6 * WIDTH * 1.1 / (bx[2] - bx[0])  # wanted pixels per unit width
+            if layer == "day" and any(r["layer"] == "day" and _covers(r, c, 0.7 * WIDTH / c["w"]) for r in wc):
+                continue  # the composite is this view's picture
             if any(d["x0"] <= bx[0] and d["y0"] <= bx[1] and d["x1"] >= bx[2] and d["y1"] >= bx[3]
                    and d["px"] / (d["x1"] - d["x0"]) >= min(need, gibs.LAYERS[layer][3]) * 0.75 for d in done):
                 continue
@@ -1034,6 +1115,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 done_modis.append((bx, day))
                 plan.credits.add(gibs.MODIS_CREDIT)
         done_s2: list[tuple] = []
+        stop_day: dict[str, str] = {}  # a stop's season window -> the one day its Sentinel-2 image came from
         # The stops, then the views the camera passes on a big zoom between them (flight_views): a pull-back from a
         # close-up stays on Sentinel-2 until the frame is wide enough for Blue Marble.
         for c in plan.cams + [v for v in flight_views(plan.cams) if v["w"] * 360 <= S2_MAX_SPAN]:
@@ -1046,6 +1128,29 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 continue
             done_s2.append(key)
             day = c.get("date")
+            in_wc = any(r["layer"] == "s2" and _covers(r, c, 0.7 * WIDTH / c["w"]) for r in wc)
+            if c["start"] < 0 and day in stop_day:
+                # A zoom into a season-window close-up: the views it passes use the close-up's own satellite day, so
+                # the summer fields arrive once, mid-move, and stay (Texas render 6, 8:40: the composite's dry-year
+                # median, then the summer day, swapped at the end of the zoom). Not covered that day: the composite.
+                day = f"{stop_day[day]}/{stop_day[day]}"
+            elif in_wc and (c["start"] < 0 and (not day or "/" in day) and (not day or day.split("/")[-1] >= S2_FIRST_DAY)
+                          or not day and span > S2_CLEAN_SPAN):
+                # The composite carries the views a zoom passes and the undated wide ones: one source and one tone
+                # through the move (a Sentinel-2 mosaic per view, each from other days, swapped brown -> green ->
+                # final at 8:40 and popped in blocks at 7:36), and no seams between passes.
+                continue
+            if c["start"] >= 0 and span < NAIP_MAX_SPAN and _season_or_recent(day):
+                try:
+                    r = naip.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_naip.webp", gibs._feather)
+                except Exception as exc:  # Sentinel-2 below instead
+                    r = None
+                    plan.warnings.append(f"NAIP image failed ({type(exc).__name__}: {exc}); Sentinel-2 for this view")
+                if r:
+                    _match_file(r, out_dir)
+                    rasters.append(r)
+                    plan.credits.add(naip.CREDIT)
+                    continue
             if day and day.split("/")[-1] < S2_FIRST_DAY:
                 # Sentinel-2 has nothing this early: the view fell back to Blue Marble's 500 m pixels and showed a
                 # blurred blob for seconds (Langtang 2014 and October 2015 views). Landsat reaches back to 1982.
@@ -1056,7 +1161,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 rasters.append(r)
                 continue
             try:
-                r = sentinel.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_s2.webp", c.get("date"),
+                r = sentinel.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_s2.webp", day,
                                     gibs._feather,
                                     (lambda b, s: land_mask(b, s, lakes=False)) if span > S2_SEA_SPAN else None)
             except Exception as exc:  # imagery is decoration: fall back to Blue Marble
@@ -1066,16 +1171,31 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 what = f"{block_id} view ({span:.2f} degrees{', passed on a zoom' if c['start'] < 0 else ''}, "                        f"{c.get('date') or 'recent'})"
                 bad = _s2_problems(r, c, out_dir)
                 if bad and span > S2_CLEAN_SPAN:
-                    # A seam or a hole on a wide view: Blue Marble instead (the view's S2_MAX_SPAN falls back to
-                    # S2_CLEAN_SPAN) rather than a patchwork of days on screen.
-                    plan.warnings.append(f"FIX: {what}: Sentinel-2 left out ({bad}); Blue Marble there. Narrow the view "
+                    # A seam or a hole on a wide view: the composite (or Blue Marble) instead rather than a patchwork of
+                    # days on screen.
+                    plan.warnings.append(f"FIX: {what}: Sentinel-2 left out ({bad}); "
+                                         f"{'the WorldCover composite' if in_wc else 'Blue Marble'} there. Narrow the view "
                                          f"to {S2_CLEAN_SPAN:g} degrees or less, or give it a date window")
                     (out_dir / r["src"]).unlink(missing_ok=True)
                     continue
                 if bad:
                     plan.warnings.append(f"FIX: {what}: Sentinel-2 image has {bad}; check it, or give the view a "
                                          f"date window 'YYYY-MM-DD/YYYY-MM-DD'")
+                if c["start"] >= 0 and day and "/" in day and len(r.get("dates", [])) == 1:
+                    stop_day.setdefault(day, r["dates"][0])
+                if in_wc and (_season_or_recent(day) or c["start"] < 0 and day and day.split("/")[0] == day.split("/")[-1]):
+                    _match_file(r, out_dir)  # in the composite's light: no change of colour as it fades in
                 rasters.append(r)
+        # The renderer draws narrower images on top. A composite above a Sentinel-2 day (or a NAIP photo) that already
+        # holds its view would bring the year's median back in the middle of a zoom (green -> tan -> green): it goes.
+        days = [r for r in rasters if r["layer"] == "s2" and r.get("source") != "worldcover"]
+        for r in [r for r in rasters if r["layer"] == "s2" and r.get("source") == "worldcover"]:
+            w, h = r["x1"] - r["x0"], r["y1"] - r["y0"]
+            cx, cy = r["x0"] + w / 2, r["y0"] + h / 2
+            if any(q["x1"] - q["x0"] >= w and q["x0"] <= cx - w / 3.2 and q["x1"] >= cx + w / 3.2
+                   and q["y0"] <= cy - h / 3.2 and q["y1"] >= cy + h / 3.2 for q in days):
+                rasters.remove(r)
+                (out_dir / r["src"]).unlink(missing_ok=True)
     plan.credits.add(gibs.CREDIT)  # the Sentinel-2 line is added once by run.py, with the years of every block
 
     globe = None

@@ -29,7 +29,7 @@ import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
 import {lineHitsBox, placeLabels, textWidth, type LabelLine, type LabelReq, type Placement} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
-import type {ArrowEl, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
+import type {ArrowEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
 
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
 const smooth = (a: number, b: number, t: number) => {
@@ -206,9 +206,113 @@ export const MapBlock: React.FC<{file: string}> = ({file}) => {
 	return data ? <MapView data={data} overlayFade={fade} /> : null;
 };
 
+// ------------------------------------------------------------------ block data, tidied once (2026-12-10)
+
+const CLOSE_SPAN = 1.5; // degrees: a close-up (see tidy)
+const MERGE_GAP = 48; // frames: the same quiet name at two camera stops this close together is one label
+const CLOSE_TOWNS = 2; // towns marked on a close-up, at most
+const ARROW_AFTER = 10; // frames: an arrow starts once the places at its ends have popped in with their names
+// The level of detail the camera uses for a view (the finest that covers it at this zoom).
+const lodIndex = (lods: {maxSpan: number; box: [number, number, number, number]}[], cam: View) => {
+	const span = cam.w * 360;
+	const halfH = (cam.w * H) / W / 2;
+	const i = lods.findIndex(
+		(l) =>
+			span <= l.maxSpan * 1.3 &&
+			l.box[0] <= cam.x - cam.w / 2 + 1e-9 &&
+			l.box[2] >= cam.x + cam.w / 2 - 1e-9 &&
+			l.box[1] <= Math.max(0, cam.y - halfH) + 1e-9 &&
+			l.box[3] >= Math.min(1, cam.y + halfH) - 1e-9,
+	);
+	return i < 0 ? lods.length - 1 : i;
+};
+// Whether a state / province line crosses a stop's view (null: the view's level of detail has no state lines).
+const stateLineInView = (d: MapBlockData, c: CamKey): boolean | null => {
+	const lod = d.lods[lodIndex(d.lods, c)];
+	if (!lod?.states?.length) return null;
+	const xf = xfOf(c);
+	for (const r of decodeAll(lod.states, d.q)) {
+		const [x0, y0] = toScreen(xf, r.x0, r.y0);
+		const [x1, y1] = toScreen(xf, r.x1, r.y1);
+		if (x1 < 0 || x0 > W || y1 < 0 || y0 > H) continue;
+		const pts: number[] = [];
+		for (let j = 0; j < r.pts.length; j += 2) pts.push(...toScreen(xf, r.pts[j], r.pts[j + 1]));
+		if (lineHitsBox(pts, [0, 0, W, H])) return true;
+	}
+	return false;
+};
+// The pipeline (maps._context_labels) writes the quiet names per camera stop: each one ended as the camera set off
+// and came back near its arrival, so every name blinked out and in on each move, and a state's name jumped to the
+// middle of its new visible part (Texas 1:07 and 2:57, user: "the names go and come back"). Here:
+// - the same name at consecutive stops is one label, at one fixed point (a state's first point, kept while it is in
+//   view): names that stay in view stay on screen, only those leaving or arriving fade;
+// - a close-up (narrower than CLOSE_SPAN) names no state or country (a word over fields that slid with the camera,
+//   8:15 TEXAS on Deaf Smith County), nor does a view with no state line in it; its towns (the pipeline's populated
+//   places in the frame, two at most) are marked like the story's places, a ring and a name;
+// - an arrow starts once the places at its ends are on screen with their names (the step's pop-ins are reordered so
+//   those come first): the name used to come after the arrow had arrived (11:52, Black Sunday).
+const tidy = (d: MapBlockData): MapBlockData => {
+	const cams = [...d.cams].sort((a, b) => a.start - b.start);
+	if (!cams.length) return d;
+	const stopOf = (f: number) => cams.reduce((k, c) => (c.start <= f ? c : k), cams[0]);
+	const els: MapElement[] = d.elements.map((e) => ({...e}));
+	// Arrows after the places at their ends.
+	const marked = (p: MapElement): p is PlaceEl => p.kind === 'place' && p.marker !== 'sea' && p.marker !== 'label';
+	for (const a of els) {
+		if (a.kind !== 'arrow') continue;
+		const tol = stopOf(a.in).w * 0.005;
+		const at = (p: PlaceEl, q: [number, number]) => Math.hypot(p.x - q[0], p.y - q[1]) < tol;
+		const ends = els.filter((p): p is PlaceEl => marked(p) && p.in < a.out && (at(p, a.from) || at(p, a.to)));
+		if (!ends.length) continue;
+		// The arrow's own step: its places pop in one after another, 4 + 6 k frames after it (maps._step).
+		const step: PlaceEl[] = [];
+		for (let k = 0; ; k++) {
+			const slot = els.filter((p): p is PlaceEl => marked(p) && p.in === a.in + 4 + 6 * k);
+			if (!slot.length) break;
+			step.push(...slot);
+		}
+		const slots = step.map((p) => p.in);
+		[...step.filter((p) => ends.includes(p)), ...step.filter((p) => !ends.includes(p))].forEach((p, k) => (p.in = slots[k]));
+		a.in = Math.min(a.out - 1, Math.max(a.in, ...ends.map((p) => p.in + ARROW_AFTER)));
+	}
+	// Quiet names.
+	const lines = new Map<CamKey, boolean | null>();
+	const towns = new Map<CamKey, number>();
+	const groups: {key: string; el: ContextEl; ring: boolean}[] = [];
+	const ctx = els.filter((e): e is ContextEl => e.kind === 'context').sort((a, b) => a.in - b.in);
+	for (const e of ctx) {
+		const c = stopOf(e.in);
+		const close = c.w * 360 < CLOSE_SPAN;
+		if (close && e.level !== 'city') continue;
+		if (e.level === 'state') {
+			if (!lines.has(c)) lines.set(c, stateLineInView(d, c));
+			if (lines.get(c) === false) continue;
+		}
+		if (close) {
+			const n = towns.get(c) ?? 0;
+			if (n >= CLOSE_TOWNS) continue;
+			towns.set(c, n + 1);
+		}
+		const key = `${e.level}|${e.text}|${close}`;
+		const xf = xfOf(c);
+		const fits = (g: ContextEl) => {
+			if (e.level !== 'state') return Math.abs(g.x - e.x) < 1e-6 && Math.abs(g.y - e.y) < 1e-6;
+			const [sx, sy] = toScreen(xf, g.x, g.y);
+			return sx > W * 0.08 && sx < W * 0.92 && sy > H * 0.08 && sy < H * 0.8;
+		};
+		const g = groups.find((o) => o.key === key && o.el.in <= e.in && o.el.out >= e.in - MERGE_GAP && fits(o.el));
+		if (g) g.el.out = Math.max(g.el.out, e.out);
+		else groups.push({key, el: {...e}, ring: close});
+	}
+	const merged: MapElement[] = groups.map(({el, ring}) =>
+		ring ? ({kind: 'place', in: el.in, out: el.out, label: el.text, marker: 'city', x: el.x, y: el.y, icon: null, tint: null} as PlaceEl) : el,
+	);
+	return {...d, elements: [...els.filter((e) => e.kind !== 'context'), ...merged]};
+};
+
 // ------------------------------------------------------------------ labels
 
-type LabelEl = {id: string; el: MapElement; text: string; size: number; spacing: number; upper: boolean; italic: boolean; x: number; y: number; r: number; priority: number};
+type LabelEl = {id: string; el: MapElement; text: string; size: number; spacing: number; upper: boolean; italic: boolean; x: number; y: number; r: number; priority: number; lead?: number};
 
 const labelsOf = (elements: MapElement[]): LabelEl[] => {
 	const out: LabelEl[] = [];
@@ -219,10 +323,12 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 		} else if (el.kind === 'place' && el.label && el.marker === 'label') {
 			// text-only callout (e.g. a ship name above it): uppercase, centred, placed first
 			out.push({id, el, text: el.label, size: 34, spacing: 6, upper: true, italic: false, x: el.x, y: el.y, r: 0, priority: 0});
+		} else if (el.kind === 'place' && el.label && el.marker === 'sea') {
+			out.push({id, el, text: el.label, size: 27, spacing: 3, upper: false, italic: true, x: el.x, y: el.y, r: 0, priority: 3});
 		} else if (el.kind === 'place' && el.label) {
-			const sea = el.marker === 'sea';
-			const r = sea ? 0 : el.icon ? 29 : 11; // icon badges are 27 px across the halo
-			out.push({id, el, text: el.label, size: sea ? 27 : 30, spacing: sea ? 3 : 0.5, upper: false, italic: sea, x: el.x, y: el.y, r, priority: sea ? 3 : 1});
+			// A marked place (2026-12-10, user: the then-and-now ring at 6:28 "looks professional"): a ring on the spot and
+			// a crisp name in spaced capitals at the end of a short leader. Icon badges are 27 px across the halo.
+			out.push({id, el, text: el.label, size: 26, spacing: 2.6, upper: true, italic: false, x: el.x, y: el.y, r: el.icon && ICONS[el.icon] ? 29 : RING_R + 3, priority: 1, lead: LEAD});
 		} else if (el.kind === 'route' && el.label) {
 			// Anchor at the middle of the line (by length); the label sits beside it (own candidates per view).
 			const pts = el.pts;
@@ -259,7 +365,7 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 			out.push({id, el, text: el.text, size: small ? 18 : state ? 21 : country ? 23 : 22, spacing: small ? 2.6 : state ? 3.5 : country ? 4 : 0.3, upper: country, italic: false, x: el.x, y: el.y, r: country ? 0 : 5, priority: country ? 6 : 5});
 		}
 	});
-	return out.map((l) => ({...l, size: l.size * S, spacing: l.spacing * S, r: l.r * S}));
+	return out.map((l) => ({...l, size: l.size * S, spacing: l.spacing * S, r: l.r * S, lead: l.lead === undefined ? undefined : l.lead * S}));
 };
 
 // ------------------------------------------------------------------ region labels (2026-12-07 look)
@@ -428,8 +534,9 @@ const arcPts = (el: ArrowEl, xf: Xf, n = 24): number[] | null => {
 
 // ------------------------------------------------------------------ the map
 
-const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> = ({data, overlayFade}) => {
+const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> = ({data: raw, overlayFade}) => {
 	const frame = useCurrentFrame();
+	const data = useMemo(() => tidy(raw), [raw]);
 	const style: MapStyle = STYLES[data.style] ?? STYLES.satellite;
 	const q = data.q;
 	const camera = useMemo(() => makeCamera(data.cams, data.rho, data.drift, data.fps), [data]);
@@ -469,6 +576,10 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		[data, q],
 	);
 
+	// The overlays on top of the map (title box, locator inset, corner tags; Episode): labels are placed clear of those
+	// up during an epoch (2026-12-10), not only hidden under them.
+	const cornerWins = React.useContext(CornerWindow);
+	const cornerKey = JSON.stringify(cornerWins);
 	// Label placement per "epoch" (camera arrivals and label appearances), kept stable between epochs.
 	const epochs = useMemo(() => {
 		const arrivalOf = (f: number) => {
@@ -479,8 +590,10 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		let prev = new Map<string, Placement>();
 		let prevHl = new Map<string, HlLayout>();
 		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
-		const list = frames.map((f) => {
+		const list = frames.map((f, j) => {
 			const cam = camera.at(arrivalOf(f));
+			const until = frames[j + 1] ?? Infinity;
+			const blocked = cornerWins.filter((c) => c.from - 8 < until && c.to + 8 > f).map((c) => c.box);
 			const xf = xfOf(cam);
 			const hl = new Map<string, HlLayout>();
 			// Route lines on screen: labels keep off them (and region names move outside when one crosses them).
@@ -561,9 +674,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					const k = data.elements.indexOf(l.el);
 					const rp = l.el.kind === 'route' ? routePts.get(k) : l.el.kind === 'arrow' ? arrowPts.get(k) : undefined;
 					if (rp && rp.length >= 4) return {id: l.id, x: sx, y: sy, w, h, r: 0, priority: l.priority, cands: besideLine(rp, sx, sy, w, h)};
-					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority, strict: l.el.kind === 'context'};
+					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority, strict: l.el.kind === 'context', lead: l.lead};
 				});
-			prev = placeLabels(reqs, box, prev, lines);
+			prev = placeLabels(reqs, box, prev, lines, blocked);
 			prevHl = hl;
 			return {f, placements: prev, hl};
 		});
@@ -599,7 +712,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 			}
 		}
 		return list;
-	}, [camera, labelEls, data, decoded]);
+	}, [camera, labelEls, data, decoded, cornerKey]); // cornerKey: the overlays' boxes (a new array every frame)
 
 	const cam: View = camera.at(frame);
 	const xf = xfOf(cam);
@@ -608,16 +721,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 
 	const wideStates = clamp01((span - 30) / 40); // 0 at a region, 1 at a whole country
 	// Level of detail: the finest one that covers the view at this zoom.
-	const halfH = (cam.w * H) / W / 2;
-	const lod =
-		lods.find(
-			(l) =>
-				span <= l.maxSpan * 1.3 &&
-				l.box[0] <= cam.x - cam.w / 2 + 1e-9 &&
-				l.box[2] >= cam.x + cam.w / 2 - 1e-9 &&
-				l.box[1] <= Math.max(0, cam.y - halfH) + 1e-9 &&
-				l.box[3] >= Math.min(1, cam.y + halfH) - 1e-9,
-		) ?? lods[lods.length - 1];
+	const lod = lods[lodIndex(lods, cam)];
 
 	// Night lights crossfade.
 	let night = 0;
@@ -669,19 +773,32 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		return p ? [{p, lay: curLay ?? prevLay, a: before + (now - before) * blend}] : [];
 	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-	// The scale bar shows the stop the camera is heading for and steps aside while it moves: its length and
-	// distance used to jump between round values during zooms and at cuts between maps (bottom left).
-	const arrivalAt = (f: number) => {
-		for (const k of data.cams) if (f > k.start && f < k.start + k.frames) return k.start + k.frames;
-		return f;
-	};
 	// Whether a stop has a scale bar is decided by the stop's own width (the camera's keyframe), not by the slowly
 	// drifting view: a 35-degree stop crossed the old 26-34 degree fade during its push-in and showed a ghost "200 mi"
-	// (Texas render 5b, 2:36) next to stops with none (2:33).
-	const stopKey = data.cams.reduce<(typeof data.cams)[number] | null>((a, k) => (k.start <= frame && (!a || k.start >= a.start) ? k : a), null) ?? data.cams[0];
-	const stopSpan = stopKey ? stopKey.w * 360 : span;
-	const still = data.cams.reduce(
-		(a, k) => (k.frames <= 0 ? a : a * (1 - smooth(k.start - 6, k.start, frame) * (1 - smooth(k.start + k.frames, k.start + k.frames + 10, frame)))),
+	// (Texas render 5b, 2:36) next to stops with none (2:33). mi 0 below = no bar on that stop.
+	// One distance per stop, from the stop's own keyframe (the push-in drift used to flip it mid-hold: 100 mi -> 50 mi at
+	// 2:58), kept from the stop before while it still fits: the bar then grows and shrinks with the zoom and stays up
+	// through the move. Only a move to another distance hides it while the camera travels.
+	const scaleMi = useMemo(() => {
+		let prev = 0;
+		return [...data.cams]
+			.sort((a, b) => a.start - b.start)
+			.map((k) => {
+				if (k.w * 360 >= SCALE_MAX_SPAN) return {k, mi: (prev = 0)}; // no bar on this stop
+				const per = miPerPx(k);
+				let mi = NICE_MI[0];
+				for (const v of NICE_MI) if (v / per <= 220 * S) mi = v;
+				if (prev && prev / per >= 90 * S && prev / per <= 280 * S) mi = prev;
+				prev = mi;
+				return {k, mi};
+			});
+	}, [data]);
+	const stopMi = (scaleMi.filter((m) => m.k.start <= frame).pop() ?? scaleMi[0])?.mi ?? 0;
+	const still = scaleMi.reduce(
+		(a, {k, mi}, j) =>
+			k.frames <= 0 || (j > 0 && scaleMi[j - 1].mi === mi)
+				? a
+				: a * (1 - smooth(k.start - 6, k.start, frame) * (1 - smooth(k.start + k.frames, k.start + k.frames + 10, frame))),
 		1,
 	);
 	const chapterWin = React.useContext(ChapterWindow);
@@ -726,7 +843,8 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 	};
 	const markerUnderBand = (el: PlaceEl) => {
 		const [x, y] = toScreen(xf, el.x, el.y);
-		return inBand(x - 14, y - 14, x + 14, y + 14);
+		const r = (RING_R + 4) * S;
+		return inBand(x - r, y - r, x + r, y + r);
 	};
 
 	// Chained before/after wipes (one ends as the next begins, e.g. 2021 -> 2022, then 2022 -> 2023) cut straight from one
@@ -748,7 +866,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		data.elements.forEach((o, j) => {
 			if (o.kind !== 'place' || o.marker === 'sea' || o.marker === 'label' || visible[j] <= 0) return;
 			const [x, y] = toScreen(xf, o.x, o.y);
-			const r = (o.icon && ICONS[o.icon] ? 27 : o.marker === 'capital' ? 13 : o.marker === 'event' ? 12 : o.marker === 'city' ? 8 : 10) * S + 7 * S;
+			const r = (o.icon && ICONS[o.icon] ? 27 : RING_R + 2) * S + 7 * S;
 			const dist = Math.hypot(x - bx, y - by);
 			if (dist < r) g = Math.max(g, r - dist);
 		});
@@ -1089,6 +1207,25 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 							</g>
 						);
 					}
+					if (l.el.kind === 'place' && !l.italic && l.upper) {
+						const el = l.el as PlaceEl;
+						const rr = (el.icon && ICONS[el.icon] ? 27 : RING_R + 2) * S; // the marker's edge
+						const dir = p.anchor === 'end' ? -1 : 1;
+						const lx1 = sx + p.dx - dir * 10 * S;
+						return (
+							<g key={key} opacity={fade * vis}>
+								{p.lead ? (
+									<>
+										<line x1={sx + dir * rr} y1={sy} x2={lx1} y2={sy} stroke="rgba(0,0,0,0.55)" strokeWidth={6 * S} strokeLinecap="round" />
+										<line x1={sx + dir * rr} y1={sy} x2={lx1} y2={sy} stroke={style.label} strokeWidth={2.4 * S} strokeLinecap="round" />
+									</>
+								) : null}
+								<text x={sx + p.dx} y={sy + p.dy} textAnchor={p.anchor} fontFamily={body} fontWeight={700} fontSize={l.size} letterSpacing={l.spacing} fill={style.label} stroke="rgba(8,10,18,0.8)" strokeWidth={6 * S} strokeLinejoin="round" paintOrder="stroke">
+									{l.text.toUpperCase()}
+								</text>
+							</g>
+						);
+					}
 					return (
 						<text
 							key={key}
@@ -1113,11 +1250,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					});
 				})}
 			</svg>
-			{H < W && span > 0.1 && stopSpan < SCALE_MAX_SPAN ? (
+			{H < W && span > 0.1 && stopMi > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
 					<ScaleBar
 						cam={cam}
-						hold={camera.at(arrivalAt(frame))}
+						mi={stopMi}
 						style={style}
 						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay}
 					/>
@@ -1139,14 +1276,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 const SCALE_MAX_SPAN = 40;
 const STATE_LINES_MAX = 75; // widest view (degrees) with state / province lines
 const NICE_MI = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
-const ScaleBar: React.FC<{cam: View; hold: View; style: MapStyle; opacity: number}> = ({cam, hold, style, opacity}) => {
+const miPerPx = (c: View) => (40075.017 * Math.cos((unmerc(c.x, c.y)[1] * Math.PI) / 180) * c.w) / W / 1.609344;
+const ScaleBar: React.FC<{cam: View; mi: number; style: MapStyle; opacity: number}> = ({cam, mi, style, opacity: base}) => {
+	const len = mi / miPerPx(cam);
+	const opacity = base * smooth(60 * S, 80 * S, len) * (1 - smooth(320 * S, 360 * S, len));
 	if (opacity <= 0) return null;
-	const perPx = (c: View) => (40075.017 * Math.cos((unmerc(c.x, c.y)[1] * Math.PI) / 180) * c.w) / W / 1.609344;
-	const miPerPx = perPx(cam);
-	let mi = NICE_MI[0];
-	for (const v of NICE_MI) if (v / perPx(hold) <= 220 * S) mi = v;
-	const len = mi / miPerPx;
-	if (len < 70 * S) return null;
 	const x = 76 * S;
 	const y = H - 132 * S;
 	const h = 7 * S;
@@ -1186,6 +1320,8 @@ const Outline: React.FC<{rings: Ring[]; xf: Xf; offsets: number[]; color: string
 	);
 };
 
+const RING_R = 15; // marker ring radius (px at uiScale 1)
+const LEAD = 24; // leader from a ring to its name
 // Marker colours by kind (2026-12-07, user: "the places we mark in different colours look better"):
 // battles red, forts blue, nature green, industry gold, money and power purple, people teal.
 const MARK: Record<string, string> = {red: '#e5484d', blue: '#4a9df8', green: '#3fbf74', gold: '#e9b23c', purple: '#a57cf2', teal: '#27bdc6', white: '#f4f1ea'};
@@ -1217,28 +1353,17 @@ const Marker: React.FC<{el: PlaceEl; xf: Xf; style: MapStyle; frame: number; fad
 			</g>
 		);
 	}
-	if (el.marker === 'event') {
-		const pulse = ((frame - el.in) % 40) / 40;
-		return (
-			<g opacity={fade} transform={`translate(${x} ${y}) scale(${s})`}>
-				<circle r={12 + pulse * 34} fill="none" stroke={accent} strokeWidth={3} opacity={1 - pulse} />
-				<circle r={12 + ((pulse + 0.5) % 1) * 34} fill="none" stroke={accent} strokeWidth={3} opacity={1 - ((pulse + 0.5) % 1)} />
-				<circle r={10} fill={accent} stroke={style.labelHalo} strokeWidth={3} />
-			</g>
-		);
-	}
-	if (el.marker === 'capital') {
-		return (
-			<g opacity={fade} transform={`translate(${x} ${y}) scale(${s})`}>
-				<circle r={13} fill="none" stroke={style.label} strokeWidth={3} />
-				<circle r={7} fill={style.label} stroke={style.labelHalo} strokeWidth={2} />
-			</g>
-		);
-	}
-	const fill = el.marker === 'city' && !el.tint ? style.label : accent;
+	// The ring (2026-12-10, the then-and-now look the user liked at 6:28): a ring on the exact spot with a dark halo and
+	// a small centre dot, one pulse as it appears (an event keeps pulsing). Plain towns white, the rest in their colour.
+	const color = (el.marker === 'city' || el.marker === 'capital') && !el.tint ? style.label : accent;
+	const age = frame - el.in;
+	const pulse = el.marker === 'event' ? (age % 40) / 40 : clamp01(age / 30);
 	return (
 		<g opacity={fade} transform={`translate(${x} ${y}) scale(${s})`}>
-			<circle r={el.marker === 'city' ? 8 : 10} fill={fill} stroke={el.marker === 'city' ? style.labelHalo : '#ffffff'} strokeWidth={3} />
+			{el.marker === 'event' || pulse < 1 ? <circle r={RING_R + 2 + 30 * pulse} fill="none" stroke={color} strokeWidth={3} opacity={0.9 * (1 - pulse)} /> : null}
+			<circle r={RING_R} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={7} />
+			<circle r={RING_R} fill="none" stroke={color} strokeWidth={3.5} />
+			<circle r={el.marker === 'capital' ? 6.5 : 4} fill={color} stroke="rgba(0,0,0,0.6)" strokeWidth={2} />
 		</g>
 	);
 };

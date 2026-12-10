@@ -9,6 +9,7 @@ import {Locator} from './components/Locator';
 import {OnScreenText} from './components/OnScreenText';
 import {QUESTION_TOP, QuestionCard, questionBox} from './components/QuestionCard';
 import {H, W, setFrame} from './map/geometry';
+import {textWidth} from './map/labels';
 import {MapBlock, MapNeighbours} from './map/MapBlock';
 import {ChapterCard} from './scenes/ChapterCard';
 import {ChartScene} from './scenes/ChartScene';
@@ -20,7 +21,7 @@ import {StatScene} from './scenes/StatScene';
 import {StockScene} from './scenes/StockScene';
 import {TitleCard} from './scenes/TitleCard';
 import {colors, easeOut} from './theme';
-import type {ShotData, Timeline} from './types';
+import type {ScreenText, ShotData, Timeline} from './types';
 
 const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 	switch (shot.visual) {
@@ -59,6 +60,39 @@ const FOOTAGE = new Set(['stock', 'film', 'photo', 'ai_image']);
 // (see timeline.py). Chapter cards punch in (scale down into place); everything else dissolves.
 const framedPhoto = (s?: ShotData) => !!s && s.visual === 'photo' && s.photoFit === 'contain' && !s.born;
 
+// How long a title (OnScreenText) holds: until the next one, at most 4 s. On a then-and-now photo the photo's label
+// goes as today's view comes in (it names the old picture).
+const titleHold = (shot: ShotData, k: number, now: ShotData['now']) => {
+	const t = shot.texts[k];
+	const next = shot.texts.slice(k + 1).find((x) => x.kind !== 'question' && x.kind !== 'chapter' && x.kind !== 'year');
+	return Math.min(96, (next ? next.from : shot.durationFrames) - t.from - 14, now ? now.at - t.from + 4 : Infinity);
+};
+
+// A chapter opener never covers a card (2026-12-10, Texas 5:23: the chapter 3 title lay over the 1876 constitution's
+// text). On a card (document, stat, quote, chart, title) it moves to the chapter's first picture shot (map, photo,
+// footage) long enough to show it; with none before the next chapter it is left out (YouTube's chapters remain).
+const CARDS = new Set(['document', 'stat', 'quote', 'chart', 'title_card']);
+const PICTURES = new Set(['map', 'photo', 'stock', 'film', 'ai_image']);
+const CHAPTER_MIN = 8 + 48 + 14; // frames: in, readable hold, out
+const moveChapters = (shots: ShotData[]): ShotData[] => {
+	const out = shots.map((s) => ({...s, texts: [...s.texts]}));
+	out.forEach((shot, i) => {
+		const ch = shot.texts.find((t) => t.kind === 'chapter');
+		if (!ch || !CARDS.has(shot.visual)) return;
+		shot.texts = shot.texts.filter((t) => t !== ch);
+		for (let j = i + 1; j < out.length; j++) {
+			const s = out[j];
+			if (s.visual === 'chapter_card' || s.texts.some((t) => t.kind === 'chapter')) return;
+			if (!PICTURES.has(s.visual) || s.born || s.now || s.durationFrames < CHAPTER_MIN) continue;
+			const from = Math.max(ch.from, s.transitionIn);
+			const moved: ScreenText = {...ch, from, hold: Math.min(ch.hold ?? 84, s.durationFrames - from - 14)};
+			s.texts = [...s.texts, moved].sort((a, b) => a.from - b.from);
+			return;
+		}
+	});
+	return out;
+};
+
 const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: ShotData; next?: ShotData}> = ({shot, index, look, prev, next}) => {
 	const frame = useCurrentFrame();
 	const tin = Math.max(1, shot.transitionIn);
@@ -96,8 +130,11 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	const questions = shot.texts
 		.filter((t) => t.kind === 'question')
 		.map((t) => ({t, top: belowLocator(stack, t.from, t.from + (t.hold ?? 120) + 10, QUESTION_TOP)}));
+	// The title box (OnScreenText, top left): map labels keep clear of it too (2026-12-10: ring names on close-ups).
+	const titles = H < W ? shot.texts.flatMap((t, k) => (t.kind ? [] : [{t, hold: titleHold(shot, k, now)}])).filter((x) => x.hold > 20) : [];
 	// What map labels and markers under the corner's overlays step aside for (MapBlock).
 	const corner = [
+		...titles.map(({t, hold}) => ({from: t.from, to: t.from + hold + 10, box: [80, 70, 104 + 40 + textWidth(t.text, 48, 1) + 40, 190] as [number, number, number, number]})),
 		...tags.map((t, k) => ({from: t.from, to: t.from + t.hold + 16, box: tagBox(tagTops[k], W)})),
 		...stack.loc.map((w) => ({...w, box: [W - LOC_TOP - LOC_W - 12, LOC_TOP - 12, W, stack.bottom + 12] as [number, number, number, number]})),
 		...questions.map(({t, top}) => ({from: t.from, to: t.from + (t.hold ?? 120) + 10, box: questionBox(t.text, top, W)})),
@@ -154,9 +191,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 						</Sequence>
 					);
 				}
-				const next = shot.texts.slice(k + 1).find((x) => x.kind !== 'question' && x.kind !== 'chapter' && x.kind !== 'year');
-				// on a then-and-now photo the photo's label goes as today's view comes in (it names the old picture)
-				const hold = Math.min(96, (next ? next.from : shot.durationFrames) - t.from - 14, now ? now.at - t.from + 4 : Infinity);
+				const hold = titleHold(shot, k, now);
 				return hold > 20 ? (
 					<Sequence key={k} from={t.from} layout="none">
 						<OnScreenText text={t.text} countUp={t.countUp} delay={0} hold={hold} instant={t.instant} />
@@ -175,11 +210,12 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 
 export const Episode: React.FC<Timeline> = ({shots, words, showCaptions, look, width, height, uiScale}) => {
 	setFrame(width, height, uiScale ?? 1); // before any map draws (see map/geometry.ts)
+	const placed = useMemo(() => moveChapters(shots), [shots]);
 	return (
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
-			{shots.map((shot, i) => (
+			{placed.map((shot, i) => (
 				<Sequence key={shot.id} from={shot.startFrame} durationInFrames={shot.durationFrames} layout="none">
-					<ShotFrame shot={shot} index={i} look={look ?? 'none'} prev={shots[i - 1]} next={shots[i + 1]} />
+					<ShotFrame shot={shot} index={i} look={look ?? 'none'} prev={placed[i - 1]} next={placed[i + 1]} />
 				</Sequence>
 			))}
 			{showCaptions ? <Captions words={words} /> : null}

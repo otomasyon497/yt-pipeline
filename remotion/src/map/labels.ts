@@ -25,12 +25,13 @@ export type LabelReq = {
 	priority: number; // lower is placed first
 	cands?: Placement[]; // own candidate offsets (route labels: beside the line), tried in order
 	strict?: boolean; // shown only on a spot no line crosses (quiet context names): else hidden
+	lead?: number; // ring markers: a short leader from the ring to a name beside it (left / right spots)
 };
 // A drawn line (screen px, flat x0,y0,x1,y1,...) labels keep off when they can; `id` = the label it belongs to (its own leader).
 export type LabelLine = {id: string; pts: number[]};
 // key: a view-independent name for an own candidate (e.g. "the middle of the line, above it"), so a label keeps
 // its spot when the camera moves and the offsets change (2026-12-07: labels slid about while the map zoomed).
-export type Placement = {dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; visible: boolean; key?: string};
+export type Placement = {dx: number; dy: number; anchor: 'start' | 'middle' | 'end'; visible: boolean; key?: string; lead?: boolean};
 
 type Box = [number, number, number, number];
 const overlaps = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -75,9 +76,11 @@ const candidates = (req: LabelReq): Placement[] => {
 	}
 	const g = req.r + 10;
 	const base = req.h * 0.35;
+	// Beside a ring marker the name sits at the end of a short leader (the then-and-now look, 6:28 in Texas).
+	const side = req.lead ? req.r + req.lead + 10 : g;
 	return [
-		{dx: g, dy: base, anchor: 'start', visible: true},
-		{dx: -g, dy: base, anchor: 'end', visible: true},
+		{dx: side, dy: base, anchor: 'start', visible: true, lead: !!req.lead},
+		{dx: -side, dy: base, anchor: 'end', visible: true, lead: !!req.lead},
 		{dx: 0, dy: -g - req.h * 0.25, anchor: 'middle', visible: true},
 		{dx: 0, dy: g + req.h * 0.8, anchor: 'middle', visible: true},
 		{dx: g * 0.8, dy: -g * 0.6, anchor: 'start', visible: true},
@@ -98,7 +101,8 @@ const GAP_Y = 3;
 
 // Greedy placement inside `bounds` (screen px). `previous` keeps a label where it was if that spot is still free (no jumping).
 // Lines (routes, leaders) are avoided when a free spot off them exists; otherwise the label still shows (2026-12-07).
-export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string, Placement>, lines: LabelLine[] = []): Map<string, Placement> => {
+// `blocked`: screen boxes of overlays up during this placement (title box, locator inset, corner tags): no label there.
+export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string, Placement>, lines: LabelLine[] = [], blocked: Box[] = []): Map<string, Placement> => {
 	const out = new Map<string, Placement>();
 	const taken: Box[] = [];
 	const inside = (b: Box) => b[0] >= bounds[0] && b[1] >= bounds[1] && b[2] <= bounds[2] && b[3] <= bounds[3];
@@ -107,7 +111,8 @@ export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string,
 	// Two names keep a clear gap (GAP_X / GAP_Y on top of boxOf's padding): side by side on one line at 12 px they read
 	// as one label (Texas render 5b, 11:04: "TEXAS PANHANDLE Santa Fe").
 	const near = (t: Box, b: Box) => overlaps([t[0] - GAP_X, t[1] - GAP_Y, t[2] + GAP_X, t[3] + GAP_Y], b);
-	const free = (b: Box, id: string) => inside(b) && !taken.some((t) => near(t, b)) && !markers.some((m) => m.id !== id && overlaps(m.box, b));
+	const free = (b: Box, id: string) =>
+		inside(b) && !taken.some((t) => near(t, b)) && !markers.some((m) => m.id !== id && overlaps(m.box, b)) && !blocked.some((o) => overlaps(o, b));
 	const hits = (b: Box, id: string) => {
 		const pad: Box = [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6];
 		let n = 0;

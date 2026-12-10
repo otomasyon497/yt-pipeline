@@ -309,6 +309,8 @@ FRYINGPAN_L = place("Frying Pan Ranch", -102.11, 35.26, "FRYING PAN RANCH", "lab
 CAP_LANDS_L = place("Capitol lands", -102.6, 35.0, "CAPITOL LANDS", "label")
 RITA_NG = place("Rita Blanca National Grassland", -102.60, 36.43, "Rita Blanca National Grassland", "site", tint="green")
 GAS_WELL = place("Discovery well", -101.93, 35.57, "First gas well, 1918 (approx.)", "site", icon="oil")
+BOYS_RANCH = place("Boys Ranch", -102.256, 35.533, "Cal Farley's Boys Ranch", "site")  # ring on the Tascosa close-up (user 2026-12-10: mark close-ups like 6:28)
+DIMMITT = place("Dimmitt", -102.31, 34.55, "Dimmitt", "city")
 TOWN_1887 = place("Townsite 1887", -101.86, 35.21, "First townsite, 1887 (approx.)", "site")
 TOWN_1889 = place("Townsite 1889", -101.83, 35.20, "Downtown today", "site")
 # Black Sunday, 14 April 1935: arrival times of the dust front (NWS Norman)
@@ -420,9 +422,9 @@ chapter(
       sat("one of the largest", -101.25, 34.55, 0.35, "The Caprock edge of the Llano Estacado"),  # Llano 1900 photo too soft; sunset photo was a repeat
       m("tens of thousands of", v(PHW, places=[LLANO_L, AMARILLO]))),
     P("P11",
-      sat(0, -101.06, 34.43, 0.35, "The Caprock near Quitaque"),
+      sat(0, -101.06, 34.43, 0.35, "The Caprock near Quitaque", places=[CAPROCKC]),
       photo("hundreds of feet high,", PH_PD3, "The Caprock escarpment"),
-      sat("the largest of them", -101.66, 34.97, 0.3, "Palo Duro Canyon", )),
+      sat("the largest of them", -101.66, 34.97, 0.3, "Palo Duro Canyon", places=[PALODURO])),
     P("P11b",
       photo(0, PH_PD2, "Palo Duro Canyon from the CCC overlook", from_map=[-101.691, 34.980]),  # the photo's GPS (Commons)
       stat("about a hundred and", "~120 MILES", "Length of Palo Duro Canyon; up to ~800 ft deep", "Texas Parks and Wildlife"),
@@ -453,14 +455,14 @@ chapter(
     P("P16",
       # 3:23 looked empty to the user (two names on bare land): the Panhandle's outline and the towns around
       m(0, v(PHV, highlight=["file:panhandle.geojson@neutral"], places=[ADOBE, AMARILLO, BORGER, PAMPA, SPEARMAN])),
-      sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River"), year=1874),  # 1908 magazine photo dropped (2026-12-07): 600 px source, too soft once its caption is cut off
+      sat("at Adobe Walls, on", -101.45, 35.89, 0.12, "The Adobe Walls site, Canadian River", places=[ADOBE]), year=1874),  # 1908 magazine photo dropped (2026-12-07): 600 px source, too soft once its caption is cut off
     P("P16b",
       # user 2026-12-10 could not tell what the thin strip showed: the wagon and the first building, full frame, plain label
       # (no Isa-tai photo is large enough: 299-444 px; Adobe Walls photos are CC BY-SA)
       photo(0, PH_ADOBE_ART, "The Adobe Walls fight, drawn by a Cheyenne or Arapaho artist", crop=(0.12, 0.18, 0.66, 0.93),
             from_map=[-101.45, 35.89])),  # born from the site on the close-up before
     P("P17",
-      sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls"),
+      sat(0, -101.44, 35.88, 0.25, "The plain around Adobe Walls", places=[ADOBE]),
       stat("knocked a warrior off", "~1,500 YD", "Billy Dixon's famous shot (as told; disputed)", PH_EN)),
     P("P18",
       m(0, v(ARMY_V, places=[PALODURO, FTSILL, FT_DODGE, FT_BASCOM, FT_CONCHO, FT_GRIFFIN], arrows=ARMY)),
@@ -469,7 +471,7 @@ chapter(
     P("P18b",
       photo(0, PH_PD5, "The walls of Palo Duro Canyon")),
     P("P19",
-      sat(0, -101.55, 34.90, 0.3, "Palo Duro Canyon from orbit"),
+      sat(0, -101.55, 34.90, 0.3, "Palo Duro Canyon from orbit", places=[PALODURO]),
       stat("captured about fourteen hundred", "~1,424", "Horses and mules captured, 28 Sept 1874; most were shot", THC)),
     P("P20",
       # was a third Palo Duro close-up (audit 5b): a ground photo of the canyon, then one map from the canyon to Fort Sill
@@ -479,7 +481,7 @@ chapter(
       photo(0, PH_QUANAH, "Quanah Parker, about 1890"),
       photo("He became a rancher", PH_QUANAH_WIFE, "Quanah Parker and his wife, 1888", crop=(0.12, 0.12, 0.98, 1.0))),
     P("P21",
-      sat(0, -101.05, 34.40, 0.3, "Caprock Canyons"),
+      sat(0, -101.05, 34.40, 0.3, "Caprock Canyons", places=[CAPROCKC]),
       photo("and their descendants still", PH_BISON1, "The Texas State Bison Herd, Caprock Canyons")),  # was 2.5 s after a 2-dot map
     P("P22",
       # 2026-12-07: a 12 s hold on one view; pull back to the whole state when the narration turns to it
@@ -531,7 +533,7 @@ chapter(
       photo("The state was slow", PH_ROTUNDA, "The capitol's rotunda")),  # splits a 10 s card
     P("P29",
       m(0, v(WORLD, places=[LONDON, CHICAGO, XIT_PT], arrows=LONDON_MONEY)),  # both arrows end at the named ranch
-      sat("and the first cattle", -102.75, 35.70, 0.4, "XIT range, Hartley County"), year=1885),
+      sat("and the first cattle", -102.75, 35.70, 0.4, "XIT range, Hartley County", places=[XIT_PT]), year=1885),
     P("P30",
       # Starts on the close-up the last paragraph ended on, then pulls back to the strip: one move with context
       # instead of a bare close-up and the strip drawn in again (user, 7:32-7:35, 2026-12-07)
@@ -580,7 +582,7 @@ chapter(
     P("P37",  # Tascosa among the other early places on the Canadian River (was a one-dot Panhandle map)
       m(0, v(near(-101.35, 35.6, 4.0), places=[TASCOSA, ADOBE, MOBEETIE])),
       # one close-up that holds through Boot Hill (the valley photo was east of Canadian, not Tascosa)
-      sat("on the Canadian River,", -102.25, 35.53, 0.3, "Tascosa, on the Canadian River")),
+      sat("on the Canadian River,", -102.25, 35.53, 0.3, "Tascosa, on the Canadian River", places=[TASCOSA])),
     P("P37b",
       # the tintype pushed viewers away (user 2026-12-10); his only certain photo, so his own handwriting in Tascosa that fall
       # (the 440 px scan is too small for the frame: his words as a clipping card, transcribed from the scan)
@@ -593,10 +595,10 @@ chapter(
     P("P39",
       P39_SEAT,  # the same map goes on: the county seat moves to Vega
       stat("about fifteen people were", "~15", "People left in Tascosa when the county seat moved, 1915", THC),
-      sat("Today the site is", -102.25, 35.53, 0.08, "Cal Farley's Boys Ranch, on the Tascosa site")),
+      sat("Today the site is", -102.25, 35.53, 0.08, "Cal Farley's Boys Ranch, on the Tascosa site", places=[BOYS_RANCH])),
     P("P40",  # the railroad's eastern part: it went by way of Clarendon and missed Mobeetie (was the Panhandle rail map again)
       m(0, v(near(-100.95, 35.0, 3.2), places=[MOBEETIE, CLARENDON, CHILDRESS, AMARILLO], routes=RAIL_EAST)),
-      sat("and the old town", -100.44, 35.53, 0.1, "Mobeetie")),
+      sat("and the old town", -100.44, 35.53, 0.1, "Mobeetie", places=[MOBEETIE])),
     P("P40b",
       m(0, v(PHV, highlight=["file:county_wheeler.geojson@red"], places=[MOBEETIE])),  # Mobeetie and Fort Elliott: Wheeler County
       stat("in 1879 it became", "1879", "Wheeler County, the first organized in the Panhandle; seat: Mobeetie", THC)),
@@ -607,10 +609,10 @@ chapter(
       photo(0, PH_AMA_MAP36, "Amarillo, 1936", from_map=[-101.83, 35.20]),  # born from the Amarillo marker
       sat("after heavy rains in", -101.84, 35.21, 0.08, "Downtown Amarillo", arrows=SANBORN, places=[TOWN_1887, TOWN_1889])),
     P("P41c",
-      sat(0, -101.85, 35.19, 0.35, "Amarillo"),
+      sat(0, -101.85, 35.19, 0.35, "Amarillo", places=[AMARILLO]),
       photo("more than half of", PH_AMA_SKY, "Amarillo")),
     P("P42",  # a town where the trains stopped (was the red Panhandle with the line, again)
-      sat(0, -102.33, 35.68, 0.1, "Channing, a railroad town, today"),
+      sat(0, -102.33, 35.68, 0.1, "Channing, a railroad town, today", places=[CHANNING]),
       photo("For a few years,", PH_DALHART_1920, "Dalhart, about 1920")),
 )
 
@@ -636,7 +638,7 @@ chapter(
       photo("Woody Guthrie.", PH_GUTHRIE, "Woody Guthrie, 1943")),
     P("P47",
       photo(0, PH_DALHART_1910, "Dalhart, about 1910-1930"),  # was a one-dot Panhandle map
-      sat("Its members promised to", -102.52, 36.06, 0.12, "Dalhart today")),  # the dust photo was a near-twin of 11:39
+      sat("Its members promised to", -102.52, 36.06, 0.12, "Dalhart today", places=[DALHART])),  # the dust photo was a near-twin of 11:39
     P("P48",
       # "The heart of the Dust Bowl" was a Dalhart dot on an empty map (audit 5b): a photo from the Dust Bowl beyond Texas
       photo(0, PH_CIMARRON, "Cimarron County, Oklahoma, April 1936 (Arthur Rothstein)", crop=(0.03, 0.30, 0.955, 0.80)),
@@ -685,7 +687,7 @@ chapter(
       stat(0, "88,000 → 73,000", "Wells in the High Plains water district, then and now", "National Geographic; Texas Tribune"),
       # the wells still pumping (splits a 9 s card; goes on under "That water is running down.")
       # was PH_PIVOT, a second close-up of the same nozzle; real pivots instead (clear 2025 summer view, checked on the PC)
-      sat("Today about seventy-three", -102.31, 34.55, 0.2, "Center pivots around Dimmitt, Castro County")),
+      sat("Today about seventy-three", -102.31, 34.55, 0.2, "Center pivots around Dimmitt, Castro County", places=[DIMMITT])),
     P("P55",
       stat("has shrunk by about", "−40 %", "Irrigated land on the Texas High Plains, from its peak", "NOAA"),
       stat("by about eight inches", "~8 INCHES", "Average water-level drop, 2025", HPWD)),
@@ -693,7 +695,7 @@ chapter(
       sat(0, -102.45, 34.70, 0.4, "Fields near Hereford"),
       stat("is now only about", "51 FT", "Average saturated thickness left, 2025", HPWD)),
     P("P56",
-      sat(0, -102.40, 34.82, 0.3, "Hereford and its fields"),
+      sat(0, -102.40, 34.82, 0.3, "Hereford and its fields", places=[HEREFORD]),
       photo("and around them stand", PH_CATTLE, "Cattle near Canyon, Texas"),  # was 1.6 s
       stat("about nine in ten", "~9 IN 10", "Share of Texas fed cattle finished on the High Plains", AGRI)),
     P("P56b",
@@ -701,7 +703,7 @@ chapter(
             highlight=0, reveal=["many times more cattle"])),  # the people's bar comes on its words: the card moves
     P("P57",  # Pantex with Amarillo and the town of Panhandle (was a two-dot Panhandle map)
       m(0, v(near(-101.58, 35.3, 0.9), places=[PANTEX, AMARILLO, PANHANDLE_T])),
-      sat("the only place in", -101.56, 35.32, 0.1, "Pantex"),
+      sat("the only place in", -101.56, 35.32, 0.1, "Pantex", places=[PANTEX]),
       stat("And across the Panhandle", "4,000+ MW", "Wind power in the Panhandle", ERCOT)),  # the wind photo flashed by here (2 s)
     P("P57a",
       photo(0, PH_PANTEX, "Pantex, 1957"),
@@ -711,7 +713,7 @@ chapter(
       # the lines from the Panhandle to the cities (was the red Panhandle on all of Texas again)
       m("out to the Panhandle,", v(near(-99.9, 34.6, 8.5), highlight=[PH_N], places=[AMARILLO, DALLAS], arrows=CREZ))),
     P("P58",
-      sat(0, -101.95, 34.95, 0.3, "Fields near Canyon"),
+      sat(0, -101.95, 34.95, 0.3, "Fields near Canyon", places=[CANYON_T]),
       m("and nearly all of", v(PHV, places=[BORGER, PANTEX, HEREFORD, AMARILLO]))),
 )
 
@@ -724,7 +726,7 @@ chapter(
       stat("the Smokehouse Creek fire", "1,058,482 ACRES", "Smokehouse Creek fire, the largest in Texas history", TAMFS),
       m("the largest wildfire in", v(PHV, highlight=[FIRE_AREA], places=[CANADIAN, STINNETT]))),  # its size in the Panhandle
     P("P60b",
-      sat(0, -100.38, 35.91, 0.12, "Canadian, March 2024", date=FIRE)),
+      sat(0, -100.38, 35.91, 0.12, "Canadian, March 2024", date=FIRE, places=[CANADIAN])),
     P("P61",
       m(0, v(near(-100.72, 35.80, 2.6), highlight=[FIRE_AREA_N, RI_FIRE], places=[CANADIAN, STINNETT]), text="Rhode Island at the same scale")),  # the 5 March MODIS day had cloud bands
     P("P61b",
@@ -732,7 +734,7 @@ chapter(
       photo(0, PH_LLANO, "The Llano Estacado"),
       photo("the people who lived", PH_PD5, "Palo Duro Canyon"),
       photo("Texas then paid for", PH_CAP_DAY, "The Texas Capitol"),
-      sat("The railroad let most", -100.44, 35.53, 0.1, "Mobeetie"),
+      sat("The railroad let most", -100.44, 35.53, 0.1, "Mobeetie", places=[MOBEETIE]),
       photo("the dust years sent", PH_LANGE3, "Near Dalhart, 1938", crop=(0.06, 0.06, 0.94, 0.94)),  # negative border off
       photo("wealth under the ground", PH_BORGER27, "Borger, 1927: the oil boom", crop=(0.07, 0.04, 0.97, 0.855))),
     P("P62",

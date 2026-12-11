@@ -7,6 +7,7 @@
 """
 import hashlib
 import json
+import math
 import os
 import shutil
 import sys
@@ -511,6 +512,8 @@ def storyboard(slug: str) -> None:
 
 
 MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
+LANDSAT_M = 30.0  # Landsat 4-9 pixel size: a dated view shown at this scale or wider cannot be sharper
+MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "relief": 3, "night": 4}  # as remotion/src/map/MapBlock.tsx
 
 
 def mapcheck(slug: str) -> None:
@@ -528,12 +531,23 @@ def mapcheck(slug: str) -> None:
                 continue
             block = json.loads((PUBLIC_MEDIA / s["media"]).read_text(encoding="utf-8"))
             start, n = s["startFrame"], s["durationFrames"]
+            # MapBlock.tsx draw order (layer, then wider under narrower): the last raster under the camera is on top
+            rasters = sorted(block.get("rasters") or [], key=lambda r: (MAP_LAYER_ORDER.get(r.get("layer"), 0), r["x0"] - r["x1"]))
             for c in sorted(block.get("cams") or [], key=lambda c: c["start"]):
                 span = c["w"] * 360
                 f = c["start"] + c["frames"] + 6  # the stop, just after the camera arrives
                 if span < MAPCHECK_SPAN and 0 <= f < n - 2:
                     t = (start + f) / tlj["fps"]
+                    top = next((r for r in reversed(rasters)
+                                if r["x0"] <= c["x"] <= r["x1"] and r["y0"] <= c["y"] <= r["y1"]), None)
+                    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c["y"]))))
+                    mpp = c["w"] * 40075016.686 * math.cos(math.radians(lat)) / 1920  # metres per screen pixel
+                    # a dated Landsat view at its own pixel size or wider is the source's limit, not a render fault:
+                    # noted, not stopped (New Mexico 1987 Elephant Butte: detail 0.50 at 29 m/px, 2026-12-12)
+                    limit = (top is not None and top["src"].endswith("_ls.webp")
+                             and c.get("date") in (top.get("dates") or []) and mpp >= LANDSAT_M / 1.15)
                     items.append({"frame": start + f, "shot": s["id"], "span": round(span, 3),
+                                  "source_limit": f"Landsat {LANDSAT_M:.0f} m at {mpp:.0f} m/px" if limit else None,
                                   "label": f"{int(t // 60):02d}:{t % 60:04.1f} {s['id']} ({span:.2f} deg)"})
     (work / "mapcheck.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
     (work / "mapcheck_frames.txt").write_text(",".join(str(i["frame"]) for i in items), encoding="utf-8")

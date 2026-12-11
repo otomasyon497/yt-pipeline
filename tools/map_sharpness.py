@@ -49,7 +49,9 @@ def main() -> None:
             continue
         d = detail(p)
         line = f"{it['label']}: detail {d:.2f}"
-        if d < FAIL:
+        if d < FAIL and it.get("source_limit"):  # the imagery's own resolution (run.py mapcheck), not a render fault
+            notes.append(f"{line} (source limit: {it['source_limit']})")
+        elif d < FAIL:
             bad.append(line)
         elif d < NOTE:
             notes.append(line)

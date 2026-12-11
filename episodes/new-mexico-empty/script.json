@@ -33,9 +33,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.1,
+           "lon": -105.47,
            "lat": 34.2,
-           "span": 9.0
+           "span": 11.124
           },
           "highlight": [
            "file:county_catron.geojson@red"
@@ -353,9 +353,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lon": -104.92,
+           "lat": 34.609,
+           "span": 23.897
           },
           "highlight": [
            "file:empty13.geojson@red"
@@ -448,8 +448,8 @@
       {
        "type": "photo",
        "at": "Ranch families who lived",
-       "photo": "File:Trinity Test Fireball 16ms.jpg",
-       "on_screen_text": "Trinity, 16 July 1945"
+       "photo": "File:Trinity Test - Vital Components are loaded at the old McDonald Ranch for the trip to the test site.jpg",
+       "on_screen_text": "The McDonald ranch house, 1945"
       },
       {
        "type": "photo",
@@ -733,15 +733,6 @@
       },
       {
        "type": "stat",
-       "at": "Its average elevation is",
-       "stat": {
-        "value": "~5,700 FT",
-        "label": "New Mexico's average elevation: 4th highest state",
-        "source": "USGS"
-       }
-      },
-      {
-       "type": "stat",
        "at": "less than fifteen inches",
        "stat": {
         "value": "< 15 IN",
@@ -766,15 +757,6 @@
            "span": 0.5
           },
           "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 9,
-          "view": {
-           "lon": -106.75,
-           "lat": 34.62,
-           "span": 0.31
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true
@@ -783,7 +765,7 @@
       },
       {
        "type": "stat",
-       "at": "with under ten inches",
+       "at": "are among the driest",
        "stat": {
         "value": "< 10 IN",
         "label": "a year in the Rio Grande valley",
@@ -792,7 +774,7 @@
       },
       {
        "type": "photo",
-       "at": "They settled where the",
+       "at": "People did not settle",
        "photo": "File:Corrales Sunset (38062677036).jpg",
        "on_screen_text": "Corrales, on the Rio Grande"
       }
@@ -1003,9 +985,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.7,
-           "lat": 35.1,
-           "span": 2.6
+           "lon": -106.57,
+           "lat": 35.152,
+           "span": 2.808
           },
           "highlight": [
            "file:county_bernalillo.geojson@red"
@@ -1142,14 +1124,8 @@
      "text": "In 1916, Americans finished a dam across the river beside that desert. Elephant Butte could hold more than two million acre-feet of water, and it was the largest irrigation reservoir in the world when it was built. Keep that lake in mind. We will come back to it, and it will look very different.",
      "shots": [
       {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Elephant Butte Dam in New Mexico, 1916.jpg",
-       "on_screen_text": "Elephant Butte Dam, 1916"
-      },
-      {
        "type": "map",
-       "at": "Elephant Butte could hold",
+       "at": 0,
        "map": {
         "steps": [
          {
@@ -1169,6 +1145,15 @@
             "icon": "water"
            }
           ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -107.17,
+           "lat": 33.2,
+           "span": 0.248
+          },
+          "date": "1995-06-01/1995-10-31"
          }
         ],
         "cut": true
@@ -1183,6 +1168,12 @@
         "label": "Elephant Butte's capacity: once the world's largest irrigation reservoir",
         "source": "National Park Service"
        }
+      },
+      {
+       "type": "photo",
+       "at": "Keep that lake in",
+       "photo": "File:Rio Grande River at Truth or Consequences NM.jpg",
+       "on_screen_text": "The Rio Grande below the dam, Truth or Consequences"
       }
      ],
      "year": 1916
@@ -1357,7 +1348,7 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:El Camino Real de Tierra Adentro National Historic Trail (46326935275).jpg",
+       "photo": "File:El Camino Real de Tierra Adentro NHT (9445542162).jpg",
        "on_screen_text": "El Camino Real, New Mexico"
       },
       {
@@ -1369,8 +1360,7 @@
         "source": "National Park Service, El Camino Real de Tierra Adentro"
        }
       }
-     ],
-     "year": 1598
+     ]
     },
     {
      "text": "In 1610, the colony founded Santa Fe. It is still the oldest state capital in the United States.",
@@ -1382,9 +1372,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.1,
-           "lat": 35.4,
-           "span": 2.6
+           "lon": -105.97,
+           "lat": 35.452,
+           "span": 2.808
           },
           "places": [
            {
@@ -1877,8 +1867,7 @@
         "cut": true
        }
       }
-     ],
-     "year": 1786
+     ]
     },
     {
      "text": "By 1848, about sixty thousand Spanish-speaking people lived in New Mexico. After two and a half centuries, that was the whole colony.",
@@ -2009,7 +1998,7 @@
       },
       {
        "type": "photo",
-       "at": "small fields along a",
+       "at": "A village grant had",
        "photo": "File:La Canova Acequia North.jpg",
        "on_screen_text": "An acequia, the village ditch (La Canova)"
       },
@@ -2125,8 +2114,7 @@
         ]
        }
       }
-     ],
-     "year": 1854
+     ]
     },
     {
      "text": "In 1891, Congress set up a special court, the Court of Private Land Claims. In New Mexico, it heard two hundred and eighty-two claims and confirmed eighty-two.",
@@ -2347,12 +2335,6 @@
         36.04
        ],
        "on_screen_text": "Truchas"
-      },
-      {
-       "type": "photo",
-       "at": "The pasture and the",
-       "photo": "File:Hermit's Peak.jpg",
-       "on_screen_text": "Santa Fe National Forest, below Hermits Peak"
       }
      ]
     },
@@ -2426,9 +2408,9 @@
         "steps": [
          {
           "view": {
-           "lon": -104.95,
-           "lat": 36.75,
-           "span": 2.8
+           "lon": -104.81,
+           "lat": 36.806,
+           "span": 3.024
           },
           "places": [
            {
@@ -2509,10 +2491,6 @@
        "type": "photo",
        "at": "Hundreds of settlers, many",
        "photo": "File:The grounds at Lucien Maxwell House in Rayado, NM (bad15c0d2aea49359097369f3b26ec48).JPG",
-       "from_map": [
-        -104.92,
-        36.37
-       ],
        "on_screen_text": "Rayado, on the Maxwell grant"
       },
       {
@@ -2561,13 +2539,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Russell Lee, Jim Norris, homesteader, Pie Town, New Mexico, 1940.jpg",
-       "year": 1940,
        "now": {
         "lon": -108.135,
         "lat": 34.299,
         "span": 0.1,
         "at": "That is the county",
         "label": "PIE TOWN",
+        "then": "1940",
         "date": "2025-06-01/2025-09-15"
        },
        "on_screen_text": "Pie Town, Catron County, 1940"
@@ -2613,14 +2591,8 @@
        }
       },
       {
-       "type": "photo",
-       "at": "Reies López Tijerina raided",
-       "photo": "File:Reies Tijerina 1968.jpg",
-       "on_screen_text": "Reies López Tijerina, 1968"
-      },
-      {
        "type": "map",
-       "at": "They shot a state",
+       "at": "raided the courthouse at",
        "map": {
         "steps": [
          {
@@ -2639,20 +2611,49 @@
             "label": "Tierra Amarilla"
            }
           ]
-         },
-         {
-          "at": 46,
-          "view": {
-           "lon": -106.55,
-           "lat": 36.7,
-           "span": 0.08
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true
        },
        "on_screen_text": "Tierra Amarilla"
+      },
+      {
+       "type": "stat",
+       "at": "They shot a state",
+       "stat": {
+        "value": "5 JUNE 1967",
+        "label": "Courthouse raid at Tierra Amarilla: two shot, hostages taken",
+        "source": "New Mexico history (research N63)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and escaped into the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.003,
+           "lat": 36.103,
+           "span": 7.047
+          },
+          "highlight": [
+           "file:forests_n.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Tierra Amarilla",
+            "lon": -106.55,
+            "lat": 36.7,
+            "kind": "site",
+            "label": "Tierra Amarilla"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Carson National Forest"
       }
      ],
      "year": 1967
@@ -2663,8 +2664,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Reies Tijerina 1972.jpg",
-       "on_screen_text": "Reies López Tijerina, 1972"
+       "photo": "File:Deb Haaland visiting land grants in New Mexico 01.jpg",
+       "on_screen_text": "Land-grant leaders, 2021"
       },
       {
        "type": "map",
@@ -2853,8 +2854,7 @@
         "highlight": 0
        }
       }
-     ],
-     "year": 1906
+     ]
     },
     {
      "text": "Arizona's protest to Congress had said why. It did not want to be ruled by \"people of a different race, many of whom do not speak the English language.\"",
@@ -2976,9 +2976,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lon": -107.132,
+           "lat": 33.723,
+           "span": 25.667
           },
           "highlight": [
            "file:federal.geojson@red",
@@ -3003,9 +3003,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lon": -105.362,
+           "lat": 33.281,
+           "span": 27.437
           },
           "highlight": [
            "file:federal.geojson@red"
@@ -3067,9 +3067,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lon": -106.69,
+           "lat": 35.051,
+           "span": 24.782
           },
           "highlight": [
            "file:federal.geojson@red",
@@ -3150,8 +3150,12 @@
       {
        "type": "photo",
        "at": "It is the largest",
-       "photo": "File:White Sands Missile Range 2012.jpg",
-       "on_screen_text": "White Sands Missile Range"
+       "photo": "File:Gypsum dune field below the mountains, White Sands National Park, New Mexico.jpg",
+       "from_map": [
+        -106.3,
+        32.8
+       ],
+       "on_screen_text": "White Sands, inside the range's basin"
       }
      ]
     },
@@ -3165,9 +3169,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.2,
-           "lat": 35.75,
-           "span": 2.6
+           "lon": -106.33,
+           "lat": 35.698,
+           "span": 3.016
           },
           "places": [
            {
@@ -3333,7 +3337,7 @@
       },
       {
        "type": "map",
-       "at": "Tens of thousands of",
+       "at": "lived within fifty miles,",
        "map": {
         "steps": [
          {
@@ -3389,7 +3393,7 @@
           ]
          },
          {
-          "at": 18,
+          "at": 20,
           "view": {
            "lon": -106.02,
            "lat": 33.672,
@@ -3416,9 +3420,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.608,
-           "lat": 34.256,
-           "span": 8.846
+           "lon": -105.238,
+           "lat": 34.529,
+           "span": 6.751
           },
           "places": [
            {
@@ -3580,21 +3584,42 @@
      "text": "But those jobs sit in a few places. Most of the land around them stays empty, and much of it was never open to settlers at all.",
      "shots": [
       {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Gypsum dune field below the mountains, White Sands National Park, New Mexico.jpg",
-       "on_screen_text": "White Sands"
-      },
-      {
        "type": "map",
-       "at": "Most of the land",
+       "at": 0,
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.026,
+           "lon": -105.95,
+           "lat": 34.55,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -105.95,
+           "lat": 34.55,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Open land, Torrance County"
+      },
+      {
+       "type": "map",
+       "at": "and much of it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.477,
            "lat": 34.166,
-           "span": 22.127
+           "span": 26.552
           },
           "highlight": [
            "file:federal.geojson@red",
@@ -3713,15 +3738,6 @@
            "span": 0.2
           },
           "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 24,
-          "view": {
-           "lon": -103.62,
-           "lat": 32.28,
-           "span": 0.124
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true
@@ -3730,7 +3746,7 @@
       },
       {
        "type": "stat",
-       "at": "Only Texas produced more.",
+       "at": "sixteen percent of all",
        "stat": {
         "value": "16 %",
         "label": "of all American oil, 2025: 2.2 million barrels a day",
@@ -3770,9 +3786,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.026,
+           "lon": -107.575,
            "lat": 34.166,
-           "span": 22.127
+           "span": 23.012
           },
           "highlight": [
            "file:federal.geojson@red",
@@ -3916,7 +3932,7 @@
            "before": "1995-06-01/1995-10-31",
            "after": "2025-08-01/2025-09-30",
            "source": "landsat",
-           "seconds": 3.0
+           "seconds": 2.2
           }
          }
         ],
@@ -4008,8 +4024,7 @@
         "source": "US Supreme Court, Texas v. New Mexico"
        }
       }
-     ],
-     "year": 2026
+     ]
     },
     {
      "text": "Then comes the part of this story that surprised us most. On the sixth of April, 2022, Forest Service crews lit a planned burn in the Santa Fe National Forest, west of Las Vegas, New Mexico. The plan had been approved in 2019 and approved again every year, without being adjusted for the long drought. The fire escaped. It merged with a second fire, from a burn pile the crews thought was out. By the time it was contained in August, it had burned almost three hundred and forty-two thousand acres. The largest wildfire in New Mexico's history was started by the government itself.",
@@ -4021,9 +4036,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.4,
-           "lat": 35.85,
-           "span": 2.6
+           "lon": -105.53,
+           "lat": 35.798,
+           "span": 3.016
           },
           "places": [
            {
@@ -4068,9 +4083,9 @@
          {
           "at": 24,
           "view": {
-           "lon": -105.4,
-           "lat": 35.85,
-           "span": 2.55
+           "lon": -105.273,
+           "lat": 35.901,
+           "span": 2.754
           }
          }
         ],
@@ -4154,9 +4169,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.003,
-           "lat": 36.103,
-           "span": 7.047
+           "lon": -105.651,
+           "lat": 36.244,
+           "span": 7.611
           },
           "highlight": [
            "file:forests_n.geojson@neutral",
@@ -4196,7 +4211,7 @@
       },
       {
        "type": "map",
-       "at": "Hundreds of homes and",
+       "at": "and where more than",
        "map": {
         "steps": [
          {
@@ -4386,9 +4401,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.6,
-           "lat": 32.05,
-           "span": 2.6
+           "lon": -106.47,
+           "lat": 32.102,
+           "span": 2.808
           },
           "places": [
            {
@@ -4469,8 +4484,8 @@
          {
           "view": {
            "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lat": 35.272,
+           "span": 28.323
           },
           "highlight": [
            "file:nm.geojson@red"
@@ -4540,8 +4555,8 @@
          {
           "view": {
            "lon": -106.026,
-           "lat": 34.166,
-           "span": 22.127
+           "lat": 33.06,
+           "span": 29.208
           },
           "highlight": [
            "file:federal.geojson@red",
@@ -4552,12 +4567,6 @@
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "a bomb was tested",
-       "photo": "File:Trinity Test Fireball 16ms.jpg",
-       "on_screen_text": "Trinity, 1945"
       },
       {
        "type": "map",
@@ -4584,10 +4593,22 @@
        "on_screen_text": "Hermits Peak / Calf Canyon, 2022"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "And now the river",
-       "photo": "File:Elephant Butte reservoir showing bathtub ring, December 2017.jpg",
-       "on_screen_text": "Elephant Butte's bathtub ring"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.15,
+           "lat": 33.18,
+           "span": 0.5
+          },
+          "date": "2025-08-01/2025-09-30"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Elephant Butte Lake, 2025"
       }
      ]
     },
@@ -4603,17 +4624,11 @@
         "lon": -107.5815,
         "lat": 34.8963,
         "span": 0.1,
-        "at": "the old Spanish villages,",
+        "at": "in the pueblos,",
         "label": "ACOMA PUEBLO",
         "date": "2025-06-01/2025-09-15"
        },
        "on_screen_text": "Acoma Pueblo, 1886"
-      },
-      {
-       "type": "photo",
-       "at": "Some families have held",
-       "photo": "File:El Santuario de Chimayó (33401363320).jpg",
-       "on_screen_text": "Chimayó"
       }
      ]
     },
@@ -4629,8 +4644,8 @@
       {
        "type": "photo",
        "at": "or a quiet village",
-       "photo": "File:Truchas (31363590488).jpg",
-       "on_screen_text": "Truchas"
+       "photo": "File:Abiquiú (9109682979).jpg",
+       "on_screen_text": "Abiquiú"
       }
      ],
      "ask": {

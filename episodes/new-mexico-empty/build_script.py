@@ -355,7 +355,7 @@ P("P3",
   stat("one of only five", "−1,276", "New Mexico's people, July 2024 → July 2025", CEN))
 P("P4",
   m(0, v(near(-106.3, 32.95, 3.0), highlight=[WSMR, DRI], places=[ALAMOGORDO, LAS_CRUCES]), text="Delaware and Rhode Island at the same scale"),
-  photo("Ranch families who lived", PH_FIREBALL, "Trinity, 16 July 1945"),
+  photo("Ranch families who lived", PH_MCDONALD, "The McDonald ranch house, 1945"),
   photo("And a fire the", PH_FIRE_ANGEL, "Hermits Peak / Calf Canyon fire, 2022"),
   photo("and burned through villages", PH_FIRE_0429, "29 April 2022"))
 P("P5",
@@ -368,12 +368,11 @@ P("P6",
   sat("the valley of the", -106.88, 34.06, 0.35, "The Rio Grande valley at Socorro", places=[SOCORRO]), year=1598)
 P("P7",
   photo(0, PH_GORGE, "The Rio Grande Gorge and the Sangre de Cristo Mountains"),
-  stat("Its average elevation is", "~5,700 FT", "New Mexico's average elevation: 4th highest state", "USGS"),
   stat("less than fifteen inches", "< 15 IN", "Rain and snow a year, most of central and western New Mexico", "NOAA"))
 P("P8",
   sat(0, -106.75, 34.62, 0.5, "The Rio Grande near Belen"),
-  stat("with under ten inches", "< 10 IN", "a year in the Rio Grande valley", "NOAA"),
-  photo("They settled where the", PH_CORRALES, "Corrales, on the Rio Grande"))
+  stat("are among the driest", "< 10 IN", "a year in the Rio Grande valley", "NOAA"),
+  photo("People did not settle", PH_CORRALES, "Corrales, on the Rio Grande"))
 P("P9",
   sat(0, -106.66, 35.08, 0.6, "The Rio Grande through Albuquerque", date="2025-06-15/2025-07-31"),
   m("The Rio Grande is", v(NMV, routes=RIO_ROUTE, places=[TAOS, SANTA_FE, ALBUQUERQUE, SOCORRO, TORC, LAS_CRUCES, EL_PASO])),
@@ -384,10 +383,10 @@ P("P10",
   m("South of Socorro, the", v(JORNV, places=[SOCORRO, JORNADA_L, LAS_CRUCES], routes=JORNADA_ROUTE)),
   sat("The Spanish called it", -106.85, 33.3, 0.5, "The Jornada del Muerto today"))
 P("P11",
-  photo(0, PH_DAM1916, "Elephant Butte Dam, 1916"),
-  m("Elephant Butte could hold", v(near(-107.17, 33.2, 0.4), date="1995-06-01/1995-10-31", places=[EB_DAM]),
+  m(0, v(near(-107.17, 33.2, 0.4), date="1995-06-01/1995-10-31", places=[EB_DAM]),
     text="Elephant Butte Lake, 1995 (Landsat)"),
-  stat("it was the largest", "2.2 MILLION ACRE-FEET", "Elephant Butte's capacity: once the world's largest irrigation reservoir", "National Park Service"), year=1916)
+  stat("it was the largest", "2.2 MILLION ACRE-FEET", "Elephant Butte's capacity: once the world's largest irrigation reservoir", "National Park Service"),
+  photo("Keep that lake in", PH_TORC, "The Rio Grande below the dam, Truth or Consequences"), year=1916)
 P("P12",
   photo(0, PH_ABQ_TRAIL, "The bosque, Albuquerque"),
   sat("or open land with", -107.35, 34.25, 0.4, "Open range west of Socorro"))
@@ -396,8 +395,8 @@ P("P12",
 P("P13",
   m(0, v(CAMINOV, places=[MEXICO_CITY, ZACATECAS, CHIHUAHUA, EL_PASO, SANTA_FE], routes=CAMINO)))
 P("P14",
-  photo(0, PH_CAMINO3, "El Camino Real, New Mexico"),
-  stat("Eighty-three carts set out.", "83 → 61", "Carts that set out, and arrived, 1598", NPS_ELCA), year=1598)
+  photo(0, "El Camino Real de Tierra Adentro NHT (9445542162).jpg", "El Camino Real, New Mexico"),
+  stat("Eighty-three carts set out.", "83 → 61", "Carts that set out, and arrived, 1598", NPS_ELCA))
 P("P15",
   m(0, v(near(-106.1, 35.4, 2.6), places=[SANTA_FE, ALBUQUERQUE])),
   photo("It is still the", PH_PALACE, "The Palace of the Governors, Santa Fe", from_map=[-105.938, 35.688]), year=1610)
@@ -424,7 +423,7 @@ P("P21",
   ask=(0, "Free land on the frontier, or safe by the river?"))
 P("P22",
   photo(0, PH_CATLIN, "Comanche horsemen, painted by George Catlin (1834)"),
-  m("Within a few years,", v(PECOSV, places=[SANTA_FE, SAN_MIGUEL, PECOS_P, MORA], arrows=EAST)), year=1786)
+  m("Within a few years,", v(PECOSV, places=[SANTA_FE, SAN_MIGUEL, PECOS_P, MORA], arrows=EAST)))
 P("P23",
   stat(0, "~60,000", "Spanish-speaking New Mexicans, 1848", USCCR),
   photo("After two and a", PH_CHIMAYO, "El Santuario de Chimayó, built 1813-1816"))
@@ -442,12 +441,12 @@ P("P25",
       title="Treaty of Guadalupe Hidalgo (1848), Article VIII"), year=1848)
 P("P26",
   photo(0, PH_LA_CUEVA, "La Cueva, Mora County"),
-  photo("small fields along a", PH_ACEQUIA, "An acequia, the village ditch (La Canova)"),
+  photo("A village grant had", PH_ACEQUIA, "An acequia, the village ditch (La Canova)"),
   sat("and a huge common:", -105.78, 36.03, 0.3, "Truchas and the mountain land above it", places=[TRUCHAS]))
 P("P27",
   m(0, v(USV, places=[WASHINGTON, SANTA_FE], arrows=SURVEYOR)),
   chart("He looked at about", "Surveyor General, from 1854", "claims", [["Claims studied", 180], ["Confirmed", 46]], SRCA,
-        reveal=["and confirmed forty-six"]), year=1854)
+        reveal=["and confirmed forty-six"]))
 P("P28",
   chart(0, "Court of Private Land Claims, 1891-1904 (New Mexico)", "claims", [["Claims heard", 282], ["Confirmed", 82]], SRCA,
         reveal=["confirmed eighty-two."]))
@@ -458,8 +457,7 @@ P("P29",
 P("P30",
   m(0, v(NMN, highlight=[FORESTS], places=[TIERRA_AMARILLA, ABIQUIU, TRUCHAS, MORA, SANTA_FE, TAOS]),
     text="Carson and Santa Fe national forests"),
-  photo("The houses stayed.", PH_TRUCHAS, "Truchas", from_map=[-105.81, 36.04]),
-  photo("The pasture and the", PH_HERMIT, "Santa Fe National Forest, below Hermits Peak"))
+  photo("The houses stayed.", PH_TRUCHAS, "Truchas", from_map=[-105.81, 36.04]))
 P("P31",
   stat(0, "5.3 MILLION ACRES", "Confirmed to New Mexico's village land grants", GAO),
   photo("Virtually all of it", PH_HAALAND, "Land-grant leaders on their old common land, 2021"))
@@ -473,17 +471,18 @@ P("P34",
   m(0, v(MAXV, places=[MAXWELL_L, CIMARRON, RAYADO, RATON, STONEWALL])),
   chart("In 1887, the Supreme", "The Maxwell grant", "acres", [["Interior ruling, 1871", 97424], ["Supreme Court, 1887", 1714765]],
         "Cornell LII, 121 U.S. 325; Encyclopedia of the Great Plains", reveal=["one point seven million:"], highlight=1),
-  photo("Hundreds of settlers, many", PH_RAYADO, "Rayado, on the Maxwell grant", from_map=[-104.92, 36.37]),
+  photo("Hundreds of settlers, many", PH_RAYADO, "Rayado, on the Maxwell grant"),
   sat("In 1888, a fight", -105.03, 37.15, 0.3, "Stonewall Valley, Colorado", places=[STONEWALL]))
 P("P35",
-  photo(0, PH_PIETOWN, "Pie Town, Catron County, 1940", year=1940,
-        now={"lon": -108.135, "lat": 34.299, "span": 0.1, "at": "That is the county", "label": "PIE TOWN", "date": SU}))
+  photo(0, PH_PIETOWN, "Pie Town, Catron County, 1940",
+        now={"lon": -108.135, "lat": 34.299, "span": 0.1, "at": "That is the county", "label": "PIE TOWN", "then": "1940", "date": SU}))
 P("P36",
   m(0, v(NMN, highlight=[RIO_ARRIBA], places=[TIERRA_AMARILLA, SANTA_FE])),
-  photo("Reies López Tijerina raided", PH_TIJERINA68, "Reies López Tijerina, 1968"),
-  sat("They shot a state", -106.55, 36.70, 0.12, "Tierra Amarilla", places=[TIERRA_AMARILLA]), year=1967)
+  sat("raided the courthouse at", -106.55, 36.70, 0.12, "Tierra Amarilla", places=[TIERRA_AMARILLA]),
+  stat("They shot a state", "5 JUNE 1967", "Courthouse raid at Tierra Amarilla: two shot, hostages taken", "New Mexico history (research N63)"),
+  m("and escaped into the", v(near(-106.3, 36.55, 2.6), highlight=[FORESTS], places=[TIERRA_AMARILLA]), text="Carson National Forest"), year=1967)
 P("P37",
-  photo(0, PH_TIJERINA72, "Reies López Tijerina, 1972"),
+  photo(0, PH_HAALAND, "Land-grant leaders, 2021"),
   sat("or left for the", -106.65, 35.085, 0.1, "Downtown Albuquerque"),
   ask=(0, "Fight in court, or leave for the city?"))
 
@@ -502,7 +501,7 @@ P("P41",
       title="US House of Representatives: History, Art and Archives"))
 P("P43",
   m(0, v(near(-108.5, 34.2, 10.0), highlight=[NM_RED, ARIZONA], places=[SANTA_FE]), text="Joint statehood: one big state"),
-  chart("Arizona voted no, by", "Arizona's vote on joint statehood, 1906", "votes", [["No", 16265], ["Yes", 3141]], USCCR), year=1906)
+  chart("Arizona voted no, by", "Arizona's vote on joint statehood, 1906", "votes", [["No", 16265], ["Yes", 3141]], USCCR))
 P("P44",
   doc(0, "...the control of public affairs by people of a different race, many of whom do not speak the English language...",
       "Protest of Arizona against joint statehood, 1906 (quoted by the US Commission on Civil Rights)",
@@ -541,7 +540,7 @@ P("P50",
   stat("only around forty-three percent", "~43 % PRIVATE", "Nearly 6 acres in 10 belong to a government or a tribe", NMSU))
 P("P51",
   m(0, v(near(-106.35, 32.95, 2.8), highlight=[WSMR], places=[ALAMOGORDO, LAS_CRUCES, TRINITY]), text="White Sands Missile Range"),
-  photo("It is the largest", PH_WSMR, "White Sands Missile Range"))
+  photo("It is the largest", PH_DUNES, "White Sands, inside the range's basin", from_map=[-106.30, 32.80]))
 P("P53",
   m(0, v(LAV, places=[LOS_ALAMOS, SANTA_FE])),
   photo("General Leslie Groves saw", PH_OPP_GROVES, "Robert Oppenheimer and General Leslie Groves (1945)"),
@@ -553,11 +552,11 @@ P("P54",
         now={"lon": -106.4753, "lat": 33.6773, "span": 0.12, "at": "exploded there, with the", "label": "TRINITY SITE", "date": SU}))
 P("P55",
   photo(0, PH_MCDONALD, "The McDonald ranch house, July 1945"),
-  m("Tens of thousands of", v(TRINV, places=[TRINITY, CARRIZOZO, TULAROSA, ALAMOGORDO, RUIDOSO, SOCORRO])),
+  m("lived within fifty miles,", v(TRINV, places=[TRINITY, CARRIZOZO, TULAROSA, ALAMOGORDO, RUIDOSO, SOCORRO])),
   doc("The official story was",
       "A remotely located ammunition magazine containing a considerable amount of high explosives and pyrotechnics exploded.",
       "Alamogordo Army Air Base press release, 16 July 1945", highlight="ammunition magazine"),
-  m("The fallout spread over", v(TRINV, places=[TRINITY], arrows=FALLOUT)))
+  m("The fallout spread over", v(near(-105.3, 34.5, 5.0), places=[TRINITY], arrows=FALLOUT)))
 P("P56",
   photo(0, PH_TRIN_CROWD, "Trinity Site today"),
   stat("In July 2025, Congress", "JULY 2025", "Radiation compensation (RECA) covers New Mexico's downwinders", NPS_TRIN),
@@ -568,8 +567,8 @@ P("P57",
   stat("By one estimate, New", "~$3 FOR $1", "Federal money in for every dollar of federal taxes out (one estimate)", "Rockefeller Institute (2022 data)"),
   m("Los Alamos County has", v(LAV, highlight=[LOS_ALAMOS_C], places=[LOS_ALAMOS, SANTA_FE]), text="Los Alamos County: $147,100 median household income"))
 P("P58",
-  photo(0, PH_DUNES, "White Sands"),
-  m("Most of the land", v(NMV, highlight=[FED, STATE_T, TRIBAL])))
+  sat(0, -105.95, 34.55, 0.4, "Open land, Torrance County"),
+  m("and much of it", v(NMV, highlight=[FED, STATE_T, TRIBAL])))
 P("P59",
   photo(0, PH_COX, "Range control, White Sands Missile Range"),
   sat("or keep the family", -108.135, 34.299, 0.12, "Pie Town, Catron County", places=[PIE_TOWN]),
@@ -579,7 +578,7 @@ P("P59",
 P("P60",
   m(0, v(SEV, highlight=[LEA_EDDY], places=[HOBBS, CARLSBAD, ROSWELL])),
   sat("In 2025, New Mexico", -103.62, 32.28, 0.2, "Oil well pads, Lea County"),
-  stat("Only Texas produced more.", "16 %", "of all American oil, 2025: 2.2 million barrels a day", EIA),
+  stat("sixteen percent of all", "16 %", "of all American oil, 2025: 2.2 million barrels a day", EIA),
   chart("Fifteen years earlier, New", "New Mexico crude oil", "million barrels a year", [["2010", 65.6], ["2025", 805.0]], EIA, highlight=1))
 P("P61",
   m(0, v(SEV, highlight=[FED, LEA_EDDY_N], places=[HOBBS, CARLSBAD]), text="Federal land (red) around Lea and Eddy counties"),
@@ -594,13 +593,13 @@ P("P63",
   stat("Farther south, another forty-four", "+44 MILES", "of riverbed dried farther south, July 2022", "NASA Earth Observatory"), year=2022)
 P("P64",
   m(0, v(near(-107.17, 33.2, 0.4), places=[EB_DAM],
-         compare={"before": "1995-06-01/1995-10-31", "after": "2025-08-01/2025-09-30", "source": "landsat", "seconds": 3.0}),
+         compare={"before": "1995-06-01/1995-10-31", "after": "2025-08-01/2025-09-30", "source": "landsat", "seconds": 2.2}),
     text="Elephant Butte Lake"),
   stat("it was less than", "< 4 % FULL", "Elephant Butte, August 2025", "Inside Climate News"))
 P("P65",
   m(0, v(SOUTHV, highlight=["Texas@alt"], places=[LAS_CRUCES, EL_PASO, EB_DAM])),
   sat("It said wells in", -106.80, 32.25, 0.25, "Farms and wells, Mesilla Valley"),
-  stat("In May 2026, the", "MAY 2026", "Settlement approved: New Mexico must pump less groundwater", "US Supreme Court, Texas v. New Mexico"), year=2026)
+  stat("In May 2026, the", "MAY 2026", "Settlement approved: New Mexico must pump less groundwater", "US Supreme Court, Texas v. New Mexico"))
 P("P67",
   m(0, v(FIREV, places=[HERMITS_PEAK, LAS_VEGAS, MORA, SANTA_FE])),
   photo("The plan had been", PH_FIRE_0503, "The fire, 3 May 2022"),
@@ -610,7 +609,7 @@ P("P67",
 P("P68",
   m(0, v(near(-105.4, 35.9, 1.6), highlight=[FORESTS_N, FIRE], places=[MORA, LAS_VEGAS]), text="National forest land and the burned area"),
   photo("Now the fire came", PH_MORA, "Mora", from_map=[-105.33, 35.97]),
-  m("Hundreds of homes and", v(near(-105.42, 35.86, 0.3),
+  m("and where more than", v(near(-105.42, 35.86, 0.3),
                                compare={"before": "2021-06-01/2021-07-15", "after": "2022-06-15/2022-07-31", "seconds": 3.0}),
     text="The burned slopes: 2021 and 2022"),
   doc("One local lawyer called", "a real catastrophic loss", "Antonia Roybal-Mack, lawyer, to NBC News (2023)"),
@@ -639,17 +638,15 @@ P("P73",
   photo("After 1848, the villages", PH_LA_CUEVA, "La Cueva, Mora County"),
   photo("Sixty-two years without a", PH_TAFT, "Statehood, 1912"),
   m("Then federal, state and", v(NMV, highlight=[FED, STATE_T, TRIBAL])),
-  photo("a bomb was tested", PH_FIREBALL, "Trinity, 1945"),
   sat("and oil was pumped", -103.62, 32.28, 0.2, "Well pads, Lea County"),
   photo("In 2022, a fire", PH_FIRE_ANGEL, "Hermits Peak / Calf Canyon, 2022"),
-  photo("And now the river", PH_EB_RING, "Elephant Butte's bathtub ring"))
+  sat("And now the river", -107.15, 33.18, 0.5, "Elephant Butte Lake, 2025", date="2025-08-01/2025-09-30"))
 P("P74",
   photo(0, PH_ACOMA_1886, "Acoma Pueblo, 1886", year=1886,
-        now={"lon": -107.5815, "lat": 34.8963, "span": 0.1, "at": "the old Spanish villages,", "label": "ACOMA PUEBLO", "date": SU}),
-  photo("Some families have held", PH_CHIMAYO, "Chimayó"))
+        now={"lon": -107.5815, "lat": 34.8963, "span": 0.1, "at": "in the pueblos,", "label": "ACOMA PUEBLO", "date": SU}))
 P("P75",
   photo(0, PH_CORRALES, "Corrales, by the river"),
-  photo("or a quiet village", PH_TRUCHAS, "Truchas"),
+  photo("or a quiet village", PH_ABIQUIU1, "Abiquiú"),
   ask=("if you moved to", "Albuquerque by the river, or a mountain village?"))
 
 # ------------------------------------------------------------------ assemble in narration order
@@ -751,6 +748,15 @@ def prefit_views():
                 st["view"] = to_view(cur)
                 n += 1
     print(f"prefit: {n} views widened to fit their content")
+    j = 0
+    for para in flat:
+        for sh in para["shots"]:
+            for st in (sh.get("map") or {}).get("steps", []):
+                if st.get("view") and not st.get("compare") and st["view"]["span"] > 2.5:
+                    nv = fresh(dict(st["view"]))
+                    j += nv != st["view"]
+                    st["view"] = nv
+    print(f"prefit: {j} repeated wide frames reframed")
 
 
 prefit_views()

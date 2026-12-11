@@ -1,0 +1,38 @@
+New Mexico V2025 2,125,498 people on 121,313 sq mi (GAZ20 land)
+nm.geojson                   314,719 km2 =  121,514 sq mi      34 kB
+county_catron.geojson         17,960 km2 =    6,934 sq mi       1 kB
+   Catron: 3,827 people, 6,924 sq mi land, 0.2 % of people, 5.7 % of land
+county_bernalillo.geojson      3,025 km2 =    1,168 sq mi       1 kB
+   Bernalillo: 667,601 people, 1,161 sq mi land, 31.4 % of people, 1.0 % of land
+county_mora.geojson            4,996 km2 =    1,929 sq mi       2 kB
+   Mora: 4,051 people, 1,926 sq mi land, 0.2 % of people, 1.6 % of land
+county_rio_arriba.geojson     15,279 km2 =    5,899 sq mi       2 kB
+   Rio Arriba: 39,832 people, 5,861 sq mi land, 1.9 % of people, 4.8 % of land
+county_los_alamos.geojson        281 km2 =      109 sq mi       1 kB
+   Los Alamos: 19,407 people, 109 sq mi land, 0.9 % of people, 0.1 % of land
+lea_eddy.geojson              22,211 km2 =    8,576 sq mi       1 kB
+river9.geojson                79,423 km2 =   30,665 sq mi      12 kB
+   river9: 65.7 % of people on 25.2 % of land (N12)
+empty13.geojson              127,845 km2 =   49,361 sq mi      11 kB
+   empty: 13 counties ['Catron', 'Colfax', 'De Baca', 'Guadalupe', 'Harding', 'Hidalgo', 'Lincoln', 'Mora', 'Quay', 'Sierra', 'Socorro', 'Torrance', 'Union']: 40.6 % of land, 5.0 % of people (N13)
+   Catron 3,827 people on 6,924 sq mi (N17)
+people.geojson                12,759 km2 =    4,926 sq mi     195 kB
+   dots: 1606 block groups, 2,117,522 people (2020 census)
+Hawaii (Natural Earth): 8 main islands, 6,503 sq mi (all parts 6,505); Census land area 6,422.5 sq mi (N17)
+hawaii_by_catron.geojson      16,839 km2 =    6,502 sq mi      16 kB
+   islands packed 2.5 km apart; Catron 6,932 sq mi (cartographic) vs Hawaii 6,502
+   DoD block at -106.41,33.05: 3,651 sq mi
+   DoD block at -103.78,34.28: 93 sq mi
+   DoD block at -108.15,31.70: 95 sq mi
+   DoD block at -107.19,31.80: 62 sq mi
+wsmr.geojson                   9,452 km2 =    3,649 sq mi       7 kB
+dri_on_wsmr.geojson            7,993 km2 =    3,086 sq mi       9 kB
+   DE 1,997 + RI 1,094 sq mi (Natural Earth, with water); N84: range 'more than 3,200 sq mi'
+federal.geojson              106,372 km2 =   41,070 sq mi     997 kB
+state_trust.geojson           34,650 km2 =   13,378 sq mi    1000 kB
+tribal.geojson                33,606 km2 =   12,975 sq mi     136 kB
+   SMA shares of NM: federal 34.0 %, state 11.8 %, tribal 10.7 %, rest 43.5 % (N79-N83: ~31.6 % five agencies, ~12 % state, ~10 % tribal, ~43 % private)
+forests_n.geojson             11,706 km2 =    4,520 sq mi      70 kB
+hermits.geojson                1,375 km2 =      531 sq mi      36 kB
+   union 339,869 acres (N113: 341,735 acres)
+rio_route.json: 25 points from (-105.72113313881394, 37.3) to (-106.40400970741274, 31.75) (6 pieces)

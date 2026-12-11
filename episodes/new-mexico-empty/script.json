@@ -9,7 +9,11 @@
  "photo_motion": "kenburns",
  "devices": true,
  "sources": [
-  "episodes/new-mexico-empty/research.md and factcheck-draft.md"
+  "episodes/new-mexico-empty/research.md and factcheck-draft.md",
+  "Contains modified Copernicus Sentinel data 2021-2025",
+  "Landsat imagery courtesy of the US Geological Survey",
+  "Counties, population dots: US Census Bureau; land ownership: BLM Surface Management Agency; fire perimeter: NIFC; states and Hawaii: Natural Earth (geo/make_regions.py)",
+  "Routes (El Camino Real, the Jornada, the 1680 retreat, the Trinity fallout direction) drawn through main points (approximate)"
  ],
  "thumbnail": {
   "text": "MORE LAND THAN HAWAII"
@@ -30,9 +34,112 @@
          {
           "view": {
            "lon": -106.1,
-           "lat": 34.4,
-           "span": 8.0
-          }
+           "lat": 34.2,
+           "span": 9.0
+          },
+          "highlight": [
+           "file:county_catron.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Reserve",
+            "lon": -108.78,
+            "lat": 33.71,
+            "kind": "city",
+            "label": "Reserve"
+           }
+          ]
+         },
+         {
+          "at": "more land than the",
+          "highlight": [
+           "file:county_catron.geojson@red",
+           "file:hawaii_by_catron.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Hawaii's islands at the same scale (moved closer together)"
+      },
+      {
+       "type": "stat",
+       "at": "Only about thirty-eight hundred",
+       "stat": {
+        "value": "3,827 PEOPLE",
+        "label": "Catron County: 6,924 sq mi of land; Hawaii has 6,423",
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It is named after",
+       "photo": "File:CATRON, THOMAS BENTON. DELEGATE FROM NEW MEXICO, 1885-1897; SENATOR, 1912-1917. WALKING LCCN2016864451.jpg",
+       "on_screen_text": "Thomas Benton Catron",
+       "photo_crop": [
+        0.0,
+        0.02,
+        1.0,
+        0.62
+       ]
+      },
+      {
+       "type": "map",
+       "at": "Most people blame the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.75,
+           "lat": 33.95,
+           "span": 0.45
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 46,
+          "view": {
+           "lon": -107.75,
+           "lat": 33.95,
+           "span": 0.279
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Plains of San Agustin, Catron County"
+      },
+      {
+       "type": "map",
+       "at": "So why does almost",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:nm.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
          }
         ],
         "cut": true
@@ -42,23 +149,477 @@
     },
     {
      "text": "New Mexico covers more than a hundred and twenty-one thousand square miles. About two point one million people live on all of it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "121,313 SQ MI",
+        "label": "New Mexico's land area: fifth-largest state",
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums"
+       }
+      },
+      {
+       "type": "map",
+       "at": "About two point one",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.036,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:nm.geojson@neutral",
+           "file:people.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "One dot per neighbourhood, sized by its people (2020 census)"
+      }
+     ]
     },
     {
      "text": "And they are not spread out. About two in three live in the counties along one river, the Rio Grande. Thirteen counties, covering forty percent of the state, hold just five percent of its people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.036,
+           "lat": 34.319,
+           "span": 23.342
+          },
+          "highlight": [
+           "file:nm.geojson@neutral",
+           "file:people.geojson@red"
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.721,
+             37.3
+            ],
+            "via": [
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.683,
+              36.744
+             ],
+             [
+              -105.734,
+              36.361
+             ],
+             [
+              -106.058,
+              36.097
+             ],
+             [
+              -106.115,
+              35.903
+             ],
+             [
+              -106.319,
+              35.713
+             ],
+             [
+              -106.417,
+              35.454
+             ],
+             [
+              -106.69,
+              35.156
+             ],
+             [
+              -106.677,
+              34.939
+             ],
+             [
+              -106.836,
+              34.307
+             ],
+             [
+              -106.892,
+              34.257
+             ],
+             [
+              -106.868,
+              33.818
+             ],
+             [
+              -107.108,
+              33.54
+             ],
+             [
+              -107.181,
+              33.173
+             ],
+             [
+              -107.284,
+              33.106
+             ],
+             [
+              -107.273,
+              32.755
+             ],
+             [
+              -107.215,
+              32.682
+             ],
+             [
+              -107.005,
+              32.622
+             ],
+             [
+              -106.972,
+              32.527
+             ],
+             [
+              -106.846,
+              32.426
+             ],
+             [
+              -106.847,
+              32.32
+             ],
+             [
+              -106.685,
+              32.072
+             ],
+             [
+              -106.601,
+              31.836
+             ]
+            ],
+            "to": [
+             -106.404,
+             31.75
+            ],
+            "mode": "line",
+            "label": "Rio Grande",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         },
+         {
+          "at": "About two in three",
+          "highlight": [
+           "file:river9.geojson@red",
+           "file:people.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The nine Rio Grande counties: 66 % of the people"
+      },
+      {
+       "type": "map",
+       "at": "Thirteen counties, covering forty",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:empty13.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "13 counties: 41 % of the land, 5 % of the people"
+      }
+     ]
     },
     {
      "text": "In the Census Bureau's estimates for 2025, New Mexico was one of only five states that got smaller.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -124.905,
+           "lat": 32.599,
+           "span": 143.29
+          },
+          "highlight": [
+           "California@red",
+           "Vermont@red",
+           "Hawaii@red",
+           "New Mexico@red",
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "one of only five",
+       "stat": {
+        "value": "−1,276",
+        "label": "New Mexico's people, July 2024 → July 2025",
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums"
+       }
+      }
+     ]
     },
     {
      "text": "Along the way, we will find a missile range about the size of Delaware and Rhode Island put together. Ranch families who lived a dozen miles from the first atomic bomb and were told nothing, and who were offered compensation only in 2025. And a fire the government lit on purpose, which became the biggest in the state's history and burned through villages whose families had held their land for two hundred years.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.349,
+           "lat": 32.971,
+           "span": 6.995
+          },
+          "highlight": [
+           "file:wsmr.geojson@red",
+           "file:dri_on_wsmr.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Alamogordo",
+            "lon": -105.96,
+            "lat": 32.9,
+            "kind": "city",
+            "label": "Alamogordo"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Delaware and Rhode Island at the same scale"
+      },
+      {
+       "type": "photo",
+       "at": "Ranch families who lived",
+       "photo": "File:Trinity Test Fireball 16ms.jpg",
+       "on_screen_text": "Trinity, 16 July 1945"
+      },
+      {
+       "type": "photo",
+       "at": "And a fire the",
+       "photo": "File:The Hermit’s Peak - Calf Canyon Fire, as pictured from Angel Fire, NM.jpg",
+       "on_screen_text": "Hermits Peak / Calf Canyon fire, 2022"
+      },
+      {
+       "type": "photo",
+       "at": "and burned through villages",
+       "photo": "File:Calf Canyon Hermits Peak Fire Apr 29 2022.jpg",
+       "on_screen_text": "29 April 2022"
+      }
+     ]
     },
     {
      "text": "Today on Ink & Orbit, we follow who could live on this land, who could own it, and who could use its water. The first reason is the oldest one: a single river.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.3,
+           "lat": 34.88,
+           "span": 6.3
+          },
+          "places": [
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         },
+         {
+          "at": "a single river.",
+          "routes": [
+           {
+            "from": [
+             -105.721,
+             37.3
+            ],
+            "via": [
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.683,
+              36.744
+             ],
+             [
+              -105.734,
+              36.361
+             ],
+             [
+              -106.058,
+              36.097
+             ],
+             [
+              -106.115,
+              35.903
+             ],
+             [
+              -106.319,
+              35.713
+             ],
+             [
+              -106.417,
+              35.454
+             ],
+             [
+              -106.69,
+              35.156
+             ],
+             [
+              -106.677,
+              34.939
+             ],
+             [
+              -106.836,
+              34.307
+             ],
+             [
+              -106.892,
+              34.257
+             ],
+             [
+              -106.868,
+              33.818
+             ],
+             [
+              -107.108,
+              33.54
+             ],
+             [
+              -107.181,
+              33.173
+             ],
+             [
+              -107.284,
+              33.106
+             ],
+             [
+              -107.273,
+              32.755
+             ],
+             [
+              -107.215,
+              32.682
+             ],
+             [
+              -107.005,
+              32.622
+             ],
+             [
+              -106.972,
+              32.527
+             ],
+             [
+              -106.846,
+              32.426
+             ],
+             [
+              -106.847,
+              32.32
+             ],
+             [
+              -106.685,
+              32.072
+             ],
+             [
+              -106.601,
+              31.836
+             ]
+            ],
+            "to": [
+             -106.404,
+             31.75
+            ],
+            "mode": "line",
+            "label": "Rio Grande",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "view": {
+           "lon": -106.3,
+           "lat": 34.525,
+           "span": 21.761
+          }
+         }
+        ],
+        "cut": true,
+        "globe": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -68,31 +629,601 @@
    "paragraphs": [
     {
      "text": "In 1598, a Spanish officer named Pedro Robledo died on the trail north, in what is now southern New Mexico. He was the first European known to die on that road on what is now American soil. The colony he travelled with was heading for the only part of this land that could feed it: the valley of the Rio Grande.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.75,
+           "lat": 32.29,
+           "span": 4.101
+          },
+          "places": [
+           {
+            "name": "Robledo",
+            "lon": -106.93,
+            "lat": 32.47,
+            "kind": "site",
+            "label": "Robledo's camp, 1598 (approx.)"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -106.44,
+             31.76
+            ],
+            "via": [],
+            "to": [
+             -106.93,
+             32.47
+            ],
+            "mode": "line",
+            "label": "El Camino Real de Tierra Adentro (approx.)",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He was the first",
+       "photo": "File:El Camino Real de Tierra Adentro NHT (9442764795).jpg",
+       "on_screen_text": "El Camino Real de Tierra Adentro, southern New Mexico"
+      },
+      {
+       "type": "map",
+       "at": "the valley of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.88,
+           "lat": 34.06,
+           "span": 0.35
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Socorro",
+            "lon": -106.89,
+            "lat": 34.06,
+            "kind": "city",
+            "label": "Socorro"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande valley at Socorro"
+      }
+     ],
+     "year": 1598
     },
     {
      "text": "New Mexico is high. Its average elevation is about fifty-seven hundred feet, fourth among the states. And it is dry. Across most of the center and the west, less than fifteen inches of rain and snow fall in a year.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Rio Grande Gorge and Sangre de Cristos.jpg",
+       "on_screen_text": "The Rio Grande Gorge and the Sangre de Cristo Mountains"
+      },
+      {
+       "type": "stat",
+       "at": "Its average elevation is",
+       "stat": {
+        "value": "~5,700 FT",
+        "label": "New Mexico's average elevation: 4th highest state",
+        "source": "USGS"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "less than fifteen inches",
+       "stat": {
+        "value": "< 15 IN",
+        "label": "Rain and snow a year, most of central and western New Mexico",
+        "source": "NOAA"
+       }
+      }
+     ]
     },
     {
      "text": "Here is the strange part. The river valleys, where people actually live, are among the driest places of all, with under ten inches a year. People did not settle where the rain falls. They settled where the river runs.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.75,
+           "lat": 34.62,
+           "span": 0.5
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -106.75,
+           "lat": 34.62,
+           "span": 0.31
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande near Belen"
+      },
+      {
+       "type": "stat",
+       "at": "with under ten inches",
+       "stat": {
+        "value": "< 10 IN",
+        "label": "a year in the Rio Grande valley",
+        "source": "NOAA"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "They settled where the",
+       "photo": "File:Corrales Sunset (38062677036).jpg",
+       "on_screen_text": "Corrales, on the Rio Grande"
+      }
+     ]
     },
     {
      "text": "You can see it from space. The Rio Grande is a thin green line from Colorado to Texas, and the towns sit on it like beads. Bernalillo County, home to Albuquerque, holds almost a third of all New Mexicans on one percent of the state's land.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.66,
+           "lat": 35.08,
+           "span": 0.6
+          },
+          "date": "2025-06-15/2025-07-31"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande through Albuquerque"
+      },
+      {
+       "type": "map",
+       "at": "The Rio Grande is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.47,
+           "lat": 34.525,
+           "span": 21.761
+          },
+          "routes": [
+           {
+            "from": [
+             -105.721,
+             37.3
+            ],
+            "via": [
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.683,
+              36.744
+             ],
+             [
+              -105.734,
+              36.361
+             ],
+             [
+              -106.058,
+              36.097
+             ],
+             [
+              -106.115,
+              35.903
+             ],
+             [
+              -106.319,
+              35.713
+             ],
+             [
+              -106.417,
+              35.454
+             ],
+             [
+              -106.69,
+              35.156
+             ],
+             [
+              -106.677,
+              34.939
+             ],
+             [
+              -106.836,
+              34.307
+             ],
+             [
+              -106.892,
+              34.257
+             ],
+             [
+              -106.868,
+              33.818
+             ],
+             [
+              -107.108,
+              33.54
+             ],
+             [
+              -107.181,
+              33.173
+             ],
+             [
+              -107.284,
+              33.106
+             ],
+             [
+              -107.273,
+              32.755
+             ],
+             [
+              -107.215,
+              32.682
+             ],
+             [
+              -107.005,
+              32.622
+             ],
+             [
+              -106.972,
+              32.527
+             ],
+             [
+              -106.846,
+              32.426
+             ],
+             [
+              -106.847,
+              32.32
+             ],
+             [
+              -106.685,
+              32.072
+             ],
+             [
+              -106.601,
+              31.836
+             ]
+            ],
+            "to": [
+             -106.404,
+             31.75
+            ],
+            "mode": "line",
+            "label": "Rio Grande",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Taos",
+            "lon": -105.57,
+            "lat": 36.41,
+            "kind": "city",
+            "label": "Taos"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           },
+           {
+            "name": "Socorro",
+            "lon": -106.89,
+            "lat": 34.06,
+            "kind": "city",
+            "label": "Socorro"
+           },
+           {
+            "name": "Truth or Consequences",
+            "lon": -107.25,
+            "lat": 33.13,
+            "kind": "city",
+            "label": "Truth or Consequences"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Bernalillo County, home to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.7,
+           "lat": 35.1,
+           "span": 2.6
+          },
+          "highlight": [
+           "file:county_bernalillo.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "holds almost a third",
+       "stat": {
+        "value": "31 % ON 1 %",
+        "label": "of New Mexicans live in Bernalillo County, on 1 % of the land",
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums"
+       }
+      }
+     ]
     },
     {
      "text": "Leave the river, and the land turns hard fast. South of Socorro, the old road left the water to save days of travel: ninety miles with no water and no grass. The Spanish called it the Jornada del Muerto, the dead man's journey, reportedly after a German trader, Bernardo Gruber, who died crossing it in 1670.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Jornada del Muerto Plain - Flickr - aspidoscelis (3).jpg",
+       "on_screen_text": "The Jornada del Muerto"
+      },
+      {
+       "type": "map",
+       "at": "South of Socorro, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.85,
+           "lat": 33.18,
+           "span": 6.712
+          },
+          "places": [
+           {
+            "name": "Socorro",
+            "lon": -106.89,
+            "lat": 34.06,
+            "kind": "city",
+            "label": "Socorro"
+           },
+           {
+            "name": "Jornada del Muerto",
+            "lon": -106.85,
+            "lat": 33.15,
+            "kind": "label",
+            "label": "JORNADA DEL MUERTO"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -107.03,
+             32.67
+            ],
+            "via": [
+             [
+              -106.92,
+              33.0
+             ],
+             [
+              -106.85,
+              33.35
+             ]
+            ],
+            "to": [
+             -106.98,
+             33.72
+            ],
+            "mode": "line",
+            "label": "The Jornada: ~90 miles, no water",
+            "color": "red",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The Spanish called it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.85,
+           "lat": 33.3,
+           "span": 0.5
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -106.85,
+           "lat": 33.3,
+           "span": 0.31
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Jornada del Muerto today"
+      }
+     ]
     },
     {
      "text": "In 1916, Americans finished a dam across the river beside that desert. Elephant Butte could hold more than two million acre-feet of water, and it was the largest irrigation reservoir in the world when it was built. Keep that lake in mind. We will come back to it, and it will look very different.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Elephant Butte Dam in New Mexico, 1916.jpg",
+       "on_screen_text": "Elephant Butte Dam, 1916"
+      },
+      {
+       "type": "map",
+       "at": "Elephant Butte could hold",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.17,
+           "lat": 33.2,
+           "span": 0.4
+          },
+          "date": "1995-06-01/1995-10-31",
+          "places": [
+           {
+            "name": "Elephant Butte Dam",
+            "lon": -107.19,
+            "lat": 33.155,
+            "kind": "site",
+            "label": "Elephant Butte Dam",
+            "icon": "water"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Elephant Butte Lake, 1995 (Landsat)"
+      },
+      {
+       "type": "stat",
+       "at": "it was the largest",
+       "stat": {
+        "value": "2.2 MILLION ACRE-FEET",
+        "label": "Elephant Butte's capacity: once the world's largest irrigation reservoir",
+        "source": "National Park Service"
+       }
+      }
+     ],
+     "year": 1916
     },
     {
      "text": "So picture it: a green valley with a river and a crowd, or open land with no water and all the space you want. Which would you have taken?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Rio Grande River Trail Albuquerque NM 2023-10-16 16-22-34 1.jpg",
+       "on_screen_text": "The bosque, Albuquerque"
+      },
+      {
+       "type": "map",
+       "at": "or open land with",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.35,
+           "lat": 34.25,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -107.35,
+           "lat": 34.25,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Open range west of Socorro"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "River valley with neighbours, or open land with no water?"
@@ -106,39 +1237,559 @@
    "paragraphs": [
     {
      "text": "The trail Robledo died on was El Camino Real de Tierra Adentro, the royal road of the interior. It ran sixteen hundred miles north from Mexico City.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.8,
+           "lat": 27.727,
+           "span": 59.512
+          },
+          "places": [
+           {
+            "name": "Mexico City",
+            "lon": -99.13,
+            "lat": 19.43,
+            "kind": "capital",
+            "label": "Mexico City"
+           },
+           {
+            "name": "Zacatecas",
+            "lon": -102.58,
+            "lat": 22.77,
+            "kind": "city",
+            "label": "Zacatecas"
+           },
+           {
+            "name": "Chihuahua",
+            "lon": -106.09,
+            "lat": 28.63,
+            "kind": "city",
+            "label": "Chihuahua"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -99.13,
+             19.43
+            ],
+            "via": [
+             [
+              -100.39,
+              20.59
+             ],
+             [
+              -102.58,
+              22.77
+             ],
+             [
+              -104.66,
+              24.02
+             ],
+             [
+              -105.66,
+              26.93
+             ],
+             [
+              -106.09,
+              28.63
+             ],
+             [
+              -106.44,
+              31.76
+             ],
+             [
+              -106.93,
+              32.47
+             ],
+             [
+              -106.85,
+              33.2
+             ],
+             [
+              -106.89,
+              34.06
+             ],
+             [
+              -106.65,
+              35.08
+             ]
+            ],
+            "to": [
+             -105.94,
+             35.69
+            ],
+            "mode": "line",
+            "label": "El Camino Real de Tierra Adentro (approx.)",
+            "color": "accent",
+            "seconds": 4.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "In 1598, Juan de Oñate led the first colonists up it: soldiers, families, friars, servants and thousands of animals. Eighty-three carts set out. Sixty-one arrived, about six months later.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:El Camino Real de Tierra Adentro National Historic Trail (46326935275).jpg",
+       "on_screen_text": "El Camino Real, New Mexico"
+      },
+      {
+       "type": "stat",
+       "at": "Eighty-three carts set out.",
+       "stat": {
+        "value": "83 → 61",
+        "label": "Carts that set out, and arrived, 1598",
+        "source": "National Park Service, El Camino Real de Tierra Adentro"
+       }
+      }
+     ],
+     "year": 1598
     },
     {
      "text": "In 1610, the colony founded Santa Fe. It is still the oldest state capital in the United States.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.1,
+           "lat": 35.4,
+           "span": 2.6
+          },
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It is still the",
+       "photo": "File:The Palace of the Governors at the Plaza in Santa Fe, NM (5f2409da-dba5-4060-ab49-47b36ce7753b).JPG",
+       "from_map": [
+        -105.938,
+        35.688
+       ],
+       "on_screen_text": "The Palace of the Governors, Santa Fe"
+      }
+     ],
+     "year": 1610
     },
     {
      "text": "But Santa Fe sat at the very end of the line. Official supply caravans came north only every three to seven years. A trip took about six months, at ten miles a day. If something broke, help was half a year away.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.465,
+           "lat": 27.727,
+           "span": 59.512
+          },
+          "places": [
+           {
+            "name": "Chihuahua",
+            "lon": -106.09,
+            "lat": 28.63,
+            "kind": "city",
+            "label": "Chihuahua"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -99.13,
+             19.43
+            ],
+            "via": [
+             [
+              -100.39,
+              20.59
+             ],
+             [
+              -102.58,
+              22.77
+             ],
+             [
+              -104.66,
+              24.02
+             ],
+             [
+              -105.66,
+              26.93
+             ],
+             [
+              -106.09,
+              28.63
+             ],
+             [
+              -106.44,
+              31.76
+             ],
+             [
+              -106.93,
+              32.47
+             ],
+             [
+              -106.85,
+              33.2
+             ],
+             [
+              -106.89,
+              34.06
+             ],
+             [
+              -106.65,
+              35.08
+             ]
+            ],
+            "to": [
+             -105.94,
+             35.69
+            ],
+            "mode": "line",
+            "label": "El Camino Real (approx.)",
+            "color": "accent",
+            "seconds": 1.2
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Official supply caravans came",
+       "stat": {
+        "value": "EVERY 3-7 YEARS",
+        "label": "Official supply caravans to Santa Fe",
+        "source": "National Park Service, El Camino Real de Tierra Adentro"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "A trip took about",
+       "photo": "File:El Camino Real de Tierra Adentro NHT (9445536658).jpg",
+       "on_screen_text": "The Camino Real today (NPS)"
+      }
+     ]
     },
     {
      "text": "So the colony stayed small, and it stayed close to the river. The Pueblo peoples already farmed that valley, and the colony squeezed in beside them.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.08,
+           "lat": 36.03,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande valley near Española"
+      },
+      {
+       "type": "photo",
+       "at": "The Pueblo peoples already",
+       "photo": "File:Taos Pueblo (33890581268).jpg",
+       "on_screen_text": "Taos Pueblo"
+      }
+     ]
     },
     {
      "text": "On the tenth of August, 1680, the pueblos struck back. Several thousand people rose at once. They burned the missions and killed twenty-one Franciscan friars and around four hundred colonists. Nine days later, the Spanish abandoned Santa Fe and walked four hundred miles south to El Paso.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Loren Mozley Pueblo Revolt 1680 installed 1936 ABQ NM.jpg",
+       "on_screen_text": "The Pueblo Revolt of 1680 (mural, 1936)",
+       "photo_crop": [
+        0.18,
+        0.0,
+        0.82,
+        1.0
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "They burned the missions",
+       "photo": "File:Pecos Mission Church Ruins.jpg",
+       "on_screen_text": "Ruins of the mission church at Pecos"
+      },
+      {
+       "type": "map",
+       "at": "Nine days later, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.2,
+           "lat": 33.714,
+           "span": 15.258
+          },
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           },
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -105.94,
+             35.69
+            ],
+            "to": [
+             -106.44,
+             31.76
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "August 1680: ~400 miles south"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1680
     },
     {
      "text": "They returned in the 1690s, but beyond the river the danger never stopped. Comanche, Ute and Apache raids kept Spanish towns packed close together. At Abiquiú, northwest of Santa Fe, the first settlers were driven out by Ute and Comanche attacks.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.55,
+           "lat": 36.315,
+           "span": 7.412
+          },
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Abiquiu",
+            "lon": -106.32,
+            "lat": 36.21,
+            "kind": "site",
+            "label": "Abiquiú"
+           },
+           {
+            "name": "Taos",
+            "lon": -105.57,
+            "lat": 36.41,
+            "kind": "city",
+            "label": "Taos"
+           },
+           {
+            "name": "Comanche",
+            "lon": -104.2,
+            "lat": 35.4,
+            "kind": "label",
+            "label": "COMANCHE"
+           },
+           {
+            "name": "Ute",
+            "lon": -106.9,
+            "lat": 37.25,
+            "kind": "label",
+            "label": "UTE"
+           },
+           {
+            "name": "Plains",
+            "lon": -104.3,
+            "lat": 35.9,
+            "kind": "label",
+            "label": "THE PLAINS"
+           }
+          ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -106.0,
+           "lat": 36.0,
+           "span": 3.57
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "At Abiquiú, northwest of",
+       "photo": "File:Abiquiú (9109682979).jpg",
+       "on_screen_text": "Abiquiú"
+      }
+     ]
     },
     {
      "text": "So in 1754, the governor gave the land to Genízaros: Native people who had been taken captive, raised in Spanish households, and cut off from their own nations. They got sixteen thousand acres, as long as they held the frontier. For them, the most dangerous land on the map was the only way to own any.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.32,
+           "lat": 36.21,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Abiquiu",
+            "lon": -106.32,
+            "lat": 36.21,
+            "kind": "site",
+            "label": "Abiquiú"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -106.32,
+           "lat": 36.21,
+           "span": 0.093
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Abiquiú today"
+      },
+      {
+       "type": "stat",
+       "at": "They got sixteen thousand",
+       "stat": {
+        "value": "16,000 ACRES",
+        "label": "The Genízaro grant at Abiquiú, 1754",
+        "source": "Malcolm Ebright, land-grant historian"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "For them, the most",
+       "photo": "File:2-27-2014 Overlooking Abiquiú on 2-27-2014 - 007.jpg",
+       "on_screen_text": "Abiquiú and the Chama valley"
+      }
+     ],
+     "year": 1754
     },
     {
      "text": "Would you have taken free land on the raiding frontier, or stayed safe and landless by the river?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Truchas (31363590488).jpg",
+       "on_screen_text": "Truchas, a frontier village of the 1750s"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Free land on the frontier, or safe by the river?"
@@ -146,15 +1797,149 @@
     },
     {
      "text": "The raids ended only with a deal. In February 1786, the Comanche leader Ecueracapa rode into Santa Fe, and the two sides made peace. Within a few years, Spanish villages were spreading east of the mountains, onto the edge of the plains.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:War on the Plains Comanche vs Osage by George Catlin 1834.png",
+       "on_screen_text": "Comanche horsemen, painted by George Catlin (1834)"
+      },
+      {
+       "type": "map",
+       "at": "Within a few years,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.55,
+           "lat": 35.625,
+           "span": 2.933
+          },
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "San Miguel",
+            "lon": -105.45,
+            "lat": 35.37,
+            "kind": "site",
+            "label": "San Miguel del Bado"
+           },
+           {
+            "name": "Pecos",
+            "lon": -105.68,
+            "lat": 35.57,
+            "kind": "site",
+            "label": "Pecos"
+           },
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -106.0,
+             35.75
+            ],
+            "to": [
+             -105.4,
+             35.4
+            ],
+            "color": "red",
+            "bend": -0.2,
+            "label": "Villages move east, after 1786"
+           },
+           {
+            "from": [
+             -105.9,
+             36.0
+            ],
+            "to": [
+             -105.35,
+             35.95
+            ],
+            "color": "red",
+            "bend": 0.2
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1786
     },
     {
      "text": "By 1848, about sixty thousand Spanish-speaking people lived in New Mexico. After two and a half centuries, that was the whole colony.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "~60,000",
+        "label": "Spanish-speaking New Mexicans, 1848",
+        "source": "US Commission on Civil Rights"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "After two and a",
+       "photo": "File:El Santuario de Chimayó (33401363320).jpg",
+       "on_screen_text": "El Santuario de Chimayó, built 1813-1816"
+      }
+     ]
     },
     {
      "text": "The Spanish had taken this valley from the people who farmed it first. In 1848, the land would be taken again.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.36,
+           "lat": 35.51,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Kewa Pueblo",
+            "lon": -106.36,
+            "lat": 35.51,
+            "kind": "site",
+            "label": "Kewa (Santo Domingo) Pueblo"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -106.36,
+           "lat": 35.51,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Kewa (Santo Domingo) Pueblo, on the Rio Grande"
+      }
+     ]
     }
    ]
   },
@@ -164,55 +1949,742 @@
    "paragraphs": [
     {
      "text": "The Treaty of Guadalupe Hidalgo ended the war between the United States and Mexico in 1848. Article Eight made a promise: Mexicans who stayed could go on \"retaining the property which they possess.\"",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.675,
+           "lat": 28.432,
+           "span": 64.763
+          },
+          "highlight": [
+           "file:nm.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mexico City",
+            "lon": -99.13,
+            "lat": 19.43,
+            "kind": "capital",
+            "label": "Mexico City"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "document",
+       "at": "Article Eight made a",
+       "document": {
+        "text": "Mexicans now established in territories previously belonging to Mexico ... shall be free to continue where they now reside, or to remove at any time to the Mexican Republic, retaining the property which they possess in the said territories...",
+        "source": "Treaty of Guadalupe Hidalgo, Article VIII (US National Archives)",
+        "highlight": "retaining the property which they possess",
+        "title": "Treaty of Guadalupe Hidalgo (1848), Article VIII"
+       }
+      }
+     ],
+     "year": 1848
     },
     {
      "text": "Most of that property was land grants. Spain and Mexico had given land to single families and to whole villages. A village grant had house lots and small fields along a ditch, and a huge common: pasture, timber and firewood that everyone shared. In a dry land, that common is what made a village possible.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:La Cueva, Mora County, New Mexico.JPG",
+       "on_screen_text": "La Cueva, Mora County"
+      },
+      {
+       "type": "photo",
+       "at": "small fields along a",
+       "photo": "File:La Canova Acequia North.jpg",
+       "on_screen_text": "An acequia, the village ditch (La Canova)"
+      },
+      {
+       "type": "map",
+       "at": "and a huge common:",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.78,
+           "lat": 36.03,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Truchas",
+            "lon": -105.81,
+            "lat": 36.04,
+            "kind": "site",
+            "label": "Truchas"
+           }
+          ]
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -105.78,
+           "lat": 36.03,
+           "span": 0.186
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Truchas and the mountain land above it"
+      }
+     ]
     },
     {
      "text": "Washington did not simply accept the old papers. In 1854, it sent a Surveyor General to study the claims. He looked at about a hundred and eighty, and confirmed forty-six.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -93.6,
+           "lat": 38.96,
+           "span": 51.84
+          },
+          "places": [
+           {
+            "name": "Washington",
+            "lon": -77.04,
+            "lat": 38.9,
+            "kind": "capital",
+            "label": "Washington"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -77.04,
+             38.9
+            ],
+            "to": [
+             -105.94,
+             35.69
+            ],
+            "color": "blue",
+            "bend": -0.12,
+            "label": "Surveyor General, 1854"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "He looked at about",
+       "chart": {
+        "type": "bar",
+        "title": "Surveyor General, from 1854",
+        "unit": "claims",
+        "data": [
+         [
+          "Claims studied",
+          180
+         ],
+         [
+          "Confirmed",
+          46
+         ]
+        ],
+        "source": "New Mexico State Records Center and Archives",
+        "highlight": 0,
+        "reveal": [
+         "and confirmed forty-six"
+        ]
+       }
+      }
+     ],
+     "year": 1854
     },
     {
      "text": "In 1891, Congress set up a special court, the Court of Private Land Claims. In New Mexico, it heard two hundred and eighty-two claims and confirmed eighty-two.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Court of Private Land Claims, 1891-1904 (New Mexico)",
+        "unit": "claims",
+        "data": [
+         [
+          "Claims heard",
+          282
+         ],
+         [
+          "Confirmed",
+          82
+         ]
+        ],
+        "source": "New Mexico State Records Center and Archives",
+        "highlight": 0,
+        "reveal": [
+         "confirmed eighty-two."
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "The hardest blow was one ruling. In 1897, the Supreme Court decided the case of the San Miguel del Bado grant, on the Pecos River. The village claimed more than three hundred thousand acres. The Court held that common land never divided among the settlers had stayed government land, and so passed to the United States. Only the settlers' own small plots stayed in private hands.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.42,
+           "lat": 35.552,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Pecos",
+            "lon": -105.68,
+            "lat": 35.57,
+            "kind": "site",
+            "label": "Pecos"
+           },
+           {
+            "name": "San Miguel",
+            "lon": -105.45,
+            "lat": 35.37,
+            "kind": "site",
+            "label": "San Miguel del Bado"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -105.22,
+            "lat": 35.59,
+            "kind": "city",
+            "label": "Las Vegas, New Mexico"
+           }
+          ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -105.42,
+           "lat": 35.552,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "The village claimed more",
+       "stat": {
+        "value": "315,300 ACRES",
+        "label": "Claimed by the San Miguel del Bado grant",
+        "source": "US v. Sandoval, 167 U.S. 278 (1897)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The Court held that",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.45,
+           "lat": 35.37,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "San Miguel",
+            "lon": -105.45,
+            "lat": 35.37,
+            "kind": "site",
+            "label": "San Miguel del Bado"
+           }
+          ]
+         },
+         {
+          "at": 44,
+          "view": {
+           "lon": -105.45,
+           "lat": 35.37,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 55,
+          "view": {
+           "lon": -105.45,
+           "lat": 35.37,
+           "span": 0.198
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "San Miguel del Bado, on the Pecos River"
+      }
+     ],
+     "year": 1897
     },
     {
      "text": "That idea cost village after village its commons. Much of that land became public land, and later national forest: the Carson and the Santa Fe. The houses stayed. The pasture and the firewood did not.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.938,
+           "lat": 36.103,
+           "span": 7.047
+          },
+          "highlight": [
+           "file:forests_n.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Tierra Amarilla",
+            "lon": -106.55,
+            "lat": 36.7,
+            "kind": "site",
+            "label": "Tierra Amarilla"
+           },
+           {
+            "name": "Abiquiu",
+            "lon": -106.32,
+            "lat": 36.21,
+            "kind": "site",
+            "label": "Abiquiú"
+           },
+           {
+            "name": "Truchas",
+            "lon": -105.81,
+            "lat": 36.04,
+            "kind": "site",
+            "label": "Truchas"
+           },
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Taos",
+            "lon": -105.57,
+            "lat": 36.41,
+            "kind": "city",
+            "label": "Taos"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Carson and Santa Fe national forests"
+      },
+      {
+       "type": "photo",
+       "at": "The houses stayed.",
+       "photo": "File:Truchas (31363590488).jpg",
+       "from_map": [
+        -105.81,
+        36.04
+       ],
+       "on_screen_text": "Truchas"
+      },
+      {
+       "type": "photo",
+       "at": "The pasture and the",
+       "photo": "File:Hermit's Peak.jpg",
+       "on_screen_text": "Santa Fe National Forest, below Hermits Peak"
+      }
+     ]
     },
     {
      "text": "Even the land that was confirmed did not stay. In 2004, federal auditors looked back at the five point three million acres confirmed to these village grants. Virtually all of it had since been lost: sold, taken as lawyers' fees, split up in court, or seized for taxes.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "5.3 MILLION ACRES",
+        "label": "Confirmed to New Mexico's village land grants",
+        "source": "US GAO, GAO-04-59 (2004)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Virtually all of it",
+       "photo": "File:Deb Haaland visiting land grants in New Mexico 01.jpg",
+       "on_screen_text": "Land-grant leaders on their old common land, 2021"
+      }
+     ]
     },
     {
      "text": "Someone was buying. In Santa Fe, a circle of lawyers and officials known as the Santa Fe Ring ran the territory for about twenty years. Its business was land grants: buying them, inflating them, and selling them on.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Plaza Obelisk in Santa Fe, NM (7bad75be-8469-43fb-a3a0-f2a190ea5d9a).JPG",
+       "on_screen_text": "The plaza, Santa Fe: the territorial capital"
+      },
+      {
+       "type": "stat",
+       "at": "Its business was land",
+       "stat": {
+        "value": "BUY, INFLATE, SELL",
+        "label": "The Santa Fe Ring's land-grant business",
+        "source": "US House History, Art and Archives"
+       }
+      }
+     ]
     },
     {
      "text": "Its leading lawyer was Thomas Benton Catron. Some lawyers in these cases took a share of the land as their fee. By one count, Catron became owner or part-owner of about three million acres, the biggest landowner in New Mexico.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:CATRON, T.B. SENATOR LCCN2016858197 (cropped).jpg",
+       "on_screen_text": "Thomas Benton Catron"
+      },
+      {
+       "type": "stat",
+       "at": "By one count, Catron",
+       "stat": {
+        "value": "~3 MILLION ACRES",
+        "label": "Owned or part-owned by Thomas B. Catron (one count)",
+        "source": "Albuquerque Journal"
+       }
+      }
+     ]
     },
     {
      "text": "The Ring's biggest prize was the Maxwell grant. In 1871, the Interior Secretary ruled that under Mexican law, its two original owners could claim only about ninety-seven thousand acres. In 1887, the Supreme Court upheld a title to one point seven million: more than seventeen times as much. Hundreds of settlers, many with homestead papers, were evicted. In 1888, a fight in the Stonewall Valley, on the Colorado side of the grant, left at least two people dead.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.95,
+           "lat": 36.75,
+           "span": 2.8
+          },
+          "places": [
+           {
+            "name": "Maxwell grant",
+            "lon": -104.95,
+            "lat": 36.75,
+            "kind": "label",
+            "label": "MAXWELL GRANT"
+           },
+           {
+            "name": "Cimarron",
+            "lon": -104.92,
+            "lat": 36.51,
+            "kind": "site",
+            "label": "Cimarron"
+           },
+           {
+            "name": "Rayado",
+            "lon": -104.92,
+            "lat": 36.37,
+            "kind": "site",
+            "label": "Rayado (Maxwell's house)"
+           },
+           {
+            "name": "Raton",
+            "lon": -104.44,
+            "lat": 36.9,
+            "kind": "city",
+            "label": "Raton"
+           },
+           {
+            "name": "Stonewall",
+            "lon": -105.03,
+            "lat": 37.15,
+            "kind": "site",
+            "label": "Stonewall Valley, Colorado",
+            "icon": "conflict"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -104.95,
+           "lat": 36.75,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "In 1887, the Supreme",
+       "chart": {
+        "type": "bar",
+        "title": "The Maxwell grant",
+        "unit": "acres",
+        "data": [
+         [
+          "Interior ruling, 1871",
+          97424
+         ],
+         [
+          "Supreme Court, 1887",
+          1714765
+         ]
+        ],
+        "source": "Cornell LII, 121 U.S. 325; Encyclopedia of the Great Plains",
+        "highlight": 1,
+        "reveal": [
+         "one point seven million:"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Hundreds of settlers, many",
+       "photo": "File:The grounds at Lucien Maxwell House in Rayado, NM (bad15c0d2aea49359097369f3b26ec48).JPG",
+       "from_map": [
+        -104.92,
+        36.37
+       ],
+       "on_screen_text": "Rayado, on the Maxwell grant"
+      },
+      {
+       "type": "map",
+       "at": "In 1888, a fight",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.03,
+           "lat": 37.15,
+           "span": 0.3
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Stonewall",
+            "lon": -105.03,
+            "lat": 37.15,
+            "kind": "site",
+            "label": "Stonewall Valley, Colorado",
+            "icon": "conflict"
+           }
+          ]
+         },
+         {
+          "at": 67,
+          "view": {
+           "lon": -105.03,
+           "lat": 37.15,
+           "span": 0.186
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Stonewall Valley, Colorado"
+      }
+     ]
     },
     {
      "text": "In 1921, the year Catron died, the state named its biggest new county after him. That is the county with more land than Hawaii, and thirty-eight hundred people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Russell Lee, Jim Norris, homesteader, Pie Town, New Mexico, 1940.jpg",
+       "year": 1940,
+       "now": {
+        "lon": -108.135,
+        "lat": 34.299,
+        "span": 0.1,
+        "at": "That is the county",
+        "label": "PIE TOWN",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Pie Town, Catron County, 1940"
+      }
+     ]
     },
     {
      "text": "The anger outlived him. On the fifth of June, 1967, armed men led by the land-grant activist Reies López Tijerina raided the courthouse at Tierra Amarilla. They had come to arrest the district attorney. They shot a state policeman and the jailer, took hostages, and escaped into the Carson National Forest. The governor sent in the National Guard.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.431,
+           "lat": 36.226,
+           "span": 6.12
+          },
+          "highlight": [
+           "file:county_rio_arriba.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Tierra Amarilla",
+            "lon": -106.55,
+            "lat": 36.7,
+            "kind": "site",
+            "label": "Tierra Amarilla"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Reies López Tijerina raided",
+       "photo": "File:Reies Tijerina 1968.jpg",
+       "on_screen_text": "Reies López Tijerina, 1968"
+      },
+      {
+       "type": "map",
+       "at": "They shot a state",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.55,
+           "lat": 36.7,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Tierra Amarilla",
+            "lon": -106.55,
+            "lat": 36.7,
+            "kind": "site",
+            "label": "Tierra Amarilla"
+           }
+          ]
+         },
+         {
+          "at": 46,
+          "view": {
+           "lon": -106.55,
+           "lat": 36.7,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Tierra Amarilla"
+      }
+     ],
+     "year": 1967
     },
     {
      "text": "If a court had taken your village's pasture, would you have fought it in court, or left for the city?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Reies Tijerina 1972.jpg",
+       "on_screen_text": "Reies López Tijerina, 1972"
+      },
+      {
+       "type": "map",
+       "at": "or left for the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.65,
+           "lat": 35.085,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Downtown Albuquerque"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Fight in court, or leave for the city?"
@@ -226,35 +2698,267 @@
    "paragraphs": [
     {
      "text": "All of this happened in a territory, not a state. New Mexico had no senators and no vote for president, and its governor was appointed in Washington.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -98.4,
+           "lat": 37.04,
+           "span": 55.68
+          },
+          "highlight": [
+           "file:nm.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Washington",
+            "lon": -77.04,
+            "lat": 38.9,
+            "kind": "capital",
+            "label": "Washington"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -77.04,
+             38.9
+            ],
+            "to": [
+             -105.94,
+             35.69
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "Governor appointed in Washington"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Congress made New Mexico a territory in September 1850. It became a state on the sixth of January, 1912. That is almost sixty-two years, longer than any other state in the lower forty-eight.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "1850 → 1912",
+        "label": "From territory to state: almost 62 years",
+        "source": "US House History, Art and Archives"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It became a state",
+       "photo": "File:TAFT, WILLIAM HOWARD. SIGNING NEW MEXICO STATEHOOD BILL LCCN2016861538.jpg",
+       "on_screen_text": "President Taft signs New Mexico's statehood, 6 January 1912"
+      }
+     ],
+     "year": 1912
     },
     {
      "text": "Part of the reason was money: railroads and mining companies did not want state taxes, and cattle barons liked free grass on public land. But Congress's own historians name another reason: a longstanding prejudice against New Mexico's Spanish-speaking, Roman Catholic people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Jack Delano - Santa Fe R.R. near Melrose, New Mexico.jpg",
+       "on_screen_text": "The Santa Fe railroad near Melrose, New Mexico"
+      },
+      {
+       "type": "photo",
+       "at": "and cattle barons liked",
+       "photo": "File:Fort Union National Monument landscape.JPG",
+       "on_screen_text": "Open range near Fort Union"
+      },
+      {
+       "type": "document",
+       "at": "But Congress's own historians",
+       "document": {
+        "text": "...deferred initially because of the slavery issue and later because of longstanding prejudice against its Spanish-speaking, Roman Catholic inhabitants.",
+        "source": "US House History, Art and Archives",
+        "highlight": "longstanding prejudice",
+        "title": "US House of Representatives: History, Art and Archives"
+       }
+      }
+     ]
     },
     {
      "text": "In 1906, Washington offered a deal: New Mexico and Arizona would join as one big state. New Mexicans voted yes. Arizona voted no, by about sixteen thousand to three thousand.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -108.912,
+           "lat": 34.165,
+           "span": 22.16
+          },
+          "highlight": [
+           "file:nm.geojson@red",
+           "Arizona@alt"
+          ],
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Joint statehood: one big state"
+      },
+      {
+       "type": "chart",
+       "at": "Arizona voted no, by",
+       "chart": {
+        "type": "bar",
+        "title": "Arizona's vote on joint statehood, 1906",
+        "unit": "votes",
+        "data": [
+         [
+          "No",
+          16265
+         ],
+         [
+          "Yes",
+          3141
+         ]
+        ],
+        "source": "US Commission on Civil Rights",
+        "highlight": 0
+       }
+      }
+     ],
+     "year": 1906
     },
     {
      "text": "Arizona's protest to Congress had said why. It did not want to be ruled by \"people of a different race, many of whom do not speak the English language.\"",
-     "shots": []
+     "shots": [
+      {
+       "type": "document",
+       "at": 0,
+       "document": {
+        "text": "...the control of public affairs by people of a different race, many of whom do not speak the English language...",
+        "source": "Protest of Arizona against joint statehood, 1906 (quoted by the US Commission on Civil Rights)",
+        "highlight": "people of a different race, many of whom do not speak the English language"
+       }
+      }
+     ]
     },
     {
      "text": "And in 1910, Senator Albert Beveridge, who chaired the Senate committee on the territories, complained about \"the curious continuance of the solidarity of the Spanish-speaking people.\"",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:BEVERIDGE, ALBERT JEREMIAH, JR. SENATOR FROM INDIANA, 1899-1911 LCCN2016864052.jpg",
+       "on_screen_text": "Senator Albert J. Beveridge",
+       "photo_crop": [
+        0.15,
+        0.0,
+        0.85,
+        0.75
+       ]
+      },
+      {
+       "type": "document",
+       "at": "complained about \"the curious",
+       "document": {
+        "text": "...the curious continuance of the solidarity of the Spanish-speaking people.",
+        "source": "Senator Albert J. Beveridge, Senate Committee on Territories, 1910 (quoted by the USCCR)",
+        "highlight": "the curious continuance of the solidarity of the Spanish-speaking people"
+       }
+      }
+     ]
     },
     {
      "text": "When statehood finally came, Congress demanded that public schools always be taught in English. New Mexico answered in its constitution: no one could lose the vote for being unable to speak English or Spanish. For its first twenty years, every state law had to be published in both languages.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Hodgin Hall (University of New Mexico), 1904.jpg",
+       "on_screen_text": "Hodgin Hall, University of New Mexico, 1904"
+      },
+      {
+       "type": "document",
+       "at": "New Mexico answered in",
+       "document": {
+        "text": "The right of any citizen of the state to vote, hold office, or sit upon juries, shall never be restricted, abridged or impaired on account of religion, race, language or color, or inability to speak, read or write the English or Spanish languages...",
+        "source": "Constitution of the State of New Mexico (1911), Art. VII, Sec. 3",
+        "highlight": "inability to speak, read or write the English or Spanish languages"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "For its first twenty",
+       "stat": {
+        "value": "20 YEARS",
+        "label": "Every state law published in English and Spanish",
+        "source": "High Country News (2013)"
+       }
+      }
+     ]
     },
     {
      "text": "In 1850, the territory counted about sixty-one thousand people. By 1910, about three hundred and twenty-seven thousand. And by the time New Mexico could finally decide things for itself, much of its land was already spoken for.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "People in New Mexico (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1850",
+          61547
+         ],
+         [
+          "1910",
+          327301
+         ]
+        ],
+        "source": "US Census (1850 count includes most of today's Arizona)",
+        "highlight": 1,
+        "reveal": [
+         "By 1910, about"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And by the time",
+       "photo": "File:Shakespeare, New Mexico from SE 3.JPG",
+       "on_screen_text": "Shakespeare, a territorial mining town"
+      }
+     ]
     }
    ]
   },
@@ -264,47 +2968,683 @@
    "paragraphs": [
     {
      "text": "Look at New Mexico by who owns it, and the empty map starts to make sense.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:state_trust.geojson@blue",
+           "file:tribal.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Federal (red), state trust (blue) and tribal land (SMA)"
+      }
+     ]
     },
     {
      "text": "Five federal agencies hold almost a third of the state: the Bureau of Land Management, the Forest Service, the military, the Park Service, and the Fish and Wildlife Service.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Federal land"
+      },
+      {
+       "type": "chart",
+       "at": "the Bureau of Land",
+       "chart": {
+        "type": "bar",
+        "title": "Federal land in New Mexico, FY2024",
+        "unit": "million acres",
+        "data": [
+         [
+          "Bureau of Land Management",
+          13.49
+         ],
+         [
+          "Forest Service",
+          9.23
+         ],
+         [
+          "Military",
+          1.06
+         ],
+         [
+          "Park Service",
+          0.47
+         ],
+         [
+          "Fish and Wildlife",
+          0.33
+         ]
+        ],
+        "source": "Congressional Research Service, Federal Land Ownership (FY2024)",
+        "highlight": 0,
+        "reveal": [
+         "the Forest Service,",
+         "the military,",
+         "the Park Service,",
+         "Fish and Wildlife Service."
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "Add the state's own trust land, about one acre in eight, and tribal lands, about one in ten, and only around forty-three percent of New Mexico is private. Nearly six acres in ten belong to a government or a tribe.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:state_trust.geojson@blue"
+          ]
+         },
+         {
+          "at": "and tribal lands, about",
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:state_trust.geojson@blue",
+           "file:tribal.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "State trust land (blue), tribal land (teal)"
+      },
+      {
+       "type": "stat",
+       "at": "only around forty-three percent",
+       "stat": {
+        "value": "~43 % PRIVATE",
+        "label": "Nearly 6 acres in 10 belong to a government or a tribe",
+        "source": "NMSU Range Improvement Task Force, New Mexico Land Status (PAD-US)"
+       }
+      }
+     ]
     },
     {
      "text": "Some of it is closed for good. White Sands Missile Range covers more than thirty-two hundred square miles of southern New Mexico, the Army's biggest range. It is the largest fully instrumented open-air test range the Pentagon has.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.35,
+           "lat": 32.938,
+           "span": 6.735
+          },
+          "highlight": [
+           "file:wsmr.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Alamogordo",
+            "lon": -105.96,
+            "lat": 32.9,
+            "kind": "city",
+            "label": "Alamogordo"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           },
+           {
+            "name": "Trinity",
+            "lon": -106.4753,
+            "lat": 33.6773,
+            "kind": "site",
+            "label": "Trinity Site",
+            "icon": "warning"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "White Sands Missile Range"
+      },
+      {
+       "type": "photo",
+       "at": "It is the largest",
+       "photo": "File:White Sands Missile Range 2012.jpg",
+       "on_screen_text": "White Sands Missile Range"
+      }
+     ]
     },
     {
      "text": "And some of it was chosen because it was empty. In 1942, the Manhattan Project needed a secret laboratory far from everyone. General Leslie Groves saw clear security advantages in hiding the work at a remote site. Robert Oppenheimer proposed a mesa with a boys' boarding school on it, and the Army bought the Los Alamos Ranch School for four hundred and forty thousand dollars.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.2,
+           "lat": 35.75,
+           "span": 2.6
+          },
+          "places": [
+           {
+            "name": "Los Alamos",
+            "lon": -106.3,
+            "lat": 35.88,
+            "kind": "site",
+            "label": "Los Alamos"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -106.2,
+           "lat": 35.75,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "General Leslie Groves saw",
+       "photo": "File:Trinity Test - Oppenheimer and Groves at Ground Zero 002.jpg",
+       "on_screen_text": "Robert Oppenheimer and General Leslie Groves (1945)"
+      },
+      {
+       "type": "map",
+       "at": "Robert Oppenheimer proposed a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.3,
+           "lat": 35.88,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Los Alamos",
+            "lon": -106.3,
+            "lat": 35.88,
+            "kind": "site",
+            "label": "Los Alamos"
+           }
+          ]
+         },
+         {
+          "at": 47,
+          "view": {
+           "lon": -106.3,
+           "lat": 35.88,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Los Alamos on its mesas"
+      },
+      {
+       "type": "stat",
+       "at": "for four hundred and",
+       "stat": {
+        "value": "$440,000",
+        "label": "Paid for the Los Alamos Ranch School, November 1942",
+        "source": "National Park Service"
+       }
+      }
+     ],
+     "year": 1942
     },
     {
      "text": "Then they needed a place to test the bomb. They picked the Jornada del Muerto, the same dead man's journey the Spanish feared. At five thirty in the morning on the sixteenth of July, 1945, the first atomic bomb exploded there, with the force of more than twenty thousand tons of TNT.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.2,
+           "lat": 33.056,
+           "span": 7.653
+          },
+          "highlight": [
+           "file:wsmr.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Trinity",
+            "lon": -106.4753,
+            "lat": 33.6773,
+            "kind": "site",
+            "label": "Trinity Site",
+            "icon": "warning"
+           },
+           {
+            "name": "Socorro",
+            "lon": -106.89,
+            "lat": 34.06,
+            "kind": "city",
+            "label": "Socorro"
+           },
+           {
+            "name": "Carrizozo",
+            "lon": -105.88,
+            "lat": 33.64,
+            "kind": "city",
+            "label": "Carrizozo"
+           },
+           {
+            "name": "Jornada del Muerto",
+            "lon": -106.85,
+            "lat": 33.15,
+            "kind": "label",
+            "label": "JORNADA DEL MUERTO"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "At five thirty in",
+       "photo": "File:Trinity device readied.jpg",
+       "year": 1945,
+       "now": {
+        "lon": -106.4753,
+        "lat": 33.6773,
+        "span": 0.12,
+        "at": "exploded there, with the",
+        "label": "TRINITY SITE",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "The bomb on its tower, July 1945"
+      }
+     ]
     },
     {
      "text": "Ranch families lived about a dozen miles away. Tens of thousands of people lived within fifty miles, and many drank rainwater collected from their roofs. Nobody warned them. The official story was an accident with stored ammunition. The fallout spread over an area about two hundred and fifty miles long.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Trinity Test - Vital Components are loaded at the old McDonald Ranch for the trip to the test site.jpg",
+       "on_screen_text": "The McDonald ranch house, July 1945"
+      },
+      {
+       "type": "map",
+       "at": "Tens of thousands of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.066,
+           "lat": 33.472,
+           "span": 4.489
+          },
+          "places": [
+           {
+            "name": "Trinity",
+            "lon": -106.4753,
+            "lat": 33.6773,
+            "kind": "site",
+            "label": "Trinity Site",
+            "icon": "warning"
+           },
+           {
+            "name": "Carrizozo",
+            "lon": -105.88,
+            "lat": 33.64,
+            "kind": "city",
+            "label": "Carrizozo"
+           },
+           {
+            "name": "Tularosa",
+            "lon": -106.02,
+            "lat": 33.07,
+            "kind": "city",
+            "label": "Tularosa"
+           },
+           {
+            "name": "Alamogordo",
+            "lon": -105.96,
+            "lat": 32.9,
+            "kind": "city",
+            "label": "Alamogordo"
+           },
+           {
+            "name": "Ruidoso",
+            "lon": -105.67,
+            "lat": 33.33,
+            "kind": "city",
+            "label": "Ruidoso"
+           },
+           {
+            "name": "Socorro",
+            "lon": -106.89,
+            "lat": 34.06,
+            "kind": "city",
+            "label": "Socorro"
+           }
+          ]
+         },
+         {
+          "at": 18,
+          "view": {
+           "lon": -106.02,
+           "lat": 33.672,
+           "span": 3.305
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "document",
+       "at": "The official story was",
+       "document": {
+        "text": "A remotely located ammunition magazine containing a considerable amount of high explosives and pyrotechnics exploded.",
+        "source": "Alamogordo Army Air Base press release, 16 July 1945",
+        "highlight": "ammunition magazine"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The fallout spread over",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.608,
+           "lat": 34.256,
+           "span": 8.846
+          },
+          "places": [
+           {
+            "name": "Trinity",
+            "lon": -106.4753,
+            "lat": 33.6773,
+            "kind": "site",
+            "label": "Trinity Site",
+            "icon": "warning"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -106.4753,
+             33.6773
+            ],
+            "to": [
+             -104.0,
+             35.4
+            ],
+            "color": "red",
+            "bend": 0.08,
+            "label": "Fallout cloud, about 250 miles (direction approx.)"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Tina Cordova's family lived downwind. She survived cancer, and in 2005 she co-founded a group to fight for the downwinders. It took twenty years. In July 2025, Congress expanded the radiation compensation law to cover New Mexico's downwinders for the first time. \"This is a historic event,\" she said. New claims must be filed by the end of 2027.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Crowds gathering around the Ground Zero Obelisk at Trinity Site.jpg",
+       "on_screen_text": "Trinity Site today"
+      },
+      {
+       "type": "stat",
+       "at": "In July 2025, Congress",
+       "stat": {
+        "value": "JULY 2025",
+        "label": "Radiation compensation (RECA) covers New Mexico's downwinders",
+        "source": "National Park Service, Trinity Test Downwinders"
+       }
+      },
+      {
+       "type": "document",
+       "at": "\"This is a historic",
+       "document": {
+        "text": "This is a historic event.",
+        "source": "Tina Cordova, Tularosa Basin Downwinders Consortium (2025)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "New claims must be",
+       "stat": {
+        "value": "END OF 2027",
+        "label": "Deadline for new claims",
+        "source": "RECA as amended, 2025"
+       }
+      }
+     ],
+     "year": 2025
     },
     {
      "text": "The bomb also brought money. The Los Alamos and Sandia labs now employ more than thirty thousand people. By one estimate, New Mexico gets back almost three federal dollars for every dollar its people pay in, more than any other state. Los Alamos County has the highest household income in New Mexico.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.54,
+           "lat": 35.05,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Sandia Labs",
+            "lon": -106.54,
+            "lat": 35.05,
+            "kind": "site",
+            "label": "Sandia National Laboratories"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -106.54,
+           "lat": 35.05,
+           "span": 0.093
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Sandia National Laboratories, Albuquerque"
+      },
+      {
+       "type": "stat",
+       "at": "By one estimate, New",
+       "stat": {
+        "value": "~$3 FOR $1",
+        "label": "Federal money in for every dollar of federal taxes out (one estimate)",
+        "source": "Rockefeller Institute (2022 data)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Los Alamos County has",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.07,
+           "lat": 35.802,
+           "span": 2.808
+          },
+          "highlight": [
+           "file:county_los_alamos.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Los Alamos",
+            "lon": -106.3,
+            "lat": 35.88,
+            "kind": "site",
+            "label": "Los Alamos"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Los Alamos County: $147,100 median household income"
+      }
+     ]
     },
     {
      "text": "But those jobs sit in a few places. Most of the land around them stays empty, and much of it was never open to settlers at all.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Gypsum dune field below the mountains, White Sands National Park, New Mexico.jpg",
+       "on_screen_text": "White Sands"
+      },
+      {
+       "type": "map",
+       "at": "Most of the land",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:state_trust.geojson@blue",
+           "file:tribal.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Would you take a job at a lab next to a missile range, or keep the family ranch?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Cox Range Control Center White Sands Missile Range.jpg",
+       "on_screen_text": "Range control, White Sands Missile Range"
+      },
+      {
+       "type": "map",
+       "at": "or keep the family",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -108.135,
+           "lat": 34.299,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Pie Town",
+            "lon": -108.135,
+            "lat": 34.299,
+            "kind": "site",
+            "label": "Pie Town"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Pie Town, Catron County"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Lab job by the range, or the family ranch?"
@@ -318,39 +3658,593 @@
    "paragraphs": [
     {
      "text": "Under the southeast corner, in Lea and Eddy counties, the ground is full of oil. In 2025, New Mexico pumped about two point two million barrels a day, sixteen percent of all American oil. Only Texas produced more. Fifteen years earlier, New Mexico produced about a twelfth of that.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.952,
+           "lat": 32.776,
+           "span": 6.029
+          },
+          "highlight": [
+           "file:lea_eddy.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Hobbs",
+            "lon": -103.14,
+            "lat": 32.7,
+            "kind": "city",
+            "label": "Hobbs"
+           },
+           {
+            "name": "Carlsbad",
+            "lon": -104.23,
+            "lat": 32.42,
+            "kind": "city",
+            "label": "Carlsbad"
+           },
+           {
+            "name": "Roswell",
+            "lon": -104.52,
+            "lat": 33.39,
+            "kind": "city",
+            "label": "Roswell"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "In 2025, New Mexico",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.62,
+           "lat": 32.28,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -103.62,
+           "lat": 32.28,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Oil well pads, Lea County"
+      },
+      {
+       "type": "stat",
+       "at": "Only Texas produced more.",
+       "stat": {
+        "value": "16 %",
+        "label": "of all American oil, 2025: 2.2 million barrels a day",
+        "source": "US Energy Information Administration"
+       }
+      },
+      {
+       "type": "chart",
+       "at": "Fifteen years earlier, New",
+       "chart": {
+        "type": "bar",
+        "title": "New Mexico crude oil",
+        "unit": "million barrels a year",
+        "data": [
+         [
+          "2010",
+          65.6
+         ],
+         [
+          "2025",
+          805.0
+         ]
+        ],
+        "source": "US Energy Information Administration",
+        "highlight": 1
+       }
+      }
+     ]
     },
     {
      "text": "By an industry count, about seventy percent of it comes from federal land. The state's share is still enormous: its main school fund, built on oil and gas from state trust land, has grown to about forty billion dollars.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:lea_eddy.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Hobbs",
+            "lon": -103.14,
+            "lat": 32.7,
+            "kind": "city",
+            "label": "Hobbs"
+           },
+           {
+            "name": "Carlsbad",
+            "lon": -104.23,
+            "lat": 32.42,
+            "kind": "city",
+            "label": "Carlsbad"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Federal land (red) around Lea and Eddy counties"
+      },
+      {
+       "type": "stat",
+       "at": "its main school fund,",
+       "stat": {
+        "value": "$40.8 BILLION",
+        "label": "New Mexico's Land Grant Permanent Fund (May 2026)",
+        "source": "NM State Investment Council"
+       }
+      }
+     ]
     },
     {
      "text": "And yet New Mexico has the fifth-highest poverty rate in the country, and it ranks forty-ninth of fifty for how its children are doing. Oil can make a state rich on paper. It does not fill its empty counties.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Gallup (14915119844).jpg",
+       "on_screen_text": "Gallup, New Mexico"
+      },
+      {
+       "type": "stat",
+       "at": "and it ranks forty-ninth",
+       "stat": {
+        "value": "49th OF 50",
+        "label": "for how its children are doing (KIDS COUNT 2026)",
+        "source": "Annie E. Casey Foundation"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Oil can make a",
+       "photo": "File:Barton Motor Court, uptown on Route 180 and 62, Hobbs, New Mexico. The oil capital.jpg",
+       "on_screen_text": "Hobbs, 'the oil capital' (postcard)"
+      }
+     ]
     },
     {
      "text": "And the one thing this land needs most is running short. In the last week of July 2022, the Rio Grande ran dry in Albuquerque for the first time since 1983. Farther south, another forty-four miles of riverbed dried out.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.68,
+           "lat": 35.06,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -106.68,
+           "lat": 35.06,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande in Albuquerque"
+      },
+      {
+       "type": "stat",
+       "at": "ran dry in Albuquerque",
+       "stat": {
+        "value": "1983 → 2022",
+        "label": "The Rio Grande runs dry in Albuquerque again",
+        "source": "NASA Earth Observatory"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Farther south, another forty-four",
+       "stat": {
+        "value": "+44 MILES",
+        "label": "of riverbed dried farther south, July 2022",
+        "source": "NASA Earth Observatory"
+       }
+      }
+     ],
+     "year": 2022
     },
     {
      "text": "Remember Elephant Butte, once the largest irrigation reservoir in the world? In August 2025, it was less than four percent full, close to a record low.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.17,
+           "lat": 33.2,
+           "span": 0.4
+          },
+          "places": [
+           {
+            "name": "Elephant Butte Dam",
+            "lon": -107.19,
+            "lat": 33.155,
+            "kind": "site",
+            "label": "Elephant Butte Dam",
+            "icon": "water"
+           }
+          ],
+          "compare": {
+           "before": "1995-06-01/1995-10-31",
+           "after": "2025-08-01/2025-09-30",
+           "source": "landsat",
+           "seconds": 3.0
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Elephant Butte Lake"
+      },
+      {
+       "type": "stat",
+       "at": "it was less than",
+       "stat": {
+        "value": "< 4 % FULL",
+        "label": "Elephant Butte, August 2025",
+        "source": "Inside Climate News"
+       }
+      }
+     ]
     },
     {
      "text": "Downstream, Texas took New Mexico straight to the Supreme Court. It said wells in southern New Mexico were pumping water that belonged to Texas. In May 2026, the justices approved a settlement that makes New Mexico pump less groundwater. Without it, the state's attorney general said, New Mexico could have owed Texas billions of dollars.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.381,
+           "lat": 31.233,
+           "span": 40.302
+          },
+          "highlight": [
+           "Texas@alt"
+          ],
+          "places": [
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           },
+           {
+            "name": "Elephant Butte Dam",
+            "lon": -107.19,
+            "lat": 33.155,
+            "kind": "site",
+            "label": "Elephant Butte Dam",
+            "icon": "water"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "It said wells in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.8,
+           "lat": 32.25,
+           "span": 0.25
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Farms and wells, Mesilla Valley"
+      },
+      {
+       "type": "stat",
+       "at": "In May 2026, the",
+       "stat": {
+        "value": "MAY 2026",
+        "label": "Settlement approved: New Mexico must pump less groundwater",
+        "source": "US Supreme Court, Texas v. New Mexico"
+       }
+      }
+     ],
+     "year": 2026
     },
     {
      "text": "Then comes the part of this story that surprised us most. On the sixth of April, 2022, Forest Service crews lit a planned burn in the Santa Fe National Forest, west of Las Vegas, New Mexico. The plan had been approved in 2019 and approved again every year, without being adjusted for the long drought. The fire escaped. It merged with a second fire, from a burn pile the crews thought was out. By the time it was contained in August, it had burned almost three hundred and forty-two thousand acres. The largest wildfire in New Mexico's history was started by the government itself.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.4,
+           "lat": 35.85,
+           "span": 2.6
+          },
+          "places": [
+           {
+            "name": "Hermits Peak",
+            "lon": -105.4,
+            "lat": 35.74,
+            "kind": "site",
+            "label": "Hermits Peak",
+            "icon": "fire"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -105.22,
+            "lat": 35.59,
+            "kind": "city",
+            "label": "Las Vegas, New Mexico"
+           },
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -105.4,
+           "lat": 35.85,
+           "span": 2.55
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -105.4,
+           "lat": 35.85,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The plan had been",
+       "photo": "File:Calf Canyon Fire 2022 05 03-13.54.08.312-CDT.jpg",
+       "on_screen_text": "The fire, 3 May 2022"
+      },
+      {
+       "type": "photo",
+       "at": "It merged with a",
+       "photo": "File:Calf Canyon-Hermits Peak fires.jpg",
+       "on_screen_text": "Hermits Peak and Calf Canyon, burning together"
+      },
+      {
+       "type": "map",
+       "at": "By the time it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.27,
+           "lat": 35.902,
+           "span": 2.808
+          },
+          "highlight": [
+           "file:hermits.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Hermits Peak",
+            "lon": -105.4,
+            "lat": 35.74,
+            "kind": "site",
+            "label": "Hermits Peak",
+            "icon": "fire"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -105.22,
+            "lat": 35.59,
+            "kind": "city",
+            "label": "Las Vegas, New Mexico"
+           },
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The fire's final perimeter (NIFC)"
+      },
+      {
+       "type": "stat",
+       "at": "The largest wildfire in",
+       "stat": {
+        "value": "341,735 ACRES",
+        "label": "New Mexico's largest wildfire, started by the U.S. Forest Service",
+        "source": "USFS review (2022); NIFC"
+       }
+      }
+     ]
     },
     {
      "text": "It started in a national forest, the kind of land where, a century earlier, so much of the villages' common land had ended up. Now the fire came down into the old villages of Mora County, where families trace their land to grants of the early 1800s, and where more than half the homes were heated with firewood. Hundreds of homes and buildings burned. One local lawyer called it \"a real catastrophic loss.\" Congress has set aside about five and a half billion dollars for the damage, and by August 2025 about half of it had been paid.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.003,
+           "lat": 36.103,
+           "span": 7.047
+          },
+          "highlight": [
+           "file:forests_n.geojson@neutral",
+           "file:hermits.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -105.22,
+            "lat": 35.59,
+            "kind": "city",
+            "label": "Las Vegas, New Mexico"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "National forest land and the burned area"
+      },
+      {
+       "type": "photo",
+       "at": "Now the fire came",
+       "photo": "File:Mora, New Mexico.JPG",
+       "from_map": [
+        -105.33,
+        35.97
+       ],
+       "on_screen_text": "Mora"
+      },
+      {
+       "type": "map",
+       "at": "Hundreds of homes and",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.42,
+           "lat": 35.86,
+           "span": 0.3
+          },
+          "compare": {
+           "before": "2021-06-01/2021-07-15",
+           "after": "2022-06-15/2022-07-31",
+           "seconds": 3.0
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The burned slopes: 2021 and 2022"
+      },
+      {
+       "type": "document",
+       "at": "One local lawyer called",
+       "document": {
+        "text": "a real catastrophic loss",
+        "source": "Antonia Roybal-Mack, lawyer, to NBC News (2023)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Congress has set aside",
+       "stat": {
+        "value": "$5.45 BILLION",
+        "label": "Set aside for the fire's damage; about half paid by August 2025",
+        "source": "FEMA Hermit's Peak/Calf Canyon Claims Office"
+       }
+      }
+     ]
     },
     {
      "text": "If your family had farmed in Mora for two hundred years, would you rebuild after the fire, or take the check and go?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Wagon Mound, Mora County, New Mexico (f68b77bd-155d-451f-6774-7590fa81c178).JPG",
+       "on_screen_text": "Wagon Mound, Mora County"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Rebuild in Mora, or take the check?"
@@ -364,27 +4258,385 @@
    "paragraphs": [
     {
      "text": "By the Census Bureau's latest estimates, more New Mexicans die each year than are born, and it has been that way every year since 2021. More people leave for other states than arrive from them. Only newcomers from abroad have kept the population above its 2020 level.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "New Mexico: births minus deaths",
+        "unit": "people",
+        "data": [
+         [
+          "2021",
+          -3305
+         ],
+         [
+          "2022",
+          -4045
+         ],
+         [
+          "2023",
+          -785
+         ],
+         [
+          "2024",
+          -1225
+         ],
+         [
+          "2025",
+          -1885
+         ]
+        ],
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums",
+        "highlight": 0
+       }
+      },
+      {
+       "type": "photo",
+       "at": "More people leave for",
+       "photo": "File:Roy, New Mexico village limit sign.JPG",
+       "on_screen_text": "Roy, Harding County"
+      },
+      {
+       "type": "stat",
+       "at": "Only newcomers from abroad",
+       "stat": {
+        "value": "+29,745",
+        "label": "Arrivals from abroad, 2020-2025: the only reason the total grew",
+        "source": "US Census Bureau, Vintage 2025 estimates; 2020 Gazetteer; own sums"
+       }
+      }
+     ]
     },
     {
      "text": "The state's own forecasters expect it to peak around 2035 and then shrink. By 2050, they project that Mora County, where the fire burned, will have lost about two-thirds of its people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "New Mexico, projected people",
+        "unit": "million",
+        "data": [
+         [
+          "2025",
+          2.144
+         ],
+         [
+          "2035",
+          2.165
+         ],
+         [
+          "2050",
+          2.099
+         ]
+        ],
+        "source": "UNM Geospatial and Population Studies (2024)",
+        "highlight": 1
+       }
+      },
+      {
+       "type": "map",
+       "at": "By 2050, they project",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.514,
+           "lat": 34.625,
+           "span": 12.755
+          },
+          "highlight": [
+           "file:county_mora.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mora",
+            "lon": -105.33,
+            "lat": 35.97,
+            "kind": "site",
+            "label": "Mora"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "will have lost about",
+       "stat": {
+        "value": "4,185 → 1,497",
+        "label": "Mora County, 2020 → 2050 (projection)",
+        "source": "UNM Geospatial and Population Studies (2024)"
+       }
+      }
+     ]
     },
     {
      "text": "Meanwhile, at Santa Teresa near the Texas border, a county has approved up to a hundred and sixty-five billion dollars in bonds for an AI data campus. People there are already arguing about where its water will come from.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.6,
+           "lat": 32.05,
+           "span": 2.6
+          },
+          "places": [
+           {
+            "name": "Santa Teresa",
+            "lon": -106.68,
+            "lat": 31.86,
+            "kind": "site",
+            "label": "Santa Teresa",
+            "icon": "factory"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.44,
+            "lat": 31.76,
+            "kind": "city",
+            "label": "El Paso, Texas"
+           },
+           {
+            "name": "Las Cruces",
+            "lon": -106.78,
+            "lat": 32.32,
+            "kind": "city",
+            "label": "Las Cruces"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "a county has approved",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.68,
+           "lat": 31.86,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Santa Teresa",
+            "lon": -106.68,
+            "lat": 31.86,
+            "kind": "site",
+            "label": "Santa Teresa",
+            "icon": "factory"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Santa Teresa, by the Mexican border"
+      },
+      {
+       "type": "stat",
+       "at": "up to a hundred",
+       "stat": {
+        "value": "$165 BILLION",
+        "label": "Bonds approved for an AI data campus at Santa Teresa",
+        "source": "NPR (2026)"
+       }
+      }
+     ]
     },
     {
      "text": "So why does almost nobody live in New Mexico? The desert is the start: one river could only feed a narrow valley. The road to everything else was six months long. After 1848, the villages lost their common land, piece by piece, to courts, lawyers and the government. Sixty-two years without a state left those choices to others. Then federal, state and tribal land took nearly six acres in ten, a bomb was tested on some of it, and oil was pumped from under it. In 2022, a fire the government lit itself burned through the villages that were left. And now the river is running short.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:nm.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Albuquerque",
+            "lon": -106.65,
+            "lat": 35.08,
+            "kind": "city",
+            "label": "Albuquerque"
+           },
+           {
+            "name": "Santa Fe",
+            "lon": -105.94,
+            "lat": 35.69,
+            "kind": "capital",
+            "label": "Santa Fe"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The desert is the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.66,
+           "lat": 35.08,
+           "span": 0.6
+          },
+          "date": "2025-06-15/2025-07-31"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Rio Grande, Albuquerque"
+      },
+      {
+       "type": "photo",
+       "at": "The road to everything",
+       "photo": "File:El Camino Real de Tierra Adentro NHT (9442764795).jpg",
+       "on_screen_text": "El Camino Real"
+      },
+      {
+       "type": "photo",
+       "at": "After 1848, the villages",
+       "photo": "File:La Cueva, Mora County, New Mexico.JPG",
+       "on_screen_text": "La Cueva, Mora County"
+      },
+      {
+       "type": "photo",
+       "at": "Sixty-two years without a",
+       "photo": "File:TAFT, WILLIAM HOWARD. SIGNING NEW MEXICO STATEHOOD BILL LCCN2016861538.jpg",
+       "on_screen_text": "Statehood, 1912"
+      },
+      {
+       "type": "map",
+       "at": "Then federal, state and",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.026,
+           "lat": 34.166,
+           "span": 22.127
+          },
+          "highlight": [
+           "file:federal.geojson@red",
+           "file:state_trust.geojson@blue",
+           "file:tribal.geojson@alt"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "a bomb was tested",
+       "photo": "File:Trinity Test Fireball 16ms.jpg",
+       "on_screen_text": "Trinity, 1945"
+      },
+      {
+       "type": "map",
+       "at": "and oil was pumped",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.62,
+           "lat": 32.28,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Well pads, Lea County"
+      },
+      {
+       "type": "photo",
+       "at": "In 2022, a fire",
+       "photo": "File:The Hermit’s Peak - Calf Canyon Fire, as pictured from Angel Fire, NM.jpg",
+       "on_screen_text": "Hermits Peak / Calf Canyon, 2022"
+      },
+      {
+       "type": "photo",
+       "at": "And now the river",
+       "photo": "File:Elephant Butte reservoir showing bathtub ring, December 2017.jpg",
+       "on_screen_text": "Elephant Butte's bathtub ring"
+      }
+     ]
     },
     {
      "text": "The people who stayed are still here, in the pueblos, the old Spanish villages, and the towns along the river. Some families have held on for more than four hundred years.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Street view of the pueblo of Acoma, 1886 (CHS-4534).jpg",
+       "year": 1886,
+       "now": {
+        "lon": -107.5815,
+        "lat": 34.8963,
+        "span": 0.1,
+        "at": "the old Spanish villages,",
+        "label": "ACOMA PUEBLO",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Acoma Pueblo, 1886"
+      },
+      {
+       "type": "photo",
+       "at": "Some families have held",
+       "photo": "File:El Santuario de Chimayó (33401363320).jpg",
+       "on_screen_text": "Chimayó"
+      }
+     ]
     },
     {
      "text": "So here is our question: if you moved to New Mexico, would you pick Albuquerque by the river, or a quiet village in the mountains?",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Corrales Sunset (38062677036).jpg",
+       "on_screen_text": "Corrales, by the river"
+      },
+      {
+       "type": "photo",
+       "at": "or a quiet village",
+       "photo": "File:Truchas (31363590488).jpg",
+       "on_screen_text": "Truchas"
+      }
+     ],
+     "ask": {
+      "at": "if you moved to",
+      "text": "Albuquerque by the river, or a mountain village?"
+     }
     }
    ]
   }

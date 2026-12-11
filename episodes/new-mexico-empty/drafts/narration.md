@@ -8,7 +8,7 @@ ON SCREEN notes only where the picture is not obvious.
 
 ## Hook (curious)
 
-P0: [OPENING - the user's pick from openings.md; draft assumes A:]
+P0: [OPENING A - the user's pick, 2026-12-11; title "Why Almost Nobody Lives in New Mexico"]
 Catron County, New Mexico, has more land than the whole state of Hawaii. Only about thirty-eight hundred people live in it. It is named after a lawyer who was once called the biggest landowner in New Mexico. Most people blame the desert for how empty New Mexico is. But the desert is only the first reason. So why does almost nobody live in America's fifth-largest state? [N17, N61, N2]
 [ON SCREEN: empty Catron County highway (photo) -> painted map, Catron County red, Hawaii's islands beside it at true size -> the state red (= cover view)]
 

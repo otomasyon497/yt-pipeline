@@ -14,7 +14,7 @@ one thin river, a 1,600-mile supply road, land taken twice after 1848, 62 years 
 by governments and tribes, and oil money that does not stay. Series link: the same "who could own the land" thread as
 the Texas Panhandle video (end-screen pair) and the Permian video (watch next; not retold: geology, fracking).
 
-## Titles (5 typed, pick one)
+## Titles (5 typed) - USER PICKED 1 on 2026-12-11: "Why Almost Nobody Lives in New Mexico"
 1. Series: **Why Almost Nobody Lives in New Mexico** (37)  <- my pick (same formula as Nevada, Wyoming, Eastern
    Oregon; pairs with opening A)
 2. Question: **Why Is New Mexico So Empty?** (27) (pairs with opening B)
@@ -25,7 +25,7 @@ Cover (template C): claim words "MORE LAND / THAN HAWAII" (or "WHO OWNS / IT?"; 
 North America locator with the state red; photo: an empty Catron County highway or a wide desert road under
 mountains (PD/CC0, bright).
 
-## Hook (0:00-0:50, ~230 words) - opening = the user's pick from openings.md (A Catron / B river / C 1848)
+## Hook (0:00-0:50, ~230 words) - opening = A (Catron), the user's pick 2026-12-11
 Then, common to all: fifth-largest state, about 2.1 million people (N2, N4); about two in three live in the counties
 along the Rio Grande (N12); thirteen counties = 40 % of the land and 5 % of the people (N13); in 2025 one of only five
 states that shrank (N5). Teasers: a missile range bigger than Delaware and Rhode Island together (N84); ranch families

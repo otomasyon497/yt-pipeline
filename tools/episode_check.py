@@ -265,7 +265,8 @@ def main():
         ap.error("give an episode slug or --words N")
     script = load_script(ROOT / "episodes" / a.slug / "script.json")
     global SEC_PER_WORD  # speech runs faster at a higher voice speed (Kansai: 0.365 s a word at 1.08, all pauses included)
-    SEC_PER_WORD = 0.395 * 1.08 / (script.voice_speed or 1.08)
+    SEC_PER_WORD = 0.395 * 1.08 / (script.voice_speed or 1.08) / script.voice_tempo  # voice_tempo: stored ElevenLabs
+    # reads played faster (New Mexico 2026-12-11: 1.08)
     problems = []
     n_words = sum(len(words_of(p.text)) for ch in script.chapters for p in ch.paragraphs)
     durations, words = fake_timings(script)

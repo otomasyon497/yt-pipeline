@@ -5,6 +5,8 @@ grouped into one map block ("unit") so the camera flies continuously from one pa
 """
 import re
 
+OUTRO_GAP = 0.6  # seconds between the last word and the closing shot
+
 from config import (CARD_SEC, CARD_TRANSITION_FRAMES, CHAPTER_PAUSE, CUT_LEAD, END_PAD, FPS, HEIGHT, LEAD_IN,
                     MIN_SHOT, PARA_PAUSE, SHORT, TRANSITION_FRAMES, TTS_SAMPLE_RATE, UI_SCALE, WIDTH)
 import devices
@@ -107,6 +109,11 @@ def layout(script, durations: list[list[float]], words: list[list[list[dict]]]) 
         chapters[-1]["first_id"] = shots[first_shot]["id"] if len(shots) > first_shot else None
         t += CHAPTER_PAUSE
 
+    end_pad = END_PAD
+    if getattr(script, "outro", None) is not None:  # the closing shot, after a short breath
+        shots.append({"id": "outro", "src": script.outro, "kind": script.outro.type, "start": last_end + OUTRO_GAP,
+                      "steps": []})
+        end_pad = script.outro_sec
     shots.sort(key=lambda s: s["start"])
     shots[0]["start"] = 0.0
     for prev, cur in zip(shots, shots[1:]):
@@ -116,7 +123,7 @@ def layout(script, durations: list[list[float]], words: list[list[list[dict]]]) 
     for s in shots:
         s["steps"] = [max(x, s["start"]) for x in s["steps"]]
 
-    total_frames = round((last_end + END_PAD) * FPS)
+    total_frames = round((last_end + end_pad) * FPS)
     for s in shots:
         s["startFrame"] = round(s["start"] * FPS)
     by_id = {s["id"]: s for s in shots}

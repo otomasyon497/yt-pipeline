@@ -110,6 +110,19 @@ def photo(at, name, text=None, crop=None, **kw):
     return d
 
 
+def film(at, name, text=None, start=0.0, crop=None):
+    """A public-domain / CC BY film clip from Commons (moving pictures; user 2026-12-11: rivals show ground and drone)."""
+    d = {"type": "film", "at": at, "film": name if name.startswith("File:") else "File:" + name, "film_start": start}
+    if text:
+        d["on_screen_text"] = text
+    if crop:
+        d["photo_crop"] = list(crop)
+    return d
+
+
+NMOSG_CROP = (0.075, 0.0, 0.925, 0.85)  # New Mexico Outdoor Sports Guide clips: their logo sits bottom left
+
+
 def doc(at, text, source, highlight=None, title=None):
     d = {"text": text, "source": source}
     if highlight:
@@ -372,10 +385,12 @@ P("P7",
 P("P8",
   sat(0, -106.75, 34.62, 0.5, "The Rio Grande near Belen"),
   stat("are among the driest", "< 10 IN", "a year in the Rio Grande valley", "NOAA"),
-  photo("People did not settle", PH_CORRALES, "Corrales, on the Rio Grande"))
+  film("People did not settle", "Rio Grande River at Pilar, New Mexico August 2022.webm", "The Rio Grande near Pilar",
+       start=55, crop=NMOSG_CROP))
 P("P9",
   sat(0, -106.66, 35.08, 0.6, "The Rio Grande through Albuquerque", date="2025-06-15/2025-07-31"),
-  m("The Rio Grande is", v(NMV, routes=RIO_ROUTE, places=[TAOS, SANTA_FE, ALBUQUERQUE, SOCORRO, TORC, LAS_CRUCES, EL_PASO])),
+  m("The Rio Grande is", v(NMV, routes=RIO_ROUTE, places=[TAOS, SANTA_FE, ALBUQUERQUE, SOCORRO, TORC, LAS_CRUCES, EL_PASO]),
+    step("and the towns sit", layer="night")),  # the towns as beads of light (VIIRS night lights)
   m("Bernalillo County, home to", v(ABQV, highlight=[BERN], places=[ALBUQUERQUE])),
   stat("holds almost a third", "31 % ON 1 %", "of New Mexicans live in Bernalillo County, on 1 % of the land", CEN))
 P("P10",
@@ -453,7 +468,9 @@ P("P28",
 P("P29",
   m(0, v(PECOSV, places=[SANTA_FE, PECOS_P, SAN_MIGUEL, LAS_VEGAS])),
   stat("The village claimed more", "315,300 ACRES", "Claimed by the San Miguel del Bado grant", "US v. Sandoval, 167 U.S. 278 (1897)"),
-  sat("The Court held that", -105.45, 35.37, 0.2, "San Miguel del Bado, on the Pecos River", places=[SAN_MIGUEL]), year=1897)
+  sat("The Court held that", -105.45, 35.37, 0.2, "San Miguel del Bado, on the Pecos River", places=[SAN_MIGUEL]),
+  film("Only the settlers' own", "Pecos River at Villanueva, New Mexico June 2022.webm",
+       "Villanueva, a village of the San Miguel del Bado grant", start=140, crop=NMOSG_CROP), year=1897)
 P("P30",
   m(0, v(NMN, highlight=[FORESTS], places=[TIERRA_AMARILLA, ABIQUIU, TRUCHAS, MORA, SANTA_FE, TAOS]),
     text="Carson and Santa Fe national forests"),
@@ -475,7 +492,7 @@ P("P34",
   sat("In 1888, a fight", -105.03, 37.15, 0.3, "Stonewall Valley, Colorado", places=[STONEWALL]))
 P("P35",
   photo(0, PH_PIETOWN, "Pie Town, Catron County, 1940",
-        now={"lon": -108.135, "lat": 34.299, "span": 0.1, "at": "That is the county", "label": "PIE TOWN", "then": "1940", "date": SU}))
+        now={"lon": -108.135, "lat": 34.299, "span": 0.1, "at": "biggest new county", "label": "PIE TOWN", "then": "1940", "date": SU}))
 P("P36",
   m(0, v(NMN, highlight=[RIO_ARRIBA], places=[TIERRA_AMARILLA, SANTA_FE])),
   sat("raided the courthouse at", -106.55, 36.70, 0.12, "Tierra Amarilla", places=[TIERRA_AMARILLA]),
@@ -549,7 +566,7 @@ P("P53",
 P("P54",
   m(0, v(TRINV, highlight=[WSMR_N], places=[TRINITY, SOCORRO, CARRIZOZO, JORNADA_L])),
   photo("At five thirty in", PH_DEVICE, "The bomb on its tower, July 1945", year=1945,
-        now={"lon": -106.4753, "lat": 33.6773, "span": 0.12, "at": "exploded there, with the", "label": "TRINITY SITE", "date": SU}))
+        now={"lon": -106.4753, "lat": 33.6773, "span": 0.12, "at": "the first atomic bomb", "label": "TRINITY SITE", "date": SU}))
 P("P55",
   photo(0, PH_MCDONALD, "The McDonald ranch house, July 1945"),
   m("lived within fifty miles,", v(TRINV, places=[TRINITY, CARRIZOZO, TULAROSA, ALAMOGORDO, RUIDOSO, SOCORRO])),
@@ -561,7 +578,7 @@ P("P56",
   photo(0, PH_TRIN_CROWD, "Trinity Site today"),
   stat("In July 2025, Congress", "JULY 2025", "Radiation compensation (RECA) covers New Mexico's downwinders", NPS_TRIN),
   doc("\"This is a historic", "This is a historic event.", "Tina Cordova, Tularosa Basin Downwinders Consortium (2025)"),
-  stat("New claims must be", "END OF 2027", "Deadline for new claims", "RECA as amended, 2025"), year=2025)
+  stat("New claims must be", "END OF 2027", "Deadline for new claims", "RECA as amended, 2025"))  # stamp dropped: 28 s after 1945 at tempo 1.08
 P("P57",
   sat(0, -106.54, 35.05, 0.15, "Sandia National Laboratories, Albuquerque", places=[SANDIA_LABS]),
   stat("By one estimate, New", "~$3 FOR $1", "Federal money in for every dollar of federal taxes out (one estimate)", "Rockefeller Institute (2022 data)"),
@@ -593,7 +610,7 @@ P("P63",
   stat("Farther south, another forty-four", "+44 MILES", "of riverbed dried farther south, July 2022", "NASA Earth Observatory"), year=2022)
 P("P64",
   m(0, v(near(-107.17, 33.2, 0.4), places=[EB_DAM],
-         compare={"before": "2019-06-01/2019-07-15", "after": "2025-08-01/2025-09-30", "seconds": 2.2}),
+         compare={"before": "2019-06-01/2019-07-15", "after": "2025-08-01/2025-09-30", "seconds": 2.0}),
     text="Elephant Butte Lake"),
   stat("it was less than", "< 4 % FULL", "Elephant Butte, August 2025", "Inside Climate News"))
 P("P65",
@@ -765,7 +782,11 @@ script = {
     "title": TITLE,
     "voice": "eleven:UT7AugYlxWsVdrgk7TZr",  # Ink & Orbit Narrator (v4 design ses4), stored audio in voice/
     "voice_speed": 1.15,
+    "voice_tempo": 1.08,  # user 2026-12-11: rivals narrate 181-187 words/min, we ran 158 (stored read, played faster)
+    "captions": False,  # user 2026-12-11: no burned-in captions; our own caption file goes to YouTube instead
     "music": "procedural",
+    "outro": m(0, v(NMV, layer="night")),  # 16 s after the last word for YouTube's end screen (user 2026-12-11)
+    "outro_sec": 16.0,
     "map_style": "satellite",
     "look": "none",
     "photo_upscale": True,

@@ -226,7 +226,7 @@ def prepare(slug: str) -> None:
             wav = work / "audio" / f"c{ci + 1:02d}p{pi + 1:02d}.wav"
             if voice.startswith("eleven:"):  # stored narration only; the API is never called from a render
                 used = []
-                dur, words, phonemes = tts.prerecorded(slug, wav.stem, para.text, wav)
+                dur, words, phonemes = tts.prerecorded(slug, wav.stem, para.text, wav, script.voice_tempo)
             else:
                 text, used = pronounce.apply(para.text, table)
                 dur, words, phonemes = tts.synth(text, voice, wav, speed=speed)
@@ -362,7 +362,8 @@ def prepare(slug: str) -> None:
             elif src.type == "film":
                 path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:") else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"
-                media.normalize_clip(path, PUBLIC_MEDIA / media_files[u["id"]], seconds, start=src.film_start)
+                media.normalize_clip(path, PUBLIC_MEDIA / media_files[u["id"]], seconds, start=src.film_start,
+                                     crop=src.photo_crop)
                 film_credits.append(credit)
             elif src.type == "document":
                 d = src.document

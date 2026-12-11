@@ -12,13 +12,18 @@ def run(cmd: list) -> None:
         raise RuntimeError(f"ffmpeg failed ({r.returncode}):\n{r.stderr[-1500:]}")
 
 
-def normalize_clip(src: Path, dst: Path, seconds: float, start: float = 0.0) -> None:
+def normalize_clip(src: Path, dst: Path, seconds: float, start: float = 0.0, crop=None) -> None:
     """Trim/loop `src` to exactly `seconds` (from `start` s in), cover-crop to 1920x1080 at project fps, strip audio.
 
+    crop: (left, top, right, bottom) shares of the source frame to keep first (e.g. to leave out a burned-in logo).
     Looping (-stream_loop) is only exercised when the clip is shorter than the scene.
     """
     dst.parent.mkdir(parents=True, exist_ok=True)
-    vf = f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1"
+    pre = ""
+    if crop:
+        l, t, r, b = crop
+        pre = f"crop=iw*{r - l:.4f}:ih*{b - t:.4f}:iw*{l:.4f}:ih*{t:.4f},"
+    vf = f"{pre}scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1"
     seek = ["-ss", f"{start:.3f}"] if start > 0 else []
     run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", *seek, "-i", src, "-t", f"{seconds:.3f}",
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p", dst])

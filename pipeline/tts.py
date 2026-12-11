@@ -72,7 +72,7 @@ def synth(text: str, voice: str, out_wav: Path, speed: float = TTS_SPEED) -> tup
     return info.frames / info.samplerate, meta["words"], meta["phonemes"]
 
 
-def prerecorded(slug: str, pid: str, text: str, out_wav: Path) -> tuple[float, list, str]:
+def prerecorded(slug: str, pid: str, text: str, out_wav: Path, tempo: float = 1.0) -> tuple[float, list, str]:
     """Stored ElevenLabs paragraph `pid` (cXXpYY) -> `out_wav` (24 kHz mono). Same return shape as synth()."""
     import hashlib
 
@@ -89,8 +89,42 @@ def prerecorded(slug: str, pid: str, text: str, out_wav: Path) -> tuple[float, l
     audio, rate = sf.read(flac, dtype="int16")
     if rate != TTS_SAMPLE_RATE:
         raise RuntimeError(f"{flac.name}: {rate} Hz, expected {TTS_SAMPLE_RATE}")
+    words = meta["words"]
+    if abs(tempo - 1.0) > 1e-3:  # a faster delivery of a read already made (no credits); joins keep their length
+        audio = _stretch(audio, rate, tempo)
+        words = [[w, s / tempo, e / tempo] for w, s, e in words]
     audio, shift = voice_join.shape(audio, rate)  # joins sound like one continuous take (see voice_join.py)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
     sf.write(out_wav, audio, TTS_SAMPLE_RATE, subtype="PCM_16")
     dur = len(audio) / TTS_SAMPLE_RATE
-    return dur, voice_join.shift_words(meta["words"], shift, dur), ""
+    return dur, voice_join.shift_words(words, shift, dur), ""
+
+
+_STRETCH_FILTER: list[str] = []  # the ffmpeg filter that worked first (rubberband if the build has it, else atempo)
+
+
+def _stretch(audio, rate: int, tempo: float):
+    """int16 mono audio played `tempo` times faster at the same pitch (ffmpeg rubberband, formants kept; atempo if the
+    ffmpeg build lacks librubberband). Uniform, so every word time scales by 1/tempo."""
+    import shutil
+    import subprocess
+    import tempfile
+
+    import numpy as np
+
+    exe = shutil.which("ffmpeg") or "ffmpeg"
+    filters = _STRETCH_FILTER or [f"rubberband=tempo={tempo}:pitch=1:formant=preserved:transients=smooth:window=standard",
+                                  f"atempo={tempo}"]
+    with tempfile.TemporaryDirectory() as td:
+        src, dst = Path(td) / "in.wav", Path(td) / "out.wav"
+        sf.write(src, audio, rate, subtype="PCM_16")
+        for flt in filters:
+            r = subprocess.run([exe, "-loglevel", "error", "-y", "-i", str(src), "-af", flt, "-ar", str(rate), "-ac", "1",
+                                str(dst)], capture_output=True, text=True)
+            if r.returncode == 0 and dst.exists():
+                if not _STRETCH_FILTER:
+                    _STRETCH_FILTER.append(flt)
+                    print(f"  voice tempo {tempo:g}: {flt.split('=')[0]}")
+                out, _ = sf.read(dst, dtype="int16")
+                return np.asarray(out, dtype=np.int16)
+    raise RuntimeError(f"ffmpeg could not change the tempo ({r.stderr[-300:]})")

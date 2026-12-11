@@ -2,7 +2,27 @@
  "title": "Why Almost Nobody Lives in New Mexico",
  "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
  "voice_speed": 1.15,
+ "voice_tempo": 1.08,
+ "captions": false,
  "music": "procedural",
+ "outro": {
+  "type": "map",
+  "at": 0,
+  "map": {
+   "steps": [
+    {
+     "view": {
+      "lon": -106.73,
+      "lat": 34.2,
+      "span": 9.641
+     },
+     "layer": "night"
+    }
+   ],
+   "cut": true
+  }
+ },
+ "outro_sec": 16.0,
  "map_style": "satellite",
  "look": "none",
  "photo_upscale": true,
@@ -773,10 +793,17 @@
        }
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "People did not settle",
-       "photo": "File:Corrales Sunset (38062677036).jpg",
-       "on_screen_text": "Corrales, on the Rio Grande"
+       "film": "File:Rio Grande River at Pilar, New Mexico August 2022.webm",
+       "film_start": 55,
+       "on_screen_text": "The Rio Grande near Pilar",
+       "photo_crop": [
+        0.075,
+        0.0,
+        0.925,
+        0.85
+       ]
       }
      ]
     },
@@ -973,6 +1000,10 @@
             "label": "El Paso, Texas"
            }
           ]
+         },
+         {
+          "at": "and the towns sit",
+          "layer": "night"
          }
         ],
         "cut": true
@@ -2234,20 +2265,11 @@
           ]
          },
          {
-          "at": 44,
+          "at": 45,
           "view": {
            "lon": -105.45,
            "lat": 35.37,
            "span": 0.124
-          },
-          "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 55,
-          "view": {
-           "lon": -105.45,
-           "lat": 35.37,
-           "span": 0.198
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -2255,6 +2277,19 @@
         "cut": true
        },
        "on_screen_text": "San Miguel del Bado, on the Pecos River"
+      },
+      {
+       "type": "film",
+       "at": "Only the settlers' own",
+       "film": "File:Pecos River at Villanueva, New Mexico June 2022.webm",
+       "film_start": 140,
+       "on_screen_text": "Villanueva, a village of the San Miguel del Bado grant",
+       "photo_crop": [
+        0.075,
+        0.0,
+        0.925,
+        0.85
+       ]
       }
      ],
      "year": 1897
@@ -2543,7 +2578,7 @@
         "lon": -108.135,
         "lat": 34.299,
         "span": 0.1,
-        "at": "That is the county",
+        "at": "biggest new county",
         "label": "PIE TOWN",
         "then": "1940",
         "date": "2025-06-01/2025-09-15"
@@ -3318,7 +3353,7 @@
         "lon": -106.4753,
         "lat": 33.6773,
         "span": 0.12,
-        "at": "exploded there, with the",
+        "at": "the first atomic bomb",
         "label": "TRINITY SITE",
         "date": "2025-06-01/2025-09-15"
        },
@@ -3491,8 +3526,7 @@
         "source": "RECA as amended, 2025"
        }
       }
-     ],
-     "year": 2025
+     ]
     },
     {
      "text": "The bomb also brought money. The Los Alamos and Sandia labs now employ more than thirty thousand people. By one estimate, New Mexico gets back almost three federal dollars for every dollar its people pay in, more than any other state. Los Alamos County has the highest household income in New Mexico.",
@@ -3931,7 +3965,7 @@
           "compare": {
            "before": "2019-06-01/2019-07-15",
            "after": "2025-08-01/2025-09-30",
-           "seconds": 2.2
+           "seconds": 2.0
           }
          }
         ],

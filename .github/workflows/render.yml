@@ -227,7 +227,7 @@ jobs:
             echo "Download (PowerShell): gh release download $TAG -R $GITHUB_REPOSITORY -D \"\$env:USERPROFILE\Videos\yt-pipeline\\$SLUG\""
           } > notes.md
           cp "build/$SLUG/timeline.json" "$OUT/timeline.json"
-          gh release create "$TAG" "$OUT/$OUT_NAME.mp4" "$OUT/youtube.txt" "$OUT/credits.txt" "$OUT/timeline.json" $(ls "$OUT"/thumbnails/*.jpg "$OUT"/sound_* 2>/dev/null)             --prerelease --title "$OUT_NAME $(date -u +%F)" --notes-file notes.md
+          gh release create "$TAG" "$OUT/$OUT_NAME.mp4" "$OUT/youtube.txt" "$OUT/credits.txt" "$OUT/timeline.json" $(ls "$OUT"/captions.en.srt "$OUT"/thumbnails/*.jpg "$OUT"/sound_* 2>/dev/null)             --prerelease --title "$OUT_NAME $(date -u +%F)" --notes-file notes.md
           echo "Release: $TAG (${DUR} s, ${SIZE} MB)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload artifact (stills / storyboard, 2-day retention)

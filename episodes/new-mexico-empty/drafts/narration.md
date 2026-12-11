@@ -1,15 +1,15 @@
 # New Mexico - narration draft v1 (2026-12-11, before the user's picks)
 
-v2 = v1 + fact-check fixes (25 FIX applied) + the user's human touch (2026-12-11: "the fire the government started itself surprised me most" -> fire = hook teaser with an open loop, chapter-6 peak, ending recap; P40/P42/P52 (Gila)/P66 (Ogallala, Schaap) cut for length; facts stay in research.md). NOT LOCKED. Waits for: the user's opening (openings.md A/B/C) + title, the 2-minute human touch (hook-guide 20),
-the fact-check pass, then the user's OK on the text before any ElevenLabs generation (elevenlabs-text-lock).
+v2 = v1 + fact-check fixes (25 FIX applied) + the user's human touch (2026-12-11: "the fire the government started itself surprised me most" -> fire = hook teaser with an open loop, chapter-6 peak, ending recap; P40/P42/P52 (Gila)/P66 (Ogallala, Schaap) cut for length; facts stay in research.md). LOCKED 2026-12-11: the user OK'd this text ("tamam onaylıyorum"). Any change after voicing makes that paragraph
+stale (tools/eleven_voice.py check) and costs a re-read.
 Written to docs/hook-guide.md, docs/script-rules.md and ~/.claude/youtube/voice.md. Fact ids = research.md;
 [CHECK] = not in research.md yet. [ASK] = engagement question (paragraph `ask` + question card). Pictures: visuals.md;
 ON SCREEN notes only where the picture is not obvious.
 
 ## Hook (curious)
 
-P0: [OPENING A - the user's pick, 2026-12-11; title "Why Almost Nobody Lives in New Mexico"]
-Catron County, New Mexico, has more land than the whole state of Hawaii. Only about thirty-eight hundred people live in it. It is named after a lawyer who was once called the biggest landowner in New Mexico. Most people blame the desert for how empty New Mexico is. But the desert is only the first reason. So why does almost nobody live in America's fifth-largest state? [N17, N61, N2]
+[OPENING A - the user's pick, 2026-12-11; title "Why Almost Nobody Lives in New Mexico"]
+P0: Catron County, New Mexico, has more land than the whole state of Hawaii. Only about thirty-eight hundred people live in it. It is named after a lawyer who was once called the biggest landowner in New Mexico. Most people blame the desert for how empty New Mexico is. But the desert is only the first reason. So why does almost nobody live in America's fifth-largest state? [N17, N61, N2]
 [ON SCREEN: empty Catron County highway (photo) -> painted map, Catron County red, Hawaii's islands beside it at true size -> the state red (= cover view)]
 
 P1: New Mexico covers more than a hundred and twenty-one thousand square miles. About two point one million people live on all of it. [N2, N4]
@@ -56,7 +56,7 @@ P17: So the colony stayed small, and it stayed close to the river. The Pueblo pe
 
 P18: On the tenth of August, 1680, the pueblos struck back. Several thousand people rose at once. They burned the missions and killed twenty-one Franciscan friars and around four hundred colonists. Nine days later, the Spanish abandoned Santa Fe and walked four hundred miles south to El Paso. [N36, N37]
 
-P19: They returned in the 1690s, but beyond the river the danger never stopped. Comanche, Ute and Apache raids kept Spanish towns packed close together. At Abiquiú, northwest of Santa Fe, the first settlers were driven out by Ute and Comanche attacks. [CHECK reconquest date; N39, N41, N42]
+P19: They returned in the 1690s, but beyond the river the danger never stopped. Comanche, Ute and Apache raids kept Spanish towns packed close together. At Abiquiú, northwest of Santa Fe, the first settlers were driven out by Ute and Comanche attacks. [checked (factcheck-draft.md OK): reconquest date; N39, N41, N42]
 
 P20: So in 1754, the governor gave the land to Genízaros: Native people who had been taken captive, raised in Spanish households, and cut off from their own nations. They got sixteen thousand acres, as long as they held the frontier. For them, the most dangerous land on the map was the only way to own any. [N39, N40]
 
@@ -74,7 +74,7 @@ P24: The Spanish had taken this valley from the people who farmed it first. In 1
 P25: The Treaty of Guadalupe Hidalgo ended the war between the United States and Mexico in 1848. Article Eight made a promise: Mexicans who stayed could go on "retaining the property which they possess." [N47]
 [ON SCREEN: treaty page, Article 8 line as a document card]
 
-P26: Most of that property was land grants. Spain and Mexico had given land to single families and to whole villages. A village grant had house lots and small fields along a ditch, and a huge common: pasture, timber and firewood that everyone shared. In a dry land, that common is what made a village possible. [CHECK general description; N52, N53 context]
+P26: Most of that property was land grants. Spain and Mexico had given land to single families and to whole villages. A village grant had house lots and small fields along a ditch, and a huge common: pasture, timber and firewood that everyone shared. In a dry land, that common is what made a village possible. [checked (factcheck-draft.md OK): general description; N52, N53 context]
 
 P27: Washington did not simply accept the old papers. In 1854, it sent a Surveyor General to study the claims. He looked at about a hundred and eighty, and confirmed forty-six. [N48]
 
@@ -89,7 +89,7 @@ P31: Even the land that was confirmed did not stay. In 2004, federal auditors lo
 
 P32: Someone was buying. In Santa Fe, a circle of lawyers and officials known as the Santa Fe Ring ran the territory for about twenty years. Its business was land grants: buying them, inflating them, and selling them on. [N60]
 
-P33: Its leading lawyer was Thomas Benton Catron. Some lawyers in these cases took a share of the land as their fee. By one count, Catron became owner or part-owner of about three million acres, the biggest landowner in New Mexico. [N61; CHECK "paid in land" (GAO: contingency fees, N53)]
+P33: Its leading lawyer was Thomas Benton Catron. Some lawyers in these cases took a share of the land as their fee. By one count, Catron became owner or part-owner of about three million acres, the biggest landowner in New Mexico. [N61; checked (factcheck-draft.md OK): "paid in land" (GAO: contingency fees, N53)]
 
 P34: The Ring's biggest prize was the Maxwell grant. In 1871, the Interior Secretary ruled that under Mexican law, its two original owners could claim only about ninety-seven thousand acres. In 1887, the Supreme Court upheld a title to one point seven million: more than seventeen times as much. Hundreds of settlers, many with homestead papers, were evicted. In 1888, a fight in the Stonewall Valley, on the Colorado side of the grant, left at least two people dead. [N57, N58, N59]
 [ON SCREEN: Maxwell grant outline, the 97,424-acre square inside the 1.7 million-acre patent]
@@ -103,13 +103,13 @@ P37: [ASK] If a court had taken your village's pasture, would you have fought it
 
 ## 4. Sixty-Two Years of "Not Yet" (calm)
 
-P38: All of this happened in a territory, not a state. New Mexico had no senators and no vote for president, and its governor was appointed in Washington. [CHECK general civics]
+P38: All of this happened in a territory, not a state. New Mexico had no senators and no vote for president, and its governor was appointed in Washington. [checked (factcheck-draft.md OK): general civics]
 
 P39: Congress made New Mexico a territory in September 1850. It became a state on the sixth of January, 1912. That is almost sixty-two years, longer than any other state in the lower forty-eight. [N67, N68, N69]
 
 P41: Part of the reason was money: railroads and mining companies did not want state taxes, and cattle barons liked free grass on public land. But Congress's own historians name another reason: a longstanding prejudice against New Mexico's Spanish-speaking, Roman Catholic people. [N72, N68]
 
-P43: In 1906, Washington offered a deal: New Mexico and Arizona would join as one big state. New Mexicans voted yes. Arizona voted no, by about sixteen thousand to three thousand. [N73; CHECK "Washington offered" (Hamilton Act)]
+P43: In 1906, Washington offered a deal: New Mexico and Arizona would join as one big state. New Mexicans voted yes. Arizona voted no, by about sixteen thousand to three thousand. [N73; checked (factcheck-draft.md OK): "Washington offered" (Hamilton Act)]
 
 P44: Arizona's protest to Congress had said why. It did not want to be ruled by "people of a different race, many of whom do not speak the English language." [N74]
 [ON SCREEN: quote card (one of two: Arizona protest, Beveridge)]
@@ -137,7 +137,7 @@ P54: Then they needed a place to test the bomb. They picked the Jornada del Muer
 
 P55: Ranch families lived about a dozen miles away. Tens of thousands of people lived within fifty miles, and many drank rainwater collected from their roofs. Nobody warned them. The official story was an accident with stored ammunition. The fallout spread over an area about two hundred and fifty miles long. [N92, N93]
 
-P56: Tina Cordova's family lived downwind. She survived cancer, and in 2005 she co-founded a group to fight for the downwinders. It took twenty years. In July 2025, Congress expanded the radiation compensation law to cover New Mexico's downwinders for the first time. "This is a historic event," she said. New claims must be filed by the end of 2027. [N94, N95; CHECK "family lived downwind" wording]
+P56: Tina Cordova's family lived downwind. She survived cancer, and in 2005 she co-founded a group to fight for the downwinders. It took twenty years. In July 2025, Congress expanded the radiation compensation law to cover New Mexico's downwinders for the first time. "This is a historic event," she said. New claims must be filed by the end of 2027. [N94, N95; checked (factcheck-draft.md OK): "family lived downwind" wording]
 
 P57: The bomb also brought money. The Los Alamos and Sandia labs now employ more than thirty thousand people. By one estimate, New Mexico gets back almost three federal dollars for every dollar its people pay in, more than any other state. Los Alamos County has the highest household income in New Mexico. [N96, N97, N99, N98]
 
@@ -151,7 +151,7 @@ P59: [ASK] Would you take a job at a lab next to a missile range, or keep the fa
 P60: Under the southeast corner, in Lea and Eddy counties, the ground is full of oil. In 2025, New Mexico pumped about two point two million barrels a day, sixteen percent of all American oil. Only Texas produced more. Fifteen years earlier, New Mexico produced about a twelfth of that. [N119]
 [ON SCREEN: Sentinel-2 well-pad grid in Lea County; our Permian video as a corner card]
 
-P61: By an industry count, about seventy percent of it comes from federal land. The state's share is still enormous: its main school fund, built on oil and gas from state trust land, has grown to about forty billion dollars. [N88, N122; CHECK "built on oil" (fund sources)]
+P61: By an industry count, about seventy percent of it comes from federal land. The state's share is still enormous: its main school fund, built on oil and gas from state trust land, has grown to about forty billion dollars. [N88, N122; checked (factcheck-draft.md OK): "built on oil" (fund sources)]
 
 P62: And yet New Mexico has the fifth-highest poverty rate in the country, and it ranks forty-ninth of fifty for how its children are doing. Oil can make a state rich on paper. It does not fill its empty counties. [N123, N125]
 

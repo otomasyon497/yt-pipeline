@@ -1,0 +1,108 @@
+{
+ "text": "In the Census Bureau's estimates for 2025, New Mexico was one of only five states that got smaller.",
+ "text_hash": "fd112422088fc0b8",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "the",
+   0.2,
+   0.24
+  ],
+  [
+   "Census",
+   0.32,
+   0.64
+  ],
+  [
+   "Bureau's",
+   0.72,
+   1.04
+  ],
+  [
+   "estimates",
+   1.12,
+   1.6
+  ],
+  [
+   "for",
+   1.68,
+   1.76
+  ],
+  [
+   "2025,",
+   1.88,
+   3.04
+  ],
+  [
+   "New",
+   3.12,
+   3.2
+  ],
+  [
+   "Mexico",
+   3.28,
+   3.76
+  ],
+  [
+   "was",
+   3.84,
+   4.0
+  ],
+  [
+   "one",
+   4.08,
+   4.16
+  ],
+  [
+   "of",
+   4.24,
+   4.32
+  ],
+  [
+   "only",
+   4.44,
+   4.56
+  ],
+  [
+   "five",
+   4.8,
+   5.12
+  ],
+  [
+   "states",
+   5.2,
+   5.6
+  ],
+  [
+   "that",
+   5.68,
+   5.76
+  ],
+  [
+   "got",
+   5.88,
+   6.0
+  ],
+  [
+   "smaller.",
+   6.08,
+   6.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 6.8,
+ "request_id": "EjEhH1Awm57ArtqXFwNB",
+ "made": 1796989605
+}

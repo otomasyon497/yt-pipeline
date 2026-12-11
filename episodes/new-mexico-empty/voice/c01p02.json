@@ -1,0 +1,133 @@
+{
+ "text": "New Mexico covers more than a hundred and twenty-one thousand square miles. About two point one million people live on all of it.",
+ "text_hash": "b176c91abe1753e1",
+ "words": [
+  [
+   "New",
+   0.0,
+   0.16
+  ],
+  [
+   "Mexico",
+   0.24,
+   0.64
+  ],
+  [
+   "covers",
+   0.72,
+   1.04
+  ],
+  [
+   "more",
+   1.12,
+   1.28
+  ],
+  [
+   "than",
+   1.32,
+   1.36
+  ],
+  [
+   "a",
+   1.44,
+   1.6
+  ],
+  [
+   "hundred",
+   1.64,
+   1.92
+  ],
+  [
+   "and",
+   2.0,
+   2.08
+  ],
+  [
+   "twenty-one",
+   2.16,
+   2.64
+  ],
+  [
+   "thousand",
+   2.88,
+   3.28
+  ],
+  [
+   "square",
+   3.44,
+   3.68
+  ],
+  [
+   "miles.",
+   3.76,
+   4.44
+  ],
+  [
+   "About",
+   4.64,
+   4.88
+  ],
+  [
+   "two",
+   4.96,
+   5.04
+  ],
+  [
+   "point",
+   5.2,
+   5.44
+  ],
+  [
+   "one",
+   5.52,
+   5.6
+  ],
+  [
+   "million",
+   5.84,
+   6.16
+  ],
+  [
+   "people",
+   6.32,
+   6.64
+  ],
+  [
+   "live",
+   6.72,
+   6.88
+  ],
+  [
+   "on",
+   7.0,
+   7.12
+  ],
+  [
+   "all",
+   7.2,
+   7.28
+  ],
+  [
+   "of",
+   7.36,
+   7.44
+  ],
+  [
+   "it.",
+   7.52,
+   7.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 7.76,
+ "request_id": "LGBFGeWedqmjkGshhQfK",
+ "made": 1796989597
+}

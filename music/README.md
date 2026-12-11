@@ -12,3 +12,10 @@ Put background tracks from the YouTube Audio Library here (`.mp3`, `.wav`, `.m4a
 
 Check each track's licence in the Audio Library (some need attribution, some are for YouTube use only).
 The music is ducked under the narration automatically.
+
+## Library by mood (2026-12-11, every future video)
+
+Tracks in `music/library/<calm|curious|tension>/` (git-ignored) are used by chapter mood when every mood has one
+(`"music": "auto"`). The repo is public: commit only encrypted copies in `music/library-enc/<mood>/<file>.enc`
+(`openssl enc -aes-256-cbc -pbkdf2 -pass file:%USERPROFILE%/.yt-pipeline/music.key`); the render decrypts them
+with the `MUSIC_KEY` secret. YouTube Audio Library tracks marked "attribution not required".

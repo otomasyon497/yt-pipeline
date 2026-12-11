@@ -118,6 +118,21 @@ jobs:
         working-directory: remotion
         run: npm ci --no-audit --no-fund
 
+      - name: Music library (decrypt; the repo is public, so tracks are stored encrypted)
+        env:
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+        run: |
+          if [ -n "$MUSIC_KEY" ] && [ -d music/library-enc ]; then
+            find music/library-enc -name '*.enc' | while read -r f; do
+              out="music/library/${f#music/library-enc/}"; out="${out%.enc}"
+              mkdir -p "$(dirname "$out")"
+              openssl enc -d -aes-256-cbc -pbkdf2 -pass env:MUSIC_KEY -in "$f" -out "$out"
+            done
+            echo "music library: $(find music/library -type f | wc -l) track(s)"
+          else
+            echo "music library: none (procedural beds)"
+          fi
+
       - name: Prepare (TTS, captions, media, audio, timeline)
         run: python pipeline/run.py prepare "$SLUG"
 

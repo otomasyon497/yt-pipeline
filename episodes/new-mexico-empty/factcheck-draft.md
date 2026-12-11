@@ -201,3 +201,49 @@ OK 78 / ATTRIBUTE 2 / FIX 25 / CHECK 1 (106 rows).
 - N130: Oct-Nov 2026 breach notices to the Project Jupiter developers.
 - N55: "about 5,000 acres" still needs Bowden (1969) or the CPLC decree.
 - USCCR page loads with a plain client (languagepolicy.net blocks browser user-agents); quotes N74, N75, N76 confirmed verbatim.
+
+## On-screen text, stage 2 (2026-12-11): every card and label traced to research.md
+
+| On screen | Fact | Status |
+|---|---|---|
+| 3,827 PEOPLE; Catron 6,924 sq mi, Hawaii 6,423 | N17 (geo/make_regions.txt: 3,827 / 6,924) | OK |
+| 121,313 SQ MI | N2 (121,312.75) | OK |
+| 66 % of the people (nine river counties); 13 counties: 41 % of land, 5 % of people | N12, N13 (recomputed in make_regions.txt: 65.7 % / 25.2 %; 40.6 % / 5.0 %) | OK |
+| Five shrinking states map; −1,276 | N5 | OK |
+| DE + RI at the same scale on the range | N84 + Natural Earth areas (make_regions.txt) | OK |
+| < 15 IN, < 10 IN | N22 | OK |
+| 31 % ON 1 % | N10 | OK |
+| 2.2 MILLION ACRE-FEET | N28 | OK |
+| 83 → 61; EVERY 3-7 YEARS | N31, N35 | OK |
+| 16,000 ACRES (Abiquiú, 1754) | N40 (narration checked) | OK |
+| ~60,000 (1848) | N45 | OK |
+| Treaty Art. VIII clipping ("retaining the property which they possess") | N47; treaty text (National Archives / Avalon transcription) | OK |
+| 180 / 46; 282 / 82 | N48, N50 | OK |
+| 315,300 ACRES | N55 | OK |
+| 5.3 MILLION ACRES | N53 | OK |
+| ~3 MILLION ACRES | N61 | OK |
+| Maxwell 97,424 vs 1,714,765 acres | N57, N58 | OK |
+| 5 JUNE 1967; two shot, hostages | N63 | OK |
+| 1850 → 1912; House History clipping | N67-N69, N68 (verbatim) | OK |
+| Arizona vote 16,265 / 3,141; Arizona protest and Beveridge clippings | N73, N74, N75 (verbatim) | OK |
+| NM constitution Art. VII sec. 3 clipping; 20 YEARS | N76, N77 | OK |
+| 61,547 / 327,301 | N46 | OK |
+| Federal acres by agency (13.49 / 9.23 / 1.06 / 0.47 / 0.33 M) | N79 | OK |
+| ~43 % PRIVATE; SMA map shares federal 34.0 / state 11.8 / tribal 10.7 % | N81-N83; make_regions.txt | OK |
+| $440,000 (Nov 1942) | N90 | OK |
+| Press release clipping ("ammunition magazine") | N92 (release text, 16 July 1945) | OK |
+| Fallout arrow ~250 miles, NE (approx.) | N93 (250 x 200 mi, heaviest on Chupadera Mesa, NE of the site) | OK, labelled approx. |
+| JULY 2025; "This is a historic event."; END OF 2027 | N95; narration checked | OK |
+| ~$3 FOR $1 | N99 (narration checked) | OK |
+| Los Alamos $147,100 | N98 | OK |
+| 16 %; 2.2 M b/d; 65.6 → 805 M barrels | N119 | OK |
+| $40.8 BILLION | N122 | OK |
+| 49th OF 50 | N125 | OK |
+| 1983 → 2022; +44 MILES | N107 | OK |
+| < 4 % FULL | N108 | OK |
+| MAY 2026 settlement | N105 + narration check | OK |
+| 341,735 ACRES; started by the USFS; NIFC perimeter (339,869 GIS acres) | N113, make_regions.txt | OK |
+| "a real catastrophic loss"; $5.45 BILLION, about half paid | N116, N117 | OK |
+| Births minus deaths 2021-2025; +29,745 from abroad | N6, N7 | OK |
+| Projection 2.144 / 2.165 / 2.099 M; Mora 4,185 → 1,497 | N126, N127 | OK |
+| $165 BILLION | N130 | OK |

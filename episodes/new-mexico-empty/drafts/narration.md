@@ -1,6 +1,6 @@
 # New Mexico - narration draft v1 (2026-12-11, before the user's picks)
 
-v1 + fact-check fixes (factcheck-draft.md, 25 FIX applied 2026-12-11). NOT LOCKED. Waits for: the user's opening (openings.md A/B/C) + title, the 2-minute human touch (hook-guide 20),
+v2 = v1 + fact-check fixes (25 FIX applied) + the user's human touch (2026-12-11: "the fire the government started itself surprised me most" -> fire = hook teaser with an open loop, chapter-6 peak, ending recap; P40/P42/P52 (Gila)/P66 (Ogallala, Schaap) cut for length; facts stay in research.md). NOT LOCKED. Waits for: the user's opening (openings.md A/B/C) + title, the 2-minute human touch (hook-guide 20),
 the fact-check pass, then the user's OK on the text before any ElevenLabs generation (elevenlabs-text-lock).
 Written to docs/hook-guide.md, docs/script-rules.md and ~/.claude/youtube/voice.md. Fact ids = research.md;
 [CHECK] = not in research.md yet. [ASK] = engagement question (paragraph `ask` + question card). Pictures: visuals.md;
@@ -19,7 +19,7 @@ P2: And they are not spread out. About two in three live in the counties along o
 
 P3: In the Census Bureau's estimates for 2025, New Mexico was one of only five states that got smaller. [N5]
 
-P4: Along the way, we will find a missile range about the size of Delaware and Rhode Island put together. Ranch families who lived a dozen miles from the first atomic bomb and were told nothing, and who were offered compensation only in 2025. And a fire the government lit itself, the biggest in the state's history. [N84 + calc (3,200 sq mi vs DE 1,949 + RI 1,034), N92, N95, N113]
+P4: Along the way, we will find a missile range about the size of Delaware and Rhode Island put together. Ranch families who lived a dozen miles from the first atomic bomb and were told nothing, and who were offered compensation only in 2025. And a fire the government lit on purpose, which became the biggest in the state's history and burned through villages whose families had held their land for two hundred years. [N84 + calc (3,200 sq mi vs DE 1,949 + RI 1,034), N92, N95, N113]
 
 P5: Today on Ink & Orbit, we follow who could live on this land, who could own it, and who could use its water. The first reason is the oldest one: a single river.
 
@@ -107,17 +107,12 @@ P38: All of this happened in a territory, not a state. New Mexico had no senator
 
 P39: Congress made New Mexico a territory in September 1850. It became a state on the sixth of January, 1912. That is almost sixty-two years, longer than any other state in the lower forty-eight. [N67, N68, N69]
 
-P40: The state historian later counted four constitutions, some fifteen bills in Congress, six delegations to Washington, and sixty-two years. [N70]
-
 P41: Part of the reason was money: railroads and mining companies did not want state taxes, and cattle barons liked free grass on public land. But Congress's own historians name another reason: a longstanding prejudice against New Mexico's Spanish-speaking, Roman Catholic people. [N72, N68]
-
-P42: In 1875, a Chicago newspaper writer called the men of northern New Mexico "insolent and lazy," and wrote that priests held sway over "ignorant and half-civilized people." [N71]
-[ON SCREEN: quote card 1 of 2; source line "Chicago Inter-Ocean, 4 July 1875, as quoted in High Country News (2013)"]
 
 P43: In 1906, Washington offered a deal: New Mexico and Arizona would join as one big state. New Mexicans voted yes. Arizona voted no, by about sixteen thousand to three thousand. [N73; CHECK "Washington offered" (Hamilton Act)]
 
 P44: Arizona's protest to Congress had said why. It did not want to be ruled by "people of a different race, many of whom do not speak the English language." [N74]
-[ON SCREEN: quote card 2 of 2]
+[ON SCREEN: quote card (one of two: Arizona protest, Beveridge)]
 
 P45: And in 1910, Senator Albert Beveridge, who chaired the Senate committee on the territories, complained about "the curious continuance of the solidarity of the Spanish-speaking people." [N75, N72]
 
@@ -135,8 +130,6 @@ P49: Five federal agencies hold almost a third of the state: the Bureau of Land 
 P50: Add the state's own trust land, about one acre in eight, and tribal lands, about one in ten, and only around forty-three percent of New Mexico is private. Nearly six acres in ten belong to a government or a tribe. [N81, N82, N83]
 
 P51: Some of it is closed for good. White Sands Missile Range covers more than thirty-two hundred square miles of southern New Mexico, the Army's biggest range. It is the largest fully instrumented open-air test range the Pentagon has. [N84, N85]
-
-P52: Some of it was set aside to stay wild. In 1924, at the urging of a forester named Aldo Leopold, the Gila became the world's first designated wilderness. [N87]
 
 P53: And some of it was chosen because it was empty. In 1942, the Manhattan Project needed a secret laboratory far from everyone. General Leslie Groves saw clear security advantages in hiding the work at a remote site. Robert Oppenheimer proposed a mesa with a boys' boarding school on it, and the Army bought the Los Alamos Ranch School for four hundred and forty thousand dollars. [N89, N90]
 
@@ -169,11 +162,10 @@ P64: Remember Elephant Butte, once the largest irrigation reservoir in the world
 
 P65: Downstream, Texas took New Mexico straight to the Supreme Court. It said wells in southern New Mexico were pumping water that belonged to Texas. In May 2026, the justices approved a settlement that makes New Mexico pump less groundwater. Without it, the state's attorney general said, New Mexico could have owed Texas billions of dollars. [N103, N104, N105, N106]
 
-P66: On the eastern plains, farms pump from the Ogallala aquifer, and across much of it the water is already too thin for big irrigation wells. Near Clovis, firefighting foam from an Air Force base poisoned dairyman Art Schaap's wells. By 2022, his herd was gone: more than three thousand cows had died under quarantine, and the last six hundred had to be put down. [N110, N112]
+P67: Then comes the part of this story that surprised us most. On the sixth of April, 2022, Forest Service crews lit a planned burn in the Santa Fe National Forest, west of Las Vegas, New Mexico. The plan had been approved in 2019 and approved again every year, without being adjusted for the long drought. The fire escaped. It merged with a second fire, from a burn pile the crews thought was out. By the time it was contained in August, it had burned almost three hundred and forty-two thousand acres. The largest wildfire in New Mexico's history was started by the government itself. [N113, N114; USFS review June 2022 via NM Governor's Office and Source NM; Santa Fe NF and "west of Las Vegas" checked 2026-12-11 (InciWeb nmsnf-hermits-peak-fire)]
+[ON SCREEN: USFS smoke photos (PD); fire perimeter map (NIFC) growing over the villages; a card: "Started by the U.S. Forest Service"]
 
-P67: Then there is fire. On the sixth of April, 2022, the Forest Service lit a planned burn in the mountains near Las Vegas, New Mexico. It escaped, and it merged with a second fire from a burn pile the crews thought was out. By the time it was contained in August, it had burned almost three hundred and forty-two thousand acres, the largest wildfire in the state's history. [N113]
-
-P68: It burned through the old villages of Mora County, where families trace their land to grants of the early 1800s, and where more than half the homes were heated with firewood. Hundreds of homes and buildings were lost. Congress has set aside about five and a half billion dollars to pay for the damage. [N116, N115, N117]
+P68: It started in a national forest, the kind of land where, a century earlier, so much of the villages' common land had ended up. Now the fire came down into the old villages of Mora County, where families trace their land to grants of the early 1800s, and where more than half the homes were heated with firewood. Hundreds of homes and buildings burned. One local lawyer called it "a real catastrophic loss." Congress has set aside about five and a half billion dollars for the damage, and by August 2025 about half of it had been paid. [N56, N116, N115, N117]
 
 P69: [ASK] If your family had farmed in Mora for two hundred years, would you rebuild after the fire, or take the check and go?
 [ASK card: "Rebuild in Mora, or take the check?"]
@@ -186,7 +178,7 @@ P71: The state's own forecasters expect it to peak around 2035 and then shrink. 
 
 P72: Meanwhile, at Santa Teresa near the Texas border, a county has approved up to a hundred and sixty-five billion dollars in bonds for an AI data campus. People there are already arguing about where its water will come from. [N130]
 
-P73: So why does almost nobody live in New Mexico? The desert is the start: one river could only feed a narrow valley. The road to everything else was six months long. After 1848, the villages lost their common land, piece by piece, to courts, lawyers and the government. Sixty-two years without a state left those choices to others. Then federal, state and tribal land took nearly six acres in ten, a bomb was tested on some of it, and oil was pumped from under it. And now the river itself is running short.
+P73: So why does almost nobody live in New Mexico? The desert is the start: one river could only feed a narrow valley. The road to everything else was six months long. After 1848, the villages lost their common land, piece by piece, to courts, lawyers and the government. Sixty-two years without a state left those choices to others. Then federal, state and tribal land took nearly six acres in ten, a bomb was tested on some of it, and oil was pumped from under it. In 2022, a fire the government lit itself burned through the villages that were left. And now the river is running short.
 
 P74: The people who stayed are still here, in the pueblos, the old Spanish villages, and the towns along the river. Some families have held on for more than four hundred years.
 

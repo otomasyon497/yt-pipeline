@@ -504,6 +504,37 @@ def storyboard(slug: str) -> None:
     print(f"storyboard: {len(items)} frames")
 
 
+MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
+
+
+def mapcheck(slug: str) -> None:
+    """Frames for the pre-render sharpness check: every satellite map stop narrower than MAPCHECK_SPAN, once the camera
+    has arrived. New Mexico 5:07 and Texas 10:52 (2026-12-11) showed the ~60 m composite instead of the NAIP photograph
+    that was in the block (a renderer sort bug): the user found it, no check did. Rendered stills catch any cause."""
+    work = BUILD_DIR / slug
+    tlj = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
+    if tlj.get("mapStyle") != "satellite":
+        items = []
+    else:
+        items = []
+        for s in tlj["shots"]:
+            if s["visual"] != "map" or not s["media"]:
+                continue
+            block = json.loads((PUBLIC_MEDIA / s["media"]).read_text(encoding="utf-8"))
+            start, n = s["startFrame"], s["durationFrames"]
+            for c in sorted(block.get("cams") or [], key=lambda c: c["start"]):
+                span = c["w"] * 360
+                f = c["start"] + c["frames"] + 6  # the stop, just after the camera arrives
+                if span < MAPCHECK_SPAN and 0 <= f < n - 2:
+                    t = (start + f) / tlj["fps"]
+                    items.append({"frame": start + f, "shot": s["id"], "span": round(span, 3),
+                                  "label": f"{int(t // 60):02d}:{t % 60:04.1f} {s['id']} ({span:.2f} deg)"})
+    (work / "mapcheck.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
+    (work / "mapcheck_frames.txt").write_text(",".join(str(i["frame"]) for i in items), encoding="utf-8")
+    print(f"mapcheck: {len(items)} close satellite stops")
+
+
 if __name__ == "__main__":
     cmd, slug = sys.argv[1], sys.argv[2]
-    {"prepare": prepare, "thumbnails": make_thumbnails, "finalize": finalize, "storyboard": storyboard}[cmd](slug)
+    {"prepare": prepare, "thumbnails": make_thumbnails, "finalize": finalize, "storyboard": storyboard,
+     "mapcheck": mapcheck}[cmd](slug)

@@ -37,6 +37,8 @@ const smooth = (a: number, b: number, t: number) => {
 	return u * u * (3 - 2 * u);
 };
 const FADE = 8;
+// Drawing order of the raster layers (bottom to top), as in the layer loop of MapBlock.
+const LAYER_ORDER: Record<string, number> = {day: 0, modis: 1, s2: 2, relief: 3, night: 4};
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
@@ -878,9 +880,15 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 	// Spotlight: the land around a subject region dims, so the region reads without a heavy fill (2026-12-07 look).
 	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) ? SPOT : 0)));
 
+	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
+	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
+	// (wide, ~60 m detail) on top of the NAIP photographs (1 m) of the same view, and close-ups showed blocks
+	// (New Mexico 5:07 Abiquiú, Texas 10:52 Downtown Amarillo; found 2026-12-11).
 	const rasters = useMemo(
 		() =>
-			[...data.rasters].sort((a, b) => (a.layer === b.layer ? b.x1 - b.x0 - (a.x1 - a.x0) : a.layer === 'night' ? 1 : -1)),
+			[...data.rasters].sort((a, b) =>
+				a.layer === b.layer ? b.x1 - b.x0 - (a.x1 - a.x0) : (LAYER_ORDER[a.layer] ?? 0) - (LAYER_ORDER[b.layer] ?? 0),
+			),
 		[data],
 	);
 

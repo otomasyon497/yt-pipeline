@@ -136,6 +136,15 @@ jobs:
           python tools/contact_sheet.py "build/$SLUG/storyboard.json" "build/$SLUG/sb" "out/$SLUG/storyboard"
           cp "build/$SLUG/timeline.json" "out/$SLUG/storyboard/"
 
+      - name: Map sharpness check (stills of close satellite stops; stops the run if one is blurry)
+        if: inputs.stills == '' && !inputs.storyboard && !inputs.thumbs_only
+        run: |
+          python pipeline/run.py mapcheck "$SLUG"
+          if [ -s "build/$SLUG/mapcheck_frames.txt" ]; then
+            (cd remotion && node stills.mjs "../build/$SLUG/timeline.json" "../build/$SLUG/mapcheck" "$(cat ../build/$SLUG/mapcheck_frames.txt)")
+          fi
+          python tools/map_sharpness.py "build/$SLUG/mapcheck.json" "build/$SLUG/mapcheck"
+
       - name: Render video (Remotion)
         if: inputs.stills == '' && !inputs.storyboard && !inputs.thumbs_only
         working-directory: remotion

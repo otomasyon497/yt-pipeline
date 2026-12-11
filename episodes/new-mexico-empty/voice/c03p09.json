@@ -1,0 +1,108 @@
+{
+ "text": "Would you have taken free land on the raiding frontier, or stayed safe and landless by the river?",
+ "text_hash": "713110df7df73ac8",
+ "words": [
+  [
+   "Would",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.2,
+   0.24
+  ],
+  [
+   "have",
+   0.32,
+   0.4
+  ],
+  [
+   "taken",
+   0.48,
+   0.72
+  ],
+  [
+   "free",
+   0.88,
+   1.12
+  ],
+  [
+   "land",
+   1.2,
+   1.52
+  ],
+  [
+   "on",
+   1.56,
+   1.6
+  ],
+  [
+   "the",
+   1.64,
+   1.68
+  ],
+  [
+   "raiding",
+   1.76,
+   2.0
+  ],
+  [
+   "frontier,",
+   2.08,
+   2.88
+  ],
+  [
+   "or",
+   3.0,
+   3.12
+  ],
+  [
+   "stayed",
+   3.2,
+   3.52
+  ],
+  [
+   "safe",
+   3.68,
+   3.92
+  ],
+  [
+   "and",
+   4.0,
+   4.08
+  ],
+  [
+   "landless",
+   4.16,
+   4.64
+  ],
+  [
+   "by",
+   4.72,
+   4.8
+  ],
+  [
+   "the",
+   4.84,
+   4.88
+  ],
+  [
+   "river?",
+   4.96,
+   5.52
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 5.52,
+ "request_id": "F7tUXpGW6XR89W0lkaQn",
+ "made": 1796990259
+}

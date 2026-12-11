@@ -1,0 +1,163 @@
+{
+ "text": "Five federal agencies hold almost a third of the state: the Bureau of Land Management, the Forest Service, the military, the Park Service, and the Fish and Wildlife Service.",
+ "text_hash": "dfc6d866b559a2cf",
+ "words": [
+  [
+   "Five",
+   0.0,
+   0.4
+  ],
+  [
+   "federal",
+   0.48,
+   0.72
+  ],
+  [
+   "agencies",
+   0.88,
+   1.44
+  ],
+  [
+   "hold",
+   1.52,
+   1.76
+  ],
+  [
+   "almost",
+   1.96,
+   2.16
+  ],
+  [
+   "a",
+   2.28,
+   2.4
+  ],
+  [
+   "third",
+   2.48,
+   2.72
+  ],
+  [
+   "of",
+   2.76,
+   2.8
+  ],
+  [
+   "the",
+   2.88,
+   2.92
+  ],
+  [
+   "state:",
+   2.96,
+   3.76
+  ],
+  [
+   "the",
+   3.8,
+   3.84
+  ],
+  [
+   "Bureau",
+   3.92,
+   4.24
+  ],
+  [
+   "of",
+   4.32,
+   4.36
+  ],
+  [
+   "Land",
+   4.4,
+   4.64
+  ],
+  [
+   "Management,",
+   4.72,
+   5.44
+  ],
+  [
+   "the",
+   5.48,
+   5.52
+  ],
+  [
+   "Forest",
+   5.6,
+   5.92
+  ],
+  [
+   "Service,",
+   6.0,
+   6.64
+  ],
+  [
+   "the",
+   6.68,
+   6.72
+  ],
+  [
+   "military,",
+   6.8,
+   7.68
+  ],
+  [
+   "the",
+   7.72,
+   7.76
+  ],
+  [
+   "Park",
+   7.84,
+   8.08
+  ],
+  [
+   "Service,",
+   8.16,
+   8.8
+  ],
+  [
+   "and",
+   8.88,
+   9.04
+  ],
+  [
+   "the",
+   9.12,
+   9.2
+  ],
+  [
+   "Fish",
+   9.28,
+   9.44
+  ],
+  [
+   "and",
+   9.52,
+   9.6
+  ],
+  [
+   "Wildlife",
+   9.68,
+   10.08
+  ],
+  [
+   "Service.",
+   10.16,
+   10.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 10.72,
+ "request_id": "cSvZcqgjxV4n2IZ4lcdf",
+ "made": 1796990388
+}

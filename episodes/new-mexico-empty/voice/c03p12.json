@@ -1,0 +1,123 @@
+{
+ "text": "The Spanish had taken this valley from the people who farmed it first. In 1848, the land would be taken again.",
+ "text_hash": "854447d8ac3d2966",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "Spanish",
+   0.24,
+   0.64
+  ],
+  [
+   "had",
+   0.72,
+   0.88
+  ],
+  [
+   "taken",
+   1.04,
+   1.2
+  ],
+  [
+   "this",
+   1.28,
+   1.36
+  ],
+  [
+   "valley",
+   1.44,
+   1.76
+  ],
+  [
+   "from",
+   1.84,
+   1.92
+  ],
+  [
+   "the",
+   1.96,
+   2.0
+  ],
+  [
+   "people",
+   2.08,
+   2.4
+  ],
+  [
+   "who",
+   2.52,
+   2.64
+  ],
+  [
+   "farmed",
+   2.72,
+   2.88
+  ],
+  [
+   "it",
+   2.96,
+   3.04
+  ],
+  [
+   "first.",
+   3.12,
+   4.0
+  ],
+  [
+   "In",
+   4.08,
+   4.16
+  ],
+  [
+   "1848,",
+   4.24,
+   5.44
+  ],
+  [
+   "the",
+   5.48,
+   5.52
+  ],
+  [
+   "land",
+   5.6,
+   5.84
+  ],
+  [
+   "would",
+   5.92,
+   6.0
+  ],
+  [
+   "be",
+   6.08,
+   6.16
+  ],
+  [
+   "taken",
+   6.24,
+   6.56
+  ],
+  [
+   "again.",
+   6.64,
+   7.36
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 7.36,
+ "request_id": "LZ29D9cwaefkJvRu47FP",
+ "made": 1796990271
+}

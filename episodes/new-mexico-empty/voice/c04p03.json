@@ -1,0 +1,168 @@
+{
+ "text": "Washington did not simply accept the old papers. In 1854, it sent a Surveyor General to study the claims. He looked at about a hundred and eighty, and confirmed forty-six.",
+ "text_hash": "885170e3e3fd2a16",
+ "words": [
+  [
+   "Washington",
+   0.0,
+   0.64
+  ],
+  [
+   "did",
+   0.72,
+   0.8
+  ],
+  [
+   "not",
+   0.88,
+   1.12
+  ],
+  [
+   "simply",
+   1.2,
+   1.52
+  ],
+  [
+   "accept",
+   1.8,
+   2.08
+  ],
+  [
+   "the",
+   2.16,
+   2.24
+  ],
+  [
+   "old",
+   2.36,
+   2.48
+  ],
+  [
+   "papers.",
+   2.72,
+   3.44
+  ],
+  [
+   "In",
+   3.52,
+   3.6
+  ],
+  [
+   "1854,",
+   3.72,
+   4.853
+  ],
+  [
+   "it",
+   4.907,
+   4.96
+  ],
+  [
+   "sent",
+   5.08,
+   5.2
+  ],
+  [
+   "a",
+   5.28,
+   5.36
+  ],
+  [
+   "Surveyor",
+   5.56,
+   5.84
+  ],
+  [
+   "General",
+   6.0,
+   6.32
+  ],
+  [
+   "to",
+   6.4,
+   6.56
+  ],
+  [
+   "study",
+   6.72,
+   6.88
+  ],
+  [
+   "the",
+   6.92,
+   6.96
+  ],
+  [
+   "claims.",
+   7.04,
+   7.84
+  ],
+  [
+   "He",
+   7.92,
+   8.0
+  ],
+  [
+   "looked",
+   8.08,
+   8.24
+  ],
+  [
+   "at",
+   8.28,
+   8.32
+  ],
+  [
+   "about",
+   8.4,
+   8.56
+  ],
+  [
+   "a",
+   8.64,
+   8.72
+  ],
+  [
+   "hundred",
+   8.8,
+   9.04
+  ],
+  [
+   "and",
+   9.16,
+   9.28
+  ],
+  [
+   "eighty,",
+   9.36,
+   9.72
+  ],
+  [
+   "and",
+   9.76,
+   9.84
+  ],
+  [
+   "confirmed",
+   10.16,
+   10.48
+  ],
+  [
+   "forty-six.",
+   10.56,
+   11.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 11.68,
+ "request_id": "VkwGXkV1IXpjSP8zSr3x",
+ "made": 1796990285
+}

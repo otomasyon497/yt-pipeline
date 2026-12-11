@@ -1,0 +1,128 @@
+{
+ "text": "By 1848, about sixty thousand Spanish-speaking people lived in New Mexico. After two and a half centuries, that was the whole colony.",
+ "text_hash": "c7a0cfa866239bdd",
+ "words": [
+  [
+   "By",
+   0.0,
+   0.24
+  ],
+  [
+   "1848,",
+   0.32,
+   1.52
+  ],
+  [
+   "about",
+   1.72,
+   1.92
+  ],
+  [
+   "sixty",
+   2.04,
+   2.24
+  ],
+  [
+   "thousand",
+   2.48,
+   2.88
+  ],
+  [
+   "Spanish-speaking",
+   2.96,
+   3.68
+  ],
+  [
+   "people",
+   3.76,
+   4.08
+  ],
+  [
+   "lived",
+   4.24,
+   4.4
+  ],
+  [
+   "in",
+   4.48,
+   4.52
+  ],
+  [
+   "New",
+   4.56,
+   4.64
+  ],
+  [
+   "Mexico.",
+   4.72,
+   5.44
+  ],
+  [
+   "After",
+   5.68,
+   6.0
+  ],
+  [
+   "two",
+   6.08,
+   6.16
+  ],
+  [
+   "and",
+   6.24,
+   6.32
+  ],
+  [
+   "a",
+   6.36,
+   6.4
+  ],
+  [
+   "half",
+   6.48,
+   6.56
+  ],
+  [
+   "centuries,",
+   6.72,
+   7.6
+  ],
+  [
+   "that",
+   7.68,
+   7.92
+  ],
+  [
+   "was",
+   8.0,
+   8.08
+  ],
+  [
+   "the",
+   8.16,
+   8.32
+  ],
+  [
+   "whole",
+   8.44,
+   8.56
+  ],
+  [
+   "colony.",
+   8.64,
+   9.36
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 9.36,
+ "request_id": "KbGe6I6u14rsVhyhnriq",
+ "made": 1796990268
+}

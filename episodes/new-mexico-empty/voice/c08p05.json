@@ -1,0 +1,173 @@
+{
+ "text": "The people who stayed are still here, in the pueblos, the old Spanish villages, and the towns along the river. Some families have held on for more than four hundred years.",
+ "text_hash": "b5e102dfe8f2d10b",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "people",
+   0.28,
+   0.4
+  ],
+  [
+   "who",
+   0.48,
+   0.64
+  ],
+  [
+   "stayed",
+   0.72,
+   1.12
+  ],
+  [
+   "are",
+   1.24,
+   1.36
+  ],
+  [
+   "still",
+   1.52,
+   1.68
+  ],
+  [
+   "here,",
+   1.76,
+   2.32
+  ],
+  [
+   "in",
+   2.36,
+   2.4
+  ],
+  [
+   "the",
+   2.48,
+   2.56
+  ],
+  [
+   "pueblos,",
+   2.64,
+   3.36
+  ],
+  [
+   "the",
+   3.4,
+   3.44
+  ],
+  [
+   "old",
+   3.52,
+   3.6
+  ],
+  [
+   "Spanish",
+   3.68,
+   4.08
+  ],
+  [
+   "villages,",
+   4.12,
+   4.88
+  ],
+  [
+   "and",
+   5.0,
+   5.12
+  ],
+  [
+   "the",
+   5.16,
+   5.2
+  ],
+  [
+   "towns",
+   5.28,
+   5.56
+  ],
+  [
+   "along",
+   5.6,
+   5.84
+  ],
+  [
+   "the",
+   5.867,
+   5.893
+  ],
+  [
+   "river.",
+   5.92,
+   6.72
+  ],
+  [
+   "Some",
+   6.8,
+   6.96
+  ],
+  [
+   "families",
+   7.04,
+   7.44
+  ],
+  [
+   "have",
+   7.52,
+   7.6
+  ],
+  [
+   "held",
+   7.72,
+   7.84
+  ],
+  [
+   "on",
+   7.96,
+   8.08
+  ],
+  [
+   "for",
+   8.16,
+   8.24
+  ],
+  [
+   "more",
+   8.32,
+   8.4
+  ],
+  [
+   "than",
+   8.56,
+   8.72
+  ],
+  [
+   "four",
+   8.8,
+   9.04
+  ],
+  [
+   "hundred",
+   9.2,
+   9.6
+  ],
+  [
+   "years.",
+   9.68,
+   10.64
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 10.64,
+ "request_id": "hgVisVegW1666tz2tiIN",
+ "made": 1796990542
+}

@@ -1,0 +1,108 @@
+{
+ "text": "In 1610, the colony founded Santa Fe. It is still the oldest state capital in the United States.",
+ "text_hash": "f52ae2c7895f9a1c",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "1610,",
+   0.24,
+   1.28
+  ],
+  [
+   "the",
+   1.36,
+   1.44
+  ],
+  [
+   "colony",
+   1.52,
+   1.92
+  ],
+  [
+   "founded",
+   2.027,
+   2.24
+  ],
+  [
+   "Santa",
+   2.4,
+   2.64
+  ],
+  [
+   "Fe.",
+   2.8,
+   3.44
+  ],
+  [
+   "It",
+   3.48,
+   3.52
+  ],
+  [
+   "is",
+   3.6,
+   3.76
+  ],
+  [
+   "still",
+   3.92,
+   4.08
+  ],
+  [
+   "the",
+   4.2,
+   4.32
+  ],
+  [
+   "oldest",
+   4.4,
+   4.72
+  ],
+  [
+   "state",
+   4.84,
+   4.96
+  ],
+  [
+   "capital",
+   5.04,
+   5.44
+  ],
+  [
+   "in",
+   5.52,
+   5.6
+  ],
+  [
+   "the",
+   5.64,
+   5.68
+  ],
+  [
+   "United",
+   5.88,
+   6.08
+  ],
+  [
+   "States.",
+   6.16,
+   6.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 6.72,
+ "request_id": "NB5YR80kgh0I7fhRGF1Q",
+ "made": 1796990231
+}

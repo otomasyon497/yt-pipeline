@@ -1,0 +1,118 @@
+{
+ "text": "If a court had taken your village's pasture, would you have fought it in court, or left for the city?",
+ "text_hash": "d0f3449a39a7dc0c",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "a",
+   0.2,
+   0.24
+  ],
+  [
+   "court",
+   0.32,
+   0.56
+  ],
+  [
+   "had",
+   0.64,
+   0.72
+  ],
+  [
+   "taken",
+   0.88,
+   1.04
+  ],
+  [
+   "your",
+   1.12,
+   1.28
+  ],
+  [
+   "village's",
+   1.36,
+   1.76
+  ],
+  [
+   "pasture,",
+   1.84,
+   2.64
+  ],
+  [
+   "would",
+   2.72,
+   2.8
+  ],
+  [
+   "you",
+   2.84,
+   2.88
+  ],
+  [
+   "have",
+   3.0,
+   3.12
+  ],
+  [
+   "fought",
+   3.16,
+   3.28
+  ],
+  [
+   "it",
+   3.36,
+   3.44
+  ],
+  [
+   "in",
+   3.52,
+   3.6
+  ],
+  [
+   "court,",
+   3.68,
+   4.24
+  ],
+  [
+   "or",
+   4.32,
+   4.4
+  ],
+  [
+   "left",
+   4.56,
+   4.72
+  ],
+  [
+   "for",
+   4.8,
+   4.88
+  ],
+  [
+   "the",
+   4.96,
+   5.04
+  ],
+  [
+   "city?",
+   5.12,
+   5.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 5.6,
+ "request_id": "kZr8pSEoD6SHjqMiBXSz",
+ "made": 1796990340
+}

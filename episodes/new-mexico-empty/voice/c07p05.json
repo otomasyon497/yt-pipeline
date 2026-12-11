@@ -1,0 +1,148 @@
+{
+ "text": "Remember Elephant Butte, once the largest irrigation reservoir in the world? In August 2025, it was less than four percent full, close to a record low.",
+ "text_hash": "9bdba090cdcb7fae",
+ "words": [
+  [
+   "Remember",
+   0.0,
+   0.48
+  ],
+  [
+   "Elephant",
+   0.56,
+   0.88
+  ],
+  [
+   "Butte,",
+   1.04,
+   1.6
+  ],
+  [
+   "once",
+   1.72,
+   1.84
+  ],
+  [
+   "the",
+   1.88,
+   1.92
+  ],
+  [
+   "largest",
+   2.08,
+   2.48
+  ],
+  [
+   "irrigation",
+   2.56,
+   3.04
+  ],
+  [
+   "reservoir",
+   3.12,
+   3.6
+  ],
+  [
+   "in",
+   3.64,
+   3.68
+  ],
+  [
+   "the",
+   3.76,
+   3.84
+  ],
+  [
+   "world?",
+   3.92,
+   4.32
+  ],
+  [
+   "In",
+   4.72,
+   4.88
+  ],
+  [
+   "August",
+   4.96,
+   5.28
+  ],
+  [
+   "2025,",
+   5.36,
+   6.48
+  ],
+  [
+   "it",
+   6.52,
+   6.56
+  ],
+  [
+   "was",
+   6.64,
+   6.72
+  ],
+  [
+   "less",
+   6.8,
+   6.96
+  ],
+  [
+   "than",
+   7.04,
+   7.12
+  ],
+  [
+   "four",
+   7.36,
+   7.52
+  ],
+  [
+   "percent",
+   7.6,
+   8.0
+  ],
+  [
+   "full,",
+   8.08,
+   8.64
+  ],
+  [
+   "close",
+   8.72,
+   8.96
+  ],
+  [
+   "to",
+   9.0,
+   9.04
+  ],
+  [
+   "a",
+   9.12,
+   9.2
+  ],
+  [
+   "record",
+   9.36,
+   9.68
+  ],
+  [
+   "low.",
+   9.76,
+   10.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 10.24,
+ "request_id": "LkKSlnYGjPsYvVsA9x7G",
+ "made": 1796990472
+}

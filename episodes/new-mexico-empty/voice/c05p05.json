@@ -1,0 +1,163 @@
+{
+ "text": "Arizona's protest to Congress had said why. It did not want to be ruled by \"people of a different race, many of whom do not speak the English language.\"",
+ "text_hash": "af6927616f72970e",
+ "words": [
+  [
+   "Arizona's",
+   0.0,
+   0.64
+  ],
+  [
+   "protest",
+   0.72,
+   1.12
+  ],
+  [
+   "to",
+   1.2,
+   1.28
+  ],
+  [
+   "Congress",
+   1.36,
+   1.84
+  ],
+  [
+   "had",
+   1.96,
+   2.08
+  ],
+  [
+   "said",
+   2.2,
+   2.32
+  ],
+  [
+   "why.",
+   2.4,
+   3.2
+  ],
+  [
+   "It",
+   3.28,
+   3.36
+  ],
+  [
+   "did",
+   3.44,
+   3.52
+  ],
+  [
+   "not",
+   3.6,
+   3.76
+  ],
+  [
+   "want",
+   3.84,
+   3.92
+  ],
+  [
+   "to",
+   4.0,
+   4.08
+  ],
+  [
+   "be",
+   4.12,
+   4.16
+  ],
+  [
+   "ruled",
+   4.32,
+   4.56
+  ],
+  [
+   "by",
+   4.64,
+   4.96
+  ],
+  [
+   "\"people",
+   5.0,
+   5.36
+  ],
+  [
+   "of",
+   5.44,
+   5.52
+  ],
+  [
+   "a",
+   5.573,
+   5.627
+  ],
+  [
+   "different",
+   5.68,
+   6.0
+  ],
+  [
+   "race,",
+   6.08,
+   6.72
+  ],
+  [
+   "many",
+   6.8,
+   6.96
+  ],
+  [
+   "of",
+   7.04,
+   7.12
+  ],
+  [
+   "whom",
+   7.16,
+   7.36
+  ],
+  [
+   "do",
+   7.44,
+   7.6
+  ],
+  [
+   "not",
+   7.72,
+   7.84
+  ],
+  [
+   "speak",
+   7.92,
+   8.16
+  ],
+  [
+   "the",
+   8.24,
+   8.32
+  ],
+  [
+   "English",
+   8.48,
+   8.64
+  ],
+  [
+   "language.\"",
+   8.72,
+   9.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 9.6,
+ "request_id": "mrWUwlN2r8H76cWbqKDN",
+ "made": 1796990365
+}

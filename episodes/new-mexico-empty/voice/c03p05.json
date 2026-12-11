@@ -1,0 +1,148 @@
+{
+ "text": "So the colony stayed small, and it stayed close to the river. The Pueblo peoples already farmed that valley, and the colony squeezed in beside them.",
+ "text_hash": "b62363b3e18e1fd5",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.18
+  ],
+  [
+   "the",
+   0.24,
+   0.453
+  ],
+  [
+   "colony",
+   0.48,
+   0.88
+  ],
+  [
+   "stayed",
+   0.96,
+   1.24
+  ],
+  [
+   "small,",
+   1.28,
+   1.76
+  ],
+  [
+   "and",
+   2.0,
+   2.24
+  ],
+  [
+   "it",
+   2.32,
+   2.4
+  ],
+  [
+   "stayed",
+   2.44,
+   2.64
+  ],
+  [
+   "close",
+   2.72,
+   2.96
+  ],
+  [
+   "to",
+   3.0,
+   3.04
+  ],
+  [
+   "the",
+   3.12,
+   3.16
+  ],
+  [
+   "river.",
+   3.2,
+   3.76
+  ],
+  [
+   "The",
+   4.0,
+   4.08
+  ],
+  [
+   "Pueblo",
+   4.16,
+   4.48
+  ],
+  [
+   "peoples",
+   4.56,
+   4.96
+  ],
+  [
+   "already",
+   5.04,
+   5.44
+  ],
+  [
+   "farmed",
+   5.52,
+   5.84
+  ],
+  [
+   "that",
+   5.92,
+   6.0
+  ],
+  [
+   "valley,",
+   6.08,
+   6.56
+  ],
+  [
+   "and",
+   6.64,
+   6.72
+  ],
+  [
+   "the",
+   6.8,
+   6.88
+  ],
+  [
+   "colony",
+   6.96,
+   7.28
+  ],
+  [
+   "squeezed",
+   7.36,
+   7.84
+  ],
+  [
+   "in",
+   7.92,
+   8.0
+  ],
+  [
+   "beside",
+   8.12,
+   8.4
+  ],
+  [
+   "them.",
+   8.48,
+   8.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 8.8,
+ "request_id": "V95SxHXMmxHu593l0Whm",
+ "made": 1796990239
+}

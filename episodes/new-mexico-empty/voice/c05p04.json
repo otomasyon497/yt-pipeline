@@ -1,0 +1,168 @@
+{
+ "text": "In 1906, Washington offered a deal: New Mexico and Arizona would join as one big state. New Mexicans voted yes. Arizona voted no, by about sixteen thousand to three thousand.",
+ "text_hash": "a0ecd9e7aca4fe7b",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "1906,",
+   0.24,
+   1.36
+  ],
+  [
+   "Washington",
+   1.44,
+   1.92
+  ],
+  [
+   "offered",
+   2.0,
+   2.32
+  ],
+  [
+   "a",
+   2.36,
+   2.4
+  ],
+  [
+   "deal:",
+   2.56,
+   3.28
+  ],
+  [
+   "New",
+   3.36,
+   3.44
+  ],
+  [
+   "Mexico",
+   3.52,
+   4.0
+  ],
+  [
+   "and",
+   4.08,
+   4.16
+  ],
+  [
+   "Arizona",
+   4.24,
+   4.8
+  ],
+  [
+   "would",
+   4.88,
+   5.04
+  ],
+  [
+   "join",
+   5.12,
+   5.36
+  ],
+  [
+   "as",
+   5.44,
+   5.68
+  ],
+  [
+   "one",
+   5.76,
+   5.92
+  ],
+  [
+   "big",
+   6.16,
+   6.32
+  ],
+  [
+   "state.",
+   6.4,
+   7.28
+  ],
+  [
+   "New",
+   7.36,
+   7.44
+  ],
+  [
+   "Mexicans",
+   7.52,
+   8.08
+  ],
+  [
+   "voted",
+   8.16,
+   8.4
+  ],
+  [
+   "yes.",
+   8.48,
+   9.28
+  ],
+  [
+   "Arizona",
+   9.6,
+   9.92
+  ],
+  [
+   "voted",
+   10.08,
+   10.32
+  ],
+  [
+   "no,",
+   10.48,
+   10.96
+  ],
+  [
+   "by",
+   11.0,
+   11.04
+  ],
+  [
+   "about",
+   11.24,
+   11.44
+  ],
+  [
+   "sixteen",
+   11.56,
+   11.84
+  ],
+  [
+   "thousand",
+   12.0,
+   12.4
+  ],
+  [
+   "to",
+   12.48,
+   12.56
+  ],
+  [
+   "three",
+   12.64,
+   12.72
+  ],
+  [
+   "thousand.",
+   12.88,
+   13.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 13.76,
+ "request_id": "m2LkADlTtXJ6pBjjW6xv",
+ "made": 1796990362
+}

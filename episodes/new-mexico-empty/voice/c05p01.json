@@ -1,0 +1,153 @@
+{
+ "text": "All of this happened in a territory, not a state. New Mexico had no senators and no vote for president, and its governor was appointed in Washington.",
+ "text_hash": "92c64168f3c47a58",
+ "words": [
+  [
+   "All",
+   0.0,
+   0.24
+  ],
+  [
+   "of",
+   0.28,
+   0.32
+  ],
+  [
+   "this",
+   0.4,
+   0.56
+  ],
+  [
+   "happened",
+   0.64,
+   0.96
+  ],
+  [
+   "in",
+   1.04,
+   1.12
+  ],
+  [
+   "a",
+   1.2,
+   1.28
+  ],
+  [
+   "territory,",
+   1.48,
+   2.16
+  ],
+  [
+   "not",
+   2.24,
+   2.4
+  ],
+  [
+   "a",
+   2.44,
+   2.48
+  ],
+  [
+   "state.",
+   2.56,
+   3.36
+  ],
+  [
+   "New",
+   3.44,
+   3.52
+  ],
+  [
+   "Mexico",
+   3.6,
+   4.0
+  ],
+  [
+   "had",
+   4.08,
+   4.32
+  ],
+  [
+   "no",
+   4.4,
+   4.48
+  ],
+  [
+   "senators",
+   4.64,
+   5.2
+  ],
+  [
+   "and",
+   5.32,
+   5.44
+  ],
+  [
+   "no",
+   5.52,
+   5.6
+  ],
+  [
+   "vote",
+   5.76,
+   6.0
+  ],
+  [
+   "for",
+   6.04,
+   6.08
+  ],
+  [
+   "president,",
+   6.16,
+   6.88
+  ],
+  [
+   "and",
+   6.92,
+   6.96
+  ],
+  [
+   "its",
+   7.04,
+   7.2
+  ],
+  [
+   "governor",
+   7.24,
+   7.68
+  ],
+  [
+   "was",
+   7.72,
+   7.76
+  ],
+  [
+   "appointed",
+   7.84,
+   8.24
+  ],
+  [
+   "in",
+   8.32,
+   8.48
+  ],
+  [
+   "Washington.",
+   8.76,
+   9.52
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 9.52,
+ "request_id": "p1yWoP2OuxWBd0scfsuM",
+ "made": 1796990345
+}

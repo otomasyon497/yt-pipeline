@@ -1,0 +1,163 @@
+{
+ "text": "So picture it: a green valley with a river and a crowd, or open land with no water and all the space you want. Which would you have taken?",
+ "text_hash": "984dc636ca189ab4",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "picture",
+   0.32,
+   0.64
+  ],
+  [
+   "it:",
+   0.72,
+   1.12
+  ],
+  [
+   "a",
+   1.16,
+   1.2
+  ],
+  [
+   "green",
+   1.36,
+   1.68
+  ],
+  [
+   "valley",
+   1.76,
+   2.08
+  ],
+  [
+   "with",
+   2.16,
+   2.24
+  ],
+  [
+   "a",
+   2.32,
+   2.4
+  ],
+  [
+   "river",
+   2.48,
+   2.88
+  ],
+  [
+   "and",
+   2.92,
+   2.96
+  ],
+  [
+   "a",
+   3.04,
+   3.08
+  ],
+  [
+   "crowd,",
+   3.12,
+   3.92
+  ],
+  [
+   "or",
+   4.0,
+   4.24
+  ],
+  [
+   "open",
+   4.48,
+   4.8
+  ],
+  [
+   "land",
+   4.88,
+   5.2
+  ],
+  [
+   "with",
+   5.28,
+   5.36
+  ],
+  [
+   "no",
+   5.52,
+   5.68
+  ],
+  [
+   "water",
+   5.76,
+   6.16
+  ],
+  [
+   "and",
+   6.28,
+   6.4
+  ],
+  [
+   "all",
+   6.48,
+   6.64
+  ],
+  [
+   "the",
+   6.72,
+   6.8
+  ],
+  [
+   "space",
+   6.96,
+   7.12
+  ],
+  [
+   "you",
+   7.2,
+   7.28
+  ],
+  [
+   "want.",
+   7.36,
+   7.84
+  ],
+  [
+   "Which",
+   8.08,
+   8.24
+  ],
+  [
+   "would",
+   8.32,
+   8.4
+  ],
+  [
+   "you",
+   8.44,
+   8.48
+  ],
+  [
+   "have",
+   8.56,
+   8.64
+  ],
+  [
+   "taken?",
+   8.8,
+   9.2
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 9.2,
+ "request_id": "9EiIDczyn7eUh6NMWjDx",
+ "made": 1796990220
+}

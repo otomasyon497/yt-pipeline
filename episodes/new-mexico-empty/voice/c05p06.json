@@ -1,0 +1,148 @@
+{
+ "text": "And in 1910, Senator Albert Beveridge, who chaired the Senate committee on the territories, complained about \"the curious continuance of the solidarity of the Spanish-speaking people.\"",
+ "text_hash": "95728e583b44d5db",
+ "words": [
+  [
+   "And",
+   0.0,
+   0.16
+  ],
+  [
+   "in",
+   0.2,
+   0.24
+  ],
+  [
+   "1910,",
+   0.32,
+   1.36
+  ],
+  [
+   "Senator",
+   1.44,
+   1.76
+  ],
+  [
+   "Albert",
+   1.92,
+   2.24
+  ],
+  [
+   "Beveridge,",
+   2.32,
+   2.96
+  ],
+  [
+   "who",
+   3.04,
+   3.12
+  ],
+  [
+   "chaired",
+   3.2,
+   3.44
+  ],
+  [
+   "the",
+   3.48,
+   3.52
+  ],
+  [
+   "Senate",
+   3.6,
+   3.84
+  ],
+  [
+   "committee",
+   3.92,
+   4.24
+  ],
+  [
+   "on",
+   4.28,
+   4.32
+  ],
+  [
+   "the",
+   4.36,
+   4.4
+  ],
+  [
+   "territories,",
+   4.48,
+   5.36
+  ],
+  [
+   "complained",
+   5.44,
+   5.84
+  ],
+  [
+   "about",
+   5.92,
+   6.16
+  ],
+  [
+   "\"the",
+   6.4,
+   6.64
+  ],
+  [
+   "curious",
+   6.8,
+   7.12
+  ],
+  [
+   "continuance",
+   7.2,
+   7.92
+  ],
+  [
+   "of",
+   8.0,
+   8.08
+  ],
+  [
+   "the",
+   8.133,
+   8.187
+  ],
+  [
+   "solidarity",
+   8.24,
+   8.96
+  ],
+  [
+   "of",
+   9.04,
+   9.12
+  ],
+  [
+   "the",
+   9.16,
+   9.2
+  ],
+  [
+   "Spanish-speaking",
+   9.28,
+   10.08
+  ],
+  [
+   "people.\"",
+   10.16,
+   10.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 10.72,
+ "request_id": "XIHHWbHa9oHaKG0yGaRk",
+ "made": 1796990370
+}

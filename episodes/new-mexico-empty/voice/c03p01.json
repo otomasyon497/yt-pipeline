@@ -1,0 +1,153 @@
+{
+ "text": "The trail Robledo died on was El Camino Real de Tierra Adentro, the royal road of the interior. It ran sixteen hundred miles north from Mexico City.",
+ "text_hash": "c92642b694fcd3e7",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "trail",
+   0.24,
+   0.48
+  ],
+  [
+   "roh-BLAY-doh",
+   0.56,
+   1.12
+  ],
+  [
+   "died",
+   1.2,
+   1.44
+  ],
+  [
+   "on",
+   1.52,
+   1.76
+  ],
+  [
+   "was",
+   1.84,
+   2.08
+  ],
+  [
+   "El",
+   2.16,
+   2.24
+  ],
+  [
+   "Camino",
+   2.32,
+   2.72
+  ],
+  [
+   "Real",
+   2.8,
+   3.2
+  ],
+  [
+   "de",
+   3.28,
+   3.36
+  ],
+  [
+   "tee-AIR-ah",
+   3.44,
+   3.813
+  ],
+  [
+   "ah-DEN-troh,",
+   3.867,
+   4.8
+  ],
+  [
+   "the",
+   4.84,
+   4.88
+  ],
+  [
+   "royal",
+   4.96,
+   5.36
+  ],
+  [
+   "road",
+   5.44,
+   5.68
+  ],
+  [
+   "of",
+   5.76,
+   5.84
+  ],
+  [
+   "the",
+   5.88,
+   5.92
+  ],
+  [
+   "interior.",
+   6.0,
+   7.04
+  ],
+  [
+   "It",
+   7.12,
+   7.2
+  ],
+  [
+   "ran",
+   7.36,
+   7.52
+  ],
+  [
+   "sixteen",
+   7.68,
+   8.08
+  ],
+  [
+   "hundred",
+   8.16,
+   8.4
+  ],
+  [
+   "miles",
+   8.56,
+   8.96
+  ],
+  [
+   "north",
+   9.04,
+   9.28
+  ],
+  [
+   "from",
+   9.36,
+   9.44
+  ],
+  [
+   "Mexico",
+   9.52,
+   9.84
+  ],
+  [
+   "City.",
+   10.0,
+   10.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 10.72,
+ "request_id": "XOXydPK3Tj9koFGKR7lQ",
+ "made": 1796990224
+}

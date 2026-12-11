@@ -1,0 +1,133 @@
+{
+ "text": "If your family had farmed in Mora for two hundred years, would you rebuild after the fire, or take the check and go?",
+ "text_hash": "910825df5ae0ff67",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "your",
+   0.28,
+   0.4
+  ],
+  [
+   "family",
+   0.56,
+   0.72
+  ],
+  [
+   "had",
+   0.8,
+   0.96
+  ],
+  [
+   "farmed",
+   1.04,
+   1.28
+  ],
+  [
+   "in",
+   1.36,
+   1.44
+  ],
+  [
+   "Mora",
+   1.48,
+   1.76
+  ],
+  [
+   "for",
+   1.84,
+   2.0
+  ],
+  [
+   "two",
+   2.08,
+   2.24
+  ],
+  [
+   "hundred",
+   2.32,
+   2.64
+  ],
+  [
+   "years,",
+   2.72,
+   3.36
+  ],
+  [
+   "would",
+   3.44,
+   3.52
+  ],
+  [
+   "you",
+   3.6,
+   3.68
+  ],
+  [
+   "rebuild",
+   3.76,
+   4.24
+  ],
+  [
+   "after",
+   4.36,
+   4.48
+  ],
+  [
+   "the",
+   4.56,
+   4.64
+  ],
+  [
+   "fire,",
+   4.8,
+   5.2
+  ],
+  [
+   "or",
+   5.28,
+   5.52
+  ],
+  [
+   "take",
+   5.6,
+   5.76
+  ],
+  [
+   "the",
+   5.84,
+   5.92
+  ],
+  [
+   "check",
+   6.04,
+   6.16
+  ],
+  [
+   "and",
+   6.24,
+   6.32
+  ],
+  [
+   "go?",
+   6.44,
+   7.12
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 7.12,
+ "request_id": "f3B7Uc3tItVrjxR5Nxad",
+ "made": 1796990509
+}

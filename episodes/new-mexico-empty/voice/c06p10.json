@@ -1,0 +1,153 @@
+{
+ "text": "But those jobs sit in a few places. Most of the land around them stays empty, and much of it was never open to settlers at all.",
+ "text_hash": "4d394b6a3a8e6032",
+ "words": [
+  [
+   "But",
+   0.0,
+   0.16
+  ],
+  [
+   "those",
+   0.24,
+   0.48
+  ],
+  [
+   "jobs",
+   0.56,
+   0.88
+  ],
+  [
+   "sit",
+   0.96,
+   1.04
+  ],
+  [
+   "in",
+   1.12,
+   1.2
+  ],
+  [
+   "a",
+   1.28,
+   1.36
+  ],
+  [
+   "few",
+   1.44,
+   1.52
+  ],
+  [
+   "places.",
+   1.6,
+   2.4
+  ],
+  [
+   "Most",
+   2.64,
+   2.88
+  ],
+  [
+   "of",
+   2.92,
+   2.96
+  ],
+  [
+   "the",
+   3.0,
+   3.04
+  ],
+  [
+   "land",
+   3.12,
+   3.28
+  ],
+  [
+   "around",
+   3.36,
+   3.68
+  ],
+  [
+   "them",
+   3.76,
+   3.84
+  ],
+  [
+   "stays",
+   3.92,
+   4.16
+  ],
+  [
+   "empty,",
+   4.24,
+   4.8
+  ],
+  [
+   "and",
+   4.92,
+   5.04
+  ],
+  [
+   "much",
+   5.16,
+   5.28
+  ],
+  [
+   "of",
+   5.32,
+   5.36
+  ],
+  [
+   "it",
+   5.44,
+   5.52
+  ],
+  [
+   "was",
+   5.64,
+   5.76
+  ],
+  [
+   "never",
+   5.84,
+   6.08
+  ],
+  [
+   "open",
+   6.16,
+   6.32
+  ],
+  [
+   "to",
+   6.4,
+   6.48
+  ],
+  [
+   "settlers",
+   6.56,
+   6.88
+  ],
+  [
+   "at",
+   6.96,
+   7.04
+  ],
+  [
+   "all.",
+   7.12,
+   7.52
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 7.52,
+ "request_id": "FFtP8XQlQyMYxtphUCjM",
+ "made": 1796990442
+}

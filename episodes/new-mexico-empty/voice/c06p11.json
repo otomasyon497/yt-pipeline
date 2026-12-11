@@ -1,0 +1,108 @@
+{
+ "text": "Would you take a job at a lab next to a missile range, or keep the family ranch?",
+ "text_hash": "8dadc43fa876acf5",
+ "words": [
+  [
+   "Would",
+   0.0,
+   0.24
+  ],
+  [
+   "you",
+   0.28,
+   0.32
+  ],
+  [
+   "take",
+   0.4,
+   0.56
+  ],
+  [
+   "a",
+   0.613,
+   0.667
+  ],
+  [
+   "job",
+   0.72,
+   0.96
+  ],
+  [
+   "at",
+   1.0,
+   1.04
+  ],
+  [
+   "a",
+   1.12,
+   1.2
+  ],
+  [
+   "lab",
+   1.28,
+   1.6
+  ],
+  [
+   "next",
+   1.72,
+   1.84
+  ],
+  [
+   "to",
+   1.88,
+   1.92
+  ],
+  [
+   "a",
+   2.0,
+   2.08
+  ],
+  [
+   "missile",
+   2.16,
+   2.4
+  ],
+  [
+   "range,",
+   2.48,
+   3.12
+  ],
+  [
+   "or",
+   3.24,
+   3.36
+  ],
+  [
+   "keep",
+   3.52,
+   3.68
+  ],
+  [
+   "the",
+   3.72,
+   3.76
+  ],
+  [
+   "family",
+   3.84,
+   4.16
+  ],
+  [
+   "ranch?",
+   4.24,
+   4.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 4.8,
+ "request_id": "PosECI5WWkH082mIUmp2",
+ "made": 1796990445
+}

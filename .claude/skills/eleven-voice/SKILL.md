@@ -31,6 +31,8 @@ Credits are money: every step below exists so the full read happens **once**.
 4. **No paid sample** (user, 2026-12-06): the length is projected from the channel pace in `docs/voice-pace.json`
    (real pace of the last full read as played after shaping; Texas: 167 words/min, projection 17:20 vs real 17:19).
    If the projection is outside 16:12-19:48, fix the TEXT before any credit is spent. `sample` = new voice/model only.
+   No hook-first voicing either (user, 2026-12-11): do not voice the intro alone for a listen check; after the text
+   OK, run step 5 for the whole episode at once.
 5. **Full read, one paragraph per call** (user, 2026-12-06: NOT whole chapters in one call):
    `python tools/eleven_voice.py full <slug> --yes` in the background (venv python). Each call is stitched to the
    previous paragraphs' requests (previous_request_ids, <2 h, eleven_v4) and gets the next text, so it runs on

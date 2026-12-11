@@ -1,0 +1,98 @@
+{
+ "text": "Look at New Mexico by who owns it, and the empty map starts to make sense.",
+ "text_hash": "9258b67c84d0a210",
+ "words": [
+  [
+   "Look",
+   0.0,
+   0.24
+  ],
+  [
+   "at",
+   0.28,
+   0.32
+  ],
+  [
+   "New",
+   0.4,
+   0.48
+  ],
+  [
+   "Mexico",
+   0.56,
+   1.04
+  ],
+  [
+   "by",
+   1.12,
+   1.2
+  ],
+  [
+   "who",
+   1.28,
+   1.44
+  ],
+  [
+   "owns",
+   1.52,
+   1.76
+  ],
+  [
+   "it,",
+   1.84,
+   2.24
+  ],
+  [
+   "and",
+   2.36,
+   2.48
+  ],
+  [
+   "the",
+   2.52,
+   2.56
+  ],
+  [
+   "empty",
+   2.64,
+   2.88
+  ],
+  [
+   "map",
+   2.96,
+   3.2
+  ],
+  [
+   "starts",
+   3.28,
+   3.6
+  ],
+  [
+   "to",
+   3.64,
+   3.68
+  ],
+  [
+   "make",
+   3.76,
+   3.84
+  ],
+  [
+   "sense.",
+   3.92,
+   4.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 4.48,
+ "request_id": "1NanyvYY5QBUgNtXYnee",
+ "made": 1796990384
+}

@@ -1,0 +1,163 @@
+{
+ "text": "In 1598, Juan de Oñate led the first colonists up it: soldiers, families, friars, servants and thousands of animals. Eighty-three carts set out. Sixty-one arrived, about six months later.",
+ "text_hash": "f1d7b76f0123ca31",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "1598,",
+   0.24,
+   1.52
+  ],
+  [
+   "Juan",
+   1.6,
+   1.76
+  ],
+  [
+   "de",
+   1.84,
+   1.92
+  ],
+  [
+   "oh-NYAH-tay",
+   2.0,
+   2.56
+  ],
+  [
+   "led",
+   2.64,
+   2.8
+  ],
+  [
+   "the",
+   2.92,
+   3.04
+  ],
+  [
+   "first",
+   3.16,
+   3.28
+  ],
+  [
+   "colonists",
+   3.36,
+   3.92
+  ],
+  [
+   "up",
+   4.0,
+   4.08
+  ],
+  [
+   "it:",
+   4.16,
+   4.64
+  ],
+  [
+   "soldiers,",
+   4.72,
+   5.44
+  ],
+  [
+   "families,",
+   5.52,
+   6.24
+  ],
+  [
+   "friars,",
+   6.28,
+   7.04
+  ],
+  [
+   "servants",
+   7.16,
+   7.52
+  ],
+  [
+   "and",
+   7.6,
+   7.84
+  ],
+  [
+   "thousands",
+   7.92,
+   8.4
+  ],
+  [
+   "of",
+   8.44,
+   8.48
+  ],
+  [
+   "animals.",
+   8.56,
+   9.52
+  ],
+  [
+   "Eighty-three",
+   9.6,
+   10.08
+  ],
+  [
+   "carts",
+   10.12,
+   10.4
+  ],
+  [
+   "set",
+   10.48,
+   10.64
+  ],
+  [
+   "out.",
+   10.72,
+   11.36
+  ],
+  [
+   "Sixty-one",
+   11.48,
+   12.0
+  ],
+  [
+   "arrived,",
+   12.08,
+   12.72
+  ],
+  [
+   "about",
+   12.88,
+   13.04
+  ],
+  [
+   "six",
+   13.12,
+   13.28
+  ],
+  [
+   "months",
+   13.36,
+   13.52
+  ],
+  [
+   "later.",
+   13.6,
+   14.32
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.0
+ },
+ "seconds": 14.32,
+ "request_id": "jNT1PQ2ErGtL321HI8A4",
+ "made": 1796990228
+}

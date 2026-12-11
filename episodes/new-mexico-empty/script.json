@@ -1134,7 +1134,7 @@
            "lat": 33.2,
            "span": 0.4
           },
-          "date": "1995-06-01/1995-10-31",
+          "date": "1987-09-10",
           "places": [
            {
             "name": "Elephant Butte Dam",
@@ -1153,12 +1153,12 @@
            "lat": 33.2,
            "span": 0.248
           },
-          "date": "1995-06-01/1995-10-31"
+          "date": "1987-09-10"
          }
         ],
         "cut": true
        },
-       "on_screen_text": "Elephant Butte Lake, 1995 (Landsat)"
+       "on_screen_text": "Elephant Butte Lake, September 1987 (Landsat)"
       },
       {
        "type": "stat",
@@ -3929,9 +3929,8 @@
            }
           ],
           "compare": {
-           "before": "1995-06-01/1995-10-31",
+           "before": "2019-06-01/2019-07-15",
            "after": "2025-08-01/2025-09-30",
-           "source": "landsat",
            "seconds": 2.2
           }
          }

@@ -383,8 +383,8 @@ P("P10",
   m("South of Socorro, the", v(JORNV, places=[SOCORRO, JORNADA_L, LAS_CRUCES], routes=JORNADA_ROUTE)),
   sat("The Spanish called it", -106.85, 33.3, 0.5, "The Jornada del Muerto today"))
 P("P11",
-  m(0, v(near(-107.17, 33.2, 0.4), date="1995-06-01/1995-10-31", places=[EB_DAM]),
-    text="Elephant Butte Lake, 1995 (Landsat)"),
+  m(0, v(near(-107.17, 33.2, 0.4), date="1987-09-10", places=[EB_DAM]),
+    text="Elephant Butte Lake, September 1987 (Landsat)"),
   stat("it was the largest", "2.2 MILLION ACRE-FEET", "Elephant Butte's capacity: once the world's largest irrigation reservoir", "National Park Service"),
   photo("Keep that lake in", PH_TORC, "The Rio Grande below the dam, Truth or Consequences"), year=1916)
 P("P12",
@@ -593,7 +593,7 @@ P("P63",
   stat("Farther south, another forty-four", "+44 MILES", "of riverbed dried farther south, July 2022", "NASA Earth Observatory"), year=2022)
 P("P64",
   m(0, v(near(-107.17, 33.2, 0.4), places=[EB_DAM],
-         compare={"before": "1995-06-01/1995-10-31", "after": "2025-08-01/2025-09-30", "source": "landsat", "seconds": 2.2}),
+         compare={"before": "2019-06-01/2019-07-15", "after": "2025-08-01/2025-09-30", "seconds": 2.2}),
     text="Elephant Butte Lake"),
   stat("it was less than", "< 4 % FULL", "Elephant Butte, August 2025", "Inside Climate News"))
 P("P65",

@@ -398,7 +398,7 @@ P("P10",
   m("South of Socorro, the", v(JORNV, places=[SOCORRO, JORNADA_L, LAS_CRUCES], routes=JORNADA_ROUTE)),
   sat("The Spanish called it", -106.85, 33.3, 0.5, "The Jornada del Muerto today"))
 P("P11",
-  m(0, v(near(-107.17, 33.2, 0.4), date="1987-09-10", places=[EB_DAM]),
+  m(0, v(near(-107.375, 33.25, 0.6), date="1987-09-10", places=[EB_DAM]),  # 0.6: Landsat 30 m ~ 1 screen px; centre west so the 1.5x raster stays in scene 034037
     text="Elephant Butte Lake, September 1987 (Landsat)"),
   stat("it was the largest", "2.2 MILLION ACRE-FEET", "Elephant Butte's capacity: once the world's largest irrigation reservoir", "National Park Service"),
   photo("Keep that lake in", PH_TORC, "The Rio Grande below the dam, Truth or Consequences"), year=1916)
@@ -696,6 +696,9 @@ def word_at(text, at):
 
 
 BEAT_WORDS = 14
+# no push-in where the imagery has no finer detail (render 5 sharpness check: Landsat 1987 at 0.25-0.40 deg 0.46-0.47,
+# the flat Jornada at 0.31 deg 0.53)
+NO_PUSH = {"Elephant Butte Lake, September 1987 (Landsat)", "The Jornada del Muerto today"}
 for para in flat:
     anchors = Paragraph.model_validate(para).anchor_indices()
     n = len(para["text"].split())
@@ -704,7 +707,7 @@ for para in flat:
         steps = (sh.get("map") or {}).get("steps", [])
         if sh["type"] != "map" or not steps or any(st.get("compare") for st in steps) or "view" not in steps[0]:
             continue
-        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows")):
+        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows")) or sh.get("on_screen_text") in NO_PUSH:
             continue
         marks = [start] + [word_at(para["text"], st["at"]) for st in steps[1:] if st.get("at") is not None] + [end]
         last = steps[-1].get("view") or steps[0]["view"]

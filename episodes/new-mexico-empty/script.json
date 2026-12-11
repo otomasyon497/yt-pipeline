@@ -4220,15 +4220,15 @@
            "span": 0.3
           },
           "compare": {
-           "before": "2021-06-01/2021-07-15",
-           "after": "2022-06-15/2022-07-31",
+           "before": "2021-05-25/2021-06-14",
+           "after": "2023-05-25/2023-06-30",
            "seconds": 3.0
           }
          }
         ],
         "cut": true
        },
-       "on_screen_text": "The burned slopes: 2021 and 2022"
+       "on_screen_text": "The burned slopes: before (2021) and after (2023)"
       },
       {
        "type": "document",

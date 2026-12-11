@@ -104,3 +104,8 @@ def build_library(chapters: list[tuple[float, str]], total_sec: float, out_wav: 
     if peak > 0.95:
         track *= 0.95 / peak
     sf.write(out_wav, track.T.astype(np.float32), sr, subtype="PCM_16")
+
+
+def library_ready(moods) -> bool:
+    """True when music/library/ has at least one track for every mood (script.music "auto" then uses it)."""
+    return all(any(p.suffix.lower() in LIB_EXT for p in (LIBRARY / m).glob("*")) for m in set(moods))

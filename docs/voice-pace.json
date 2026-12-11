@@ -6,10 +6,11 @@
   "similarity_boost": 0.75,
   "style": 0.0,
   "use_speaker_boost": true,
-  "speed": 1.0
+  "speed": 1.08
  },
  "words_per_sec": 2.719,
  "measured_from": "new-mexico-empty",
  "words": 2990,
- "seconds": 1099.6
+ "seconds": 1099.6,
+ "measured_speed": 1.0
 }

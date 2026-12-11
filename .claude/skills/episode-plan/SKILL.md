@@ -84,6 +84,11 @@ Then, for every candidate topic that passes, before offering it:
 - **Dated wide views:** pick clear MODIS days by looking at them first (scratch script against GIBS), e.g. the
   green/brown edge on Goyder's Line (2025-09-02) or a full Lake Eyre (2025-07-12).
 
+- **Standing production rules from 2026-12-11** (docs/script-rules.md, Captions and 'Every future long video'): no
+  burned-in captions, ElevenLabs speed 1.08, 2-5 Commons/NASA film clips, night lights for where people live, the
+  16-s outro, library music, and the pre-render map sharpness step. They are pipeline defaults: do not switch them
+  off per episode without the user.
+
 ## 3b. Fact-check
 
 Run the `fact-check` skill (tools/claim_log.py -> episodes/<slug>/factcheck.md) once the script is written;

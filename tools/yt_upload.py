@@ -382,6 +382,15 @@ def main() -> None:
     except Exception:
         pass
     thumb_ok = thumb.exists() and set_thumbnail(yt, vid, thumb)
+    srt = video.parent / "captions.en.srt"
+    if srt.exists():  # our own English captions (exact names), instead of burned-in text (user 2026-12-11)
+        try:
+            yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English",
+                                                                   "isDraft": False}},
+                                 media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
+            print("  captions: captions.en.srt uploaded (English)")
+        except Exception as e:  # the video is up; captions can be added in Studio
+            print(f"  WARNING: captions not uploaded ({e}); add captions.en.srt in Studio -> Subtitles")
     got = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     print(f"  thumbnail set: {thumb_ok}; YouTube says: privacy {got['privacyStatus']}, processing {got.get('uploadStatus')}, "
           f"publishAt {got.get('publishAt')}")

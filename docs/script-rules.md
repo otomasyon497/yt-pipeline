@@ -90,7 +90,17 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 - **File name:** the upload goes up as "<title>.mp4" (tools/yt_upload.py makes a hard link).
 - **Length:** 18 min ±10 % = 16:12-19:48 (user, 2026-12-06, from docs/rivals.md); config LONG_MIN/MAX_SEC.
 - **Pace:** one fixed weekday, weekly at first; 2 a week once production is fast (rivals post ~2 a week).
-- **Captions:** burned-in text only at the retention dips (from yt_analytics / yt-retention), not the whole video.
+- **Captions (user, 2026-12-11):** long videos have no burned-in captions (schema default); finalize writes
+  captions.en.srt and yt_upload sends it to YouTube (exact names). Shorts keep burned-in captions.
+- **Every future long video (user, 2026-12-11, from the New Mexico review):**
+  - Narration pace near the rivals (181-187 words/min): ElevenLabs speed 1.08 (docs/voice-pace.json).
+  - 2-5 moving clips (Commons / NASA film, public domain or CC BY, 1080p; CC BY-SA is refused; crop burned-in
+    logos with photo_crop) under the words they show, instead of some stills.
+  - Where the narration says where people live, a night-lights step (`layer: night`): towns as lights.
+  - A 16-s closing shot after the last word (auto: the first map view) so YouTube's end screen never covers
+    the narration; set the end screen in Studio after upload (latest video + one related).
+  - Music: real tracks by chapter mood from music/library/ when present ("auto"), else the procedural beds.
+  - Close satellite stops must be sharp: the render stops below detail 0.55 (tools/map_sharpness.py).
 
 ## Pace
 - Narration speed per episode (`voice_speed`); similar channels run 165-185 words/min, ours ran about 136 at 1.0.

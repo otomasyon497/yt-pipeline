@@ -414,7 +414,10 @@ def prepare(slug: str) -> None:
             n = sfx.build_track(events + added, total_sec, effects, voice_lufs, script.sfx_bank)
             print(f"  sound effects: {n} placed (narration {voice_lufs:.1f} LUFS)")
         track = pick_music(script.music, slug)
-        if script.music == "library":  # ACE-Step beds from music/library/<mood>/, one per chapter mood
+        moods = [c["mood"] for c in timeline["chapters"]]
+        # library: real tracks from music/library/<mood>/ (YouTube Audio Library, decrypted on the runner); "auto" takes
+        # them whenever every mood has one (user 2026-12-11: every future video), else the procedural beds
+        if script.music == "library" or (script.music == "auto" and track is None and music.library_ready(moods)):
             track = work / "music.wav"
             music.build_library([(c["startFrame"] / FPS, c["mood"]) for c in timeline["chapters"]], total_sec, track,
                                 int(hashlib.sha1(slug.encode()).hexdigest(), 16) % 1000)
@@ -470,6 +473,8 @@ def finalize(slug: str) -> None:
         media.mux(work / "video.mp4", work / "audio_mix.m4a", out / "final.mp4")
     for name in ("youtube.txt", "credits.txt"):
         shutil.copyfile(work / name, out / name)
+    tlj = json.loads((work / "timeline.json").read_text(encoding="utf-8"))
+    (out / "captions.en.srt").write_text(captions.srt_from_words(tlj["words"], tlj["fps"]), encoding="utf-8")
     for folder in ("thumbnails", "voice_samples"):
         if (work / folder).exists():
             shutil.copytree(work / folder, out / folder)

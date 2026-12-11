@@ -4,7 +4,7 @@
  "voice_speed": 1.15,
  "voice_tempo": 1.08,
  "captions": false,
- "music": "procedural",
+ "music": "auto",
  "outro": {
   "type": "map",
   "at": 0,

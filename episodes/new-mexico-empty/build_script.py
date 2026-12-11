@@ -784,7 +784,7 @@ script = {
     "voice_speed": 1.15,
     "voice_tempo": 1.08,  # user 2026-12-11: rivals narrate 181-187 words/min, we ran 158 (stored read, played faster)
     "captions": False,  # user 2026-12-11: no burned-in captions; our own caption file goes to YouTube instead
-    "music": "procedural",
+    "music": "auto",  # the music library when it is there (user 2026-12-11), else procedural
     "outro": m(0, v(NMV, layer="night")),  # 16 s after the last word for YouTube's end screen (user 2026-12-11)
     "outro_sec": 16.0,
     "map_style": "satellite",

@@ -287,7 +287,7 @@ def update_channel_pace(slug: str, voice: str, settings: dict) -> None:
     secs_total = sum(len(x) / RATE for _, _, x in shaped(slug))
     if words and secs_total:
         PACE_FILE.write_text(json.dumps({"voice_id": voice, "model_id": MODEL, "settings": settings,
-                                         "words_per_sec": round(words / secs_total, 3), "measured_from": slug,
+                                         "words_per_sec": round(words / secs_total, 3), "measured_speed": settings.get("speed", 1.0), "measured_from": slug,
                                          "words": int(words), "seconds": round(secs_total, 1)}, indent=1), encoding="utf-8")
         print(f"channel pace updated: {words / secs_total * 60:.0f} words/min ({PACE_FILE.relative_to(ROOT)})")
 
@@ -304,11 +304,14 @@ def cmd_full(a) -> None:
     if p["voice_id"] != a.voice:
         sys.exit(f"pace was measured with voice {p['voice_id']}, not {a.voice}.")
     MODEL = p.get("model_id", MODELS["v2"])
-    length = project(a.slug, p["words_per_sec"])
-    print(f"projected length {mmss(length)} at {p['words_per_sec'] * 60:.0f} words/min (no paid sample)")
+    # the pace was measured at measured_speed; a read at another ElevenLabs speed scales it (user 2026-12-11: from now on
+    # the faster delivery comes from ElevenLabs itself, speed 1.08 in docs/voice-pace.json)
+    wps = p["words_per_sec"] * p["settings"].get("speed", 1.0) / p.get("measured_speed", 1.0)
+    length = project(a.slug, wps)
+    print(f"projected length {mmss(length)} at {wps * 60:.0f} words/min (no paid sample)")
     if not (LONG_MIN_SEC <= length <= LONG_MAX_SEC) and not a.force:
         sys.exit(f"Projected length {mmss(length)} is outside {mmss(LONG_MIN_SEC)}-{mmss(LONG_MAX_SEC)}: fix the text "
-                 f"(about {abs(length - (LONG_MIN_SEC + LONG_MAX_SEC) / 2) * p['words_per_sec']:.0f} words) before spending credits.")
+                 f"(about {abs(length - (LONG_MIN_SEC + LONG_MAX_SEC) / 2) * wps:.0f} words) before spending credits.")
     settings = p["settings"]
     st = status(a.slug)
     only = set(a.only.split(",")) if a.only else None

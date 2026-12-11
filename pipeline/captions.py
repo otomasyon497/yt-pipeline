@@ -77,3 +77,32 @@ def word_timings(wav: Path, script_text: str, tts_words: list | None = None) -> 
     words = align(script_text, heard, total)
     cached.write_text(json.dumps(words), encoding="utf-8")
     return words, "whisper"
+
+
+def srt_from_words(words: list[dict], fps: int, max_chars: int = 42, max_sec: float = 4.5) -> str:
+    """Timeline words ({text, start, end} in frames) -> an English .srt for YouTube's own captions (user 2026-12-11:
+    no burned-in captions; names keep the script's spelling, e.g. Abiquiú, Oñate). Lines end at a sentence or clause
+    mark when they can, at max_chars or max_sec otherwise."""
+    def ts(sec: float) -> str:
+        ms = int(round(sec * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+    cues, cur = [], []
+    for w in words:
+        cur.append(w)
+        text = " ".join(x["text"] for x in cur)
+        span = (cur[-1]["end"] - cur[0]["start"]) / fps
+        end_mark = w["text"].endswith((".", "?", "!", ":", ";"))
+        soft_mark = w["text"].endswith(",") and len(text) > max_chars * 0.6
+        if end_mark or soft_mark or len(text) >= max_chars or span >= max_sec:
+            cues.append(cur)
+            cur = []
+    if cur:
+        cues.append(cur)
+    out = []
+    for i, c in enumerate(cues, 1):
+        a, b = c[0]["start"] / fps, c[-1]["end"] / fps
+        if i < len(cues):
+            b = min(b + 0.3, cues[i][0]["start"] / fps)  # a short linger, never over the next cue
+        out.append(f"{i}\n{ts(a)} --> {ts(b)}\n{' '.join(x['text'] for x in c)}\n")
+    return "\n".join(out)

@@ -460,8 +460,26 @@ class Script(BaseModel):
     # narration must be over by then (user, 2026-12-11). outro_sec counts from the end of the last word.
     outro: Optional["Shot"] = None
     outro_sec: float = Field(16.0, ge=5, le=25)
+    auto_outro: bool = True  # long videos without an `outro`: the first map view again, calm, as the closing shot
+
+    @model_validator(mode="after")
+    def _defaults_2026_12_11(self):
+        """Pipeline defaults the user asked for every future video (2026-12-11), not per episode."""
+        if self.captions is None:
+            self.captions = self.format == "short"
+        if self.format == "long" and self.outro is None and self.auto_outro:
+            first = next((sh for ch in self.chapters for pa in ch.paragraphs for sh in pa.shots
+                          if sh.type == "map" and sh.map is not None and sh.map.steps
+                          and getattr(sh.map.steps[0], "view", None) is not None), None)
+            if first is not None:
+                v = first.map.steps[0].view
+                vd = v.model_dump(exclude_none=True) if hasattr(v, "model_dump") else v
+                self.outro = Shot.model_validate({"type": "map", "map": {"steps": [{"view": vd}]}})
+        return self
     music: str = "auto"  # "auto" (a /music track if any, else procedural) | "procedural" | "library" (music/library/<mood>/) | file in /music | "none"
-    captions: bool = True
+    # Burned-in word captions: None -> Shorts only (user 2026-12-11: long videos carry no burned-in captions; the
+    # .srt from finalize goes to YouTube instead).
+    captions: Optional[bool] = None
     map_style: Optional[Literal["satellite", "atlas", "midnight"]] = None  # None -> config.MAP_STYLE
     map_relief: bool = False  # shaded relief (ASTER) blended over satellite maps: terrain reads in depth
     photo_upscale: bool = False  # archive photos 600-1400 px are enlarged 4x with Real-ESRGAN instead of refused

@@ -18,10 +18,10 @@ the Texas Panhandle video (end-screen pair) and the Permian video (watch next; n
 1. Series: **Why Almost Nobody Lives in New Mexico** (37)  <- my pick (same formula as Nevada, Wyoming, Eastern
    Oregon; pairs with opening A)
 2. Question: **Why Is New Mexico So Empty?** (27) (pairs with opening B)
-3. Number: **A County Bigger Than Hawaii, With 3,800 People** (45)
+3. Number: **A County With More Land Than Hawaii, and 3,800 People** (52) [fact-check: land area only; Hawaii's total area is bigger]
 4. Paradox: **America's No. 2 Oil State Is Emptying Out** (41) [check wording: NM shrank in 2025, N5]
 5. Emotional: **The Land New Mexico Was Promised, and Lost** (42) [history titles failed the demand test: weak]
-Cover (template C): claim words "BIGGER THAN / HAWAII" (or "WHO OWNS / IT?"); amber place box "NEW MEXICO";
+Cover (template C): claim words "MORE LAND / THAN HAWAII" (or "WHO OWNS / IT?"; never "bigger than Hawaii": by total area Hawaii is bigger); amber place box "NEW MEXICO";
 North America locator with the state red; photo: an empty Catron County highway or a wide desert road under
 mountains (PD/CC0, bright).
 

@@ -5,7 +5,7 @@
     python tools/yt_upload.py indus-waters             # upload video and thumbnail, then read the privacy back
     python tools/yt_upload.py ogallala-aquifer --publish-at 2026-11-10T15:00:00Z   # private, goes public at that time
 
-Reads %USERPROFILE%\\Videos\\yt-pipeline\\<slug>\\ (<slug>.mp4, youtube.txt, cover.jpg [else thumbnail_D.jpg] or cover_short.jpg).
+Reads %USERPROFILE%\\Videos\\yt-pipeline\\<slug>\\ (<slug>.mp4, or <slug>_4k.mp4 after tools/upscale_4k.py, youtube.txt, cover.jpg [else thumbnail_D.jpg] or cover_short.jpg).
 A video goes up only with an approved second-by-second audit of that exact render (tools/frame_audit.py).
 Private is fixed in the code on purpose, there is no option for anything else; --publish-at only schedules a private
 video for a time the user chose (used to replace a scheduled upload). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
@@ -329,6 +329,8 @@ def main() -> None:
 
     folder = VIDEOS / a.slug
     video = folder / f"{a.slug}.mp4"
+    if (folder / f"{a.slug}_4k.mp4").exists() and (folder / "audit" / "upscale.json").exists():
+        video = folder / f"{a.slug}_4k.mp4"  # tools/upscale_4k.py: same audited picture, better codec on YouTube
     txt = folder / "youtube.txt"
     for need in (video, txt):
         if not need.exists():

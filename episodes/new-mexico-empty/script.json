@@ -5,23 +5,8 @@
  "voice_tempo": 1.0,
  "captions": false,
  "music": "auto",
- "outro": {
-  "type": "map",
-  "at": 0,
-  "map": {
-   "steps": [
-    {
-     "view": {
-      "lon": -106.73,
-      "lat": 34.2,
-      "span": 9.641
-     },
-     "layer": "night"
-    }
-   ],
-   "cut": true
-  }
- },
+ "outro_region": "file:nm.geojson@red",
+ "outro_layer": "night",
  "outro_sec": 16.0,
  "map_style": "satellite",
  "look": "none",

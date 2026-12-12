@@ -799,7 +799,10 @@ script = {
     "voice_tempo": 1.0,  # user 2026-12-12: the stretched read (1.08) sounded bad; the ElevenLabs read as it is
     "captions": False,  # user 2026-12-11: no burned-in captions; our own caption file goes to YouTube instead
     "music": "auto",  # the music library when it is there (user 2026-12-11), else procedural
-    "outro": m(0, v(NMV, layer="night")),  # 16 s after the last word for YouTube's end screen (user 2026-12-11)
+    # 16 s after the last word for YouTube's end screen (user 2026-12-11): the recap map (pipeline/outro.py; user
+    # 2026-12-12: "make the end map nicer"): the state in red, the places of the story labelled
+    "outro_region": "file:nm.geojson@red",
+    "outro_layer": "night",
     "outro_sec": 16.0,
     "map_style": "satellite",
     "look": "none",

@@ -460,7 +460,9 @@ class Script(BaseModel):
     # narration must be over by then (user, 2026-12-11). outro_sec counts from the end of the last word.
     outro: Optional["Shot"] = None
     outro_sec: float = Field(16.0, ge=5, le=25)
-    auto_outro: bool = True  # long videos without an `outro`: the first map view again, calm, as the closing shot
+    auto_outro: bool = True  # long videos without an `outro`: a recap map (pipeline/outro.py), else the first map view
+    outro_region: Optional[str] = None  # recap region, e.g. "file:nm.geojson@red"; default: the most used "@red" one
+    outro_layer: Optional[Literal["day", "night"]] = None  # recap at night (city lights) or by day
 
     @model_validator(mode="after")
     def _defaults_2026_12_11(self):
@@ -535,4 +537,12 @@ class Script(BaseModel):
 
 
 def load_script(path: Path) -> Script:
-    return Script.model_validate(json.loads(Path(path).read_text(encoding="utf-8")))
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    script = Script.model_validate(data)
+    if script.format == "long" and data.get("outro") is None and script.auto_outro:
+        # the closing shot recaps the episode on its region map (user, 2026-12-12: the plain one looked empty)
+        import outro
+        shot = outro.recap(data, Path(path).parent, script.outro_region, script.outro_layer)
+        if shot is not None:
+            script.outro = Shot.model_validate(shot)
+    return script

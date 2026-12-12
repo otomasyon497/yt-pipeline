@@ -111,8 +111,12 @@ def layout(script, durations: list[list[float]], words: list[list[list[dict]]]) 
 
     end_pad = END_PAD
     if getattr(script, "outro", None) is not None:  # the closing shot, after a short breath
-        shots.append({"id": "outro", "src": script.outro, "kind": script.outro.type, "start": last_end + OUTRO_GAP,
-                      "steps": []})
+        o0 = last_end + OUTRO_GAP
+        n = len(script.outro.map.steps) if script.outro.type == "map" and script.outro.map is not None else 0
+        # one time per map step: with none the block found no camera and showed the whole world (Texas and New
+        # Mexico renders, 2026-12-12); later steps spread over the first 60 % of the hold
+        shots.append({"id": "outro", "src": script.outro, "kind": script.outro.type, "start": o0,
+                      "steps": [o0 + script.outro_sec * 0.6 * i / max(1, n - 1) for i in range(n)]})
         end_pad = script.outro_sec
     shots.sort(key=lambda s: s["start"])
     shots[0]["start"] = 0.0

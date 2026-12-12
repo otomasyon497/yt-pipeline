@@ -48,8 +48,8 @@ def build(chapters: list[tuple[float, str]], total_sec: float, out_wav: Path, se
     sf.write(out_wav, track.T.astype(np.float32), sr, subtype="PCM_16")
 
 
-LIBRARY = ROOT / "music" / "library"  # <mood>/*.ogg|flac|wav: beds made with tools/music_gen.py (ACE-Step 1.5, MIT)
-LIB_EXT = {".ogg", ".flac", ".wav"}
+LIBRARY = ROOT / "music" / "library"  # <mood>/*.mp3|ogg|flac|wav: YouTube Audio Library tracks (decrypted on the runner)
+LIB_EXT = {".mp3", ".ogg", ".flac", ".wav"}  # mp3 = the Audio Library download; soundfile reads it (libsndfile >= 1.1)
 
 
 def _load_bed(path: Path, sr: int) -> np.ndarray:

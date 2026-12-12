@@ -99,8 +99,11 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
     CC BY, 1080p; CC BY-SA is refused; crop burned-in logos with photo_crop, start with film_start) under the words
     they show, instead of some stills.
   - Where the narration says where people live, a night-lights step (`layer: night`): towns as lights.
-  - A 16-s closing shot after the last word (auto: the first map view) so YouTube's end screen never covers
-    the narration; set the end screen in Studio after upload (latest video + one related).
+  - A 16-s closing shot after the last word so YouTube's end screen never covers the narration; set the end
+    screen in Studio after upload (latest video + one related). Auto: a recap map (pipeline/outro.py; user,
+    2026-12-12: the plain one "looked empty"): the episode's most used "@red" region framed to its bounds, up to
+    9 places of the story labelled on it (icons first); `outro_region` / `outro_layer` steer it (New Mexico: the
+    state at night).
   - Music: real tracks by chapter mood from music/library/ when present ("auto"), else the procedural beds.
   - Close satellite stops must be sharp: the render stops below detail 0.55 (tools/map_sharpness.py).
   - Where the image is already at its own sharpness limit (Landsat 30 m, Sentinel-2 10 m shown at native scale),

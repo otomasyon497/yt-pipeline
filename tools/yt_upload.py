@@ -8,7 +8,8 @@
 Reads %USERPROFILE%\\Videos\\yt-pipeline\\<slug>\\ (<slug>.mp4, or <slug>_4k.mp4 after tools/upscale_4k.py, youtube.txt, cover.jpg [else thumbnail_D.jpg] or cover_short.jpg).
 A video goes up only with an approved second-by-second audit of that exact render (tools/frame_audit.py).
 Private is fixed in the code on purpose, there is no option for anything else; --publish-at only schedules a private
-video for a time the user chose (used to replace a scheduled upload). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
+video for a time the user chose (used to replace a scheduled upload; `retire --video OLD_ID` then keeps the old one
+private with no schedule and takes it out of the playlists, nothing deleted). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
 --slug-of SLUG` gives an old video the title in script.json and Videos/<slug>/cover.jpg (logged in docs/repackage-log.md).
 Left for Studio: publishing, Test & Compare covers (tools/package.py makes them), the pinned
 comment (the API cannot pin), end screens, a Short's cover if YouTube refuses it here.
@@ -287,7 +288,7 @@ def repackage(yt, vid: str, slug: str, dry: bool) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("slug", help="episode folder name, `auth`, `playlists`, `repackage`, `comment` or `reschedule`")
+    ap.add_argument("slug", help="episode folder name, `auth`, `playlists`, `repackage`, `comment`, `reschedule` or `retire`")
     ap.add_argument("--video", help="reschedule / comment: the video id")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="upload even if a video with this title exists")
@@ -326,6 +327,32 @@ def main() -> None:
         st["publishAt"] = future_utc(a.publish_at)
         r = yt.videos().update(part="status", body={"id": a.video, "status": st}).execute()["status"]
         return print(f"{a.video}: privacy {r['privacyStatus']}, publishAt {r.get('publishAt')}")
+    if a.slug == "retire":  # python tools/yt_upload.py retire --video ID : a replaced upload that must never go public
+        if not a.video:
+            sys.exit("retire needs --video ID")
+        yt = service()
+        st = yt.videos().list(part="status", id=a.video).execute()["items"][0]["status"]
+        if st["privacyStatus"] != "private":
+            sys.exit(f"{a.video} is {st['privacyStatus']}: not touched (only private or scheduled uploads are retired)")
+        # an update replaces the whole status part: leaving publishAt out removes the schedule (nothing is deleted)
+        keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
+                                   "containsSyntheticMedia") if k in st}
+        r = yt.videos().update(part="status", body={"id": a.video, "status": {**keep, "privacyStatus": "private"}}
+                               ).execute()["status"]
+        for title, pl in playlist_ids(yt).items():
+            token = None
+            while True:
+                page = yt.playlistItems().list(part="id,contentDetails", playlistId=pl, maxResults=50, pageToken=token).execute()
+                for it in page.get("items", []):
+                    if it["contentDetails"]["videoId"] == a.video:
+                        yt.playlistItems().delete(id=it["id"]).execute()
+                        print(f"  removed from playlist '{title}'")
+                token = page.get("nextPageToken")
+                if not token:
+                    break
+        if r.get("publishAt"):
+            sys.exit(f"WARNING: {a.video} is still scheduled for {r['publishAt']}: cancel it in Studio")
+        return print(f"{a.video}: privacy {r['privacyStatus']}, no schedule (kept private, not deleted)")
 
     folder = VIDEOS / a.slug
     video = folder / f"{a.slug}.mp4"

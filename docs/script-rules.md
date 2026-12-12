@@ -93,7 +93,8 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 - **Captions (user, 2026-12-11):** long videos have no burned-in captions (schema default); finalize writes
   captions.en.srt and yt_upload sends it to YouTube (exact names). Shorts keep burned-in captions.
 - **Every future long video (user, 2026-12-11, from the New Mexico review):**
-  - Narration pace near the rivals (181-187 words/min): ElevenLabs speed 1.08 (docs/voice-pace.json).
+  - Voice at ElevenLabs' original speed (1.0), no speed-up and no voice_tempo (user, 2026-12-12: "the narration
+    and voice are good"; New Mexico alone went out at voice_tempo 1.08).
   - 2-5 moving clips (Commons / NASA film, public domain or CC BY, 1080p; CC BY-SA is refused; crop burned-in
     logos with photo_crop) under the words they show, instead of some stills.
   - Where the narration says where people live, a night-lights step (`layer: night`): towns as lights.

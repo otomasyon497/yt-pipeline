@@ -1288,7 +1288,7 @@ def _month_label(dates: list[str]) -> str:
 def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan) -> bool:
     """Fetch the before/after images of a compare element (same box; Sentinel-2 mosaics share one tone curve)."""
     bx = view_box(item.pop("cam"), 1.5)
-    source = item.pop("source", "sentinel-2")
+    source = item.get("source", "sentinel-2")  # kept in the JSON: the sharpness check reads it (run.py mapcheck)
     for side, label in (("before", "labelBefore"), ("after", "labelAfter")):
         out = out_dir / f"{block_id}_cmp{n}_{side}.webp"
         r, error = None, ""

@@ -512,7 +512,7 @@ def storyboard(slug: str) -> None:
 
 
 MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
-NATIVE_M = {"naip": 1.0, "s2": 10.0, "ls": 30.0, "wc": 60.0}  # metres per pixel of each close-up source (file suffix)
+NATIVE_M = {"naip": 1.0, "s2": 10.0, "ls": 30.0, "wc": 60.0, "modis": 250.0}  # metres per pixel of each close-up source (file suffix)
 MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "relief": 3, "night": 4}  # as remotion/src/map/MapBlock.tsx
 
 
@@ -546,6 +546,12 @@ def mapcheck(slug: str) -> None:
                     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c["y"]))))
                     mpp = c["w"] * 40075016.686 * math.cos(math.radians(lat)) / 1920  # metres per screen pixel
                     kind = next((k for k in NATIVE_M if top is not None and top["src"].endswith(f"_{k}.webp")), None)
+                    for e in block.get("elements") or []:  # a then-and-now wipe covers the map while it runs
+                        if e.get("kind") == "compare" and e.get("in", 0) <= f < e.get("out", 10 ** 9):
+                            side = "before" if f < e["in"] + e.get("hold", 0) + e.get("wipe", 0) // 2 else "after"
+                            if isinstance(e.get(side), dict) and e[side].get("src"):
+                                top = e[side]
+                                kind = {"landsat": "ls", "modis": "modis"}.get(e.get("source"), "s2")
                     # the top image at its own pixel size or wider: a low score can be the source itself (flat Texas
                     # fields in Sentinel-2, 1987 Landsat; 2026-12-12), so map_sharpness compares the frame with the image
                     native = kind is not None and kind != "wc" and mpp >= NATIVE_M[kind] / 1.15

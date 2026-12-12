@@ -129,6 +129,8 @@ SU = "2025-06-01/2025-09-15"    # summer 2025 for close views
 FIRE = "2024-03-04/2024-03-20"  # after the Smokehouse Creek fire
 W24 = "2024-07-01/2024-08-31"   # as episodes/ogallala-aquifer (hand-checked Landsat pair 1986-08-17 / 2024-08-17)
 DALLAM_LS = {"lon": -102.6, "lat": 36.1, "span": 0.28}  # same view as the Ogallala episode
+# the 1986/2024 Landsat wipe runs at 0.6 deg (30 m ~ one screen pixel): at 0.28 it was stretched 2.3x and the
+# sharpness check stopped the render (2026-12-12); both days (path 031) cover the wider view
 
 # ------------------------------------------------------------------ views (painted views stay above 2.5 degrees)
 US = {"lon": -97.0, "lat": 39.5, "span": 62.0}
@@ -684,7 +686,7 @@ chapter(
     P("P54",
       # NRCS logo and the jacket patch cropped off (audit 5b); Morton is on the Texas High Plains, south of the Panhandle
       photo(0, PH_PIVOT2, "A center-pivot nozzle, Morton, on the Texas High Plains", crop=(0.40, 0.16, 0.85, 1.0)),
-      m("Farmers drilled into the", v(DALLAM_LS, date=W24, compare={"before": "1986-08-17", "after": "2024-08-17", "source": "landsat", "seconds": 2.6}), text="Dallam County: 1986 and 2024")),
+      m("Farmers drilled into the", v({**DALLAM_LS, "span": 0.6}, date=W24, compare={"before": "1986-08-17", "after": "2024-08-17", "source": "landsat", "seconds": 2.6}), text="Dallam County: 1986 and 2024")),
     P("P54b",
       stat(0, "88,000 → 73,000", "Wells in the High Plains water district, then and now", "National Geographic; Texas Tribune"),
       # the wells still pumping (splits a 9 s card; goes on under "That water is running down.")

@@ -9,7 +9,8 @@ Reads %USERPROFILE%\\Videos\\yt-pipeline\\<slug>\\ (<slug>.mp4, or <slug>_4k.mp4
 A video goes up only with an approved second-by-second audit of that exact render (tools/frame_audit.py).
 Private is fixed in the code on purpose, there is no option for anything else; --publish-at only schedules a private
 video for a time the user chose (used to replace a scheduled upload; `retire --video OLD_ID` then keeps the old one
-private with no schedule and takes it out of the playlists, nothing deleted). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
+private with no schedule and takes it out of the playlists, nothing deleted). `captions --video ID --slug-of SLUG`
+adds Videos/<slug>/captions.en.srt to an uploaded video (an upload sends it itself). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
 --slug-of SLUG` gives an old video the title in script.json and Videos/<slug>/cover.jpg (logged in docs/repackage-log.md).
 Left for Studio: publishing, Test & Compare covers (tools/package.py makes them), the pinned
 comment (the API cannot pin), end screens, a Short's cover if YouTube refuses it here.
@@ -202,6 +203,18 @@ def set_thumbnail(yt, vid: str, thumb: Path) -> bool:
         return False
 
 
+def upload_captions(yt, vid: str, srt: Path) -> None:
+    """Our English captions.en.srt as the video's English track (skipped if one is already there)."""
+    from googleapiclient.http import MediaFileUpload  # imported here like the other uploads (left out: Texas, 2026-12-12)
+    have = yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])
+    if any(c["snippet"]["language"] == "en" and c["snippet"].get("trackKind") != "asr" for c in have):
+        return print(f"  captions: {vid} already has an English track")
+    yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English",
+                                                           "isDraft": False}},
+                         media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
+    print(f"  captions: {srt.name} uploaded (English)")
+
+
 
 PLAYLISTS = ROOT / "docs" / "playlists.json"
 
@@ -288,12 +301,13 @@ def repackage(yt, vid: str, slug: str, dry: bool) -> None:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("slug", help="episode folder name, `auth`, `playlists`, `repackage`, `comment`, `reschedule` or `retire`")
-    ap.add_argument("--video", help="reschedule / comment: the video id")
+    ap.add_argument("slug", help="episode folder name, `auth`, `playlists`, `repackage`, `comment`, `captions`, "
+                                 "`reschedule` or `retire`")
+    ap.add_argument("--video", help="reschedule / comment / captions: the video id")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="upload even if a video with this title exists")
     ap.add_argument("--publish-at", help="schedule the private video, e.g. 2026-11-10T15:00:00Z (the user's chosen time)")
-    ap.add_argument("--slug-of", help="comment: the episode whose youtube.pinned_comment to post")
+    ap.add_argument("--slug-of", help="comment / captions: the episode whose pinned_comment / captions.en.srt to send")
     a = ap.parse_args()
     if a.slug == "auth":
         return auth()
@@ -311,6 +325,13 @@ def main() -> None:
         r = yt.commentThreads().insert(part="snippet", body={"snippet": {"channelId": CHANNEL_ID, "videoId": a.video,
                                        "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
         return print(f"{a.video}: comment posted ({r['id']}); pin it in Studio")
+    if a.slug == "captions":  # python tools/yt_upload.py captions --video ID --slug-of SLUG : add captions.en.srt later
+        if not (a.video and a.slug_of):
+            sys.exit("captions needs --video ID and --slug-of SLUG")
+        srt = VIDEOS / a.slug_of / "captions.en.srt"
+        if not srt.exists():
+            sys.exit(f"Missing {srt}: run tools/fetch_episode.ps1 {a.slug_of}")
+        return upload_captions(service(), a.video, srt)
     if a.slug == "playlists":  # python tools/yt_upload.py playlists [--dry-run]
         return sync_playlists(service(), dry=a.dry_run)
     if a.slug == "repackage":  # python tools/yt_upload.py repackage --video ID --slug-of SLUG [--dry-run]
@@ -412,12 +433,10 @@ def main() -> None:
     srt = video.parent / "captions.en.srt"
     if srt.exists():  # our own English captions (exact names), instead of burned-in text (user 2026-12-11)
         try:
-            yt.captions().insert(part="snippet", body={"snippet": {"videoId": vid, "language": "en", "name": "English",
-                                                                   "isDraft": False}},
-                                 media_body=MediaFileUpload(str(srt), mimetype="application/octet-stream")).execute()
-            print("  captions: captions.en.srt uploaded (English)")
-        except Exception as e:  # the video is up; captions can be added in Studio
-            print(f"  WARNING: captions not uploaded ({e}); add captions.en.srt in Studio -> Subtitles")
+            upload_captions(yt, vid, srt)
+        except Exception as e:  # the video is up; `captions --video ID --slug-of SLUG` adds them later
+            print(f"  WARNING: captions not uploaded ({e}); run `python tools/yt_upload.py captions --video {vid} "
+                  f"--slug-of {a.slug}`")
     got = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     print(f"  thumbnail set: {thumb_ok}; YouTube says: privacy {got['privacyStatus']}, processing {got.get('uploadStatus')}, "
           f"publishAt {got.get('publishAt')}")

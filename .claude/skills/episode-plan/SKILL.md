@@ -78,7 +78,8 @@ Then, for every candidate topic that passes, before offering it:
   at most twice, a map frame at most twice and 60 s apart (`tools/episode_check.py` enforces both). Pacing follows
   the story, not a clock (docs/script-rules.md, Body): each new thing named gets its picture on its word, and a
   picture stays only while the narration stays on it and something moves. Wide painted maps get a new framing each time (`fresh()`); a single-view map shot held over 16 words
-  gets a push-in step instead of a second picture of something else. Long quote cards are cut away from by hand.
+  gets a push-in step instead of a second picture of something else (a same-width pan where the image is already at
+  its own sharpness limit: docs/script-rules.md, "Every future long video"). Long quote cards are cut away from by hand.
 - **Painted regions come from data, not from drawing:** `geo/make_regions.py` in the episode (buffers, Natural
   Earth regions) or an official layer (Geoscience Australia drainage divisions); print the areas for the fact check.
 - **Dated wide views:** pick clear MODIS days by looking at them first (scratch script against GIBS), e.g. the

@@ -95,13 +95,17 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 - **Every future long video (user, 2026-12-11, from the New Mexico review):**
   - Voice pace from ElevenLabs itself: `speed` 1.08 in docs/voice-pace.json (user, 2026-12-12). Never speed the
     narration up afterwards (script voice_tempo): the stretched New Mexico voice sounded bad to the user.
-  - 2-5 moving clips (Commons / NASA film, public domain or CC BY, 1080p; CC BY-SA is refused; crop burned-in
-    logos with photo_crop) under the words they show, instead of some stills.
+  - 2-5 moving clips (Commons `File:`, NASA `nasa:` or Internet Archive `archive:<id>` film; public domain, CC0 or
+    CC BY, 1080p; CC BY-SA is refused; crop burned-in logos with photo_crop, start with film_start) under the words
+    they show, instead of some stills.
   - Where the narration says where people live, a night-lights step (`layer: night`): towns as lights.
   - A 16-s closing shot after the last word (auto: the first map view) so YouTube's end screen never covers
     the narration; set the end screen in Studio after upload (latest video + one related).
   - Music: real tracks by chapter mood from music/library/ when present ("auto"), else the procedural beds.
   - Close satellite stops must be sharp: the render stops below detail 0.55 (tools/map_sharpness.py).
+  - Where the image is already at its own sharpness limit (Landsat 30 m, Sentinel-2 10 m shown at native scale),
+    the beat steps PAN across it at the same width instead of pushing in (user, 2026-12-12; the `PAN` table in
+    episodes/new-mexico-empty/build_script.py: centre moves a share of the width per beat, along the subject).
 
 ## Pace
 - Narration speed per episode (`voice_speed`); similar channels run 165-185 words/min, ours ran about 136 at 1.0.

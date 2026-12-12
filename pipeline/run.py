@@ -39,6 +39,7 @@ LOCATOR_GAP = 24  # frames: close stretches nearer than this share one inset
 import maps
 import media
 import music
+import archive_media
 import nasa_media
 import pexels
 import pixabay
@@ -361,7 +362,9 @@ def prepare(slug: str) -> None:
                     else:
                         photo_errors.append(f"{u['id']}: {why}")
             elif src.type == "film":
-                path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:") else commons.fetch_video)(src.film)
+                path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:")
+                                else archive_media.fetch_video if src.film.lower().startswith("archive:")
+                                else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"
                 media.normalize_clip(path, PUBLIC_MEDIA / media_files[u["id"]], seconds, start=src.film_start,
                                      crop=src.photo_crop)

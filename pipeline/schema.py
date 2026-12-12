@@ -287,7 +287,7 @@ class Shot(BaseModel):
     # photo: keep only this part, as fractions (left, top, right, bottom), e.g. to cut a camera's date stamp off.
     # The credit then says "cropped" (CC BY asks us to mark changes).
     photo_crop: Optional[tuple[float, float, float, float]] = None
-    # film: a Commons video "File:....webm" or "nasa:<nasa_id>" (archival film; same licence rules), from
+    # film: a Commons video "File:....webm", "nasa:<nasa_id>" or "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from
     # `film_start` seconds in, as long as the shot lasts
     film: Optional[str] = None
     film_start: float = Field(0.0, ge=0)

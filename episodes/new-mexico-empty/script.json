@@ -1134,6 +1134,15 @@
            "span": 0.5
           },
           "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -106.85,
+           "lat": 33.325,
+           "span": 0.5
+          },
+          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true
@@ -1167,6 +1176,15 @@
             "icon": "water"
            }
           ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -107.423,
+           "lat": 33.25,
+           "span": 0.6
+          },
+          "date": "1987-09-10"
          }
         ],
         "cut": true
@@ -3331,15 +3349,14 @@
        "at": "At five thirty in",
        "photo": "File:Trinity device readied.jpg",
        "year": 1945,
-       "now": {
-        "lon": -106.4753,
-        "lat": 33.6773,
-        "span": 0.12,
-        "at": "the first atomic bomb",
-        "label": "TRINITY SITE",
-        "date": "2025-06-01/2025-09-15"
-       },
        "on_screen_text": "The bomb on its tower, July 1945"
+      },
+      {
+       "type": "film",
+       "at": "exploded there",
+       "film": "archive:youtube-oujy7AI1rac",
+       "film_start": 531.5,
+       "on_screen_text": "Trinity, 16 July 1945 (US Department of Energy film)"
       }
      ]
     },

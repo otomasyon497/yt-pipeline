@@ -112,7 +112,8 @@ def photo(at, name, text=None, crop=None, **kw):
 
 def film(at, name, text=None, start=0.0, crop=None):
     """A public-domain / CC BY film clip from Commons (moving pictures; user 2026-12-11: rivals show ground and drone)."""
-    d = {"type": "film", "at": at, "film": name if name.startswith("File:") else "File:" + name, "film_start": start}
+    d = {"type": "film", "at": at, "film": name if name.startswith(("File:", "archive:", "nasa:")) else "File:" + name,
+         "film_start": start}
     if text:
         d["on_screen_text"] = text
     if crop:
@@ -565,8 +566,11 @@ P("P53",
   stat("for four hundred and", "$440,000", "Paid for the Los Alamos Ranch School, November 1942", "National Park Service"), year=1942)
 P("P54",
   m(0, v(TRINV, highlight=[WSMR_N], places=[TRINITY, SOCORRO, CARRIZOZO, JORNADA_L])),
-  photo("At five thirty in", PH_DEVICE, "The bomb on its tower, July 1945", year=1945,
-        now={"lon": -106.4753, "lat": 33.6773, "span": 0.12, "at": "the first atomic bomb", "label": "TRINITY SITE", "date": SU}))
+  photo("At five thirty in", PH_DEVICE, "The bomb on its tower, July 1945", year=1945),
+  # the real footage instead of today's view of the site (user 2026-12-12: more real film); the fireball flashes
+  # 0.5 s after the cut (film brightness 45 -> 203 at 8:52.0)
+  film("exploded there", "archive:youtube-oujy7AI1rac", "Trinity, 16 July 1945 (US Department of Energy film)",
+       start=531.5))
 P("P55",
   photo(0, PH_MCDONALD, "The McDonald ranch house, July 1945"),
   m("lived within fifty miles,", v(TRINV, places=[TRINITY, CARRIZOZO, TULAROSA, ALAMOGORDO, RUIDOSO, SOCORRO])),
@@ -698,7 +702,9 @@ def word_at(text, at):
 BEAT_WORDS = 14
 # no push-in where the imagery has no finer detail (render 5 sharpness check: Landsat 1987 at 0.25-0.40 deg 0.46-0.47,
 # the flat Jornada at 0.31 deg 0.53)
-NO_PUSH = {"Elephant Butte Lake, September 1987 (Landsat)", "The Jornada del Muerto today"}
+# ... and there the beats PAN instead (user 2026-12-12): same width, the centre moves a share of the width per beat
+# (the 1987 view west, inside its Landsat scene 034037; the Jornada north, along the valley)
+PAN = {"Elephant Butte Lake, September 1987 (Landsat)": (-0.08, 0.0), "The Jornada del Muerto today": (0.0, 0.05)}
 for para in flat:
     anchors = Paragraph.model_validate(para).anchor_indices()
     n = len(para["text"].split())
@@ -707,7 +713,7 @@ for para in flat:
         steps = (sh.get("map") or {}).get("steps", [])
         if sh["type"] != "map" or not steps or any(st.get("compare") for st in steps) or "view" not in steps[0]:
             continue
-        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows")) or sh.get("on_screen_text") in NO_PUSH:
+        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows")):
             continue
         marks = [start] + [word_at(para["text"], st["at"]) for st in steps[1:] if st.get("at") is not None] + [end]
         last = steps[-1].get("view") or steps[0]["view"]
@@ -716,8 +722,13 @@ for para in flat:
             if k == 0:
                 continue
             vw = dict(last)
+            pan = PAN.get(sh.get("on_screen_text"))
             for j in range(1, k + 1):
-                vw = {"lon": vw["lon"], "lat": vw["lat"], "span": push_span(vw["span"]) if j % 2 or vw["span"] > 2.5 else round(vw["span"] * 1.6, 3)}
+                if pan:
+                    vw = {"lon": round(vw["lon"] + pan[0] * vw["span"], 4), "lat": round(vw["lat"] + pan[1] * vw["span"], 4),
+                          "span": vw["span"]}
+                else:
+                    vw = {"lon": vw["lon"], "lat": vw["lat"], "span": push_span(vw["span"]) if j % 2 or vw["span"] > 2.5 else round(vw["span"] * 1.6, 3)}
                 move = {"at": a + (b - a) * j // (k + 1), "view": vw}
                 for key in ("date", "layer"):
                     if steps[0].get(key):

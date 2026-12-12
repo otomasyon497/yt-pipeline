@@ -415,6 +415,9 @@ def main() -> None:
     print(f"  description: {len(meta['description'].encode('utf-8'))} bytes, {len(meta['tags'])} tags, category {body['snippet']['categoryId']}")
     print(f"  thumbnail: {thumb.name if thumb.exists() else 'NONE FOUND'}")
     print(f"  by hand in Studio: {'pin: ' + meta['pinned'] if meta['pinned'] else 'no pinned comment'}")
+    lists = [p["title"] for p in json.loads(PLAYLISTS.read_text(encoding="utf-8"))["playlists"] if a.slug in p["slugs"]]
+    # New Mexico went up in no playlist (2026-12-12): its slug was never added to docs/playlists.json.
+    print(f"  playlists: {', '.join(lists) if lists else 'NONE: add the slug to docs/playlists.json before uploading'}")
     blocked = audit_status(folder, video)
     print(f"  frame audit: {'approved' if blocked is None else 'NOT OK: ' + blocked}")
     if blocked and not a.dry_run:

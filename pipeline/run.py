@@ -538,8 +538,11 @@ def mapcheck(slug: str) -> None:
                 f = c["start"] + c["frames"] + 6  # the stop, just after the camera arrives
                 if span < MAPCHECK_SPAN and 0 <= f < n - 2:
                     t = (start + f) / tlj["fps"]
+                    # MapBlock hides an 's2'-layer image narrower than 1.25 x the camera (s2ImageOpacity: smooth(0.95,
+                    # 1.25)): a close-up waiting for a later push-in is not what this stop shows (Texas 11:32, 2026-12-12)
                     top = next((r for r in reversed(rasters)
-                                if r["x0"] <= c["x"] <= r["x1"] and r["y0"] <= c["y"] <= r["y1"]), None)
+                                if r["x0"] <= c["x"] <= r["x1"] and r["y0"] <= c["y"] <= r["y1"]
+                                and (r.get("layer") != "s2" or (r["x1"] - r["x0"]) / c["w"] >= 1.25)), None)
                     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c["y"]))))
                     mpp = c["w"] * 40075016.686 * math.cos(math.radians(lat)) / 1920  # metres per screen pixel
                     kind = next((k for k in NATIVE_M if top is not None and top["src"].endswith(f"_{k}.webp")), None)

@@ -848,7 +848,7 @@ def prefit_views():
 prefit_views()
 
 
-TITLE = "Texas Traded This Land for One Building"
+TITLE = "Why the Texas Panhandle Is Emptying Out"  # user 2026-12-12 (was "Texas Traded This Land for One Building"): "Why" titles click best
 script = {
     "title": TITLE,
     "voice": "eleven:UT7AugYlxWsVdrgk7TZr",  # Ink & Orbit Narrator (v4 design ses4), stored audio in voice/

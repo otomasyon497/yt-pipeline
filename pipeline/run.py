@@ -512,7 +512,7 @@ def storyboard(slug: str) -> None:
 
 
 MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
-LANDSAT_M = 30.0  # Landsat 4-9 pixel size: a dated view shown at this scale or wider cannot be sharper
+NATIVE_M = {"naip": 1.0, "s2": 10.0, "ls": 30.0, "wc": 60.0}  # metres per pixel of each close-up source (file suffix)
 MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "relief": 3, "night": 4}  # as remotion/src/map/MapBlock.tsx
 
 
@@ -542,12 +542,14 @@ def mapcheck(slug: str) -> None:
                                 if r["x0"] <= c["x"] <= r["x1"] and r["y0"] <= c["y"] <= r["y1"]), None)
                     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c["y"]))))
                     mpp = c["w"] * 40075016.686 * math.cos(math.radians(lat)) / 1920  # metres per screen pixel
-                    # a dated Landsat view at its own pixel size or wider is the source's limit, not a render fault:
-                    # noted, not stopped (New Mexico 1987 Elephant Butte: detail 0.50 at 29 m/px, 2026-12-12)
-                    limit = (top is not None and top["src"].endswith("_ls.webp")
-                             and c.get("date") in (top.get("dates") or []) and mpp >= LANDSAT_M / 1.15)
+                    kind = next((k for k in NATIVE_M if top is not None and top["src"].endswith(f"_{k}.webp")), None)
+                    # the top image at its own pixel size or wider: a low score can be the source itself (flat Texas
+                    # fields in Sentinel-2, 1987 Landsat; 2026-12-12), so map_sharpness compares the frame with the image
+                    native = kind is not None and kind != "wc" and mpp >= NATIVE_M[kind] / 1.15
                     items.append({"frame": start + f, "shot": s["id"], "span": round(span, 3),
-                                  "source_limit": f"Landsat {LANDSAT_M:.0f} m at {mpp:.0f} m/px" if limit else None,
+                                  "source": {"file": str(PUBLIC_MEDIA / top["src"]),
+                                             "box": [top["x0"], top["y0"], top["x1"], top["y1"]], "cam": [c["x"], c["y"], c["w"]],
+                                             "what": f"{kind} {NATIVE_M[kind]:g} m at {mpp:.0f} m/px"} if native else None,
                                   "label": f"{int(t // 60):02d}:{t % 60:04.1f} {s['id']} ({span:.2f} deg)"})
     (work / "mapcheck.json").write_text(json.dumps(items, indent=1), encoding="utf-8")
     (work / "mapcheck_frames.txt").write_text(",".join(str(i["frame"]) for i in items), encoding="utf-8")

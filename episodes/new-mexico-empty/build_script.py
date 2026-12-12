@@ -785,7 +785,7 @@ script = {
     "title": TITLE,
     "voice": "eleven:UT7AugYlxWsVdrgk7TZr",  # Ink & Orbit Narrator (v4 design ses4), stored audio in voice/
     "voice_speed": 1.15,
-    "voice_tempo": 1.08,  # user 2026-12-11: rivals narrate 181-187 words/min, we ran 158 (stored read, played faster)
+    "voice_tempo": 1.0,  # user 2026-12-12: the stretched read (1.08) sounded bad; the ElevenLabs read as it is
     "captions": False,  # user 2026-12-11: no burned-in captions; our own caption file goes to YouTube instead
     "music": "auto",  # the music library when it is there (user 2026-12-11), else procedural
     "outro": m(0, v(NMV, layer="night")),  # 16 s after the last word for YouTube's end screen (user 2026-12-11)

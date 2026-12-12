@@ -19,20 +19,36 @@ from PIL import Image, ImageFilter, ImageStat
 
 FAIL = 0.55
 NOTE = 0.65
+MATCH = 0.8  # a frame at least this share of its own image's score shows that image faithfully
 BOX = (0.0, 0.18, 0.78, 0.84)  # left, top, right, bottom as shares of the frame: no title tag, locator or captions
+
+
+def _detail(g: Image.Image) -> float:
+    def edges(width: int) -> float:
+        t = g.resize((width, max(1, round(g.height * width / g.width))), Image.LANCZOS)
+        return ImageStat.Stat(t.filter(ImageFilter.FIND_EDGES)).mean[0]
+
+    half = edges(g.width // 2)
+    return edges(g.width) / half if half > 0 else 0.0
 
 
 def detail(path: Path) -> float:
     g = Image.open(path).convert("L")
     w, h = g.size
-    g = g.crop((round(BOX[0] * w), round(BOX[1] * h), round(BOX[2] * w), round(BOX[3] * h)))
+    return _detail(g.crop((round(BOX[0] * w), round(BOX[1] * h), round(BOX[2] * w), round(BOX[3] * h))))
 
-    def edges(width: int) -> float:
-        s = g.resize((width, max(1, round(g.height * width / g.width))), Image.LANCZOS)
-        return ImageStat.Stat(s.filter(ImageFilter.FIND_EDGES)).mean[0]
 
-    half = edges(g.width // 2)
-    return edges(g.width) / half if half > 0 else 0.0
+def source_detail(src: dict) -> float:
+    """The same measure on the top image itself, cut to the measured part of the frame and sized like it. Flat land
+    (Texas fields) scores low even when sharp; a frame far below its own image is a render fault (2026-12-12)."""
+    img = Image.open(src["file"]).convert("L")
+    (x0, y0, x1, y1), (cx, cy, cw) = src["box"], src["cam"]
+    ch = cw * 9 / 16
+    fx = lambda u: (u - x0) / (x1 - x0) * img.width
+    fy = lambda v: (v - y0) / (y1 - y0) * img.height
+    crop = img.crop((round(fx(cx - cw / 2 + BOX[0] * cw)), round(fy(cy - ch / 2 + BOX[1] * ch)),
+                     round(fx(cx - cw / 2 + BOX[2] * cw)), round(fy(cy - ch / 2 + BOX[3] * ch))))
+    return _detail(crop.resize((round((BOX[2] - BOX[0]) * 1920), round((BOX[3] - BOX[1]) * 1080)), Image.LANCZOS))
 
 
 def main() -> None:
@@ -49,8 +65,12 @@ def main() -> None:
             continue
         d = detail(p)
         line = f"{it['label']}: detail {d:.2f}"
-        if d < FAIL and it.get("source_limit"):  # the imagery's own resolution (run.py mapcheck), not a render fault
-            notes.append(f"{line} (source limit: {it['source_limit']})")
+        if d < FAIL and it.get("source"):  # the top image at its own scale (run.py mapcheck): is the frame as sharp as it?
+            sd = source_detail(it["source"])
+            if d >= MATCH * sd:
+                notes.append(f"{line} (source limit: {it['source']['what']}; the image itself {sd:.2f})")
+            else:
+                bad.append(f"{line} (softer than its own image, {sd:.2f}: drawn under another image or stretched?)")
         elif d < FAIL:
             bad.append(line)
         elif d < NOTE:

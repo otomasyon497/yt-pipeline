@@ -36,6 +36,11 @@ def openssl() -> str:
 def ensure_key() -> None:
     if KEY.exists():
         return
+    if any(ENC.rglob("*.enc")):
+        # Second-PC guard (2026-12-12): the repo already holds tracks encrypted with the existing key. A new key would
+        # overwrite the MUSIC_KEY secret and the runner could no longer decrypt any of them.
+        sys.exit(f"{KEY} is missing but music/library-enc already has tracks: copy music.key from the main PC "
+                 "(docs/new-pc-setup.md, step 2). A new key would break every render.")
     KEY.parent.mkdir(parents=True, exist_ok=True)
     KEY.write_text(secrets.token_hex(32), encoding="ascii")  # no newline: "file:" and "env:" must read the same string
     with KEY.open("rb") as f:

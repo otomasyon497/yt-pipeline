@@ -147,10 +147,12 @@ def main():
             continue
         print(f"  {name}: {len(got)}")
         items += got
-    lines = [f"# Media candidates: {a.query}", "", "| # | source | kind | title | licence | date | reference |", "|---|---|---|---|---|---|---|"]
+    # size column (2026-12-12): episode-plan keeps only photos over 1,400 px, so the table shows it up front
+    lines = [f"# Media candidates: {a.query}", "", "| # | source | kind | title | size | licence | date | reference |",
+             "|---|---|---|---|---|---|---|---|"]
     for i, it in enumerate(items, 1):
-        lines.append(f"| {i} | {it['source']} | {it['kind']} | {it['title'].replace('|', '/')} | {it['licence']} | "
-                     f"{it['date']} | `{it['ref']}` |")
+        lines.append(f"| {i} | {it['source']} | {it['kind']} | {it['title'].replace('|', '/')} | {it.get('size', '')} | "
+                     f"{it['licence']} | {it['date']} | `{it['ref']}` |")
     (out / "candidates.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     sheet(items, out / "sheet.jpg")
     print(f"{len(items)} candidates -> {out / 'candidates.md'}, {out / 'sheet.jpg'}")

@@ -14,9 +14,10 @@ Credits are money: every step below exists so the full read happens **once**.
 ## Fixed facts
 - Channel voice: **"Ink & Orbit Narrator"**, voice_id `UT7AugYlxWsVdrgk7TZr` (our own Voice Design, v4, chosen by
   the user 2026-12-06: most natural, best emotion). **Male only**: never design, propose or test female voices.
-- Speed (user, 2026-12-12): reads stay at ElevenLabs' original speed (`speed` 1.0 in docs/voice-pace.json) and no
-  `voice_tempo`: "the narration and voice are good" (New Mexico alone went out at voice_tempo 1.08). If a speed is
-  ever set, the projection scales the measured pace by speed / measured_speed.
+- Speed (user, 2026-12-12): new reads come from ElevenLabs at `speed` 1.08 (docs/voice-pace.json settings); the
+  projection scales the measured pace by speed / measured_speed. Never stretch a read afterwards (script
+  `voice_tempo`, rubberband): the user found the stretched New Mexico voice bad. eleven_v4 support for `speed` is
+  not documented: after the first paragraph of the next full read, check its pace before reading on.
 - Model: `eleven_v4` (1 credit per character, same as v2; 100,000 characters per request).
 - Key: the user's environment variable `ELEVENLABS_API_KEY` (user scope). Claude never types, prints or stores it.
   In a session started before `setx`, load it in the same PowerShell call:

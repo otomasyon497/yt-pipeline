@@ -35,7 +35,7 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload",
           "https://www.googleapis.com/auth/youtube",  # 2026-11-11, user's consent: change publishAt after upload (reschedule)
           "https://www.googleapis.com/auth/youtube.force-ssl"]  # 2026-11-11, user's consent: post the episode's comment
 PRIVACY = "private"
-CATEGORY_EDUCATION = "27"
+CATEGORY = "24"  # Entertainment = the channel's upload default (user, 2026-12-12; was 27 Education)
 RETRY_STATUS = (500, 502, 503, 504)
 
 
@@ -119,7 +119,7 @@ def check(meta: dict) -> None:
 def body_of(meta: dict, publish_at: str | None = None) -> dict:
     body = {
         "snippet": {"title": meta["title"], "description": meta["description"], "tags": meta["tags"],
-                    "categoryId": CATEGORY_EDUCATION, "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+                    "categoryId": CATEGORY, "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         # containsSyntheticMedia False: the channel's checked answer for our usual episode (PROGRESS.md, Decisions).
         "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False},
     }

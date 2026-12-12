@@ -1,0 +1,118 @@
+{
+ "text": "And visitors keep coming. Pictured Rocks, America's first national lakeshore, gets close to a million visits in a typical year.",
+ "text_hash": "c28537829d876857",
+ "words": [
+  [
+   "And",
+   0.0,
+   0.16
+  ],
+  [
+   "visitors",
+   0.24,
+   0.72
+  ],
+  [
+   "keep",
+   0.8,
+   1.12
+  ],
+  [
+   "coming.",
+   1.2,
+   1.68
+  ],
+  [
+   "Pictured",
+   2.08,
+   2.4
+  ],
+  [
+   "Rocks,",
+   2.48,
+   3.04
+  ],
+  [
+   "America's",
+   3.24,
+   3.6
+  ],
+  [
+   "first",
+   3.68,
+   3.92
+  ],
+  [
+   "national",
+   4.0,
+   4.4
+  ],
+  [
+   "lakeshore,",
+   4.44,
+   5.12
+  ],
+  [
+   "gets",
+   5.2,
+   5.28
+  ],
+  [
+   "close",
+   5.36,
+   5.6
+  ],
+  [
+   "to",
+   5.68,
+   5.72
+  ],
+  [
+   "a",
+   5.76,
+   5.92
+  ],
+  [
+   "million",
+   6.0,
+   6.32
+  ],
+  [
+   "visits",
+   6.4,
+   6.8
+  ],
+  [
+   "in",
+   6.84,
+   6.88
+  ],
+  [
+   "a",
+   6.92,
+   6.96
+  ],
+  [
+   "typical",
+   7.04,
+   7.28
+  ],
+  [
+   "year.",
+   7.44,
+   7.84
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.84,
+ "request_id": "Z3EeLF431tSbX69TPdsJ",
+ "made": 1797104045
+}

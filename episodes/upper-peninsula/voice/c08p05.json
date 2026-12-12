@@ -1,0 +1,168 @@
+{
+ "text": "So here is our question: if you could live anywhere up here, would you go for the quiet, the lake and the forests? Or would the winters keep you away?",
+ "text_hash": "84d6786630e07962",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.18
+  ],
+  [
+   "here",
+   0.24,
+   0.6
+  ],
+  [
+   "is",
+   0.64,
+   0.76
+  ],
+  [
+   "our",
+   0.8,
+   0.933
+  ],
+  [
+   "question:",
+   0.96,
+   1.92
+  ],
+  [
+   "if",
+   2.0,
+   2.08
+  ],
+  [
+   "you",
+   2.16,
+   2.24
+  ],
+  [
+   "could",
+   2.32,
+   2.4
+  ],
+  [
+   "live",
+   2.56,
+   2.72
+  ],
+  [
+   "anywhere",
+   2.88,
+   3.2
+  ],
+  [
+   "up",
+   3.28,
+   3.36
+  ],
+  [
+   "here,",
+   3.44,
+   3.92
+  ],
+  [
+   "would",
+   4.0,
+   4.08
+  ],
+  [
+   "you",
+   4.12,
+   4.16
+  ],
+  [
+   "go",
+   4.24,
+   4.32
+  ],
+  [
+   "for",
+   4.4,
+   4.48
+  ],
+  [
+   "the",
+   4.56,
+   4.64
+  ],
+  [
+   "quiet,",
+   4.72,
+   5.36
+  ],
+  [
+   "the",
+   5.4,
+   5.44
+  ],
+  [
+   "lake",
+   5.52,
+   5.84
+  ],
+  [
+   "and",
+   5.88,
+   5.92
+  ],
+  [
+   "the",
+   5.96,
+   6.0
+  ],
+  [
+   "forests?",
+   6.08,
+   6.96
+  ],
+  [
+   "Or",
+   7.08,
+   7.2
+  ],
+  [
+   "would",
+   7.28,
+   7.44
+  ],
+  [
+   "the",
+   7.48,
+   7.52
+  ],
+  [
+   "winters",
+   7.6,
+   8.0
+  ],
+  [
+   "keep",
+   8.08,
+   8.24
+  ],
+  [
+   "you",
+   8.32,
+   8.4
+  ],
+  [
+   "away?",
+   8.6,
+   8.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.96,
+ "request_id": "2g498xRxvvaec3eHj7lI",
+ "made": 1797104082
+}

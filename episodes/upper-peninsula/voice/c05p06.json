@@ -1,0 +1,108 @@
+{
+ "text": "Could you live through a winter when thirty-two feet of snow fell? Or would one season be enough?",
+ "text_hash": "4eadb7ac2f9d7aa8",
+ "words": [
+  [
+   "Could",
+   0.0,
+   0.24
+  ],
+  [
+   "you",
+   0.32,
+   0.4
+  ],
+  [
+   "live",
+   0.48,
+   0.64
+  ],
+  [
+   "through",
+   0.72,
+   0.8
+  ],
+  [
+   "a",
+   0.84,
+   0.88
+  ],
+  [
+   "winter",
+   0.96,
+   1.28
+  ],
+  [
+   "when",
+   1.36,
+   1.6
+  ],
+  [
+   "thirty-two",
+   1.76,
+   2.24
+  ],
+  [
+   "feet",
+   2.4,
+   2.48
+  ],
+  [
+   "of",
+   2.56,
+   2.64
+  ],
+  [
+   "snow",
+   2.72,
+   2.96
+  ],
+  [
+   "fell?",
+   3.12,
+   3.76
+  ],
+  [
+   "Or",
+   3.88,
+   4.0
+  ],
+  [
+   "would",
+   4.08,
+   4.32
+  ],
+  [
+   "one",
+   4.4,
+   4.48
+  ],
+  [
+   "season",
+   4.56,
+   4.88
+  ],
+  [
+   "be",
+   4.96,
+   5.04
+  ],
+  [
+   "enough?",
+   5.12,
+   5.68
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 5.68,
+ "request_id": "BmomBdriXvtiDUIMzpYe",
+ "made": 1797103959
+}

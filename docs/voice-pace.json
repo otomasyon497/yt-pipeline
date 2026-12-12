@@ -9,8 +9,8 @@
   "speed": 1.08
  },
  "words_per_sec": 2.719,
- "measured_from": "new-mexico-empty",
- "words": 2990,
- "seconds": 1099.6,
- "measured_speed": 1.0
+ "measured_speed": 1.08,
+ "measured_from": "upper-peninsula",
+ "words": 3059,
+ "seconds": 1125.1
 }

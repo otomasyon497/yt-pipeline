@@ -1,0 +1,103 @@
+{
+ "text": "In 1910, their winters were just as long. What changed was everything the peninsula had to sell.",
+ "text_hash": "d673ec63ee9b86ca",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.12
+  ],
+  [
+   "1910,",
+   0.16,
+   0.96
+  ],
+  [
+   "their",
+   1.36,
+   1.44
+  ],
+  [
+   "winters",
+   1.52,
+   1.92
+  ],
+  [
+   "were",
+   2.04,
+   2.16
+  ],
+  [
+   "just",
+   2.24,
+   2.48
+  ],
+  [
+   "as",
+   2.56,
+   2.64
+  ],
+  [
+   "long.",
+   2.72,
+   3.52
+  ],
+  [
+   "What",
+   3.64,
+   3.76
+  ],
+  [
+   "changed",
+   4.04,
+   4.32
+  ],
+  [
+   "was",
+   4.48,
+   4.64
+  ],
+  [
+   "everything",
+   4.72,
+   5.12
+  ],
+  [
+   "the",
+   5.2,
+   5.28
+  ],
+  [
+   "peninsula",
+   5.36,
+   5.76
+  ],
+  [
+   "had",
+   5.84,
+   6.0
+  ],
+  [
+   "to",
+   6.08,
+   6.16
+  ],
+  [
+   "sell.",
+   6.32,
+   6.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.96,
+ "request_id": "wyUx6YpbIaHgPPj28xwL",
+ "made": 1797104079
+}

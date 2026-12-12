@@ -1,0 +1,153 @@
+{
+ "text": "The fifth reason is a five-mile gap between Michigan's two halves: the Straits of Mackinac. For a hundred and twenty years after statehood, no bridge crossed it.",
+ "text_hash": "ab6fdb90ac1377e7",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "fifth",
+   0.24,
+   0.48
+  ],
+  [
+   "reason",
+   0.56,
+   0.88
+  ],
+  [
+   "is",
+   0.96,
+   1.04
+  ],
+  [
+   "a",
+   1.12,
+   1.28
+  ],
+  [
+   "five-mile",
+   1.36,
+   1.92
+  ],
+  [
+   "gap",
+   2.08,
+   2.32
+  ],
+  [
+   "between",
+   2.4,
+   2.64
+  ],
+  [
+   "Michigan's",
+   2.72,
+   3.2
+  ],
+  [
+   "two",
+   3.28,
+   3.44
+  ],
+  [
+   "halves:",
+   3.52,
+   4.24
+  ],
+  [
+   "the",
+   4.28,
+   4.32
+  ],
+  [
+   "Straits",
+   4.4,
+   4.8
+  ],
+  [
+   "of",
+   4.96,
+   5.04
+  ],
+  [
+   "MACK-in-aw.",
+   5.12,
+   6.16
+  ],
+  [
+   "For",
+   6.24,
+   6.32
+  ],
+  [
+   "a",
+   6.4,
+   6.48
+  ],
+  [
+   "hundred",
+   6.52,
+   6.8
+  ],
+  [
+   "and",
+   6.88,
+   6.96
+  ],
+  [
+   "twenty",
+   7.12,
+   7.28
+  ],
+  [
+   "years",
+   7.44,
+   7.76
+  ],
+  [
+   "after",
+   7.88,
+   8.0
+  ],
+  [
+   "statehood,",
+   8.08,
+   8.8
+  ],
+  [
+   "no",
+   8.88,
+   9.04
+  ],
+  [
+   "bridge",
+   9.2,
+   9.52
+  ],
+  [
+   "crossed",
+   9.6,
+   9.92
+  ],
+  [
+   "it.",
+   10.0,
+   10.32
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.32,
+ "request_id": "MUnr9bIuWrR0xNQtpsxy",
+ "made": 1797103987
+}

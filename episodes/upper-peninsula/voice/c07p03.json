@@ -1,0 +1,163 @@
+{
+ "text": "The peninsula has lost big employers, too. In 1995, the Air Force closed K.I. Sawyer, a bomber base near Marquette, and about five thousand jobs went with it.",
+ "text_hash": "e04a06735f465b30",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "peninsula",
+   0.24,
+   0.72
+  ],
+  [
+   "has",
+   0.8,
+   0.88
+  ],
+  [
+   "lost",
+   0.96,
+   1.2
+  ],
+  [
+   "big",
+   1.36,
+   1.52
+  ],
+  [
+   "employers,",
+   1.6,
+   2.28
+  ],
+  [
+   "too.",
+   2.32,
+   3.04
+  ],
+  [
+   "In",
+   3.08,
+   3.12
+  ],
+  [
+   "1995,",
+   3.2,
+   4.4
+  ],
+  [
+   "the",
+   4.48,
+   4.56
+  ],
+  [
+   "Air",
+   4.64,
+   4.72
+  ],
+  [
+   "Force",
+   4.88,
+   5.12
+  ],
+  [
+   "closed",
+   5.2,
+   5.52
+  ],
+  [
+   "Kay",
+   5.6,
+   5.84
+  ],
+  [
+   "Eye",
+   5.92,
+   6.08
+  ],
+  [
+   "Sawyer,",
+   6.24,
+   6.8
+  ],
+  [
+   "a",
+   6.88,
+   6.96
+  ],
+  [
+   "bomber",
+   7.013,
+   7.2
+  ],
+  [
+   "base",
+   7.28,
+   7.52
+  ],
+  [
+   "near",
+   7.6,
+   7.68
+  ],
+  [
+   "Marquette,",
+   7.76,
+   8.48
+  ],
+  [
+   "and",
+   8.52,
+   8.56
+  ],
+  [
+   "about",
+   8.72,
+   8.88
+  ],
+  [
+   "five",
+   8.96,
+   9.2
+  ],
+  [
+   "thousand",
+   9.44,
+   9.84
+  ],
+  [
+   "jobs",
+   9.92,
+   10.24
+  ],
+  [
+   "went",
+   10.36,
+   10.48
+  ],
+  [
+   "with",
+   10.56,
+   10.64
+  ],
+  [
+   "it.",
+   10.72,
+   11.2
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 11.2,
+ "request_id": "2oYgeV3giE7YwX1pLXfV",
+ "made": 1797104029
+}

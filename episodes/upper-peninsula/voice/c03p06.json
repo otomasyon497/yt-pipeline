@@ -1,0 +1,128 @@
+{
+ "text": "Its town, Calumet, filled with immigrants from across Europe, from Cornwall to Finland. By 1910, Houghton County had about eighty-eight thousand people.",
+ "text_hash": "3f88f3f31573fb2d",
+ "words": [
+  [
+   "Its",
+   0.0,
+   0.24
+  ],
+  [
+   "town,",
+   0.32,
+   0.88
+  ],
+  [
+   "KAL-yoo-met,",
+   0.96,
+   1.84
+  ],
+  [
+   "filled",
+   1.96,
+   2.08
+  ],
+  [
+   "with",
+   2.16,
+   2.24
+  ],
+  [
+   "immigrants",
+   2.32,
+   2.72
+  ],
+  [
+   "from",
+   2.8,
+   2.88
+  ],
+  [
+   "across",
+   2.96,
+   3.44
+  ],
+  [
+   "Europe,",
+   3.52,
+   4.08
+  ],
+  [
+   "from",
+   4.16,
+   4.24
+  ],
+  [
+   "Cornwall",
+   4.4,
+   4.88
+  ],
+  [
+   "to",
+   4.96,
+   5.04
+  ],
+  [
+   "Finland.",
+   5.2,
+   5.88
+  ],
+  [
+   "By",
+   6.16,
+   6.32
+  ],
+  [
+   "1910,",
+   6.4,
+   7.28
+  ],
+  [
+   "HOH-tun",
+   7.36,
+   7.76
+  ],
+  [
+   "County",
+   7.92,
+   8.08
+  ],
+  [
+   "had",
+   8.16,
+   8.24
+  ],
+  [
+   "about",
+   8.32,
+   8.64
+  ],
+  [
+   "eighty-eight",
+   8.72,
+   9.04
+  ],
+  [
+   "thousand",
+   9.28,
+   9.68
+  ],
+  [
+   "people.",
+   9.76,
+   10.32
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.32,
+ "request_id": "9un3SrkFKOPfGSmFdVxG",
+ "made": 1797103827
+}

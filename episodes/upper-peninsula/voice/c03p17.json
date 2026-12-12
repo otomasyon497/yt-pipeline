@@ -1,0 +1,158 @@
+{
+ "text": "If you had been a young miner in Calumet in 1914, would you have stayed and waited for the mines, or left for the car factories of Detroit?",
+ "text_hash": "2694b958a67c4a7e",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.2,
+   0.24
+  ],
+  [
+   "had",
+   0.32,
+   0.4
+  ],
+  [
+   "been",
+   0.48,
+   0.56
+  ],
+  [
+   "a",
+   0.6,
+   0.64
+  ],
+  [
+   "young",
+   0.72,
+   0.88
+  ],
+  [
+   "miner",
+   1.04,
+   1.36
+  ],
+  [
+   "in",
+   1.4,
+   1.44
+  ],
+  [
+   "KAL-yoo-met",
+   1.6,
+   2.16
+  ],
+  [
+   "in",
+   2.24,
+   2.32
+  ],
+  [
+   "1914,",
+   2.36,
+   3.6
+  ],
+  [
+   "would",
+   3.68,
+   3.76
+  ],
+  [
+   "you",
+   3.84,
+   3.92
+  ],
+  [
+   "have",
+   4.0,
+   4.08
+  ],
+  [
+   "stayed",
+   4.16,
+   4.48
+  ],
+  [
+   "and",
+   4.56,
+   4.64
+  ],
+  [
+   "waited",
+   4.72,
+   4.96
+  ],
+  [
+   "for",
+   5.0,
+   5.04
+  ],
+  [
+   "the",
+   5.12,
+   5.2
+  ],
+  [
+   "mines,",
+   5.32,
+   5.84
+  ],
+  [
+   "or",
+   5.96,
+   6.08
+  ],
+  [
+   "left",
+   6.24,
+   6.48
+  ],
+  [
+   "for",
+   6.52,
+   6.56
+  ],
+  [
+   "the",
+   6.64,
+   6.72
+  ],
+  [
+   "car",
+   6.8,
+   6.96
+  ],
+  [
+   "factories",
+   7.04,
+   7.52
+  ],
+  [
+   "of",
+   7.56,
+   7.6
+  ],
+  [
+   "Detroit?",
+   7.68,
+   8.32
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.32,
+ "request_id": "RVc3tzj2l2LIJPPZtJ6v",
+ "made": 1797103875
+}

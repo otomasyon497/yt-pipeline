@@ -1,0 +1,168 @@
+{
+ "text": "Calumet and Hecla held on until a strike in 1968. Its mines never reopened. White Pine, the last of the big old copper mines, closed its underground workings in 1997.",
+ "text_hash": "b7deff49f226c119",
+ "words": [
+  [
+   "KAL-yoo-met",
+   0.0,
+   0.56
+  ],
+  [
+   "and",
+   0.64,
+   0.72
+  ],
+  [
+   "Hecla",
+   0.8,
+   1.2
+  ],
+  [
+   "held",
+   1.28,
+   1.52
+  ],
+  [
+   "on",
+   1.6,
+   1.76
+  ],
+  [
+   "until",
+   1.88,
+   2.0
+  ],
+  [
+   "a",
+   2.08,
+   2.16
+  ],
+  [
+   "strike",
+   2.36,
+   2.56
+  ],
+  [
+   "in",
+   2.64,
+   2.72
+  ],
+  [
+   "1968.",
+   2.8,
+   4.24
+  ],
+  [
+   "Its",
+   4.36,
+   4.48
+  ],
+  [
+   "mines",
+   4.6,
+   5.12
+  ],
+  [
+   "never",
+   5.2,
+   5.44
+  ],
+  [
+   "reopened.",
+   5.56,
+   6.56
+  ],
+  [
+   "White",
+   6.64,
+   6.88
+  ],
+  [
+   "Pine,",
+   6.92,
+   7.413
+  ],
+  [
+   "the",
+   7.467,
+   7.52
+  ],
+  [
+   "last",
+   7.68,
+   7.84
+  ],
+  [
+   "of",
+   7.88,
+   7.92
+  ],
+  [
+   "the",
+   8.04,
+   8.16
+  ],
+  [
+   "big",
+   8.24,
+   8.32
+  ],
+  [
+   "old",
+   8.4,
+   8.64
+  ],
+  [
+   "copper",
+   8.68,
+   8.96
+  ],
+  [
+   "mines,",
+   9.04,
+   9.48
+  ],
+  [
+   "closed",
+   9.52,
+   9.84
+  ],
+  [
+   "its",
+   9.92,
+   10.0
+  ],
+  [
+   "underground",
+   10.08,
+   10.48
+  ],
+  [
+   "workings",
+   10.56,
+   11.04
+  ],
+  [
+   "in",
+   11.12,
+   11.2
+  ],
+  [
+   "1997.",
+   11.24,
+   12.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 12.72,
+ "request_id": "Dd8fhJwCfaMTnQEumCLa",
+ "made": 1797103864
+}

@@ -3,7 +3,8 @@
 The user OK'd gate 1 on 2026-12-12. Title: "Why Almost Nobody Lives in Michigan's Upper Peninsula". The user also asked to
 make the ending good, because ElevenLabs does emotion well.
 Written to docs/hook-guide.md, docs/script-rules.md and ~/.claude/youtube/voice.md.
-Opening A comes from openings.md (hook_check 6/6; A, B and C all score 6/6).
+Opening A comes from openings.md (hook_check 6/6; A, B and C all score 6/6). The user picked A on 2026-12-13, asked
+for no changes ("olduğu gibi kalsın") and OK'd the text for the ElevenLabs read.
 Sources are in [brackets] and point to the sections of research.md (Verified numbers, New facts 2026-12-12, Facts
 found, Script-time facts). build_script.py strips them.
 [ASK] marks an engagement question: the paragraph gets an `ask` and a question card.

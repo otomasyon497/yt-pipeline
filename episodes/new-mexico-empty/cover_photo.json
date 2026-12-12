@@ -1,0 +1,20 @@
+{
+ "photo": "File:Jornada del Muerto Plain - Flickr - aspidoscelis (3).jpg",
+ "focus": [0.5, 0.5],
+ "zoom": 1.0,
+ "lines": [
+  {"t": "5TH BIGGEST STATE", "color": "white"},
+  {"t": "WHERE IS EVERYONE?", "color": "yellow"}
+ ],
+ "text_at": [0.04, 0.05],
+ "text_size": 116,
+ "underline": true,
+ "place": "NEW MEXICO",
+ "locator": {"lonlat": [-106.1, 34.4]},
+ "variants": [
+  {"photo": "File:The Hermit’s Peak - Calf Canyon Fire, as pictured from Angel Fire, NM.jpg", "focus": [0.5, 0.5],
+   "lines": [{"t": "THE GOVERNMENT", "color": "white"}, {"t": "STARTED THIS", "color": "yellow"}]},
+  {"photo": "File:Trinity Test Fireball 16ms.jpg", "focus": [0.5, 0.5],
+   "lines": [{"t": "THEY LIVED", "color": "white"}, {"t": "12 MILES AWAY", "color": "yellow"}]}
+ ]
+}

@@ -334,10 +334,10 @@ def main() -> None:
         st = yt.videos().list(part="status", id=a.video).execute()["items"][0]["status"]
         if st["privacyStatus"] != "private":
             sys.exit(f"{a.video} is {st['privacyStatus']}: not touched (only private or scheduled uploads are retired)")
-        # an update replaces the whole status part: leaving publishAt out removes the schedule (nothing is deleted)
+        # the schedule goes only with an explicit "publishAt": null (left out, YouTube kept it: 2026-12-12); nothing is deleted
         keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
                                    "containsSyntheticMedia") if k in st}
-        r = yt.videos().update(part="status", body={"id": a.video, "status": {**keep, "privacyStatus": "private"}}
+        r = yt.videos().update(part="status", body={"id": a.video, "status": {**keep, "privacyStatus": "private", "publishAt": None}}
                                ).execute()["status"]
         for title, pl in playlist_ids(yt).items():
             token = None

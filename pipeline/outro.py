@@ -14,7 +14,7 @@ from pathlib import Path
 
 MAX_PLACES = 9
 MARGIN = 1.3  # the region's bounds fill 1/MARGIN of the frame
-INSET = (0.07, 0.12)  # labelled places stay this far inside the frame (x, y share)
+INSET = (0.1, 0.15)  # labelled places stay this far inside the frame (x, y share), also after the 16-s push-in
 KIND_ORDER = {"capital": 0, "city": 1, "site": 2, "event": 3, "port": 4, "label": 5}
 
 

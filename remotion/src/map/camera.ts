@@ -30,6 +30,7 @@ export const flight = (a: View, b: View, rho: number) => {
 };
 
 // Camera over the whole block: eased flights between keyframes, then a slow push-in while holding.
+export const HOLD_DRIFT_SEC = 16;
 export const makeCamera = (keys: CamKey[], rho: number, drift: number, fps: number) => {
 	const sorted = [...keys].sort((p, q) => p.start - q.start);
 	const flights: ((t: number) => View)[] = [];
@@ -38,7 +39,9 @@ export const makeCamera = (keys: CamKey[], rho: number, drift: number, fps: numb
 		const t = key.frames > 0 ? Math.min(1, Math.max(0, (f - key.start) / key.frames)) : 1;
 		const v = t < 1 ? flights[k](easeInOut(t)) : {x: key.x, y: key.y, w: key.w};
 		const held = Math.max(0, f - key.start - key.frames) / fps;
-		return {x: v.x, y: v.y, w: v.w * Math.exp(-drift * Math.min(held, 9))};
+		// the push-in runs up to 16 s (was 9: the 15-s closing map stood still for its last 6 s, user 2026-12-12);
+		// pipeline/maps.py camera_at() mirrors this
+		return {x: v.x, y: v.y, w: v.w * Math.exp(-drift * Math.min(held, HOLD_DRIFT_SEC))};
 	};
 	sorted.forEach((key, k) => {
 		const from = k === 0 ? {x: key.x, y: key.y, w: key.w} : segment(k - 1, key.start);

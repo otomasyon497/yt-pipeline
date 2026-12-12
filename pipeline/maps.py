@@ -147,7 +147,8 @@ def camera_at(cams: list[dict], f: float) -> dict:
         t = min(1.0, max(0.0, (fr - key["start"]) / key["frames"])) if key["frames"] > 0 else 1.0
         v = paths[k](_ease(t)) if t < 1 else {"x": key["x"], "y": key["y"], "w": key["w"]}
         held = max(0.0, fr - key["start"] - key["frames"]) / FPS
-        return {"x": v["x"], "y": v["y"], "w": v["w"] * math.exp(-MAP_DRIFT * min(held, 9))}
+        # push-in up to 16 s (camera.ts HOLD_DRIFT_SEC; was 9: the closing map stood still, user 2026-12-12)
+        return {"x": v["x"], "y": v["y"], "w": v["w"] * math.exp(-MAP_DRIFT * min(held, 16))}
 
     for k, key in enumerate(keys):
         start = {"x": key["x"], "y": key["y"], "w": key["w"]} if k == 0 else segment(k - 1, key["start"])

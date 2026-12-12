@@ -12,15 +12,16 @@ from pathlib import Path
 
 SECONDS = 9.0  # the end screen: the last 9 s (outro_sec 12 = 0.6 s breath + ~2.4 s recap map + 9 s; YouTube allows 5-20)
 LIGHT_UP = 6  # frames until the tubes are fully lit: the Studio elements start here
-STUDIO_TEMPLATE = "2 video + Abone ol, placed by hand once; later videos: Videodan içe aktar"
+STUDIO_TEMPLATE = "Videodan içe aktar: New Mexico (ZWFjF4tT0jM); then box 1 = the related video"
 # Studio's boxes as fractions of the frame: video (left, top, width, height); subscribe (centre x, centre y, diameter
-# as a fraction of the frame width). Measured in the Studio editor 2026-12-12: a video box is 0.3228 x 0.3230 of the
-# frame, the subscribe circle 0.1543 of its width (its hover card opens to the right), and Studio refuses elements that
-# overlap or sit too close. Two videos side by side, the subscribe circle centred below them.
+# as a fraction of the frame width). Read 2026-12-12 from New Mexico's SAVED end screen (ZWFjF4tT0jM, element styles in
+# the 479.5 x 270 editor preview): Studio accepted these places (no overlap warning) and kept them exactly after saving.
+# New Mexico is the source for "Videodan içe aktar", so every later video gets these same places. The subscribe
+# circle's hover card opens to its right; Studio refuses elements that overlap or sit too close.
 LAYOUT = {
-    "video1": (0.1000, 0.1500, 0.3228, 0.3230),
-    "video2": (0.5772, 0.1500, 0.3228, 0.3230),
-    "subscribe": (0.5000, 0.7100, 0.1543),
+    "video1": (0.0985, 0.1476, 0.3228, 0.3228),
+    "video2": (0.5798, 0.1476, 0.3228, 0.3228),
+    "subscribe": (0.5005, 0.7101, 0.1544),
 }
 RELATED_FILE = "endcard_related.jpg"
 PROFILE = "brand/profile.png"  # the channel picture (Videos/yt-pipeline/_relaunch-art/profile_na.png, our own art)

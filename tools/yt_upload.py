@@ -214,7 +214,7 @@ def end_screen_note(folder: Path, script: dict) -> str | None:
     rel = script.get("end_screen_related") or "?"
     return (f"end screen in Studio: template '{endcard.STUDIO_TEMPLATE}', video 1 = {rel} (specific), video 2 = "
             f"'İzleyici için en iyisi', subscribe; all from {endcard.studio_time(t['endCard'], t['fps'])} to the end "
-            f"(the neon frames are drawn around these boxes)")
+            f"(the neon frames are drawn around these boxes: after saving, reopen and check them against endcard.LAYOUT)")
 
 
 def upload_captions(yt, vid: str, srt: Path) -> None:

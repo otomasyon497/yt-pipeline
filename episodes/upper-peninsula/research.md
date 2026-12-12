@@ -98,7 +98,7 @@ API once the key exists.
   Early 1900s ~75 % foreign-born (same NMU source - verify wording: may be "foreign-born or children of").
 - How Michigan got it (Toledo War): Congress offered statehood + the western U.P. for giving up the Toledo Strip;
   Jackson signed June 15, 1836; a September convention rejected it, the "Frostbitten Convention" (Dec 14, 1836)
-  accepted; statehood Jan 27, 1837. Seen as a poor trade until copper and iron were found. Michigan had claimed
+  accepted; statehood Jan 26, 1837. Seen as a poor trade until copper and iron were found. Michigan had claimed
   only the eastern U.P. before; the deal added ~9,000 sq mi (the western three-quarters). [Wikipedia Toledo War;
   michigan.gov DMVA "The Toledo War"; WorldAtlas; ruralinsights.org Frostbitten Convention]
 - Copper Country: annual output peaked 1916 at ~266 million lb (121,000 t); C&H employed 4,000+ at its height;
@@ -121,6 +121,57 @@ API once the key exists.
 - Mackinac Bridge: opened Nov 1, 1957 (state ferries ended that day; dedication June 1958); before: 45-min ferry +
   waits, up to 18 h on busy weekends; deer-season lines 15 miles from Mackinaw City to Cheboygan (historical
   marker); ~$100 M. [mackinacbridge.org history; CBS Detroit; michiganology "The Mighty Mac"; hmdb 131770]
+
+## Script-time facts 2026-12-12 (narration v2; sources in brackets)
+- **Toledo War:** acting governor Stevens T. Mason (born Oct 27, 1811, so 23 in spring 1835, "the Boy Governor") sent
+  ~1,000 (one source 1,200) militia; Ohio sent its own. Only injury: Monroe County deputy sheriff Joseph Wood, stabbed
+  with a penknife by Two Stickney during an arrest in a Toledo tavern, July 1835; he recovered. Jackson removed Mason
+  (Aug 1835); he was elected governor in Oct 1835. Congress settled it in June 1836; Michigan Territory had only a
+  non-voting delegate. [Wikipedia Toledo War, Stevens T. Mason; michigan.gov DMVA; Michiganology "The Toledo War";
+  History.com (tavern)]
+- **Conventions:** first Convention of Assent, Ann Arbor, Sept 26-30, 1836, rejected; "Frost-Bitten Convention", Ann
+  Arbor, Dec 14-15, 1836, accepted; Jackson signed statehood Jan 26, 1837 (26th state). [Michigan Manual 2021-22]
+- **Treaty of La Pointe:** Oct 4, 1842 (proclaimed Mar 23, 1843); Ojibwe ceded the western U.P., kept hunting, fishing
+  and gathering rights; MTU calls it coerced and driven by mining interests. [Wikipedia; Bad River Band; MSU geogmich
+  "Indian land cessions"; MTU "On Whose Land We Live" 2022]
+- **Ontonagon Boulder:** 3,708 lb native copper; removed 1843 by Julius Eldred (Detroit); claimed by the federal
+  government (Eldred paid $5,644.93 in 1847); Smithsonian. [Wikipedia; MSU geogmich; SI Archives]
+- **Copper rush:** "one of the first mineral rushes in the United States", six years before the California gold rush
+  (NPS Keweenaw); thousands of prospectors 1843-1846 (MSU geogmich).
+- **Calumet & Hecla:** "nearly half" of US copper in the 1870s (NPS C&H industrial core; Wikipedia: more than half
+  1871-1880). By 1914: ~1,200 houses, ten schools, a hospital, a 35,000-volume library (SAH Archipedia, Calumet Unit);
+  NPS: perks "to attract and retain a workforce", "both seeking to control and to support its workers".
+- **1913 strike:** 63 men died in Copper Country mines in 1911, "over one per week" (1913strike.mtu.edu); Gov. Ferris
+  sent the whole National Guard, "over 2,600 men" (BLS 1914 report), from July 25-27, 1913; the strike ended in April
+  1914.
+- **Quincy No. 2:** inclined skipways almost 9,300 ft; Nordberg hoist = largest mine hoist in the world, used from
+  1920 until the mine closed in 1931. [ASME landmark 96; Wikipedia Quincy Mine No. 2 Shaft Hoist House]
+- **Burt:** inventor of the solar compass (patent 1836); Sept 19, 1844 near Teal Lake (Negaunee). [Wikipedia William
+  Austin Burt; Michigan historical marker]
+- **Soo Locks tonnage:** "more than three billion tons of iron ore" since 1855, a 1955 centennial figure (NMGL "The
+  Soo Locks - One Hundred Years Ago - Summer 1955") -> narrate as "in the locks' first hundred years".
+- **Fayette:** Jackson Iron Co. 1867-1891, ~500 people, ~230,000 t charcoal pig iron; closed when the hardwood was used
+  up and demand fell; state park 1959. [Michigan DNR Fayette Historic Townsite]
+- **Seney:** Great Manistique Swamp; logged and burned; a land company dug drainage ditches and sold farms that failed;
+  land back in state ownership; refuge 1935 (CCC dikes, 7,000+ acres of pools). [USFWS Seney NWR "About us"; refuge
+  brochure]
+- **Public forest (own sum):** Hiawatha 894,836 + Ottawa 993,010 acres + ~1.8 M acres state forest = 3.69 M of the
+  U.P.'s 10.48 M acres = 35 %.
+- **Lake Superior:** ~10 % of the world's fresh surface water [NPS PIRO; Minnesota Sea Grant]. Isle Royale (Keweenaw
+  County) closed Nov 1 - Apr 15, the only national park closed in winter [NPS ISRO; NPCA]; 29,091 visits in 2025.
+- **Edmund Fitzgerald:** largest ship on the Great Lakes at her launch, June 7, 1958 (Wikipedia). Lightfoot's song
+  peaked at no. 2 on the Billboard Hot 100 in 1976 (Billboard; NPR 2025-11-06). Every vessel entering or leaving Lake
+  Superior passes Whitefish Point; 550 known wrecks, more than 200 Whitefish Point - Munising (GLSHS).
+- **Straits:** Vacationland (in service 1952): nearly 150 cars and trucks, icebreaker, made the last state ferry
+  crossing Nov 1, 1957 [hmdb 138126; Wikipedia]. Chief Wawatam train ferry 1911-1984 [Wikipedia]. Bridge 26,372 ft
+  (MBA), the longest suspension bridge between anchorages in the Western Hemisphere (ASCE). I-75 is the only Interstate
+  in the U.P., 50.5 mi from St. Ignace to the International Bridge (Wikipedia; AARoads).
+- **Distances (own, great circle):** Ironwood - St. Paul 175 mi, - Madison 237 mi, - Lansing 377 mi, - Detroit 452 mi;
+  Detroit - Washington 394 mi.
+- **People:** Marquette city 21,325 (ACS 2020-24); Houghton County Finnish ancestry 25.3 % vs US 0.18 % (ACS 2020-24
+  B04006); U.P. 303,960 vs Wyoming 588,753, the smallest state (PEP vintage 2025); Pittsburgh 307,670 (ACS 2024).
+- **Yooper:** in Merriam-Webster's Collegiate Dictionary 2014 (M-W word of the day 2014-07-22; AP 2014-05-19). Pasty:
+  brought by Cornish miners, the standard miners' lunch (MTU "The Cultural Context of the Pasty").
 
 ## Still to research (after gate 1)
 Pin with primary sources at script time: 2020 county counts via the Census API (key pending); Hiawatha/Ottawa
@@ -149,7 +200,7 @@ almost nobody come now?
 - Hook (~250): almost a third of Michigan's land, 3 people in 100 (11.6 % in 1910); teasers: a copper county that
   lost 7 in 10 people (Keweenaw), a Christmas Eve stampede (1913), 390 inches of snow in one winter, and in
   December 2026 a state senator filed a bill to make it the 51st state; the question; "The first reason ...".
-- 1. Michigan never wanted it (~400): Toledo War, Frostbitten Convention Dec 14, 1836, statehood Jan 27, 1837;
+- 1. Michigan never wanted it (~400): Toledo War, Frostbitten Convention Dec 14, 1836, statehood Jan 26, 1837;
   thin soil on old rock, short season. Map: Toledo Strip vs the U.P., then the U.P. alone.
 - 2. Copper (~600): ancient pits thousands of years old; the 1840s rush; Calumet & Hecla; Houghton County 88,098 in
   1910; the 1913-14 strike and Italian Hall (73 dead, most of them children); the long decline; 1968 strike, mines

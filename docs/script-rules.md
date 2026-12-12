@@ -99,11 +99,16 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
     CC BY, 1080p; CC BY-SA is refused; crop burned-in logos with photo_crop, start with film_start) under the words
     they show, instead of some stills.
   - Where the narration says where people live, a night-lights step (`layer: night`): towns as lights.
-  - A 16-s closing shot after the last word so YouTube's end screen never covers the narration; set the end
-    screen in Studio after upload (latest video + one related). Auto: a recap map (pipeline/outro.py; user,
-    2026-12-12: the plain one "looked empty"): the episode's most used "@red" region framed to its bounds, up to
-    9 places of the story labelled on it (icons first); `outro_region` / `outro_layer` steer it (New Mexico: the
-    state at night).
+  - A 12-s closing shot after the last word so YouTube's end screen never covers the narration (user, 2026-12-12:
+    16 s felt long). Auto: a recap map (pipeline/outro.py; user, 2026-12-12: the plain one "looked empty"): the
+    episode's most used "@red" region framed to its bounds, up to 9 places of the story labelled on it (icons first);
+    `outro_region` / `outro_layer` steer it (New Mexico: the state at night).
+  - The last 9 s are the neon end card (pipeline/endcard.py, user approved the test clip 2026-12-12, from the episode
+    after New Mexico): the recap map blurs and darkens, turquoise neon frames light up exactly around Studio's end
+    screen boxes: "WATCH NEXT" (the related video: set `end_screen_related` to its YouTube id, episode_check demands
+    it; its cover is drawn inside), "FOR YOU" (Studio: "İzleyici için en iyisi") and a "SUBSCRIBE" ring around the
+    channel picture. After upload, in Studio: import the end screen from the previous video, put the related video in
+    box 1 and start all elements at the time `yt_upload.py` prints; the boxes must stay where LAYOUT says.
   - Music: real tracks by chapter mood from music/library/ when present ("auto"), else the procedural beds.
   - Close satellite stops must be sharp: the render stops below detail 0.55 (tools/map_sharpness.py).
   - Where the image is already at its own sharpness limit (Landsat 30 m, Sentinel-2 10 m shown at native scale),

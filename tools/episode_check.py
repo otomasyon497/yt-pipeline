@@ -293,6 +293,9 @@ def main():
     pic_problems, pic_notes = picture_rules(script)
     notes += pic_notes
     problems += pic_problems
+    if script.format == "long" and script.end_card and not script.end_screen_related:  # pipeline/endcard.py
+        problems.append("end screen: set end_screen_related to the YouTube id of a related video of ours (its cover fills "
+                        "the first neon frame; the same video goes in Studio's first end screen box)")
     for n in notes:
         print("  note (review, not an error): " + n)
     problems += compares(script)

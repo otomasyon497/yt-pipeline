@@ -89,4 +89,14 @@ export type Timeline = {
 	shots: ShotData[];
 	words: Word[];
 	chapters: ChapterMark[];
+	endCard?: EndCardData | null; // long videos: neon frames around YouTube's end screen boxes (pipeline/endcard.py)
+};
+
+export type EndCardData = {
+	from: number; // frame the tubes light up (the Studio end screen starts a few frames later)
+	video1: [number, number, number, number]; // x, y, w, h in px: YouTube's first video box (the related video)
+	video2: [number, number, number, number]; // the second video box (YouTube's pick for the viewer)
+	subscribe: [number, number, number]; // centre x, centre y, diameter of the subscribe circle
+	related?: string | null; // media/<file>: the related video's cover, drawn inside video1
+	profile?: string | null; // the channel picture inside the subscribe ring (public/brand/...)
 };

@@ -203,6 +203,20 @@ def set_thumbnail(yt, vid: str, thumb: Path) -> bool:
         return False
 
 
+def end_screen_note(folder: Path, script: dict) -> str | None:
+    """What the Studio end screen needs (set via Chrome): the boxes the render's neon frames were drawn around."""
+    tl = folder / "timeline.json"
+    t = json.loads(tl.read_text(encoding="utf-8")) if tl.exists() else {}
+    if not t.get("endCard"):
+        return None
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import endcard
+    rel = script.get("end_screen_related") or "?"
+    return (f"end screen in Studio: template '{endcard.STUDIO_TEMPLATE}', video 1 = {rel} (specific), video 2 = "
+            f"'İzleyici için en iyisi', subscribe; all from {endcard.studio_time(t['endCard'], t['fps'])} to the end "
+            f"(the neon frames are drawn around these boxes)")
+
+
 def upload_captions(yt, vid: str, srt: Path) -> None:
     """Our English captions.en.srt as the video's English track (skipped if one is already there)."""
     from googleapiclient.http import MediaFileUpload  # imported here like the other uploads (left out: Texas, 2026-12-12)
@@ -446,6 +460,9 @@ def main() -> None:
         sync_playlists(yt, only={a.slug: vid})
     except Exception as e:  # the video is up; a playlist can be fixed with `yt_upload.py playlists`
         print(f"WARNING: playlists not updated ({e}); run `python tools/yt_upload.py playlists`")
+    note = end_screen_note(folder, script)
+    if note:
+        print("  " + note)
     if got["privacyStatus"] != PRIVACY:
         sys.exit(f"WARNING: the video is {got['privacyStatus']}, not {PRIVACY}. Check it in Studio now.")
 

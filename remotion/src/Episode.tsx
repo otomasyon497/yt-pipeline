@@ -5,6 +5,7 @@ import {BornNext} from './components/bornCard';
 import {Captions} from './components/Captions';
 import {ChapterTag, ChapterWindow, chapterBox} from './components/ChapterTag';
 import {CornerTag, CornerWindow, LOC_TOP, LOC_W, TopRight, belowLocator, locBottom, tagBox, type TopRightStack} from './components/CornerTag';
+import {EndCard} from './components/EndCard';
 import {Locator} from './components/Locator';
 import {OnScreenText} from './components/OnScreenText';
 import {QUESTION_TOP, QuestionCard, questionBox} from './components/QuestionCard';
@@ -208,7 +209,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	);
 };
 
-export const Episode: React.FC<Timeline> = ({shots, words, showCaptions, look, width, height, uiScale}) => {
+export const Episode: React.FC<Timeline> = ({shots, words, showCaptions, look, width, height, uiScale, endCard}) => {
 	setFrame(width, height, uiScale ?? 1); // before any map draws (see map/geometry.ts)
 	const placed = useMemo(() => moveChapters(shots), [shots]);
 	return (
@@ -218,6 +219,11 @@ export const Episode: React.FC<Timeline> = ({shots, words, showCaptions, look, w
 					<ShotFrame shot={shot} index={i} look={look ?? 'none'} prev={placed[i - 1]} next={placed[i + 1]} />
 				</Sequence>
 			))}
+			{endCard ? (
+				<Sequence from={endCard.from} layout="none">
+					<EndCard card={endCard} />
+				</Sequence>
+			) : null}
 			{showCaptions ? <Captions words={words} /> : null}
 		</AbsoluteFill>
 	);

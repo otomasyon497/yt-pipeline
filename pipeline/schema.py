@@ -459,10 +459,15 @@ class Script(BaseModel):
     # A closing shot after the last word (long videos): YouTube's end-screen boxes cover the last 5-20 s, so the
     # narration must be over by then (user, 2026-12-11). outro_sec counts from the end of the last word.
     outro: Optional["Shot"] = None
-    outro_sec: float = Field(16.0, ge=5, le=25)
+    # 12 s (user, 2026-12-12: 16 felt long): a short look at the recap map, then the last 9 s are the end screen
+    outro_sec: float = Field(12.0, ge=5, le=25)
     auto_outro: bool = True  # long videos without an `outro`: a recap map (pipeline/outro.py), else the first map view
     outro_region: Optional[str] = None  # recap region, e.g. "file:nm.geojson@red"; default: the most used "@red" one
     outro_layer: Optional[Literal["day", "night"]] = None  # recap at night (city lights) or by day
+    # Neon frames around YouTube's end screen boxes over the last 9 s (pipeline/endcard.py, user 2026-12-12) and the
+    # related video set in Studio as the first box (an 11-character YouTube id): its cover is drawn inside that frame.
+    end_card: bool = True
+    end_screen_related: Optional[str] = Field(None, pattern=r"^[A-Za-z0-9_-]{11}$")
 
     @model_validator(mode="after")
     def _defaults_2026_12_11(self):

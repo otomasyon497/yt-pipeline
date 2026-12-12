@@ -31,6 +31,7 @@ import commons
 import credits
 import devices
 import documents
+import endcard
 import landsat
 import locator
 LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inset
@@ -401,6 +402,15 @@ def prepare(slug: str) -> None:
 
     with step("timeline+audio"):
         timeline = tl.to_timeline(lay, script, media_files, style, photo_fit, locs, card_bg, docs, photo_depth, extra)
+        if not SHORT and script.end_card and script.outro is not None:  # neon frames around YouTube's end screen
+            related = None
+            if script.end_screen_related:
+                if endcard.cover(script.end_screen_related, PUBLIC_MEDIA / endcard.RELATED_FILE):
+                    related = endcard.RELATED_FILE
+                else:
+                    print(f"  WARNING: no cover for end_screen_related {script.end_screen_related}; its frame stays dark")
+            timeline["endCard"] = endcard.spec(timeline["totalFrames"], FPS, WIDTH, HEIGHT, related)
+            print(f"  end screen: Studio elements from {endcard.studio_time(timeline['endCard'], FPS)} to the end")
         for pr in devices.problems(lay, script):  # tools/episode_check.py reports these as FIX lines
             print(f"  device note: {pr}")
         (work / "timeline.json").write_text(json.dumps(timeline, indent=1), encoding="utf-8")

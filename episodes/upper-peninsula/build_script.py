@@ -497,7 +497,9 @@ P("P32",
   photo("and towns like Ishpeming,", PH_ISHPEMING, "Ishpeming"))
 P("P33",
   m(0, v(SOOWIDE, places=[SAULT, LAKE_L, HURON_L]), text="Lake Superior sits about 21 feet higher than Lake Huron"),
-  sat("In 1855, the first", -84.351, 46.503, 0.25, "The Soo Locks today", places=[SAULT]))
+  # On the Canadian border: no NAIP photograph (naip.py refuses views with Canada in them), so Sentinel-2's 10 m is
+  # the limit; 0.4 pushes in to 0.25 deg, its own pixel size (render 2 refused the push-in to 0.15: detail 0.44)
+  sat("In 1855, the first", -84.351, 46.503, 0.4, "The Soo Locks today", places=[SAULT]))
 P("P34",
   stat(0, "3 BILLION TONS", "of iron ore through the Soo Locks in their first hundred years", NMGL))
 P("P35",

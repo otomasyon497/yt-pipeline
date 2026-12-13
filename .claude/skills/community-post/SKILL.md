@@ -13,6 +13,12 @@ The YouTube Data API has no endpoint for Community posts, so Claude posts throug
 (claude-in-chrome skill first): youtube.com/@inkandorbitmaps -> Posts -> Create post (text, poll, quiz or image),
 or the scheduling option in the post composer for posts that should go out at a set time.
 
+## Every video: two posts (user, 2026-12-13: "bundan sonra bütün videolar için böyle 2 gönderi")
+Claude schedules both in Chrome right after the upload (the video may still be private); no extra OK per video,
+but show the quiz text in the upload report. `tools/yt_upload.py` prints both times after every upload.
+1. Teaser QUIZ (Test) on release day, ~6 h before the video: type 4 below.
+2. The video card 30 min after the video goes public: Release day below.
+
 ## Posting via Chrome
 1. Load the Chrome tools in one ToolSearch call, open a NEW tab, go to the channel's Posts tab.
 2. Check the signed-in channel is Ink & Orbit (@inkandorbitmaps) before typing anything; stop if it is not.

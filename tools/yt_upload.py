@@ -217,6 +217,23 @@ def end_screen_note(folder: Path, script: dict) -> str | None:
             f"(the neon frames are drawn around these boxes: after saving, reopen and check them against endcard.LAYOUT)")
 
 
+def community_note(vid: str, publish_at: str | None) -> str:
+    """The two Community posts every video gets (user, 2026-12-13), scheduled by Claude in Chrome right after the
+    upload (skill community-post): a teaser QUIZ on release day ~6 h before the video, and the video card 30 min
+    after it goes public."""
+    import datetime as dt
+    if not publish_at:
+        return f"community posts: schedule the teaser quiz + the video card (https://youtu.be/{vid}) once it has a publish time"
+    t = dt.datetime.fromisoformat(publish_at.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+    quiz = t.replace(hour=17, minute=0, second=0) if t.hour >= 17 else t - dt.timedelta(hours=6)
+    card = t + dt.timedelta(minutes=30)
+    tr = dt.timezone(dt.timedelta(hours=3))
+    def show(x):
+        return f"{x:%Y-%m-%d %H:%M} UTC ({x.astimezone(tr):%d %b %H:%M} TR)"
+    return (f"community posts (Chrome, skill community-post): teaser QUIZ at {show(quiz)}; "
+            f"video card https://youtu.be/{vid} at {show(card)}")
+
+
 def upload_captions(yt, vid: str, srt: Path) -> None:
     """Our English captions.en.srt as the video's English track (skipped if one is already there)."""
     from googleapiclient.http import MediaFileUpload  # imported here like the other uploads (left out: Texas, 2026-12-12)
@@ -466,6 +483,7 @@ def main() -> None:
     note = end_screen_note(folder, script)
     if note:
         print("  " + note)
+    print("  " + community_note(vid, got.get("publishAt") or publish_at))
     if got["privacyStatus"] != PRIVACY:
         sys.exit(f"WARNING: the video is {got['privacyStatus']}, not {PRIVACY}. Check it in Studio now.")
 

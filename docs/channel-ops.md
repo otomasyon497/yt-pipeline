@@ -17,13 +17,15 @@ done by the user in Studio or by an approved tool run; Claude drafts.
 - Never watch our own videos from the channel's account (it skews the watch history).
 
 ## Release day
-- Community post: the bare video link only, no text, no image (horizontal-channel rule).
+- Community: 2 posts per video (user, 2026-12-13), both scheduled by Claude in Chrome right after the upload
+  (skill community-post): a teaser QUIZ ~6 h before the video, and the video card (link + the video
+  attached) 30 min after it goes public. yt_upload.py prints both times.
 - Pin the debate question (youtube.pinned_comment); end screens: latest video + one related video.
 - Reply to comments with substance for the first 48 h (yt-comment skill drafts; no emojis-only, no hearts-only).
 
 ## Every week
 - 3-4 community polls / quizzes / image questions, rotated ("Would you live in X or Y?", map quiz); drafted by
-  Claude, posted by the user. Analytics -> Content -> Posts shows which type works.
+  Claude, posted by Claude in Chrome (user, 2026-12-06). Analytics -> Content -> Posts shows which type works.
 - Rival check (docs/rivals.md): new uploads, breakouts, least-viewed videos (why did they fail?).
 
 ## When a video takes off

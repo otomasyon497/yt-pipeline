@@ -1381,3 +1381,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   varied teaser phrase), photo board + 2x2 grid. UP title: user wants <=55-char myth-bust options (shown, waiting).
   Census key: user to run setx CENSUS_API_KEY themself, then say 'tamam'. NEXT: WV research + gate 1; script rules
   into docs; renderer work + UP test clip; Texas public 02:00 TR -> pinned comment + A/B check.
+- 2026-12-13 ~22:00 TR: CENSUS_API_KEY set by the user, tested OK (WV 2020 = 1,793,716; key never printed). UP TITLE
+  changed by the user's choice (myth-bust, GTA lesson): "Why Michigan's Upper Peninsula Is Empty (Not Just Snow)"
+  (55 chars; API update kept description, 12 tags, category 24; script.json title updated). Thumbnail A/B unchanged.

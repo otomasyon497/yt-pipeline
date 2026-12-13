@@ -1391,3 +1391,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   research.md (Census API key works), outline + budget, 5 titles, 3 openings (hook_check 10 rules), cover idea -> gate 1.
   Renderer work (one-map hook: callout numbers on the map, layer entrance animations, gentle turn; photo board with
   'place, year' caption + 2x2 grid) + UP ~40-s test clip: after WV gate 1 is with the user.
+- 2026-12-13 ~21:45 TR: all data keys tested OK (BLS, FRED, DATA_GOV = NPS + Smithsonian, NOAA, NASS; BEA skipped).
+  Aiden Maps studied (docs/style-study-aiden-maps-2026-12-13.md). USER DECISION: the 3 Jan West Virginia video
+  integrates CX + GTA + Aiden Maps lessons in our own look (docs/plan-wv-style-integration-2026-12-13.md); 3D terrain
+  YES after a test clip the user OKs; one of three A/B covers = relief/3D map cover. Next: WV research -> gate 1;
+  devices (callout, measure line, entrance animations, cross-section, relief base, photo board) + UP hook test clip.

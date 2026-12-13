@@ -2,14 +2,12 @@
 
 Every video gets the same Studio end screen (STUDIO_TEMPLATE: two videos + subscribe), so its boxes are always in the
 same places: LAYOUT holds them as fractions of the frame, measured in the Studio end screen editor, and
-remotion/src/components/EndCard.tsx draws the tubes around them over the last SECONDS of the video. The related
-video's cover (script `end_screen_related`) and the channel picture are drawn inside as well, so a frame is never empty
-where YouTube hides end screens (mobile web, viewers who hide them). Studio: the same related video in box 1,
-"İzleyici için en iyisi" in box 2, the subscribe circle, all from `studio_time()` to the end (yt_upload.py prints it).
+remotion/src/components/EndCard.tsx draws the tubes around them over the last SECONDS of the video. Nothing is drawn
+inside (user, 2026-12-13: a cover or channel picture baked into the video looks like a link but cannot be clicked):
+YouTube fills the frames with its own clickable elements. Studio: the related video (script `end_screen_related`) in
+box 1, "İzleyici için en iyisi" in box 2, the subscribe element in the ring, all from `studio_time()` to the end
+(yt_upload.py prints it).
 """
-import urllib.request
-from pathlib import Path
-
 SECONDS = 9.0  # the end screen: the last 9 s (outro_sec 12 = 0.6 s breath + ~2.4 s recap map + 9 s; YouTube allows 5-20)
 LIGHT_UP = 6  # frames until the tubes are fully lit: the Studio elements start here
 STUDIO_TEMPLATE = "Videodan içe aktar: New Mexico (ZWFjF4tT0jM); then box 1 = the related video"
@@ -23,33 +21,13 @@ LAYOUT = {
     "video2": (0.5798, 0.1476, 0.3228, 0.3228),
     "subscribe": (0.5005, 0.7101, 0.1544),
 }
-RELATED_FILE = "endcard_related.jpg"
-PROFILE = "brand/profile.png"  # the channel picture (Videos/yt-pipeline/_relaunch-art/profile_na.png, our own art)
-
-
-def cover(video_id: str, out: Path) -> bool:
-    """Download a video's current YouTube thumbnail (largest available)."""
-    for name in ("maxresdefault", "sddefault", "hqdefault"):
-        try:
-            with urllib.request.urlopen(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg", timeout=20) as r:
-                data = r.read()
-        except Exception:
-            continue
-        if len(data) > 5000:  # YouTube answers a missing size with a tiny grey placeholder
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(data)
-            return True
-    return False
-
-
-def spec(total_frames: int, fps: int, width: int, height: int, related: str | None) -> dict:
+def spec(total_frames: int, fps: int, width: int, height: int) -> dict:
     """Timeline props (Remotion EndCardData): when the tubes light up and YouTube's boxes in pixels."""
     def box(b):
         return [round(b[0] * width), round(b[1] * height), round(b[2] * width), round(b[3] * height)]
     cx, cy, d = LAYOUT["subscribe"]
     return {"from": total_frames - round(SECONDS * fps), "video1": box(LAYOUT["video1"]), "video2": box(LAYOUT["video2"]),
-            "subscribe": [round(cx * width), round(cy * height), round(d * width)], "related": related,
-            "profile": PROFILE}
+            "subscribe": [round(cx * width), round(cy * height), round(d * width)]}
 
 
 def studio_time(card: dict, fps: int) -> str:

@@ -2304,7 +2304,7 @@
           "places": [
            {
             "name": "Fayette",
-            "lon": -86.792,
+            "lon": -86.668,
             "lat": 45.717,
             "kind": "site",
             "label": "Fayette"
@@ -2336,7 +2336,7 @@
        "at": "called Fayette on the",
        "photo": "File:Fayette Blast Furnace Complex.jpg",
        "from_map": [
-        -86.792,
+        -86.668,
         45.717
        ],
        "on_screen_text": "Fayette's blast furnaces, today a state park"
@@ -2357,7 +2357,7 @@
         "steps": [
          {
           "view": {
-           "lon": -86.792,
+           "lon": -86.668,
            "lat": 45.717,
            "span": 0.08
           },
@@ -2365,7 +2365,7 @@
           "places": [
            {
             "name": "Fayette",
-            "lon": -86.792,
+            "lon": -86.668,
             "lat": 45.717,
             "kind": "site",
             "label": "Fayette"

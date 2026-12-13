@@ -1,12 +1,13 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {display} from '../theme';
 import type {EndCardData} from '../types';
 
 // The end screen of every long video (user, 2026-12-12): the recap map dims and turquoise neon tubes light up exactly
 // around the boxes YouTube draws there (Studio end screen: two videos + subscribe, the same places in every video,
-// pipeline/endcard.py). The related video's cover and the channel picture are drawn inside as well, so a frame is
-// never empty where YouTube hides end screens (mobile web, viewers who hide them).
+// pipeline/endcard.py). Nothing is drawn inside (user, 2026-12-13: a baked-in cover or channel picture looks like a
+// link but cannot be clicked): YouTube's own clickable elements fill the frames and the ring.
+const INSIDE = 'linear-gradient(160deg, #13203d 0%, #0b1324 100%)'; // the empty screen under YouTube's element
 const NEON = '40, 240, 228'; // turquoise glow
 const CORE = '232, 255, 253'; // the tube's bright core
 const M = 10; // px between YouTube's box and the tube
@@ -31,15 +32,13 @@ const Label: React.FC<{text: string; x: number; y: number; w: number; o: number;
 );
 
 // One tube around a YouTube box (x, y, w, h) with its label above (or below when there is no room above).
-const Frame: React.FC<{box: [number, number, number, number]; f: number; label: string; children?: React.ReactNode}> = ({box, f, label, children}) => {
+const Frame: React.FC<{box: [number, number, number, number]; f: number; label: string}> = ({box, f, label}) => {
 	const [x, y, w, h] = box;
 	const o = neon(f);
-	const inner = Math.min(1, Math.max(0, (f - 4) / 8)); // the picture inside comes up with the light
+	const inner = Math.min(1, Math.max(0, (f - 4) / 8)); // the empty screen comes up with the light
 	return (
 		<>
-			<div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 8, overflow: 'hidden', opacity: inner, background: '#0b1324'}}>
-				{children}
-			</div>
+			<div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 8, opacity: inner, background: INSIDE}} />
 			<div
 				style={{
 					position: 'absolute', left: x - M, top: y - M, width: w + 2 * M, height: h + 2 * M, borderRadius: 16,
@@ -62,22 +61,10 @@ export const EndCard: React.FC<{card: EndCardData}> = ({card}) => {
 			<AbsoluteFill style={{backdropFilter: `blur(${9 * dim}px)`}} />
 			<AbsoluteFill style={{background: `rgba(3, 8, 20, ${0.56 * dim})`}} />
 			<AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,${0.45 * dim}) 100%)`}} />
-			<Frame box={card.video1} f={f} label="WATCH NEXT">
-				{card.related ? (
-					<Img src={staticFile(`media/${card.related}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-				) : null}
-			</Frame>
-			<Frame box={card.video2} f={f - 5} label="FOR YOU">
-				<div style={{width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-					background: 'linear-gradient(160deg, #13203d 0%, #0b1324 100%)'}}>
-					<div style={{width: 0, height: 0, borderTop: '34px solid transparent', borderBottom: '34px solid transparent',
-						borderLeft: `56px solid rgba(${CORE},0.85)`, filter: `drop-shadow(0 0 10px rgba(${NEON},0.8))`, marginLeft: 12}} />
-				</div>
-			</Frame>
-			{card.profile ? (
-				<Img src={staticFile(card.profile)} style={{position: 'absolute', left: cx - d / 2, top: cy - d / 2, width: d, height: d,
-					borderRadius: '50%', opacity: Math.min(1, Math.max(0, (f - 14) / 8))}} />
-			) : null}
+			<Frame box={card.video1} f={f} label="WATCH NEXT" />
+			<Frame box={card.video2} f={f - 5} label="FOR YOU" />
+			<div style={{position: 'absolute', left: cx - d / 2, top: cy - d / 2, width: d, height: d, borderRadius: '50%',
+				background: INSIDE, opacity: Math.min(1, Math.max(0, (f - 14) / 8))}} />
 			<div
 				style={{
 					position: 'absolute', left: cx - d / 2 - M, top: cy - d / 2 - M, width: d + 2 * M, height: d + 2 * M, borderRadius: '50%',

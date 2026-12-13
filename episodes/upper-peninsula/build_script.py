@@ -291,7 +291,7 @@ MACKINAW_CITY = place("Mackinaw City", -84.728, 45.784, "Mackinaw City", "city")
 WHITEFISH = place("Whitefish Point", -84.957, 46.770, "Whitefish Point", "site")
 MUNISING = place("Munising", -86.648, 46.411, "Munising", "city")
 SENEY = place("Seney", -85.951, 46.349, "Seney", "site")
-FAYETTE = place("Fayette", -86.792, 45.717, "Fayette", "site")
+FAYETTE = place("Fayette", -86.668, 45.717, "Fayette", "site")  # Wikipedia: Fayette Historic State Park (-86.792 was 10 km out in Big Bay de Noc: render 3, 9:27 all water)
 GAY = place("Gay", -88.165, 47.226, "Gay", "site")
 LA_POINTE = place("La Pointe", -90.787, 46.778, "La Pointe (treaty, 1842)", "site")
 ANN_ARBOR = place("Ann Arbor", -83.743, 42.281, "Ann Arbor", "city")
@@ -507,10 +507,10 @@ P("P35",
   photo("The furnaces, the factories,", PH_GARY, "Steel mills, Gary, Indiana"))
 P("P36",
   m(0, v(FAYV, places=[FAYETTE, ESCANABA]), year=1867),
-  photo("called Fayette on the", PH_FAYETTE, "Fayette's blast furnaces, today a state park", from_map=[-86.792, 45.717]),
+  photo("called Fayette on the", PH_FAYETTE, "Fayette's blast furnaces, today a state park", from_map=[-86.668, 45.717]),
   stat("By 1891, the trees", "1867 → 1891", "Fayette's furnaces: the trees ran out, the demand for iron fell",
        "Michigan DNR, Fayette Historic Townsite"),
-  sat("Most of the families", -86.792, 45.717, 0.08, "Fayette Historic State Park today", places=[FAYETTE]))
+  sat("Most of the families", -86.668, 45.717, 0.08, "Fayette Historic State Park today", places=[FAYETTE]))
 P("P37",
   photo(0, PH_LOGS_BANKS, "White pine logs, northern Michigan"),
   photo("and by 1910 almost", PH_LOGS_SLED, "A load of white pine logs"))

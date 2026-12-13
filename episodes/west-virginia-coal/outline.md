@@ -1,5 +1,8 @@
 # West Virginia coal country: gate 1 (2026-12-13) - 3 Jan 2027, 23:00 UTC
 
+USER'S PICKS (2026-12-13): title 1 "Why West Virginia Keeps Losing People (Not Just Coal)"; opening C (the flat
+ground, our own measurement). Slug west-virginia-coal.
+
 ## Titles (max 55 characters)
 1. Why West Virginia Keeps Losing People (Not Just Coal)   (53) - myth in the title, like "(Not Just Snow)"
 2. Why West Virginia Has Fewer People Than in 1950          (46) - the verified "only state" fact

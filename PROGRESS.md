@@ -1402,3 +1402,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   (5 titles, covers C1/C2 + relief map, openings A and B 10/10 on hook_check, 8 chapters, 2,950 words = 18.6 min).
   NEW: pipeline/dem.py (USGS 3DEP, tiled + retries; slope, mask, profile) + tools/terrain_stats.py (flat-land share);
   WV + Ohio measurement running (3DEP 504s on one big request -> 1000-px tiles). Opening C waits for it.
+- 2026-12-13 ~22:50 TR: flat-land measurement done (WV 19.4 % under 5 deg vs Ohio 80.2 %; mean slope 11.9 vs 2.8 deg).
+  GATE 1 PASSED: user picked title "Why West Virginia Keeps Losing People (Not Just Coal)" + opening C (flat ground,
+  hook_check 10/10). Next: verify the remaining facts, narration draft -> fact-check -> user's text OK -> voice;
+  devices + UP hook test clip in parallel.

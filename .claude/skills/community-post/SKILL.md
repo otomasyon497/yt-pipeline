@@ -34,7 +34,13 @@ but show the quiz text in the upload report. `tools/yt_upload.py` prints both ti
   with the composer's Video button: paste the URL in its search, it finds our private/scheduled video -> Ekle.
   The composer refuses an empty text, so the link stays as the text above the card (learned 2026-12-13).
 
-## Every week: 3-4 posts, rotate the types
+## Between videos: Wednesday + Friday 17:00 UTC (user, 2026-12-13: "videolar dışında da gönderi... 2-3 güne bir")
+The user approved all four types below (1 poll, 2 map quiz, 3 number guess as a QUIZ, plus a next-topic vote:
+3-4 candidates that pass `topic_radar.py --check`, and we really make the winner). Rotate them; each post links one
+of our public videos with the URL in the post text (clickable; the release-day card rule is separate). Quizzes show
+the answer at once, so no 'answer tomorrow' posts. Log every one in docs/community-posts.md.
+
+### Types
 1. **Poll** "Would you rather": two real places or choices from a recent episode.
    e.g. "Panhandle in 1935: join the Last Man Club, or load the truck?" Options short (max 65 characters each).
 2. **Map quiz**: an image of one of our own maps (render still or cover_map output, never someone else's image)

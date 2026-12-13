@@ -1406,3 +1406,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   GATE 1 PASSED: user picked title "Why West Virginia Keeps Losing People (Not Just Coal)" + opening C (flat ground,
   hook_check 10/10). Next: verify the remaining facts, narration draft -> fact-check -> user's text OK -> voice;
   devices + UP hook test clip in parallel.
+- 2026-12-13 ~23:20 TR: events verified (Blair Mountain, Buffalo Creek >=118, 2016 floods 23, New River Gorge 2020 +
+  1.8 M visitors 2024). NARRATION DRAFT 1: episodes/west-virginia-coal/drafts/narration.md, 1,830 words (target 2,950,
+  min 2,580), 19.7 words/sentence, 20 open [CHECK]/[MEASURE]/[ADD] marks. NEXT: fill with sourced material, no filler:
+  ch1 cross-section numbers near Welch (dem.profile) + flat land made by mining; ch2 N&W dates, company towns, McDowell
+  migrants; ch3 Hobet Landsat + valley fills; ch4 McDowell's top owners (land study Table 3.4 text) + task force on
+  taxes; ch5 Buffalo Creek report details; ch6 median age (ACS), Hillbilly Highway source, overdose rate (CDC, one
+  line), Ascend WV; ch7 park economy, Hatfield-McCoy Trails. Then fact-check -> humanizer edit -> Turkish summary for
+  the user's text OK -> voice. Tonight 02:00 TR: Texas public -> comment + pin + A/B check (user writes).

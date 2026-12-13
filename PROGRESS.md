@@ -1434,3 +1434,7 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-13 ~23:10 TR: user reviewed the 2D test clip: liked it; fix = US-view callouts too close to the right edge
   (DONE db9dfc0: callouts stay inside the safe area). User: prepare everything for 3 Jan and take the full render, but
   FIRST a 3D terrain test clip (picked "Önce 3D deneme klibi"). Plan: .omc/plans/wv-3d-terrain-test.md (local).
+- 2026-12-14 ~00:05 TR: 3D TEST CLIP DONE (commit fe9b681, run 49162524057): 19.4 s silent, 2 terrain3d shots (Keystone
+  10 km x2, southern coalfields 50 km x2.5), swangle WebGL works on the runner. Downloaded to
+  %USERPROFILE%\Videos\yt-pipeline\wv-3d-test\wv-3d-test.mp4; release + tag deleted. WAITING: the user's verdict on 3D;
+  then WV full production (plan step 8 in .omc/plans/wv-3d-terrain-test.md).

@@ -1384,3 +1384,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-13 ~22:00 TR: CENSUS_API_KEY set by the user, tested OK (WV 2020 = 1,793,716; key never printed). UP TITLE
   changed by the user's choice (myth-bust, GTA lesson): "Why Michigan's Upper Peninsula Is Empty (Not Just Snow)"
   (55 chars; API update kept description, 12 tags, category 24; script.json title updated). Thumbnail A/B unchanged.
+- 2026-12-13 ~22:30 TR: SCRIPT RULES DONE (commit): hook-guide rules 6/12 amended + 14-18 (one-map hook, 3-4 numbers in
+  minute 1, 17-20-word sentences, map-pointing lines, new teaser phrase); hook_check +FEW NUMS/MAP LINE/FLOW/FRESH
+  (our hooks 5-6/10, rivals 7-9/10); episode_check flow_rules (FIX for new scripts, notes for voiced ones; UP still OK).
+  STARTED West Virginia coal country (slug west-virginia-coal, 3 Jan 2027): rival transcripts -> competitors.md, then
+  research.md (Census API key works), outline + budget, 5 titles, 3 openings (hook_check 10 rules), cover idea -> gate 1.
+  Renderer work (one-map hook: callout numbers on the map, layer entrance animations, gentle turn; photo board with
+  'place, year' caption + 2x2 grid) + UP ~40-s test clip: after WV gate 1 is with the user.

@@ -1373,3 +1373,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   public' -> starts by itself at 2026-12-27 23:00Z. Community: UP quiz 27 Dec 20:00 TR (isCorrect f,f,T) + card
   28 Dec 02:30 TR verified in Planlananlar. NEXT: Texas public 14 Dec 02:00 TR -> pinned comment + A/B check; map
   quiz 23 Dec + next-topic vote 25 Dec drafts to show the user.
+- 2026-12-13 ~21:30 TR: Texas description 'Watch next' title fixed (API; title/category/9 tags unchanged). Rival report
+  (30 d, docs/rival-report-2026-12-13.md) + demand checks: West Virginia/Appalachia PASS 6, Alaska PASS 5 (mostly
+  off-topic), South Texas / Texas Big Bend / North of SF FAIL. USER CHOSE 3 JAN TOPIC = WEST VIRGINIA COAL COUNTRY.
+  Style study of Coordinate X + Ground Truth Atlas (docs/style-study-coordinate-x-2026-12-13.md); user picked: one-map
+  hook (UP ~40-s test clip first), script rules (3-4 numbers in minute 1, ~17-20-word sentences, map-pointing lines,
+  varied teaser phrase), photo board + 2x2 grid. UP title: user wants <=55-char myth-bust options (shown, waiting).
+  Census key: user to run setx CENSUS_API_KEY themself, then say 'tamam'. NEXT: WV research + gate 1; script rules
+  into docs; renderer work + UP test clip; Texas public 02:00 TR -> pinned comment + A/B check.

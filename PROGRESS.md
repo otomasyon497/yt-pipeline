@@ -1414,3 +1414,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   taxes; ch5 Buffalo Creek report details; ch6 median age (ACS), Hillbilly Highway source, overdose rate (CDC, one
   line), Ascend WV; ch7 park economy, Hatfield-McCoy Trails. Then fact-check -> humanizer edit -> Turkish summary for
   the user's text OK -> voice. Tonight 02:00 TR: Texas public -> comment + pin + A/B check (user writes).
+- 2026-12-13 ~23:45 TR: user asked "has the test render started?" -> NOT YET (devices not coded). User: test clips
+  SILENT, no ElevenLabs. PRIORITY NOW: code the devices (callout numbers on the map, thin leader labels, measure line,
+  layer entrance animations, cross-section block, height-coloured relief base) and render a ~40-s SILENT West
+  Virginia hook test clip (opening C timing at 167 wpm) on Actions; then 3D terrain test. WV script fill after that.
+  Geoff video studied: "(c) MapTiler" = paid for commercial use; we use NAIP + Sentinel-2 + 3DEP + OSM instead.

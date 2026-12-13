@@ -56,3 +56,17 @@
 ## Never ours
 Google Earth Studio footage (Google's terms), other people's interview clips, stock drone footage, their chapter
 cards, their exact layouts or colours.
+
+## Geography by Geoff "Why America's Massive Dead Zone Is Expanding" (J5aOTXVNZiY, 1 Dec 2026, 19:06, 1.32 M views,
+## 1.14 M subscribers) - the user asked about the "MapTiler" text bottom left
+- The map shots carry "(c) MapTiler (c) OpenStreetMap contributors": MapTiler's map/satellite service, usually through
+  a map-animation tool (e.g. the GEOlayers plugin for After Effects). Globe-like satellite views of the US, night
+  lights, highlighted regions; striped chapter cards; stock drone footage (Envato/Storyblocks); presenter on camera;
+  3D layer diagrams ("2,176 YEARS").
+- MapTiler licence (2026-12-13 search): the free Cloud plan is non-commercial only; video export is a commercial
+  feature; free satellite data is non-commercial too. A monetised channel needs a paid plan: against our free-tier +
+  commercial-licence rule unless the user decides to pay.
+- What we can do ourselves, free and commercially safe, at equal or better detail in the US: NAIP aerial photos
+  (USDA, public domain, 0.6-1 m), Sentinel-2 (10 m, free incl. commercial with credit), Landsat (public domain),
+  USGS 3DEP elevation (public domain: relief, cross-sections, 3D terrain; pipeline/dem.py), OpenStreetMap roads,
+  railroads, rivers and towns (ODbL: free incl. commercial, needs an on-screen "(c) OpenStreetMap contributors").

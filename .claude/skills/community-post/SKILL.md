@@ -23,6 +23,10 @@ or the scheduling option in the post composer for posts that should go out at a 
 ## Release day (docs/channel-ops.md)
 - The bare video link only (`https://youtu.be/<id>`): no text, no image. YouTube shows the title and cover in the
   viewer's own language.
+- Schedule it in advance for 30 min after the video goes public (composer -> arrow next to Gönder -> Yayın planla;
+  the zone is the user's local GMT+3). A link typed into a post for a still-private video gets no card, so add it
+  with the composer's Video button: paste the URL in its search, it finds our private/scheduled video -> Ekle.
+  The composer refuses an empty text, so the link stays as the text above the card (learned 2026-12-13).
 
 ## Every week: 3-4 posts, rotate the types
 1. **Poll** "Would you rather": two real places or choices from a recent episode.

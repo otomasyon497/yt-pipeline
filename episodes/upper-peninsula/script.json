@@ -15,7 +15,11 @@
  "photo_motion": "kenburns",
  "devices": true,
  "sources": [
-  "episodes/upper-peninsula/research.md and factcheck.md"
+  "episodes/upper-peninsula/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "Counties: US Census Bureau; states and Lake Superior: Natural Earth (geo/make_regions.py)",
+  "The Toledo Strip and the 1842 cession are drawn from county lines (approximate)",
+  "Routes (the Erie Canal, the ore boats, the Fitzgerald's last trip, the ferry line) drawn through main points (approximate)"
  ],
  "thumbnail": {
   "text": "MICHIGAN DIDN'T WANT IT"
@@ -34,26 +38,360 @@
        "stat": {
         "value": "SB 1248",
         "label": "December 2026: a bill to make the Upper Peninsula the 51st state",
-        "source": "Michigan Senate; Bridge Michigan / Michigan Public, 2026-12-09"
+        "source": "Bridge Michigan / Michigan Public, 2026-12-09"
        }
+      },
+      {
+       "type": "map",
+       "at": "northern part of his",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.416,
+           "lat": 44.981,
+           "span": 29.667
+          },
+          "highlight": [
+           "file:up.geojson@neutral",
+           "file:lp.geojson@neutral"
+          ]
+         },
+         {
+          "at": "That northern part is",
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "bigger than nine American",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -48.979,
+           "lat": 28.119,
+           "span": 163.952
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "Rhode Island@alt",
+           "Delaware@alt",
+           "Connecticut@alt",
+           "New Jersey@alt",
+           "Massachusetts@alt",
+           "New Hampshire@alt",
+           "Vermont@alt",
+           "Maryland@alt"
+          ]
+         },
+         {
+          "at": "Yet only three percent",
+          "layer": "night"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Smaller than the U.P. by land: these 8 states, and Hawaii"
+      },
+      {
+       "type": "photo",
+       "at": "Most people blame the",
+       "photo": "File:Winter scenery on Keweenaw Point, \"Hotel de Flap-Jack.\" (NYPL NYPG90-F397-G90F397 062F).tiff",
+       "on_screen_text": "Winter on Keweenaw Point (old stereograph)"
+      },
+      {
+       "type": "photo",
+       "at": "and about a ninth",
+       "photo": "File:Calumet, Michigan panorama c1900.jpg",
+       "year": 1910,
+       "on_screen_text": "Calumet, a copper town, around 1900"
+      },
+      {
+       "type": "photo",
+       "at": "So why does almost",
+       "photo": "File:Pictured Rocks National Lakeshore, Michigan.jpg",
+       "on_screen_text": "Pictured Rocks, on Lake Superior"
       }
      ]
     },
     {
      "text": "The peninsula covers nearly a third of Michigan's land. For every square mile of it, there are about eighteen people. In the rest of Michigan, there are about two hundred and forty.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.214,
+           "lat": 44.981,
+           "span": 29.667
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Marquette",
+            "lon": -87.395,
+            "lat": 46.544,
+            "kind": "city",
+            "label": "Marquette"
+           },
+           {
+            "name": "Sault Ste. Marie",
+            "lon": -84.345,
+            "lat": 46.495,
+            "kind": "city",
+            "label": "Sault Ste. Marie"
+           },
+           {
+            "name": "Ironwood",
+            "lon": -90.171,
+            "lat": 46.455,
+            "kind": "city",
+            "label": "Ironwood"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Upper Peninsula: 29 % of Michigan's land"
+      },
+      {
+       "type": "chart",
+       "at": "For every square mile",
+       "chart": {
+        "type": "bar",
+        "title": "People per square mile, 2020",
+        "unit": "people",
+        "data": [
+         [
+          "Upper Peninsula",
+          18
+         ],
+         [
+          "Rest of Michigan",
+          243
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 0,
+        "reveal": [
+         "In the rest of"
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "And it never really emptied out. For a hundred years, it has held roughly three hundred thousand people, about as many as the city of Pittsburgh, while the rest of Michigan nearly tripled. Somewhere around 1920, the people simply stopped coming.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Upper Peninsula, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1900",
+          261362
+         ],
+         [
+          "1910",
+          325628
+         ],
+         [
+          "1920",
+          332556
+         ],
+         [
+          "1930",
+          318676
+         ],
+         [
+          "1950",
+          302258
+         ],
+         [
+          "1970",
+          304347
+         ],
+         [
+          "1980",
+          319757
+         ],
+         [
+          "2000",
+          317616
+         ],
+         [
+          "2010",
+          311361
+         ],
+         [
+          "2020",
+          301608
+         ]
+        ],
+        "source": "US Census Bureau (census)",
+        "highlight": 2
+       }
+      },
+      {
+       "type": "chart",
+       "at": "while the rest of",
+       "chart": {
+        "type": "bar",
+        "title": "1920 → 2020",
+        "unit": "million people",
+        "data": [
+         [
+          "U.P., 1920",
+          0.333
+         ],
+         [
+          "U.P., 2020",
+          0.302
+         ],
+         [
+          "Rest of Michigan, 1920",
+          3.34
+         ],
+         [
+          "Rest of Michigan, 2020",
+          9.78
+         ]
+        ],
+        "source": "US Census Bureau (census)",
+        "highlight": 3
+       }
+      }
+     ]
     },
     {
      "text": "Along the way, we will find a copper county that lost seven of every ten people. A Christmas party in 1913 that ended on a staircase. A winter with almost four hundred inches of snow. And an ore ship that vanished on Lake Superior with twenty-nine men, without ever sending a distress call.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.421,
+           "lat": 47.607,
+           "span": 5.532
+          },
+          "highlight": [
+           "file:county_keweenaw.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Keweenaw County, 1910 → 2020: 7,156 → 2,046 people"
+      },
+      {
+       "type": "photo",
+       "at": "A Christmas party in",
+       "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1450).jpg",
+       "on_screen_text": "Calumet, December 1913"
+      },
+      {
+       "type": "stat",
+       "at": "A winter with almost",
+       "stat": {
+        "value": "390 INCHES",
+        "label": "of snow in one Keweenaw winter, 1978-79 (unofficial gauge)",
+        "source": "Keweenaw County snow record (Delaware gauge)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And an ore ship",
+       "photo": "File:Edmund Fitzgerald-USACE.jpg",
+       "on_screen_text": "The Edmund Fitzgerald"
+      }
+     ]
     },
     {
      "text": "Today on Ink & Orbit, we follow the copper, the iron and the lake, to see why the people stopped coming. The first reason is that Michigan never wanted this land at all.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.946,
+           "lat": 46.639,
+           "span": 14.563
+          },
+          "highlight": [
+           "file:up.geojson@neutral"
+          ]
+         },
+         {
+          "at": "the copper, the iron",
+          "places": [
+           {
+            "name": "Copper",
+            "lon": -88.35,
+            "lat": 47.05,
+            "kind": "label",
+            "label": "COPPER"
+           }
+          ]
+         },
+         {
+          "at": "the iron and the",
+          "places": [
+           {
+            "name": "Iron",
+            "lon": -87.9,
+            "lat": 46.25,
+            "kind": "label",
+            "label": "IRON"
+           }
+          ]
+         },
+         {
+          "at": "the lake, to see",
+          "places": [
+           {
+            "name": "Lake Superior",
+            "lon": -87.4,
+            "lat": 47.75,
+            "kind": "label",
+            "label": "LAKE SUPERIOR"
+           }
+          ]
+         },
+         {
+          "at": "Michigan never wanted this",
+          "highlight": [
+           "file:up.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -63,31 +401,512 @@
    "paragraphs": [
     {
      "text": "In 1835, Michigan and Ohio nearly went to war over a narrow strip of land along their border. Inside it was the lake port of Toledo.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.673,
+           "lat": 42.164,
+           "span": 32.367
+          },
+          "highlight": [
+           "file:lp.geojson@neutral",
+           "Ohio@alt"
+          ]
+         },
+         {
+          "at": "a narrow strip of",
+          "highlight": [
+           "file:toledo_strip.geojson@red"
+          ]
+         },
+         {
+          "at": "the lake port of",
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1835
     },
     {
      "text": "Michigan's acting governor, Stevens Mason, was twenty-three years old. People called him the Boy Governor. He sent about a thousand militiamen to hold the strip, and Ohio sent its own. The only real casualty was a Michigan deputy sheriff, stabbed in a Toledo tavern while he tried to make an arrest. He survived.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Thomas Mickell Burnham - Stevens Thomson Mason - 57.268 - Detroit Institute of Arts.jpg",
+       "on_screen_text": "Stevens T. Mason, Michigan's 'Boy Governor'"
+      },
+      {
+       "type": "map",
+       "at": "He sent about a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.76,
+           "lat": 41.906,
+           "span": 3.024
+          },
+          "highlight": [
+           "file:toledo_strip.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -83.25,
+             42.25
+            ],
+            "to": [
+             -83.62,
+             41.73
+            ],
+            "color": "red",
+            "label": "Michigan militia",
+            "bend": 0.15
+           }
+          ]
+         },
+         {
+          "at": "and Ohio sent its",
+          "arrows": [
+           {
+            "from": [
+             -83.75,
+             41.15
+            ],
+            "to": [
+             -83.8,
+             41.66
+            ],
+            "color": "blue",
+            "label": "Ohio militia",
+            "bend": -0.15
+           }
+          ],
+          "view": {
+           "lon": -83.76,
+           "lat": 41.648,
+           "span": 4.358
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "The only real casualty",
+       "stat": {
+        "value": "1 STABBED",
+        "label": "The Toledo War's only real casualty: a Michigan deputy. He survived.",
+        "source": "Michigan DMVA; Toledo War histories"
+       }
+      }
+     ]
     },
     {
      "text": "President Andrew Jackson removed Mason from office, and that autumn Michigan's voters elected him governor anyway. Then Congress, where Ohio had votes and Michigan had none, settled the fight in 1836. Ohio would keep Toledo. Michigan could join the Union only if it gave the strip up, and as compensation it would get most of the Upper Peninsula: forest, swamp and rock that few people in Michigan had ever seen.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:JACKSON, Andrew-President (BEP engraved portrait).jpg",
+       "on_screen_text": "President Andrew Jackson"
+      },
+      {
+       "type": "map",
+       "at": "Then Congress, where Ohio",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -82.219,
+           "lat": 42.164,
+           "span": 32.367
+          },
+          "highlight": [
+           "Ohio@alt",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Washington",
+            "lon": -77.037,
+            "lat": 38.907,
+            "kind": "capital",
+            "label": "Washington"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -77.037,
+             38.907
+            ],
+            "to": [
+             -83.6,
+             41.7
+            ],
+            "color": "red",
+            "bend": 0.15,
+            "label": "Congress decides, 1836"
+           }
+          ]
+         },
+         {
+          "view": {
+           "lon": -84.04,
+           "lat": 41.794,
+           "span": 3.248
+          },
+          "highlight": [
+           "file:toledo_strip.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ],
+          "at": "Ohio would keep Toledo"
+         },
+         {
+          "view": {
+           "lon": -85.309,
+           "lat": 44.981,
+           "span": 29.667
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "at": "as compensation it would"
+         },
+         {
+          "view": {
+           "lon": -86.218,
+           "lat": 46.93,
+           "span": 15.728
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ],
+          "at": "forest, swamp and rock"
+         }
+        ],
+        "cut": true
+       },
+       "year": 1836
+      }
+     ]
     },
     {
      "text": "In September, a convention in Ann Arbor voted the deal down. In December, a second convention met in the same town and accepted it. People still call it the Frostbitten Convention. A few weeks later, in January 1837, Michigan became the twenty-sixth state.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.673,
+           "lat": 42.145,
+           "span": 4.331
+          },
+          "places": [
+           {
+            "name": "Ann Arbor",
+            "lon": -83.743,
+            "lat": 42.281,
+            "kind": "city",
+            "label": "Ann Arbor"
+           },
+           {
+            "name": "Detroit",
+            "lon": -83.046,
+            "lat": 42.331,
+            "kind": "city",
+            "label": "Detroit"
+           },
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In December, a second",
+       "stat": {
+        "value": "DECEMBER 1836",
+        "label": "Ann Arbor's second convention, the 'Frostbitten Convention', accepts the deal",
+        "source": "Michigan Manual"
+       }
+      },
+      {
+       "type": "map",
+       "at": "A few weeks later,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.933,
+           "lat": 45.574,
+           "span": 32.04
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Michigan, the 26th state: January 26, 1837"
+      }
+     ]
     },
     {
      "text": "It looked like a bad trade. Toledo sat on Lake Erie, on the water route to New York. The Upper Peninsula was cut off from the rest of Michigan by water, and from almost everything else by distance.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.35,
+           "lat": 42.46,
+           "span": 14.04
+          },
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           },
+           {
+            "name": "New York",
+            "lon": -74.006,
+            "lat": 40.713,
+            "kind": "city",
+            "label": "New York"
+           }
+          ]
+         },
+         {
+          "at": "Toledo sat on Lake",
+          "routes": [
+           {
+            "from": [
+             -83.555,
+             41.654
+            ],
+            "via": [
+             [
+              -82.9,
+              41.73
+             ],
+             [
+              -81.7,
+              41.85
+             ],
+             [
+              -80.5,
+              42.25
+             ],
+             [
+              -79.4,
+              42.6
+             ],
+             [
+              -78.9,
+              42.88
+             ],
+             [
+              -77.61,
+              43.16
+             ],
+             [
+              -76.15,
+              43.05
+             ],
+             [
+              -75.23,
+              43.1
+             ],
+             [
+              -73.76,
+              42.65
+             ]
+            ],
+            "to": [
+             -74.006,
+             40.713
+            ],
+            "mode": "line",
+            "label": "Lake Erie and the Erie Canal to New York",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         },
+         {
+          "view": {
+           "lon": -84.682,
+           "lat": 44.981,
+           "span": 29.667
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Straits of Mackinac",
+            "lon": -84.95,
+            "lat": 45.95,
+            "kind": "label",
+            "label": "STRAITS OF MACKINAC"
+           }
+          ],
+          "at": "The Upper Peninsula was"
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "And the land itself was the first problem. Much of the peninsula sits on ancient rock, the southern edge of the Canadian Shield, under thin, often sandy soils. The growing season lasts about a hundred days, and in the western uplands even less. Forests grow well here. Most crops do not.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.946,
+           "lat": 46.797,
+           "span": 16.076
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ]
+         },
+         {
+          "at": "the southern edge of",
+          "places": [
+           {
+            "name": "Canadian Shield",
+            "lon": -86.0,
+            "lat": 49.3,
+            "kind": "label",
+            "label": "CANADIAN SHIELD"
+           }
+          ],
+          "view": {
+           "lon": -86.946,
+           "lat": 47.424,
+           "span": 17.927
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "The growing season lasts",
+       "stat": {
+        "value": "~100 DAYS",
+        "label": "Growing season in much of the U.P. (less in the western uplands)",
+        "source": "MSU Extension; NRCS soil survey"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and in the western",
+       "photo": "File:Hiawatha National Forest, Michigan (20181002-FS-Hiawatha-SB-008).jpg",
+       "on_screen_text": "Hiawatha National Forest"
+      }
+     ]
     },
     {
      "text": "So put yourself in 1836. Would you rather have the busy harbor at Toledo, or a huge, wild peninsula far to the north?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.409,
+           "lat": 44.944,
+           "span": 29.995
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:toledo_strip.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Toledo's harbor, or the wild north?"
@@ -95,7 +914,53 @@
     },
     {
      "text": "Nobody in Michigan knew yet what was inside that rock. Within five years, a young state geologist would find out, and the bad trade would start to look like a fortune.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.0,
+           "lat": 47.42,
+           "span": 0.4
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Copper Harbor",
+            "lon": -87.889,
+            "lat": 47.469,
+            "kind": "site",
+            "label": "Copper Harbor"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -88.0,
+           "lat": 47.42,
+           "span": 0.248
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -88.0,
+           "lat": 47.42,
+           "span": 0.397
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Keweenaw's rock, on Lake Superior"
+      }
+     ]
     }
    ]
   },
@@ -105,71 +970,791 @@
    "paragraphs": [
     {
      "text": "The second reason is copper. It filled the Upper Peninsula, and then it emptied the places it had filled. In 1841, that geologist, Douglass Houghton, reported copper in the rocks of the Keweenaw Peninsula.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.674,
+           "lat": 46.348,
+           "span": 16.893
+          },
+          "highlight": [
+           "file:up.geojson@neutral",
+           "file:copper3.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Copper Country: Keweenaw, Houghton and Ontonagon counties"
+      },
+      {
+       "type": "photo",
+       "at": "that geologist, Douglass Houghton,",
+       "photo": "File:Douglass Houghton 2.jpg",
+       "on_screen_text": "Douglass Houghton, state geologist"
+      }
+     ]
     },
     {
      "text": "The next year, in a treaty signed at La Pointe, Ojibwe leaders gave up the western Upper Peninsula. They kept the right to hunt, fish and gather there. The United States took the land, and its copper.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.261,
+           "lat": 46.922,
+           "span": 4.32
+          },
+          "places": [
+           {
+            "name": "La Pointe",
+            "lon": -90.787,
+            "lat": 46.778,
+            "kind": "site",
+            "label": "La Pointe (treaty, 1842)"
+           }
+          ]
+         },
+         {
+          "at": "Ojibwe leaders gave up",
+          "highlight": [
+           "file:ceded1842.geojson@red"
+          ],
+          "view": {
+           "lon": -88.767,
+           "lat": 46.639,
+           "span": 14.56
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Ceded in 1842 (approximate)"
+      }
+     ],
+     "year": 1842
     },
     {
      "text": "In 1843, a Detroit merchant hauled a single lump of pure copper out of the woods near the Ontonagon River. It weighed about thirty-seven hundred pounds. The federal government claimed it, and it is still in the Smithsonian's collection. Thousands of prospectors followed. It was one of the first great mining rushes in American history, six years before the gold rush in California.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.38,
+           "lat": 46.698,
+           "span": 3.016
+          },
+          "places": [
+           {
+            "name": "Ontonagon River",
+            "lon": -89.315,
+            "lat": 46.86,
+            "kind": "site",
+            "label": "Ontonagon River",
+            "icon": "water"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -89.25,
+           "lat": 46.75,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It weighed about thirty-seven",
+       "photo": "File:Ontonagon Copper Boulder.jpg",
+       "from_map": [
+        -89.315,
+        46.86
+       ],
+       "on_screen_text": "The Ontonagon Boulder, Smithsonian"
+      },
+      {
+       "type": "stat",
+       "at": "It was one of",
+       "stat": {
+        "value": "6 YEARS EARLIER",
+        "label": "The Keweenaw copper rush began six years before the California gold rush",
+        "source": "National Park Service, Keweenaw National Historical Park"
+       }
+      }
+     ]
     },
     {
      "text": "The newcomers were not the first miners here. Native people had dug copper on the Keweenaw for thousands of years, and the prospectors used their ancient pits as guides. It was the oldest metal mining anywhere in the Americas.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Copper and silver (Mesoproterozoic, 1.05-1.06 Ga; Calumet and Hecla Mine, Calumet, Upper Peninsula of Michigan, USA) 1 (16691610774).jpg",
+       "on_screen_text": "Native copper from a Keweenaw mine"
+      },
+      {
+       "type": "map",
+       "at": "It was the oldest",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.0,
+           "lat": 43.2,
+           "span": 64.8
+          },
+          "places": [
+           {
+            "name": "Keweenaw",
+            "lon": -88.3,
+            "lat": 47.3,
+            "kind": "site",
+            "label": "Keweenaw",
+            "icon": "mine"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The oldest metal mining in the Americas"
+      }
+     ]
     },
     {
      "text": "From 1845 to 1887, no region in the United States produced more copper. The biggest company was Calumet and Hecla. In the 1870s, its mines alone produced about half of all the copper in the country.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -96.293,
+           "lat": 42.75,
+           "span": 49.315
+          },
+          "highlight": [
+           "file:copper3.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Copper",
+            "lon": -88.35,
+            "lat": 47.05,
+            "kind": "label",
+            "label": "COPPER"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "No US region produced more copper, 1845-1887"
+      },
+      {
+       "type": "map",
+       "at": "The biggest company was",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.16,
+           "lat": 47.306,
+           "span": 3.024
+          },
+          "places": [
+           {
+            "name": "Calumet and Hecla",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "site",
+            "label": "Calumet and Hecla, Calumet",
+            "icon": "mine"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "about half of all",
+       "stat": {
+        "value": "~HALF",
+        "label": "of all US copper came from Calumet and Hecla's mines in the 1870s",
+        "source": "National Park Service, Keweenaw National Historical Park"
+       }
+      }
+     ]
     },
     {
      "text": "Its town, Calumet, filled with immigrants from across Europe, from Cornwall to Finland. By 1910, Houghton County had about eighty-eight thousand people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -31.727,
+           "lat": 54.976,
+           "span": 152.22
+          },
+          "places": [
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -5.05,
+             50.26
+            ],
+            "to": [
+             -88.454,
+             47.247
+            ],
+            "color": "red",
+            "label": "Cornwall",
+            "bend": 0.2
+           },
+           {
+            "from": [
+             25.0,
+             61.5
+            ],
+            "to": [
+             -88.454,
+             47.247
+            ],
+            "color": "blue",
+            "label": "Finland",
+            "bend": 0.25
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "By 1910, Houghton County",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.44,
+           "lat": 46.925,
+           "span": 4.831
+          },
+          "highlight": [
+           "file:county_houghton.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           },
+           {
+            "name": "Houghton",
+            "lon": -88.569,
+            "lat": 47.122,
+            "kind": "city",
+            "label": "Houghton"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Houghton County, 1910: 88,098 people"
+      }
+     ]
     },
     {
      "text": "Calumet and Hecla built much of the town itself. By 1914, it had put up about twelve hundred houses for its workers, ten schools, a hospital and a library. The company wanted its miners to stay, and it wanted control.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Calumet and Hecla stamp mill, Lake Linden, Mich..jpg",
+       "now": {
+        "lon": -88.403,
+        "lat": 47.19,
+        "span": 0.1,
+        "at": "a hospital and a",
+        "label": "LAKE LINDEN",
+        "then": "EARLY 1900S",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Calumet and Hecla's stamp mill, Lake Linden"
+      }
+     ]
     },
     {
      "text": "The work was dangerous. In 1911 alone, sixty-three men died in the Copper Country's mines, more than one a week. In July 1913, thousands of miners walked off the job. They wanted an eight-hour day, better pay, and an end to a new drill that one man had to run alone, where two men had worked before.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "63 DEATHS",
+        "label": "in Copper Country mines in 1911: more than one a week",
+        "source": "Michigan Tech, the 1913 Copper Country strike"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In July 1913, thousands",
+       "photo": "File:Tamarack no. 5, Calumet, Mich. c1900-1910.jpg",
+       "year": 1913,
+       "on_screen_text": "Tamarack mine, shaft no. 5, Calumet"
+      },
+      {
+       "type": "stat",
+       "at": "a new drill that",
+       "stat": {
+        "value": "2 MEN → 1",
+        "label": "The new drill: one man ran it alone, where two had worked before",
+        "source": "Michigan Tech, the 1913 Copper Country strike"
+       }
+      }
+     ]
     },
     {
      "text": "The governor sent in the entire Michigan National Guard, more than two thousand five hundred soldiers. The strike dragged on into the winter.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:\"Chief Wawatam\" car ferry, crossing the Straits of Mackinaw in 1913, with Michigan National Guard troops and their troop train, en route to the Keweenaw copper district to quell the miners' strike..jpg",
+       "on_screen_text": "National Guard troops on the ferry Chief Wawatam, 1913"
+      }
+     ]
     },
     {
      "text": "On Christmas Eve, the strikers' families held a party for their children, upstairs in the Italian Hall in Calumet. Someone shouted fire. There was no fire. In the crush on the stairway, seventy-three people died. Most of them were children.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.216,
+           "lat": 47.138,
+           "span": 3.472
+          },
+          "places": [
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -88.216,
+           "lat": 47.138,
+           "span": 2.951
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Someone shouted fire.",
+       "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1450).jpg",
+       "on_screen_text": "Funeral for the Italian Hall victims, Calumet, 1913"
+      },
+      {
+       "type": "stat",
+       "at": "seventy-three people died.",
+       "stat": {
+        "value": "73 DEAD",
+        "label": "Italian Hall, Calumet, 24 December 1913: most of them children",
+        "source": "Michigan Tech; Michigan historical marker"
+       }
+      }
+     ]
     },
     {
      "text": "No one ever found out who shouted. The strike ended in April 1914. By 1920, Houghton County had lost about sixteen thousand people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1378).jpg",
+       "on_screen_text": "Funeral for the Italian Hall victims, Calumet"
+      },
+      {
+       "type": "stat",
+       "at": "By 1920, Houghton County",
+       "stat": {
+        "value": "−16,168",
+        "label": "Houghton County's people, 1910 → 1920",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      }
+     ]
     },
     {
      "text": "Then copper got harder to sell. Prices fell after the First World War, and mines in the West chased the same buyers. By 1930, Houghton County was down to about fifty-three thousand people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -45.594,
+           "lat": 39.912,
+           "span": 185.764
+          },
+          "highlight": [
+           "Montana@alt",
+           "Utah@alt",
+           "Arizona@alt",
+           "file:copper3.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Copper mines in the West: Montana, Utah, Arizona"
+      },
+      {
+       "type": "chart",
+       "at": "By 1930, Houghton County",
+       "chart": {
+        "type": "bar",
+        "title": "Houghton County, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1910",
+          88098
+         ],
+         [
+          "1920",
+          71930
+         ],
+         [
+          "1930",
+          52851
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 2
+       }
+      }
+     ]
     },
     {
      "text": "And the Keweenaw's mines had to go ever deeper. At the Quincy mine, the Number Two shaft followed the copper down at a slant for almost nine thousand three hundred feet. In 1920, the company installed the largest steam hoist in the world to haul rock up from it. In 1931, in the Depression, the mine shut down.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.42,
+           "lat": 47.172,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Quincy Mine",
+            "lon": -88.5755,
+            "lat": 47.1366,
+            "kind": "site",
+            "label": "Quincy Mine",
+            "icon": "mine"
+           },
+           {
+            "name": "Houghton",
+            "lon": -88.569,
+            "lat": 47.122,
+            "kind": "city",
+            "label": "Houghton"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "At the Quincy mine,",
+       "photo": "File:Shaft No. 2, Quincy Copper Mine, Hancock, Mich..jpg",
+       "from_map": [
+        -88.5755,
+        47.1366
+       ],
+       "on_screen_text": "Quincy Mine, shaft no. 2, Hancock"
+      },
+      {
+       "type": "stat",
+       "at": "at a slant for",
+       "stat": {
+        "value": "9,300 FEET",
+        "label": "Quincy's No. 2 shaft, following the copper down at a slant",
+        "source": "ASME landmark no. 96"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1920, the company",
+       "photo": "File:Copper Country Trail - Quincy Mine Hoist and Shafthouse - NARA - 7717799.jpg",
+       "on_screen_text": "The Quincy hoist house"
+      }
+     ]
     },
     {
      "text": "Calumet and Hecla held on until a strike in 1968. Its mines never reopened. White Pine, the last of the big old copper mines, closed its underground workings in 1997.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Tamarack no. 5, Calumet, Mich. c1900-1910.jpg",
+       "on_screen_text": "A Calumet mine shaft house"
+      },
+      {
+       "type": "map",
+       "at": "White Pine, the last",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.575,
+           "lat": 46.76,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "White Pine",
+            "lon": -89.584,
+            "lat": 46.762,
+            "kind": "site",
+            "label": "White Pine",
+            "icon": "mine"
+           }
+          ]
+         },
+         {
+          "at": 22,
+          "view": {
+           "lon": -89.575,
+           "lat": 46.76,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "White Pine: the last of the big old copper mines"
+      }
+     ],
+     "year": 1968
     },
     {
      "text": "From space, you can still see what the boom left behind. At Gay, on the shore of Lake Superior, black sand from the old stamp mills has drifted about five miles down the coast, toward a reef where lake trout spawn.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.19,
+           "lat": 47.205,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Gay",
+            "lon": -88.165,
+            "lat": 47.226,
+            "kind": "site",
+            "label": "Gay"
+           }
+          ]
+         },
+         {
+          "at": "has drifted about five",
+          "arrows": [
+           {
+            "from": [
+             -88.165,
+             47.222
+            ],
+            "to": [
+             -88.225,
+             47.175
+            ],
+            "color": "red",
+            "label": "Stamp sand: about 5 miles",
+            "bend": 0.15
+           }
+          ],
+          "view": {
+           "lon": -88.19,
+           "lat": 47.198,
+           "span": 0.223
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Black stamp sand at Gay, on Lake Superior"
+      }
+     ]
     },
     {
      "text": "Keweenaw County, at the very tip of the peninsula, had more than seven thousand people in 1910. Today it has about two thousand.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.421,
+           "lat": 47.65,
+           "span": 5.121
+          },
+          "highlight": [
+           "file:county_keweenaw.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "had more than seven",
+       "chart": {
+        "type": "bar",
+        "title": "Keweenaw County, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1910",
+          7156
+         ],
+         [
+          "2020",
+          2046
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 1,
+        "reveal": [
+         "Today it has"
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "If you had been a young miner in Calumet in 1914, would you have stayed and waited for the mines, or left for the car factories of Detroit?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.55,
+           "lat": 44.8,
+           "span": 22.379
+          },
+          "places": [
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           },
+           {
+            "name": "Detroit",
+            "lon": -83.046,
+            "lat": 42.331,
+            "kind": "city",
+            "label": "Detroit"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -88.454,
+             47.247
+            ],
+            "to": [
+             -83.046,
+             42.331
+            ],
+            "color": "accent",
+            "label": "Detroit's car factories",
+            "bend": 0.15
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Wait in Calumet, or leave for Detroit?"
@@ -177,7 +1762,51 @@
     },
     {
      "text": "Copper built the northern tip of the peninsula. Farther south, two other riches were already leaving by ship.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.698,
+           "lat": 46.86,
+           "span": 12.512
+          },
+          "highlight": [
+           "file:copper3.geojson@red"
+          ]
+         },
+         {
+          "view": {
+           "lon": -87.66,
+           "lat": 46.194,
+           "span": 3.6
+          },
+          "places": [
+           {
+            "name": "Iron",
+            "lon": -87.9,
+            "lat": 46.25,
+            "kind": "label",
+            "label": "IRON"
+           },
+           {
+            "name": "Pine",
+            "lon": -86.4,
+            "lat": 46.1,
+            "kind": "label",
+            "label": "PINE"
+           }
+          ],
+          "at": "Farther south, two other"
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -187,51 +1816,827 @@
    "paragraphs": [
     {
      "text": "The third reason is that the peninsula's riches turned into money somewhere else. On September 19, 1844, a surveyor named William Burt watched his compass needle swing wildly near what is now Negaunee. Burt had invented his own solar compass, which works from the sun, not from magnetism, so the survey went on. And under his feet was iron ore.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.767,
+           "lat": 46.311,
+           "span": 5.563
+          },
+          "highlight": [
+           "file:iron4.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Marquette Range",
+            "lon": -87.75,
+            "lat": 46.42,
+            "kind": "label",
+            "label": "MARQUETTE RANGE"
+           },
+           {
+            "name": "Menominee Range",
+            "lon": -88.15,
+            "lat": 45.95,
+            "kind": "label",
+            "label": "MENOMINEE RANGE"
+           },
+           {
+            "name": "Gogebic Range",
+            "lon": -89.9,
+            "lat": 46.55,
+            "kind": "label",
+            "label": "GOGEBIC RANGE"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The iron range counties: Marquette, Dickinson, Iron and Gogebic"
+      },
+      {
+       "type": "map",
+       "at": "On September 19, 1844,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.49,
+           "lat": 46.552,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Negaunee",
+            "lon": -87.612,
+            "lat": 46.499,
+            "kind": "city",
+            "label": "Negaunee"
+           },
+           {
+            "name": "Marquette",
+            "lon": -87.395,
+            "lat": 46.544,
+            "kind": "city",
+            "label": "Marquette"
+           }
+          ]
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -87.62,
+           "lat": 46.5,
+           "span": 2.55
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -87.493,
+           "lat": 46.551,
+           "span": 2.754
+          }
+         }
+        ],
+        "cut": true
+       },
+       "year": 1844
+      },
+      {
+       "type": "map",
+       "at": "And under his feet",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.6,
+           "lat": 46.5,
+           "span": 0.15
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Negaunee",
+            "lon": -87.612,
+            "lat": 46.499,
+            "kind": "city",
+            "label": "Negaunee"
+           },
+           {
+            "name": "Teal Lake",
+            "lon": -87.6,
+            "lat": 46.515,
+            "kind": "site",
+            "label": "Iron ore, 1844",
+            "icon": "mine"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Negaunee: the iron country today"
+      }
+     ]
     },
     {
      "text": "The next year, a company from Jackson, in southern Michigan, staked the first iron mine there. Over the following decades, mines spread across three iron ranges, and towns like Ishpeming, Negaunee and Iron Mountain grew up around the pits.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.45,
+           "lat": 44.384,
+           "span": 19.298
+          },
+          "places": [
+           {
+            "name": "Jackson",
+            "lon": -84.401,
+            "lat": 42.246,
+            "kind": "city",
+            "label": "Jackson"
+           },
+           {
+            "name": "Negaunee",
+            "lon": -87.612,
+            "lat": 46.499,
+            "kind": "city",
+            "label": "Negaunee"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -84.401,
+             42.246
+            ],
+            "to": [
+             -87.612,
+             46.499
+            ],
+            "color": "red",
+            "label": "A company from Jackson, 1845",
+            "bend": 0.12
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Over the following decades,",
+       "photo": "File:Ironwood-mining05-1910.jpg",
+       "on_screen_text": "Iron mining on the Gogebic Range, Ironwood, 1910"
+      },
+      {
+       "type": "photo",
+       "at": "and towns like Ishpeming,",
+       "photo": "File:Birds eye view of Ishpeming, L.S., Michigan (2674979621).jpg",
+       "on_screen_text": "Ishpeming"
+      }
+     ]
     },
     {
      "text": "But the ore needed a way out. Lake Superior sits about twenty-one feet higher than Lake Huron, and the rapids at Sault Sainte Marie blocked every ship. In 1855, the first lock opened there. That August, a ship called the Columbia carried the first load of iron ore through it: a hundred and thirty-two tons.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.3,
+           "lat": 46.469,
+           "span": 11.955
+          },
+          "places": [
+           {
+            "name": "Sault Ste. Marie",
+            "lon": -84.345,
+            "lat": 46.495,
+            "kind": "city",
+            "label": "Sault Ste. Marie"
+           },
+           {
+            "name": "Lake Superior",
+            "lon": -87.4,
+            "lat": 47.75,
+            "kind": "label",
+            "label": "LAKE SUPERIOR"
+           },
+           {
+            "name": "Lake Huron",
+            "lon": -83.4,
+            "lat": 45.2,
+            "kind": "label",
+            "label": "LAKE HURON"
+           }
+          ]
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -84.4,
+           "lat": 46.0,
+           "span": 5.1
+          }
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Lake Superior sits about 21 feet higher than Lake Huron"
+      },
+      {
+       "type": "map",
+       "at": "In 1855, the first",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.351,
+           "lat": 46.503,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Sault Ste. Marie",
+            "lon": -84.345,
+            "lat": 46.495,
+            "kind": "city",
+            "label": "Sault Ste. Marie"
+           }
+          ]
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -84.351,
+           "lat": 46.503,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Soo Locks today"
+      }
+     ]
     },
     {
      "text": "In the locks' first hundred years, more than three billion tons of iron ore passed through.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "3 BILLION TONS",
+        "label": "of iron ore through the Soo Locks in their first hundred years",
+        "source": "National Museum of the Great Lakes (1955)"
+       }
+      }
+     ]
     },
     {
      "text": "And that is the catch. The ore sailed to steel mills on the lower lakes, in cities like Cleveland and Gary. The furnaces, the factories, and most of the jobs that iron created were built there, hundreds of miles from the mines.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.748,
+           "lat": 44.88,
+           "span": 15.13
+          },
+          "places": [
+           {
+            "name": "Marquette",
+            "lon": -87.395,
+            "lat": 46.544,
+            "kind": "city",
+            "label": "Marquette"
+           }
+          ]
+         },
+         {
+          "at": "steel mills on the",
+          "routes": [
+           {
+            "from": [
+             -87.395,
+             46.544
+            ],
+            "via": [
+             [
+              -86.6,
+              46.75
+             ],
+             [
+              -85.4,
+              46.9
+             ],
+             [
+              -84.95,
+              46.86
+             ],
+             [
+              -84.6,
+              46.62
+             ],
+             [
+              -84.35,
+              46.5
+             ],
+             [
+              -84.1,
+              46.25
+             ],
+             [
+              -83.95,
+              46.0
+             ],
+             [
+              -83.3,
+              45.4
+             ],
+             [
+              -82.6,
+              44.3
+             ],
+             [
+              -82.42,
+              43.0
+             ],
+             [
+              -82.6,
+              42.55
+             ],
+             [
+              -83.1,
+              42.3
+             ],
+             [
+              -82.9,
+              41.95
+             ],
+             [
+              -82.0,
+              41.75
+             ]
+            ],
+            "to": [
+             -81.694,
+             41.499
+            ],
+            "mode": "line",
+            "label": "Iron ore to Cleveland",
+            "color": "accent",
+            "seconds": 3.0
+           },
+           {
+            "from": [
+             -83.95,
+             46.0
+            ],
+            "via": [
+             [
+              -84.4,
+              45.9
+             ],
+             [
+              -84.73,
+              45.81
+             ],
+             [
+              -85.3,
+              45.75
+             ],
+             [
+              -86.4,
+              45.0
+             ],
+             [
+              -86.9,
+              43.5
+             ],
+             [
+              -87.2,
+              42.2
+             ]
+            ],
+            "to": [
+             -87.346,
+             41.593
+            ],
+            "mode": "line",
+            "label": "and to Gary",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Cleveland",
+            "lon": -81.694,
+            "lat": 41.499,
+            "kind": "city",
+            "label": "Cleveland"
+           },
+           {
+            "name": "Gary",
+            "lon": -87.346,
+            "lat": 41.593,
+            "kind": "city",
+            "label": "Gary"
+           }
+          ],
+          "view": {
+           "lon": -84.734,
+           "lat": 44.216,
+           "span": 24.343
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The furnaces, the factories,",
+       "photo": "File:View of Steel Mills, Gary, Indiana (63385).jpg",
+       "on_screen_text": "Steel mills, Gary, Indiana"
+      }
+     ]
     },
     {
      "text": "Some tried to keep the work up here. In 1867, an iron company built a whole town called Fayette on the shore of Lake Michigan: about five hundred people around its blast furnaces, burning the surrounding hardwood into charcoal to make iron. By 1891, the trees near the town were used up and demand for iron had fallen, so the furnaces went cold. Most of the families moved away. Today the whole town is a state park.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.62,
+           "lat": 45.802,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Fayette",
+            "lon": -86.792,
+            "lat": 45.717,
+            "kind": "site",
+            "label": "Fayette"
+           },
+           {
+            "name": "Escanaba",
+            "lon": -87.064,
+            "lat": 45.745,
+            "kind": "city",
+            "label": "Escanaba"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -86.75,
+           "lat": 45.75,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       },
+       "year": 1867
+      },
+      {
+       "type": "photo",
+       "at": "called Fayette on the",
+       "photo": "File:Fayette Blast Furnace Complex.jpg",
+       "from_map": [
+        -86.792,
+        45.717
+       ],
+       "on_screen_text": "Fayette's blast furnaces, today a state park"
+      },
+      {
+       "type": "stat",
+       "at": "By 1891, the trees",
+       "stat": {
+        "value": "1867 → 1891",
+        "label": "Fayette's furnaces: the trees ran out, the demand for iron fell",
+        "source": "Michigan DNR, Fayette Historic Townsite"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Most of the families",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.792,
+           "lat": 45.717,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Fayette",
+            "lon": -86.792,
+            "lat": 45.717,
+            "kind": "site",
+            "label": "Fayette"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Fayette Historic State Park today"
+      }
+     ]
     },
     {
      "text": "The pine forests went the same way. Lumber crews cut the Upper Peninsula's white pine, and by 1910 almost all the big pine was gone, cut down or burned.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Photograph of Banks of White Pine Logs in Northern Michigan - NARA - 2129576.jpg",
+       "on_screen_text": "White pine logs, northern Michigan"
+      },
+      {
+       "type": "photo",
+       "at": "and by 1910 almost",
+       "photo": "File:Photograph of a Load of White Pine Logs on a Sled - NARA - 2127491.jpg",
+       "on_screen_text": "A load of white pine logs"
+      }
+     ]
     },
     {
      "text": "Cutover land burned easily, and so did the towns built on lumber. In August 1896, a fire swept into Ontonagon and destroyed most of the town. About two thousand people lost their homes, and the match company that owned the big sawmills never rebuilt them.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.12,
+           "lat": 46.802,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Ontonagon fire",
+            "lon": -89.314,
+            "lat": 46.871,
+            "kind": "site",
+            "label": "Ontonagon, August 1896",
+            "icon": "fire"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -89.12,
+           "lat": 46.802,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "destroyed most of the",
+       "stat": {
+        "value": "~2,000",
+        "label": "people lost their homes in the Ontonagon fire, August 1896",
+        "source": "Michigan Tech Archives; MiGenWeb"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the match company",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.314,
+           "lat": 46.872,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Ontonagon",
+            "lon": -89.314,
+            "lat": 46.871,
+            "kind": "city",
+            "label": "Ontonagon"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Ontonagon today"
+      }
+     ],
+     "year": 1896
     },
     {
      "text": "Land companies then sold the cutover to settlers as farmland. Near the old lumber town of Seney, a developer dug long ditches to drain a huge swamp and sold the land as farms. On that thin, sandy soil, the farms failed, and the land went back to the state. In 1935, it became a national wildlife refuge.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.87,
+           "lat": 46.352,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Seney",
+            "lon": -85.951,
+            "lat": 46.349,
+            "kind": "site",
+            "label": "Seney"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -86.0,
+           "lat": 46.3,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "a developer dug long",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.026,
+           "lat": 46.289,
+           "span": 0.553
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Seney",
+            "lon": -85.951,
+            "lat": 46.349,
+            "kind": "site",
+            "label": "Seney"
+           }
+          ]
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -86.05,
+           "lat": 46.25,
+           "span": 0.155
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Great Manistique Swamp at Seney"
+      },
+      {
+       "type": "photo",
+       "at": "the farms failed, and",
+       "photo": "File:Seney national wildlife refuge Michigan.jpg",
+       "on_screen_text": "Seney National Wildlife Refuge"
+      }
+     ]
     },
     {
      "text": "All over the peninsula, owners stopped paying taxes on worn-out land, and it went back to the state. In 1931, the federal government made two national forests out of the cutover, the Hiawatha and the Ottawa. Together they cover almost two million acres. Add the state forests, and by our count more than a third of the peninsula is public forest.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.509,
+           "lat": 46.056,
+           "span": 18.058
+          },
+          "highlight": [
+           "file:up.geojson@neutral"
+          ]
+         },
+         {
+          "at": "In 1931, the federal",
+          "places": [
+           {
+            "name": "Hiawatha National Forest",
+            "lon": -85.6,
+            "lat": 46.2,
+            "kind": "label",
+            "label": "HIAWATHA NATIONAL FOREST"
+           },
+           {
+            "name": "Ottawa National Forest",
+            "lon": -89.2,
+            "lat": 46.35,
+            "kind": "label",
+            "label": "OTTAWA NATIONAL FOREST"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the Hiawatha and the",
+       "photo": "File:North Country Scenic Trail Hiawatha National Forest.jpg",
+       "on_screen_text": "The North Country Trail, Hiawatha National Forest"
+      },
+      {
+       "type": "stat",
+       "at": "Add the state forests,",
+       "stat": {
+        "value": "35 %",
+        "label": "of the Upper Peninsula is public forest, national and state (our count)",
+        "source": "USFS; MSU Extension; own sum"
+       }
+      }
+     ]
     },
     {
      "text": "Iron mining goes on, but it is down to a single big mine. The Empire Mine went idle in 2016. Only the Tilden, near Ishpeming, is still digging.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:ISS067-E-174345 Tilden and Empire mines in Marquette County, Michigan.jpg",
+       "on_screen_text": "The Tilden and Empire mines, seen from the International Space Station"
+      }
+     ]
     },
     {
      "text": "Copper, iron and pine all left the same way, by water. The fourth reason is the water itself: the lake that buries the peninsula in snow, closes its shipping lanes, and has swallowed hundreds of ships.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Lower Harbor Ore Dock, 2025.jpg",
+       "on_screen_text": "Marquette's Lower Harbor ore dock"
+      },
+      {
+       "type": "photo",
+       "at": "the lake that buries",
+       "photo": "File:Lake Superior - Whitefish Point (15437931986).jpg",
+       "on_screen_text": "Lake Superior at Whitefish Point"
+      }
+     ]
     }
    ]
   },
@@ -241,27 +2646,227 @@
    "paragraphs": [
     {
      "text": "Lake Superior is the largest freshwater lake in the world by area. It holds about a tenth of the fresh water in all the world's lakes and rivers, and it runs life along the whole northern shore of the peninsula.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.794,
+           "lat": 47.064,
+           "span": 18.648
+          },
+          "highlight": [
+           "file:superior.geojson@blue",
+           "file:up.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Lake Superior: the largest freshwater lake on Earth by area"
+      },
+      {
+       "type": "stat",
+       "at": "It holds about a",
+       "stat": {
+        "value": "~10 %",
+        "label": "of the fresh water in all the world's lakes and rivers",
+        "source": "National Park Service; Minnesota Sea Grant"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and it runs life",
+       "photo": "File:Copper Harbor Light from the air 2020-08-31.jpg",
+       "on_screen_text": "Copper Harbor Light, on the peninsula's northern shore"
+      }
+     ]
     },
     {
      "text": "In winter, cold air crosses the open water, picks up moisture, and drops it as snow on the first high ground it meets. On the Keweenaw, a normal winter brings more than two hundred inches.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.235,
+           "lat": 47.72,
+           "span": 12.5
+          },
+          "highlight": [
+           "file:superior.geojson@blue"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -91.0,
+             48.4
+            ],
+            "to": [
+             -88.5,
+             47.3
+            ],
+            "color": "blue",
+            "label": "Cold air picks up moisture",
+            "bend": 0.1
+           },
+           {
+            "from": [
+             -89.6,
+             48.7
+            ],
+            "to": [
+             -87.75,
+             46.6
+            ],
+            "color": "blue",
+            "bend": 0.1
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Lake-effect snow"
+      },
+      {
+       "type": "stat",
+       "at": "On the Keweenaw, a",
+       "stat": {
+        "value": "200+ INCHES",
+        "label": "of snow in a normal Keweenaw winter",
+        "source": "National Weather Service Marquette"
+       }
+      }
+     ]
     },
     {
      "text": "In the winter of 1978 to 1979, an unofficial gauge there recorded three hundred and ninety inches. A painted sign beside the highway at Mohawk shows that much snow stacked up: more than thirty-two feet.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Winter scenery on Keweenaw Point, \"Hotel de Flap-Jack.\" (NYPL NYPG90-F397-G90F397 062F).tiff",
+       "on_screen_text": "Winter 1978-79: 390 inches of snow on the Keweenaw (unofficial gauge)"
+      },
+      {
+       "type": "map",
+       "at": "A painted sign beside",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.358,
+           "lat": 47.304,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Mohawk",
+            "lon": -88.358,
+            "lat": 47.304,
+            "kind": "site",
+            "label": "Mohawk: the snow sign"
+           }
+          ]
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -88.358,
+           "lat": 47.304,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Mohawk: the snow sign shows 390.4 inches, over 32 feet"
+      }
+     ]
     },
     {
      "text": "The lake also closes. Every winter, the Soo Locks shut from mid-January to late March, and the ore boats stop.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Soo Locks 2020-09-06.jpg",
+       "on_screen_text": "The Soo Locks"
+      },
+      {
+       "type": "stat",
+       "at": "from mid-January to late",
+       "stat": {
+        "value": "JAN 15 → MAR 25",
+        "label": "The Soo Locks close every winter",
+        "source": "US Army Corps of Engineers, Detroit District"
+       }
+      }
+     ]
     },
     {
      "text": "Even a national park keeps the lake's calendar. Isle Royale, an island out in Lake Superior, belongs to Michigan's Keweenaw County. Every year it closes completely, from November to the middle of April. No other national park does that.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.421,
+           "lat": 47.689,
+           "span": 4.754
+          },
+          "highlight": [
+           "file:county_keweenaw.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Isle Royale",
+            "lon": -88.9,
+            "lat": 48.0,
+            "kind": "site",
+            "label": "Isle Royale"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Keweenaw County, with Isle Royale"
+      },
+      {
+       "type": "photo",
+       "at": "Every year it closes",
+       "photo": "File:Isle Royale - View from the top of Mount Franklin.JPG",
+       "from_map": [
+        -88.9,
+        48.0
+       ],
+       "on_screen_text": "Isle Royale, from Mount Franklin"
+      }
+     ]
     },
     {
      "text": "Could you live through a winter when thirty-two feet of snow fell? Or would one season be enough?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Marquette Harbor Lighthouse in January 2025.jpg",
+       "on_screen_text": "Marquette, January 2025"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "A 32-foot winter: stay or leave?"
@@ -269,27 +2874,253 @@
     },
     {
      "text": "And the lake can kill. On November 9, 1975, the freighter Edmund Fitzgerald left Superior, Wisconsin, with about twenty-six thousand tons of iron ore pellets, bound for Detroit. When she was launched in 1958, she was the largest ship on the Great Lakes.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:SS Edmund Fitzgerald Upbound & In Ballast - Coast Guard.jpg",
+       "on_screen_text": "The Edmund Fitzgerald"
+      },
+      {
+       "type": "map",
+       "at": "left Superior, Wisconsin, with",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.61,
+           "lat": 47.97,
+           "span": 13.5
+          },
+          "highlight": [
+           "file:superior.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Superior",
+            "lon": -92.104,
+            "lat": 46.721,
+            "kind": "port",
+            "label": "Superior, Wisconsin"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1975
+      },
+      {
+       "type": "photo",
+       "at": "When she was launched",
+       "photo": "File:Edmund Fitzgerald-USACE.jpg",
+       "on_screen_text": "The Edmund Fitzgerald, launched in 1958"
+      }
+     ]
     },
     {
      "text": "The next day, a storm caught her on the open lake. That evening, about seventeen miles from Whitefish Point, the Fitzgerald vanished from the radar of the ship behind her. She never sent a distress call. All twenty-nine men aboard died.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.025,
+           "lat": 47.59,
+           "span": 10.26
+          },
+          "places": [
+           {
+            "name": "Superior",
+            "lon": -92.104,
+            "lat": 46.721,
+            "kind": "port",
+            "label": "Superior, Wisconsin"
+           },
+           {
+            "name": "Whitefish Point",
+            "lon": -84.957,
+            "lat": 46.77,
+            "kind": "site",
+            "label": "Whitefish Point"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -92.104,
+             46.721
+            ],
+            "via": [
+             [
+              -90.2,
+              47.2
+             ],
+             [
+              -88.0,
+              47.8
+             ],
+             [
+              -86.2,
+              47.6
+             ],
+             [
+              -85.6,
+              47.3
+             ]
+            ],
+            "to": [
+             -85.108,
+             46.999
+            ],
+            "mode": "line",
+            "label": "Her last trip (approximate)",
+            "color": "red",
+            "seconds": 3.0
+           }
+          ]
+         },
+         {
+          "at": "about seventeen miles from",
+          "places": [
+           {
+            "name": "Edmund Fitzgerald",
+            "lon": -85.108,
+            "lat": 46.999,
+            "kind": "site",
+            "label": "Edmund Fitzgerald, 10 November 1975",
+            "icon": "ship"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "She never sent a",
+       "stat": {
+        "value": "29 MEN",
+        "label": "No distress call. All 29 aboard died.",
+        "source": "National Geographic; NTSB"
+       }
+      }
+     ]
     },
     {
      "text": "She was not the first. Every ship sailing into or out of Lake Superior has to pass Whitefish Point. Of the five hundred and fifty known wrecks in Lake Superior, more than two hundred lie along the shore between Whitefish Point and Munising. It is known as the Shipwreck Coast.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Whitefish Point Light 2026.jpg",
+       "on_screen_text": "Whitefish Point Light"
+      },
+      {
+       "type": "stat",
+       "at": "Of the five hundred",
+       "stat": {
+        "value": "200+ OF 550",
+        "label": "known Lake Superior wrecks lie between Whitefish Point and Munising",
+        "source": "Great Lakes Shipwreck Historical Society"
+       }
+      },
+      {
+       "type": "map",
+       "at": "It is known as",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.66,
+           "lat": 46.706,
+           "span": 3.024
+          },
+          "places": [
+           {
+            "name": "Whitefish Point",
+            "lon": -84.957,
+            "lat": 46.77,
+            "kind": "site",
+            "label": "Whitefish Point"
+           },
+           {
+            "name": "Munising",
+            "lon": -86.648,
+            "lat": 46.411,
+            "kind": "city",
+            "label": "Munising"
+           },
+           {
+            "name": "Shipwreck Coast",
+            "lon": -85.8,
+            "lat": 46.75,
+            "kind": "label",
+            "label": "THE SHIPWRECK COAST"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "A year later, a song about her by the Canadian singer Gordon Lightfoot reached number two in America. In 1995, her bell was raised from the wreck. It is on display today in the shipwreck museum at Whitefish Point.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "No. 2",
+        "label": "Gordon Lightfoot's song about the Fitzgerald, US chart, 1976",
+        "source": "Billboard Hot 100"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1995, her bell",
+       "photo": "File:Bell from the SS Edmund Fitzgerald (36255067084).jpg",
+       "year": 1995,
+       "on_screen_text": "The Fitzgerald's bell, Whitefish Point"
+      }
+     ]
     },
     {
      "text": "For the peninsula, the lake was the road for everything it sold. And for months every year, that road was frozen, closed, or dangerous.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Harbor, Marquette Michigan, c1908.jpg",
+       "now": {
+        "lon": -87.392,
+        "lat": 46.543,
+        "span": 0.08,
+        "at": "road for everything it",
+        "label": "MARQUETTE HARBOR",
+        "then": "C. 1908",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Marquette's ore docks, around 1908"
+      }
+     ]
     },
     {
      "text": "But even in summer, simply getting to the Upper Peninsula took more patience than most people had.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:S.S. Sainte Marie 1911.JPG",
+       "on_screen_text": "A ferry at the Straits of Mackinac, 1911"
+      }
+     ]
     }
    ]
   },
@@ -299,19 +3130,222 @@
    "paragraphs": [
     {
      "text": "The fifth reason is a five-mile gap between Michigan's two halves: the Straits of Mackinac. For a hundred and twenty years after statehood, no bridge crossed it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.899,
+           "lat": 44.388,
+           "span": 34.414
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "St. Ignace",
+            "lon": -84.727,
+            "lat": 45.866,
+            "kind": "city",
+            "label": "St. Ignace"
+           },
+           {
+            "name": "Mackinaw City",
+            "lon": -84.728,
+            "lat": 45.784,
+            "kind": "city",
+            "label": "Mackinaw City"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The Straits of Mackinac"
+      },
+      {
+       "type": "stat",
+       "at": "For a hundred and",
+       "stat": {
+        "value": "1837 → 1957",
+        "label": "120 years without a bridge across the Straits",
+        "source": "Mackinac Bridge Authority"
+       }
+      }
+     ]
     },
     {
      "text": "From the 1920s, cars crossed on state ferries. The trip took about forty-five minutes, but at the busiest times the wait could last up to eighteen hours. In deer season, the line of cars once stretched about fifteen miles back from Mackinaw City.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.62,
+           "lat": 45.902,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Mackinaw City",
+            "lon": -84.728,
+            "lat": 45.784,
+            "kind": "city",
+            "label": "Mackinaw City"
+           },
+           {
+            "name": "St. Ignace",
+            "lon": -84.727,
+            "lat": 45.866,
+            "kind": "city",
+            "label": "St. Ignace"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -84.728,
+             45.784
+            ],
+            "via": [],
+            "to": [
+             -84.727,
+             45.866
+            ],
+            "mode": "line",
+            "label": "State ferries, about 45 minutes",
+            "color": "accent",
+            "seconds": 1.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "but at the busiest",
+       "stat": {
+        "value": "18 HOURS",
+        "label": "The longest waits for the state ferries",
+        "source": "Mackinac Bridge Authority; CBS Detroit"
+       }
+      },
+      {
+       "type": "map",
+       "at": "In deer season, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.55,
+           "lat": 45.752,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Mackinaw City",
+            "lon": -84.728,
+            "lat": 45.784,
+            "kind": "city",
+            "label": "Mackinaw City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -84.73,
+             45.775
+            ],
+            "via": [
+             [
+              -84.71,
+              45.69
+             ]
+            ],
+            "to": [
+             -84.66,
+             45.565
+            ],
+            "mode": "line",
+            "label": "Deer season: about 15 miles of cars",
+            "color": "red",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The newest state ferry, the Vacationland, could carry about a hundred and fifty cars and break the winter ice. Trains crossed on a ferry of their own, the Chief Wawatam, which carried railroad cars over the straits from 1911 until 1984.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Vacationland, Michigan State Ferry, Hiawatha Card Co. Postcard.png",
+       "on_screen_text": "The Vacationland, Michigan's newest state ferry (postcard)"
+      },
+      {
+       "type": "photo",
+       "at": "Trains crossed on a",
+       "photo": "File:Chief Wawatam.JPG",
+       "on_screen_text": "The train ferry Chief Wawatam"
+      }
+     ]
     },
     {
      "text": "Back then, would you have waited eighteen hours in that line, or turned around and taken your vacation somewhere else?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.526,
+           "lat": 43.794,
+           "span": 36.787
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Mackinaw City",
+            "lon": -84.728,
+            "lat": 45.784,
+            "kind": "city",
+            "label": "Mackinaw City"
+           },
+           {
+            "name": "St. Ignace",
+            "lon": -84.727,
+            "lat": 45.866,
+            "kind": "city",
+            "label": "St. Ignace"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Wait 18 hours, or turn back?"
@@ -319,19 +3353,288 @@
     },
     {
      "text": "The Mackinac Bridge opened on November 1, 1957, and the state ferries stopped the same day. The Vacationland made the last crossing. It is about five miles long, and it is still the longest suspension bridge between anchorages in the Western Hemisphere.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Mackinac Bridge, Michigan1.jpg",
+       "on_screen_text": "The Mackinac Bridge"
+      },
+      {
+       "type": "map",
+       "at": "It is about five",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.727,
+           "lat": 45.817,
+           "span": 0.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 32,
+          "view": {
+           "lon": -84.727,
+           "lat": 45.817,
+           "span": 0.124
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "year": 1957,
+       "on_screen_text": "The Mackinac Bridge: about five miles long"
+      }
+     ]
     },
     {
      "text": "The bridge fixed the crossing. It could not fix the distance. As the crow flies, Ironwood, at the western end of the peninsula, is closer to the capitals of Minnesota and Wisconsin than to its own, in Lansing. It is even farther from Detroit than Detroit is from Washington, D.C.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.828,
+           "lat": 44.593,
+           "span": 16.88
+          },
+          "places": [
+           {
+            "name": "Ironwood",
+            "lon": -90.171,
+            "lat": 46.455,
+            "kind": "city",
+            "label": "Ironwood"
+           },
+           {
+            "name": "Lansing",
+            "lon": -84.555,
+            "lat": 42.733,
+            "kind": "capital",
+            "label": "Lansing"
+           }
+          ]
+         },
+         {
+          "at": "closer to the capitals",
+          "places": [
+           {
+            "name": "St. Paul",
+            "lon": -93.09,
+            "lat": 44.954,
+            "kind": "capital",
+            "label": "St. Paul"
+           },
+           {
+            "name": "Madison",
+            "lon": -89.401,
+            "lat": 43.073,
+            "kind": "capital",
+            "label": "Madison"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -90.171,
+             46.455
+            ],
+            "via": [],
+            "to": [
+             -93.09,
+             44.954
+            ],
+            "mode": "air",
+            "label": "175 miles",
+            "color": "blue",
+            "seconds": 2.5
+           },
+           {
+            "from": [
+             -90.171,
+             46.455
+            ],
+            "via": [],
+            "to": [
+             -89.401,
+             43.073
+            ],
+            "mode": "air",
+            "label": "237 miles",
+            "color": "blue",
+            "seconds": 2.5
+           },
+           {
+            "from": [
+             -90.171,
+             46.455
+            ],
+            "via": [],
+            "to": [
+             -84.555,
+             42.733
+            ],
+            "mode": "air",
+            "label": "377 miles",
+            "color": "red",
+            "seconds": 2.5
+           }
+          ]
+         },
+         {
+          "view": {
+           "lon": -83.604,
+           "lat": 42.732,
+           "span": 33.206
+          },
+          "places": [
+           {
+            "name": "Detroit",
+            "lon": -83.046,
+            "lat": 42.331,
+            "kind": "city",
+            "label": "Detroit"
+           },
+           {
+            "name": "Washington",
+            "lon": -77.037,
+            "lat": 38.907,
+            "kind": "capital",
+            "label": "Washington"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -90.171,
+             46.455
+            ],
+            "via": [],
+            "to": [
+             -83.046,
+             42.331
+            ],
+            "mode": "air",
+            "label": "452 miles",
+            "color": "red",
+            "seconds": 2.5
+           },
+           {
+            "from": [
+             -83.046,
+             42.331
+            ],
+            "via": [],
+            "to": [
+             -77.037,
+             38.907
+            ],
+            "mode": "air",
+            "label": "394 miles",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ],
+          "at": "It is even farther"
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Only one interstate highway enters the Upper Peninsula, and it runs about fifty miles, from the bridge to the Canadian border at Sault Sainte Marie. Even today, the peninsula's biggest city, Marquette, has only about twenty-one thousand people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -84.46,
+           "lat": 46.256,
+           "span": 3.024
+          },
+          "places": [
+           {
+            "name": "St. Ignace",
+            "lon": -84.727,
+            "lat": 45.866,
+            "kind": "city",
+            "label": "St. Ignace"
+           },
+           {
+            "name": "Sault Ste. Marie",
+            "lon": -84.345,
+            "lat": 46.495,
+            "kind": "city",
+            "label": "Sault Ste. Marie"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -84.727,
+             45.866
+            ],
+            "via": [
+             [
+              -84.62,
+              46.05
+             ],
+             [
+              -84.52,
+              46.25
+             ],
+             [
+              -84.4,
+              46.42
+             ]
+            ],
+            "to": [
+             -84.345,
+             46.495
+            ],
+            "mode": "line",
+            "label": "I-75: the only interstate, about 50 miles",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Even today, the peninsula's",
+       "stat": {
+        "value": "21,325",
+        "label": "people in Marquette, the Upper Peninsula's biggest city",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      }
+     ]
     },
     {
      "text": "By the time the bridge opened, most of the old copper mines had already closed. The peninsula had settled into the shape it has today.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:2009-0617-downtown-Ironwood.jpg",
+       "on_screen_text": "Ironwood"
+      }
+     ]
     }
    ]
   },
@@ -341,43 +3644,397 @@
    "paragraphs": [
     {
      "text": "The sixth reason is the quietest one: today, more people die in the Upper Peninsula than are born there. From 2021 to 2025, there were about nineteen thousand deaths and twelve thousand births. All fifteen of its counties had more deaths than births.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.383,
+           "lat": 47.222,
+           "span": 16.311
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "All 15 counties: more deaths than births"
+      },
+      {
+       "type": "chart",
+       "at": "From 2021 to 2025,",
+       "chart": {
+        "type": "bar",
+        "title": "Upper Peninsula, 2021-2025",
+        "unit": "people",
+        "data": [
+         [
+          "Births",
+          12176
+         ],
+         [
+          "Deaths",
+          19427
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 1
+       }
+      }
+     ]
     },
     {
      "text": "Young adults leave. Researchers at Michigan Tech found that in recent decades, about six thousand more people aged twenty-five to thirty-four moved out than moved in, every decade. The peninsula gained people nearing retirement instead.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:SheldenAve-HoughtonMich-1906.jpg",
+       "now": {
+        "lon": -88.569,
+        "lat": 47.121,
+        "span": 0.08,
+        "at": "about six thousand more",
+        "label": "HOUGHTON",
+        "then": "1906",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Shelden Avenue, Houghton, 1906"
+      }
+     ]
     },
     {
      "text": "The peninsula has lost big employers, too. In 1995, the Air Force closed K.I. Sawyer, a bomber base near Marquette, and about five thousand jobs went with it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.396,
+           "lat": 46.354,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "K.I. Sawyer",
+            "lon": -87.396,
+            "lat": 46.354,
+            "kind": "site",
+            "label": "K.I. Sawyer (former air base)",
+            "icon": "plane"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -87.396,
+           "lat": 46.354,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "year": 1995,
+       "on_screen_text": "K.I. Sawyer, the former bomber base near Marquette"
+      },
+      {
+       "type": "stat",
+       "at": "and about five thousand",
+       "stat": {
+        "value": "~5,000 JOBS",
+        "label": "went when the Air Force closed K.I. Sawyer, 1995",
+        "source": "Federal Reserve Bank of Minneapolis (1998)"
+       }
+      }
+     ]
     },
     {
      "text": "Across the peninsula, more than a quarter of the people are sixty-five or older. In Ontonagon County, where the sawmills burned in 1896, half the people are now over sixty. It is the oldest county in Michigan.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "25.7 %",
+        "label": "of Upper Peninsula people are 65 or older (Michigan: 20.5 %)",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "In Ontonagon County, where",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -89.0,
+           "lat": 46.77,
+           "span": 4.64
+          },
+          "highlight": [
+           "file:county_ontonagon.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Ontonagon",
+            "lon": -89.314,
+            "lat": 46.871,
+            "kind": "city",
+            "label": "Ontonagon"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "half the people are",
+       "photo": "File:2009-0617-Ontonagon-school.jpg",
+       "from_map": [
+        -89.314,
+        46.871
+       ],
+       "on_screen_text": "Ontonagon, in Michigan's oldest county"
+      }
+     ]
     },
     {
      "text": "In Houghton County, one person in four still reports Finnish roots, more than a hundred times the share for the whole country. The descendants of the miners are still here. There are just fewer of them.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.68,
+           "lat": 46.69,
+           "span": 4.96
+          },
+          "highlight": [
+           "file:county_houghton.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Houghton",
+            "lon": -88.569,
+            "lat": 47.122,
+            "kind": "city",
+            "label": "Houghton"
+           },
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "more than a hundred",
+       "stat": {
+        "value": "1 IN 4",
+        "label": "Houghton County people with Finnish roots (whole US: 0.18 %)",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The descendants of the",
+       "photo": "File:Portage Lake on the Keweenaw Waterway, Michigan.jpg",
+       "on_screen_text": "Houghton and Hancock on Portage Lake"
+      }
+     ]
     },
     {
      "text": "Since 2020, newcomers have just about balanced the losses, and the Upper Peninsula is holding steady at about three hundred thousand. Others come only part of the year. In Keweenaw County, four of every ten homes are seasonal homes, empty for much of the year.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "303,960",
+        "label": "people in the Upper Peninsula, 2025 (2020 census: 301,608)",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Others come only part",
+       "photo": "File:Aerial panorama of Copper Harbor, Michigan 2020-08-31.jpg",
+       "on_screen_text": "Copper Harbor: 41 % of Keweenaw County's homes are seasonal"
+      }
+     ]
     },
     {
      "text": "And visitors keep coming. Pictured Rocks, America's first national lakeshore, gets close to a million visits in a typical year.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pictured Rocks National Lakeshore, Michigan.jpg",
+       "on_screen_text": "Pictured Rocks National Lakeshore"
+      },
+      {
+       "type": "stat",
+       "at": "gets close to a",
+       "stat": {
+        "value": "910,939",
+        "label": "visits to Pictured Rocks in 2023",
+        "source": "National Park Service"
+       }
+      }
+     ]
     },
     {
      "text": "The feeling of being far from Lansing is old, too. In the 1970s, politicians from the peninsula campaigned for a new state called Superior. In 1975, voters in Marquette and Iron Mountain turned it down.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.884,
+           "lat": 44.981,
+           "span": 29.667
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Lansing",
+            "lon": -84.555,
+            "lat": 42.733,
+            "kind": "capital",
+            "label": "Lansing"
+           }
+          ]
+         },
+         {
+          "at": "In 1975, voters in",
+          "places": [
+           {
+            "name": "Marquette",
+            "lon": -87.395,
+            "lat": 46.544,
+            "kind": "city",
+            "label": "Marquette"
+           },
+           {
+            "name": "Iron Mountain",
+            "lon": -88.066,
+            "lat": 45.82,
+            "kind": "city",
+            "label": "Iron Mountain"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "The proposed state of Superior (1970s)"
+      }
+     ],
+     "year": 1975
     },
     {
      "text": "In December 2026, the idea came back as Senate Bill twelve forty-eight. Its sponsor, Senator Ed McBroom, points to energy costs, closed prisons, and a long history of indifference and paternalism. As a state, the peninsula would have about half as many people as Wyoming, the smallest state today. The bill is not expected to pass.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "SB 1248",
+        "label": "Senate Bill 1248, December 2026: the Upper Peninsula as the 51st state",
+        "source": "Bridge Michigan / Michigan Public, 2026-12-09"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Its sponsor, Senator Ed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -85.927,
+           "lat": 46.639,
+           "span": 17.476
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Marquette",
+            "lon": -87.395,
+            "lat": 46.544,
+            "kind": "city",
+            "label": "Marquette"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "As a state, the",
+       "chart": {
+        "type": "bar",
+        "title": "People, 2025",
+        "unit": "people",
+        "data": [
+         [
+          "Upper Peninsula",
+          303960
+         ],
+         [
+          "Wyoming, the smallest state",
+          588753
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 0
+       }
+      }
+     ]
     },
     {
      "text": "So what do you think: should the Upper Peninsula become its own state, or stay part of Michigan?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Downtown Sault Ste. Marie, MI.jpg",
+       "on_screen_text": "Sault Ste. Marie"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Its own state, or stay with Michigan?"
@@ -391,27 +4048,273 @@
    "paragraphs": [
     {
      "text": "So why does almost nobody live in Michigan's Upper Peninsula? Because Michigan took it as a consolation prize, on land too thin to farm. Because its copper, iron and pine made fortunes, and those fortunes were spent somewhere else. Because the lake that carried them away also buries the land in snow and shuts its shipping for months. Because for a hundred and twenty years, there was no bridge. And because the young keep leaving, while the people who stay grow older.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -87.965,
+           "lat": 46.639,
+           "span": 15.146
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Because Michigan took it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.416,
+           "lat": 44.944,
+           "span": 29.995
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:toledo_strip.geojson@red",
+           "file:lp.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Because its copper, iron",
+       "photo": "File:View of Steel Mills, Gary, Indiana (63385).jpg",
+       "on_screen_text": "Steel mills, Gary, Indiana"
+      },
+      {
+       "type": "photo",
+       "at": "Because the lake that",
+       "photo": "File:Soo Locks 2020-09-06.jpg",
+       "on_screen_text": "The Soo Locks"
+      },
+      {
+       "type": "photo",
+       "at": "Because for a hundred",
+       "photo": "File:The Vacationland, Michigan State Ferry, Hiawatha Card Co. Postcard.png",
+       "on_screen_text": "The Vacationland ferry (postcard)"
+      },
+      {
+       "type": "photo",
+       "at": "And because the young",
+       "photo": "File:2009-0617-downtown-Ironwood.jpg",
+       "on_screen_text": "Ironwood"
+      }
+     ]
     },
     {
      "text": "Drive north across the bridge today, and the boom is still there to see. The shaft house on Quincy Hill. The quiet roads of Keweenaw County. The snow sign at Mohawk. The Fitzgerald's bell at Whitefish Point. And in Calumet, a stone archway in a small park, where the Italian Hall once stood.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Mackinac Bridge 2022.jpg",
+       "on_screen_text": "The Mackinac Bridge"
+      },
+      {
+       "type": "map",
+       "at": "The shaft house on",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.104,
+           "lat": 47.25,
+           "span": 3.36
+          },
+          "places": [
+           {
+            "name": "Quincy Mine",
+            "lon": -88.5755,
+            "lat": 47.1366,
+            "kind": "site",
+            "label": "Quincy Mine",
+            "icon": "mine"
+           }
+          ]
+         },
+         {
+          "at": "The quiet roads of",
+          "highlight": [
+           "file:county_keweenaw.geojson@red"
+          ],
+          "view": {
+           "lon": -88.344,
+           "lat": 47.585,
+           "span": 5.735
+          }
+         },
+         {
+          "at": "The snow sign at",
+          "places": [
+           {
+            "name": "Mohawk",
+            "lon": -88.358,
+            "lat": 47.304,
+            "kind": "site",
+            "label": "Mohawk: the snow sign"
+           }
+          ]
+         },
+         {
+          "view": {
+           "lon": -87.0,
+           "lat": 46.86,
+           "span": 10.496
+          },
+          "places": [
+           {
+            "name": "Whitefish Point",
+            "lon": -84.957,
+            "lat": 46.77,
+            "kind": "site",
+            "label": "Whitefish Point"
+           }
+          ],
+          "at": "The Fitzgerald's bell at"
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And in Calumet, a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.454,
+           "lat": 47.246,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Calumet",
+            "lon": -88.454,
+            "lat": 47.247,
+            "kind": "city",
+            "label": "Calumet"
+           }
+          ]
+         },
+         {
+          "at": 45,
+          "view": {
+           "lon": -88.454,
+           "lat": 47.246,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Calumet: the Italian Hall once stood here"
+      }
+     ]
     },
     {
      "text": "The people who stayed call themselves Yoopers, from the letters U.P. In 2014, the word made it into the dictionary. And their pasties, the meat pies Cornish miners once carried underground, are still sold all over the peninsula.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Marquette Harbor Lighthouse in January 2025.jpg",
+       "on_screen_text": "Marquette, on Lake Superior"
+      },
+      {
+       "type": "stat",
+       "at": "In 2014, the word",
+       "stat": {
+        "value": "YOOPER",
+        "label": "in Merriam-Webster's dictionary since 2014",
+        "source": "Merriam-Webster (AP, 2014)"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And their pasties, the",
+       "photo": "File:Cornish pasties at Cornish Pasty Shop, Brighton 2023-06-19.jpg",
+       "on_screen_text": "Pasties: the Cornish miners' meat pie"
+      }
+     ]
     },
     {
      "text": "In 1910, their winters were just as long. What changed was everything the peninsula had to sell.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Calumet, Michigan panorama c1900.jpg",
+       "year": 1910,
+       "on_screen_text": "Calumet, around 1900"
+      }
+     ]
     },
     {
      "text": "So here is our question: if you could live anywhere up here, would you go for the quiet, the lake and the forests? Or would the winters keep you away?",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Copper Harbor Michigan-20251123.jpg",
+       "on_screen_text": "Copper Harbor"
+      }
+     ]
     },
     {
      "text": "If the Upper Peninsula pulled you in, Northern Maine has the same forests, the same long winters and the same empty roads. That is the story to watch next. And every Sunday, we draw one more place where almost nobody lives.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pictured Rocks National Lakeshore, Michigan7.jpg",
+       "on_screen_text": "Pictured Rocks, Lake Superior"
+      },
+      {
+       "type": "map",
+       "at": "That is the story",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -69.031,
+           "lat": 45.277,
+           "span": 20.085
+          },
+          "highlight": [
+           "Maine@red"
+          ],
+          "places": [
+           {
+            "name": "Northern Maine",
+            "lon": -68.6,
+            "lat": 46.9,
+            "kind": "label",
+            "label": "NORTHERN MAINE"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   }

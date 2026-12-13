@@ -10,6 +10,9 @@ Writes (geo/):
   ceded1842.geojson             the U.P. west of Alger and Delta counties: the 1842 La Pointe cession (approximate)
   toledo_strip.geojson          Williams, Fulton and Lucas counties (Ohio) north of 41.62 N: the strip between the Fulton
                                 line (due east from the southern tip of Lake Michigan) and today's border (approximate)
+  iron4.geojson                 Marquette, Dickinson, Iron and Gogebic counties: the counties of the three iron ranges
+                                (Marquette, Menominee, Gogebic), county lines inside
+  superior.geojson              Lake Superior (Natural Earth 10m lakes, public domain)
 """
 import io
 import json
@@ -31,6 +34,7 @@ CEN = "US Census Bureau (public domain)"
 SQMI = 2.589988
 UP = ["Alger", "Baraga", "Chippewa", "Delta", "Dickinson", "Gogebic", "Houghton", "Iron", "Keweenaw", "Luce",
       "Mackinac", "Marquette", "Menominee", "Ontonagon", "Schoolcraft"]
+IRON = ["Marquette", "Dickinson", "Iron", "Gogebic"]
 CEDED = ["Baraga", "Dickinson", "Gogebic", "Houghton", "Iron", "Keweenaw", "Marquette", "Menominee", "Ontonagon"]
 
 
@@ -80,3 +84,9 @@ write("copper3.geojson", "Keweenaw, Houghton and Ontonagon counties", unary_unio
 write("ceded1842.geojson", "1842 La Pointe cession (approximate)", unary_union([mi[c] for c in CEDED]), CEN)
 strip = unary_union(list(oh.values())).intersection(box(-85.0, 41.62, -83.0, 42.0))
 write("toledo_strip.geojson", "Toledo Strip (approximate)", strip, CEN + "; Fulton line at 41.62 N (approximate)")
+ir = [mi[c] for c in IRON]
+write("iron4.geojson", "Marquette, Dickinson, Iron and Gogebic counties", unary_union(ir), CEN, inner=lines_inside(ir))
+lakes = json.loads((G / "ne" / "ne_10m_lakes.geojson").read_text(encoding="utf-8"))
+sup = [shape(f["geometry"]) for f in lakes["features"] if (f["properties"].get("name") or "") == "Lake Superior"]
+assert sup, "Lake Superior not in ne_10m_lakes"
+write("superior.geojson", "Lake Superior", unary_union(sup).buffer(0), "Natural Earth (public domain)", tol=0.01)

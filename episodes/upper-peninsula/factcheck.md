@@ -118,3 +118,69 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 112 | c08p03 | narration | In 2014, the word made it into the dictionary. | research.md Script-time facts: 'Yooper' in Merriam-Webster's Collegiate Dictionary 2014 (M-W; AP 2014-05-19) | verified |
 | 113 | c08p04 | narration | In 1910, their winters were just as long. | rhetorical comparison, as row 4 | own |
 | 114 | c08p06 | narration | And every Sunday, we draw one more place where almost nobody lives. | our upload schedule (the channel publishes every Sunday) | own |
+| 115 | c01p01 | on screen | Smaller than the U.P. by land: these 8 states, and Hawaii | Own: Census Gazetteer land areas (16,378 sq mi vs the 9 smallest states) | own |
+| 116 | c01p01 | on screen | Calumet, a copper town, around 1900 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 117 | c01p02 | on screen | The Upper Peninsula: 29 % of Michigan's land | Own: Gazetteer 28.9 % | own |
+| 118 | c01p02 | chart | People per square mile, 2020: Upper Peninsula 18, Rest of Michigan 243 | Own: 2020 census / Gazetteer land (18.4 vs 243) | own |
+| 119 | c01p03 | chart | Upper Peninsula, people (census): 1900 261362, 1910 325628, 1920 332556, 1930 318676, 1950 302258, 1970 304347, 1980 319757, 2000 317616, 2010 311361, 2020 301608 | US Census Bureau (census); research.md (same fact as the narration row) | verified |
+| 120 | c01p03 | chart | 1920 → 2020: U.P., 1920 0.333, U.P., 2020 0.302, Rest of Michigan, 1920 3.34, Rest of Michigan, 2020 9.78 | Own: census sums (rest of Michigan = state minus U.P.) | own |
+| 121 | c01p04 | on screen | Keweenaw County, 1910 → 2020: 7,156 → 2,046 people | research.md (same fact as the narration row) | verified |
+| 122 | c01p04 | on screen | Calumet, December 1913 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 123 | c01p04 | stat card | 390 INCHES: of snow in one Keweenaw winter, 1978-79 (unofficial gauge) | Keweenaw County snow record (Delaware gauge); research.md (same fact as the narration row) | verified |
+| 124 | c02p02 | stat card | 1 STABBED: The Toledo War's only real casualty: a Michigan deputy. He survived. | Michigan DMVA; Toledo War histories; research.md (same fact as the narration row) | verified |
+| 125 | c02p04 | stat card | DECEMBER 1836: Ann Arbor's second convention, the 'Frostbitten Convention', accepts the deal | Michigan Manual; research.md (same fact as the narration row) | verified |
+| 126 | c02p04 | on screen | Michigan, the 26th state: January 26, 1837 | research.md (same fact as the narration row) | verified |
+| 127 | c02p06 | stat card | ~100 DAYS: Growing season in much of the U.P. (less in the western uplands) | MSU Extension; NRCS soil survey; research.md (same fact as the narration row) | verified |
+| 128 | c03p02 | on screen | Ceded in 1842 (approximate) | Own: county lines west of Alger and Delta (geo/make_regions.py) | own |
+| 129 | c03p03 | stat card | 6 YEARS EARLIER: The Keweenaw copper rush began six years before the California gold rush | National Park Service, Keweenaw National Historical Park; research.md (same fact as the narration row) | verified |
+| 130 | c03p05 | on screen | No US region produced more copper, 1845-1887 | research.md (same fact as the narration row) | verified |
+| 131 | c03p05 | stat card | ~HALF: of all US copper came from Calumet and Hecla's mines in the 1870s | National Park Service, Keweenaw National Historical Park; research.md (same fact as the narration row) | verified |
+| 132 | c03p06 | on screen | Houghton County, 1910: 88,098 people | research.md (same fact as the narration row) | verified |
+| 133 | c03p08 | stat card | 63 DEATHS: in Copper Country mines in 1911: more than one a week | Michigan Tech, the 1913 Copper Country strike; research.md (same fact as the narration row) | verified |
+| 134 | c03p08 | on screen | Tamarack mine, shaft no. 5, Calumet | Wikimedia Commons file title / date (photo caption) | attributed |
+| 135 | c03p08 | stat card | 2 MEN → 1: The new drill: one man ran it alone, where two had worked before | Michigan Tech, the 1913 Copper Country strike; research.md (same fact as the narration row) | verified |
+| 136 | c03p09 | on screen | National Guard troops on the ferry Chief Wawatam, 1913 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 137 | c03p10 | on screen | Funeral for the Italian Hall victims, Calumet, 1913 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 138 | c03p10 | stat card | 73 DEAD: Italian Hall, Calumet, 24 December 1913: most of them children | Michigan Tech; Michigan historical marker; research.md (same fact as the narration row) | verified |
+| 139 | c03p11 | stat card | −16,168: Houghton County's people, 1910 → 1920 | Own: 88,098 - 71,930 (county census) | own |
+| 140 | c03p12 | chart | Houghton County, people (census): 1910 88098, 1920 71930, 1930 52851 | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 141 | c03p13 | on screen | Quincy Mine, shaft no. 2, Hancock | Wikimedia Commons file title / date (photo caption) | attributed |
+| 142 | c03p13 | stat card | 9,300 FEET: Quincy's No. 2 shaft, following the copper down at a slant | ASME landmark no. 96; research.md (same fact as the narration row) | verified |
+| 143 | c03p16 | chart | Keweenaw County, people (census): 1910 7156, 2020 2046 | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 144 | c04p02 | on screen | Iron mining on the Gogebic Range, Ironwood, 1910 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 145 | c04p03 | on screen | Lake Superior sits about 21 feet higher than Lake Huron | research.md (same fact as the narration row) | verified |
+| 146 | c04p04 | stat card | 3 BILLION TONS: of iron ore through the Soo Locks in their first hundred years | NMGL 1955 report (as narration row 58) | attributed |
+| 147 | c04p06 | stat card | 1867 → 1891: Fayette's furnaces: the trees ran out, the demand for iron fell | Michigan DNR, Fayette Historic Townsite; research.md (same fact as the narration row) | verified |
+| 148 | c04p08 | stat card | ~2,000: people lost their homes in the Ontonagon fire, August 1896 | Michigan Tech Archives; MiGenWeb; research.md (same fact as the narration row) | verified |
+| 149 | c04p10 | stat card | 35 %: of the Upper Peninsula is public forest, national and state (our count) | Own sum: 3.69 M of 10.48 M acres (USFS; MSU Extension) | own |
+| 150 | c05p01 | stat card | ~10 %: of the fresh water in all the world's lakes and rivers | National Park Service; Minnesota Sea Grant; research.md (same fact as the narration row) | verified |
+| 151 | c05p02 | stat card | 200+ INCHES: of snow in a normal Keweenaw winter | National Weather Service Marquette; research.md (same fact as the narration row) | verified |
+| 152 | c05p03 | on screen | Winter 1978-79: 390 inches of snow on the Keweenaw (unofficial gauge) | research.md (same fact as the narration row) | verified |
+| 153 | c05p03 | on screen | Mohawk: the snow sign shows 390.4 inches, over 32 feet | research.md (same fact as the narration row) | verified |
+| 154 | c05p04 | stat card | JAN 15 → MAR 25: The Soo Locks close every winter | US Army Corps of Engineers, Detroit District; research.md (same fact as the narration row) | verified |
+| 155 | c05p06 | on screen | Marquette, January 2025 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 156 | c05p07 | on screen | The Edmund Fitzgerald, launched in 1958 | research.md (same fact as the narration row) | verified |
+| 157 | c05p08 | stat card | 29 MEN: No distress call. All 29 aboard died. | National Geographic; NTSB; research.md (same fact as the narration row) | verified |
+| 158 | c05p09 | stat card | 200+ OF 550: known Lake Superior wrecks lie between Whitefish Point and Munising | Great Lakes Shipwreck Historical Society; research.md (same fact as the narration row) | verified |
+| 159 | c05p10 | stat card | No. 2: Gordon Lightfoot's song about the Fitzgerald, US chart, 1976 | Billboard Hot 100; research.md (same fact as the narration row) | verified |
+| 160 | c05p11 | on screen | Marquette's ore docks, around 1908 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 161 | c05p12 | on screen | A ferry at the Straits of Mackinac, 1911 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 162 | c06p01 | stat card | 1837 → 1957: 120 years without a bridge across the Straits | Mackinac Bridge Authority; research.md (same fact as the narration row) | verified |
+| 163 | c06p02 | stat card | 18 HOURS: The longest waits for the state ferries | Mackinac Bridge Authority; CBS Detroit; research.md (same fact as the narration row) | verified |
+| 164 | c06p05 | on screen | The Mackinac Bridge: about five miles long | research.md (same fact as the narration row) | verified |
+| 165 | c06p07 | stat card | 21,325: people in Marquette, the Upper Peninsula's biggest city | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 166 | c07p01 | on screen | All 15 counties: more deaths than births | research.md (same fact as the narration row) | verified |
+| 167 | c07p01 | chart | Upper Peninsula, 2021-2025: Births 12176, Deaths 19427 | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 168 | c07p02 | on screen | Shelden Avenue, Houghton, 1906 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 169 | c07p03 | stat card | ~5,000 JOBS: went when the Air Force closed K.I. Sawyer, 1995 | Federal Reserve Bank of Minneapolis (1998); research.md (same fact as the narration row) | verified |
+| 170 | c07p04 | stat card | 25.7 %: of Upper Peninsula people are 65 or older (Michigan: 20.5 %) | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 171 | c07p05 | stat card | 1 IN 4: Houghton County people with Finnish roots (whole US: 0.18 %) | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 172 | c07p06 | stat card | 303,960: people in the Upper Peninsula, 2025 (2020 census: 301,608) | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 173 | c07p06 | on screen | Copper Harbor: 41 % of Keweenaw County's homes are seasonal | research.md (same fact as the narration row) | verified |
+| 174 | c07p07 | stat card | 910,939: visits to Pictured Rocks in 2023 | National Park Service; research.md (same fact as the narration row) | verified |
+| 175 | c07p08 | on screen | The proposed state of Superior (1970s) | research.md (same fact as the narration row) | verified |
+| 176 | c07p09 | stat card | SB 1248: Senate Bill 1248, December 2026: the Upper Peninsula as the 51st state | Bridge Michigan / Michigan Public, 2026-12-09; research.md (same fact as the narration row) | verified |
+| 177 | c07p09 | chart | People, 2025: Upper Peninsula 303960, Wyoming, the smallest state 588753 | US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24); research.md (same fact as the narration row) | verified |
+| 178 | c08p03 | stat card | YOOPER: in Merriam-Webster's dictionary since 2014 | Merriam-Webster (AP, 2014); research.md (same fact as the narration row) | verified |
+| 179 | c08p04 | on screen | Calumet, around 1900 | Wikimedia Commons file title / date (photo caption) | attributed |
+| 180 | c03p12 | on screen | Copper mines in the West: Montana, Utah, Arizona (map highlight) | USGS Mineral Resources of the United States: copper by state, 1910s-1920s | attributed |

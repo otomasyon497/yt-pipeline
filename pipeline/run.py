@@ -209,6 +209,46 @@ def now_view(uid: str, now) -> tuple[dict | None, str | None]:
     return {"src": r["src"], "year": label}, None
 
 
+PROFILE_POINTS = 700  # samples along a cross-section (smooth at 1920 px)
+
+
+def profile_spec(p, frames: int) -> tuple[dict, str]:
+    """The ground along a cross-section line from USGS 3DEP (renderer: ProfileScene), and its credit line."""
+    import dem
+    a, b = maps.resolve_point(p.from_)[:2], maps.resolve_point(p.to)[:2]
+    lat0 = math.radians((a[1] + b[1]) / 2)
+    m_x, m_y = (b[0] - a[0]) * dem.M_PER_DEG * math.cos(lat0), (b[1] - a[1]) * dem.M_PER_DEG
+    length = math.hypot(m_x, m_y)
+    res = min(0.0003, max(0.0001, length / 4000 / dem.M_PER_DEG))  # 3DEP: ~10-30 m cells for a 4-12 km line
+    dist, elev = dem.profile(a, b, step_m=max(5.0, length / PROFILE_POINTS), res=res)
+    if np.isnan(elev).any():
+        raise ValueError(f"profile {a} -> {b}: no 3DEP elevation along part of the line (US only)")
+    marks = []
+    for mk in p.marks:
+        if mk.km is not None:
+            km = mk.km
+        else:  # the place projected onto the line
+            q = maps.resolve_point(mk.where)[:2]
+            qx, qy = (q[0] - a[0]) * dem.M_PER_DEG * math.cos(lat0), (q[1] - a[1]) * dem.M_PER_DEG
+            t = (qx * m_x + qy * m_y) / (length ** 2)
+            off = abs(qx * m_y - qy * m_x) / length
+            if not 0 <= t <= 1 or off > 1500:
+                raise ValueError(f"profile mark {mk.text!r} is {off:.0f} m off the line or beyond its ends")
+            km = t * length / 1000
+        k = int(np.argmin(np.abs(dist / 1000 - km)))
+        marks.append({"text": mk.text, "km": round(km, 3), "elev": round(float(elev[k]), 1)})
+    lo, hi = float(elev.min()), float(elev.max())
+    # Heights exaggerated so the relief fills about 40 % of the frame height (renderer: 1640 px for the line length)
+    ve = p.exaggerate or max(1.0, min(10.0, round(0.4 * 1080 / max(hi - lo, 1.0) / (1640 / length))))
+    spec = {"km": [round(float(d) / 1000, 4) for d in dist], "elev": [round(float(e), 1) for e in elev],
+            "lengthKm": round(length / 1000, 3), "min": round(lo, 1), "max": round(hi, 1), "exaggerate": ve,
+            "title": p.title, "labelFrom": p.label_from, "labelTo": p.label_to, "marks": marks,
+            "draw": min(round(p.seconds * FPS), max(12, frames - 2 * FPS))}
+    print(f"  profile: {length / 1000:.1f} km, {lo:.0f}-{hi:.0f} m, heights x{ve:g}, marks "
+          + ", ".join(f"{m['text']} {m['km']:.2f} km {m['elev']:.0f} m" for m in marks))
+    return spec, "Elevation: USGS 3D Elevation Program (public domain)."
+
+
 def prepare(slug: str) -> None:
     script = load_script(ROOT / "episodes" / slug / "script.json")
     if script.format != FORMAT:
@@ -261,7 +301,9 @@ def prepare(slug: str) -> None:
         print("  note: wipes cut off by the next shot:\n    " + "\n    ".join(wipes))
     elif wipes:
         raise ValueError("before/after wipes cut off by the next shot:\n  " + "\n  ".join(wipes))
-    if not SHORT and not script.legacy_length:
+    if script.test_clip:  # a silent device / style test (user 2026-12-13): any length
+        print(f"  test clip: {lay['total_frames'] / FPS:.1f} s, silent")
+    elif not SHORT and not script.legacy_length:
         seconds = lay["total_frames"] / FPS
         if not LONG_MIN_SEC <= seconds <= LONG_MAX_SEC:
             raise ValueError(f"the episode runs {seconds / 60:.1f} min; long form must be "
@@ -294,6 +336,7 @@ def prepare(slug: str) -> None:
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
                          "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
                 os.environ["MAP_RELIEF"] = "1" if script.map_relief else "0"
+                os.environ["MAP_TERRAIN"] = "1" if script.map_terrain else "0"
                 res = maps.build_block(u["id"], subs, style, script.captions, u["drawFrames"], PUBLIC_MEDIA,
                                        ROOT / "episodes" / slug)
                 media_files[u["id"]] = res["file"]
@@ -370,6 +413,10 @@ def prepare(slug: str) -> None:
                 media.normalize_clip(path, PUBLIC_MEDIA / media_files[u["id"]], seconds, start=src.film_start,
                                      crop=src.photo_crop)
                 film_credits.append(credit)
+            elif src.type == "profile":  # cross-section from 3DEP elevation
+                spec, credit = profile_spec(src.profile, u["drawFrames"])
+                extra.setdefault(u["id"], {})["profile"] = spec
+                extra_credits.add(credit)
             elif src.type == "document":
                 d = src.document
                 spec = {"title": d.title, "source": d.source}
@@ -411,7 +458,7 @@ def prepare(slug: str) -> None:
         total_sec = tl.build_narration_track(wavs, lay, work / "narration.wav")
         voice_lufs = media.loudness(work / "narration.wav")
         effects = None
-        if os.environ.get("SFX", "1") != "0":
+        if os.environ.get("SFX", "1") != "0" and not script.test_clip:
             effects = work / "sfx.wav"
             if script.devices:  # the devices' soft whoosh on large moves only, instead of one on every camera flight
                 sfx_events = [e for e in sfx_events if e[1] != "whoosh"]
@@ -435,7 +482,12 @@ def prepare(slug: str) -> None:
                         int(hashlib.sha1(slug.encode()).hexdigest(), 16) % 1000)
         gain = (voice_lufs - music.BED_UNDER_VOICE_DB - media.loudness(track)) if track else 0.0
         print(f"  music: {track.name if track else 'none'}" + (f" ({gain:+.1f} dB, bed {music.BED_UNDER_VOICE_DB} dB under the voice)" if track else ""))
-        media.mix_audio(work / "narration.wav", track, total_sec, work / "audio_mix.m4a", effects, music_gain_db=gain)
+        if script.test_clip:  # silent: the Kokoro read only timed the pictures (user 2026-12-13: no sound in tests)
+            media.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
+                       "-t", f"{total_sec:.3f}", "-c:a", "aac", "-b:a", "64k", work / "audio_mix.m4a"])
+            print("  audio: silent (test clip)")
+        else:
+            media.mix_audio(work / "narration.wav", track, total_sec, work / "audio_mix.m4a", effects, music_gain_db=gain)
         if sentinel.credit():  # once, after all map blocks (per-block lines repeated it with fewer years)
             extra_credits.add(sentinel.credit())
         if landsat.credit():
@@ -520,7 +572,7 @@ def storyboard(slug: str) -> None:
 
 MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
 NATIVE_M = {"naip": 1.0, "s2": 10.0, "ls": 30.0, "wc": 60.0, "modis": 250.0}  # metres per pixel of each close-up source (file suffix)
-MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "relief": 3, "night": 4}  # as remotion/src/map/MapBlock.tsx
+MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "hypso": 3, "relief": 4, "night": 5}  # as remotion/src/map/MapBlock.tsx
 
 
 def mapcheck(slug: str) -> None:
@@ -550,6 +602,8 @@ def mapcheck(slug: str) -> None:
                     top = next((r for r in reversed(rasters)
                                 if r["x0"] <= c["x"] <= r["x1"] and r["y0"] <= c["y"] <= r["y1"]
                                 and (r.get("layer") != "s2" or (r["x1"] - r["x0"]) / c["w"] >= 1.25)), None)
+                    if top is not None and top.get("layer") == "hypso":
+                        continue  # our own terrain picture, drawn at the view's size: nothing to compare with
                     lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * c["y"]))))
                     mpp = c["w"] * 40075016.686 * math.cos(math.radians(lat)) / 1920  # metres per screen pixel
                     kind = next((k for k in NATIVE_M if top is not None and top["src"].endswith(f"_{k}.webp")), None)

@@ -4,6 +4,7 @@ Public domain (USGS National Map 3D Elevation Program); credit it in research no
 
 fetch(bbox, res)                     elevation in metres over (west, south, east, north), north-up, square lon/lat
                                      pixels of `res` degrees; NaN where the service has no data; cached .npy
+fetch_merc(box, W, H)                the same on the Web Mercator grid of a unit-Mercator box (map pictures)
 slope_deg(z, bbox, res)              slope in degrees from the geodesic pixel size
 rasterize(geom, shape, bbox, res)    bool mask of a lon/lat shapely (Multi)Polygon on that grid
 profile(a, b, step_m, res)           distances (m) and elevations (m) along the straight line a -> b (lon, lat):
@@ -15,6 +16,7 @@ import hashlib
 import io
 import math
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -84,6 +86,63 @@ def fetch(bbox, res: float = 0.001, tile_px: int = 1000) -> np.ndarray:
             tb = (w + c0 * res, n - r1 * res, w + c1 * res, n - r0 * res)
             z[r0:r1, c0:c1] = _request(tb, c1 - c0, r1 - r0)
     np.save(path, z)
+    return z
+
+
+EARTH = 40075016.686  # Web Mercator: metres across the whole map (unit Mercator 0..1)
+
+
+def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
+    """One exportImage call on the Web Mercator grid (bbox in EPSG:3857 metres: west, south, east, north), cached."""
+    tag = hashlib.sha1(("m%.2f,%.2f,%.2f,%.2f,%d,%d" % (*bbox_m, W, H)).encode()).hexdigest()[:16]
+    path = DEM_DIR / f"3dep_m_{tag}.npy"
+    if path.exists():
+        return np.load(path)
+    params = {"bbox": ",".join(f"{v:.2f}" for v in bbox_m), "bboxSR": 3857, "imageSR": 3857, "size": f"{W},{H}",
+              "format": "tiff", "pixelType": "F32", "noData": -9999,
+              "interpolation": "RSP_BilinearInterpolation", "f": "image"}
+    for attempt in range(4):
+        try:
+            r = requests.get(URL, params=params, headers=HEADERS, timeout=300)
+        except requests.RequestException:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1) ** 2)
+            continue
+        if r.status_code < 500:
+            break
+        time.sleep(5 * (attempt + 1) ** 2)
+    r.raise_for_status()
+    if not r.headers.get("Content-Type", "").startswith("image"):
+        raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
+    z = np.asarray(Image.open(io.BytesIO(r.content)), dtype=np.float32).copy()
+    if z.shape != (H, W):
+        raise RuntimeError(f"3DEP returned {z.shape[1]}x{z.shape[0]} px, asked for {W}x{H}")
+    z[z < -1000] = np.nan
+    np.save(path, z)
+    return z
+
+
+def fetch_merc(box, W: int, H: int, tile_px: int = 1000) -> np.ndarray:
+    """3DEP elevation (m) for a unit-Mercator box (x0, y0, x1, y1; y grows southwards) as W x H pixels on the Web
+    Mercator grid, so the image lies on the map without warping. NaN where 3DEP has no data (outside the US)."""
+    x0, y0, x1, y1 = box
+    DEM_DIR.mkdir(parents=True, exist_ok=True)
+    mx = lambda u: (u - 0.5) * EARTH
+    my = lambda v: (0.5 - v) * EARTH
+    z = np.empty((H, W), dtype=np.float32)
+    tiles = []
+    for r0 in range(0, H, tile_px):
+        for c0 in range(0, W, tile_px):
+            r1, c1 = min(H, r0 + tile_px), min(W, c0 + tile_px)
+            u0, u1 = x0 + (x1 - x0) * c0 / W, x0 + (x1 - x0) * c1 / W
+            v0, v1 = y0 + (y1 - y0) * r0 / H, y0 + (y1 - y0) * r1 / H
+            tiles.append(((r0, r1, c0, c1), (mx(u0), my(v1), mx(u1), my(v0))))
+    # A few requests at a time: one 1000-px tile takes the service 9-16 s (2026-12-13), eight in a row over 2 min.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        parts = pool.map(lambda t: _request_merc(t[1], t[0][3] - t[0][2], t[0][1] - t[0][0]), tiles)
+        for ((r0, r1, c0, c1), _), part in zip(tiles, parts):
+            z[r0:r1, c0:c1] = part
     return z
 
 

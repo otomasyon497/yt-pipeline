@@ -1,6 +1,6 @@
 import React, {useEffect, useId, useMemo, useState} from 'react';
 import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
-import {body, bodyItalic} from '../theme';
+import {body, bodyItalic, display, easeOut} from '../theme';
 import {easeInOut, makeCamera, type View} from './camera';
 import {
 	H,
@@ -29,7 +29,7 @@ import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
 import {lineHitsBox, placeLabels, textWidth, type LabelLine, type LabelReq, type Placement} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
-import type {ArrowEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
+import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
 
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
 const smooth = (a: number, b: number, t: number) => {
@@ -38,7 +38,27 @@ const smooth = (a: number, b: number, t: number) => {
 };
 const FADE = 8;
 // Drawing order of the raster layers (bottom to top), as in the layer loop of MapBlock.
-const LAYER_ORDER: Record<string, number> = {day: 0, modis: 1, s2: 2, relief: 3, night: 4};
+const LAYER_ORDER: Record<string, number> = {day: 0, modis: 1, s2: 2, hypso: 3, relief: 4, night: 5};
+// script.map_terrain (pipeline/terrain.py): the height-coloured relief is the picture up to HYPSO_FULL degrees wide and
+// fades back to the satellite picture by HYPSO_MAX (maps.TERRAIN_FULL_SPAN / TERRAIN_MAX_SPAN).
+const HYPSO_FULL = 22;
+const HYPSO_MAX = 30;
+const CALLOUT_TINT: Record<string, string> = {white: '#ffffff', red: '#ff5a52', blue: '#62b0ff', gold: '#ffc23d', teal: '#3fd6d0'};
+const CALLOUT_SIZE = 92; // value font size (px at uiScale 1), Bebas Neue ~0.42 em per glyph
+const CALLOUT_LABEL = 23;
+const PIN_UP = 64; // a pin's line from the dot up to its name
+// Screen box of a callout (value + label), centred on its anchor, for keeping other names off it.
+const calloutBox = (el: CalloutEl, sx: number, sy: number): [number, number, number, number] => {
+	const vw = el.value.length * 0.43 * CALLOUT_SIZE * S;
+	const lw = el.label ? textWidth(el.label, CALLOUT_LABEL * S, 2.4 * S, true) : 0;
+	const w = Math.max(vw, lw);
+	const h = (CALLOUT_SIZE * 0.84 + (el.label ? CALLOUT_LABEL * 1.5 : 0)) * S;
+	return [sx - w / 2 - 10, sy - h / 2 - 8, sx + w / 2 + 10, sy + h / 2 + 8];
+};
+const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, number] => {
+	const w = textWidth(el.label, 24 * S, 2.4 * S, true);
+	return [sx - w / 2 - 8, sy - (PIN_UP + 34) * S, sx + w / 2 + 8, sy + 8 * S];
+};
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
@@ -327,6 +347,8 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 			out.push({id, el, text: el.label, size: 34, spacing: 6, upper: true, italic: false, x: el.x, y: el.y, r: 0, priority: 0});
 		} else if (el.kind === 'place' && el.label && el.marker === 'sea') {
 			out.push({id, el, text: el.label, size: 27, spacing: 3, upper: false, italic: true, x: el.x, y: el.y, r: 0, priority: 3});
+		} else if (el.kind === 'place' && el.marker === 'pin') {
+			// a pin draws its own name at the top of its line (Pin below); other names keep off it (blocked boxes)
 		} else if (el.kind === 'place' && el.label) {
 			// A marked place (2026-12-10, user: the then-and-now ring at 6:28 "looks professional"): a ring on the spot and
 			// a crisp name in spaced capitals at the end of a short leader. Icon badges are 27 px across the halo.
@@ -597,6 +619,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 			const until = frames[j + 1] ?? Infinity;
 			const blocked = cornerWins.filter((c) => c.from - 8 < until && c.to + 8 > f).map((c) => c.box);
 			const xf = xfOf(cam);
+			// Numbers written on the map and pins' names are placed by hand: the other names keep off them.
+			data.elements.forEach((el) => {
+				if (el.in >= until || el.out <= f + 4) return;
+				if (el.kind === 'callout') blocked.push(calloutBox(el, ...toScreen(xf, el.x, el.y)));
+				else if (el.kind === 'place' && el.marker === 'pin') blocked.push(pinBox(el, ...toScreen(xf, el.x, el.y)));
+			});
 			const hl = new Map<string, HlLayout>();
 			// Route lines on screen: labels keep off them (and region names move outside when one crosses them).
 			const lines: LabelLine[] = [];
@@ -627,6 +655,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					pts.push(pts[0], pts[1]);
 					lines.push({id: `outline${i}`, pts});
 				}
+			});
+			// Measuring lines too.
+			data.elements.forEach((el, i) => {
+				if (el.kind !== 'measure' || el.in > f || el.out <= f + 4) return;
+				lines.push({id: `measure${i}`, pts: [...toScreen(xf, el.from[0], el.from[1]), ...toScreen(xf, el.to[0], el.to[1])]});
 			});
 			// Arrows too (7:26: a label sat on its own arrow, and a country name under two of them).
 			const arrowPts = new Map<number, number[]>();
@@ -931,6 +964,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		return now <= 0 ? 0 : Math.min(now, pastCams.reduce((a, c) => a + s2ImageOpacity(r, c.w), 0) / 10);
 	};
 
+	const hasHypso = rasters.some((r) => r.layer === 'hypso');
+	const hypsoFade = hasHypso ? clamp01((HYPSO_MAX - span) / (HYPSO_MAX - HYPSO_FULL)) : 0;
+	// The terrain picture has no water: the big rivers are drawn over it on regional views (Natural Earth lines are too
+	// coarse for close-ups, where the valleys show the rivers anyway).
+	const riverOn = hypsoFade * clamp01((span - 1.2) / 1.0);
+
 	// Lines and names hand over one after the other to a map with another view (MapNeighbours above).
 	const overlay = overlayFade
 		? (overlayFade.tin > 0 ? clamp01((frame - overlayFade.tin / 2) / (overlayFade.tin / 2)) : 1) *
@@ -943,11 +982,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					<path d={pathOf(lod.landR, xf, offsets, true)} fill={style.land} />
 				</svg>
 			) : null}
-			{(['day', 'modis', 's2', 'relief', 'night'] as const).map((layer) => {
+			{(['day', 'modis', 's2', 'hypso', 'relief', 'night'] as const).map((layer) => {
 				// One opacity per layer (not per image): overlapping images must not add up while fading.
 				// modis = one dated MODIS day over Blue Marble on wide views (a present-day coast instead of 2004's).
 				// s2 = Sentinel-2 10 m imagery over the Blue Marble 'day' layer on close views (s2Fade above).
-				const layerOpacity = layer === 'night' ? night : layer === 's2' ? s2Fade : layer === 'day' || layer === 'modis' ? 1 : data.reliefOpacity ?? style.reliefOpacity;
+				const layerOpacity =
+					layer === 'night' ? night : layer === 's2' ? s2Fade : layer === 'hypso' ? hypsoFade : layer === 'day' || layer === 'modis' ? 1 : data.reliefOpacity ?? style.reliefOpacity;
 				const imgs = rasters.filter((r) => r.layer === layer);
 				if (!imgs.length) return null;
 				return (
@@ -961,7 +1001,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 									style={{
 										...placeStyle(r, xf),
 										opacity: !onScreen ? 0 : layer === 's2' ? s2Op(r) : 1,
-										filter: rasterFilterOf(layer === 'relief' || style.rasterFilter === 'none' ? '' : style.rasterFilter, (layer === 'day' || layer === 'modis') && s2Fade < 1 ? stretchBlur(r, xf, cam.w, layer) : 0),
+										filter: rasterFilterOf(layer === 'relief' || layer === 'hypso' || style.rasterFilter === 'none' ? '' : style.rasterFilter, (layer === 'day' || layer === 'modis') && s2Fade < 1 ? stretchBlur(r, xf, cam.w, layer) : 0),
 									}}
 								/>
 							);
@@ -969,6 +1009,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					</AbsoluteFill>
 				);
 			})}
+			{riverOn > 0 && lod.riversR.length ? (
+				<svg width={W} height={H} style={{position: 'absolute', opacity: riverOn}}>
+					<path d={pathOf(lod.riversR, xf, offsets, false)} fill="none" stroke="rgba(10,30,50,0.45)" strokeWidth={4.2 * S} strokeLinejoin="round" strokeLinecap="round" />
+					<path d={pathOf(lod.riversR, xf, offsets, false)} fill="none" stroke="#6fb8f0" strokeWidth={2.2 * S} strokeLinejoin="round" strokeLinecap="round" />
+				</svg>
+			) : null}
 			{data.elements.map((el, i) =>
 				el.kind === 'compare' && visible[i] > 0 ? (
 					<Compare key={`cmp${i}`} el={el} xf={xf} frame={frame} fade={visible[i]} filter={style.rasterFilter === 'none' ? undefined : style.rasterFilter} />
@@ -1120,8 +1166,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				{data.elements.map((el, i) =>
 					el.kind === 'arrow' && visible[i] > 0 ? <Arrow key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i]} gap={arrowGap(el)} /> : null,
 				)}
+				{data.elements.map((el, i) => (el.kind === 'measure' && visible[i] > 0 ? <Measure key={i} el={el} xf={xf} frame={frame} fade={visible[i]} /> : null))}
 				{data.elements.map((el, i) =>
-					el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
+					el.kind === 'place' && el.marker === 'pin' && visible[i] > 0 ? (
+						<Pin key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...pinBox(el, ...toScreen(xf, el.x, el.y))))} />
+					) : el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
 						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el))} />
 					) : null,
 				)}
@@ -1258,6 +1307,13 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					});
 				})}
 			</svg>
+			<svg width={W} height={H} style={{position: 'absolute', opacity: overlay}}>
+				{data.elements.map((el, i) =>
+					el.kind === 'callout' && visible[i] > 0 ? (
+						<Callout key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...calloutBox(el, ...toScreen(xf, el.x, el.y))))} />
+					) : null,
+				)}
+			</svg>
 			{H < W && span > 0.1 && stopMi > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
 					<ScaleBar
@@ -1372,6 +1428,134 @@ const Marker: React.FC<{el: PlaceEl; xf: Xf; style: MapStyle; frame: number; fad
 			<circle r={RING_R} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={7} />
 			<circle r={RING_R} fill="none" stroke={color} strokeWidth={3.5} />
 			<circle r={el.marker === 'capital' ? 6.5 : 4} fill={color} stroke="rgba(0,0,0,0.6)" strokeWidth={2} />
+		</g>
+	);
+};
+
+// A number written on the map (2026-12-13 style study): big Bebas value with a small spaced label under it, popping in;
+// a value with `from` counts from that number to its own (the digits keep their width: tabular figures).
+const fmtLike = (value: string, v: number) => {
+	const m = value.match(/^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+	if (!m) return value;
+	const dec = (m[2].split('.')[1] ?? '').length;
+	const commas = m[2].includes(',');
+	const s = commas ? v.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) : v.toFixed(dec);
+	return m[1] + s + m[3];
+};
+const numberOf = (value: string) => {
+	const m = value.match(/-?[0-9][0-9,]*(?:\.[0-9]+)?/);
+	return m ? parseFloat(m[0].replace(/,/g, '')) : null;
+};
+const Callout: React.FC<{el: CalloutEl; xf: Xf; frame: number; fade: number}> = ({el, xf, frame, fade}) => {
+	const [x, y] = toScreen(xf, el.x, el.y);
+	const age = frame - el.in;
+	if (age < 0) return null;
+	const s = popIn(age);
+	const target = numberOf(el.value);
+	const t = clamp01((age - 4) / 26);
+	const shown = el.from !== null && target !== null ? fmtLike(el.value, el.from + (target - el.from) * (1 - Math.pow(1 - t, 3))) : el.value;
+	const color = CALLOUT_TINT[el.tint] ?? '#ffffff';
+	const vy = el.label ? -CALLOUT_LABEL * 0.55 : 0;
+	return (
+		<g opacity={fade} transform={`translate(${x} ${y}) scale(${s * S})`}>
+			<text
+				x={0}
+				y={vy + CALLOUT_SIZE * 0.32}
+				textAnchor="middle"
+				fontFamily={display}
+				fontSize={CALLOUT_SIZE}
+				letterSpacing={2}
+				fill={color}
+				stroke="rgba(6,10,20,0.88)"
+				strokeWidth={10}
+				strokeLinejoin="round"
+				paintOrder="stroke"
+				style={{fontVariantNumeric: 'tabular-nums'}}
+			>
+				{shown}
+			</text>
+			{el.label ? (
+				<text
+					x={0}
+					y={vy + CALLOUT_SIZE * 0.32 + CALLOUT_LABEL * 1.45}
+					textAnchor="middle"
+					fontFamily={body}
+					fontWeight={700}
+					fontSize={CALLOUT_LABEL}
+					letterSpacing={2.4}
+					fill="#ffffff"
+					opacity={clamp01((age - 6) / 8)}
+					stroke="rgba(6,10,20,0.85)"
+					strokeWidth={6}
+					strokeLinejoin="round"
+					paintOrder="stroke"
+				>
+					{el.label.toUpperCase()}
+				</text>
+			) : null}
+		</g>
+	);
+};
+
+// A measuring line: drawn from one end to the other, end ticks, its length in a dark pill at the middle.
+const Measure: React.FC<{el: MeasureEl; xf: Xf; frame: number; fade: number}> = ({el, xf, frame, fade}) => {
+	const [ax, ay] = toScreen(xf, el.from[0], el.from[1]);
+	const [bx, by] = toScreen(xf, el.to[0], el.to[1]);
+	const p = easeInOut(clamp01((frame - el.in) / Math.max(1, el.draw)));
+	const ex = ax + (bx - ax) * p;
+	const ey = ay + (by - ay) * p;
+	const len = Math.hypot(bx - ax, by - ay) || 1;
+	const nx = (-(by - ay) / len) * 13 * S;
+	const ny = ((bx - ax) / len) * 13 * S;
+	const la = clamp01((frame - el.in - el.draw * 0.7) / 8);
+	const w = textWidth(el.label, 24 * S, 1.8 * S, true) + 26 * S;
+	const mx = (ax + bx) / 2;
+	const my = (ay + by) / 2 - (Math.abs(by - ay) < len * 0.5 ? 34 * S : 0);
+	return (
+		<g opacity={fade}>
+			<line x1={ax} y1={ay} x2={ex} y2={ey} stroke="rgba(0,0,0,0.6)" strokeWidth={7 * S} strokeLinecap="round" />
+			<line x1={ax} y1={ay} x2={ex} y2={ey} stroke="#ffffff" strokeWidth={3 * S} strokeLinecap="round" />
+			<line x1={ax - nx} y1={ay - ny} x2={ax + nx} y2={ay + ny} stroke="#ffffff" strokeWidth={3 * S} strokeLinecap="round" />
+			{p >= 1 ? <line x1={bx - nx} y1={by - ny} x2={bx + nx} y2={by + ny} stroke="#ffffff" strokeWidth={3 * S} strokeLinecap="round" /> : null}
+			<g opacity={la}>
+				<rect x={mx - w / 2} y={my - 20 * S} width={w} height={40 * S} rx={20 * S} fill="rgba(6,10,20,0.82)" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={1.5} />
+				<text x={mx} y={my + 8.5 * S} textAnchor="middle" fontFamily={body} fontWeight={700} fontSize={24 * S} letterSpacing={1.8 * S} fill="#ffffff">
+					{el.label.toUpperCase()}
+				</text>
+			</g>
+		</g>
+	);
+};
+
+// A pin (2026-12-13 look): a small dot on the spot and a thin line straight up to the name.
+const Pin: React.FC<{el: PlaceEl; xf: Xf; frame: number; fade: number}> = ({el, xf, frame, fade}) => {
+	const [x, y] = toScreen(xf, el.x, el.y);
+	const age = frame - el.in;
+	if (age < 0) return null;
+	const up = PIN_UP * S * easeOut(clamp01(age / 10));
+	const color = el.tint ? MARK[el.tint] : '#ffffff';
+	return (
+		<g opacity={fade}>
+			<line x1={x} y1={y - 5 * S} x2={x} y2={y - up} stroke="rgba(0,0,0,0.6)" strokeWidth={5 * S} />
+			<line x1={x} y1={y - 5 * S} x2={x} y2={y - up} stroke={color} strokeWidth={2.2 * S} />
+			<circle cx={x} cy={y} r={6 * S * popIn(age)} fill={color} stroke="rgba(0,0,0,0.65)" strokeWidth={2.5} />
+			<text
+				x={x}
+				y={y - up - 12 * S}
+				textAnchor="middle"
+				fontFamily={body}
+				fontWeight={700}
+				fontSize={24 * S}
+				letterSpacing={2.4 * S}
+				fill="#ffffff"
+				opacity={clamp01((age - 6) / 8)}
+				stroke="rgba(8,10,18,0.85)"
+				strokeWidth={6 * S}
+				strokeLinejoin="round"
+				paintOrder="stroke"
+			>
+				{el.label.toUpperCase()}
+			</text>
 		</g>
 	);
 };

@@ -7,7 +7,8 @@ from typing import Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film"]
+ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film",
+                   "profile"]
 Mood = Literal["calm", "curious", "tension"]
 
 
@@ -96,7 +97,8 @@ class Place(BaseModel):
     lon: Optional[float] = None
     lat: Optional[float] = None
     label: Optional[str] = None  # None -> name, "" -> marker only
-    kind: Optional[Literal["city", "capital", "port", "site", "event", "sea", "label"]] = None  # default from the gazetteer; label = text only
+    # default from the gazetteer; label = text only; pin = a dot with a thin line up to a small name (2026-12-13 look)
+    kind: Optional[Literal["city", "capital", "port", "site", "event", "sea", "label", "pin"]] = None
     icon: Optional[IconName] = None  # badge with an icon instead of the dot (not for sea / label kinds)
     # marker colour (2026-12-07, user: "marked places in different colours"); default from the icon
     tint: Optional[Literal["red", "blue", "green", "gold", "purple", "teal", "white"]] = None
@@ -160,6 +162,28 @@ class TrueSize(BaseModel):
     label: Optional[str] = None
 
 
+CalloutColor = Literal["white", "red", "blue", "gold", "teal"]
+
+
+class Callout(BaseModel):
+    """A number or a short word written ON the map (2026-12-13 style study): a big value with a small label under it,
+    popping in at its place. With count_from the number counts from that value to its own (98,887 -> 16,878)."""
+    where: PlaceRef  # the middle of the text: gazetteer name or [lon, lat]
+    value: str = Field(max_length=14)  # as shown: "19%", "98,887", "11.9°", "211.7M"
+    label: Optional[str] = Field(None, max_length=34)  # one small line under the value, e.g. "NEARLY FLAT LAND"
+    count_from: Optional[float] = None
+    color: CalloutColor = "white"
+
+
+class Measure(BaseModel):
+    """A measuring line drawn a -> b with end ticks and its length (geodesic), e.g. across a valley floor."""
+    model_config = ConfigDict(populate_by_name=True)
+    from_: PlaceRef = Field(alias="from")
+    to: PlaceRef
+    label: Optional[str] = Field(None, max_length=34)  # "{d}" is replaced by the length; default "{d}"
+    unit: Literal["m", "km", "mi", "ft"] = "m"
+
+
 class View(BaseModel):
     lon: float
     lat: float
@@ -207,6 +231,8 @@ class MapStep(BaseModel):
     arrows: list[Arrow] = Field(default_factory=list)
     choropleth: Optional[Choropleth] = None
     true_size: Optional[TrueSize] = None
+    callouts: list[Callout] = Field(default_factory=list)  # numbers / words written on the map
+    measures: list[Measure] = Field(default_factory=list)  # measuring lines with their length
     layer: Optional[Literal["day", "night"]] = None  # night = VIIRS city lights
     # "YYYY-MM-DD": imagery of that day (events; on views wider than 2 degrees a MODIS image of that day, so the
     # backdrop shows today's coast instead of Blue Marble's 2004 one); "YYYY-MM-DD/YYYY-MM-DD": clearest in window
@@ -277,6 +303,33 @@ class Now(BaseModel):
         return self
 
 
+class ProfileMark(BaseModel):
+    """A name on a cross-section: a thin line up from the ground at that spot (a place is projected onto the line)."""
+    text: str = Field(max_length=28)
+    where: Optional[PlaceRef] = None
+    km: Optional[float] = Field(None, ge=0)  # or the distance from the start of the line
+
+    @model_validator(mode="after")
+    def _one(self):
+        if (self.where is None) == (self.km is None):
+            raise ValueError(f"profile mark {self.text!r}: give either 'where' or 'km'")
+        return self
+
+
+class Profile(BaseModel):
+    """Cross-section (2026-12-13 style study): the ground along a straight line a -> b from USGS 3DEP elevation (US
+    only), seen from the side and drawn from left to right. Heights are exaggerated (said on screen)."""
+    model_config = ConfigDict(populate_by_name=True)
+    from_: PlaceRef = Field(alias="from")
+    to: PlaceRef
+    title: Optional[str] = Field(None, max_length=48)
+    label_from: Optional[str] = Field(None, max_length=20)  # under the left end, e.g. "SOUTHEAST"
+    label_to: Optional[str] = Field(None, max_length=20)
+    marks: list[ProfileMark] = Field(default_factory=list, max_length=6)
+    exaggerate: Optional[float] = Field(None, ge=1, le=10)  # None: chosen so the relief fills about 40 % of the height
+    seconds: float = Field(3.2, gt=0.5, le=10)  # drawing the ground line
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -297,6 +350,7 @@ class Shot(BaseModel):
     stat: Optional[Stat] = None
     document: Optional[Document] = None
     map: Optional[MapSpec] = None
+    profile: Optional[Profile] = None  # cross-section
     quote: Optional[str] = None
     author: Optional[str] = None
     where: Optional[PlaceRef] = None  # stock / photo / ai_image: "where are we" mini map in the corner
@@ -323,6 +377,7 @@ class Shot(BaseModel):
             "stat": self.stat,
             "document": self.document,
             "film": self.film,
+            "profile": self.profile,
         }[self.type]
         if not need:
             raise ValueError(f"shot type '{self.type}' is missing its required field")
@@ -474,6 +529,8 @@ class Script(BaseModel):
         """Pipeline defaults the user asked for every future video (2026-12-11), not per episode."""
         if self.captions is None:
             self.captions = self.format == "short"
+        if self.test_clip:
+            self.auto_outro, self.end_card, self.music, self.captions = False, False, "none", False
         if self.format == "long" and self.outro is None and self.auto_outro:
             first = next((sh for ch in self.chapters for pa in ch.paragraphs for sh in pa.shots
                           if sh.type == "map" and sh.map is not None and sh.map.steps
@@ -489,6 +546,12 @@ class Script(BaseModel):
     captions: Optional[bool] = None
     map_style: Optional[Literal["satellite", "atlas", "midnight"]] = None  # None -> config.MAP_STYLE
     map_relief: bool = False  # shaded relief (ASTER) blended over satellite maps: terrain reads in depth
+    # Height-coloured shaded relief from USGS 3DEP (US only) as the picture of map views up to ~16 degrees wide, fading
+    # back to satellite imagery on wider views (2026-12-13 style study, pipeline/terrain.py)
+    map_terrain: bool = False
+    # A device / style test clip (user 2026-12-13): any length, SILENT (Kokoro only times the pictures, nothing is
+    # heard), no music, sound effects, outro or end card. Never uploaded.
+    test_clip: bool = False
     photo_upscale: bool = False  # archive photos 600-1400 px are enlarged 4x with Real-ESRGAN instead of refused
     photo_motion: Literal["kenburns", "parallax"] = "kenburns"  # parallax: full-frame photos get a 2.5D move (depth map)
     sfx_bank: Literal["procedural", "earshot"] = "procedural"  # sound effects: own numpy ones or earshot's designed bank

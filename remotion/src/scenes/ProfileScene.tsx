@@ -1,0 +1,154 @@
+import React, {useMemo} from 'react';
+import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Graticule} from '../components/Graticule';
+import {body, clamp01, colors, easeOut} from '../theme';
+import type {ProfileSpec} from '../types';
+
+// Cross-section (2026-12-13 style study): the ground along a straight line, seen from the side, drawn from left to right
+// like a pen cutting through the hills. Heights come from USGS 3DEP (pipeline/run.py profile_spec) and are exaggerated
+// by spec.exaggerate, which the corner note says. Names stand on thin lines over their spot, like the map's pins.
+const X0 = 140;
+const X1 = 1780;
+const BASE = 900; // bottom of the earth band
+const UNDER = 130; // px of earth under the lowest ground
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const START = 8; // frames before the pen starts
+
+const niceStep = (range: number, want: number) => {
+	const raw = range / want;
+	const p = Math.pow(10, Math.floor(Math.log10(raw)));
+	return [1, 2, 2.5, 5, 10].map((k) => k * p).find((s) => s >= raw) ?? 10 * p;
+};
+
+export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
+	const frame = useCurrentFrame();
+	const {durationInFrames} = useVideoConfig();
+	const hpx = (X1 - X0) / spec.lengthKm; // px per km
+	const vpx = (hpx / 1000) * spec.exaggerate; // px per metre of height
+	const yOf = (e: number) => BASE - UNDER - (e - spec.min) * vpx;
+	const xOf = (km: number) => X0 + km * hpx;
+	const pts = useMemo(() => spec.km.map((k, i) => [X0 + k * hpx, BASE - UNDER - (spec.elev[i] - spec.min) * vpx] as const), [spec, hpx, vpx]);
+	const ground = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('');
+	const fill = `${ground}L${X1},${BASE}L${X0},${BASE}Z`;
+
+	const p = easeInOut(clamp01((frame - START) / Math.max(1, spec.draw)));
+	const head = X0 + (X1 - X0) * p;
+	// Height of the ground at the pen (for its dot).
+	const k = Math.min(pts.length - 1, Math.max(0, Math.round(p * (pts.length - 1))));
+	const headY = pts[k][1];
+	const push = 1 + 0.035 * easeOut(frame / Math.max(1, durationInFrames));
+	const ui = clamp01((frame - 2) / 12);
+
+	const eStep = niceStep(spec.max - spec.min, 4);
+	const eTicks: number[] = [];
+	for (let e = Math.ceil(spec.min / eStep) * eStep; e <= spec.max + 1e-6; e += eStep) eTicks.push(e);
+	const kStep = niceStep(spec.lengthKm, 6);
+	const kTicks: number[] = [];
+	for (let d = 0; d <= spec.lengthKm + 1e-6; d += kStep) kTicks.push(d);
+
+	return (
+		<AbsoluteFill style={{backgroundColor: colors.bg}}>
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 35%, rgba(80,120,170,0.16), transparent 65%)'}} />
+			<Graticule />
+			<AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '50% 60%'}}>
+				<svg width={1920} height={1080} style={{position: 'absolute'}}>
+					<defs>
+						<linearGradient id="pfEarth" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0" stopColor="#8f8a55" />
+							<stop offset="0.22" stopColor="#6d5b3a" />
+							<stop offset="1" stopColor="#2a2119" />
+						</linearGradient>
+						<clipPath id="pfPen">
+							<rect x={0} y={0} width={head} height={1080} />
+						</clipPath>
+					</defs>
+					{/* height lines with their values (left) */}
+					{eTicks.map((e) => (
+						<g key={`e${e}`} opacity={0.55 * ui}>
+							<line x1={X0} x2={X1} y1={yOf(e)} y2={yOf(e)} stroke="#9aa4bd" strokeOpacity={0.28} strokeWidth={1.5} strokeDasharray="6 10" />
+							<text x={X0 - 18} y={yOf(e) + 8} textAnchor="end" fontFamily={body} fontWeight={600} fontSize={22} fill={colors.muted}>
+								{`${Math.round(e).toLocaleString('en-US')} M`}
+							</text>
+						</g>
+					))}
+					<g clipPath="url(#pfPen)">
+						<path d={fill} fill="url(#pfEarth)" />
+						{/* the surface: dark halo, then a bright line */}
+						<path d={ground} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={9} strokeLinejoin="round" />
+						<path d={ground} fill="none" stroke="#f4f1ea" strokeWidth={3.5} strokeLinejoin="round" />
+					</g>
+					{p > 0 && p < 1 ? <circle cx={head} cy={headY} r={9} fill={colors.accent} stroke="#ffffff" strokeWidth={3} /> : null}
+					{/* distance ticks under the earth band */}
+					<g opacity={0.8 * ui}>
+						<line x1={X0} x2={X1} y1={BASE} y2={BASE} stroke="#9aa4bd" strokeOpacity={0.5} strokeWidth={2} />
+						{kTicks.map((d) => (
+							<g key={`k${d}`}>
+								<line x1={xOf(d)} x2={xOf(d)} y1={BASE} y2={BASE + 12} stroke="#9aa4bd" strokeOpacity={0.6} strokeWidth={2} />
+								<text x={xOf(d)} y={BASE + 42} textAnchor="middle" fontFamily={body} fontWeight={600} fontSize={22} fill={colors.muted}>
+									{`${Number(d.toFixed(2))} KM`}
+								</text>
+							</g>
+						))}
+					</g>
+					{/* names on their spots, once the pen has passed them */}
+					{spec.marks.map((m) => {
+						const x = xOf(m.km);
+						const age = frame - (START + spec.draw * invEase((x - X0) / (X1 - X0)));
+						if (age < 0) return null;
+						const a = clamp01(age / 8);
+						const y = yOf(m.elev);
+						const top = y - 96 * easeOut(age / 10);
+						return (
+							<g key={m.text} opacity={a}>
+								<line x1={x} x2={x} y1={y - 6} y2={top} stroke="rgba(0,0,0,0.6)" strokeWidth={5} />
+								<line x1={x} x2={x} y1={y - 6} y2={top} stroke="#ffffff" strokeWidth={2.2} />
+								<circle cx={x} cy={y} r={6} fill="#ffffff" stroke="rgba(0,0,0,0.6)" strokeWidth={2} />
+								<text x={x} y={top - 14} textAnchor="middle" fontFamily={body} fontWeight={700} fontSize={27} letterSpacing={2.6} fill="#ffffff" stroke="rgba(8,10,18,0.85)" strokeWidth={6} strokeLinejoin="round" paintOrder="stroke">
+									{m.text.toUpperCase()}
+								</text>
+							</g>
+						);
+					})}
+				</svg>
+			</AbsoluteFill>
+			{/* fixed UI: title, end labels, the exaggeration note */}
+			<svg width={1920} height={1080} style={{position: 'absolute', opacity: ui}}>
+				{spec.title ? (
+					<>
+						<rect x={X0} y={98} width={10} height={46} fill={colors.accent} />
+						<text x={X0 + 28} y={136} fontFamily={body} fontWeight={700} fontSize={38} letterSpacing={4} fill="#ffffff">
+							{spec.title.toUpperCase()}
+						</text>
+					</>
+				) : null}
+				{spec.labelFrom ? (
+					<text x={X0} y={BASE + 84} fontFamily={body} fontWeight={700} fontSize={24} letterSpacing={3} fill="#ffffff" opacity={0.85}>
+						{`◀ ${spec.labelFrom.toUpperCase()}`}
+					</text>
+				) : null}
+				{spec.labelTo ? (
+					<text x={X1} y={BASE + 84} textAnchor="end" fontFamily={body} fontWeight={700} fontSize={24} letterSpacing={3} fill="#ffffff" opacity={0.85}>
+						{`${spec.labelTo.toUpperCase()} ▶`}
+					</text>
+				) : null}
+				{spec.exaggerate > 1 ? (
+					<text x={X1} y={136} textAnchor="end" fontFamily={body} fontWeight={600} fontSize={22} letterSpacing={2} fill={colors.muted}>
+						{`HEIGHTS ×${spec.exaggerate}`}
+					</text>
+				) : null}
+			</svg>
+		</AbsoluteFill>
+	);
+};
+
+// The pen's progress follows easeInOut: the frame share at which it reaches a given share of the line.
+const invEase = (target: number) => {
+	let lo = 0;
+	let hi = 1;
+	for (let i = 0; i < 30; i++) {
+		const mid = (lo + hi) / 2;
+		if (easeInOut(mid) < target) lo = mid;
+		else hi = mid;
+	}
+	return (lo + hi) / 2;
+};

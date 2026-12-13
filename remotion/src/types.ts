@@ -1,4 +1,18 @@
-export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document';
+export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile';
+// Cross-section (pipeline/run.py profile_spec): ground heights along a line, km from its start.
+export type ProfileSpec = {
+	km: number[];
+	elev: number[];
+	lengthKm: number;
+	min: number;
+	max: number;
+	exaggerate: number;
+	title: string | null;
+	labelFrom: string | null;
+	labelTo: string | null;
+	marks: {text: string; km: number; elev: number}[];
+	draw: number;
+};
 
 // A public-domain page with its key lines marked (rects: page fractions, top-left origin), or a clipping card.
 export type DocSpec = {
@@ -58,6 +72,7 @@ export type ShotData = {
 	chart: ChartSpec | null;
 	stat?: StatSpec | null;
 	document?: DocSpec | null;
+	profile?: ProfileSpec | null;
 	quote: string | null;
 	author: string | null;
 	kenBurns: KenBurns;

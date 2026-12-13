@@ -17,6 +17,7 @@ import {ChartScene} from './scenes/ChartScene';
 import {DocumentScene} from './scenes/DocumentScene';
 import {ImageScene} from './scenes/ImageScene';
 import {PhotoScene, PrintFade} from './scenes/PhotoScene';
+import {ProfileScene} from './scenes/ProfileScene';
 import {QuoteScene} from './scenes/QuoteScene';
 import {StatScene} from './scenes/StatScene';
 import {StockScene} from './scenes/StockScene';
@@ -47,6 +48,8 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 			return <StatScene stat={shot.stat!} />;
 		case 'document':
 			return <DocumentScene doc={shot.document!} />;
+		case 'profile':
+			return <ProfileScene spec={shot.profile!} />;
 	}
 };
 

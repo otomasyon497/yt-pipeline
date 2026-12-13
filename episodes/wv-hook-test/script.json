@@ -1,0 +1,368 @@
+{
+ "title": "West Virginia hook test (silent, 2026-12-13)",
+ "test_clip": true,
+ "voice": "am_michael",
+ "voice_speed": 1.22,
+ "map_style": "satellite",
+ "map_terrain": true,
+ "chapters": [
+  {
+   "title": "Hook",
+   "paragraphs": [
+    {
+     "text": "Only a fifth of West Virginia is anywhere near flat, and its average slope is four times steeper than Ohio's, with far fewer level acres just across the river. Now look where the coal country squeezed in anyway: these thin valley floors at the bottom of the map, where McDowell County once held nearly 100,000 people. Today about 17,000 remain, so why build a society in valleys this narrow, and why did it empty?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "West Virginia",
+           "Ohio"
+          ],
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.0,
+             37.95
+            ],
+            "value": "19%",
+            "label": "NEARLY FLAT LAND"
+           }
+          ]
+         },
+         {
+          "at": "four times",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red",
+           "Ohio@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.0,
+             37.95
+            ],
+            "value": "11.9°",
+            "label": "AVERAGE SLOPE",
+            "color": "gold"
+           },
+           {
+            "where": [
+             -83.4,
+             40.75
+            ],
+            "value": "2.8°",
+            "label": "AVERAGE SLOPE",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": "far fewer",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red",
+           "Ohio@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.0,
+             37.95
+            ],
+            "value": "19%",
+            "label": "NEARLY FLAT LAND"
+           },
+           {
+            "where": [
+             -83.4,
+             40.75
+            ],
+            "value": "80%",
+            "label": "NEARLY FLAT LAND"
+           }
+          ]
+         },
+         {
+          "at": "Now look",
+          "clear": true,
+          "view": {
+           "lon": -81.6,
+           "lat": 37.62,
+           "span": 2.4
+          }
+         },
+         {
+          "at": "these thin",
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin"
+           }
+          ]
+         },
+         {
+          "at": "McDowell County",
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "98,887",
+            "label": "PEOPLE IN 1950"
+           }
+          ]
+         },
+         {
+          "at": "Today about",
+          "clear": true,
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "16,878",
+            "label": "PEOPLE IN 2025",
+            "count_from": 98887,
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "so why build",
+          "clear": true,
+          "view": {
+           "lon": -81.4545,
+           "lat": 37.4125,
+           "span": 0.05
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin"
+           }
+          ],
+          "measures": [
+           {
+            "from": [
+             -81.45519,
+             37.41107
+            ],
+            "to": [
+             -81.45599,
+             37.41216
+            ],
+            "label": "VALLEY FLOOR {d}"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. To understand it, we will slice through one of these mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union signed after the war. The first reason is the one you can see from space: the shape of the land.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "cut": true,
+        "steps": [
+         {
+          "view": {
+           "lon": -96.5,
+           "lat": 38.8,
+           "span": 60
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "1 OF 50",
+            "label": "BELOW ITS 1950 POPULATION",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "yet only Wyoming",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red",
+           "Wyoming@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.5,
+             39.4
+            ],
+            "value": "211.7M",
+            "label": "TONS OF COAL (2025)",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "80.8M",
+            "label": "TONS OF COAL (2025)",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and lately",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "+17,349",
+            "label": "NET MOVE-INS 2021-25",
+            "color": "teal"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "profile",
+       "at": "To understand",
+       "profile": {
+        "from": [
+         -81.43541,
+         37.38387
+        ],
+        "to": [
+         -81.47499,
+         37.43833
+        ],
+        "title": "A slice through McDowell County",
+        "label_from": "South",
+        "label_to": "North",
+        "marks": [
+         {
+          "text": "Keystone",
+          "where": [
+           -81.4552,
+           37.4111
+          ]
+         }
+        ],
+        "seconds": 3.4
+       }
+      },
+      {
+       "type": "map",
+       "at": "who really owns",
+       "map": {
+        "cut": true,
+        "steps": [
+         {
+          "view": {
+           "lon": -81.6,
+           "lat": 37.5,
+           "span": 1.4
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red",
+           "file:county_wyoming.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.36,
+             37.66
+            ],
+            "value": "76%",
+            "label": "PRIVATE LAND, TOP 10 OWNERS"
+           },
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "63%",
+            "label": "PRIVATE LAND, TOP 10 OWNERS"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "The first reason",
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "West Virginia"
+          ],
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

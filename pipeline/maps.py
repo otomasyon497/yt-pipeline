@@ -28,6 +28,7 @@ import gibs
 import landsat
 import naip
 import sentinel
+import terrain
 import worldcover
 from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, UI_SCALE, WIDTH
 
@@ -54,6 +55,8 @@ S2_SEA_SPAN = 1.5  # wider than this: Sentinel-2 on land only (sea from Blue Mar
 WC_MAX_SPAN = 16.0
 NAIP_MAX_SPAN = 0.3  # US views narrower than this: NAIP aerial photographs (naip.py, ~1 m) instead of Sentinel-2's 10 m
 SEASON_DAYS = 60  # a date window this long or longer picks a season's look (summer fields), not an event
+TERRAIN_MAX_SPAN = 30.0  # script.map_terrain: views up to this wide (degrees) get the height-coloured relief
+TERRAIN_FULL_SPAN = 22.0  # ...fully opaque up to here (a two-state view: WV + Ohio is 21) (MapBlock fades it out to TERRAIN_MAX_SPAN): no satellite close-ups
 WC_MATCH = 0.6  # how far Sentinel-2 / NAIP close-ups are pulled to the composite's light (worldcover.match)  # out_dir -> world image placements already written in this run
 
 
@@ -512,6 +515,19 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         p0, p1 = resolve_point(a.from_), resolve_point(a.to)
         arrows.append((a, unit_pt(*p0[:2]), unit_pt(*p1[:2])))
         frame_items.append(("line", _arrow_hull(unit_pt(*p0[:2]), unit_pt(*p1[:2]), a.bend)))
+    callouts = []
+    for c in step.callouts:
+        lon, lat = resolve_point(c.where)[:2]
+        x, y = unit_pt(lon, lat)
+        callouts.append({"x": x, "y": y, "value": c.value, "label": c.label, "from": c.count_from, "tint": c.color})
+        frame_items.append(("pt", (x, y, "site")))
+    measures = []
+    for m in step.measures:
+        a, b = resolve_point(m.from_)[:2], resolve_point(m.to)[:2]
+        p0, p1 = unit_pt(*a), unit_pt(*b)
+        label = (m.label or "{d}").replace("{d}", _length_text(_geodesic_m(a, b), m.unit))
+        measures.append({"from": p0, "to": p1, "label": label, "draw": round(0.8 * FPS)})
+        frame_items.append(("line", [p0, p1]))
     true_size = None
     if step.true_size:
         code = geo.country_code(step.true_size.country)
@@ -638,6 +654,14 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             tol = plan.view["w"] * 0.005
             ends = sum(1 for x, y in popped if any(math.hypot(x - q[0], y - q[1]) < tol for q in (p0, p1)))
             plan.events.append((appear + (4 + 6 * (ends - 1) + 10 if ends else 0), "swoosh", SFX_GAIN["swoosh"] - 2))
+    for m in measures:  # after the places at its ends have popped in
+        start = appear + 4 + 6 * i
+        if plan.add(Element("measure", m, start, sub=sub, bounds=_bounds_of([("line", [m["from"], m["to"]])]))):
+            plan.events.append((start, "swoosh", SFX_GAIN["swoosh"] - 3))
+    for j, c in enumerate(callouts):  # numbers on the map land one after another, after the step's marks
+        start = appear + 6 + 6 * i + 9 * j
+        if plan.add(Element("callout", c, start, sub=sub, bounds=(c["x"], c["y"], c["x"], c["y"]))):
+            plan.events.append((start, "pop", SFX_GAIN["pop"]))
     if step.choropleth:
         plan.elements.append(Element("choropleth", {"spec": step.choropleth}, appear, sub=sub))
         plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
@@ -651,6 +675,22 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         plan.events.append((appear + 6, "swoosh", SFX_GAIN["swoosh"]))
     if step.layer:
         plan.layers.append({"f": appear, "layer": step.layer})
+
+
+def _geodesic_m(a, b) -> float:
+    """Great-circle distance in metres between two (lon, lat) points."""
+    lon0, lat0, lon1, lat1 = map(math.radians, (*a, *b))
+    h = math.sin((lat1 - lat0) / 2) ** 2 + math.cos(lat0) * math.cos(lat1) * math.sin((lon1 - lon0) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(math.sqrt(h))
+
+
+def _length_text(m: float, unit: str) -> str:
+    """A measured length as said on screen: rounded to two significant figures (it is a map measurement)."""
+    v = {"m": m, "km": m / 1000, "mi": m / 1609.344, "ft": m / 0.3048}[unit]
+    digits = max(0, 1 - math.floor(math.log10(v))) if v > 0 else 0
+    r = round(v, digits) if digits else round(v, -(len(str(int(v))) - 2)) if v >= 100 else round(v)
+    text = f"{r:,.{digits}f}" if digits else f"{int(r):,}"
+    return f"{text} {unit.upper()}"
 
 
 def _arrow_hull(p0, p1, bend: float) -> list[tuple[float, float]]:
@@ -862,11 +902,13 @@ def _region(cams: list[dict]):
     return union_box([view_box(c, 2.2) for c in cams])
 
 
-def _layers_for(lod: str, region, w_finest: float, vector: bool) -> dict:
+def _layers_for(lod: str, region, w_finest: float, vector: bool, rivers: bool = False) -> dict:
     out = {}
     specs = [("borders", f"ne_{lod}_admin_0_boundary_lines_land", False)]
     if lod in ("10m", "50m"):  # state / province lines: regional maps name and show the neighbours (2026-12-07)
         specs.append(("states", f"ne_{lod}_admin_1_states_provinces_lines", False))
+    if rivers and not vector:  # the terrain picture has no water of its own: the big rivers drawn over it
+        specs.append(("rivers", f"ne_{lod}_rivers_lake_centerlines", False))
     if vector:
         specs = [("land", f"ne_{lod}_land", True), ("lakes", f"ne_{lod}_lakes", True),
                  ("rivers", f"ne_{lod}_rivers_lake_centerlines", False), ("coast", f"ne_{lod}_coastline", False)] + specs
@@ -1008,6 +1050,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         plan.move_to(dict(WORLD), 0, instant=True)
 
     vector = style != "satellite"
+    terrain_on = os.environ.get("MAP_TERRAIN") == "1"
     # Levels of detail: every keyframe asks for the scale that suits its zoom, around its view.
     lods = []
     by_lod: dict[str, list[dict]] = {}
@@ -1021,7 +1064,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             region, w_finest = _region(cams), min(c["w"] for c in cams)
         else:
             continue
-        lods.append({"lod": lod, "maxSpan": max_span, "box": region, **_layers_for(lod, region, w_finest, vector)})
+        lods.append({"lod": lod, "maxSpan": max_span, "box": region, **_layers_for(lod, region, w_finest, vector, terrain_on)})
 
     out_elements = []
     for e in plan.elements:
@@ -1075,7 +1118,9 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     relief_on_satellite = style == "satellite" and os.environ.get("MAP_RELIEF") == "1"
     if relief_on_satellite:
         layers_used.append("relief")
-    wc = _composites(plan, frames, block_id, out_dir, rasters) if style == "satellite" else []
+    # Under the terrain picture (opaque up to TERRAIN_FULL_SPAN) satellite close-ups would never show: not fetched.
+    under_terrain = (lambda c: terrain_on and c["w"] * 360 <= TERRAIN_FULL_SPAN)
+    wc = _composites(plan, frames, block_id, out_dir, rasters) if style == "satellite" and not terrain_on else []
     for layer in layers_used:
         world_name = f"world_{layer}.webp"
         if layer == "relief":
@@ -1132,7 +1177,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         # close-up stays on Sentinel-2 until the frame is wide enough for Blue Marble.
         for c in plan.cams + [v for v in flight_views(plan.cams) if v["w"] * 360 <= S2_MAX_SPAN]:
             span = c["w"] * 360
-            if span > S2_MAX_SPAN:
+            if span > S2_MAX_SPAN or under_terrain(c):
                 continue
             bx = view_box(c, 1.5)
             key = (round(bx[0], 5), round(bx[1], 5), c.get("date"))
@@ -1208,6 +1253,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                    and q["y0"] <= cy - h / 3.2 and q["y1"] >= cy + h / 3.2 for q in days):
                 rasters.remove(r)
                 (out_dir / r["src"]).unlink(missing_ok=True)
+    if terrain_on:
+        _terrain(plan, block_id, out_dir, rasters)
     plan.credits.add(gibs.CREDIT)  # the Sentinel-2 line is added once by run.py, with the years of every block
 
     globe = None
@@ -1238,6 +1285,30 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
           f"{out.stat().st_size / 1e6:.2f} MB json, lods {[l['lod'] for l in lods]}")
     return {"file": out.name, "events": plan.events, "credits": plan.credits, "warnings": plan.warnings,
             "flights": plan.flights}
+
+
+def _terrain(plan: Plan, block_id: str, out_dir: Path, rasters: list[dict]) -> None:
+    """Height-coloured relief (terrain.py) around every stop and every view a zoom passes, up to TERRAIN_MAX_SPAN."""
+    done: list[dict] = []
+    for c in plan.cams + flight_views(plan.cams):
+        if c["w"] * 360 > TERRAIN_MAX_SPAN:
+            continue
+        bx = view_box(c, 1.6)
+        need = (1.6 if c["start"] >= 0 else 1.2) * WIDTH * 1.1 / (bx[2] - bx[0])  # pixels per unit width
+        if any(d["x0"] <= bx[0] and d["y0"] <= bx[1] and d["x1"] >= bx[2] and d["y1"] >= bx[3]
+               and d["px"] / (d["x1"] - d["x0"]) >= need * 0.75 for d in done):
+            continue
+        try:
+            r = terrain.image(bx, round(need * (bx[2] - bx[0])), out_dir / f"{block_id}_{len(rasters) + 1}_hypso.webp",
+                              mask=land_mask)  # seas and lakes stay the satellite picture (3DEP colours them as land)
+        except Exception as exc:  # decoration: the satellite picture stays
+            plan.warnings.append(f"terrain image failed ({type(exc).__name__}: {exc}); satellite for this view")
+            continue
+        if r:
+            rasters.append(r)
+            done.append(r)
+    if done:
+        plan.credits.add(terrain.CREDIT)
 
 
 def _s2_problems(r: dict, c: dict, out_dir: Path) -> str:

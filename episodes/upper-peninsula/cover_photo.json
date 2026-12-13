@@ -1,0 +1,20 @@
+{
+ "photo": "File:Aerial panorama of Copper Harbor, Michigan 2020-08-31.jpg",
+ "focus": [0.5, 0.5],
+ "zoom": 1.0,
+ "lines": [
+  {"t": "29% OF THE LAND", "color": "white"},
+  {"t": "3% OF THE PEOPLE", "color": "yellow"}
+ ],
+ "text_at": [0.04, 0.05],
+ "text_size": 116,
+ "underline": true,
+ "place": "UPPER PENINSULA",
+ "locator": {"lonlat": [-86.9, 46.4]},
+ "variants": [
+  {"photo": "File:Mackinac Bridge, Michigan1.jpg", "focus": [0.5, 0.5],
+   "lines": [{"t": "MICHIGAN", "color": "white"}, {"t": "DIDN'T WANT IT", "color": "yellow"}]},
+  {"photo": "File:Lower Harbor Ore Dock, 2025.jpg", "focus": [0.5, 0.5], "text_size": 150,
+   "lines": [{"t": "THE 51ST", "color": "white"}, {"t": "STATE?", "color": "yellow"}]}
+ ]
+}

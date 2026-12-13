@@ -100,3 +100,18 @@ Survey tables or MSHA; to fetch.
 Script line: only about a fifth of West Virginia is gentler than 5 degrees, against four fifths of Ohio; the average
 slope is four times steeper. On screen: "slope under 5 deg, USGS elevation data, our measurement". A 100-m grid
 smooths the steepest hollow walls, so the real ground is, if anything, steeper.
+
+## Events (verified 2026-12-13)
+- Blair Mountain, Aug-Sep 1921: thousands of armed miners (estimates 7,000-20,000, e-WV: no accurate figure);
+  "largest armed uprising since the Civil War" is the usual description (NPS article "The Battle of Blair
+  Mountain", nps.gov/articles/000/the-battle-of-blair-mountain.htm); deaths unknown (16-100 in sources).
+- Buffalo Creek, Logan County, 26 Feb 1972: Dam No. 3, a coal-waste impoundment of a Pittston subsidiary, failed;
+  at least 118 dead (state government report, archive.wvculture.org/History/disasters/buffcreekgovreport.html;
+  others 123-125). Pittston called it "an act of God"; investigations blamed the company.
+- June 23-24, 2016 floods: 23 dead in WV (15 Greenbrier, 6 Kanawha, 1 Jackson, 1 Ohio; county table to confirm in the
+  NWS Charleston report weather.gov/rlx/2016-historic-june-flooding); NWS: "thousand-year" 24-h rain in parts of
+  Fayette, Nicholas and Greenbrier; White Sulphur Springs 8.29 in. in 24 h, old record 4 in. (19 Mar 1890).
+- New River Gorge National Park and Preserve: designated 2020 (date to confirm: Consolidated Appropriations Act
+  2021, signed 27 Dec 2020); visitors 1,709,623 (2023), record 1,811,937 (2024) (NPS news releases).
+- Still to verify: ARC "only state entirely inside the Appalachian Region"; Hillbilly Highway source; N&W into the
+  Pocahontas field (1880s-90s); company scrip; migrants to McDowell; Matewan 1920 toll; Hobet mine Landsat years.

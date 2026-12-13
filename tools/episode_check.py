@@ -1,5 +1,6 @@
-"""Checks an episode on the PC before anything is rendered: length, wipes, picture holds, photo quality and the
-spread of the documentary devices (pipeline/devices.py: caps and spacing of from_map, now, year, sfx).
+"""Checks an episode on the PC before anything is rendered: length, wipes, picture holds, photo quality, close
+satellite views that would be blurry (no NAIP photograph, Sentinel-2 stretched: close_views) and the spread of the
+documentary devices (pipeline/devices.py: caps and spacing of from_map, now, year, sfx).
 
     python tools/episode_check.py neom-the-line          # a script.json
     python tools/episode_check.py --words 1650           # an outline's word budget -> estimated minutes
@@ -34,6 +35,11 @@ STAT_LONG_SEC = 9.0  # a stat card held longer than this is a note: a still numb
 # A photo shot shorter than this flashes past: its on-screen title waits for the transition and TEXT_DELAY and then
 # needs ~0.9 s to be read, so it never appeared (Texas render 5b: rotunda 2.0 s, feedlot 1.6 s, wind farm 2.0 s).
 PHOTO_MIN_SEC = 3.0
+# A close satellite stop left to Sentinel-2 (10 m pixels) and shown larger than this is refused by the render's map
+# sharpness check (tools/map_sharpness.py), 20-45 min into the run: Upper Peninsula 2026-12-13, twice (the Soo Locks
+# at 0.08 and 0.15 deg and Ontonagon at 0.10 deg, detail 0.44-0.50; both on a border or the open lake, so no NAIP
+# photograph). Gay at 0.20 deg (1.1x) passed with 0.63.
+S2_STRETCH_MAX = 1.2
 
 
 def fake_timings(script):
@@ -247,11 +253,58 @@ def photos(script) -> list[str]:
     return out
 
 
+def close_views(script) -> list[str]:
+    """Close satellite map steps (push-ins included) that would show Sentinel-2, or Landsat before 2016, stretched past
+    S2_STRETCH_MAX. maps.py gives an undated or season-window US view narrower than NAIP_MAX_SPAN NAIP's ~1 m
+    photographs instead, except where more than naip.MAX_HOLES of the view has none (a border, open lake or sea); that
+    is asked here the same way, from a small image."""
+    import math
+    import maps
+    import naip
+    from config import MAP_STYLE
+    if (script.map_style or MAP_STYLE) != "satellite":
+        return []
+    out, covered = [], {}
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for si, s in enumerate(p.shots, 1):
+                for st in (s.map.steps if s.type == "map" and s.map else []):
+                    if not st.view or st.compare or st.layer == "night":
+                        continue
+                    v, day = st.view, st.date
+                    landsat = bool(day) and day.split("/")[-1] < maps.S2_FIRST_DAY
+                    mpp = v.span / 360 * 40075016.686 * math.cos(math.radians(v.lat)) / maps.WIDTH  # metres a pixel
+                    stretch = (30.0 if landsat else 10.0) / 1.15 / mpp  # as run.py mapcheck: NATIVE_M / 1.15
+                    if stretch <= S2_STRETCH_MAX:
+                        continue
+                    where = f"c{ci:02d}p{pi:02d}s{si:02d} at ({v.lon:.3f}, {v.lat:.3f}), {v.span:g} deg"
+                    if v.span < maps.NAIP_MAX_SPAN and maps._season_or_recent(day):
+                        x, y = maps.unit_pt(v.lon, v.lat)
+                        box = maps.view_box({"x": x, "y": y, "w": v.span / 360}, 1.5)  # the box maps.py asks NAIP for
+                        key = tuple(round(b, 8) for b in box)
+                        if key not in covered:
+                            try:
+                                covered[key] = naip.coverage(box) >= 1 - naip.MAX_HOLES
+                            except Exception as exc:  # the service down: the render's own check still runs
+                                print(f"  close view {where}: NAIP not reachable ({type(exc).__name__}), not checked")
+                                covered[key] = True
+                        if covered[key]:
+                            continue
+                        why = "NAIP has no photograph for all of it (a border, open lake or sea)"
+                    else:
+                        why = "a dated view gets no NAIP photograph"
+                    out.append(f"close view {where}: {why}, so {'Landsat' if landsat else 'Sentinel-2'} would be "
+                               f"stretched {stretch:.1f}x and the render's map sharpness check stops the run; widen it to "
+                               f"{v.span * stretch:.2f} deg or more (its own pixel size) or move it inland")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug", nargs="?")
     ap.add_argument("--words", type=int, help="estimate the length of an outline's word budget")
-    ap.add_argument("--no-photos", action="store_true", help="skip downloading photos for the quality check")
+    ap.add_argument("--no-photos", action="store_true",
+                    help="skip the downloads: photos for the quality check, NAIP coverage of close map views")
     a = ap.parse_args()
     lo, hi = LONG_MIN_SEC / 60, LONG_MAX_SEC / 60
     if a.words:
@@ -301,6 +354,7 @@ def main():
     problems += compares(script)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
+        problems += close_views(script)
         problems += photos(script)
     for pr in problems:
         print("  FIX: " + pr)

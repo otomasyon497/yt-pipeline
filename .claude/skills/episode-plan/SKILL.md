@@ -103,8 +103,11 @@ python tools/episode_check.py <slug>
 
 It must print `OK, ready to render`. It estimates the length from the words (calibrated on episode 6),
 lists wipes the next cut would interrupt, stretches over 6.5 s on one picture, and downloads every photo to
-refuse soft or upscaled files (hazy ones get a levels stretch automatically). prepare on GitHub Actions
-repeats the length and wipe checks on the real narration and stops the render if they fail.
+refuse soft or upscaled files (hazy ones get a levels stretch automatically). It also asks NAIP which close
+satellite views (push-ins included) it cannot cover: on a border, open lake or sea they fall back to Sentinel-2's
+10 m pixels, and a view narrower than that pixel size (about 0.22 deg at 46 N) is refused by the render's map
+sharpness check 20-45 min into the run (Upper Peninsula, twice). prepare on GitHub Actions repeats the length and
+wipe checks on the real narration and stops the render if they fail.
 
 ## 5. Before gate 2
 

@@ -1396,3 +1396,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   integrates CX + GTA + Aiden Maps lessons in our own look (docs/plan-wv-style-integration-2026-12-13.md); 3D terrain
   YES after a test clip the user OKs; one of three A/B covers = relief/3D map cover. Next: WV research -> gate 1;
   devices (callout, measure line, entrance animations, cross-section, relief base, photo board) + UP hook test clip.
+- 2026-12-13 ~22:30 TR: WV research verified + committed (only state below 1950; 40 of 55 counties smaller; McDowell
+  -82.9 %; deaths over births; LFPR 53.8 % lowest; 1940 peak 130,457 miners; MSHA 2000-2026; land study 2013;
+  Pericak 2018). EIA 2025: WY 211.7 M t, WV 80.8 M t (2nd). Gate-1 draft: episodes/west-virginia-coal/outline.md
+  (5 titles, covers C1/C2 + relief map, openings A and B 10/10 on hook_check, 8 chapters, 2,950 words = 18.6 min).
+  NEW: pipeline/dem.py (USGS 3DEP, tiled + retries; slope, mask, profile) + tools/terrain_stats.py (flat-land share);
+  WV + Ohio measurement running (3DEP 504s on one big request -> 1000-px tiles). Opening C waits for it.

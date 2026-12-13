@@ -55,6 +55,17 @@ const calloutBox = (el: CalloutEl, sx: number, sy: number): [number, number, num
 	const h = (CALLOUT_SIZE * 0.84 + (el.label ? CALLOUT_LABEL * 1.5 : 0)) * S;
 	return [sx - w / 2 - 10, sy - h / 2 - 8, sx + w / 2 + 10, sy + h / 2 + 8];
 };
+// Where a callout is drawn: at its place, moved inside the labels' box with CALLOUT_MARGIN to spare (user 2026-12-13:
+// the US-view numbers on the right "sit too close to the edge", test clip 0:27-0:33).
+const CALLOUT_MARGIN = 48;
+const calloutXY = (el: CalloutEl, xf: Xf, box: [number, number, number, number]): [number, number] => {
+	const [sx, sy] = toScreen(xf, el.x, el.y);
+	const [x0, y0, x1, y1] = calloutBox(el, sx, sy);
+	const [b0, b1, b2, b3] = [box[0] + CALLOUT_MARGIN, box[1] + CALLOUT_MARGIN, box[2] - CALLOUT_MARGIN, box[3] - CALLOUT_MARGIN];
+	const dx = x0 < b0 ? b0 - x0 : x1 > b2 ? b2 - x1 : 0;
+	const dy = y0 < b1 ? b1 - y0 : y1 > b3 ? b3 - y1 : 0;
+	return [sx + dx, sy + dy];
+};
 const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, number] => {
 	const w = textWidth(el.label, 24 * S, 2.4 * S, true);
 	return [sx - w / 2 - 8, sy - (PIN_UP + 34) * S, sx + w / 2 + 8, sy + 8 * S];
@@ -622,7 +633,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 			// Numbers written on the map and pins' names are placed by hand: the other names keep off them.
 			data.elements.forEach((el) => {
 				if (el.in >= until || el.out <= f + 4) return;
-				if (el.kind === 'callout') blocked.push(calloutBox(el, ...toScreen(xf, el.x, el.y)));
+				if (el.kind === 'callout') blocked.push(calloutBox(el, ...calloutXY(el, xf, box)));
 				else if (el.kind === 'place' && el.marker === 'pin') blocked.push(pinBox(el, ...toScreen(xf, el.x, el.y)));
 			});
 			const hl = new Map<string, HlLayout>();
@@ -1308,11 +1319,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				})}
 			</svg>
 			<svg width={W} height={H} style={{position: 'absolute', opacity: overlay}}>
-				{data.elements.map((el, i) =>
-					el.kind === 'callout' && visible[i] > 0 ? (
-						<Callout key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...calloutBox(el, ...toScreen(xf, el.x, el.y))))} />
-					) : null,
-				)}
+				{data.elements.map((el, i) => {
+					if (el.kind !== 'callout' || visible[i] <= 0) return null;
+					const [cx, cy] = calloutXY(el, xf, data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40]);
+					return <Callout key={i} el={el} x={cx} y={cy} frame={frame} fade={visible[i] * (1 - inBand(...calloutBox(el, cx, cy)))} />;
+				})}
 			</svg>
 			{H < W && span > 0.1 && stopMi > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
@@ -1446,8 +1457,7 @@ const numberOf = (value: string) => {
 	const m = value.match(/-?[0-9][0-9,]*(?:\.[0-9]+)?/);
 	return m ? parseFloat(m[0].replace(/,/g, '')) : null;
 };
-const Callout: React.FC<{el: CalloutEl; xf: Xf; frame: number; fade: number}> = ({el, xf, frame, fade}) => {
-	const [x, y] = toScreen(xf, el.x, el.y);
+const Callout: React.FC<{el: CalloutEl; x: number; y: number; frame: number; fade: number}> = ({el, x, y, frame, fade}) => {
 	const age = frame - el.in;
 	if (age < 0) return null;
 	const s = popIn(age);

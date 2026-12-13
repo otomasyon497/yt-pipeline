@@ -39,3 +39,54 @@ inside-west-virginias-most-remote-holler; rocanews/inside-west-virginias-empty-r
 | 2025 | 80,847,131 | 13,342 | 151 (underground 65.6 M t / 10,477 workers; surface 15.3 M t / 2,865) |
 Older history (1863-2000, peak employment ~1940s): WV Office of Miners' Health, Safety and Training / WV Geological
 Survey tables or MSHA; to fetch.
+
+## Population (verified 2026-12-13)
+- FRED state series (Census), 1950 vs 2025: West Virginia is the ONLY state below its 1950 population (2,006k ->
+  1,766k, ratio 0.88). DC (not a state) 0.861; next lowest state Iowa 1.234. data/states_pop_1950_vs_latest_fred.csv
+- Census counts: 1950 2,005,552 | 1960 1,860,421 | 1970 1,744,237 | 1980 1,949,644 | 1990 1,793,477 |
+  2000 1,808,344 | 2010 1,852,994 | 2020 1,793,716 | PEP v2025 estimate 2025: 1,766,147.
+  Sources: Forstall, "Population of Counties by Decennial Census: 1900 to 1990" (Census Bureau 1995, cencounts
+  wv190090.txt via Wayback 2017 copy), Census API 2000/2010 SF1 + 2020 PL, PEP co-est2025-alldata.
+- Counties (data/wv_counties_1900_2025.tsv): 40 of 55 below 1950 in 2025; 32 peaked in 1950 or earlier.
+  McDowell 98,887 (1950 = peak) -> 16,878 (2025) = -82.9 % | Logan 77,391 -> 30,375 = -60.8 % | Mingo 47,409 ->
+  21,455 = -54.7 % | Fayette 82,443 -> 38,165 = -53.7 % | Wyoming 37,540 -> 19,801 = -47.3 %.
+  Growing: Berkeley +359.6 %, Jefferson +267.2 % (Eastern Panhandle, Washington commuter belt), Putnam +170.6 %.
+- PEP v2025 components, July 2020 - July 2025: births 85,003, deaths 132,923 -> natural change -47,920; net domestic
+  migration +17,349; international +5,102. TURN: today the decline is deaths over births, not people leaving.
+- BLS LAUS, Oct 2026: labour force participation 53.8 %, lowest of the 50 states (MS 54.4, NM 56.6, AL 56.8;
+  highest NE 69.2). data/states_lfpr_bls_laus.csv
+
+## Coal jobs and output
+- Peak employment 1940: 130,457; record production 1997: 181,914,000 tons (WV Office of Miners' Health, Safety and
+  Training, "Mining in West Virginia: a capsule history", minesafety.wv.gov).
+- e-WV (West Virginia Encyclopedia): about 125,000 miners in 1950, under 20,000 today; the 1950 UMWA-operators
+  agreement opened the mines to machines (attribute; other sources: 131,700 in 1948, Bell & York 2010).
+- MSHA MinesProdYearly (coal, WV; data/wv_coal_msha_yearly.tsv, 2000-2026): 2000 16,458 employees / 164.7 M tons;
+  2010 22,600 / 140.2 M; 2015 16,750 / 99.5 M; 2020 12,034 / 69.9 M; 2025 13,736 / 80.9 M.
+- EIA API (data/wv_coal_eia_2001_2025.tsv): 2025 80.8 M short tons, 13,342 average employees, 151 mines.
+- Deaths (capsule history): worst year 1925, 686 killed; Monongah 1907, 361; Farmington No. 9 1968, 78; Buffalo
+  Creek 1972, 118 (other sources 125: check); Sago 2006, 12; Upper Big Branch 2010, 29. Paint Creek 1912-13,
+  Matewan 1920 (Blair Mountain 1921 from another source).
+- The state agency's own 2025 totals include contractors, quarries and prep plants (113.6 M tons, 25,310 people):
+  a different scope; never mix with EIA/MSHA in one sentence.
+
+## Who owns the land
+- "Who Owns West Virginia in the 21st Century?" (West Virginia Center on Budget and Policy + American Friends
+  Service Committee, 2013; property records gathered 2011), p5-9: top 25 private owners hold 17.6 % of the state's
+  ~13 M private acres; in six counties the top ten own at least half the private land: Wyoming 75.8 %, McDowell
+  62.7 %, Logan 60.8 %, Webster 60.8 %, Boone 59.1 %, Mingo 53.8 % (Tables 3.3-3.8); largest owner Heartwood
+  Forestland Fund, 500,366 acres in 31 counties.
+- Tom Miller, 1974 (cited p8-9): two dozen out-of-state corporations and land companies owned a third of the state's
+  12 M private acres; out-of-state corporate interests owned at least half the land in almost half the counties;
+  none of the ten largest owners was headquartered in the state; biggest: Consolidation Coal, 554,097 acres.
+- Appalachian Land Ownership Task Force, 1981 (cited p8): in the sampled counties outsiders owned nearly 75 % of
+  surface acres and 80 % of mineral acres; over 75 % of mineral owners paid under 25 cents an acre in annual tax.
+- From the 1880s agents for out-of-state land, railroad and coal interests bought mineral and timber rights,
+  leaving residents only the surface rights (p7).
+
+## Surface mining seen from space
+- Pericak et al. 2018, PLOS ONE 13(7): e0197758 (CC BY 4.0): 74 counties, 83,000 km2 of KY/TN/VA/WV; newly mined
+  1985-2015 ~2,900 km2 (3.5 %); with 1976-84 data 5,900 km2 = 7.1 % of Central Appalachia; one metric ton of coal
+  ~ 12 m2 of actively mined land. Yearly extent data: skytruth.org/mtr-data-files + Figshare (licence: check).
+- SkyTruth 2016 (other scope: 59 counties, mountaintop removal only): 445,792 acres since 1976; 77,000 acres in
+  1985 -> 272,000 in 2005; 2,789 ridges.

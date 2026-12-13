@@ -1364,3 +1364,12 @@ comment. Audio of the long render was never checked. No further work planned unl
   videos): Texas poll LIVE; scheduled: Texas card 14 Dec 02:30 TR, Maine quiz 16 Dec 20:00, free-house poll 18 Dec
   20:00, NM quiz 20 Dec 20:00 (replaced the 18 Dec poll at the user's request), NM card 21 Dec 02:30, UP quiz 27 Dec
   20:00, UP card 28 Dec 02:30. To prepare: map quiz 23 Dec, next-topic vote 25 Dec (show the user first).
+- 2026-12-13 ~19:45 TR: UP STUDIO STEPS DONE (Chrome; YouTube finished processing: hd, PT19M32S). End screen:
+  'Videodan içe aktar' New Mexico, box 1 -> Northern Maine (MaiFqokoUdM), box 2 İzleyici için en iyisi, Abone ol,
+  all three 19:22:13-19:31:07 (Studio's end); saved, reopened, measured: video1 0.0985/0.1476/0.3228, video2
+  0.5798/0.1476, subscribe centre 0.5005/0.7101 w 0.1544 = endcard.LAYOUT to 4 decimals; the preview shows YouTube's
+  boxes and the circle inside the neon frames (the user's question answered). A/B test (thumbnail only): A '29% OF
+  THE LAND', B 'MICHIGAN DIDN'T WANT IT', C 'THE 51ST STATE?'; page saved; Studio: 'cannot run, the video is not
+  public' -> starts by itself at 2026-12-27 23:00Z. Community: UP quiz 27 Dec 20:00 TR (isCorrect f,f,T) + card
+  28 Dec 02:30 TR verified in Planlananlar. NEXT: Texas public 14 Dec 02:00 TR -> pinned comment + A/B check; map
+  quiz 23 Dec + next-topic vote 25 Dec drafts to show the user.

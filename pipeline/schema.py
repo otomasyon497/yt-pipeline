@@ -8,7 +8,7 @@ from typing import Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film",
-                   "profile"]
+                   "profile", "terrain3d"]
 Mood = Literal["calm", "curious", "tension"]
 
 
@@ -330,6 +330,24 @@ class Profile(BaseModel):
     seconds: float = Field(3.2, gt=0.5, le=10)  # drawing the ground line
 
 
+class Terrain3DMark(BaseModel):
+    text: str = Field(max_length=28)
+    where: PlaceRef
+
+
+class Terrain3D(BaseModel):
+    """3D terrain (2026-12-13, user OK'd a test clip first): a square of USGS 3DEP elevation (US only) seen from an
+    angle, height-coloured like the terrain maps, the camera turning slowly round it. Heights exaggerated (on screen)."""
+    center: PlaceRef
+    size_km: float = Field(14.0, ge=2, le=120)  # width of the square
+    exaggerate: float = Field(2.0, ge=1, le=4)
+    orbit_deg: float = Field(28.0, ge=-120, le=120)  # how far the camera turns during the shot
+    heading_deg: float = Field(0.0)  # where the camera looks from at the start (0 = from the south, 90 = from the east)
+    tilt_deg: float = Field(36.0, ge=15, le=70)  # camera height angle above the ground
+    title: Optional[str] = Field(None, max_length=48)
+    marks: list[Terrain3DMark] = Field(default_factory=list, max_length=5)
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -351,6 +369,7 @@ class Shot(BaseModel):
     document: Optional[Document] = None
     map: Optional[MapSpec] = None
     profile: Optional[Profile] = None  # cross-section
+    terrain3d: Optional[Terrain3D] = None  # 3D terrain
     quote: Optional[str] = None
     author: Optional[str] = None
     where: Optional[PlaceRef] = None  # stock / photo / ai_image: "where are we" mini map in the corner
@@ -378,6 +397,7 @@ class Shot(BaseModel):
             "document": self.document,
             "film": self.film,
             "profile": self.profile,
+            "terrain3d": self.terrain3d,
         }[self.type]
         if not need:
             raise ValueError(f"shot type '{self.type}' is missing its required field")

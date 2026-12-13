@@ -1,4 +1,18 @@
-export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile';
+export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile' | 'terrain3d';
+// 3D terrain (pipeline/run.py terrain3d_spec): 16-bit height PNG + texture in public/media, metres and camera.
+export type Terrain3DSpec = {
+	heights: string;
+	texture: string;
+	sizeM: number;
+	min: number;
+	max: number;
+	exaggerate: number;
+	orbit: number;
+	heading: number;
+	tilt: number;
+	title: string | null;
+	marks: {text: string; u: number; v: number; elev: number}[];
+};
 // Cross-section (pipeline/run.py profile_spec): ground heights along a line, km from its start.
 export type ProfileSpec = {
 	km: number[];
@@ -73,6 +87,7 @@ export type ShotData = {
 	stat?: StatSpec | null;
 	document?: DocSpec | null;
 	profile?: ProfileSpec | null;
+	terrain3d?: Terrain3DSpec | null;
 	quote: string | null;
 	author: string | null;
 	kenBurns: KenBurns;

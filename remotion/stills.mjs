@@ -19,6 +19,6 @@ const composition = await selectComposition({serveUrl, id: 'Episode', inputProps
 for (const frame of frames) {
 	const t0 = Date.now();
 	const output = path.join(outDir, `frame_${String(frame).padStart(5, '0')}.jpg`);
-	await renderStill({composition, serveUrl, output, frame, inputProps, imageFormat: 'jpeg', jpegQuality: 88});
+	await renderStill({composition, serveUrl, output, frame, inputProps, imageFormat: 'jpeg', jpegQuality: 88, chromiumOptions: {gl: 'swangle'}});
 	console.log(`still ${frame} (${(frame / inputProps.fps).toFixed(1)}s) ${Date.now() - t0} ms`);
 }

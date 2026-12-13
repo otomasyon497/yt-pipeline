@@ -1,0 +1,33 @@
+{
+  "title": "West Virginia 3D terrain test (silent, 2026-12-13)",
+  "test_clip": true,
+  "voice": "am_michael",
+  "voice_speed": 1.22,
+  "map_style": "satellite",
+  "map_terrain": true,
+  "chapters": [
+    {
+      "title": "3D test",
+      "paragraphs": [
+        {
+          "text": "Most of West Virginia is not a chain of tall peaks at all. It is an old, high plateau that thousands of creeks have carved into steep ridges and narrow valleys.",
+          "shots": [
+            {"type": "terrain3d", "at": 0,
+             "terrain3d": {"center": [-81.455, 37.412], "size_km": 10, "exaggerate": 2.0, "heading_deg": 0, "orbit_deg": 30,
+                           "tilt_deg": 36, "title": "Keystone, McDowell County",
+                           "marks": [{"text": "Keystone", "where": [-81.4515, 37.4151]}]}}
+          ]
+        },
+        {
+          "text": "From above, the south of the state looks like crumpled paper, a maze of ridges with no open plain anywhere in it.",
+          "shots": [
+            {"type": "terrain3d", "at": 0,
+             "terrain3d": {"center": [-81.6, 37.55], "size_km": 50, "exaggerate": 2.5, "heading_deg": 200, "orbit_deg": -25,
+                           "tilt_deg": 40, "title": "Southern coalfields",
+                           "marks": [{"text": "Welch", "where": [-81.5847, 37.4333]}, {"text": "Keystone", "where": [-81.4515, 37.4151]}]}}
+          ]
+        }
+      ]
+    }
+  ]
+}

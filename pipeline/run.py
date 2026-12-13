@@ -249,6 +249,48 @@ def profile_spec(p, frames: int) -> tuple[dict, str]:
     return spec, "Elevation: USGS 3D Elevation Program (public domain)."
 
 
+T3D_GRID = 512  # height samples per side (the mesh) and the texture's size
+T3D_TEX = 2048
+
+
+def terrain3d_spec(t, uid: str) -> tuple[dict, str]:
+    """Heights (16-bit PNG) and a height-coloured texture for a 3D terrain shot (renderer: Terrain3DScene)."""
+    import dem
+    import terrain
+    from PIL import Image
+    lon, lat = maps.resolve_point(t.center)[:2]
+    cx, cy = maps.unit_pt(lon, lat)
+    half = t.size_km * 1000 / 2 / (dem.EARTH * math.cos(math.radians(lat)))  # unit Mercator half-width
+    box = (cx - half, cy - half, cx + half, cy + half)
+    z = dem.fetch_merc(box, T3D_GRID, T3D_GRID)
+    if not np.isfinite(z).all():
+        raise ValueError(f"terrain3d at {lon:.3f}, {lat:.3f}: no 3DEP elevation for part of the square (US only)")
+    lo, hi = float(z.min()), float(z.max())
+    # Heights as JSON (decimetres above the lowest point): a 16-bit PNG would reach the browser as 8 bits (terraces).
+    dm = np.round((z - lo) * 10).astype(int)
+    (PUBLIC_MEDIA / f"{uid}_h.json").write_text(json.dumps({"n": T3D_GRID, "dm": dm.ravel().tolist()},
+                                                           separators=(",", ":")), encoding="utf-8")
+    zt = dem.fetch_merc(box, T3D_TEX, T3D_TEX)
+    zt = np.where(np.isfinite(zt), zt, lo)
+    ground = t.size_km * 1000 / T3D_TEX
+    light = terrain.shade(zt, box, terrain.exaggeration(ground))
+    rgb = terrain.colour(zt) * (0.62 + 0.38 * light)[..., None]  # softer than the maps: the 3D light adds the rest
+    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").save(PUBLIC_MEDIA / f"{uid}_tex.jpg", quality=90)
+    marks = []
+    for mk in t.marks:
+        mlon, mlat = maps.resolve_point(mk.where)[:2]
+        mx, my = maps.unit_pt(mlon, mlat)
+        u, v = (mx - box[0]) / (box[2] - box[0]), (my - box[1]) / (box[3] - box[1])
+        if not (0.02 <= u <= 0.98 and 0.02 <= v <= 0.98):
+            raise ValueError(f"terrain3d mark {mk.text!r} is outside the square")
+        k = z[min(T3D_GRID - 1, int(v * T3D_GRID)), min(T3D_GRID - 1, int(u * T3D_GRID))]
+        marks.append({"text": mk.text, "u": round(u, 5), "v": round(v, 5), "elev": round(float(k), 1)})
+    print(f"  terrain3d {uid}: {t.size_km:g} km square, {lo:.0f}-{hi:.0f} m, heights x{t.exaggerate:g}")
+    return ({"heights": f"{uid}_h.json", "texture": f"{uid}_tex.jpg", "sizeM": t.size_km * 1000, "min": round(lo, 1),
+             "max": round(hi, 1), "exaggerate": t.exaggerate, "orbit": t.orbit_deg, "heading": t.heading_deg,
+             "tilt": t.tilt_deg, "title": t.title, "marks": marks}, terrain.CREDIT)
+
+
 def prepare(slug: str) -> None:
     script = load_script(ROOT / "episodes" / slug / "script.json")
     if script.format != FORMAT:
@@ -416,6 +458,10 @@ def prepare(slug: str) -> None:
             elif src.type == "profile":  # cross-section from 3DEP elevation
                 spec, credit = profile_spec(src.profile, u["drawFrames"])
                 extra.setdefault(u["id"], {})["profile"] = spec
+                extra_credits.add(credit)
+            elif src.type == "terrain3d":  # 3D terrain from 3DEP
+                spec, credit = terrain3d_spec(src.terrain3d, u["id"])
+                extra.setdefault(u["id"], {})["terrain3d"] = spec
                 extra_credits.add(credit)
             elif src.type == "document":
                 d = src.document

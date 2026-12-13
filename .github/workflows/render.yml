@@ -167,7 +167,7 @@ jobs:
           npx remotion render src/index.ts Episode "../build/$SLUG/video.mp4" \
             --props="../build/$SLUG/timeline.json" \
             --codec=h264 --crf=20 --x264-preset=veryfast \
-            --concurrency=2 --image-format=jpeg --jpeg-quality=88 --muted --log=info
+            --concurrency=2 --image-format=jpeg --jpeg-quality=88 --muted --log=info --gl=swangle
 
       - name: Thumbnails (3 variants)
         if: inputs.thumbs_only || (inputs.stills == '' && !inputs.storyboard && inputs.thumbnails)

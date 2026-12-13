@@ -1431,3 +1431,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   %USERPROFILE%\Videos\yt-pipeline\wv-hook-test\wv-hook-test.mp4, release + tag deleted. Profile 7.0 km, 491-805 m,
   heights x6. 2 terrain views fell back to satellite (3DEP "image file is truncated"): dem._request_merc now retries
   truncated images. WAITING: the user's review of the clip.
+- 2026-12-13 ~23:10 TR: user reviewed the 2D test clip: liked it; fix = US-view callouts too close to the right edge
+  (DONE db9dfc0: callouts stay inside the safe area). User: prepare everything for 3 Jan and take the full render, but
+  FIRST a 3D terrain test clip (picked "Önce 3D deneme klibi"). Plan: .omc/plans/wv-3d-terrain-test.md (local).

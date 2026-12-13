@@ -18,6 +18,7 @@ import {DocumentScene} from './scenes/DocumentScene';
 import {ImageScene} from './scenes/ImageScene';
 import {PhotoScene, PrintFade} from './scenes/PhotoScene';
 import {ProfileScene} from './scenes/ProfileScene';
+import {Terrain3DScene} from './scenes/Terrain3DScene';
 import {QuoteScene} from './scenes/QuoteScene';
 import {StatScene} from './scenes/StatScene';
 import {StockScene} from './scenes/StockScene';
@@ -50,6 +51,8 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 			return <DocumentScene doc={shot.document!} />;
 		case 'profile':
 			return <ProfileScene spec={shot.profile!} />;
+		case 'terrain3d':
+			return <Terrain3DScene spec={shot.terrain3d!} />;
 	}
 };
 

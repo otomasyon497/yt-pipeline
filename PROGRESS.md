@@ -1419,3 +1419,15 @@ comment. Audio of the long render was never checked. No further work planned unl
   layer entrance animations, cross-section block, height-coloured relief base) and render a ~40-s SILENT West
   Virginia hook test clip (opening C timing at 167 wpm) on Actions; then 3D terrain test. WV script fill after that.
   Geoff video studied: "(c) MapTiler" = paid for commercial use; we use NAIP + Sentinel-2 + 3DEP + OSM instead.
+- 2026-12-13 ~22:40 TR: DEVICES CODED + TEST RENDER STARTED (commit d908f93, Actions run 49154605992, slug
+  wv-hook-test, thumbnails off). New: pipeline/terrain.py (3DEP height-coloured shaded relief, script.map_terrain,
+  opaque up to 22 deg, fades out by 30; water stays satellite; NE rivers over it), map elements callout (+count_from),
+  measure ("{d}" = geodesic length), place kind "pin"; shot type "profile" (ProfileScene, heights exaggeration on
+  screen); script.test_clip (silent, any length, no outro/end card/music/sfx). Measured: Keystone valley floor 140 m,
+  ridges ~300 m above (3DEP 10 m). Next: download (delete the release), give the user the path; user reviews; then
+  the 3D terrain test. User asked about EVREN (SSB AI platform, e-Devlet): answered NO for renders (H200 = AI compute,
+  Remotion is CPU/Chrome; credits from labelling; purpose/terms unclear); offered parallel Actions render chunks instead.
+- 2026-12-13 ~22:55 TR: TEST CLIP DONE (run 49154605992, ~14 min): 51.3 s silent, downloaded to
+  %USERPROFILE%\Videos\yt-pipeline\wv-hook-test\wv-hook-test.mp4, release + tag deleted. Profile 7.0 km, 491-805 m,
+  heights x6. 2 terrain views fell back to satellite (3DEP "image file is truncated"): dem._request_merc now retries
+  truncated images. WAITING: the user's review of the clip.

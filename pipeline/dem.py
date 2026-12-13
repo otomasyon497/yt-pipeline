@@ -101,21 +101,20 @@ def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
     params = {"bbox": ",".join(f"{v:.2f}" for v in bbox_m), "bboxSR": 3857, "imageSR": 3857, "size": f"{W},{H}",
               "format": "tiff", "pixelType": "F32", "noData": -9999,
               "interpolation": "RSP_BilinearInterpolation", "f": "image"}
+    # Retried: server errors, and images cut off in transfer (2026-12-13 test render: "image file is truncated" on 2
+    # of 23 views, which then fell back to satellite).
     for attempt in range(4):
         try:
             r = requests.get(URL, params=params, headers=HEADERS, timeout=300)
-        except requests.RequestException:
+            r.raise_for_status()
+            if not r.headers.get("Content-Type", "").startswith("image"):
+                raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
+            z = np.asarray(Image.open(io.BytesIO(r.content)), dtype=np.float32).copy()
+            break
+        except (requests.RequestException, OSError, RuntimeError):
             if attempt == 3:
                 raise
             time.sleep(5 * (attempt + 1) ** 2)
-            continue
-        if r.status_code < 500:
-            break
-        time.sleep(5 * (attempt + 1) ** 2)
-    r.raise_for_status()
-    if not r.headers.get("Content-Type", "").startswith("image"):
-        raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
-    z = np.asarray(Image.open(io.BytesIO(r.content)), dtype=np.float32).copy()
     if z.shape != (H, W):
         raise RuntimeError(f"3DEP returned {z.shape[1]}x{z.shape[0]} px, asked for {W}x{H}")
     z[z < -1000] = np.nan

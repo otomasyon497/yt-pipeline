@@ -192,6 +192,36 @@ def asks(lay: dict, script, slug: str) -> tuple[list[str], list[str]]:
     return problems, notes
 
 
+def flow_rules(script, slug: str) -> tuple[list[str], list[str]]:
+    """Script rules the user chose on 2026-12-13 after the rival study (docs/style-study-coordinate-x-2026-12-13.md):
+    3-4 numbers in the first minute, flowing sentences (17-20 words on average; every full stop is a voice pause), a
+    line that points at the map, no worn teaser formula. Recorded narration is locked: for a voiced episode these are
+    notes (they apply from the next script)."""
+    if script.format != "long":
+        return [], []
+    sys.path.insert(0, str(ROOT / "tools"))
+    import hook_check as hc
+    text = " ".join(p.text for ch in script.chapters for p in ch.paragraphs)
+    words = text.split()
+    avg = len(words) / max(1, len(hc.sentences(text)))
+    first = " ".join(words[:167])
+    problems = []
+    if avg < 16:
+        problems.append(f"sentences average {avg:.1f} words (rule 17-20, rivals ~20): join related short sentences, keep "
+                        f"short ones for punch")
+    n = hc.count_numbers(first)
+    if n > 4:
+        problems.append(f"{n} numbers in the first minute (rule 3-4): numbers about a place go on the map, the rest to the body")
+    if not hc.MAPLINE.search(first):
+        problems.append("no line in the first minute points at the map ('look at the top of the map', 'follow the river')")
+    if hc.WORN.search(text):
+        problems.append("worn teaser formula 'Along the way, we will find ...': say the teasers a new way")
+    voice = ROOT / "episodes" / slug / "voice"
+    if problems and any(f.suffix in (".flac", ".mp3", ".wav") for f in voice.glob("*")):
+        return [], [f"{x} - narration already recorded, applies from the next script" for x in problems]
+    return problems, []
+
+
 # Picture kinds the user rejected in the Texas final render (2026-12-10, docs/script-rules.md "Real pictures only"):
 # false-colour satellite scenes, technical drawing sheets, grim tintype portraits. Only a note: a name cannot prove it.
 # HABS/HAER photographs are fine; their measured drawings (elevations, sections, plans, "sheet N of M") are not.
@@ -346,6 +376,9 @@ def main():
     pic_problems, pic_notes = picture_rules(script)
     notes += pic_notes
     problems += pic_problems
+    flow_problems, flow_notes = flow_rules(script, a.slug)
+    notes += flow_notes
+    problems += flow_problems
     if script.format == "long" and script.end_card and not script.end_screen_related:  # pipeline/endcard.py
         problems.append("end screen: set end_screen_related to the YouTube id of a related video of ours (its cover fills "
                         "the first neon frame; the same video goes in Studio's first end screen box)")

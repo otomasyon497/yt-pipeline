@@ -11,6 +11,14 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 3. A "but" turn within about 15 s.
 4. The video's question or promise said aloud by 0:30. Visual proof (a before/after wipe) belongs in the first 15 s.
 
+## Flow (2026-12-13, the user's picks after the rival study)
+- Sentences average 17-20 words (ours were 13-16, the rivals ~20): every full stop is a voice pause, so many short
+  sentences sound choppy. Keep short ones for punch only.
+- At most 3-4 numbers in the first minute; a number about a place is written on the map, not on a stat card.
+- Lines that point at the map: in the hook and at each chapter opening.
+- Photo board: every photo gets a short "place, year" caption; when one sentence lists several things, show them as
+  one 2x2 grid instead of four cuts. Details: docs/hook-guide.md rules 14-18.
+
 ## Body
 - Re-hook at every chapter turn: an open question the chapter answers, said in our voice (no stock phrases such as
   "here's where it gets interesting"; the humanizer pass removes them).

@@ -15,8 +15,14 @@ and docs/script-rules.md's own retention rules:
   QUESTION   the video's question is asked out loud within the first ~75 words (about 0:30)
   ONE NUM    no sentence carries more than one number (Mongolia lost 15 points on a run of three census figures)
   NO NEWS    no agency, report or "experts say" framing in the hook (the news openings held 50-60 % at 0:45)
+Added 2026-12-13 (style study of Coordinate X + Ground Truth Atlas, docs/style-study-coordinate-x-2026-12-13.md;
+the user chose these rules). Pass the first MINUTE (~170 words) for them:
+  FEW NUMS   at most 4 numbers in the first ~167 words (rivals 2-13, ours 13-22; "three million" counts once)
+  MAP LINE   at least one line that points at the map ("look at the top of the map", "follow the river")
+  FLOW       sentences in the first minute average 15+ words (rivals ~20, ours 13-16: every full stop is a voice pause)
+  FRESH      no worn teaser formula ("Along the way, we will find ...", used in two videos running)
 
-Each check is pass / fail; the verdict is the number passed out of six. It is a checklist of our own retention
+Each check is pass / fail; the verdict is the number passed (out of ten; the calibration below used the first six). It is a checklist of our own retention
 lessons, NOT a predictor: on the same 19 rival videos the six checks averaged 3.57 on videos at 50x+ and 3.58 under
 50x (calibration 2026-11-27). The hook's text does not explain views/subscribers at all (that is the title and the
 thumbnail); what a hook moves is the share still watching at 0:30, which only our own curves show. Re-run
@@ -37,6 +43,31 @@ TURN = re.compile(r"\b(but|yet|only|fewer|almost nobody|nobody|empty|virtually e
 NEWS = re.compile(r"\b(according to|report(ed|s)?|experts?|officials?|agency|ministry|announced|study (says|finds))\b", re.I)
 
 
+NUMTOK = re.compile(r"^(\d[\d,.]*%?|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+                    r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|"
+                    r"thousand|million|billion|half|third|thirds|quarter|ninth|tenth|percent|dozen)$", re.I)
+GLUE = {"point", "and", "a", "one"}  # "two point one million", "one hundred", "a third" stay one number
+MAPLINE = re.compile(r"\b(look at|on (the|this) map|the map|this map|draw a|follow (the|this|it)|right here|top of the|"
+                     r"edge of the|see how|notice how|zoom (in|out))\b", re.I)
+WORN = re.compile(r"along the way,? we will find|along the way,? we'll find", re.I)
+
+
+def count_numbers(text):
+    """Numbers as the ear hears them: a run like 'two point one million' or '1,793,716 people' counts once; a lone
+    'one' (one river, one building) is not a number."""
+    n, run = 0, False
+    for w in re.findall(r"[A-Za-z0-9%,.'-]+", text):
+        w = w.strip(".,'").lower()
+        if NUMTOK.match(w):
+            n += 0 if run else 1
+            run = True
+        elif run and w in GLUE:
+            continue
+        else:
+            run = False
+    return n
+
+
 def sentences(t):
     return [s for s in re.split(r"(?<=[.?!])\s+", t.strip()) if s]
 
@@ -55,6 +86,10 @@ def check(text, place):
         "QUESTION": "?" in first75,
         "ONE NUM": all(len(NUM.findall(x)) <= 1 for x in sentences(first75)),
         "NO NEWS": not NEWS.search(first75),
+        "FEW NUMS": count_numbers(" ".join(w[:167])) <= 4,
+        "MAP LINE": bool(MAPLINE.search(" ".join(w[:167]))),
+        "FLOW": len(w[:167]) / max(1, len(sentences(" ".join(w[:167])))) >= 15,
+        "FRESH": not WORN.search(text),
     }
     return res, sum(res.values())
 
@@ -66,6 +101,10 @@ FIX = {
     "QUESTION": "ask the video's question out loud by about 0:30 (75 words)",
     "ONE NUM": "one number per sentence; move the rest to the body",
     "NO NEWS": "drop the report / agency framing from the hook; start from the place",
+    "FEW NUMS": "keep the 3-4 strongest numbers in the first minute; numbers about a place go ON the map, the rest to the body",
+    "MAP LINE": "point the viewer at the map at least once (\"look at the top of the map\", \"follow the river north\")",
+    "FLOW": "join related short sentences (commas, 'and', 'which'); keep short ones only for punch",
+    "FRESH": "say the teasers a new way; 'Along the way, we will find' is retired",
 }
 
 
@@ -74,7 +113,7 @@ def show(text, place):
     print(f"\n  {text[:160]}{'...' if len(text) > 160 else ''}")
     for k, v in res.items():
         print(f"    {'ok ' if v else 'NO '} {k:9}" + ("" if v else f"  -> {FIX[k]}"))
-    print(f"    verdict {n}/6")
+    print(f"    verdict {n}/{len(res)}")
     return n
 
 

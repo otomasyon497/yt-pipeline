@@ -25,8 +25,8 @@ together with tools/hook_check.py. Never bend a fact to make a hook.
 4. **Myth-bust when there is an obvious wrong answer** ("it is not the cold / not the desert"): name it, knock it down
    with one comparison.
 5. **The question aloud by 0:25** (hook_check QUESTION), then one line of promise, then straight into the first story.
-6. **The first picture shows the first sentence** (the event or the person), not a wide map; the cover's map view comes
-   at the question.
+6. **The first picture shows the first sentence** (the event or the person). Since 2026-12-13 this is usually the
+   hook map with that place or event marked on it (rule 14); a held empty wide map is still wrong.
 7. **0:30-2:30 has no lecture:** the first reason opens on a story (a person, a date) and the hook's open loop stays
    open until at least 2:30.
 8. Write five openings in this guide's patterns, score them with hookscore.py / hook_check.py, keep the best; record the
@@ -44,7 +44,7 @@ Mongolia (87 % -> 72 %) and the Mediterranean (90 % -> 71 %) kept a mystery open
     consequence. History, geology and definitions come inside stories, never as a run of facts before 1:30.
 11. **A second open loop before 1:00** ("and that decision is why, in 2016, ... - but first"), and the hook's own
     loop stays open until at least 2:30.
-12. **Pictures in the first 60 s change every 2-4 s** and each shows its sentence; no held wide map before 0:45.
+12. **Something changes on screen every 2-4 s in the first 60 s** and it shows its sentence. On the one-map hook (rule 14) a change is a new layer, a number on the map or a camera flight; the map never stands still.
 13. **The user picks the opening.** Before the narration is written, show the user 3-5 openings (first ~25 s each,
     with the first picture named) and the hook_check scores; write the script from the one the user picks.
 13b. **The user rewrites part of it (approved 2026-12-04, course stage 2).** After the draft is approved, the user
@@ -79,3 +79,16 @@ put together."
 Guide version: "In 1974, the children of one Idaho mining town had some of the highest blood lead levels ever measured
 in America. The town sits in the emptiest part of the state. Northern Idaho is a quarter of Idaho, bigger than
 Vermont and New Hampshire together, yet only one Idahoan in five lives there."
+
+## Added 2026-12-13 (the user's picks after the rival study, docs/style-study-coordinate-x-2026-12-13.md)
+14. **One-map hook.** The first ~40 s stay on one map block; every sentence adds or changes one layer on it (the
+    region, a comparison outline, a number written on the map, a flight out to the country and back, city dots).
+    Teaser pictures rise out of their own spot on that map (map-born photos) and go back into it. Stat cards, charts
+    and full-frame photos start after the hook.
+15. **3-4 numbers in the first minute** (ours had 13-22, the rivals 2-13). Numbers about a place go ON the map.
+16. **Flowing sentences:** 17-20 words on average over the script, 15+ in the first minute; join related facts with
+    commas, "and", "which"; short sentences only for punch. Every full stop is a pause in the voice.
+17. **Point at the map:** at least one line in the first minute and one per chapter opening tells the viewer where to
+    look ("Look at the top of the map", "Follow the river north").
+18. **A new teaser phrase every video.** "Along the way, we will find ..." is retired (New Mexico and Upper Peninsula).
+Checked by tools/hook_check.py (FEW NUMS, MAP LINE, FLOW, FRESH) and tools/episode_check.py (flow_rules).

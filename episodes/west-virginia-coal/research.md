@@ -28,3 +28,14 @@ inside-west-virginias-most-remote-holler; rocanews/inside-west-virginias-empty-r
 
 ## Rules for this script (new, 2026-12-13): docs/hook-guide.md 14-18 (one-map hook, 3-4 numbers in minute 1,
 17-20-word sentences, map-pointing lines, new teaser phrase); hook_check 10 checks; episode_check flow_rules.
+
+## Coal (EIA API v2 coal/aggregate-production, WV, all ranks + all mine types; data/wv_coal_eia_2001_2025.tsv)
+| Year | Short tons | Average employees | Mines |
+|---|---|---|---|
+| 2001 | 162,415,815 | 16,579 | 304 |
+| 2008 | 157,778,087 | 22,034 | 301 |
+| 2015 | 95,632,900 | 15,490 | 151 |
+| 2020 | 67,227,591 | 11,418 | 135 |
+| 2025 | 80,847,131 | 13,342 | 151 (underground 65.6 M t / 10,477 workers; surface 15.3 M t / 2,865) |
+Older history (1863-2000, peak employment ~1940s): WV Office of Miners' Health, Safety and Training / WV Geological
+Survey tables or MSHA; to fetch.

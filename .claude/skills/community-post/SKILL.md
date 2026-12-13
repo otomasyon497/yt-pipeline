@@ -34,8 +34,10 @@ or the scheduling option in the post composer for posts that should go out at a 
 2. **Map quiz**: an image of one of our own maps (render still or cover_map output, never someone else's image)
    with a question: "Which state is this empty corner in?" 3-4 options, answer in the comments the next day.
 3. **Number guess**: "How many people live in this county?" + our own map/photo; answer with the episode link.
-4. **Teaser** 1-2 days before a release: one surprising fact from the script (fact-checked, from factcheck.md)
-   and an open question; no link yet.
+4. **Teaser** on release day, ~6 h before the video (17:00 UTC = noon New York): one surprising fact from the script
+   (fact-checked) as a **quiz (Test)** with the right answer marked and a one-line explanation that points to the
+   video. The user, 2026-12-13: a poll days ahead leaves voters with no answer and no reason to vote; a quiz answers
+   them at once. Opinion polls (no right answer) can stay polls.
 
 ## Rules
 - English, plain, one idea per post, no clickbait, no emoji walls (one at most).

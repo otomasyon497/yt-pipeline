@@ -1,0 +1,131 @@
+"""USGS 3DEP elevation for terrain devices and our own terrain measurements (2026-12-13).
+
+Public domain (USGS National Map 3D Elevation Program); credit it in research notes, not in descriptions.
+
+fetch(bbox, res)                     elevation in metres over (west, south, east, north), north-up, square lon/lat
+                                     pixels of `res` degrees; NaN where the service has no data; cached .npy
+slope_deg(z, bbox, res)              slope in degrees from the geodesic pixel size
+rasterize(geom, shape, bbox, res)    bool mask of a lon/lat shapely (Multi)Polygon on that grid
+profile(a, b, step_m, res)           distances (m) and elevations (m) along the straight line a -> b (lon, lat):
+                                     the data behind a cross-section
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import math
+import time
+from pathlib import Path
+
+import numpy as np
+import requests
+from PIL import Image, ImageDraw
+
+from config import CACHE_DIR
+
+URL = "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage"
+DEM_DIR = Path(CACHE_DIR) / "dem"
+MAX_PX = 8000  # the service's maxImageWidth / maxImageHeight
+M_PER_DEG = 111_320.0
+HEADERS = {"User-Agent": "yt-pipeline terrain tools"}
+
+
+def grid_size(bbox, res: float) -> tuple[int, int]:
+    w, s, e, n = bbox
+    return int(round((e - w) / res)), int(round((n - s) / res))
+
+
+def _cache_path(bbox, W: int, H: int) -> Path:
+    tag = hashlib.sha1(("%.5f,%.5f,%.5f,%.5f,%d,%d" % (*bbox, W, H)).encode()).hexdigest()[:16]
+    return DEM_DIR / f"3dep_{tag}.npy"
+
+
+def _request(bbox, W: int, H: int) -> np.ndarray:
+    """One exportImage call (cached); retries server errors, which large requests hit (504 at 4923x3462)."""
+    path = _cache_path(bbox, W, H)
+    if path.exists():
+        return np.load(path)
+    params = {"bbox": ",".join(f"{v:.6f}" for v in bbox), "bboxSR": 4326, "imageSR": 4326, "size": f"{W},{H}",
+              "format": "tiff", "pixelType": "F32", "noData": -9999,
+              "interpolation": "RSP_BilinearInterpolation", "f": "image"}
+    for attempt in range(4):
+        r = requests.get(URL, params=params, headers=HEADERS, timeout=300)
+        if r.status_code < 500:
+            break
+        time.sleep(5 * (attempt + 1) ** 2)
+    r.raise_for_status()
+    if not r.headers.get("Content-Type", "").startswith("image"):
+        raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
+    z = np.asarray(Image.open(io.BytesIO(r.content)), dtype=np.float32).copy()
+    if z.shape != (H, W):
+        raise RuntimeError(f"3DEP returned {z.shape[1]}x{z.shape[0]} px, asked for {W}x{H}")
+    z[z < -1000] = np.nan
+    np.save(path, z)
+    return z
+
+
+def fetch(bbox, res: float = 0.001, tile_px: int = 1000) -> np.ndarray:
+    """3DEP elevation over bbox in metres; rows run north to south, columns west to east. Large grids are fetched
+    as tiles of at most tile_px on the same pixel grid and stitched."""
+    W, H = grid_size(bbox, res)
+    if max(W, H) > 4 * MAX_PX:
+        raise ValueError(f"{W}x{H} px is too large; use a coarser res or a smaller box")
+    DEM_DIR.mkdir(parents=True, exist_ok=True)
+    path = _cache_path(bbox, W, H)
+    if path.exists():
+        return np.load(path)
+    if max(W, H) <= tile_px:
+        return _request(bbox, W, H)
+    w, _, _, n = bbox
+    z = np.empty((H, W), dtype=np.float32)
+    for r0 in range(0, H, tile_px):
+        for c0 in range(0, W, tile_px):
+            r1, c1 = min(H, r0 + tile_px), min(W, c0 + tile_px)
+            tb = (w + c0 * res, n - r1 * res, w + c1 * res, n - r0 * res)
+            z[r0:r1, c0:c1] = _request(tb, c1 - c0, r1 - r0)
+    np.save(path, z)
+    return z
+
+
+def pixel_lats(z: np.ndarray, bbox, res: float) -> np.ndarray:
+    return bbox[3] - (np.arange(z.shape[0]) + 0.5) * res
+
+
+def slope_deg(z: np.ndarray, bbox, res: float = 0.001) -> np.ndarray:
+    dy = res * M_PER_DEG
+    dx = (res * M_PER_DEG * np.cos(np.radians(pixel_lats(z, bbox, res))))[:, None]
+    gy, gx = np.gradient(z)
+    return np.degrees(np.arctan(np.hypot(gx / dx, gy / dy)))
+
+
+def rasterize(geom, shape, bbox, res: float = 0.001) -> np.ndarray:
+    H, W = shape
+    w, _, _, n = bbox
+    img = Image.new("L", (W, H), 0)
+    draw = ImageDraw.Draw(img)
+
+    def px(coords):
+        return [((x - w) / res, (n - y) / res) for x, y in coords]
+
+    for poly in getattr(geom, "geoms", [geom]):
+        draw.polygon(px(poly.exterior.coords), fill=1)
+        for hole in poly.interiors:
+            draw.polygon(px(hole.coords), fill=0)
+    return np.asarray(img, dtype=bool)
+
+
+def profile(a, b, step_m: float = 30.0, res: float = 0.0003, pad: float = 0.01):
+    """Elevations every step_m metres along a -> b (lon, lat), bilinear from a 3DEP grid fetched around the line."""
+    bbox = (min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, max(a[0], b[0]) + pad, max(a[1], b[1]) + pad)
+    z = fetch(bbox, res)
+    lat0 = math.radians((a[1] + b[1]) / 2)
+    dist = math.hypot((b[0] - a[0]) * M_PER_DEG * math.cos(lat0), (b[1] - a[1]) * M_PER_DEG)
+    t = np.linspace(0.0, 1.0, max(2, int(dist / step_m) + 1))
+    x = (a[0] + (b[0] - a[0]) * t - bbox[0]) / res - 0.5
+    y = (bbox[3] - (a[1] + (b[1] - a[1]) * t)) / res - 0.5
+    x0 = np.clip(np.floor(x).astype(int), 0, z.shape[1] - 2)
+    y0 = np.clip(np.floor(y).astype(int), 0, z.shape[0] - 2)
+    fx, fy = x - x0, y - y0
+    v = (z[y0, x0] * (1 - fx) * (1 - fy) + z[y0, x0 + 1] * fx * (1 - fy)
+         + z[y0 + 1, x0] * (1 - fx) * fy + z[y0 + 1, x0 + 1] * fx * fy)
+    return t * dist, v

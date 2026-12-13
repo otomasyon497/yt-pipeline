@@ -90,3 +90,13 @@ Survey tables or MSHA; to fetch.
   ~ 12 m2 of actively mined land. Yearly extent data: skytruth.org/mtr-data-files + Figshare (licence: check).
 - SkyTruth 2016 (other scope: 59 counties, mountaintop removal only): 445,792 acres since 1976; 77,000 acres in
   1985 -> 272,000 in 2005; 2,789 ridges.
+
+## How flat is it? OUR OWN MEASUREMENT (2026-12-13, tools/terrain_stats.py, USGS 3DEP at 0.001 deg ~ 90-110 m,
+## area-weighted, Natural Earth state outlines minus lakes)
+| | under 2 deg | under 5 deg | under 8 deg | under 15 deg | mean slope | median elevation |
+|---|---|---|---|---|---|---|
+| West Virginia | 5.8 % | 19.4 % | 34.6 % | 68.2 % | 11.9 deg | 423 m |
+| Ohio | 62.6 % | 80.2 % | 89.5 % | 98.5 % | 2.8 deg | 283 m |
+Script line: only about a fifth of West Virginia is gentler than 5 degrees, against four fifths of Ohio; the average
+slope is four times steeper. On screen: "slope under 5 deg, USGS elevation data, our measurement". A 100-m grid
+smooths the steepest hollow walls, so the real ground is, if anything, steeper.

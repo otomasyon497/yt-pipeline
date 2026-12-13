@@ -30,7 +30,14 @@ mountain, much of it belongs to companies far away, and even now, with more peop
 population keeps falling. Look at how the railroad squeezes into this valley floor, because the first reason is the
 shape of the land.
 
-C (the flat ground, our own measurement): written after tools/terrain_stats.py.
+C (the flat ground, our own measurement): Only a fifth of West Virginia is anywhere near flat, and its average
+slope is four times steeper than Ohio's, with far fewer level acres just across the river. Now look where the coal
+country squeezed in anyway: these thin valley floors at the bottom of the map, where McDowell County once held
+nearly 100,000 people. Today about 17,000 remain, so why build a society in valleys this narrow, and why did it
+empty? West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming
+digs more coal, and lately more people move in than move away. To understand it, we will slice through one of these
+mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union
+signed after the war. The first reason is the one you can see from space: the shape of the land.
 
 ## Chapters and word budget (2,950 words -> about 18.6 min; episode_check --words: OK)
 | # | Chapter (one reason each) | Words | Pictures (new devices in caps) |

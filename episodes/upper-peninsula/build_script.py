@@ -418,7 +418,7 @@ P("P10",
 P("P11",
   m(0, v(MIT, highlight=[UP_RED, TOLEDO_RED, LP_N], places=[TOLEDO])))
 P("P12",
-  sat(0, -88.0, 47.42, 0.4, "The Keweenaw's rock, on Lake Superior", places=[COPPER_HARBOR]))
+  sat(0, -88.0, 47.42, 0.6, "The Keweenaw's rock, on Lake Superior", places=[COPPER_HARBOR]))
 
 # ================================================================== 2. The Copper Boom
 P("P13",
@@ -497,7 +497,7 @@ P("P32",
   photo("and towns like Ishpeming,", PH_ISHPEMING, "Ishpeming"))
 P("P33",
   m(0, v(SOOWIDE, places=[SAULT, LAKE_L, HURON_L]), text="Lake Superior sits about 21 feet higher than Lake Huron"),
-  sat("In 1855, the first", -84.351, 46.503, 0.1, "The Soo Locks today", places=[SAULT]))
+  sat("In 1855, the first", -84.351, 46.503, 0.25, "The Soo Locks today", places=[SAULT]))
 P("P34",
   stat(0, "3 BILLION TONS", "of iron ore through the Soo Locks in their first hundred years", NMGL))
 P("P35",
@@ -516,7 +516,7 @@ P("P38",
   m(0, v(ONTV, places=[ONT_FIRE])),
   stat("destroyed most of the", "~2,000", "people lost their homes in the Ontonagon fire, August 1896",
        "Michigan Tech Archives; MiGenWeb"),
-  sat("and the match company", -89.314, 46.872, 0.1, "Ontonagon today", places=[ONTONAGON]),
+  sat("and the match company", -89.314, 46.872, 0.25, "Ontonagon today", places=[ONTONAGON]),
   year=1896)
 P("P39",
   m(0, v(SENEYV, places=[SENEY])),

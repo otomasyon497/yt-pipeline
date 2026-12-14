@@ -55,6 +55,7 @@ CHANNEL_VOICE = "UT7AugYlxWsVdrgk7TZr"  # "Ink & Orbit Narrator": v4 Voice Desig
 RATE = 24000  # pcm_24000 = 16-bit mono 24 kHz, the pipeline's TTS rate
 assert RATE == TTS_SAMPLE_RATE
 PACE_FILE = ROOT / "docs" / "voice-pace.json"  # channel voice pace, measured from real full reads (no paid samples)
+CREDITS_PER_CHAR = 0.4425  # eleven_v4 on our account, read from the usage history of three full reads (2026-12-14)
 DEFAULT_SETTINGS = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True, "speed": 1.0}
 
 
@@ -207,7 +208,7 @@ def cmd_voices(_a) -> None:
 def cmd_cost(a) -> None:
     paras = paragraphs(a.slug)
     chars = sum(len(spoken(a.slug, t)) for _, t, _ in paras)
-    print(f"{a.slug}: {len(paras)} paragraphs, {chars:,} characters for the full narration "
+    print(f"{a.slug}: {len(paras)} paragraphs, {chars:,} characters = about {chars * CREDITS_PER_CHAR:,.0f} credits for the full narration "
           f"(the 8-paragraph hook sample: {sum(len(spoken(a.slug, t)) for _, t, _ in paras[:8]):,})")
 
 

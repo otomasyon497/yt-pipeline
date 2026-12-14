@@ -18,7 +18,8 @@ Credits are money: every step below exists so the full read happens **once**.
   projection scales the measured pace by speed / measured_speed. Never stretch a read afterwards (script
   `voice_tempo`, rubberband): the user found the stretched New Mexico voice bad. eleven_v4 support for `speed` is
   not documented: after the first paragraph of the next full read, check its pace before reading on.
-- Model: `eleven_v4` (1 credit per character, same as v2; 100,000 characters per request).
+- Model: `eleven_v4` (100,000 characters per request). **Charged 0.44 credits per character** on our account, read from
+  the usage history (NM 7,445 for 16,835 characters, UP 7,661 for 17,317, WV 7,375 for 16,735): a full read = ~7,400.
 - Key: the user's environment variable `ELEVENLABS_API_KEY` (user scope). Claude never types, prints or stores it.
   In a session started before `setx`, load it in the same PowerShell call:
   `$env:ELEVENLABS_API_KEY = [Environment]::GetEnvironmentVariable('ELEVENLABS_API_KEY','User')`.
@@ -31,9 +32,9 @@ Credits are money: every step below exists so the full read happens **once**.
    left in drafts/narration.md, and the **user has OK'd the text** (show a Turkish chapter-by-chapter summary;
    label your own descriptions as yours, never as narration).
 2. **Cost**: `python tools/eleven_voice.py cost <slug>` -> characters for the full read and for the hook sample.
-   Budget (user, 2026-12-14): the credits are spread over 6 videos (West Virginia + 5, before the renewal on 2027-01-06).
-   Target 16,500 characters per script (~2,950 words), never over 17,000. Run `credits` before every read and report
-   what is left and for how many videos; set the word budget at gate 1 from balance / videos left.
+   Budget (user, 2026-12-14): the credits are spread over 6 videos (West Virginia + 5). At ~7,400 credits a read that is
+   no limit (96,812 left after WV = about 13 reads), so length decides: ~2,950 words, 15-20 min. Run `credits` before
+   every read and report what is left and for how many videos, in CREDITS, never in characters.
 3. **Hard names**: add respellings to `episodes/<slug>/pronunciations.json` (`"eleven": "..."`) before any read.
 4. **No paid sample** (user, 2026-12-06): the length is projected from the channel pace in `docs/voice-pace.json`
    (real pace of the last full read as played after shaping; Texas: 167 words/min, projection 17:20 vs real 17:19).

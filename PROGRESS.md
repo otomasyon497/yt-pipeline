@@ -1473,3 +1473,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   checked: every paragraph sits between -18.4 and -20.6 dB, the flags are falling sentence ends (loudest step 11:56).
   Names for the user to listen to: Hobet 8:03, Matewan 5:22, Monongah 5:02, Muncy 7:22, Hickam 14:15, Appalachia 1:14.
   WAITING: the user's listen. Voice files committed locally; push after the user's OK (before the render at the latest).
+- 2026-12-14 ~06:15 TR (the two entries above say ~08:10 and ~08:30, their clock was wrong): CREDIT PLAN CORRECTED. The usage
+  history shows 0.44 credits per character: the WV read cost 7,375 credits, not 16,763. 96,812 left = about 13 reads, so
+  credits limit nothing: 5 more scripts at the normal ~2,950 words, no need to rush them all before 6 Jan. Topic shortlist
+  with the same-day demand check: docs/topic-candidates-2026-12-14.md. Unused credits roll over on the same plan (help
+  center: up to twice the monthly quota), so 6 Jan is no deadline. WAITING: the user picks the topics + listens to WV.

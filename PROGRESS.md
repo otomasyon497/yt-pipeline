@@ -1536,3 +1536,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   RUNNING (private, publishAt 2027-01-03T23:00Z). Quiz for 3 Jan 20:00 TR scheduled (episodes/west-virginia-coal/community.md).
   NEXT: Studio: A/B covers B + C, end screen (import New Mexico ZWFjF4tT0jM, box 1 = Upper Peninsula fHSIFTVqUKg, start time as
   yt_upload prints), video card post 4 Jan 02:30 TR; then playlists.json video_ids + upper-peninsula id, commit.
+- 2026-12-14 ~22:00 TR: WEST VIRGINIA UPLOADED AND SET UP: iwClMflNnOw, private, publishAt 2027-01-03T23:00Z (4 Jan 02:00 TR), 4K
+  processed (SD/HD/4K), category 24, captions en serving, cover A, both "Why Almost Nobody Lives Here" playlists. Studio (Chrome):
+  A/B test thumbnail-only A/B/C saved (starts at publish); end screen saved, reopened, measured = endcard.LAYOUT (box 1 Upper
+  Peninsula fHSIFTVqUKg, public 27 Dec; box 2 best for viewer; subscribe; 18:03:16-18:12:10). Posts scheduled: quiz 3 Jan 20:00 TR,
+  video card 4 Jan 02:30 TR. NEXT for WV, after publish (4 Jan 02:00 TR): `yt_upload.py comment --video iwClMflNnOw --slug-of
+  west-virginia-coal`, pin it, check that the A/B test runs. Title: the user may still swap to "The Only State With Fewer People
+  Than in 1950" (then cover C first). NOW OPEN: the parked choice of the next 5 topics; drafts for the 23 and 25 Dec posts.

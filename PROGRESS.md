@@ -1550,3 +1550,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~23:00 TR: northern-california: competitors.md written (6 rivals read; demand PASS, 20x-327x). GAP FOUND: 1964 (March tsunami
   at Crescent City + Christmas flood) is in none of them; Klamath dam removal seen from space is ours. research.md has the region
   question, leads, chapter idea and the ordered TODO. NEXT: TODO 1 (population + flat land + federal land), then 1964.
+- 2026-12-14 ~22:25 TR: USER: the Texas end screen (NRngddoDztk, public) looks bad (Desktop "video sonu goruntu.png"): boxes at two heights,
+  box 2 over the map, subscribe in a corner. New Mexico (ZWFjF4tT0jM, 20 Dec) has the same old ending and its boxes cover the state.
+  Proposal drawn: Videos\yt-pipeline\channel\bitis_ekrani_oneri.jpg. Texas: boxes w 0.235 at x 0.095 / 0.742, y 0.20, subscribe
+  centre 0.8595/0.655 d 0.135; NM: boxes w 0.28 at x 0.045 / 0.69, y 0.16, subscribe 0.83/0.67 d 0.1543 (Studio's minimum size
+  not checked yet). ASKED the user; nothing changed in Studio yet. If NM's layout changes, import later end screens from
+  Upper Peninsula or West Virginia instead (endcard.STUDIO_TEMPLATE). northern-california: population, land, federal share and
+  slope measured (research.md); NEXT there: 1964 primary pages, chapters, 5 titles, 3 openings -> gate 1.

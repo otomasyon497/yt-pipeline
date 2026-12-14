@@ -39,3 +39,28 @@ REGION = the seven northernmost counties: Del Norte, Siskiyou, Modoc, Humboldt, 
 - Own peaks: Modoc 9,686 (2010; 9,678 in 1950 already) -> 8,426; Lassen 34,895 (2010) -> 28,117 = -19.4 % (prisons: CCC Susanville
   closed 2023, CHECK); Del Norte 17,771 (1960) -> 14,580 (1970) = -18 % across 1964 (tsunami, flood, mills: CHECK the cause).
 - Humboldt 1960 104,892 -> 1970 99,692; Trinity 9,706 -> 7,615 in the same decade.
+
+## Klamath dams (search 2026-12-14; leads, open the pages before use)
+- Four dams out by autumn 2024; "largest dam removal project completed to date", > 640 km of habitat reopened (USGS publication page
+  "rewilding upper klamath river basin rapid recolonization chinook salmon following"). Over 20,000 chinook went up past the old dam
+  sites in two years (Inside Climate News, 27 Aug 2026). 2026: low snow, warm water, a parasite outbreak = not a fairy tale.
+- OURS: Sentinel-2 wipes of Copco / Iron Gate reservoirs (summer 2022 full -> summer 2024/2026 river). Reservoir area: look up (KRRC/FERC).
+## Politics, the live end of the Jefferson story (Wikipedia/Ballotpedia via search; CHECK with the CA Secretary of State)
+- Prop 50 (Nov 2025) redrew the congressional map. CA-1: 2 Jun 2026 special (old lines) James Gallagher (R) 62.1 %; 3 Nov 2026 general
+  (new lines) Mike McGuire (D) 58.98 % vs Gallagher 41.02 % (provisional). New CA-1: Harris 54.5-42.3 in 2024.
+  Which far-north counties went to which new district: CHECK the map (statute AB 604). Tell it neutrally: who represents
+  the north, no party judgement.
+## Tools ready: data/measure_land.py (slope: 3DEP; federal: BLM SMA layer 1 of
+  gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer)
+
+## Federal land (OUR MEASUREMENT, VERIFIED 2026-12-14, BLM SMA inside the seven counties)
+- 54.9 % of the region is federal (USFS 42.6, BLM 9.9, NPS 1.6, FWS 0.7). Trinity 75.8 %, Del Norte 70.8, Modoc 63.5, Siskiyou 62.4,
+  Lassen 56.5, Shasta 40.1, Humboldt 22.2.
+- Klamath town 1964 (NPS thenandnow7.htm, read): flood "wiped out the town"; up to 15 in of rain in 24 h; 47 deaths over five states;
+  Douglas Memorial Bridge: two sections and the northern approach washed away. Crescent City: 32 tsunamis recorded since 1933,
+  five with damage; Front Street "obliterated" in 1964.
+
+## Flat land (OUR MEASUREMENT, VERIFIED 2026-12-14, 3DEP 0.001 deg, slope under 5 degrees)
+- Region 35.5 % (mean slope 11.7 deg). Trinity 5.0 % (under 2 deg: 1.7 %), Humboldt 10.0, Del Norte 10.1, Siskiyou 30.3, Shasta 34.9,
+  Lassen 55.1, Modoc 73.2 (a lava plateau at 1,464 m median: flat but high and dry). For scale: West Virginia 19.4 %, Ohio 80.2 %.
+  -> honest story: the WEST has no flat ground, the EAST has flat ground but no water, harbour or road.

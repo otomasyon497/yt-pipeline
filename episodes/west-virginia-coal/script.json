@@ -2106,11 +2106,40 @@
      "text": "The next summer, Hatfield was shot dead on the courthouse steps in Welch. Thousands of armed miners marched south, and at Blair Mountain they met a sheriff with an army of his own. The National Park Service calls it the largest insurrection on American soil since the Civil War, and it ended only when the President sent in the Army.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:McDowellCtyCourthouse WelchWV.jpg",
-       "on_screen_text": "The McDowell County courthouse, Welch",
-       "photo_restore": true
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5847,
+           "lat": 37.4333,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.5847,
+             37.395
+            ],
+            "value": "1921",
+            "label": "SHOT ON THE COURTHOUSE STEPS",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       },
       {
        "type": "map",
@@ -2253,9 +2282,14 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MAN OPERATING A CONTINUOUS MINER IN VIRGINIA-POCAHONTAS COAL COMPANY MINE ^3 NEAR RICHLANDS, VIRGINIA. NOTE THE WATER... - NARA - 556397.jpg",
-       "on_screen_text": "A continuous miner at work, Richlands, Virginia, 1974",
-       "photo_restore": true
+       "photo": "File:Machine used in Gary W. Va. mine that digs the coal and loads it on the car. With it 3 men can do the work of 50 in the old way. Yet they use boys to drive and trap. LOC nclc.01050.jpg",
+       "on_screen_text": "An early machine that dug and loaded coal, Gary, West Virginia, 1908",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.97
+       ]
       },
       {
        "type": "film",

@@ -39,3 +39,5 @@ Logan -81.9878 37.8483; Monongah -80.2183 39.4625; Pocahontas VA -81.3397 37.305
 37.2622; Saunders -81.6722 37.7997; Man -81.8753 37.7428; White Sulphur Springs -80.3003 37.7983; Williamson -82.2797 37.6739;
 Martinsburg -77.9956 39.4536; New River Gorge Bridge -81.0833 38.0683; Thurmond -81.0817 37.9611; Welch airport -81.5289
 37.4167; Hobet mine -81.9833 38.0833; Iaeger -81.8136 37.4644; Kaymoor -81.0647 38.0478; Mount View High School -81.5427 37.4037.
+
+Changed 2026-12-14 (too soft even after the rebuild): P17 courthouse photo -> map of Welch; P20 continuous miner 556397 -> LOC nclc.01050 (digging and loading machine, Gary W.Va., 1908, Lewis Hine, PD).

@@ -48,7 +48,6 @@ PH_WELCH46 = f"Saturday afternoon street scene. Welch{NARA}541004.jpg"
 PH_LUNCH = f"Welch is the shopping and entertainment center for the nearby mining camps. Welch{NARA}541006.jpg"
 PH_BUS = f"People in the bus station. Welch{NARA}541003.jpg"
 PH_WELCH15 = "Downtown Welch WV 1915.jpg"
-PH_COURT = "McDowellCtyCourthouse WelchWV.jpg"
 PH_MINE15 = "A coal mine in the distressed Appalachian Mountains city of Welch, West Virginia LCCN2015634407.tif"
 PH_OLDMINE = ("Old mining complex in the distressed Appalachian Mountains town of Keystone in southern West Virginia "
               "LCCN2015634403.tif")
@@ -85,8 +84,8 @@ PH_MATEWAN = "Matewan West Virginia aerial view.jpg"
 PH_TROOPS = "Blair-camped-at-blair-wv.jpg"
 PH_SURRENDER = "Blair-after-the-battle-4.jpg"
 PH_LEWIS = "John L. Lewis at United Mine Workers Convention LCCN2016878172.tif"
-PH_CONTMINER = ("MAN OPERATING A CONTINUOUS MINER IN VIRGINIA-POCAHONTAS COAL COMPANY MINE ^3 NEAR RICHLANDS, VIRGINIA. NOTE "
-                "THE WATER... - NARA - 556397.jpg")
+PH_MACHINE = ("Machine used in Gary W. Va. mine that digs the coal and loads it on the car. With it 3 men can do the work of 50 in "
+              "the old way. Yet they use boys to drive and trap. LOC nclc.01050.jpg")
 PH_FLEET = "Us-atlantic-fleet-1907.jpg"
 PH_JFK = "Portrait Photograph of President John F. Kennedy.jpg"
 PH_BLAST = "Euniceblast4.JPG"
@@ -156,7 +155,7 @@ def satm(at, *steps, **kw):
 
 
 # Soft scans with no sharper copy on Commons (episode_check 2026-12-14): rebuilt on the runner.
-SOFT = {PH_WELCH15, PH_LOGANHILL, PH_LOGANRAIL, PH_SLAGFIRE, PH_BUFFALO, PH_CONTMINER, PH_HATFIELD, PH_COURT}
+SOFT = {PH_WELCH15, PH_LOGANHILL, PH_LOGANRAIL, PH_SLAGFIRE, PH_BUFFALO, PH_HATFIELD}
 _photo = photo
 
 
@@ -302,7 +301,8 @@ P("P16",
   photo("and the police chief,", PH_HATFIELD, "Sid Hatfield, about 1920"),
   stat("and ten people died:", "10 DEAD", "Seven detectives, two miners and the mayor. Matewan, May 19, 1920", EWV), year=1920)
 P("P17",
-  photo(0, PH_COURT, "The McDowell County courthouse, Welch"),
+  m(0, v(near(-81.5847, 37.4333, 0.24), places=[WELCH], callouts=[
+      call(-81.5847, 37.395, "1921", "SHOT ON THE COURTHOUSE STEPS", color="red")])),
   m("Thousands of armed miners", v(BLAIRV, places=[BLAIR, LOGAN], arrows=[
       arrow((-81.577, 38.246), (-81.83, 37.89), label="The miners' march, 1921")])),
   photo("The National Park Service", PH_SURRENDER, "A union miner hands over his bullets, 1921"),
@@ -318,7 +318,7 @@ P("P19",
   photo("Their president, John L.", PH_LEWIS, "John L. Lewis speaks to the miners' union, 1938"),
   photo("and the miners who", PH_MANTRIP, "Miners ride into the mountain, Gary, 1946"), year=1950)
 P("P20",
-  photo(0, PH_CONTMINER, "A continuous miner at work, Richlands, Virginia, 1974"),
+  photo(0, PH_MACHINE, "An early machine that dug and loaded coal, Gary, West Virginia, 1908", crop=(0.02, 0.03, 0.98, 0.97)),
   film("work that had once", 462, "Loading coal by hand, 1926"),
   stat("more than half of", "MORE THAN HALF", "of West Virginia's miners lost their jobs during the 1950s", EWV),
   photo("Black miners were the", PH_GARYHOUSES, "Housing for Black miners, Gary, 1946"))

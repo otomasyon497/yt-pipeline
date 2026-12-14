@@ -1511,3 +1511,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   job limit 240 min, unbuffered log. The finished half is in the assets cache. Storyboard started again (see the run list).
 - 2026-12-14 ~10:45 TR: 2nd storyboard run: prepare finished in 31 min, 3 photos refused (Matewan aerial, courthouse, continuous miner).
   Fixed: detail is measured at the shown width (portraits), photo_restore tries 900/720/560 px. 3rd storyboard run started.
+- 2026-12-14 ~11:00 TR: 3rd/4th storyboard runs stopped on 2 photos still soft after the rebuild; replaced (P17 courthouse -> map of
+  Welch, P20 -> LOC nclc.01050, Gary 1908). All photos pass locally. New storyboard run started; then the full render.

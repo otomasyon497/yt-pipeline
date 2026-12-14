@@ -15,7 +15,10 @@
  "photo_motion": "kenburns",
  "devices": true,
  "sources": [
-  "episodes/west-virginia-coal/research.md and factcheck.md"
+  "episodes/west-virginia-coal/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025; Landsat 5 (1984) and Landsat 8 (2015): USGS",
+  "Counties: US Census Bureau; creeks: USGS National Hydrography Dataset; heights: USGS 3DEP",
+  "The railroad to Norfolk and the 1921 march are drawn through main points (approximate)"
  ],
  "thumbnail": {
   "text": "FEWER THAN 1950"
@@ -40,6 +43,159 @@
           ],
           "highlight": [
            "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.0,
+             37.95
+            ],
+            "value": "19%",
+            "label": "NEARLY FLAT LAND"
+           }
+          ]
+         },
+         {
+          "at": "four times",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red",
+           "Ohio@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.0,
+             37.95
+            ],
+            "value": "11.9°",
+            "label": "AVERAGE SLOPE",
+            "color": "gold"
+           },
+           {
+            "where": [
+             -83.4,
+             40.75
+            ],
+            "value": "2.8°",
+            "label": "AVERAGE SLOPE",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": "Now look",
+          "clear": true,
+          "view": {
+           "lon": -81.6,
+           "lat": 37.62,
+           "span": 2.4
+          }
+         },
+         {
+          "at": "these thin",
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ]
+         },
+         {
+          "at": "McDowell County",
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "98,887",
+            "label": "PEOPLE IN 1950"
+           }
+          ],
+          "view": {
+           "lon": -81.6,
+           "lat": 37.513,
+           "span": 2.572
+          }
+         },
+         {
+          "at": "Today about",
+          "clear": true,
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "16,878",
+            "label": "PEOPLE IN 2025",
+            "count_from": 98887,
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "so why build",
+          "clear": true,
+          "view": {
+           "lon": -81.4545,
+           "lat": 37.4125,
+           "span": 0.05
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ],
+          "measures": [
+           {
+            "from": [
+             -81.45519,
+             37.41107
+            ],
+            "to": [
+             -81.45599,
+             37.41216
+            ],
+            "label": "VALLEY FLOOR {d}"
+           }
           ]
          }
         ]
@@ -49,7 +205,172 @@
     },
     {
      "text": "West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. Today on Ink & Orbit, we will slice through one of these mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union signed after the war. The first reason is the one you can see from space: the shape of the land.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -96.5,
+           "lat": 38.8,
+           "span": 60.0
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "1 OF 50",
+            "label": "BELOW ITS 1950 POPULATION",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "yet only Wyoming",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red",
+           "Wyoming@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.5,
+             39.4
+            ],
+            "value": "211.7M",
+            "label": "TONS OF COAL (2025)",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "80.8M",
+            "label": "TONS OF COAL (2025)",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and lately",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -71.0,
+             37.2
+            ],
+            "value": "+22,451",
+            "label": "NET MOVE-INS, 2020-25",
+            "color": "teal"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "profile",
+       "at": "we will slice",
+       "profile": {
+        "from": [
+         -81.43541,
+         37.38387
+        ],
+        "to": [
+         -81.47499,
+         37.43833
+        ],
+        "title": "A slice through McDowell County",
+        "label_from": "South",
+        "label_to": "North",
+        "marks": [
+         {
+          "text": "Keystone",
+          "where": [
+           -81.4552,
+           37.4111
+          ]
+         }
+        ],
+        "seconds": 3.4
+       }
+      },
+      {
+       "type": "map",
+       "at": "open the property list",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.661,
+           "lat": 37.492,
+           "span": 2.399
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red",
+           "file:county_wyoming.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.52,
+             37.66
+            ],
+            "value": "76%",
+            "label": "PRIVATE LAND, TOP 10 OWNERS"
+           },
+           {
+            "where": [
+             -81.8,
+             37.29
+            ],
+            "value": "63%",
+            "label": "PRIVATE LAND, TOP 10 OWNERS"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and read the deal",
+       "photo": "File:John L. Lewis at United Mine Workers Convention LCCN2016878172.tif",
+       "on_screen_text": "The miners' union president, John L. Lewis, 1938"
+      },
+      {
+       "type": "map",
+       "at": "The first reason",
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "West Virginia"
+          ],
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -59,35 +380,785 @@
    "paragraphs": [
     {
      "text": "Look at the south of the state from above, and you will not find an open plain anywhere in it. Most of West Virginia is not a chain of tall peaks at all. It is an old, high plateau that thousands of creeks have cut into steep ridges and narrow valleys, which people here call hollows. And it is the only state that lies entirely inside Appalachia.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.635,
+           "lat": 37.608,
+           "span": 3.357
+          },
+          "highlight": [
+           "file:coalfields.geojson@red"
+          ]
+         },
+         {
+          "at": "Most of West Virginia",
+          "clear": true,
+          "view": {
+           "lon": -80.186,
+           "lat": 38.918,
+           "span": 14.286
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "terrain3d",
+       "at": "It is an old,",
+       "terrain3d": {
+        "center": [
+         -81.6,
+         37.55
+        ],
+        "size_km": 50,
+        "exaggerate": 2.5,
+        "heading_deg": 200,
+        "orbit_deg": -25,
+        "tilt_deg": 40,
+        "title": "The southern coalfields",
+        "marks": [
+         {
+          "text": "Welch",
+          "where": [
+           -81.5847,
+           37.4333
+          ]
+         },
+         {
+          "text": "Keystone",
+          "where": [
+           -81.4515,
+           37.4151
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "And it is the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.186,
+           "lat": 38.915,
+           "span": 14.305
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "places": [
+           {
+            "name": "Appalachia",
+            "lon": -82.6,
+            "lat": 37.2,
+            "kind": "label",
+            "label": "APPALACHIA"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "To see what that means for a town, let's cut straight through the ridges at Keystone, in McDowell County. The ridge tops on both sides stand about a thousand feet above the creek, and by our measurement the valley floor between them is less than five hundred feet wide. Into that strip go the creek, the railroad, the highway, and every house, store and church the town will ever have.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.4515,
+           "lat": 37.4131,
+           "span": 0.2
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -81.4515,
+           "lat": 37.4131,
+           "span": 0.124
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "profile",
+       "at": "The ridge tops on",
+       "profile": {
+        "from": [
+         -81.43541,
+         37.38387
+        ],
+        "to": [
+         -81.47499,
+         37.43833
+        ],
+        "title": "Keystone: the ridges and the valley floor",
+        "label_from": "South",
+        "label_to": "North",
+        "marks": [
+         {
+          "text": "Keystone",
+          "where": [
+           -81.4552,
+           37.4111
+          ]
+         }
+        ],
+        "seconds": 3.4
+       }
+      },
+      {
+       "type": "map",
+       "at": "by our measurement the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.4552,
+           "lat": 37.4118,
+           "span": 0.06
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ],
+          "measures": [
+           {
+            "from": [
+             -81.45519,
+             37.41107
+            ],
+            "to": [
+             -81.45599,
+             37.41216
+            ],
+            "label": "VALLEY FLOOR {d}"
+           }
+          ]
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -81.4552,
+           "lat": 37.4118,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Into that strip go",
+       "photo": "File:Keystone, 52 north from gas station.jpg",
+       "on_screen_text": "Keystone, West Virginia"
+      }
+     ]
     },
     {
      "text": "That is why the towns here grew long and thin. Instead of spreading outward in rings, they followed a single creek, and if you trace Elkhorn Creek down from Keystone to Welch, one old coal town after another sits along it, with the hillside rising right behind the back doors.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5,
+           "lat": 37.42,
+           "span": 0.34
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ]
+         },
+         {
+          "at": "and if you trace",
+          "routes": [
+           {
+            "from": [
+             -81.3444,
+             37.3478
+            ],
+            "via": [
+             [
+              -81.349,
+              37.3516
+             ],
+             [
+              -81.3546,
+              37.3524
+             ],
+             [
+              -81.3582,
+              37.3596
+             ],
+             [
+              -81.3652,
+              37.3624
+             ],
+             [
+              -81.3683,
+              37.3691
+             ],
+             [
+              -81.3785,
+              37.3707
+             ],
+             [
+              -81.3831,
+              37.3698
+             ],
+             [
+              -81.3832,
+              37.3717
+             ],
+             [
+              -81.3891,
+              37.3717
+             ],
+             [
+              -81.3918,
+              37.3743
+             ],
+             [
+              -81.3931,
+              37.3804
+             ],
+             [
+              -81.3974,
+              37.3847
+             ],
+             [
+              -81.4065,
+              37.3868
+             ],
+             [
+              -81.4118,
+              37.3862
+             ],
+             [
+              -81.414,
+              37.3847
+             ],
+             [
+              -81.4188,
+              37.3868
+             ],
+             [
+              -81.4213,
+              37.3905
+             ],
+             [
+              -81.4223,
+              37.3974
+             ],
+             [
+              -81.4188,
+              37.4026
+             ],
+             [
+              -81.4207,
+              37.4049
+             ],
+             [
+              -81.4253,
+              37.4068
+             ],
+             [
+              -81.4252,
+              37.4134
+             ],
+             [
+              -81.4278,
+              37.4147
+             ],
+             [
+              -81.4356,
+              37.415
+             ],
+             [
+              -81.4414,
+              37.4221
+             ],
+             [
+              -81.4454,
+              37.4177
+             ],
+             [
+              -81.445,
+              37.4144
+             ],
+             [
+              -81.4508,
+              37.4163
+             ],
+             [
+              -81.4539,
+              37.4121
+             ],
+             [
+              -81.4619,
+              37.4091
+             ],
+             [
+              -81.4655,
+              37.4045
+             ],
+             [
+              -81.4696,
+              37.4098
+             ],
+             [
+              -81.4734,
+              37.4122
+             ],
+             [
+              -81.4849,
+              37.4145
+             ],
+             [
+              -81.4855,
+              37.4165
+             ],
+             [
+              -81.4825,
+              37.4193
+             ],
+             [
+              -81.483,
+              37.4208
+             ],
+             [
+              -81.4871,
+              37.4198
+             ],
+             [
+              -81.4907,
+              37.4168
+             ],
+             [
+              -81.4968,
+              37.4179
+             ],
+             [
+              -81.5022,
+              37.4233
+             ],
+             [
+              -81.5073,
+              37.425
+             ],
+             [
+              -81.5076,
+              37.4267
+             ],
+             [
+              -81.5054,
+              37.4297
+             ],
+             [
+              -81.5066,
+              37.4302
+             ],
+             [
+              -81.5106,
+              37.4274
+             ],
+             [
+              -81.5109,
+              37.4204
+             ],
+             [
+              -81.5171,
+              37.4207
+             ],
+             [
+              -81.5211,
+              37.414
+             ],
+             [
+              -81.5251,
+              37.4119
+             ],
+             [
+              -81.5243,
+              37.4141
+             ],
+             [
+              -81.5268,
+              37.4146
+             ],
+             [
+              -81.5301,
+              37.4092
+             ],
+             [
+              -81.5322,
+              37.4084
+             ],
+             [
+              -81.5395,
+              37.4094
+             ],
+             [
+              -81.5407,
+              37.4139
+             ],
+             [
+              -81.5451,
+              37.414
+             ],
+             [
+              -81.544,
+              37.4154
+             ],
+             [
+              -81.54,
+              37.416
+             ],
+             [
+              -81.54,
+              37.4182
+             ],
+             [
+              -81.5471,
+              37.4244
+             ],
+             [
+              -81.5498,
+              37.425
+             ],
+             [
+              -81.5526,
+              37.431
+             ],
+             [
+              -81.5591,
+              37.4289
+             ],
+             [
+              -81.5637,
+              37.4329
+             ],
+             [
+              -81.5721,
+              37.4318
+             ],
+             [
+              -81.5752,
+              37.4346
+             ],
+             [
+              -81.5807,
+              37.4359
+             ],
+             [
+              -81.5831,
+              37.432
+             ]
+            ],
+            "to": [
+             -81.5865,
+             37.4307
+            ],
+            "mode": "line",
+            "label": "Elkhorn Creek",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Kimball",
+            "lon": -81.5067,
+            "lat": 37.4275,
+            "kind": "pin",
+            "label": "Kimball"
+           },
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ],
+          "view": {
+           "lon": -81.465,
+           "lat": 37.398,
+           "span": 0.417
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "with the hillside rising",
+       "photo": "File:Buildings along the railroad line through the distressed Appalachian Mountains town of Keystone in southern West Virginia LCCN2015634402.tif",
+       "on_screen_text": "Keystone, 2015"
+      }
+     ]
     },
     {
      "text": "Welch, the county seat, was packed so tightly into its valley that in 1941 it started to stack its cars. The town built a parking garage four levels high, said to be the first one in the country that was owned and run by a city. Its little airport went on top of a ridge, and it has been closed since 2013.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Downtown Welch WV 1915.jpg",
+       "now": {
+        "lon": -81.5847,
+        "lat": 37.4333,
+        "span": 0.1,
+        "at": "into its valley",
+        "label": "WELCH",
+        "then": "1915"
+       },
+       "on_screen_text": "Welch, 1915"
+      },
+      {
+       "type": "stat",
+       "at": "four levels high, said",
+       "stat": {
+        "value": "4 LEVELS",
+        "label": "Welch's parking garage, said to be the first one a US city owned and ran",
+        "source": "National Register of Historic Places nomination"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Its little airport went",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.556,
+           "lat": 37.427,
+           "span": 0.16
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Welch airport",
+            "lon": -81.5289,
+            "lat": 37.4167,
+            "kind": "pin",
+            "label": "Airport"
+           }
+          ]
+         },
+         {
+          "at": "and it has been",
+          "callouts": [
+           {
+            "where": [
+             -81.529,
+             37.404
+            ],
+            "value": "CLOSED 2013",
+            "label": "ON TOP OF A RIDGE"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Building anything bigger means fighting the ground. A factory or a new neighborhood needs a broad, level site, and across the river in Ohio, four fifths of the land is gentle enough for that. McDowell County's own plan lists what holds building back here: steep slopes, limited flat land, and one more thing that we will find later, on the property list.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.067,
+           "lat": 38.918,
+           "span": 14.286
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         },
+         {
+          "at": "and across the river",
+          "highlight": [
+           "Ohio@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -82.9,
+             40.5
+            ],
+            "value": "80%",
+            "label": "GENTLE LAND",
+            "color": "teal"
+           },
+           {
+            "where": [
+             -80.6,
+             38.4
+            ],
+            "value": "19%",
+            "label": "GENTLE LAND",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -81.517,
+           "lat": 39.991,
+           "span": 19.677
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "document",
+       "at": "McDowell County's own plan",
+       "document": {
+        "text": "constrained by steep topography, limited amounts of flat land",
+        "highlight": "limited amounts of flat land",
+        "source": "McDowell County Comprehensive Plan, 2021"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and one more thing",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.6,
+           "lat": 37.45,
+           "span": 1.9
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The flat land that does exist lies mostly along the streams, in the flood zone. So picture the choice these towns have always faced. Would you build down by the creek, where it is flat, or up on the slope, where it stays dry?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5,
+           "lat": 37.43,
+           "span": 0.14
+          },
+          "places": [
+           {
+            "name": "Kimball",
+            "lon": -81.5067,
+            "lat": 37.4275,
+            "kind": "pin",
+            "label": "Kimball"
+           }
+          ]
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -81.5,
+           "lat": 37.43,
+           "span": 0.087
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "So picture the choice",
+       "photo": "File:HOUSES PERCHED ON A HILLSIDE AT LOGAN, WEST VIRGINIA. MANY HOMES ARE BUILT THIS WAY BECAUSE LEVEL LAND IS AT A... - NARA - 556438.jpg",
+       "on_screen_text": "Houses on a hillside, Logan, West Virginia, 1974"
+      }
+     ],
      "ask": {
-      "at": 0,
+      "at": "Would you build down",
       "text": "Down by the creek, or up the slope?"
      }
     },
     {
      "text": "So why would anyone pack a hundred thousand people into valleys like these? Because inside the ridges lay something the whole country wanted.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Coal cars and houses. Southern Coal Corporation, Bradshaw Mine, Bradshaw, McDowell County, West Virginia. - NARA - 541021.jpg",
+       "on_screen_text": "Coal cars and houses, Bradshaw, McDowell County, 1946"
+      }
+     ]
     }
    ]
   },
@@ -97,43 +1168,1023 @@
    "paragraphs": [
     {
      "text": "The second reason is coal, and it starts with a blacksmith. Look at the southern tip of the map, where West Virginia meets Virginia. In the 1870s, a man named Jordan Nelson dug coal out of a bank behind his house to feed his forge, and he sold some of it for a penny a bushel.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.467,
+           "lat": 37.675,
+           "span": 3.626
+          },
+          "highlight": [
+           "file:coalfields.geojson@red"
+          ]
+         },
+         {
+          "view": {
+           "lon": -81.35,
+           "lat": 37.33,
+           "span": 0.9
+          },
+          "places": [
+           {
+            "name": "Pocahontas",
+            "lon": -81.3397,
+            "lat": 37.305,
+            "kind": "pin",
+            "label": "Pocahontas"
+           }
+          ],
+          "at": "Look at the southern"
+         },
+         {
+          "at": "In the 1870s, a",
+          "view": {
+           "lon": -81.34,
+           "lat": 37.31,
+           "span": 0.35
+          }
+         },
+         {
+          "at": "he sold some of",
+          "callouts": [
+           {
+            "where": [
+             -81.34,
+             37.39
+            ],
+            "value": "1¢",
+            "label": "A BUSHEL OF COAL",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "His backyard seam was the Pocahontas Number Three. Nearby it stood eleven feet thick, it made excellent coke for the steel mills, and it burned with so little smoke that the United States Navy chose it for its steamships. But in those years no railroad came anywhere near it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "film",
+       "at": 0,
+       "film": "File:Pocahontas Fuel Company in 1926.webm",
+       "film_start": 486,
+       "on_screen_text": "Inside a Pocahontas mine, 1926"
+      },
+      {
+       "type": "film",
+       "at": "it made excellent coke",
+       "film": "File:Pocahontas Fuel Company in 1926.webm",
+       "film_start": 148,
+       "on_screen_text": "The coal tipple, 1926"
+      },
+      {
+       "type": "photo",
+       "at": "the United States Navy",
+       "photo": "File:Us-atlantic-fleet-1907.jpg",
+       "on_screen_text": "The US Atlantic Fleet, 1907"
+      },
+      {
+       "type": "map",
+       "at": "But in those years",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5,
+           "lat": 37.4,
+           "span": 1.1
+          },
+          "places": [
+           {
+            "name": "Pocahontas",
+            "lon": -81.3397,
+            "lat": 37.305,
+            "kind": "pin",
+            "label": "Pocahontas"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.75,
+             37.55
+            ],
+            "value": "NO RAILROAD",
+            "label": "IN THE 1870S"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Then, in March 1883, the Norfolk and Western Railway reached the seam, and the first carload of Pocahontas coal rolled into the port of Norfolk. Five years later its crews finished a tunnel through Flat Top Mountain, and the line pushed down Elkhorn Creek and across McDowell County. Watch the map, because mines and towns appear wherever the tracks go.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.575,
+           "lat": 37.47,
+           "span": 9.18
+          },
+          "places": [
+           {
+            "name": "Pocahontas",
+            "lon": -81.3397,
+            "lat": 37.305,
+            "kind": "pin",
+            "label": "Pocahontas"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -81.3397,
+             37.305
+            ],
+            "via": [
+             [
+              -81.2186,
+              37.2622
+             ],
+             [
+              -80.72,
+              37.33
+             ],
+             [
+              -80.43,
+              37.13
+             ],
+             [
+              -79.94,
+              37.27
+             ],
+             [
+              -79.14,
+              37.41
+             ],
+             [
+              -78.39,
+              37.3
+             ],
+             [
+              -77.4,
+              37.23
+             ]
+            ],
+            "to": [
+             -76.292,
+             36.851
+            ],
+            "mode": "line",
+            "label": "Norfolk and Western",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         },
+         {
+          "at": "rolled into the port",
+          "places": [
+           {
+            "name": "Norfolk",
+            "lon": -76.292,
+            "lat": 36.851,
+            "kind": "port",
+            "label": "Norfolk"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "film",
+       "at": "Five years later its",
+       "film": "File:Pocahontas Fuel Company in 1926.webm",
+       "film_start": 368,
+       "on_screen_text": "Coal into Norfolk and Western cars, 1926"
+      },
+      {
+       "type": "map",
+       "at": "and the line pushed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.48,
+           "lat": 37.4,
+           "span": 0.62
+          },
+          "routes": [
+           {
+            "from": [
+             -81.3444,
+             37.3478
+            ],
+            "via": [
+             [
+              -81.349,
+              37.3516
+             ],
+             [
+              -81.3546,
+              37.3524
+             ],
+             [
+              -81.3582,
+              37.3596
+             ],
+             [
+              -81.3652,
+              37.3624
+             ],
+             [
+              -81.3683,
+              37.3691
+             ],
+             [
+              -81.3785,
+              37.3707
+             ],
+             [
+              -81.3831,
+              37.3698
+             ],
+             [
+              -81.3832,
+              37.3717
+             ],
+             [
+              -81.3891,
+              37.3717
+             ],
+             [
+              -81.3918,
+              37.3743
+             ],
+             [
+              -81.3931,
+              37.3804
+             ],
+             [
+              -81.3974,
+              37.3847
+             ],
+             [
+              -81.4065,
+              37.3868
+             ],
+             [
+              -81.4118,
+              37.3862
+             ],
+             [
+              -81.414,
+              37.3847
+             ],
+             [
+              -81.4188,
+              37.3868
+             ],
+             [
+              -81.4213,
+              37.3905
+             ],
+             [
+              -81.4223,
+              37.3974
+             ],
+             [
+              -81.4188,
+              37.4026
+             ],
+             [
+              -81.4207,
+              37.4049
+             ],
+             [
+              -81.4253,
+              37.4068
+             ],
+             [
+              -81.4252,
+              37.4134
+             ],
+             [
+              -81.4278,
+              37.4147
+             ],
+             [
+              -81.4356,
+              37.415
+             ],
+             [
+              -81.4414,
+              37.4221
+             ],
+             [
+              -81.4454,
+              37.4177
+             ],
+             [
+              -81.445,
+              37.4144
+             ],
+             [
+              -81.4508,
+              37.4163
+             ],
+             [
+              -81.4539,
+              37.4121
+             ],
+             [
+              -81.4619,
+              37.4091
+             ],
+             [
+              -81.4655,
+              37.4045
+             ],
+             [
+              -81.4696,
+              37.4098
+             ],
+             [
+              -81.4734,
+              37.4122
+             ],
+             [
+              -81.4849,
+              37.4145
+             ],
+             [
+              -81.4855,
+              37.4165
+             ],
+             [
+              -81.4825,
+              37.4193
+             ],
+             [
+              -81.483,
+              37.4208
+             ],
+             [
+              -81.4871,
+              37.4198
+             ],
+             [
+              -81.4907,
+              37.4168
+             ],
+             [
+              -81.4968,
+              37.4179
+             ],
+             [
+              -81.5022,
+              37.4233
+             ],
+             [
+              -81.5073,
+              37.425
+             ],
+             [
+              -81.5076,
+              37.4267
+             ],
+             [
+              -81.5054,
+              37.4297
+             ],
+             [
+              -81.5066,
+              37.4302
+             ],
+             [
+              -81.5106,
+              37.4274
+             ],
+             [
+              -81.5109,
+              37.4204
+             ],
+             [
+              -81.5171,
+              37.4207
+             ],
+             [
+              -81.5211,
+              37.414
+             ],
+             [
+              -81.5251,
+              37.4119
+             ],
+             [
+              -81.5243,
+              37.4141
+             ],
+             [
+              -81.5268,
+              37.4146
+             ],
+             [
+              -81.5301,
+              37.4092
+             ],
+             [
+              -81.5322,
+              37.4084
+             ],
+             [
+              -81.5395,
+              37.4094
+             ],
+             [
+              -81.5407,
+              37.4139
+             ],
+             [
+              -81.5451,
+              37.414
+             ],
+             [
+              -81.544,
+              37.4154
+             ],
+             [
+              -81.54,
+              37.416
+             ],
+             [
+              -81.54,
+              37.4182
+             ],
+             [
+              -81.5471,
+              37.4244
+             ],
+             [
+              -81.5498,
+              37.425
+             ],
+             [
+              -81.5526,
+              37.431
+             ],
+             [
+              -81.5591,
+              37.4289
+             ],
+             [
+              -81.5637,
+              37.4329
+             ],
+             [
+              -81.5721,
+              37.4318
+             ],
+             [
+              -81.5752,
+              37.4346
+             ],
+             [
+              -81.5807,
+              37.4359
+             ],
+             [
+              -81.5831,
+              37.432
+             ]
+            ],
+            "to": [
+             -81.5865,
+             37.4307
+            ],
+            "mode": "line",
+            "label": "Down Elkhorn Creek",
+            "color": "red",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Northfork",
+            "lon": -81.4317,
+            "lat": 37.4167,
+            "kind": "pin",
+            "label": "Northfork"
+           }
+          ]
+         },
+         {
+          "at": "Watch the map, because",
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           },
+           {
+            "name": "Kimball",
+            "lon": -81.5067,
+            "lat": 37.4275,
+            "kind": "pin",
+            "label": "Kimball"
+           }
+          ]
+         },
+         {
+          "at": "appear wherever the tracks",
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Gary",
+            "lon": -81.5364,
+            "lat": 37.3614,
+            "kind": "pin",
+            "label": "Gary"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1883
     },
     {
      "text": "The companies built those towns themselves. They owned the houses and the store, and many paid in scrip, private money made for the company store. By 1922, almost eighty percent of West Virginia's miners lived in company houses. In Illinois, it was only ten percent.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Part of company housing project. Kingston Pocahontas Coal Company, Exeter Mine, Welch, McDowell County, West Virginia. - NARA - 540686.jpg",
+       "from_map": [
+        -81.5847,
+        37.4333
+       ],
+       "on_screen_text": "Company houses at Welch, 1946"
+      },
+      {
+       "type": "film",
+       "at": "the store, and many",
+       "film": "File:Pocahontas Fuel Company in 1926.webm",
+       "film_start": 240,
+       "on_screen_text": "A company store, 1926"
+      },
+      {
+       "type": "chart",
+       "at": "By 1922, almost eighty",
+       "chart": {
+        "type": "bar",
+        "title": "Miners living in company houses, 1922",
+        "unit": "%",
+        "data": [
+         [
+          "West Virginia",
+          80
+         ],
+         [
+          "Illinois",
+          10
+         ]
+        ],
+        "source": "e-WV, the West Virginia Encyclopedia",
+        "highlight": 0,
+        "reveal": [
+         "In Illinois, it was"
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "The workers came from everywhere. Black families came up from the South, others came from Italy, Hungary and Poland, and in 1907 the state printed its mining laws in the miners' own languages. When a federal commission surveyed this coalfield in 1923, a third of the miners were Black, and a fifth had been born abroad.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -49.9,
+           "lat": 43.404,
+           "span": 99.016
+          },
+          "arrows": [
+           {
+            "from": [
+             -86.8,
+             33.5
+            ],
+            "to": [
+             -81.6,
+             37.4
+            ],
+            "color": "red",
+            "bend": 0.2,
+            "label": "The South"
+           }
+          ]
+         },
+         {
+          "at": "others came from Italy,",
+          "arrows": [
+           {
+            "from": [
+             12.5,
+             41.9
+            ],
+            "to": [
+             -81.6,
+             37.4
+            ],
+            "color": "blue",
+            "bend": 0.2,
+            "label": "Italy"
+           },
+           {
+            "from": [
+             19.0,
+             47.5
+            ],
+            "to": [
+             -81.6,
+             37.4
+            ],
+            "color": "accent",
+            "bend": 0.28,
+            "label": "Hungary"
+           },
+           {
+            "from": [
+             21.0,
+             52.2
+            ],
+            "to": [
+             -81.6,
+             37.4
+            ],
+            "color": "alt",
+            "bend": 0.36,
+            "label": "Poland"
+           }
+          ],
+          "view": {
+           "lon": -30.3,
+           "lat": 48.44,
+           "span": 137.657
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and in 1907 the",
+       "photo": "File:Tipple Crew, (see photo -146) Turkey Knob Mine, Macdonald, W. Va. Oct. 1908 Witness E. N. Clopper. LOC cph.3a24702.jpg",
+       "on_screen_text": "A tipple crew, Macdonald, West Virginia, 1908"
+      },
+      {
+       "type": "chart",
+       "at": "a third of the",
+       "chart": {
+        "type": "bar",
+        "title": "Miners of the Pocahontas coalfield, 1923",
+        "unit": "%",
+        "data": [
+         [
+          "Black miners",
+          33
+         ],
+         [
+          "Born abroad",
+          20
+         ]
+        ],
+        "source": "US Coal Commission, via e-WV",
+        "highlight": 0,
+        "reveal": [
+         "and a fifth had"
+        ]
+       }
+      }
+     ]
     },
     {
      "text": "Now watch McDowell County grow. In 1900 it had fewer than nineteen thousand people, by 1930 it had ninety thousand, and in 1950 it reached its peak, just over a thousand short of a hundred thousand. On Saturday nights, miners and their families packed the streets of Welch, and people called the town Little New York.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.654,
+           "lat": 37.372,
+           "span": 1.411
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.4
+            ],
+            "value": "18,747",
+            "label": "PEOPLE IN 1900"
+           }
+          ]
+         },
+         {
+          "at": "by 1930 it had",
+          "clear": true,
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.4
+            ],
+            "value": "90,479",
+            "label": "PEOPLE IN 1930",
+            "count_from": 18747
+           }
+          ]
+         },
+         {
+          "at": "and in 1950 it",
+          "clear": true,
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.4
+            ],
+            "value": "98,887",
+            "label": "PEOPLE IN 1950",
+            "count_from": 90479,
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "On Saturday nights, miners",
+       "photo": "File:Welch is the shopping and entertainment center for the nearby mining camps. Welch, McDowell County, West Virginia. - NARA - 541006.jpg",
+       "on_screen_text": "Welch, August 1946"
+      }
+     ]
     },
     {
      "text": "It was dangerous work. In 1907, an explosion at Monongah, farther north, killed three hundred and sixty-one miners, and in 1925, the worst year of all, six hundred and eighty-six people died in the state's mines.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Child coal miners (1908).jpg",
+       "on_screen_text": "Drivers and mules, Gary mine, West Virginia, 1908"
+      },
+      {
+       "type": "map",
+       "at": "farther north, killed three",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.22,
+           "lat": 38.902,
+           "span": 8.208
+          },
+          "places": [
+           {
+            "name": "Monongah",
+            "lon": -80.2183,
+            "lat": 39.4625,
+            "kind": "site",
+            "label": "Monongah, 1907",
+            "icon": "warning"
+           }
+          ]
+         },
+         {
+          "at": "three hundred and sixty-one",
+          "callouts": [
+           {
+            "where": [
+             -80.2,
+             38.75
+            ],
+            "value": "361",
+            "label": "MINERS KILLED",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and in 1925, the",
+       "stat": {
+        "value": "686 DEATHS",
+        "label": "in West Virginia's mines in 1925, the worst year of all",
+        "source": "WV Office of Miners' Health, Safety and Training"
+       }
+      }
+     ]
     },
     {
      "text": "When miners tried to organize, the companies sent armed guards. On May 19, 1920, private detectives came to the town of Matewan to put striking families out of company houses, and the police chief, Sid Hatfield, stood in their way. The shooting lasted a minute or two, and ten people died: seven detectives, two miners and the mayor.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -82.108,
+           "lat": 37.74,
+           "span": 1.89
+          },
+          "highlight": [
+           "file:county_mingo.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Matewan",
+            "lon": -82.1664,
+            "lat": 37.6231,
+            "kind": "pin",
+            "label": "Matewan"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "private detectives came to",
+       "photo": "File:Matewan West Virginia aerial view.jpg",
+       "from_map": [
+        -82.1664,
+        37.6231
+       ],
+       "on_screen_text": "Matewan, between the river and the ridges"
+      },
+      {
+       "type": "photo",
+       "at": "and the police chief,",
+       "photo": "File:Sid Hatfield c1920.jpg",
+       "on_screen_text": "Sid Hatfield, about 1920"
+      },
+      {
+       "type": "stat",
+       "at": "and ten people died:",
+       "stat": {
+        "value": "10 DEAD",
+        "label": "Seven detectives, two miners and the mayor. Matewan, May 19, 1920",
+        "source": "e-WV, the West Virginia Encyclopedia"
+       }
+      }
+     ],
+     "year": 1920
     },
     {
      "text": "The next summer, Hatfield was shot dead on the courthouse steps in Welch. Thousands of armed miners marched south, and at Blair Mountain they met a sheriff with an army of his own. The National Park Service calls it the largest insurrection on American soil since the Civil War, and it ended only when the President sent in the Army.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:McDowellCtyCourthouse WelchWV.jpg",
+       "on_screen_text": "The McDowell County courthouse, Welch"
+      },
+      {
+       "type": "map",
+       "at": "Thousands of armed miners",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.85,
+           "lat": 38.019,
+           "span": 1.831
+          },
+          "places": [
+           {
+            "name": "Blair Mountain",
+            "lon": -81.8564,
+            "lat": 37.8625,
+            "kind": "pin",
+            "label": "Blair Mountain"
+           },
+           {
+            "name": "Logan",
+            "lon": -81.9878,
+            "lat": 37.8483,
+            "kind": "pin",
+            "label": "Logan"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -81.577,
+             38.246
+            ],
+            "to": [
+             -81.83,
+             37.89
+            ],
+            "color": "red",
+            "bend": 0.2,
+            "label": "The miners' march, 1921"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The National Park Service",
+       "photo": "File:Blair-after-the-battle-4.jpg",
+       "on_screen_text": "A union miner hands over his bullets, 1921"
+      },
+      {
+       "type": "photo",
+       "at": "and it ended only",
+       "photo": "File:Blair-camped-at-blair-wv.jpg",
+       "on_screen_text": "Federal troops at Blair, 1921"
+      }
+     ]
     },
     {
      "text": "The miners lost that battle, but in 1933 the union finally won its place in the southern coalfields, and by 1950 the hollows were full. Then the same union signed a deal that would help to empty them.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Coal miner. Mullens Smokeless Coal Company, Mullens Mine, Harmco, Wyoming County, West Virginia. - NARA - 540667.jpg",
+       "on_screen_text": "Coal miner, Wyoming County, 1946"
+      },
+      {
+       "type": "photo",
+       "at": "and by 1950 the",
+       "photo": "File:Some of houses in company housing projcet. Pando Coal Company, Pando ^7 Mine, Mohegan, McDowell County, West Virginia. - NARA - 540680.jpg",
+       "on_screen_text": "Company houses, Mohegan, McDowell County, 1946"
+      }
+     ]
     }
    ]
   },
@@ -143,51 +2194,584 @@
    "paragraphs": [
     {
      "text": "The third reason is a signature. In 1950, the United Mine Workers signed a national contract with the coal companies that became known as the Mechanization Agreement. Their president, John L. Lewis, saw oil taking away coal's customers, and he made a choice: the union would not resist the machines, and the miners who stayed would earn more. There would be fewer miners, on better pay.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.1,
+           "lat": 38.96,
+           "span": 19.44
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         },
+         {
+          "at": "that became known as",
+          "callouts": [
+           {
+            "where": [
+             -76.2,
+             37.0
+            ],
+            "value": "1950",
+            "label": "THE MECHANIZATION AGREEMENT",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Their president, John L.",
+       "photo": "File:John L. Lewis at United Mine Workers Convention LCCN2016878172.tif",
+       "on_screen_text": "John L. Lewis speaks to the miners' union, 1938"
+      },
+      {
+       "type": "photo",
+       "at": "and the miners who",
+       "photo": "File:Mantrip entering mine. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540847.jpg",
+       "on_screen_text": "Miners ride into the mountain, Gary, 1946"
+      }
+     ],
+     "year": 1950
     },
     {
      "text": "The machine that mattered most was the continuous miner, which cut the coal and loaded it in one go, work that had once been done by hand, with shovels. During the 1950s, while the rest of the country was doing well, more than half of West Virginia's miners lost their jobs. Black miners were the first to go, because foremen refused to train them on the new machines.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:MAN OPERATING A CONTINUOUS MINER IN VIRGINIA-POCAHONTAS COAL COMPANY MINE ^3 NEAR RICHLANDS, VIRGINIA. NOTE THE WATER... - NARA - 556397.jpg",
+       "on_screen_text": "A continuous miner at work, Richlands, Virginia, 1974"
+      },
+      {
+       "type": "film",
+       "at": "work that had once",
+       "film": "File:Pocahontas Fuel Company in 1926.webm",
+       "film_start": 462,
+       "on_screen_text": "Loading coal by hand, 1926"
+      },
+      {
+       "type": "stat",
+       "at": "more than half of",
+       "stat": {
+        "value": "MORE THAN HALF",
+        "label": "of West Virginia's miners lost their jobs during the 1950s",
+        "source": "e-WV, the West Virginia Encyclopedia"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Black miners were the",
+       "photo": "File:Housing for Negro miners. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540845.jpg",
+       "on_screen_text": "Housing for Black miners, Gary, 1946"
+      }
+     ]
     },
     {
      "text": "Follow the two lines on this chart. In 1940, about a hundred and thirty thousand people worked in the state's mines, and by 2000 there were only about sixteen thousand, one in eight. Yet in 1997, those mines dug a hundred and eighty-two million tons of coal, the most in the state's history.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "Fewer miners, more coal",
+        "unit": "coal miners",
+        "data": [
+         [
+          "1940",
+          130457
+         ],
+         [
+          "1950",
+          125000
+         ],
+         [
+          "1980",
+          44000
+         ],
+         [
+          "1989",
+          24000
+         ],
+         [
+          "2000",
+          16458
+         ]
+        ],
+        "highlight": 0,
+        "reveal": [
+         "Yet in 1997, those"
+        ],
+        "second": {
+         "unit": "million tons of coal",
+         "data": [
+          [
+           "1947",
+           173.7
+          ],
+          [
+           "1970",
+           144
+          ],
+          [
+           "1980",
+           122
+          ],
+          [
+           "1989",
+           152
+          ],
+          [
+           "1997",
+           181.9
+          ]
+         ],
+         "highlight": 4
+        },
+        "source": "WV Office of Miners' Health, Safety and Training; US Bureau of Mines; MSHA; e-WV"
+       }
+      }
+     ]
     },
     {
      "text": "On May 29, 1961, an unemployed miner named Alderson Muncy and his wife Chloe came to Welch. They had fifteen children, and that day they became the first people in the country to receive food stamps under a new federal program. President Kennedy had ordered it after the poverty he saw while campaigning in West Virginia.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.6,
+           "lat": 37.42,
+           "span": 0.75
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -81.6,
+           "lat": 37.42,
+           "span": 0.465
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "They had fifteen children,",
+       "stat": {
+        "value": "MAY 29, 1961",
+        "label": "Welch: the first food stamps of the new federal program",
+        "source": "e-WV, the West Virginia Encyclopedia"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "President Kennedy had ordered",
+       "photo": "File:John F. Kennedy, White House color photo portrait.jpg",
+       "on_screen_text": "President John F. Kennedy"
+      }
+     ],
+     "year": 1961
     },
     {
      "text": "The people followed the jobs out. Between 1950 and 1970, West Virginia lost about two hundred and sixty thousand residents, and McDowell County lost almost half of its people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.917,
+           "lat": 39.096,
+           "span": 15.793
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -81.2,
+             38.9
+            ],
+            "to": [
+             -82.3,
+             41.0
+            ],
+            "color": "red",
+            "bend": 0.2,
+            "label": "Out of the state"
+           }
+          ]
+         },
+         {
+          "at": "West Virginia lost about",
+          "callouts": [
+           {
+            "where": [
+             -78.0,
+             37.6
+            ],
+            "value": "−261,315",
+            "label": "PEOPLE, 1950-1970",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and McDowell County lost",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.638,
+           "lat": 37.394,
+           "span": 1.6
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.4
+            ],
+            "value": "50,666",
+            "label": "PEOPLE IN 1970",
+            "count_from": 98887,
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Then the machines grew bigger, and the mining moved outside. Instead of tunneling into a ridge, companies blasted the top off it and pushed the rock into the valleys next door. This is the Hobet mine, seen from orbit. In 1984 it is a small pale patch among the forested hills. By 2015, it has spread from ridge to ridge over more than ten thousand acres, about fifteen square miles.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Euniceblast4.JPG",
+       "on_screen_text": "A mountaintop mine blast, Eunice, West Virginia, 2004"
+      },
+      {
+       "type": "map",
+       "at": "and pushed the rock",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.57,
+           "lat": 38.052,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "Hobet mine",
+            "lon": -81.9833,
+            "lat": 38.0833,
+            "kind": "site",
+            "label": "Hobet mine",
+            "icon": "mine"
+           }
+          ]
+         },
+         {
+          "at": 30,
+          "view": {
+           "lon": -81.7,
+           "lat": 38.0,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "In 1984 it is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.95,
+           "lat": 38.08,
+           "span": 0.3
+          },
+          "compare": {
+           "before": "1984-09-17",
+           "after": "2015-09-07",
+           "source": "landsat",
+           "label_before": "1984",
+           "label_after": "2015"
+          }
+         },
+         {
+          "at": "By 2015, it has",
+          "callouts": [
+           {
+            "where": [
+             -81.95,
+             38.005
+            ],
+            "value": "15 SQ MI",
+            "label": "THE HOBET MINE, 2015"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
     },
     {
      "text": "Scientists who mapped the region's surface mines from satellite images counted about twenty-three hundred square miles of land cleared for coal since the 1970s. That is seven percent of Central Appalachia.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.817,
+           "lat": 38.68,
+           "span": 16.222
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "places": [
+           {
+            "name": "Appalachia",
+            "lon": -82.6,
+            "lat": 37.2,
+            "kind": "label",
+            "label": "APPALACHIA"
+           }
+          ]
+         },
+         {
+          "at": "about twenty-three hundred square",
+          "callouts": [
+           {
+            "where": [
+             -78.0,
+             36.2
+            ],
+            "value": "2,300 SQ MI",
+            "label": "CLEARED FOR COAL SINCE THE 1970S",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "That is seven percent",
+       "stat": {
+        "value": "7%",
+        "label": "of Central Appalachia, mapped from satellite images",
+        "source": "Pericak et al., 2018"
+       }
+      }
+     ]
     },
     {
      "text": "Leveled mountains could have solved the first problem, the lack of flat ground, and in a few places they did. McDowell County put a high school and an industrial park on old mine sites. But when the Associated Press went through about nine years of West Virginia's surface mining permits, only seven percent of that land was meant for homes, businesses or public services.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.93,
+           "lat": 38.1,
+           "span": 0.24
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Hobet mine",
+            "lon": -81.9833,
+            "lat": 38.0833,
+            "kind": "site",
+            "label": "Hobet mine",
+            "icon": "mine"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -81.93,
+           "lat": 38.1,
+           "span": 0.149
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "McDowell County put a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5427,
+           "lat": 37.4037,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Mount View High School",
+            "lon": -81.5427,
+            "lat": 37.4037,
+            "kind": "pin",
+            "label": "Mount View High School"
+           }
+          ]
+         },
+         {
+          "at": 30,
+          "view": {
+           "lon": -81.5427,
+           "lat": 37.4037,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -81.5427,
+           "lat": 37.4037,
+           "span": 0.128
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "only seven percent of",
+       "stat": {
+        "value": "7%",
+        "label": "of surface-mine permit land was meant for homes, businesses or public services",
+        "source": "Associated Press, 2010"
+       }
+      }
+     ]
     },
     {
      "text": "Today, the state still digs about eighty million tons a year, with around thirteen thousand workers. The coal is still leaving these hills, but most of the paychecks that came with it are gone.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:A coal mine in the distressed Appalachian Mountains city of Welch, West Virginia LCCN2015634407.tif",
+       "on_screen_text": "A coal mine at Welch, 2015"
+      },
+      {
+       "type": "stat",
+       "at": "with around thirteen thousand",
+       "stat": {
+        "value": "13,342",
+        "label": "coal mining jobs in West Virginia, 2025",
+        "source": "US Energy Information Administration"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "but most of the",
+       "photo": "File:One usually finds railroad tunnel entrances on remote mountainsides. But this one is right in town, in Kimball, a distressed Appalachian Mountains town in southern West Virginia LCCN2015634405.tif",
+       "on_screen_text": "Kimball, McDowell County, 2015"
+      }
+     ]
     },
     {
      "text": "So put yourself in that room in 1950. Would you have fought the machines to save every job, or taken better pay for fewer miners?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Miners at the wash house ready for work. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540798.jpg",
+       "on_screen_text": "Miners ready for work, Gary, 1946"
+      }
+     ],
      "ask": {
-      "at": 0,
+      "at": "Would you have fought",
       "text": "Save every job, or better pay for fewer?"
      }
     },
     {
      "text": "Machines explain why the jobs went. They do not explain why so little came to replace them, and for that, we have to open the property list.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:People in the bus station. Welch, McDowell County, West Virginia. - NARA - 541003.jpg",
+       "on_screen_text": "The bus station, Welch, 1946"
+      },
+      {
+       "type": "photo",
+       "at": "and for that, we",
+       "photo": "File:Row of homes along the dirt Pearly Road in the distressed Appalachian Mountains town of Elkhorn in southern West Virginia LCCN2015634399.tif",
+       "on_screen_text": "Elkhorn, McDowell County, 2015"
+      }
+     ]
     }
    ]
   },
@@ -197,39 +2781,747 @@
    "paragraphs": [
     {
      "text": "The fourth reason is written in the county courthouses. When the railroads came, agents for out-of-state land, railroad and coal companies bought up the rights to the coal and the timber, and many families were left with only the surface of their own land.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.895,
+           "lat": 37.542,
+           "span": 3.364
+          },
+          "highlight": [
+           "file:coalfields.geojson@red"
+          ]
+         },
+         {
+          "at": "agents for out-of-state land,",
+          "callouts": [
+           {
+            "where": [
+             -81.75,
+             37.6
+            ],
+            "value": "COAL + TIMBER",
+            "label": "RIGHTS BOUGHT UP",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and many families were",
+       "photo": "File:Typical house. Kingston Pocahontas Coal Company, Exeter Mine, Welch, McDowell County, West Virginia. - NARA - 540723.jpg",
+       "on_screen_text": "A house at Welch, 1946"
+      }
+     ]
     },
     {
      "text": "In 1974, a newspaper reporter named Tom Miller added up the records. Two dozen out-of-state companies, he found, owned a third of all the private land in West Virginia, and not one of the ten largest owners had its headquarters in the state.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.239,
+           "lat": 38.918,
+           "span": 14.286
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Two dozen out-of-state companies,",
+       "stat": {
+        "value": "1/3",
+        "label": "of West Virginia's private land: owned by two dozen out-of-state companies",
+        "source": "Tom Miller, 1974, cited in WV Center on Budget and Policy / AFSC, 2013"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and not one of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.869,
+           "lat": 38.918,
+           "span": 14.286
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "0 OF 10",
+            "label": "TOP OWNERS BASED IN THE STATE",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1974
     },
     {
      "text": "A few years later, a team of citizens and researchers did the same across Appalachia. In the counties they sampled, outsiders owned nearly three quarters of the surface and eighty percent of the minerals, and most of the mineral owners paid less than twenty-five cents an acre in yearly property tax. The study found that this left local governments short of money for the services people needed.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.85,
+           "lat": 37.62,
+           "span": 11.88
+          },
+          "places": [
+           {
+            "name": "Appalachia",
+            "lon": -82.6,
+            "lat": 37.2,
+            "kind": "label",
+            "label": "APPALACHIA"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -82.4,
+           "lat": 37.4,
+           "span": 9.35
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "outsiders owned nearly three",
+       "stat": {
+        "value": "80%",
+        "label": "of the minerals in the sampled counties: owned by outsiders",
+        "source": "Appalachian Land Ownership Task Force, 1981"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and most of the",
+       "stat": {
+        "value": "UNDER 25¢",
+        "label": "an acre: the yearly property tax most mineral owners paid",
+        "source": "Appalachian Land Ownership Task Force, 1981"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The study found that",
+       "photo": "File:VIEW OF MINERS' HOMES IN A COAL COMPANY TOWN NEAR LOGAN WEST VIRGINIA. NEXT TO THE RAILROAD TRACKS. THEY ARE ACROSS... - NARA - 556434.jpg",
+       "on_screen_text": "Miners' homes near Logan, 1974"
+      }
+     ]
     },
     {
      "text": "In 2013, researchers ran the numbers again. Across the whole state, ownership had spread out, but look at the southern coalfields. In Wyoming County, the ten largest owners held seventy-six percent of all the private land. In McDowell they held sixty-three percent, and in Logan, sixty-one.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.472,
+           "lat": 39.204,
+           "span": 15.429
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         },
+         {
+          "view": {
+           "lon": -81.803,
+           "lat": 37.541,
+           "span": 3.894
+          },
+          "clear": true,
+          "highlight": [
+           "file:coalfields.geojson@red"
+          ],
+          "at": "but look at the"
+         },
+         {
+          "at": "In Wyoming County, the",
+          "clear": true,
+          "highlight": [
+           "file:county_wyoming.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.52,
+             37.62
+            ],
+            "value": "76%",
+            "label": "TOP 10 OWNERS"
+           }
+          ]
+         },
+         {
+          "at": "In McDowell they held",
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.36
+            ],
+            "value": "63%",
+            "label": "TOP 10 OWNERS"
+           }
+          ]
+         },
+         {
+          "at": "and in Logan, sixty-one.",
+          "highlight": [
+           "file:county_logan.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.93,
+             37.86
+            ],
+            "value": "61%",
+            "label": "TOP 10 OWNERS"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Share of all private land, 2013"
+      }
+     ]
     },
     {
      "text": "Many of the biggest owners were no longer coal companies, but timber investment funds. The largest one, from North Carolina, owned about half a million acres, spread over thirty-one counties.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:New River Gorge National Park - 53010440727.jpg",
+       "on_screen_text": "Forest above the New River, 2023"
+      },
+      {
+       "type": "stat",
+       "at": "The largest one, from",
+       "stat": {
+        "value": "500,366 ACRES",
+        "label": "owned by one timber investment fund, in 31 of 55 counties",
+        "source": "WV Center on Budget and Policy / AFSC, 2013"
+       }
+      }
+     ]
     },
     {
      "text": "This is the missing line in McDowell County's plan. Right after the steep slopes and the limited flat land, it names land held by a few large companies and railroads. When the county surveyed its residents in 2018, one of them wrote that if the land companies would cooperate, and sell some of the thousands of acres they do not use, there could be tourism here.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.706,
+           "lat": 37.471,
+           "span": 2.228
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "document",
+       "at": "Right after the steep",
+       "document": {
+        "text": "constrained by steep topography, limited amounts of flat land, concentrated private landownership by large land holding and railroad companies",
+        "highlight": "concentrated private landownership",
+        "source": "McDowell County Comprehensive Plan, 2021"
+       }
+      },
+      {
+       "type": "map",
+       "at": "When the county surveyed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.7,
+           "lat": 37.33,
+           "span": 1.65
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and sell some of",
+       "photo": "File:Old mining complex in the distressed Appalachian Mountains town of Keystone in southern West Virginia LCCN2015634403.tif",
+       "on_screen_text": "An old mining complex, Keystone, 2015"
+      }
+     ]
     },
     {
      "text": "What would you say to that? If a company has held a mountain for a hundred years, should it have to sell some of it to the town below, or is it their land and their decision?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.62,
+           "lat": 37.36,
+           "span": 0.12
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "view": {
+           "lon": -81.605,
+           "lat": 37.35,
+           "span": 0.22
+          },
+          "date": "2025-06-01/2025-09-15",
+          "at": "has held a mountain"
+         },
+         {
+          "view": {
+           "lon": -81.585,
+           "lat": 37.425,
+           "span": 0.16
+          },
+          "date": "2025-06-01/2025-09-15",
+          "at": "should it have to"
+         },
+         {
+          "view": {
+           "lon": -81.65,
+           "lat": 37.39,
+           "span": 0.28
+          },
+          "date": "2025-06-01/2025-09-15",
+          "at": "or is it their"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ],
      "ask": {
-      "at": 0,
+      "at": "If a company has",
       "text": "Make them sell, or their land, their call?"
      }
     },
     {
      "text": "So the slopes are too steep to build on, and much of the rest belongs to someone far away. What is left is the valley floor, and that is exactly where the water goes.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5,
+           "lat": 37.4,
+           "span": 0.5
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ]
+         },
+         {
+          "at": "What is left is",
+          "view": {
+           "lon": -81.5,
+           "lat": 37.42,
+           "span": 0.3
+          }
+         },
+         {
+          "at": "and that is exactly",
+          "routes": [
+           {
+            "from": [
+             -81.3444,
+             37.3478
+            ],
+            "via": [
+             [
+              -81.349,
+              37.3516
+             ],
+             [
+              -81.3546,
+              37.3524
+             ],
+             [
+              -81.3582,
+              37.3596
+             ],
+             [
+              -81.3652,
+              37.3624
+             ],
+             [
+              -81.3683,
+              37.3691
+             ],
+             [
+              -81.3785,
+              37.3707
+             ],
+             [
+              -81.3831,
+              37.3698
+             ],
+             [
+              -81.3832,
+              37.3717
+             ],
+             [
+              -81.3891,
+              37.3717
+             ],
+             [
+              -81.3918,
+              37.3743
+             ],
+             [
+              -81.3931,
+              37.3804
+             ],
+             [
+              -81.3974,
+              37.3847
+             ],
+             [
+              -81.4065,
+              37.3868
+             ],
+             [
+              -81.4118,
+              37.3862
+             ],
+             [
+              -81.414,
+              37.3847
+             ],
+             [
+              -81.4188,
+              37.3868
+             ],
+             [
+              -81.4213,
+              37.3905
+             ],
+             [
+              -81.4223,
+              37.3974
+             ],
+             [
+              -81.4188,
+              37.4026
+             ],
+             [
+              -81.4207,
+              37.4049
+             ],
+             [
+              -81.4253,
+              37.4068
+             ],
+             [
+              -81.4252,
+              37.4134
+             ],
+             [
+              -81.4278,
+              37.4147
+             ],
+             [
+              -81.4356,
+              37.415
+             ],
+             [
+              -81.4414,
+              37.4221
+             ],
+             [
+              -81.4454,
+              37.4177
+             ],
+             [
+              -81.445,
+              37.4144
+             ],
+             [
+              -81.4508,
+              37.4163
+             ],
+             [
+              -81.4539,
+              37.4121
+             ],
+             [
+              -81.4619,
+              37.4091
+             ],
+             [
+              -81.4655,
+              37.4045
+             ],
+             [
+              -81.4696,
+              37.4098
+             ],
+             [
+              -81.4734,
+              37.4122
+             ],
+             [
+              -81.4849,
+              37.4145
+             ],
+             [
+              -81.4855,
+              37.4165
+             ],
+             [
+              -81.4825,
+              37.4193
+             ],
+             [
+              -81.483,
+              37.4208
+             ],
+             [
+              -81.4871,
+              37.4198
+             ],
+             [
+              -81.4907,
+              37.4168
+             ],
+             [
+              -81.4968,
+              37.4179
+             ],
+             [
+              -81.5022,
+              37.4233
+             ],
+             [
+              -81.5073,
+              37.425
+             ],
+             [
+              -81.5076,
+              37.4267
+             ],
+             [
+              -81.5054,
+              37.4297
+             ],
+             [
+              -81.5066,
+              37.4302
+             ],
+             [
+              -81.5106,
+              37.4274
+             ],
+             [
+              -81.5109,
+              37.4204
+             ],
+             [
+              -81.5171,
+              37.4207
+             ],
+             [
+              -81.5211,
+              37.414
+             ],
+             [
+              -81.5251,
+              37.4119
+             ],
+             [
+              -81.5243,
+              37.4141
+             ],
+             [
+              -81.5268,
+              37.4146
+             ],
+             [
+              -81.5301,
+              37.4092
+             ],
+             [
+              -81.5322,
+              37.4084
+             ],
+             [
+              -81.5395,
+              37.4094
+             ],
+             [
+              -81.5407,
+              37.4139
+             ],
+             [
+              -81.5451,
+              37.414
+             ],
+             [
+              -81.544,
+              37.4154
+             ],
+             [
+              -81.54,
+              37.416
+             ],
+             [
+              -81.54,
+              37.4182
+             ],
+             [
+              -81.5471,
+              37.4244
+             ],
+             [
+              -81.5498,
+              37.425
+             ],
+             [
+              -81.5526,
+              37.431
+             ],
+             [
+              -81.5591,
+              37.4289
+             ],
+             [
+              -81.5637,
+              37.4329
+             ],
+             [
+              -81.5721,
+              37.4318
+             ],
+             [
+              -81.5752,
+              37.4346
+             ],
+             [
+              -81.5807,
+              37.4359
+             ],
+             [
+              -81.5831,
+              37.432
+             ]
+            ],
+            "to": [
+             -81.5865,
+             37.4307
+            ],
+            "mode": "line",
+            "label": "Elkhorn Creek",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "view": {
+           "lon": -81.465,
+           "lat": 37.396,
+           "span": 0.402
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -239,27 +3531,1105 @@
    "paragraphs": [
     {
      "text": "The fifth reason is water. Go back to our slice through the ridge, and this time, let it rain. The water runs fast down the steep slopes on both sides and gathers in the one place where the creek, the railroad, the highway and the houses all sit together. When planners rated the flood risk of McDowell County's towns, they marked every one of them as high, except one.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.623,
+           "lat": 37.4,
+           "span": 1.635
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "profile",
+       "at": "and this time, let",
+       "profile": {
+        "from": [
+         -81.44883,
+         37.40229
+        ],
+        "to": [
+         -81.46237,
+         37.42091
+        ],
+        "title": "The same valley, in the rain",
+        "label_from": "South",
+        "label_to": "North",
+        "marks": [
+         {
+          "text": "Keystone",
+          "where": [
+           -81.4552,
+           37.4111
+          ]
+         }
+        ],
+        "seconds": 1.6,
+        "flood_m": 9
+       }
+      },
+      {
+       "type": "map",
+       "at": "When planners rated the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.6,
+           "lat": 37.4,
+           "span": 0.95
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           },
+           {
+            "name": "Gary",
+            "lon": -81.5364,
+            "lat": 37.3614,
+            "kind": "pin",
+            "label": "Gary"
+           },
+           {
+            "name": "Kimball",
+            "lon": -81.5067,
+            "lat": 37.4275,
+            "kind": "pin",
+            "label": "Kimball"
+           }
+          ]
+         },
+         {
+          "at": "they marked every one",
+          "callouts": [
+           {
+            "where": [
+             -81.72,
+             37.28
+            ],
+            "value": "HIGH",
+            "label": "FLOOD RISK, EVERY TOWN BUT ONE",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "On the morning of February 26, 1972, a dam made of coal waste gave way above Buffalo Creek, in Logan County. A hundred and thirty-two million gallons of black water ran down the hollow, and in three hours it tore through seventeen communities. One hundred and twenty-five people died, and four thousand of the five thousand people who lived along the creek lost their homes.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.902,
+           "lat": 37.83,
+           "span": 1.572
+          },
+          "places": [
+           {
+            "name": "Saunders",
+            "lon": -81.6722,
+            "lat": 37.7997,
+            "kind": "pin",
+            "label": "The dams"
+           },
+           {
+            "name": "Man",
+            "lon": -81.8753,
+            "lat": 37.7428,
+            "kind": "pin",
+            "label": "Man"
+           }
+          ],
+          "highlight": [
+           "file:county_logan.geojson@red"
+          ]
+         },
+         {
+          "at": "A hundred and thirty-two",
+          "routes": [
+           {
+            "from": [
+             -81.6284,
+             37.7961
+            ],
+            "via": [
+             [
+              -81.6364,
+              37.7994
+             ],
+             [
+              -81.6397,
+              37.8051
+             ],
+             [
+              -81.6435,
+              37.8069
+             ],
+             [
+              -81.6489,
+              37.8061
+             ],
+             [
+              -81.6532,
+              37.8032
+             ],
+             [
+              -81.6661,
+              37.7997
+             ],
+             [
+              -81.6737,
+              37.8002
+             ],
+             [
+              -81.686,
+              37.8046
+             ],
+             [
+              -81.6988,
+              37.8017
+             ],
+             [
+              -81.7021,
+              37.8057
+             ],
+             [
+              -81.7049,
+              37.8059
+             ],
+             [
+              -81.7069,
+              37.8021
+             ],
+             [
+              -81.7148,
+              37.7972
+             ],
+             [
+              -81.7311,
+              37.7968
+             ],
+             [
+              -81.7358,
+              37.7999
+             ],
+             [
+              -81.7507,
+              37.803
+             ],
+             [
+              -81.7528,
+              37.8058
+             ],
+             [
+              -81.7577,
+              37.8075
+             ],
+             [
+              -81.7595,
+              37.8064
+             ],
+             [
+              -81.763,
+              37.7998
+             ],
+             [
+              -81.7631,
+              37.7961
+             ],
+             [
+              -81.7652,
+              37.7931
+             ],
+             [
+              -81.7707,
+              37.7898
+             ],
+             [
+              -81.7803,
+              37.7895
+             ],
+             [
+              -81.7859,
+              37.7913
+             ],
+             [
+              -81.7902,
+              37.7898
+             ],
+             [
+              -81.7937,
+              37.7854
+             ],
+             [
+              -81.798,
+              37.7852
+             ],
+             [
+              -81.802,
+              37.7874
+             ],
+             [
+              -81.8078,
+              37.7865
+             ],
+             [
+              -81.8161,
+              37.7814
+             ],
+             [
+              -81.8165,
+              37.7787
+             ],
+             [
+              -81.8195,
+              37.7753
+             ],
+             [
+              -81.8253,
+              37.7747
+             ],
+             [
+              -81.8366,
+              37.77
+             ],
+             [
+              -81.8417,
+              37.7641
+             ],
+             [
+              -81.8428,
+              37.76
+             ],
+             [
+              -81.85,
+              37.7561
+             ],
+             [
+              -81.8554,
+              37.7575
+             ],
+             [
+              -81.8597,
+              37.756
+             ],
+             [
+              -81.8609,
+              37.7536
+             ],
+             [
+              -81.8674,
+              37.7505
+             ],
+             [
+              -81.8687,
+              37.7465
+             ],
+             [
+              -81.8727,
+              37.7428
+             ]
+            ],
+            "to": [
+             -81.8779,
+             37.7412
+            ],
+            "mode": "line",
+            "label": "132 million gallons",
+            "color": "blue",
+            "seconds": 4.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and in three hours",
+       "photo": "File:SLAG HEAP ON BUFFALO CREEK NEAR MAN AND LOGAN, WEST VIRGINIA. AN EARTHEN DAM GAVE WAY ON THIS STREAM IN THE EARLY... - NARA - 556432.jpg",
+       "on_screen_text": "Buffalo Creek, two years after the flood, 1974"
+      },
+      {
+       "type": "stat",
+       "at": "One hundred and twenty-five",
+       "stat": {
+        "value": "125 DEAD",
+        "label": "4,000 of the 5,000 people along the creek lost their homes",
+        "source": "e-WV, the West Virginia Encyclopedia"
+       }
+      }
+     ],
+     "year": 1972
     },
     {
      "text": "The dams belonged to a division of the Pittston Company, which called the disaster an act of God. Investigators blamed the way the dams had been built. Some families rebuilt on the creek, others never came back, and some of those communities simply vanished.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:COAL SLAG HEAP BURNS ABOVE COMPANY HOUSES NEAR HUTCHINSON WEST VIRGINIA, NEAR LOGAN, IN THE SOUTHERN PART OF THE... - NARA - 556416.jpg",
+       "on_screen_text": "Mine waste above company houses, Hutchinson, West Virginia, 1974"
+      },
+      {
+       "type": "map",
+       "at": "Investigators blamed the way",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.69,
+           "lat": 37.796,
+           "span": 0.14
+          },
+          "places": [
+           {
+            "name": "Saunders",
+            "lon": -81.6722,
+            "lat": 37.7997,
+            "kind": "pin",
+            "label": "The dams"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Some families rebuilt on",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.71,
+           "lat": 37.787,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 35,
+          "view": {
+           "lon": -81.71,
+           "lat": 37.787,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       },
+       "on_screen_text": "Upper Buffalo Creek today"
+      }
+     ]
     },
     {
      "text": "A flood here does not need a broken dam. In June 2016, storms dropped more than eight inches of rain on White Sulphur Springs in a single day, twice the old record, and twenty-three people died across the state.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.365,
+           "lat": 38.004,
+           "span": 2.916
+          },
+          "places": [
+           {
+            "name": "White Sulphur Springs",
+            "lon": -80.3003,
+            "lat": 37.7983,
+            "kind": "site",
+            "label": "White Sulphur Springs",
+            "icon": "water"
+           }
+          ]
+         },
+         {
+          "at": "more than eight inches",
+          "callouts": [
+           {
+            "where": [
+             -80.3,
+             37.5
+            ],
+            "value": "8.29 IN",
+            "label": "OF RAIN IN ONE DAY",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "twice the old record,",
+       "photo": "File:Operation Summer Rain Storm 2016 160626-Z-JR559-111.jpg",
+       "on_screen_text": "Greenbrier County, June 26, 2016"
+      }
+     ]
     },
     {
      "text": "In February 2025, it was McDowell County's turn again. By the first readings, the Tug Fork rose to about twenty-two feet at Welch, level with the highest mark ever recorded there, and three people died.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.62,
+           "lat": 37.45,
+           "span": 0.6
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         },
+         {
+          "at": "the Tug Fork rose",
+          "routes": [
+           {
+            "from": [
+             -81.5037,
+             37.3563
+            ],
+            "via": [
+             [
+              -81.5046,
+              37.3575
+             ],
+             [
+              -81.5031,
+              37.3609
+             ],
+             [
+              -81.5105,
+              37.3661
+             ],
+             [
+              -81.5137,
+              37.3658
+             ],
+             [
+              -81.5178,
+              37.3691
+             ],
+             [
+              -81.5298,
+              37.3624
+             ],
+             [
+              -81.5329,
+              37.362
+             ],
+             [
+              -81.5385,
+              37.363
+             ],
+             [
+              -81.5401,
+              37.3668
+             ],
+             [
+              -81.5502,
+              37.3656
+             ],
+             [
+              -81.5531,
+              37.3661
+             ],
+             [
+              -81.5539,
+              37.3688
+             ],
+             [
+              -81.5587,
+              37.3681
+             ],
+             [
+              -81.561,
+              37.3689
+             ],
+             [
+              -81.5589,
+              37.3733
+             ],
+             [
+              -81.5634,
+              37.3752
+             ],
+             [
+              -81.5637,
+              37.3785
+             ],
+             [
+              -81.5658,
+              37.3803
+             ],
+             [
+              -81.5618,
+              37.3832
+             ],
+             [
+              -81.5617,
+              37.385
+             ],
+             [
+              -81.5649,
+              37.3878
+             ],
+             [
+              -81.5666,
+              37.3926
+             ],
+             [
+              -81.5691,
+              37.3942
+             ],
+             [
+              -81.5696,
+              37.3983
+             ],
+             [
+              -81.5801,
+              37.4002
+             ],
+             [
+              -81.5789,
+              37.4026
+             ],
+             [
+              -81.5747,
+              37.4054
+             ],
+             [
+              -81.5782,
+              37.4082
+             ],
+             [
+              -81.5783,
+              37.4115
+             ],
+             [
+              -81.59,
+              37.416
+             ],
+             [
+              -81.59,
+              37.42
+             ],
+             [
+              -81.5838,
+              37.4262
+             ],
+             [
+              -81.5863,
+              37.4298
+             ],
+             [
+              -81.5861,
+              37.4343
+             ],
+             [
+              -81.5895,
+              37.4372
+             ],
+             [
+              -81.5914,
+              37.4407
+             ],
+             [
+              -81.5997,
+              37.4412
+             ],
+             [
+              -81.5991,
+              37.4426
+             ],
+             [
+              -81.5952,
+              37.4441
+             ],
+             [
+              -81.5948,
+              37.4459
+             ],
+             [
+              -81.6029,
+              37.4479
+             ],
+             [
+              -81.603,
+              37.4562
+             ],
+             [
+              -81.6072,
+              37.4561
+             ],
+             [
+              -81.6122,
+              37.4591
+             ],
+             [
+              -81.6199,
+              37.4599
+             ],
+             [
+              -81.6221,
+              37.4583
+             ],
+             [
+              -81.6242,
+              37.4539
+             ],
+             [
+              -81.6306,
+              37.4521
+             ],
+             [
+              -81.6313,
+              37.4543
+             ],
+             [
+              -81.6293,
+              37.4584
+             ],
+             [
+              -81.6326,
+              37.4628
+             ],
+             [
+              -81.636,
+              37.4634
+             ],
+             [
+              -81.6369,
+              37.46
+             ],
+             [
+              -81.6387,
+              37.4602
+             ],
+             [
+              -81.6399,
+              37.4618
+             ],
+             [
+              -81.6392,
+              37.4653
+             ],
+             [
+              -81.6424,
+              37.468
+             ],
+             [
+              -81.6426,
+              37.4721
+             ],
+             [
+              -81.6491,
+              37.4737
+             ],
+             [
+              -81.656,
+              37.4776
+             ],
+             [
+              -81.6586,
+              37.4771
+             ],
+             [
+              -81.6656,
+              37.4706
+             ],
+             [
+              -81.6693,
+              37.4747
+             ],
+             [
+              -81.6675,
+              37.4792
+             ],
+             [
+              -81.6696,
+              37.481
+             ],
+             [
+              -81.6722,
+              37.4737
+             ],
+             [
+              -81.6784,
+              37.4722
+             ],
+             [
+              -81.6847,
+              37.4668
+             ],
+             [
+              -81.6867,
+              37.4673
+             ],
+             [
+              -81.6896,
+              37.471
+             ],
+             [
+              -81.7017,
+              37.4723
+             ],
+             [
+              -81.703,
+              37.4696
+             ],
+             [
+              -81.6984,
+              37.4669
+             ],
+             [
+              -81.6974,
+              37.4624
+             ],
+             [
+              -81.7003,
+              37.4586
+             ],
+             [
+              -81.7058,
+              37.4602
+             ],
+             [
+              -81.7046,
+              37.4557
+             ],
+             [
+              -81.7081,
+              37.4519
+             ],
+             [
+              -81.706,
+              37.4489
+             ],
+             [
+              -81.7016,
+              37.4467
+             ],
+             [
+              -81.7042,
+              37.4453
+             ],
+             [
+              -81.7101,
+              37.4484
+             ],
+             [
+              -81.7174,
+              37.4441
+             ],
+             [
+              -81.719,
+              37.4454
+             ],
+             [
+              -81.7185,
+              37.4506
+             ],
+             [
+              -81.7217,
+              37.4536
+             ],
+             [
+              -81.7242,
+              37.4597
+             ],
+             [
+              -81.7271,
+              37.4589
+             ],
+             [
+              -81.7269,
+              37.4549
+             ],
+             [
+              -81.7284,
+              37.453
+             ],
+             [
+              -81.7343,
+              37.4526
+             ],
+             [
+              -81.742,
+              37.4491
+             ],
+             [
+              -81.7454,
+              37.453
+             ],
+             [
+              -81.7522,
+              37.4548
+             ],
+             [
+              -81.7547,
+              37.4596
+             ],
+             [
+              -81.7599,
+              37.461
+             ],
+             [
+              -81.7617,
+              37.4671
+             ],
+             [
+              -81.7757,
+              37.4757
+             ],
+             [
+              -81.7812,
+              37.4754
+             ],
+             [
+              -81.7863,
+              37.4716
+             ],
+             [
+              -81.7914,
+              37.4701
+             ],
+             [
+              -81.8044,
+              37.4708
+             ],
+             [
+              -81.8103,
+              37.4662
+             ],
+             [
+              -81.8176,
+              37.4627
+             ],
+             [
+              -81.8218,
+              37.4644
+             ],
+             [
+              -81.8182,
+              37.4693
+             ],
+             [
+              -81.8204,
+              37.4734
+             ],
+             [
+              -81.8223,
+              37.4745
+             ],
+             [
+              -81.834,
+              37.4738
+             ],
+             [
+              -81.8432,
+              37.4858
+             ],
+             [
+              -81.8463,
+              37.4847
+             ],
+             [
+              -81.8471,
+              37.4774
+             ],
+             [
+              -81.8499,
+              37.4746
+             ],
+             [
+              -81.8597,
+              37.4717
+             ],
+             [
+              -81.8656,
+              37.4672
+             ],
+             [
+              -81.8716,
+              37.4673
+             ],
+             [
+              -81.8756,
+              37.4708
+             ],
+             [
+              -81.8853,
+              37.4723
+             ],
+             [
+              -81.8844,
+              37.4782
+             ],
+             [
+              -81.8864,
+              37.4805
+             ],
+             [
+              -81.8968,
+              37.4826
+             ],
+             [
+              -81.9041,
+              37.486
+             ],
+             [
+              -81.9064,
+              37.4907
+             ],
+             [
+              -81.9138,
+              37.4958
+             ],
+             [
+              -81.9141,
+              37.5001
+             ],
+             [
+              -81.9177,
+              37.5056
+             ],
+             [
+              -81.9261,
+              37.5064
+             ]
+            ],
+            "to": [
+             -81.9293,
+             37.5081
+            ],
+            "mode": "line",
+            "label": "Tug Fork",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "view": {
+           "lon": -81.715,
+           "lat": 37.431,
+           "span": 0.617
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "level with the highest",
+       "photo": "File:West Virginia National Guard after February 2025 flood in Welch, West Virginia.jpg",
+       "from_map": [
+        -81.5847,
+        37.4333
+       ],
+       "on_screen_text": "The National Guard clears Welch, February 18, 2025"
+      }
+     ],
+     "year": 2025
     },
     {
      "text": "After every flood, the same question comes back with the mud. Rebuild on the same valley floor, or leave? For decades, floods and lost jobs pushed people out together. But the strangest part of this story is what is happening now, when more people are moving in than moving out.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:FEMA - 21505 - Photograph by Bob McMillan taken on 05-18-2002 in West Virginia.jpg",
+       "on_screen_text": "Coalwood after the flood of May 2002"
+      },
+      {
+       "type": "photo",
+       "at": "Rebuild on the same",
+       "photo": "File:FEMA - 13867 - Photograph by Bob McMillan taken on 05-18-2002 in West Virginia.jpg",
+       "on_screen_text": "Coalwood, May 2002"
+      },
+      {
+       "type": "map",
+       "at": "But the strangest part",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.9,
+           "lat": 38.632,
+           "span": 16.572
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "+22,451",
+            "label": "NET MOVE-INS, 2020-25",
+            "color": "teal"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -269,41 +4639,602 @@
    "paragraphs": [
     {
      "text": "The sixth reason took seventy years to build, and it began on the roads north. In the 1950s and 1960s, families from the coalfields packed their cars and drove to the factory cities of the Midwest, to places like Akron, Cleveland and Detroit, on routes that people called the hillbilly highways.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.73,
+           "lat": 39.214,
+           "span": 16.79
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         },
+         {
+          "at": "families from the coalfields",
+          "arrows": [
+           {
+            "from": [
+             -81.6,
+             37.6
+            ],
+            "to": [
+             -81.55,
+             40.95
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "The hillbilly highways"
+           },
+           {
+            "from": [
+             -81.8,
+             37.7
+            ],
+            "to": [
+             -82.95,
+             42.2
+            ],
+            "color": "accent",
+            "bend": 0.1
+           }
+          ],
+          "view": {
+           "lon": -80.73,
+           "lat": 39.9,
+           "span": 19.367
+          }
+         },
+         {
+          "at": "to places like Akron,",
+          "places": [
+           {
+            "name": "Akron",
+            "lon": -81.519,
+            "lat": 41.081,
+            "kind": "city",
+            "label": "Akron"
+           },
+           {
+            "name": "Cleveland",
+            "lon": -81.694,
+            "lat": 41.499,
+            "kind": "city",
+            "label": "Cleveland"
+           },
+           {
+            "name": "Detroit",
+            "lon": -83.046,
+            "lat": 42.331,
+            "kind": "city",
+            "label": "Detroit"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "In the 1970s, an energy crisis made coal valuable again, and for a while the state grew. Then the boom broke, and in ten years West Virginia lost more than a hundred and fifty thousand people. In 1986, U.S. Steel closed its last mines in Gary, just south of Welch, tore down some of the buildings, and sold its houses to the people living in the town.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "West Virginia, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1970",
+          1744237
+         ],
+         [
+          "1980",
+          1949644
+         ],
+         [
+          "1990",
+          1793477
+         ]
+        ],
+        "source": "US Census Bureau",
+        "highlight": 2,
+        "reveal": [
+         "and for a while",
+         "and in ten years"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1986, U.S. Steel",
+       "photo": "File:Empty coal cars. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540876.jpg",
+       "now": {
+        "lon": -81.5364,
+        "lat": 37.3614,
+        "span": 0.1,
+        "at": "tore down some of",
+        "label": "GARY",
+        "then": "1946"
+       },
+       "on_screen_text": "Coal cars at Gary, 1946"
+      }
+     ]
     },
     {
      "text": "That same year, the mine closed in nearby Coalwood. You may know that town without knowing its name, because it is where Homer Hickam grew up building rockets, the true story behind the film October Sky.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.6,
+           "lat": 37.39,
+           "span": 0.42
+          },
+          "places": [
+           {
+            "name": "Coalwood",
+            "lon": -81.6525,
+            "lat": 37.3872,
+            "kind": "pin",
+            "label": "Coalwood"
+           },
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           },
+           {
+            "name": "Gary",
+            "lon": -81.5364,
+            "lat": 37.3614,
+            "kind": "pin",
+            "label": "Gary"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -81.6,
+           "lat": 37.39,
+           "span": 0.26
+          }
+         },
+         {
+          "at": "it is where Homer",
+          "callouts": [
+           {
+            "where": [
+             -81.69,
+             37.345
+            ],
+            "value": "OCTOBER SKY",
+            "label": "THE TRUE STORY STARTED HERE",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -81.6,
+           "lat": 37.39,
+           "span": 0.26
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1986
     },
     {
      "text": "Today, the reason is different. Over the last five years, about twenty-two thousand more people moved into West Virginia than moved out. The population still fell, because about a hundred and thirty-three thousand people died, and only eighty-five thousand were born.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.757,
+           "lat": 38.347,
+           "span": 17.715
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         },
+         {
+          "at": "about twenty-two thousand more",
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "+22,451",
+            "label": "MOVED IN, NET, 2020-25",
+            "color": "teal"
+           }
+          ]
+         },
+         {
+          "at": "because about a hundred",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -82.6,
+             39.9
+            ],
+            "value": "132,923",
+            "label": "DEATHS, 2020-25",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and only eighty-five thousand",
+          "callouts": [
+           {
+            "where": [
+             -78.6,
+             37.6
+            ],
+            "value": "85,003",
+            "label": "BIRTHS, 2020-25",
+            "color": "teal"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "When the young leave a place for seventy years, this is what comes after. Half of the people here are older than forty-three, and only three states are older. West Virginia now has more people over sixty-five than under eighteen.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Buildings along the railroad line through the distressed Appalachian Mountains town of Keystone in southern West Virginia LCCN2015634402.tif",
+       "on_screen_text": "Keystone, 2015"
+      },
+      {
+       "type": "map",
+       "at": "Half of the people",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -76.869,
+           "lat": 40.284,
+           "span": 25.928
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.2,
+             36.9
+            ],
+            "value": "43.0",
+            "label": "MEDIAN AGE, 2024",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and only three states",
+          "highlight": [
+           "Maine@blue",
+           "Vermont@blue",
+           "New Hampshire@blue"
+          ],
+          "view": {
+           "lon": -74.516,
+           "lat": 42.842,
+           "span": 41.606
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "West Virginia now has",
+       "stat": {
+        "value": "65+ > UNDER 18",
+        "label": "More older adults than children, one of 11 such states",
+        "source": "US Census Bureau, 2025"
+       }
+      }
+     ]
     },
     {
      "text": "In 2023, it also had the highest rate of drug overdose deaths of any state, though the toll fell sharply the year after. And fewer than fifty-four of every hundred adults work or look for work, the lowest share in the country.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "81.9",
+        "label": "overdose deaths per 100,000 people in 2023, the highest rate of any state",
+        "source": "CDC, National Center for Health Statistics",
+        "note": "It fell sharply the year after"
+       }
+      },
+      {
+       "type": "map",
+       "at": "And fewer than fifty-four",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.615,
+           "lat": 39.489,
+           "span": 16.0
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "53.8%",
+            "label": "WORK OR LOOK FOR WORK",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Now look at the map, colored by the change since 1950. In the far east, Berkeley County, within commuting reach of Washington, has more than four times as many people as it did then. In the south, McDowell has lost eighty-three percent of its people, Logan sixty-one, and Mingo fifty-five. Forty of the state's fifty-five counties are smaller today than they were in 1950.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.216,
+           "lat": 38.912,
+           "span": 14.266
+          },
+          "highlight": [
+           "file:change_half.geojson@red",
+           "file:change_lost.geojson@alt",
+           "file:change_grew.geojson@blue"
+          ]
+         },
+         {
+          "at": "In the far east,",
+          "places": [
+           {
+            "name": "Washington",
+            "lon": -77.037,
+            "lat": 38.907,
+            "kind": "capital",
+            "label": "Washington"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.6,
+             40.1
+            ],
+            "value": "4.6×",
+            "label": "BERKELEY COUNTY SINCE 1950",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Population change, 1950 to 2025"
+      },
+      {
+       "type": "photo",
+       "at": "has more than four",
+       "photo": "File:Martinsburg Train Station Martinsburg WV 2022-08-06 12-08-39.jpg",
+       "from_map": [
+        -77.9956,
+        39.4536
+       ],
+       "on_screen_text": "Martinsburg, Berkeley County, 2022"
+      },
+      {
+       "type": "map",
+       "at": "In the south, McDowell",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.663,
+           "lat": 37.484,
+           "span": 3.596
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.65,
+             37.36
+            ],
+            "value": "−83%",
+            "label": "McDOWELL",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "Logan sixty-one, and",
+          "highlight": [
+           "file:county_logan.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -81.93,
+             37.86
+            ],
+            "value": "−61%",
+            "label": "LOGAN",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -81.663,
+           "lat": 37.588,
+           "span": 3.516
+          }
+         },
+         {
+          "at": "Mingo fifty-five.",
+          "highlight": [
+           "file:county_mingo.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -82.2,
+             37.72
+            ],
+            "value": "−55%",
+            "label": "MINGO",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Forty of the state's",
+       "stat": {
+        "value": "40 OF 55",
+        "label": "counties have fewer people today than in 1950",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
     },
     {
      "text": "The state is trying to turn that around. Since 2021, it has offered remote workers twelve thousand dollars to move here, and by the summer of 2026 the program had brought in about fifteen hundred people, families included. In the last five years, deaths outnumbered births by almost forty-eight thousand.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "$12,000",
+        "label": "for remote workers who move to West Virginia (Ascend West Virginia)",
+        "source": "NPR, July 2026"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and by the summer",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.186,
+           "lat": 38.918,
+           "span": 17.143
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "~1,500",
+            "label": "PEOPLE BROUGHT IN SINCE 2021",
+            "color": "teal"
+           }
+          ]
+         },
+         {
+          "at": "deaths outnumbered births by",
+          "clear": true,
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "−47,920",
+            "label": "BIRTHS MINUS DEATHS, 2020-25",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Would you do it? If your job could come with you, would you take the twelve thousand dollars and move to these mountains, or stay where you are?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:View of New River Gorge Bridge.jpg",
+       "on_screen_text": "The New River Gorge Bridge"
+      }
+     ],
      "ask": {
-      "at": 0,
+      "at": "would you take the",
       "text": "Take the money and move, or stay put?"
      }
     }
@@ -315,15 +5246,196 @@
    "paragraphs": [
     {
      "text": "There is one more place on this map worth a look. Follow the New River north, and the same steep ground that cramped the mining towns becomes the attraction. The river has cut the longest and deepest gorge in the Appalachian Mountains, and in December 2020 it became a national park.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.0,
+           "lat": 38.014,
+           "span": 2.012
+          },
+          "places": [
+           {
+            "name": "New River Gorge Bridge",
+            "lon": -81.0833,
+            "lat": 38.0683,
+            "kind": "pin",
+            "label": "New River Gorge Bridge"
+           },
+           {
+            "name": "Thurmond",
+            "lon": -81.0817,
+            "lat": 37.9611,
+            "kind": "pin",
+            "label": "Thurmond"
+           }
+          ],
+          "highlight": [
+           "file:county_fayette.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "terrain3d",
+       "at": "and the same steep",
+       "terrain3d": {
+        "center": [
+         -81.07,
+         38.03
+        ],
+        "size_km": 14,
+        "exaggerate": 2.0,
+        "heading_deg": 150,
+        "orbit_deg": 28,
+        "tilt_deg": 36,
+        "title": "The New River Gorge",
+        "marks": [
+         {
+          "text": "New River Gorge Bridge",
+          "where": [
+           -81.0833,
+           38.0683
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and in December 2020",
+       "photo": "File:New River Gorge Bridge April 2024 02.jpg",
+       "on_screen_text": "The New River Gorge Bridge, April 2024"
+      }
+     ]
     },
     {
      "text": "Rafters come for the rapids and climbers come for the sandstone cliffs, and between them stand the ruins of old coal towns. In 2025 the park set a new record, with more than one point nine million visits. That is more visits than the whole state has people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:In addition to spectacular scenery, the overlook at Diamond Point is a great place to view whitewater rafters nearly 900 feet (23517764-412f-4a93-8605-524a17c25df3).JPG",
+       "on_screen_text": "Rafts on the New River, 2008"
+      },
+      {
+       "type": "photo",
+       "at": "and between them stand",
+       "photo": "File:Thurmond, West Virginia 2026 07.jpg",
+       "on_screen_text": "Thurmond, an old coal town in the gorge, 2026"
+      },
+      {
+       "type": "stat",
+       "at": "In 2025 the park",
+       "stat": {
+        "value": "1.96 MILLION",
+        "label": "visits to the New River Gorge in 2025, a record",
+        "source": "National Park Service"
+       }
+      },
+      {
+       "type": "map",
+       "at": "That is more visits",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.186,
+           "lat": 38.918,
+           "span": 14.857
+          },
+          "highlight": [
+           "West Virginia@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -80.6,
+             38.7
+            ],
+            "value": "1.77M",
+            "label": "PEOPLE IN THE WHOLE STATE"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The southern coalfields have a version of this, too. In 2024, riders bought more than ninety-three thousand permits for the Hatfield-McCoy Trails, which run through McDowell County and its neighbors. Visitors love the very hills that made this such a hard place to build a town.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.534,
+           "lat": 37.474,
+           "span": 4.163
+          },
+          "highlight": [
+           "file:coalfields.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In 2024, riders bought",
+       "stat": {
+        "value": "93,830",
+        "label": "Hatfield-McCoy Trails permits in 2024",
+        "source": "Hatfield-McCoy Trails Authority"
+       }
+      },
+      {
+       "type": "map",
+       "at": "which run through McDowell",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.711,
+           "lat": 37.452,
+           "span": 2.069
+          },
+          "highlight": [
+           "file:county_mcdowell.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Visitors love the very",
+       "photo": "File:New River Gorge National Park - 53010440727.jpg",
+       "on_screen_text": "Grandview, New River Gorge, 2023"
+      }
+     ]
     }
    ]
   },
@@ -333,23 +5445,533 @@
    "paragraphs": [
     {
      "text": "So why does West Virginia keep losing people? The ground left no room to grow, and coal filled the hollows anyway. The machines took the jobs, the owners lived somewhere else, and the water kept coming back to the valley floor. Then the young left for so many years that the people who stayed grew old. Coal is only one line on that list.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -80.186,
+           "lat": 39.632,
+           "span": 18.286
+          },
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The ground left no",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.455,
+           "lat": 37.413,
+           "span": 0.28
+          },
+          "places": [
+           {
+            "name": "Keystone",
+            "lon": -81.4515,
+            "lat": 37.4151,
+            "kind": "pin",
+            "label": "Keystone"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The machines took the",
+       "photo": "File:Mantrip entering mine. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540847.jpg",
+       "on_screen_text": "Gary, 1946"
+      },
+      {
+       "type": "map",
+       "at": "and the water kept",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.465,
+           "lat": 37.396,
+           "span": 0.402
+          },
+          "routes": [
+           {
+            "from": [
+             -81.3444,
+             37.3478
+            ],
+            "via": [
+             [
+              -81.349,
+              37.3516
+             ],
+             [
+              -81.3546,
+              37.3524
+             ],
+             [
+              -81.3582,
+              37.3596
+             ],
+             [
+              -81.3652,
+              37.3624
+             ],
+             [
+              -81.3683,
+              37.3691
+             ],
+             [
+              -81.3785,
+              37.3707
+             ],
+             [
+              -81.3831,
+              37.3698
+             ],
+             [
+              -81.3832,
+              37.3717
+             ],
+             [
+              -81.3891,
+              37.3717
+             ],
+             [
+              -81.3918,
+              37.3743
+             ],
+             [
+              -81.3931,
+              37.3804
+             ],
+             [
+              -81.3974,
+              37.3847
+             ],
+             [
+              -81.4065,
+              37.3868
+             ],
+             [
+              -81.4118,
+              37.3862
+             ],
+             [
+              -81.414,
+              37.3847
+             ],
+             [
+              -81.4188,
+              37.3868
+             ],
+             [
+              -81.4213,
+              37.3905
+             ],
+             [
+              -81.4223,
+              37.3974
+             ],
+             [
+              -81.4188,
+              37.4026
+             ],
+             [
+              -81.4207,
+              37.4049
+             ],
+             [
+              -81.4253,
+              37.4068
+             ],
+             [
+              -81.4252,
+              37.4134
+             ],
+             [
+              -81.4278,
+              37.4147
+             ],
+             [
+              -81.4356,
+              37.415
+             ],
+             [
+              -81.4414,
+              37.4221
+             ],
+             [
+              -81.4454,
+              37.4177
+             ],
+             [
+              -81.445,
+              37.4144
+             ],
+             [
+              -81.4508,
+              37.4163
+             ],
+             [
+              -81.4539,
+              37.4121
+             ],
+             [
+              -81.4619,
+              37.4091
+             ],
+             [
+              -81.4655,
+              37.4045
+             ],
+             [
+              -81.4696,
+              37.4098
+             ],
+             [
+              -81.4734,
+              37.4122
+             ],
+             [
+              -81.4849,
+              37.4145
+             ],
+             [
+              -81.4855,
+              37.4165
+             ],
+             [
+              -81.4825,
+              37.4193
+             ],
+             [
+              -81.483,
+              37.4208
+             ],
+             [
+              -81.4871,
+              37.4198
+             ],
+             [
+              -81.4907,
+              37.4168
+             ],
+             [
+              -81.4968,
+              37.4179
+             ],
+             [
+              -81.5022,
+              37.4233
+             ],
+             [
+              -81.5073,
+              37.425
+             ],
+             [
+              -81.5076,
+              37.4267
+             ],
+             [
+              -81.5054,
+              37.4297
+             ],
+             [
+              -81.5066,
+              37.4302
+             ],
+             [
+              -81.5106,
+              37.4274
+             ],
+             [
+              -81.5109,
+              37.4204
+             ],
+             [
+              -81.5171,
+              37.4207
+             ],
+             [
+              -81.5211,
+              37.414
+             ],
+             [
+              -81.5251,
+              37.4119
+             ],
+             [
+              -81.5243,
+              37.4141
+             ],
+             [
+              -81.5268,
+              37.4146
+             ],
+             [
+              -81.5301,
+              37.4092
+             ],
+             [
+              -81.5322,
+              37.4084
+             ],
+             [
+              -81.5395,
+              37.4094
+             ],
+             [
+              -81.5407,
+              37.4139
+             ],
+             [
+              -81.5451,
+              37.414
+             ],
+             [
+              -81.544,
+              37.4154
+             ],
+             [
+              -81.54,
+              37.416
+             ],
+             [
+              -81.54,
+              37.4182
+             ],
+             [
+              -81.5471,
+              37.4244
+             ],
+             [
+              -81.5498,
+              37.425
+             ],
+             [
+              -81.5526,
+              37.431
+             ],
+             [
+              -81.5591,
+              37.4289
+             ],
+             [
+              -81.5637,
+              37.4329
+             ],
+             [
+              -81.5721,
+              37.4318
+             ],
+             [
+              -81.5752,
+              37.4346
+             ],
+             [
+              -81.5807,
+              37.4359
+             ],
+             [
+              -81.5831,
+              37.432
+             ]
+            ],
+            "to": [
+             -81.5865,
+             37.4307
+            ],
+            "mode": "line",
+            "label": "Elkhorn Creek",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Then the young left",
+       "photo": "File:Row of homes along the dirt Pearly Road in the distressed Appalachian Mountains town of Elkhorn in southern West Virginia LCCN2015634399.tif",
+       "on_screen_text": "Elkhorn, 2015"
+      }
+     ]
     },
     {
      "text": "On a Saturday afternoon in August 1946, a government photographer named Russell Lee stood on a street in Welch and took this picture. Nobody in it could have known that they were living near the very top of the story.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5847,
+           "lat": 37.4333,
+           "span": 0.2
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "stood on a street",
+       "photo": "File:Saturday afternoon street scene. Welch, McDowell County, West Virginia. - NARA - 541004.jpg",
+       "from_map": [
+        -81.5847,
+        37.4333
+       ],
+       "on_screen_text": "Welch, Saturday, August 24, 1946. Photo: Russell Lee"
+      }
+     ],
+     "year": 1946
     },
     {
      "text": "The street is still there. So are the creek, the railroad, and the two steep ridges on either side. The mountains never moved. Only the people did.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.5847,
+           "lat": 37.4345,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       },
+       "on_screen_text": "Welch today"
+      },
+      {
+       "type": "map",
+       "at": "and the two steep",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -81.58,
+           "lat": 37.435,
+           "span": 0.13
+          },
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
+         },
+         {
+          "at": 19,
+          "view": {
+           "lon": -81.58,
+           "lat": 37.435,
+           "span": 0.081
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "So here is our question: if good jobs came back to these valleys tomorrow, would people come back with them, or has this land already made its choice?",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Keystone, 52 north from gas station.jpg",
+       "on_screen_text": "Keystone, West Virginia"
+      }
+     ],
+     "ask": {
+      "at": "if good jobs came",
+      "text": "Would people come back?"
+     }
     },
     {
      "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And every Sunday, we draw one more place where almost nobody lives.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -86.279,
+           "lat": 45.041,
+           "span": 30.217
+          },
+          "highlight": [
+           "Michigan@red"
+          ]
+         },
+         {
+          "at": "And every Sunday, we",
+          "clear": true,
+          "view": {
+           "lon": -92.0,
+           "lat": 42.0,
+           "span": 55.0
+          },
+          "highlight": [
+           "Michigan@red",
+           "West Virginia@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   }

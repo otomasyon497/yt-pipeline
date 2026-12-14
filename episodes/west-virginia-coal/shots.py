@@ -46,6 +46,7 @@ WVM = "WV Office of Miners' Health, Safety and Training"
 NARA = ", McDowell County, West Virginia. - NARA - "
 PH_WELCH46 = f"Saturday afternoon street scene. Welch{NARA}541004.jpg"
 PH_LUNCH = f"Welch is the shopping and entertainment center for the nearby mining camps. Welch{NARA}541006.jpg"
+PH_BUS = f"People in the bus station. Welch{NARA}541003.jpg"
 PH_WELCH15 = "Downtown Welch WV 1915.jpg"
 PH_COURT = "McDowellCtyCourthouse WelchWV.jpg"
 PH_MINE15 = "A coal mine in the distressed Appalachian Mountains city of Welch, West Virginia LCCN2015634407.tif"
@@ -97,7 +98,6 @@ PH_MARTINSBURG = "Martinsburg Train Station Martinsburg WV 2022-08-06 12-08-39.j
 PH_BRIDGE = "New River Gorge Bridge April 2024 02.jpg"
 PH_BRIDGE2 = "View of New River Gorge Bridge.jpg"
 PH_GRANDVIEW = "New River Gorge National Park - 53010440727.jpg"
-PH_CLIFF = "New River Gorge National Park - 53011412125.jpg"
 PH_RAFTS = ("In addition to spectacular scenery, the overlook at Diamond Point is a great place to view whitewater rafters "
             "nearly 900 feet (23517764-412f-4a93-8605-524a17c25df3).JPG")
 PH_THURMOND = "Thurmond, West Virginia 2026 07.jpg"
@@ -178,11 +178,11 @@ SLICE_RAIN = {"from": [-81.44883, 37.40229], "to": [-81.46237, 37.42091], "title
               "label_from": "South", "label_to": "North", "marks": KEY_MARK, "seconds": 1.6, "flood_m": 9}
 # Clear Landsat days over the mine (Planetary Computer STAC, 2026-12-14: 1 % and 3 % cloud)
 HOBET_WIPE = {"before": "1984-09-17", "after": "2015-09-07", "source": "landsat", "label_before": "1984", "label_after": "2015"}
-# P21 "Follow the two lines on this chart": needs a second series in schema.Chart + ChartScene (each line on its own scale).
-# Jobs: state capsule history (1940), e-WV (about, 1950), MSHA (2000-2020). Million tons: Minerals Yearbook (1970: 144, 1989: 152),
-# state capsule history (1997), MSHA (2000-2020).
-JOBS = [["1940", 130457], ["1950", 125000], ["2000", 16458], ["2010", 22600], ["2020", 12034]]
-TONS = [["1970", 144], ["1989", 152], ["1997", 181.9], ["2000", 164.7], ["2010", 140.2], ["2020", 69.9]]
+# P21 "Follow the two lines on this chart" (schema.Chart.second: each line on its own scale). Sources: research.md, "The two
+# lines of P21". Jobs: 1940 state capsule history, 1950 e-WV (about), 1980/1989 Minerals Yearbook 1989 (about), 2000 MSHA.
+# Million tons: 1947 WV Geological Survey, 1970/1980/1989 Minerals Yearbook, 1997 state capsule history.
+JOBS = [["1940", 130457], ["1950", 125000], ["1980", 44000], ["1989", 24000], ["2000", 16458]]
+TONS = [["1947", 173.7], ["1970", 144], ["1980", 122], ["1989", 152], ["1997", 181.9]]
 
 # ================================================================== Hook
 P("P0", m(0,
@@ -210,7 +210,7 @@ P("P1",
 
 # ================================================================== 1. No Flat Ground
 P("P2",
-  m(0, v(CFV, highlight=[COAL5])),
+  m(0, v(CFV, highlight=[COAL5]), step("Most of West Virginia", clear=True, view=near(-80.9, 38.5, 6.2), highlight=[WV_RED])),
   {"type": "terrain3d", "at": "It is an old,", "terrain3d": {
       "center": [-81.6, 37.55], "size_km": 50, "exaggerate": 2.5, "heading_deg": 200, "orbit_deg": -25, "tilt_deg": 40,
       "title": "The southern coalfields", "marks": [{"text": "Welch", "where": [-81.5847, 37.4333]},
@@ -225,9 +225,9 @@ P("P4",
   m(0, v(ELKV, places=[KEYSTONE]), step("and if you trace", routes=[creek("elkhorn", "Elkhorn Creek")], places=[KIMBALL, WELCH])),
   photo("with the hillside rising", PH_KEYRAIL, "Keystone, 2015"))
 P("P5",
-  photo(0, PH_WELCH15, "Welch, 1915", now={"lon": -81.5847, "lat": 37.4333, "span": 0.1, "at": "it started to stack",
+  photo(0, PH_WELCH15, "Welch, 1915", now={"lon": -81.5847, "lat": 37.4333, "span": 0.1, "at": "into its valley",
                                            "label": "WELCH", "then": "1915"}),
-  stat("The town built a", "4 LEVELS", "Welch's parking garage, said to be the first one a US city owned and ran",
+  stat("four levels high, said", "4 LEVELS", "Welch's parking garage, said to be the first one a US city owned and ran",
        "National Register of Historic Places nomination"),
   m("Its little airport went", v(near(-81.556, 37.427, 0.16), places=[WELCH, AIRPORT]),
     step("and it has been", callouts=[call(-81.529, 37.404, "CLOSED 2013", "ON TOP OF A RIDGE")])))
@@ -235,7 +235,8 @@ P("P6",
   m(0, v(WVOH, highlight=[WV_RED]), step("and across the river", highlight=["Ohio@neutral"], callouts=[
       call(-82.9, 40.5, "80%", "GENTLE LAND", color="teal"), call(-80.6, 38.4, "19%", "GENTLE LAND", color="red")])),
   document("McDowell County's own plan", "constrained by steep topography, limited amounts of flat land",
-           "limited amounts of flat land", PLAN))
+           "limited amounts of flat land", PLAN),
+  m("and one more thing", v(near(-81.6, 37.45, 1.9), highlight=[MCD])))
 P("P7",
   m(0, v(near(-81.5, 37.43, 0.14), places=[KIMBALL])),
   photo("So picture the choice", PH_LOGANHILL, "Houses on a hillside, Logan, West Virginia, 1974"),
@@ -245,9 +246,10 @@ P("P8", photo(0, PH_BRADSHAW, "Coal cars and houses, Bradshaw, McDowell County, 
 # ================================================================== 2. Coal Fills the Hollows
 P("P9",
   m(0, v(CFV, highlight=[COAL5]), v(TIPV, at="Look at the southern", places=[POCA]),
-    step("he sold some of", callouts=[call(-81.28, 37.42, "1¢", "A BUSHEL OF COAL", color="gold")])))
+    step("In the 1870s, a", view=near(-81.34, 37.31, 0.35)), step("he sold some of", callouts=[call(-81.34, 37.39, "1¢", "A BUSHEL OF COAL", color="gold")])))
 P("P10",
   film(0, 486, "Inside a Pocahontas mine, 1926"),
+  film("it made excellent coke", 148, "The coal tipple, 1926"),
   photo("the United States Navy", PH_FLEET, "The US Atlantic Fleet, 1907"),
   m("But in those years", v(near(-81.5, 37.4, 1.1), places=[POCA], callouts=[call(-81.75, 37.55, "NO RAILROAD", "IN THE 1870S")])))
 P("P11",
@@ -260,7 +262,7 @@ P("P11",
   year=1883)
 P("P12",
   photo(0, PH_COHOUSES, "Company houses at Welch, 1946", from_map=[-81.5847, 37.4333]),
-  film("and the store, and", 240, "A company store, 1926"),
+  film("the store, and many", 240, "A company store, 1926"),
   chart("By 1922, almost eighty", "Miners living in company houses, 1922", "%", [["West Virginia", 80], ["Illinois", 10]], EWV,
         reveal=["In Illinois, it was"]))
 P("P13",
@@ -279,9 +281,9 @@ P("P14",
   photo("On Saturday nights, miners", PH_LUNCH, "Welch, August 1946"))
 P("P15",
   photo(0, PH_BOYS, "Drivers and mules, Gary mine, West Virginia, 1908"),
-  m("an explosion at Monongah,", v(WVV, places=[MONONGAH]),
+  m("farther north, killed three", v(WVV, places=[MONONGAH]),
     step("three hundred and sixty-one", callouts=[call(-80.2, 38.75, "361", "MINERS KILLED", color="red")])),
-  stat("and in 1925, the", "686 DEATHS", "in West Virginia's mines in 1925, the worst year of all", WVM), year=1907)
+  stat("and in 1925, the", "686 DEATHS", "in West Virginia's mines in 1925, the worst year of all", WVM))
 P("P16",
   m(0, v(near(-82.05, 37.62, 0.9), highlight=[MIN], places=[MATEWAN])),
   photo("private detectives came to", PH_MATEWAN, "Matewan, between the river and the ridges", from_map=[-82.1664, 37.6231]),
@@ -292,7 +294,7 @@ P("P17",
   m("Thousands of armed miners", v(BLAIRV, places=[BLAIR, LOGAN], arrows=[
       arrow((-81.577, 38.246), (-81.83, 37.89), label="The miners' march, 1921")])),
   photo("The National Park Service", PH_SURRENDER, "A union miner hands over his bullets, 1921"),
-  photo("and it ended only", PH_TROOPS, "Federal troops at Blair, 1921"), year=1921)
+  photo("and it ended only", PH_TROOPS, "Federal troops at Blair, 1921"))
 P("P18",
   photo(0, PH_MINER, "Coal miner, Wyoming County, 1946"),
   photo("and by 1950 the", PH_MOHEGAN, "Company houses, Mohegan, McDowell County, 1946"))
@@ -310,9 +312,10 @@ P("P20",
   photo("Black miners were the", PH_GARYHOUSES, "Housing for Black miners, Gary, 1946"))
 P("P21", {"type": "chart", "at": 0, "chart": {
     "type": "line", "title": "Fewer miners, more coal", "unit": "coal miners", "data": JOBS, "highlight": 0,
-    "second": {"unit": "million tons", "data": TONS, "highlight": 2, "at": "Yet in 1997, those"}, "source": f"{WVM}; {EWV}; US Bureau of Mines; MSHA"}})
+    "reveal": ["Yet in 1997, those"], "second": {"unit": "million tons of coal", "data": TONS, "highlight": 4},
+    "source": "WV Office of Miners' Health, Safety and Training; US Bureau of Mines; MSHA; e-WV"}})
 P("P22",
-  m(0, v(near(-81.6, 37.42, 0.75), highlight=[MCD], places=[WELCH])),
+  m(0, v(near(-81.6, 37.42, 0.75), places=[WELCH])),
   stat("They had fifteen children,", "MAY 29, 1961", "Welch: the first food stamps of the new federal program", EWV),
   photo("President Kennedy had ordered", PH_JFK, "President John F. Kennedy"), year=1961)
 P("P23",
@@ -340,7 +343,9 @@ P("P27",
   photo("but most of the", PH_KIMBALL, "Kimball, McDowell County, 2015"))
 P("P28", photo(0, PH_WASHHOUSE, "Miners ready for work, Gary, 1946"),
   ask=("Would you have fought", "Save every job, or better pay for fewer?"))
-P("P29", photo(0, PH_ELKROW, "Elkhorn, McDowell County, 2015"))
+P("P29",
+  photo(0, PH_BUS, "The bus station, Welch, 1946"),
+  photo("and for that, we", PH_ELKROW, "Elkhorn, McDowell County, 2015"))
 
 # ================================================================== 4. Who Owns the Hills
 P("P30",
@@ -370,22 +375,24 @@ P("P34",
   photo(0, PH_GRANDVIEW, "Forest above the New River, 2023"),
   stat("The largest one, from", "500,366 ACRES", "owned by one timber investment fund, in 31 of 55 counties", WVC))
 P("P35",
-  document(0, "constrained by steep topography, limited amounts of flat land, concentrated private landownership by large land "
-              "holding and railroad companies", "concentrated private landownership", PLAN),
-  m("When the county surveyed", v(MCDV, highlight=[MCD], places=[WELCH])),
+  m(0, v(OWNV, highlight=[MCD])),
+  document("Right after the steep", "constrained by steep topography, limited amounts of flat land, concentrated private "
+           "landownership by large land holding and railroad companies", "concentrated private landownership", PLAN),
+  m("When the county surveyed", v(near(-81.7, 37.33, 1.65), highlight=[MCD], places=[WELCH])),
   photo("and sell some of", PH_OLDMINE, "An old mining complex, Keystone, 2015"))
 P("P36",
-  satm(0, v(near(-81.62, 37.36, 0.1), date=SU), v(near(-81.62, 37.36, 0.16), at="should it have to", date=SU)),
+  satm(0, v(near(-81.62, 37.36, 0.12), date=SU), v(near(-81.605, 37.35, 0.22), at="has held a mountain", date=SU),
+       v(near(-81.585, 37.425, 0.16), at="should it have to", date=SU), v(near(-81.65, 37.39, 0.28), at="or is it their", date=SU)),
   ask=("If a company has", "Make them sell, or their land, their call?"))
 P("P37",
-  m(0, v(near(-81.5, 37.4, 0.5), highlight=[MCD], places=[WELCH, KEYSTONE]),
-    step("and that is exactly", routes=[creek("elkhorn", "Elkhorn Creek")])))
+  m(0, v(near(-81.5, 37.4, 0.5), places=[WELCH, KEYSTONE]),
+    step("What is left is", view=near(-81.5, 37.42, 0.3)), step("and that is exactly", routes=[creek("elkhorn", "Elkhorn Creek")])))
 
 # ================================================================== 5. When the Water Comes
 P("P38",
-  m(0, v(MCDV, highlight=[MCD])),
+  m(0, v(near(-81.55, 37.47, 1.5), highlight=[MCD])),
   {"type": "profile", "at": "and this time, let", "profile": SLICE_RAIN},
-  m("When planners rated the", v(near(-81.6, 37.4, 0.95), highlight=[MCD], places=[WELCH, KEYSTONE, GARY, KIMBALL]),
+  m("When planners rated the", v(near(-81.6, 37.4, 0.95), places=[WELCH, KEYSTONE, GARY, KIMBALL]),
     step("they marked every one", callouts=[call(-81.72, 37.28, "HIGH", "FLOOD RISK, EVERY TOWN BUT ONE", color="blue")])))
 P("P39",
   m(0, v(BUFV, places=[SAUNDERS, MANWV], highlight=[LOG]),
@@ -394,13 +401,14 @@ P("P39",
   stat("One hundred and twenty-five", "125 DEAD", "4,000 of the 5,000 people along the creek lost their homes", EWV), year=1972)
 P("P40",
   photo(0, PH_SLAGFIRE, "Mine waste above company houses, Hutchinson, West Virginia, 1974"),
+  m("Investigators blamed the way", v(near(-81.69, 37.796, 0.14), places=[SAUNDERS])),
   satm("Some families rebuilt on", v(near(-81.71, 37.787, 0.1), date=SU), text="Upper Buffalo Creek today"))
 P("P41",
   m(0, v(near(-80.5, 37.95, 2.7), places=[WSS]),
-    step("twice the old record,", callouts=[call(-80.3, 37.5, "8.29 IN", "OF RAIN IN ONE DAY", color="blue")])),
-  photo("and twenty-three people died", PH_FLOODHOME, "Greenbrier County, June 26, 2016"), year=2016)
+    step("more than eight inches", callouts=[call(-80.3, 37.5, "8.29 IN", "OF RAIN IN ONE DAY", color="blue")])),
+  photo("twice the old record,", PH_FLOODHOME, "Greenbrier County, June 26, 2016"))
 P("P42",
-  m(0, v(near(-81.62, 37.45, 0.6), highlight=[MCD], places=[WELCH]), step("the Tug Fork rose", routes=[creek("tug", "Tug Fork")])),
+  m(0, v(near(-81.62, 37.45, 0.6), places=[WELCH]), step("the Tug Fork rose", routes=[creek("tug", "Tug Fork")])),
   photo("level with the highest", PH_WELCH25, "The National Guard clears Welch, February 18, 2025", from_map=[-81.5847, 37.4333]),
   year=2025)
 P("P43",
@@ -463,9 +471,9 @@ P("P53",
   photo("and in December 2020", PH_BRIDGE, "The New River Gorge Bridge, April 2024"))
 P("P54",
   photo(0, PH_RAFTS, "Rafts on the New River, 2008"),
-  photo("and climbers come for", PH_CLIFF, "Sandstone cliffs, New River Gorge, 2023"),
-  photo("stand the ruins of", PH_THURMOND, "Thurmond, an old coal town in the gorge, 2026"),
-  stat("In 2025 the park", "1.96 MILLION", "visits to the park in 2025. The state has 1.77 million people", "National Park Service; " + CEN))
+  photo("and between them stand", PH_THURMOND, "Thurmond, an old coal town in the gorge, 2026"),
+  stat("In 2025 the park", "1.96 MILLION", "visits to the New River Gorge in 2025, a record", "National Park Service"),
+  m("That is more visits", v(WVV, highlight=[WV_RED], callouts=[call(-80.6, 38.7, "1.77M", "PEOPLE IN THE WHOLE STATE")])))
 P("P55",
   m(0, v(near(-81.8, 37.6, 2.5), highlight=[COAL5])),
   stat("In 2024, riders bought", "93,830", "Hatfield-McCoy Trails permits in 2024", "Hatfield-McCoy Trails Authority"),
@@ -479,7 +487,9 @@ P("P56",
   photo("The machines took the", PH_MANTRIP, "Gary, 1946"),
   m("and the water kept", v(near(-81.52, 37.42, 0.3), routes=[creek("elkhorn", "Elkhorn Creek")], places=[WELCH])),
   photo("Then the young left", PH_ELKROW, "Elkhorn, 2015"))
-P("P57", photo(0, PH_WELCH46, "Welch, Saturday, August 24, 1946. Photo: Russell Lee"), year=1946)
+P("P57",
+  m(0, v(near(-81.5847, 37.4333, 0.2), places=[WELCH])),
+  photo("stood on a street", PH_WELCH46, "Welch, Saturday, August 24, 1946. Photo: Russell Lee", from_map=[-81.5847, 37.4333]), year=1946)
 P("P58",
   satm(0, v(near(-81.5847, 37.4345, 0.08), date=SU), text="Welch today"),
   m("and the two steep", v(near(-81.58, 37.435, 0.13), places=[WELCH])))

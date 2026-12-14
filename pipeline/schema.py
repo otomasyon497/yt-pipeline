@@ -21,6 +21,13 @@ def norm(word: str) -> str:
     return re.sub(r"[^\w]", "", word.lower())
 
 
+class ChartSecond(BaseModel):
+    """A second line on a line chart of years, on its own scale and in its own colour (fewer miners, more coal)."""
+    unit: str = Field(max_length=40)  # what the line shows, written in its colour above the chart
+    data: list[tuple[str, float]] = Field(min_length=2, max_length=10)  # (year, value)
+    highlight: Optional[int] = None
+
+
 class Chart(BaseModel):
     type: Literal["bar", "line"] = "bar"
     title: Optional[str] = None
@@ -31,10 +38,19 @@ class Chart(BaseModel):
     highlight: Optional[int] = None  # bar / point index drawn in the accent colour (bars: default the first)
     # Build the chart with the narration: one anchor (word index / phrase in the paragraph) for each of the LAST
     # len(reveal) items, which appear when it is spoken; the items before them are there from the start.
+    # With `second`: one anchor, where the second line starts to draw.
     reveal: list[Union[int, str]] = Field(default_factory=list)
+    second: Optional[ChartSecond] = None
 
     @model_validator(mode="after")
     def _reveal(self):
+        if self.second is not None:
+            years = [k for k, _ in [*self.data, *self.second.data]]
+            if self.type != "line" or not all(k.isdigit() and len(k) == 4 for k in years):
+                raise ValueError("chart.second: only for a line chart whose labels are years")
+            if len(self.reveal) > 1 or self.ref:
+                raise ValueError("chart.second: at most one reveal anchor (the second line's start), and no ref")
+            return self
         if len(self.reveal) >= len(self.data):
             raise ValueError("chart.reveal: at most len(data) - 1 anchors (the first item is there from the start)")
         return self

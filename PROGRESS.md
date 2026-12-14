@@ -1496,3 +1496,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   (7) covers (2 template C + 1 relief map); (8) commit + push (voice files too: the runner needs them) -> full render.
   Code already done: MapSpec.satellite, Profile.flood_m, timeline keeps satellite/terrain blocks apart (tsc clean, not committed).
   The user listens to the voice meanwhile; a fixed paragraph does not move the pictures (anchors are words).
+- 2026-12-14 ~08:20 TR: WV stage 2 BUILDS (147 shots: 62 maps, 51 photos, 4 films, 19 stats, 4 charts, 2 documents, 3 profiles,
+  2 terrain3d). Done: helpers.py, geo/creeks.json (make_creeks.py), county_fayette, two-line chart (schema Chart.second,
+  ChartScene TwoLines), build_script.py. Next: episode_check (slow on first run: run in the background, > 10 min), fix FIX
+  lines, look at a storyboard/stills of the new scenes (flood profile, two-line chart), covers, push, full render.

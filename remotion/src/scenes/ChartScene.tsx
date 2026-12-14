@@ -8,6 +8,7 @@ const W = 1920;
 const H = 1080;
 const REF = '#e5484d'; // reference lines (thresholds) read as a warning
 const OTHER = '#5b6787'; // bars that are not highlighted
+const BLUE = '#4da3ff'; // a second line: the maps' blue
 
 const Title: React.FC<{text: string | null | undefined; p: number}> = ({text, p}) =>
 	text ? (
@@ -162,6 +163,74 @@ const Line: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	);
 };
 
+// Two measures over the same years, each on its own scale from zero (no axis numbers: every point carries its value).
+// The name and the years of each line stand in the line's own colour; a value sits on the side away from the other line.
+const TwoLines: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
+	const second = chart.second!;
+	const start2 = chart.reveal?.[0] ?? 60;
+	const all = [...chart.data, ...second.data].map(([y]) => Number(y));
+	const y0 = Math.min(...all);
+	const y1 = Math.max(...all);
+	const lineOf = (unit: string, data: [string, number][], hi: number, color: string, from: number, height: number) => {
+		const max = Math.max(...data.map((d) => d[1]));
+		const pts = data.map(([y, v]) => [260 + ((Number(y) - y0) / Math.max(y1 - y0, 1)) * 1400, 770 - (v / max) * height] as const);
+		return {unit, data, hi, color, from, pts};
+	};
+	const series = [
+		lineOf(chart.unit, chart.data, chart.highlight ?? 0, colors.accent, 20, 400),
+		lineOf(second.unit, second.data, second.highlight ?? second.data.length - 1, BLUE, start2, 300),
+	];
+	// Height of a line at x, or null outside its years.
+	const heightAt = (pts: (readonly [number, number])[], x: number) => {
+		const i = pts.findIndex((p, k) => k > 0 && pts[k - 1][0] <= x && x <= p[0]);
+		return i < 0 ? null : pts[i - 1][1] + ((x - pts[i - 1][0]) / Math.max(pts[i][0] - pts[i - 1][0], 1e-9)) * (pts[i][1] - pts[i - 1][1]);
+	};
+	return (
+		<>
+			<line x1={200} y1={790} x2={1720} y2={790} stroke={colors.line} strokeWidth={3} />
+			{series.map((s, si) => {
+				const seg = s.pts.slice(1).map((p, i) => Math.hypot(p[0] - s.pts[i][0], p[1] - s.pts[i][1]));
+				const len = seg.reduce((a, b) => a + b, 0);
+				// The first line draws slowly while its years are spoken, up to the second line's entrance.
+				const took = si === 0 ? Math.min(240, Math.max(70, start2 - 50)) : 90;
+				const drawn = len * easeOut((frame - s.from) / took);
+				const dec = s.data.some(([, v]) => !Number.isInteger(v)) ? 1 : 0;
+				const intro = clamp01((frame - s.from + 6) / 12);
+				return (
+					<g key={s.unit}>
+						<g opacity={intro}>
+							<rect x={150 + si * 620} y={238} width={64} height={9} fill={s.color} />
+							<text x={232 + si * 620} y={256} fontFamily={body} fontWeight={700} fontSize={40} fill={s.color}>
+								{s.unit}
+							</text>
+						</g>
+						<polyline points={s.pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={s.color} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" strokeDasharray={len} strokeDashoffset={len - drawn} opacity={frame >= s.from ? 1 : 0} />
+						{s.data.map(([y, v], i) => {
+							const along = seg.slice(0, i).reduce((a, b) => a + b, 0);
+							const shown = clamp01((drawn - along + 40) / 40) * clamp01((frame - s.from + 2) / 8);
+							const big = i === s.hi;
+							const [px, py] = s.pts[i];
+							const other = heightAt(series[1 - si].pts, px);
+							const below = other !== null && other < py && py + 56 < 770;
+							return (
+								<g key={y} opacity={shown}>
+									<circle cx={px} cy={py} r={big ? 17 : 11} fill={s.color} />
+									<text x={px} y={below ? py + (big ? 76 : 56) : py - 32} fontFamily={display} fontSize={big ? 72 : 46} fill={colors.text} textAnchor="middle">
+										{num(v, dec)}
+									</text>
+									<text x={px} y={838 + si * 42} fontFamily={body} fontWeight={600} fontSize={32} fill={s.color} textAnchor="middle">
+										{y}
+									</text>
+								</g>
+							);
+						})}
+					</g>
+				);
+			})}
+		</>
+	);
+};
+
 export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
 	const frame = useCurrentFrame();
 	return (
@@ -171,7 +240,7 @@ export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
 				<Title text={chart.title} p={easeOut((frame - 4) / 18)} />
 				<rect x={150} y={190} width={220 * easeOut((frame - 8) / 24)} height={6} fill={colors.accent} />
-				{chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
+				{chart.second ? <TwoLines chart={chart} frame={frame} /> : chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
 			</svg>
 		</AbsoluteFill>
 	);

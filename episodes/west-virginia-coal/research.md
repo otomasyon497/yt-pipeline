@@ -64,6 +64,10 @@ Survey tables or MSHA; to fetch.
 - MSHA MinesProdYearly (coal, WV; data/wv_coal_msha_yearly.tsv, 2000-2026): 2000 16,458 employees / 164.7 M tons;
   2010 22,600 / 140.2 M; 2015 16,750 / 99.5 M; 2020 12,034 / 69.9 M; 2025 13,736 / 80.9 M.
 - EIA API (data/wv_coal_eia_2001_2025.tsv): 2025 80.8 M short tons, 13,342 average employees, 151 mines.
+- The two lines of P21 (chart, 2026-12-14): jobs 1940 130,457 (capsule history), 1950 about 125,000 (e-WV), 1980 nearly 44,000 and
+  1989 about 24,000 (US Bureau of Mines, Minerals Yearbook 1989, West Virginia chapter, read through a search result only, page not
+  opened), 2000 16,458 (MSHA). Tons: 1947 173,653,816 (WV Geological Survey, wvgs.wvnet.edu/WWW/GEOLOGY/geoldvco.htm, page
+  read), 1970 144 M, 1980 about 122 M, 1989 nearly 152 M (Minerals Yearbook, search results), 1997 181,914,000 (capsule history).
 - Deaths (capsule history): worst year 1925, 686 killed; Monongah 1907, 361; Farmington No. 9 1968, 78; Buffalo
   Creek 1972, 118 (other sources 125: check); Sago 2006, 12; Upper Big Branch 2010, 29. Paint Creek 1912-13,
   Matewan 1920 (Blair Mountain 1921 from another source).

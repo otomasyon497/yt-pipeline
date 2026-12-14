@@ -56,6 +56,8 @@ export type ChartSpec = {
 	highlight?: number | null;
 	// Shot frames at which the last reveal.length items appear (spoken in the narration); the rest are there at once.
 	reveal?: number[];
+	// A second line over the same years, on its own scale; reveal[0] is the frame it starts to draw.
+	second?: {unit: string; data: [string, number][]; highlight?: number | null} | null;
 };
 
 // Number inside an on-screen label that counts up ("About $9.6 billion"), decided by pipeline/timeline.py.

@@ -52,7 +52,7 @@ assert len(wv) == 55, len(wv)
 OUT.mkdir(parents=True, exist_ok=True)
 write("county_mcdowell.geojson", "McDowell County", wv["McDowell"])
 write("county_wyoming.geojson", "Wyoming County", wv["Wyoming"])
-for n in ("Logan", "Mingo", "Berkeley"):
+for n in ("Logan", "Mingo", "Berkeley", "Fayette"):
     write(f"county_{n.lower()}.geojson", f"{n} County", wv[n])
 
 

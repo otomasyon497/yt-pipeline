@@ -1530,3 +1530,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   release, tag and run artifacts deleted. Covers A/B/C + package_sheet made. WAITING for the user's review (picture + voice) and their
   OK; then rival_grid, upload ~30 Dec scheduled 2027-01-03T23:00Z, Studio steps. Then the parked choice of the next 5 topics.
   Title idea for the user: "The Only State With Fewer People Than in 1950" scores 98 with cover C (current title 80).
+- 2026-12-14 ~21:00 TR: USER OK on the WV video ("beğendim videoyu 4k yapıp yükleyip api ile yapman gerekenleri ... chrome ile
+  yapabilirsin"). Title stays the user's gate-1 choice (the offered title was not answered). Audit approved, 4K made (3,399 MB),
+  true peak -0.1 dBTP = ~20 samples in 4 moments, no clipping, sound left as approved. Covers look fine in rival_grid. UPLOAD
+  RUNNING (private, publishAt 2027-01-03T23:00Z). Quiz for 3 Jan 20:00 TR scheduled (episodes/west-virginia-coal/community.md).
+  NEXT: Studio: A/B covers B + C, end screen (import New Mexico ZWFjF4tT0jM, box 1 = Upper Peninsula fHSIFTVqUKg, start time as
+  yt_upload prints), video card post 4 Jan 02:30 TR; then playlists.json video_ids + upper-peninsula id, commit.

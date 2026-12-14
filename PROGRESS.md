@@ -1513,3 +1513,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Fixed: detail is measured at the shown width (portraits), photo_restore tries 900/720/560 px. 3rd storyboard run started.
 - 2026-12-14 ~11:00 TR: 3rd/4th storyboard runs stopped on 2 photos still soft after the rebuild; replaced (P17 courthouse -> map of
   Welch, P20 -> LOC nclc.01050, Gary 1908). All photos pass locally. New storyboard run started; then the full render.
+- 2026-12-14 ~11:10 TR: STORYBOARD OK (run 49237720380, build/wv_sb/). To fix before the full render: (a) film_start 486 and 240 land on
+  intertitles (P10, P12); (b) P9 last step and P24 Hobet step "By 2015" have no view, so the camera jumps wide (give a view / drop
+  the callout step in the compare shot); (c) P7 caption runs into the question card (shorten).
+- 2026-12-14 ~11:30 TR: storyboard findings FIXED (film starts 493/157/252, hold_views() keeps the camera on mark-only steps, Hobet wipe
+  without a second step, chart unit, shorter captions); episode_check clean (a held camera now counts once). STILLS run started for the
+  flood profile, the Hobet wipe and the fixed moments; if fine -> FULL render (thumbnails=false), then download, delete the release.

@@ -223,8 +223,8 @@
           "callouts": [
            {
             "where": [
-             -71.0,
-             37.2
+             -73.5,
+             36.4
             ],
             "value": "1 OF 50",
             "label": "BELOW ITS 1950 POPULATION",
@@ -251,14 +251,19 @@
            },
            {
             "where": [
-             -71.0,
-             37.2
+             -73.5,
+             36.4
             ],
             "value": "80.8M",
             "label": "TONS OF COAL (2025)",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -96.5,
+           "lat": 38.8,
+           "span": 60.0
+          }
          },
          {
           "at": "and lately",
@@ -269,14 +274,19 @@
           "callouts": [
            {
             "where": [
-             -71.0,
-             37.2
+             -73.5,
+             36.4
             ],
             "value": "+22,451",
             "label": "NET MOVE-INS, 2020-25",
             "color": "teal"
            }
-          ]
+          ],
+          "view": {
+           "lon": -96.5,
+           "lat": 38.8,
+           "span": 60.0
+          }
          }
         ],
         "cut": true
@@ -1011,7 +1021,12 @@
             "value": "CLOSED 2013",
             "label": "ON TOP OF A RIDGE"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.556,
+           "lat": 37.427,
+           "span": 0.16
+          }
          }
         ],
         "cut": true
@@ -1142,7 +1157,7 @@
        "type": "photo",
        "at": "So picture the choice",
        "photo": "File:HOUSES PERCHED ON A HILLSIDE AT LOGAN, WEST VIRGINIA. MANY HOMES ARE BUILT THIS WAY BECAUSE LEVEL LAND IS AT A... - NARA - 556438.jpg",
-       "on_screen_text": "Houses on a hillside, Logan, West Virginia, 1974",
+       "on_screen_text": "Logan, West Virginia, 1974",
        "photo_restore": true
       }
      ],
@@ -1192,6 +1207,7 @@
            "lat": 37.33,
            "span": 0.9
           },
+          "clear": true,
           "places": [
            {
             "name": "Pocahontas",
@@ -1217,13 +1233,18 @@
            {
             "where": [
              -81.34,
-             37.39
+             37.35
             ],
             "value": "1¢",
             "label": "A BUSHEL OF COAL",
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.34,
+           "lat": 37.31,
+           "span": 0.35
+          }
          }
         ],
         "cut": true
@@ -1238,15 +1259,15 @@
        "type": "film",
        "at": 0,
        "film": "File:Pocahontas Fuel Company in 1926.webm",
-       "film_start": 486,
+       "film_start": 493,
        "on_screen_text": "Inside a Pocahontas mine, 1926"
       },
       {
        "type": "film",
        "at": "it made excellent coke",
        "film": "File:Pocahontas Fuel Company in 1926.webm",
-       "film_start": 148,
-       "on_screen_text": "The coal tipple, 1926"
+       "film_start": 157,
+       "on_screen_text": "Loaded coal cars at the tipple, 1926"
       },
       {
        "type": "photo",
@@ -1371,7 +1392,12 @@
             "kind": "port",
             "label": "Norfolk"
            }
-          ]
+          ],
+          "view": {
+           "lon": -78.575,
+           "lat": 37.47,
+           "span": 9.18
+          }
          }
         ],
         "cut": true
@@ -1716,7 +1742,12 @@
             "kind": "pin",
             "label": "Kimball"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.48,
+           "lat": 37.4,
+           "span": 0.62
+          }
          },
          {
           "at": "appear wherever the tracks",
@@ -1735,7 +1766,12 @@
             "kind": "pin",
             "label": "Gary"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.48,
+           "lat": 37.4,
+           "span": 0.62
+          }
          }
         ],
         "cut": true
@@ -1761,7 +1797,7 @@
        "type": "film",
        "at": "the store, and many",
        "film": "File:Pocahontas Fuel Company in 1926.webm",
-       "film_start": 240,
+       "film_start": 252,
        "on_screen_text": "A company store, 1926"
       },
       {
@@ -1949,7 +1985,12 @@
             "label": "PEOPLE IN 1930",
             "count_from": 18747
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.654,
+           "lat": 37.372,
+           "span": 1.411
+          }
          },
          {
           "at": "and in 1950 it",
@@ -1968,7 +2009,12 @@
             "count_from": 90479,
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.654,
+           "lat": 37.372,
+           "span": 1.411
+          }
          }
         ],
         "cut": true
@@ -2025,7 +2071,12 @@
             "label": "MINERS KILLED",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.22,
+           "lat": 38.902,
+           "span": 8.208
+          }
          }
         ],
         "cut": true
@@ -2255,7 +2306,12 @@
             "label": "THE MECHANIZATION AGREEMENT",
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.1,
+           "lat": 38.96,
+           "span": 19.44
+          }
          }
         ],
         "cut": true
@@ -2283,7 +2339,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Machine used in Gary W. Va. mine that digs the coal and loads it on the car. With it 3 men can do the work of 50 in the old way. Yet they use boys to drive and trap. LOC nclc.01050.jpg",
-       "on_screen_text": "An early machine that dug and loaded coal, Gary, West Virginia, 1908",
+       "on_screen_text": "A machine that dug and loaded coal, Gary, 1908",
        "photo_crop": [
         0.02,
         0.03,
@@ -2480,14 +2536,19 @@
           "callouts": [
            {
             "where": [
-             -78.0,
-             37.6
+             -77.6,
+             38.25
             ],
             "value": "−261,315",
             "label": "PEOPLE, 1950-1970",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.917,
+           "lat": 39.096,
+           "span": 15.793
+          }
          }
         ],
         "cut": true
@@ -2587,24 +2648,12 @@
            "label_before": "1984",
            "label_after": "2015"
           }
-         },
-         {
-          "at": "By 2015, it has",
-          "callouts": [
-           {
-            "where": [
-             -81.95,
-             38.005
-            ],
-            "value": "15 SQ MI",
-            "label": "THE HOBET MINE, 2015"
-           }
-          ]
          }
         ],
         "cut": true,
         "satellite": true
-       }
+       },
+       "on_screen_text": "The Hobet mine from orbit"
       }
      ]
     },
@@ -2647,7 +2696,12 @@
             "label": "CLEARED FOR COAL SINCE THE 1970S",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.817,
+           "lat": 38.68,
+           "span": 16.222
+          }
          }
         ],
         "cut": true
@@ -2854,7 +2908,12 @@
             "label": "RIGHTS BOUGHT UP",
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.895,
+           "lat": 37.542,
+           "span": 3.364
+          }
          }
         ],
         "cut": true
@@ -3040,7 +3099,12 @@
             "value": "76%",
             "label": "TOP 10 OWNERS"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.803,
+           "lat": 37.541,
+           "span": 3.894
+          }
          },
          {
           "at": "In McDowell they held",
@@ -3056,7 +3120,12 @@
             "value": "63%",
             "label": "TOP 10 OWNERS"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.803,
+           "lat": 37.541,
+           "span": 3.894
+          }
          },
          {
           "at": "and in Logan, sixty-one.",
@@ -3072,7 +3141,12 @@
             "value": "61%",
             "label": "TOP 10 OWNERS"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.803,
+           "lat": 37.541,
+           "span": 3.894
+          }
          }
         ],
         "cut": true
@@ -3679,7 +3753,12 @@
             "label": "FLOOD RISK, EVERY TOWN BUT ONE",
             "color": "blue"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.6,
+           "lat": 37.4,
+           "span": 0.95
+          }
          }
         ],
         "cut": true
@@ -3916,7 +3995,12 @@
             "color": "blue",
             "seconds": 4.0
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.902,
+           "lat": 37.83,
+           "span": 1.572
+          }
          }
         ],
         "cut": true
@@ -3948,7 +4032,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:COAL SLAG HEAP BURNS ABOVE COMPANY HOUSES NEAR HUTCHINSON WEST VIRGINIA, NEAR LOGAN, IN THE SOUTHERN PART OF THE... - NARA - 556416.jpg",
-       "on_screen_text": "Mine waste above company houses, Hutchinson, West Virginia, 1974",
+       "on_screen_text": "Mine waste above company houses, Hutchinson, 1974",
        "photo_restore": true
       },
       {
@@ -4037,13 +4121,18 @@
            {
             "where": [
              -80.3,
-             37.5
+             37.6
             ],
             "value": "8.29 IN",
             "label": "OF RAIN IN ONE DAY",
             "color": "blue"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.365,
+           "lat": 38.004,
+           "span": 2.916
+          }
          }
         ],
         "cut": true
@@ -4762,7 +4851,12 @@
             "kind": "city",
             "label": "Detroit"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.73,
+           "lat": 39.9,
+           "span": 19.367
+          }
          }
         ],
         "cut": true
@@ -4779,7 +4873,7 @@
        "chart": {
         "type": "bar",
         "title": "West Virginia, people (census)",
-        "unit": "people",
+        "unit": "",
         "data": [
          [
           "1970",
@@ -4869,14 +4963,19 @@
           "callouts": [
            {
             "where": [
-             -81.69,
-             37.345
+             -81.62,
+             37.355
             ],
             "value": "OCTOBER SKY",
             "label": "THE TRUE STORY STARTED HERE",
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.6,
+           "lat": 37.39,
+           "span": 0.26
+          }
          },
          {
           "at": 27,
@@ -4923,7 +5022,12 @@
             "label": "MOVED IN, NET, 2020-25",
             "color": "teal"
            }
-          ]
+          ],
+          "view": {
+           "lon": -79.757,
+           "lat": 38.347,
+           "span": 17.715
+          }
          },
          {
           "at": "because about a hundred",
@@ -4941,7 +5045,12 @@
             "label": "DEATHS, 2020-25",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -79.757,
+           "lat": 38.347,
+           "span": 17.715
+          }
          },
          {
           "at": "and only eighty-five thousand",
@@ -4955,7 +5064,12 @@
             "label": "BIRTHS, 2020-25",
             "color": "teal"
            }
-          ]
+          ],
+          "view": {
+           "lon": -79.757,
+           "lat": 38.347,
+           "span": 17.715
+          }
          }
         ],
         "cut": true
@@ -5112,7 +5226,12 @@
             "label": "BERKELEY COUNTY SINCE 1950",
             "color": "blue"
            }
-          ]
+          ],
+          "view": {
+           "lon": -80.216,
+           "lat": 38.912,
+           "span": 14.266
+          }
          }
         ],
         "cut": true
@@ -5192,7 +5311,12 @@
             "label": "MINGO",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -81.663,
+           "lat": 37.588,
+           "span": 3.516
+          }
          }
         ],
         "cut": true
@@ -5263,7 +5387,12 @@
             "label": "BIRTHS MINUS DEATHS, 2020-25",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -79.186,
+           "lat": 38.918,
+           "span": 17.143
+          }
          }
         ],
         "cut": true

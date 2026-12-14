@@ -96,7 +96,8 @@ def repeats(lay: dict) -> list[str]:
     shots = [s for s in lay["shots"] if s["src"] is not None]
     for s in shots:
         name = s["src"].photo or "map view"
-        for key in _picture_keys(s["src"]):
+        keys = _picture_keys(s["src"])
+        for key in [k for i, k in enumerate(keys) if i == 0 or k != keys[i - 1]]:  # a held camera is one picture
             t = s["start"]
             count[key] = count.get(key, 0) + 1
             if key in last_seen and last_seen[key][1] != s["id"] and t - last_seen[key][0] < REPEAT_GAP:

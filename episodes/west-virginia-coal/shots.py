@@ -208,11 +208,11 @@ P("P0", m(0,
        callouts=[call(*MCD_CALL, "16,878", "PEOPLE IN 2025", count_from=98887, color="red")]),
   step("so why build", clear=True, view=near(-81.4545, 37.4125, 0.05), places=[KEYSTONE], measures=FLOOR), cut=False))
 P("P1",
-  m(0, {"view": USV, "highlight": [WV_RED], "callouts": [call(-71.0, 37.2, "1 OF 50", "BELOW ITS 1950 POPULATION", color="red")]},
+  m(0, {"view": USV, "highlight": [WV_RED], "callouts": [call(-73.5, 36.4, "1 OF 50", "BELOW ITS 1950 POPULATION", color="red")]},
     step("yet only Wyoming", clear=True, highlight=[WV_RED, "Wyoming@blue"],
          callouts=[call(-107.5, 39.4, "211.7M", "TONS OF COAL (2025)", color="blue"),
-                   call(-71.0, 37.2, "80.8M", "TONS OF COAL (2025)", color="red")]),
-    step("and lately", clear=True, highlight=[WV_RED], callouts=[call(-71.0, 37.2, "+22,451", "NET MOVE-INS, 2020-25", color="teal")])),
+                   call(-73.5, 36.4, "80.8M", "TONS OF COAL (2025)", color="red")]),
+    step("and lately", clear=True, highlight=[WV_RED], callouts=[call(-73.5, 36.4, "+22,451", "NET MOVE-INS, 2020-25", color="teal")])),
   {"type": "profile", "at": "we will slice", "profile": SLICE},
   m("open the property list", v(OWNV, highlight=[MCD, WYO], callouts=[
       call(-81.52, 37.66, "76%", "PRIVATE LAND, TOP 10 OWNERS"), call(*MCD_CALL, "63%", "PRIVATE LAND, TOP 10 OWNERS")])),
@@ -250,17 +250,17 @@ P("P6",
   m("and one more thing", v(near(-81.6, 37.45, 1.9), highlight=[MCD])))
 P("P7",
   m(0, v(near(-81.5, 37.43, 0.14), places=[KIMBALL])),
-  photo("So picture the choice", PH_LOGANHILL, "Houses on a hillside, Logan, West Virginia, 1974"),
+  photo("So picture the choice", PH_LOGANHILL, "Logan, West Virginia, 1974"),
   ask=("Would you build down", "Down by the creek, or up the slope?"))
 P("P8", photo(0, PH_BRADSHAW, "Coal cars and houses, Bradshaw, McDowell County, 1946"))
 
 # ================================================================== 2. Coal Fills the Hollows
 P("P9",
-  m(0, v(CFV, highlight=[COAL5]), v(TIPV, at="Look at the southern", places=[POCA]),
-    step("In the 1870s, a", view=near(-81.34, 37.31, 0.35)), step("he sold some of", callouts=[call(-81.34, 37.39, "1¢", "A BUSHEL OF COAL", color="gold")])))
+  m(0, v(CFV, highlight=[COAL5]), v(TIPV, at="Look at the southern", clear=True, places=[POCA]),
+    step("In the 1870s, a", view=near(-81.34, 37.31, 0.35)), step("he sold some of", callouts=[call(-81.34, 37.35, "1¢", "A BUSHEL OF COAL", color="gold")])))
 P("P10",
-  film(0, 486, "Inside a Pocahontas mine, 1926"),
-  film("it made excellent coke", 148, "The coal tipple, 1926"),
+  film(0, 493, "Inside a Pocahontas mine, 1926"),
+  film("it made excellent coke", 157, "Loaded coal cars at the tipple, 1926"),
   photo("the United States Navy", PH_FLEET, "The US Atlantic Fleet, 1907"),
   m("But in those years", v(near(-81.5, 37.4, 1.1), places=[POCA], callouts=[call(-81.75, 37.55, "NO RAILROAD", "IN THE 1870S")])))
 P("P11",
@@ -273,7 +273,7 @@ P("P11",
   year=1883)
 P("P12",
   photo(0, PH_COHOUSES, "Company houses at Welch, 1946", from_map=[-81.5847, 37.4333]),
-  film("the store, and many", 240, "A company store, 1926"),
+  film("the store, and many", 252, "A company store, 1926"),
   chart("By 1922, almost eighty", "Miners living in company houses, 1922", "%", [["West Virginia", 80], ["Illinois", 10]], EWV,
         reveal=["In Illinois, it was"]))
 P("P13",
@@ -318,7 +318,7 @@ P("P19",
   photo("Their president, John L.", PH_LEWIS, "John L. Lewis speaks to the miners' union, 1938"),
   photo("and the miners who", PH_MANTRIP, "Miners ride into the mountain, Gary, 1946"), year=1950)
 P("P20",
-  photo(0, PH_MACHINE, "An early machine that dug and loaded coal, Gary, West Virginia, 1908", crop=(0.02, 0.03, 0.98, 0.97)),
+  photo(0, PH_MACHINE, "A machine that dug and loaded coal, Gary, 1908", crop=(0.02, 0.03, 0.98, 0.97)),
   film("work that had once", 462, "Loading coal by hand, 1926"),
   stat("more than half of", "MORE THAN HALF", "of West Virginia's miners lost their jobs during the 1950s", EWV),
   photo("Black miners were the", PH_GARYHOUSES, "Housing for Black miners, Gary, 1946"))
@@ -332,14 +332,14 @@ P("P22",
   photo("President Kennedy had ordered", PH_JFK, "President John F. Kennedy", crop=(0, 0.38, 1, 0.88)), year=1961)
 P("P23",
   m(0, v(NORTHV, highlight=[WV_RED], arrows=[arrow((-81.2, 38.9), (-82.3, 41.0), label="Out of the state")]),
-    step("West Virginia lost about", callouts=[call(-78.0, 37.6, "−261,315", "PEOPLE, 1950-1970", color="red")])),
+    step("West Virginia lost about", callouts=[call(-77.6, 38.25, "−261,315", "PEOPLE, 1950-1970", color="red")])),
   m("and McDowell County lost", v(near(-81.6, 37.45, 1.6), highlight=[MCD],
                                   callouts=[call(-81.65, 37.4, "50,666", "PEOPLE IN 1970", count_from=98887, color="red")])))
 P("P24",
   photo(0, PH_BLAST, "A mountaintop mine blast, Eunice, West Virginia, 2004"),
   m("and pushed the rock", v(near(-81.7, 38.0, 2.6), places=[HOBET])),
   satm("In 1984 it is", {"view": near(-81.95, 38.08, 0.3), "compare": HOBET_WIPE},
-       step("By 2015, it has", callouts=[call(-81.95, 38.005, "15 SQ MI", "THE HOBET MINE, 2015")])))
+       text="The Hobet mine from orbit"))
 P("P25",
   m(0, v(APPV, highlight=[WV_RED], places=[APPAL_L]), step("about twenty-three hundred square", callouts=[
       call(-78.0, 36.2, "2,300 SQ MI", "CLEARED FOR COAL SINCE THE 1970S", color="red")])),
@@ -412,12 +412,12 @@ P("P39",
   photo("and in three hours", PH_BUFFALO, "Buffalo Creek, two years after the flood, 1974"),
   stat("One hundred and twenty-five", "125 DEAD", "4,000 of the 5,000 people along the creek lost their homes", EWV), year=1972)
 P("P40",
-  photo(0, PH_SLAGFIRE, "Mine waste above company houses, Hutchinson, West Virginia, 1974"),
+  photo(0, PH_SLAGFIRE, "Mine waste above company houses, Hutchinson, 1974"),
   m("Investigators blamed the way", v(near(-81.69, 37.796, 0.14), places=[SAUNDERS])),
   satm("Some families rebuilt on", v(near(-81.71, 37.787, 0.1), date=SU), text="Upper Buffalo Creek today"))
 P("P41",
   m(0, v(near(-80.5, 37.95, 2.7), places=[WSS]),
-    step("more than eight inches", callouts=[call(-80.3, 37.5, "8.29 IN", "OF RAIN IN ONE DAY", color="blue")])),
+    step("more than eight inches", callouts=[call(-80.3, 37.6, "8.29 IN", "OF RAIN IN ONE DAY", color="blue")])),
   photo("twice the old record,", PH_FLOODHOME, "Greenbrier County, June 26, 2016"))
 P("P42",
   m(0, v(near(-81.62, 37.45, 0.6), places=[WELCH]), step("the Tug Fork rose", routes=[creek("tug", "Tug Fork")])),
@@ -436,13 +436,13 @@ P("P44",
                                                  arrow((-81.8, 37.7), (-82.95, 42.2), "accent", bend=0.1)]),
     step("to places like Akron,", places=[AKRON, CLEVELAND, DETROIT])))
 P("P45",
-  chart(0, "West Virginia, people (census)", "people", [["1970", 1744237], ["1980", 1949644], ["1990", 1793477]], CEN,
+  chart(0, "West Virginia, people (census)", "", [["1970", 1744237], ["1980", 1949644], ["1990", 1793477]], CEN,
         reveal=["and for a while", "and in ten years"], highlight=2),
   photo("In 1986, U.S. Steel", PH_GARYCARS, "Coal cars at Gary, 1946", now={
       "lon": -81.5364, "lat": 37.3614, "span": 0.1, "at": "tore down some of", "label": "GARY", "then": "1946"}))
 P("P46",
   m(0, v(near(-81.6, 37.39, 0.42), places=[COALWOOD, WELCH, GARY]),
-    step("it is where Homer", callouts=[call(-81.69, 37.345, "OCTOBER SKY", "THE TRUE STORY STARTED HERE", color="gold")])), year=1986)
+    step("it is where Homer", callouts=[call(-81.62, 37.355, "OCTOBER SKY", "THE TRUE STORY STARTED HERE", color="gold")])), year=1986)
 P("P47",
   m(0, v(WVV, highlight=[WV_RED]),
     step("about twenty-two thousand more", callouts=[call(-80.6, 38.7, "+22,451", "MOVED IN, NET, 2020-25", color="teal")]),

@@ -131,7 +131,26 @@ def prefit_views():
     print(f"prefit: {j} repeated wide frames reframed")
 
 
+def hold_views():
+    """A step that only adds marks keeps the camera where it is. Without its own view the pipeline fitted the camera to the
+    new marks alone, and the map jumped out wide and back (storyboard 2026-12-14). P0 keeps the approved test clip's camera."""
+    n = 0
+    for para in flat[1:]:
+        for sh in para["shots"]:
+            cur = None
+            for st in (sh.get("map") or {}).get("steps", []):
+                if st.get("compare"):
+                    cur = None
+                elif st.get("view"):
+                    cur = st["view"]
+                elif cur is not None:
+                    st["view"] = dict(cur)
+                    n += 1
+    print(f"hold: {n} steps keep the camera of the step before")
+
+
 prefit_views()
+hold_views()
 
 script = {
     "title": TITLE,

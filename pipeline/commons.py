@@ -182,15 +182,19 @@ def check_quality(img: Image.Image, ref: str) -> dict:
 
 
 def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool = True, upscale: bool = False,
-            crop: tuple[float, float, float, float] | None = None) -> str:
+            crop: tuple[float, float, float, float] | None = None, restore: bool = False) -> str:
     """Write the photo (fit inside the frame, with headroom for a slow push-in) and a blurred, darkened
     full-frame background from the same picture. Returns "cover" for near-16:9 pictures, else "contain".
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
-    crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off."""
+    crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
+    restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked."""
     img = Image.open(src).convert("RGB")
-    if upscale and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
+    if restore:
+        import photo_enhance
+        img = Image.open(photo_enhance.upscale(src, photo_enhance.RESTORE_LONG)).convert("RGB")
+    elif upscale and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
         import photo_enhance
         img = Image.open(photo_enhance.upscale(src)).convert("RGB")
     if crop:

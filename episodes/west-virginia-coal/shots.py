@@ -88,7 +88,7 @@ PH_LEWIS = "John L. Lewis at United Mine Workers Convention LCCN2016878172.tif"
 PH_CONTMINER = ("MAN OPERATING A CONTINUOUS MINER IN VIRGINIA-POCAHONTAS COAL COMPANY MINE ^3 NEAR RICHLANDS, VIRGINIA. NOTE "
                 "THE WATER... - NARA - 556397.jpg")
 PH_FLEET = "Us-atlantic-fleet-1907.jpg"
-PH_JFK = "John F. Kennedy, White House color photo portrait.jpg"  # not checked yet: exact name and licence
+PH_JFK = "Portrait Photograph of President John F. Kennedy.jpg"
 PH_BLAST = "Euniceblast4.JPG"
 PH_FLOODHOME = "Operation Summer Rain Storm 2016 160626-Z-JR559-111.jpg"
 PH_WELCH25 = "West Virginia National Guard after February 2025 flood in Welch, West Virginia.jpg"
@@ -153,6 +153,18 @@ def satm(at, *steps, **kw):
     s = m(at, *steps, **kw)
     s["map"]["satellite"] = True
     return s
+
+
+# Soft scans with no sharper copy on Commons (episode_check 2026-12-14): rebuilt on the runner.
+SOFT = {PH_WELCH15, PH_LOGANHILL, PH_LOGANRAIL, PH_SLAGFIRE, PH_BUFFALO, PH_CONTMINER, PH_MATEWAN, PH_HATFIELD, PH_COURT}
+_photo = photo
+
+
+def photo(at, name, text=None, crop=None, **kw):  # noqa: F811
+    d = _photo(at, name, text, crop, **kw)
+    if name in SOFT:
+        d["photo_restore"] = True
+    return d
 
 
 def document(at, text, highlight, source):
@@ -317,7 +329,7 @@ P("P21", {"type": "chart", "at": 0, "chart": {
 P("P22",
   m(0, v(near(-81.6, 37.42, 0.75), places=[WELCH])),
   stat("They had fifteen children,", "MAY 29, 1961", "Welch: the first food stamps of the new federal program", EWV),
-  photo("President Kennedy had ordered", PH_JFK, "President John F. Kennedy"), year=1961)
+  photo("President Kennedy had ordered", PH_JFK, "President John F. Kennedy", crop=(0, 0.38, 1, 0.88)), year=1961)
 P("P23",
   m(0, v(NORTHV, highlight=[WV_RED], arrows=[arrow((-81.2, 38.9), (-82.3, 41.0), label="Out of the state")]),
     step("West Virginia lost about", callouts=[call(-78.0, 37.6, "−261,315", "PEOPLE, 1950-1970", color="red")])),

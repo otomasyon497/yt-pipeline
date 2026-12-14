@@ -960,7 +960,8 @@
         "label": "WELCH",
         "then": "1915"
        },
-       "on_screen_text": "Welch, 1915"
+       "on_screen_text": "Welch, 1915",
+       "photo_restore": true
       },
       {
        "type": "stat",
@@ -1141,7 +1142,8 @@
        "type": "photo",
        "at": "So picture the choice",
        "photo": "File:HOUSES PERCHED ON A HILLSIDE AT LOGAN, WEST VIRGINIA. MANY HOMES ARE BUILT THIS WAY BECAUSE LEVEL LAND IS AT A... - NARA - 556438.jpg",
-       "on_screen_text": "Houses on a hillside, Logan, West Virginia, 1974"
+       "on_screen_text": "Houses on a hillside, Logan, West Virginia, 1974",
+       "photo_restore": true
       }
      ],
      "ask": {
@@ -2079,13 +2081,15 @@
         -82.1664,
         37.6231
        ],
-       "on_screen_text": "Matewan, between the river and the ridges"
+       "on_screen_text": "Matewan, between the river and the ridges",
+       "photo_restore": true
       },
       {
        "type": "photo",
        "at": "and the police chief,",
        "photo": "File:Sid Hatfield c1920.jpg",
-       "on_screen_text": "Sid Hatfield, about 1920"
+       "on_screen_text": "Sid Hatfield, about 1920",
+       "photo_restore": true
       },
       {
        "type": "stat",
@@ -2106,7 +2110,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:McDowellCtyCourthouse WelchWV.jpg",
-       "on_screen_text": "The McDowell County courthouse, Welch"
+       "on_screen_text": "The McDowell County courthouse, Welch",
+       "photo_restore": true
       },
       {
        "type": "map",
@@ -2250,7 +2255,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:MAN OPERATING A CONTINUOUS MINER IN VIRGINIA-POCAHONTAS COAL COMPANY MINE ^3 NEAR RICHLANDS, VIRGINIA. NOTE THE WATER... - NARA - 556397.jpg",
-       "on_screen_text": "A continuous miner at work, Richlands, Virginia, 1974"
+       "on_screen_text": "A continuous miner at work, Richlands, Virginia, 1974",
+       "photo_restore": true
       },
       {
        "type": "film",
@@ -2391,8 +2397,14 @@
       {
        "type": "photo",
        "at": "President Kennedy had ordered",
-       "photo": "File:John F. Kennedy, White House color photo portrait.jpg",
-       "on_screen_text": "President John F. Kennedy"
+       "photo": "File:Portrait Photograph of President John F. Kennedy.jpg",
+       "on_screen_text": "President John F. Kennedy",
+       "photo_crop": [
+        0,
+        0.38,
+        1,
+        0.88
+       ]
       }
      ],
      "year": 1961
@@ -2945,7 +2957,8 @@
        "type": "photo",
        "at": "The study found that",
        "photo": "File:VIEW OF MINERS' HOMES IN A COAL COMPANY TOWN NEAR LOGAN WEST VIRGINIA. NEXT TO THE RAILROAD TRACKS. THEY ARE ACROSS... - NARA - 556434.jpg",
-       "on_screen_text": "Miners' homes near Logan, 1974"
+       "on_screen_text": "Miners' homes near Logan, 1974",
+       "photo_restore": true
       }
      ]
     },
@@ -3880,7 +3893,8 @@
        "type": "photo",
        "at": "and in three hours",
        "photo": "File:SLAG HEAP ON BUFFALO CREEK NEAR MAN AND LOGAN, WEST VIRGINIA. AN EARTHEN DAM GAVE WAY ON THIS STREAM IN THE EARLY... - NARA - 556432.jpg",
-       "on_screen_text": "Buffalo Creek, two years after the flood, 1974"
+       "on_screen_text": "Buffalo Creek, two years after the flood, 1974",
+       "photo_restore": true
       },
       {
        "type": "stat",
@@ -3901,7 +3915,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:COAL SLAG HEAP BURNS ABOVE COMPANY HOUSES NEAR HUTCHINSON WEST VIRGINIA, NEAR LOGAN, IN THE SOUTHERN PART OF THE... - NARA - 556416.jpg",
-       "on_screen_text": "Mine waste above company houses, Hutchinson, West Virginia, 1974"
+       "on_screen_text": "Mine waste above company houses, Hutchinson, West Virginia, 1974",
+       "photo_restore": true
       },
       {
        "type": "map",

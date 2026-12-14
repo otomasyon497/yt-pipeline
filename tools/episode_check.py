@@ -260,6 +260,9 @@ def photos(script) -> list[str]:
                 try:
                     path, _ = (nasa_media.fetch if s.photo.lower().startswith("nasa:") else commons.fetch)(s.photo)
                     img = Image.open(path).convert("RGB")
+                    if s.photo_restore:
+                        print(f"  photo restore: {s.photo[:60]} {img.width}x{img.height} -> rebuilt on the runner")
+                        continue  # judged after the rebuild, in prepare
                     if script.photo_upscale and commons.UPSCALE_MIN_LONG <= max(img.size) < commons.MIN_LONG_SIDE:
                         # photo_enhance.upscale: 4x, then fitted into 2400 px; quality() measures edges at 1600 px
                         # WIDTH, so a portrait that stays narrower than that is always "soft" (Venice storyboard

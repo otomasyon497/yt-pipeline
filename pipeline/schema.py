@@ -380,6 +380,9 @@ class Shot(BaseModel):
     # photo: keep only this part, as fractions (left, top, right, bottom), e.g. to cut a camera's date stamp off.
     # The credit then says "cropped" (CC BY asks us to mark changes).
     photo_crop: Optional[tuple[float, float, float, float]] = None
+    # photo: a soft old scan that has no sharper copy (a large file whose detail is really that of a ~900 px picture):
+    # shrunk to that size and rebuilt 4x with Real-ESRGAN, as small archive photos are. Only for photos the story needs.
+    photo_restore: bool = False
     # film: a Commons video "File:....webm", "nasa:<nasa_id>" or "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from
     # `film_start` seconds in, as long as the shot lasts
     film: Optional[str] = None

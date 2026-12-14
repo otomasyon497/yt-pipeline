@@ -432,7 +432,7 @@ def prepare(slug: str) -> None:
                 try:
                     photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
                                                          strict=not script.legacy_length, upscale=script.photo_upscale,
-                                                         crop=src.photo_crop)
+                                                         crop=src.photo_crop, restore=src.photo_restore)
                 except ValueError as exc:  # collect every refused photo, so one run lists them all
                     photo_errors.append(f"{u['id']}: {exc}")
                     continue

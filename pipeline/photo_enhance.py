@@ -42,14 +42,21 @@ def _esrgan():
     return model
 
 
-def upscale(src: Path) -> Path:
-    """4x Real-ESRGAN copy of `src` (cached); tiles of 256 px with a 16-px overlap keep CPU memory small."""
-    out = CACHE_DIR / "upscaled" / f"{_key(src)}.jpg"
+RESTORE_LONG = 900  # px: about the real resolution of the soft large scans (DOCUMERICA, old postcards)
+
+
+def upscale(src: Path, shrink: int | None = None) -> Path:
+    """4x Real-ESRGAN copy of `src` (cached); tiles of 256 px with a 16-px overlap keep CPU memory small.
+    shrink: first reduce the long side to this many px (Shot.photo_restore: grain and blur go, edges are rebuilt)."""
+    out = CACHE_DIR / "upscaled" / f"{_key(src)}{f'_r{shrink}' if shrink else ''}.jpg"
     if out.exists():
         return out
     import torch
     model = _esrgan()
-    img = np.asarray(Image.open(src).convert("RGB"), dtype=np.float32) / 255.0
+    pic = Image.open(src).convert("RGB")
+    if shrink:
+        pic.thumbnail((shrink, shrink), Image.LANCZOS)
+    img = np.asarray(pic, dtype=np.float32) / 255.0
     h, w, _ = img.shape
     x = torch.from_numpy(img).permute(2, 0, 1).unsqueeze(0)
     s = 4

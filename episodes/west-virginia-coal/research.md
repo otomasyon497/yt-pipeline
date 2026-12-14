@@ -115,3 +115,33 @@ smooths the steepest hollow walls, so the real ground is, if anything, steeper.
   2021, signed 27 Dec 2020); visitors 1,709,623 (2023), record 1,811,937 (2024) (NPS news releases).
 - Still to verify: ARC "only state entirely inside the Appalachian Region"; Hillbilly Highway source; N&W into the
   Pocahontas field (1880s-90s); company scrip; migrants to McDowell; Matewan 1920 toll; Hobet mine Landsat years.
+
+## Verified 2026-12-14 (narration draft 2; every open mark of draft 1 closed)
+- Land: Appalachian Plateau = western two-thirds (WVGES geolphyp.htm); ARC: all of West Virginia, parts of 12 other states.
+- OUR MEASUREMENT (3DEP, dem.profile): Keystone slice creek 491 m, ridges +313 / +289 m, floor 150 m along the slice
+  (140 m straight across). Other towns: Welch +197..274 / +196, floor ~120-160 m; Kimball ~+210-250, floor ~110 m.
+- McDowell County Comprehensive Plan 2021 (landuse.law.wvu.edu PDF): land development "constrained by steep topography,
+  limited amounts of flat land, concentrated private landownership by large land holding and railroad companies"; flat
+  land lies near streams, in the floodplain; flood risk "high" in every municipality except Anawalt; Welch airport (1947,
+  the county's only one) closed since 2013; Mount View High School + county industrial park on reclaimed mine land;
+  "Little New York"; U.S. Steel left Gary in 1986, demolished buildings, sold houses; survey 2018 Q10 comment 29.
+- Welch parking garage 1941: "first municipally owned and operated" (NRHP nomination), "reputedly" (SAH Archipedia), 4 levels.
+- Coal: Jordan Nelson, blacksmith, coal bank, 1 cent a bushel, 1870s (state marker, HMdb); e-WV 1821 Pocahontas No. 3:
+  11 ft at Pocahontas, smokeless, Navy fuel, 1923 survey 33 % Black / 20 % foreign-born; e-WV 1629 N&W: first carload
+  at Norfolk 17 Mar 1883, Elkhorn Tunnel 1888; e-WV 1425: 1922 almost 80 % in company houses vs 10 % in Illinois.
+- Mine wars: e-WV 1524 Matewan 19 May 1920, 10 dead (7 detectives, 2 miners, Mayor Testerman); Hatfield killed on the
+  Welch courthouse steps 1921; NPS "Introduction to the West Virginia Mine Wars": "largest insurrection on U.S. soil
+  since the American Civil War", ended by President Harding's army; UMWA organized McDowell + Mingo in 1933 (Coal Heritage).
+- Machines: e-WV 1698 "Mechanization Agreement" 1950; e-WV 1021 continuous miner cuts + loads; e-WV videos/225: over half
+  of WV miners lost their jobs in the 1950s, Black miners first. First food stamps 29 May 1961, Muncy family (e-WV 1952).
+- Hobet: NASA World of Change 1984-2015, >10,000 acres (15.6 sq mi). AP (Dec 2010): 218 permits since Oct 2001, 84,793
+  acres, about 7 % for commercial / public service / residential use.
+- Water: e-WV 664 Buffalo Creek: 132 M gallons, 17 communities, 125 dead, 4,000 of 5,000 homeless, "act of God"; Feb 2025
+  Tug Fork at Welch tied the 2002 record 22.1 ft (NWS, unofficial), 3 dead.
+- People: e-WV 1725 "hillbilly highways" to the Midwest; Census Bureau June 2025: median age 43.0 (4th oldest), 65+ now
+  outnumber children; NCHS 2023 overdose rate 81.9 (highest), WV state data -40 % Jan-Oct 2024; NPR 2026-07-24 Ascend WV:
+  ~1,500 new residents incl. families, $12,000; Coalwood mine closed 1 Oct 1986 (Wikipedia).
+- Ending: New River Gorge record in 2025 (NPS 2026-03-13), 1,958,440 visits (Matador, maybe preliminary); "deepest and
+  longest river gorge in the Appalachian Mountains" (NPS); Hatfield-McCoy Trails 93,830 permits in 2024; photo NARA
+  541004, Russell Lee, Welch, 24 Aug 1946 (public domain).
+- Not used: federal prison "on a mountaintop mine" (no solid source); number of people who left in the 1950s (conflict).

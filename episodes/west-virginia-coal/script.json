@@ -1,0 +1,386 @@
+{
+ "title": "Why West Virginia Keeps Losing People (Not Just Coal)",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "West Virginia@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "fHSIFTVqUKg",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/west-virginia-coal/research.md and factcheck.md"
+ ],
+ "thumbnail": {
+  "text": "FEWER THAN 1950"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Only a fifth of West Virginia is anywhere near flat, and its average slope is four times steeper than Ohio's, just across the river. Now look where the coal country squeezed in anyway: these thin valley floors at the bottom of the map, where McDowell County once held nearly a hundred thousand people. Today about seventeen thousand remain, so why build a society in valleys this narrow, and why did it empty?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "West Virginia",
+           "Ohio"
+          ],
+          "highlight": [
+           "West Virginia@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. Today on Ink & Orbit, we will slice through one of these mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union signed after the war. The first reason is the one you can see from space: the shape of the land.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "No Flat Ground",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Look at the south of the state from above, and you will not find an open plain anywhere in it. Most of West Virginia is not a chain of tall peaks at all. It is an old, high plateau that thousands of creeks have cut into steep ridges and narrow valleys, which people here call hollows. And it is the only state that lies entirely inside Appalachia.",
+     "shots": []
+    },
+    {
+     "text": "To see what that means for a town, let's cut straight through the ridges at Keystone, in McDowell County. The ridge tops on both sides stand about a thousand feet above the creek, and by our measurement the valley floor between them is less than five hundred feet wide. Into that strip go the creek, the railroad, the highway, and every house, store and church the town will ever have.",
+     "shots": []
+    },
+    {
+     "text": "That is why the towns here grew long and thin. Instead of spreading outward in rings, they followed a single creek, and if you trace Elkhorn Creek down from Keystone to Welch, one old coal town after another sits along it, with the hillside rising right behind the back doors.",
+     "shots": []
+    },
+    {
+     "text": "Welch, the county seat, was packed so tightly into its valley that in 1941 it started to stack its cars. The town built a parking garage four levels high, said to be the first one in the country that was owned and run by a city. Its little airport went on top of a ridge, and it has been closed since 2013.",
+     "shots": []
+    },
+    {
+     "text": "Building anything bigger means fighting the ground. A factory or a new neighborhood needs a broad, level site, and across the river in Ohio, four fifths of the land is gentle enough for that. McDowell County's own plan lists what holds building back here: steep slopes, limited flat land, and one more thing that we will find later, on the property list.",
+     "shots": []
+    },
+    {
+     "text": "The flat land that does exist lies mostly along the streams, in the flood zone. So picture the choice these towns have always faced. Would you build down by the creek, where it is flat, or up on the slope, where it stays dry?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Down by the creek, or up the slope?"
+     }
+    },
+    {
+     "text": "So why would anyone pack a hundred thousand people into valleys like these? Because inside the ridges lay something the whole country wanted.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "Coal Fills the Hollows",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "The second reason is coal, and it starts with a blacksmith. Look at the southern tip of the map, where West Virginia meets Virginia. In the 1870s, a man named Jordan Nelson dug coal out of a bank behind his house to feed his forge, and he sold some of it for a penny a bushel.",
+     "shots": []
+    },
+    {
+     "text": "His backyard seam was the Pocahontas Number Three. Nearby it stood eleven feet thick, it made excellent coke for the steel mills, and it burned with so little smoke that the United States Navy chose it for its steamships. But in those years no railroad came anywhere near it.",
+     "shots": []
+    },
+    {
+     "text": "Then, in March 1883, the Norfolk and Western Railway reached the seam, and the first carload of Pocahontas coal rolled into the port of Norfolk. Five years later its crews finished a tunnel through Flat Top Mountain, and the line pushed down Elkhorn Creek and across McDowell County. Watch the map, because mines and towns appear wherever the tracks go.",
+     "shots": []
+    },
+    {
+     "text": "The companies built those towns themselves. They owned the houses and the store, and many paid in scrip, private money made for the company store. By 1922, almost eighty percent of West Virginia's miners lived in company houses. In Illinois, it was only ten percent.",
+     "shots": []
+    },
+    {
+     "text": "The workers came from everywhere. Black families came up from the South, others came from Italy, Hungary and Poland, and in 1907 the state printed its mining laws in the miners' own languages. When a federal commission surveyed this coalfield in 1923, a third of the miners were Black, and a fifth had been born abroad.",
+     "shots": []
+    },
+    {
+     "text": "Now watch McDowell County grow. In 1900 it had fewer than nineteen thousand people, by 1930 it had ninety thousand, and in 1950 it reached its peak, just over a thousand short of a hundred thousand. On Saturday nights, miners and their families packed the streets of Welch, and people called the town Little New York.",
+     "shots": []
+    },
+    {
+     "text": "It was dangerous work. In 1907, an explosion at Monongah, farther north, killed three hundred and sixty-one miners, and in 1925, the worst year of all, six hundred and eighty-six people died in the state's mines.",
+     "shots": []
+    },
+    {
+     "text": "When miners tried to organize, the companies sent armed guards. On May 19, 1920, private detectives came to the town of Matewan to put striking families out of company houses, and the police chief, Sid Hatfield, stood in their way. The shooting lasted a minute or two, and ten people died: seven detectives, two miners and the mayor.",
+     "shots": []
+    },
+    {
+     "text": "The next summer, Hatfield was shot dead on the courthouse steps in Welch. Thousands of armed miners marched south, and at Blair Mountain they met a sheriff with an army of his own. The National Park Service calls it the largest insurrection on American soil since the Civil War, and it ended only when the President sent in the Army.",
+     "shots": []
+    },
+    {
+     "text": "The miners lost that battle, but in 1933 the union finally won its place in the southern coalfields, and by 1950 the hollows were full. Then the same union signed a deal that would help to empty them.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Machines",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "The third reason is a signature. In 1950, the United Mine Workers signed a national contract with the coal companies that became known as the Mechanization Agreement. Their president, John L. Lewis, saw oil taking away coal's customers, and he made a choice: the union would not resist the machines, and the miners who stayed would earn more. There would be fewer miners, on better pay.",
+     "shots": []
+    },
+    {
+     "text": "The machine that mattered most was the continuous miner, which cut the coal and loaded it in one go, work that had once been done by hand, with shovels. During the 1950s, while the rest of the country was doing well, more than half of West Virginia's miners lost their jobs. Black miners were the first to go, because foremen refused to train them on the new machines.",
+     "shots": []
+    },
+    {
+     "text": "Follow the two lines on this chart. In 1940, about a hundred and thirty thousand people worked in the state's mines, and by 2000 there were only about sixteen thousand, one in eight. Yet in 1997, those mines dug a hundred and eighty-two million tons of coal, the most in the state's history.",
+     "shots": []
+    },
+    {
+     "text": "On May 29, 1961, an unemployed miner named Alderson Muncy and his wife Chloe came to Welch. They had fifteen children, and that day they became the first people in the country to receive food stamps under a new federal program. President Kennedy had ordered it after the poverty he saw while campaigning in West Virginia.",
+     "shots": []
+    },
+    {
+     "text": "The people followed the jobs out. Between 1950 and 1970, West Virginia lost about two hundred and sixty thousand residents, and McDowell County lost almost half of its people.",
+     "shots": []
+    },
+    {
+     "text": "Then the machines grew bigger, and the mining moved outside. Instead of tunneling into a ridge, companies blasted the top off it and pushed the rock into the valleys next door. This is the Hobet mine, seen from orbit. In 1984 it is a small pale patch among the forested hills. By 2015, it has spread from ridge to ridge over more than ten thousand acres, about fifteen square miles.",
+     "shots": []
+    },
+    {
+     "text": "Scientists who mapped the region's surface mines from satellite images counted about twenty-three hundred square miles of land cleared for coal since the 1970s. That is seven percent of Central Appalachia.",
+     "shots": []
+    },
+    {
+     "text": "Leveled mountains could have solved the first problem, the lack of flat ground, and in a few places they did. McDowell County put a high school and an industrial park on old mine sites. But when the Associated Press went through about nine years of West Virginia's surface mining permits, only seven percent of that land was meant for homes, businesses or public services.",
+     "shots": []
+    },
+    {
+     "text": "Today, the state still digs about eighty million tons a year, with around thirteen thousand workers. The coal is still leaving these hills, but most of the paychecks that came with it are gone.",
+     "shots": []
+    },
+    {
+     "text": "So put yourself in that room in 1950. Would you have fought the machines to save every job, or taken better pay for fewer miners?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Save every job, or better pay for fewer?"
+     }
+    },
+    {
+     "text": "Machines explain why the jobs went. They do not explain why so little came to replace them, and for that, we have to open the property list.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "Who Owns the Hills",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "The fourth reason is written in the county courthouses. When the railroads came, agents for out-of-state land, railroad and coal companies bought up the rights to the coal and the timber, and many families were left with only the surface of their own land.",
+     "shots": []
+    },
+    {
+     "text": "In 1974, a newspaper reporter named Tom Miller added up the records. Two dozen out-of-state companies, he found, owned a third of all the private land in West Virginia, and not one of the ten largest owners had its headquarters in the state.",
+     "shots": []
+    },
+    {
+     "text": "A few years later, a team of citizens and researchers did the same across Appalachia. In the counties they sampled, outsiders owned nearly three quarters of the surface and eighty percent of the minerals, and most of the mineral owners paid less than twenty-five cents an acre in yearly property tax. The study found that this left local governments short of money for the services people needed.",
+     "shots": []
+    },
+    {
+     "text": "In 2013, researchers ran the numbers again. Across the whole state, ownership had spread out, but look at the southern coalfields. In Wyoming County, the ten largest owners held seventy-six percent of all the private land. In McDowell they held sixty-three percent, and in Logan, sixty-one.",
+     "shots": []
+    },
+    {
+     "text": "Many of the biggest owners were no longer coal companies, but timber investment funds. The largest one, from North Carolina, owned about half a million acres, spread over thirty-one counties.",
+     "shots": []
+    },
+    {
+     "text": "This is the missing line in McDowell County's plan. Right after the steep slopes and the limited flat land, it names land held by a few large companies and railroads. When the county surveyed its residents in 2018, one of them wrote that if the land companies would cooperate, and sell some of the thousands of acres they do not use, there could be tourism here.",
+     "shots": []
+    },
+    {
+     "text": "What would you say to that? If a company has held a mountain for a hundred years, should it have to sell some of it to the town below, or is it their land and their decision?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Make them sell, or their land, their call?"
+     }
+    },
+    {
+     "text": "So the slopes are too steep to build on, and much of the rest belongs to someone far away. What is left is the valley floor, and that is exactly where the water goes.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "When the Water Comes",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "The fifth reason is water. Go back to our slice through the ridge, and this time, let it rain. The water runs fast down the steep slopes on both sides and gathers in the one place where the creek, the railroad, the highway and the houses all sit together. When planners rated the flood risk of McDowell County's towns, they marked every one of them as high, except one.",
+     "shots": []
+    },
+    {
+     "text": "On the morning of February 26, 1972, a dam made of coal waste gave way above Buffalo Creek, in Logan County. A hundred and thirty-two million gallons of black water ran down the hollow, and in three hours it tore through seventeen communities. One hundred and twenty-five people died, and four thousand of the five thousand people who lived along the creek lost their homes.",
+     "shots": []
+    },
+    {
+     "text": "The dams belonged to a division of the Pittston Company, which called the disaster an act of God. Investigators blamed the way the dams had been built. Some families rebuilt on the creek, others never came back, and some of those communities simply vanished.",
+     "shots": []
+    },
+    {
+     "text": "A flood here does not need a broken dam. In June 2016, storms dropped more than eight inches of rain on White Sulphur Springs in a single day, twice the old record, and twenty-three people died across the state.",
+     "shots": []
+    },
+    {
+     "text": "In February 2025, it was McDowell County's turn again. By the first readings, the Tug Fork rose to about twenty-two feet at Welch, level with the highest mark ever recorded there, and three people died.",
+     "shots": []
+    },
+    {
+     "text": "After every flood, the same question comes back with the mud. Rebuild on the same valley floor, or leave? For decades, floods and lost jobs pushed people out together. But the strangest part of this story is what is happening now, when more people are moving in than moving out.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Quiet Emptying",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "The sixth reason took seventy years to build, and it began on the roads north. In the 1950s and 1960s, families from the coalfields packed their cars and drove to the factory cities of the Midwest, to places like Akron, Cleveland and Detroit, on routes that people called the hillbilly highways.",
+     "shots": []
+    },
+    {
+     "text": "In the 1970s, an energy crisis made coal valuable again, and for a while the state grew. Then the boom broke, and in ten years West Virginia lost more than a hundred and fifty thousand people. In 1986, U.S. Steel closed its last mines in Gary, just south of Welch, tore down some of the buildings, and sold its houses to the people living in the town.",
+     "shots": []
+    },
+    {
+     "text": "That same year, the mine closed in nearby Coalwood. You may know that town without knowing its name, because it is where Homer Hickam grew up building rockets, the true story behind the film October Sky.",
+     "shots": []
+    },
+    {
+     "text": "Today, the reason is different. Over the last five years, about twenty-two thousand more people moved into West Virginia than moved out. The population still fell, because about a hundred and thirty-three thousand people died, and only eighty-five thousand were born.",
+     "shots": []
+    },
+    {
+     "text": "When the young leave a place for seventy years, this is what comes after. Half of the people here are older than forty-three, and only three states are older. West Virginia now has more people over sixty-five than under eighteen.",
+     "shots": []
+    },
+    {
+     "text": "In 2023, it also had the highest rate of drug overdose deaths of any state, though the toll fell sharply the year after. And fewer than fifty-four of every hundred adults work or look for work, the lowest share in the country.",
+     "shots": []
+    },
+    {
+     "text": "Now look at the map, colored by the change since 1950. In the far east, Berkeley County, within commuting reach of Washington, has more than four times as many people as it did then. In the south, McDowell has lost eighty-three percent of its people, Logan sixty-one, and Mingo fifty-five. Forty of the state's fifty-five counties are smaller today than they were in 1950.",
+     "shots": []
+    },
+    {
+     "text": "The state is trying to turn that around. Since 2021, it has offered remote workers twelve thousand dollars to move here, and by the summer of 2026 the program had brought in about fifteen hundred people, families included. In the last five years, deaths outnumbered births by almost forty-eight thousand.",
+     "shots": []
+    },
+    {
+     "text": "Would you do it? If your job could come with you, would you take the twelve thousand dollars and move to these mountains, or stay where you are?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Take the money and move, or stay put?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Gorge",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "There is one more place on this map worth a look. Follow the New River north, and the same steep ground that cramped the mining towns becomes the attraction. The river has cut the longest and deepest gorge in the Appalachian Mountains, and in December 2020 it became a national park.",
+     "shots": []
+    },
+    {
+     "text": "Rafters come for the rapids and climbers come for the sandstone cliffs, and between them stand the ruins of old coal towns. In 2025 the park set a new record, with more than one point nine million visits. That is more visits than the whole state has people.",
+     "shots": []
+    },
+    {
+     "text": "The southern coalfields have a version of this, too. In 2024, riders bought more than ninety-three thousand permits for the Hatfield-McCoy Trails, which run through McDowell County and its neighbors. Visitors love the very hills that made this such a hard place to build a town.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Same Two Ridges",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So why does West Virginia keep losing people? The ground left no room to grow, and coal filled the hollows anyway. The machines took the jobs, the owners lived somewhere else, and the water kept coming back to the valley floor. Then the young left for so many years that the people who stayed grew old. Coal is only one line on that list.",
+     "shots": []
+    },
+    {
+     "text": "On a Saturday afternoon in August 1946, a government photographer named Russell Lee stood on a street in Welch and took this picture. Nobody in it could have known that they were living near the very top of the story.",
+     "shots": []
+    },
+    {
+     "text": "The street is still there. So are the creek, the railroad, and the two steep ridges on either side. The mountains never moved. Only the people did.",
+     "shots": []
+    },
+    {
+     "text": "So here is our question: if good jobs came back to these valleys tomorrow, would people come back with them, or has this land already made its choice?",
+     "shots": []
+    },
+    {
+     "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And every Sunday, we draw one more place where almost nobody lives.",
+     "shots": []
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why West Virginia Keeps Losing People (Not Just Coal)",
+  "title_candidates": [
+   "Why West Virginia Keeps Losing People (Not Just Coal)",
+   "Why West Virginia Has Fewer People Than in 1950",
+   "The Only State With Fewer People Than in 1950"
+  ],
+  "description": "West Virginia is the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. So why does it keep losing people? We start with the land itself: only a fifth of the state is anywhere near flat. Then we follow the railroad into the Pocahontas coalfield, the company towns, Matewan and Blair Mountain, the 1950 deal that let the machines in, mountaintop mines seen from orbit, the few owners who hold most of McDowell County's private land, the Buffalo Creek flood of 1972 and the floods of 2016 and 2025, and the quiet reason today: more deaths than births. It ends at the New River Gorge, one of America's newest national parks.",
+  "tags": [
+   "West Virginia",
+   "McDowell County",
+   "Welch West Virginia",
+   "Appalachia",
+   "coal country",
+   "why West Virginia is losing people",
+   "Blair Mountain",
+   "Matewan",
+   "Buffalo Creek flood",
+   "mountaintop removal",
+   "New River Gorge",
+   "West Virginia history"
+  ],
+  "hashtags": [
+   "WestVirginia",
+   "Appalachia",
+   "Geography"
+  ],
+  "pinned_comment": "If good jobs came back to West Virginia's coal valleys tomorrow, would people come back with them, or has the land already made its choice?"
+ }
+}

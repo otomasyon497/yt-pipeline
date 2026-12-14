@@ -1438,3 +1438,20 @@ comment. Audio of the long render was never checked. No further work planned unl
   10 km x2, southern coalfields 50 km x2.5), swangle WebGL works on the runner. Downloaded to
   %USERPROFILE%\Videos\yt-pipeline\wv-3d-test\wv-3d-test.mp4; release + tag deleted. WAITING: the user's verdict on 3D;
   then WV full production (plan step 8 in .omc/plans/wv-3d-terrain-test.md).
+- 2026-12-14 ~05:30 TR: TEXAS POST-PUBLISH DONE (NRngddoDztk public since 13 Dec 23:00Z): comment posted via API and pinned
+  in Studio ("sabitlendi" shown); thumbnail A/B test running ("Test ediliyor...", A/B/C); community card published on time;
+  4K, 2 playlists. Channel trailer left on Namibia A9ClOEqdqVE (user's choice 12 Dec, replaces the old "Texas as trailer"
+  note; re-check after Texas's first week). STILL WAITING: the user's verdict on the 3D test clip. NEXT: WV narration
+  fill (1,830 -> ~2,950 words, 20 marks), does not depend on the 3D verdict.
+- 2026-12-14 ~05:45 TR: USER VERDICT ON 3D: "3d olsun ama sürekli değil, yer yer, çok kullanmana gerek yok" -> WV gets 2-3
+  short terrain3d shots (hook or ch1 valley, ch3 or ch7), the rest on the normal maps. NOW: WV narration fill.
+- 2026-12-14 ~07:00 TR: WV NARRATION DRAFT 2 DONE (episodes/west-virginia-coal/drafts/narration.md): ~3,000 words, 18.3 min at
+  the narrator's pace, avg sentence 17 words, 0 open marks; sources per paragraph, new facts in research.md "Verified
+  2026-12-14". Opening C kept, two small changes to show the user (Ohio clause cut: it said the opposite aloud; "Today on
+  Ink & Orbit" added). WAITING: the user's text OK on the Turkish summary. Then: factcheck.md pass, ElevenLabs full read,
+  script.json with the new devices, 2-3 terrain3d shots (ch1 Keystone, ch3 or ch7 gorge).
+- 2026-12-14 ~07:30 TR: USER OK'D THE WV TEXT AND THE ELEVENLABS READ ("tamam devam et", after the Turkish summary incl. the two
+  opening changes). Text = drafts/narration.md (2,997 words, 16,975 characters; credits left 104,187). ORDER NOW: (1) last
+  fact-check pass -> episodes/west-virginia-coal/factcheck.md; (2) build_script.py (copy UP's structure: strips [sources],
+  [ASK] -> ask cards) -> script.json text LOCKED; (3) pronunciations.json; (4) eleven_voice.py full --yes, seams, listen
+  file for the user; (5) pictures with the new devices, 3D only 2-3 short shots.

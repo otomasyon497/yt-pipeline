@@ -1509,3 +1509,5 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~10:10 TR: storyboard run 49210993508 was CANCELLED by the 150-min limit: USGS 3DEP was very slow / erroring and dem.py
   waited up to 4 x 300 s per tile. Fixed: 90 s waits and AWS terrain tiles (terrarium) as the second source (median difference 1.4 m),
   job limit 240 min, unbuffered log. The finished half is in the assets cache. Storyboard started again (see the run list).
+- 2026-12-14 ~10:45 TR: 2nd storyboard run: prepare finished in 31 min, 3 photos refused (Matewan aerial, courthouse, continuous miner).
+  Fixed: detail is measured at the shown width (portraits), photo_restore tries 900/720/560 px. 3rd storyboard run started.

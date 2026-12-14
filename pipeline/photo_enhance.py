@@ -42,7 +42,7 @@ def _esrgan():
     return model
 
 
-RESTORE_LONG = 900  # px: about the real resolution of the soft large scans (DOCUMERICA, old postcards)
+RESTORE_LONG = (900, 720, 560)  # px: about the real resolution of the soft large scans (DOCUMERICA, old postcards)
 
 
 def upscale(src: Path, shrink: int | None = None) -> Path:

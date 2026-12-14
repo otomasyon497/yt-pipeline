@@ -164,9 +164,12 @@ def quality(img: Image.Image) -> dict:
         s = g.resize((w, max(1, round(g.height * w / g.width))), Image.LANCZOS)
         return ImageStat.Stat(s.filter(ImageFilter.FIND_EDGES)).mean[0]
 
-    coarse = edges(800)
+    # Detail is measured at the width the picture is shown at: 1600 px for a wide photo, less for one that stands framed
+    # in the 16:9 picture (a 4:5 portrait is about 720 px wide there; measured at 1600 a sharp one read as blurry, 2026-12-14).
+    shown = max(400, min(1600, round(900 * g.width / g.height)))
+    coarse = edges(shown // 2)
     small = g.resize((400, max(1, round(g.height * 400 / g.width))))
-    return {"long": max(img.size), "detail": edges(1600) / coarse if coarse > 0 else 0.0,
+    return {"long": max(img.size), "detail": edges(shown) / coarse if coarse > 0 else 0.0,
             "contrast": ImageStat.Stat(small).stddev[0]}
 
 
@@ -193,7 +196,12 @@ def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool
     img = Image.open(src).convert("RGB")
     if restore:
         import photo_enhance
-        img = Image.open(photo_enhance.upscale(src, photo_enhance.RESTORE_LONG)).convert("RGB")
+        l, t, r, b = crop or (0.0, 0.0, 1.0, 1.0)
+        for long_side in photo_enhance.RESTORE_LONG:  # the softer the scan, the smaller it is made before the rebuild
+            img = Image.open(photo_enhance.upscale(src, long_side)).convert("RGB")
+            part = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
+            if quality(part)["detail"] >= MIN_DETAIL:
+                break
     elif upscale and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
         import photo_enhance
         img = Image.open(photo_enhance.upscale(src)).convert("RGB")

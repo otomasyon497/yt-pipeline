@@ -156,7 +156,7 @@ def satm(at, *steps, **kw):
 
 
 # Soft scans with no sharper copy on Commons (episode_check 2026-12-14): rebuilt on the runner.
-SOFT = {PH_WELCH15, PH_LOGANHILL, PH_LOGANRAIL, PH_SLAGFIRE, PH_BUFFALO, PH_CONTMINER, PH_MATEWAN, PH_HATFIELD, PH_COURT}
+SOFT = {PH_WELCH15, PH_LOGANHILL, PH_LOGANRAIL, PH_SLAGFIRE, PH_BUFFALO, PH_CONTMINER, PH_HATFIELD, PH_COURT}
 _photo = photo
 
 

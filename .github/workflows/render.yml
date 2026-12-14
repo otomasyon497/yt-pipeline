@@ -35,12 +35,13 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     permissions:
       contents: write  # publish the finished episode as a private release
     env:
       GH_TOKEN: ${{ github.token }}
       SLUG: ${{ inputs.slug }}
+      PYTHONUNBUFFERED: "1"  # the log's clock shows which step is slow
       MAP_STYLE: ${{ inputs.map_style }}
       STILLS: ${{ inputs.stills }}
       PACE_SAMPLES: ${{ inputs.pace_samples && '1' || '0' }}

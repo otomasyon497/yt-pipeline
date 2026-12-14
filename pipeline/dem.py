@@ -17,6 +17,7 @@ import io
 import math
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -50,11 +51,20 @@ def _request(bbox, W: int, H: int) -> np.ndarray:
     params = {"bbox": ",".join(f"{v:.6f}" for v in bbox), "bboxSR": 4326, "imageSR": 4326, "size": f"{W},{H}",
               "format": "tiff", "pixelType": "F32", "noData": -9999,
               "interpolation": "RSP_BilinearInterpolation", "f": "image"}
-    for attempt in range(4):
-        r = requests.get(URL, params=params, headers=HEADERS, timeout=300)
-        if r.status_code < 500:
-            break
+    r = None
+    for attempt in range(3):
+        try:
+            r = requests.get(URL, params=params, headers=HEADERS, timeout=(15, 120))
+            if r.status_code < 500:
+                break
+        except requests.RequestException:
+            r = None
         time.sleep(5 * (attempt + 1) ** 2)
+    if r is None or r.status_code >= 500:
+        print("  3DEP slow or down: heights from the AWS terrain tiles", flush=True)
+        z = _terrarium_lonlat(bbox, W, H)
+        np.save(path, z)
+        return z
     r.raise_for_status()
     if not r.headers.get("Content-Type", "").startswith("image"):
         raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
@@ -92,6 +102,54 @@ def fetch(bbox, res: float = 0.001, tile_px: int = 1000) -> np.ndarray:
 EARTH = 40075016.686  # Web Mercator: metres across the whole map (unit Mercator 0..1)
 
 
+# Terrain Tiles on AWS (Tilezen / Mapzen "terrarium"; in the US built from USGS 3DEP, 10 m): the fallback for a slow 3DEP.
+TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+
+
+@lru_cache(maxsize=256)
+def _terrarium_tile(zoom: int, x: int, y: int) -> np.ndarray:
+    for attempt in range(4):
+        try:
+            r = requests.get(TERRARIUM.format(z=zoom, x=x, y=y), headers=HEADERS, timeout=(15, 60))
+            r.raise_for_status()
+            a = np.asarray(Image.open(io.BytesIO(r.content)).convert("RGB"), dtype=np.float32)
+            return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+        except (requests.RequestException, OSError):
+            if attempt == 3:
+                raise
+            time.sleep(3 * (attempt + 1))
+
+
+def _terrarium(bbox_m, W: int, H: int) -> np.ndarray:
+    """The same grid as _request_merc from terrarium tiles (Web Mercator too): the zoom just finer than asked, resampled."""
+    w, s_, e, n = bbox_m
+    half = EARTH / 2
+    zoom = min(15, max(0, math.ceil(math.log2(EARTH / 256 / ((e - w) / W)))))
+    px = EARTH / 256 / 2 ** zoom  # metres a tile pixel
+    x0, x1, y0, y1 = (w + half) / px, (e + half) / px, (half - n) / px, (half - s_) / px  # in tile pixels
+    tx0, tx1, ty0, ty1 = int((x0 - 1) // 256), int((x1 + 1) // 256), int((y0 - 1) // 256), int((y1 + 1) // 256)
+    big = np.empty(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), dtype=np.float32)
+    for ty in range(ty0, ty1 + 1):
+        for tx in range(tx0, tx1 + 1):
+            big[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = _terrarium_tile(zoom, tx % 2 ** zoom, ty)
+    box = (x0 - tx0 * 256, y0 - ty0 * 256, x1 - tx0 * 256, y1 - ty0 * 256)
+    return np.asarray(Image.fromarray(big).resize((W, H), Image.BILINEAR, box=box), dtype=np.float32).copy()
+
+
+def _terrarium_lonlat(bbox, W: int, H: int) -> np.ndarray:
+    """The grid of _request (even steps of longitude and latitude) from the same tiles."""
+    w, s_, e, n = bbox
+    my = lambda lat: EARTH / 2 / math.pi * np.log(np.tan(np.pi / 4 + np.radians(lat) / 2))
+    top, bottom = float(my(n)), float(my(s_))
+    z = _terrarium((w / 360 * EARTH, bottom, e / 360 * EARTH, top), W, H)
+    lats = n - (np.arange(H) + 0.5) * (n - s_) / H
+    rows = np.clip((top - my(lats)) / (top - bottom) * H - 0.5, 0, H - 1)
+    lo = np.floor(rows).astype(int)
+    hi = np.minimum(lo + 1, H - 1)
+    f = (rows - lo)[:, None].astype(np.float32)
+    return z[lo] * (1 - f) + z[hi] * f
+
+
 def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
     """One exportImage call on the Web Mercator grid (bbox in EPSG:3857 metres: west, south, east, north), cached."""
     tag = hashlib.sha1(("m%.2f,%.2f,%.2f,%.2f,%d,%d" % (*bbox_m, W, H)).encode()).hexdigest()[:16]
@@ -103,18 +161,24 @@ def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
               "interpolation": "RSP_BilinearInterpolation", "f": "image"}
     # Retried: server errors, and images cut off in transfer (2026-12-13 test render: "image file is truncated" on 2
     # of 23 views, which then fell back to satellite).
-    for attempt in range(4):
+    # A hung service must not eat the job (2026-12-14: 148 min of preparation against the 150-min limit): two tries of at
+    # most 90 s, then the same heights from the AWS terrain tiles.
+    z = None
+    for attempt in range(2):
         try:
-            r = requests.get(URL, params=params, headers=HEADERS, timeout=300)
+            r = requests.get(URL, params=params, headers=HEADERS, timeout=(15, 90))
             r.raise_for_status()
             if not r.headers.get("Content-Type", "").startswith("image"):
                 raise RuntimeError(f"3DEP returned {r.headers.get('Content-Type')}: {r.text[:300]}")
             z = np.asarray(Image.open(io.BytesIO(r.content)), dtype=np.float32).copy()
             break
-        except (requests.RequestException, OSError, RuntimeError):
-            if attempt == 3:
-                raise
-            time.sleep(5 * (attempt + 1) ** 2)
+        except (requests.RequestException, OSError, RuntimeError) as exc:
+            if attempt == 0:
+                time.sleep(5)
+            else:
+                print(f"  3DEP slow or down ({type(exc).__name__}): heights from the AWS terrain tiles", flush=True)
+    if z is None:
+        z = _terrarium(bbox_m, W, H)
     if z.shape != (H, W):
         raise RuntimeError(f"3DEP returned {z.shape[1]}x{z.shape[0]} px, asked for {W}x{H}")
     z[z < -1000] = np.nan

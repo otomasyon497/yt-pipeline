@@ -1506,3 +1506,6 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~07:40 TR: WV covers written (episodes/west-virginia-coal/cover_photo.json): A bridge "FEWER PEOPLE THAN IN 1950",
   B Elkhorn "83% OF ITS PEOPLE GONE" (McDowell County), C relief map "NO ROOM TO GROW" (new "relief" option of tools/cover_photo.py).
   Files are made at packaging time with tools/package.py; preview sheets in build/wv_covers.jpg and build/wv_cover_c.jpg.
+- 2026-12-14 ~10:10 TR: storyboard run 49210993508 was CANCELLED by the 150-min limit: USGS 3DEP was very slow / erroring and dem.py
+  waited up to 4 x 300 s per tile. Fixed: 90 s waits and AWS terrain tiles (terrarium) as the second source (median difference 1.4 m),
+  job limit 240 min, unbuffered log. The finished half is in the assets cache. Storyboard started again (see the run list).

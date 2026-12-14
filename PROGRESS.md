@@ -1525,3 +1525,8 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~12:00 TR: stills OK (flood scene clear now). **FULL RENDER of west-virginia-coal STARTED: run 49249290848** (thumbnails=false).
   When done: download the release into Videos\yt-pipeline\west-virginia-coal\, check length/size, delete release + tag at once,
   make covers (tools/package.py west-virginia-coal), give the user the full path. No upload before the user's OK (slot 2027-01-03T23:00Z).
+- 2026-12-14 13:15 TR: FULL RENDER DONE (run 49249290848, release ep-west-virginia-coal-49249290848, 662.5 MB); downloading to Videos\yt-pipeline\west-virginia-coal, then delete the release + tag.
+- 2026-12-14 ~13:20 TR: WV video ON THE PC: Videos\yt-pipeline\west-virginia-coal\west-virginia-coal.mp4 (18:12, 1080p24, 662.5 MB, size checked);
+  release, tag and run artifacts deleted. Covers A/B/C + package_sheet made. WAITING for the user's review (picture + voice) and their
+  OK; then rival_grid, upload ~30 Dec scheduled 2027-01-03T23:00Z, Studio steps. Then the parked choice of the next 5 topics.
+  Title idea for the user: "The Only State With Fewer People Than in 1950" scores 98 with cover C (current title 80).

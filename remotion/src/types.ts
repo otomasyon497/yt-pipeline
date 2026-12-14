@@ -26,6 +26,7 @@ export type ProfileSpec = {
 	labelTo: string | null;
 	marks: {text: string; km: number; elev: number}[];
 	draw: number;
+	flood?: {index: number; metres: number} | null; // illustration: rain on the slopes, water rising in this valley
 };
 
 // A public-domain page with its key lines marked (rects: page fractions, top-left origin), or a clipping card.

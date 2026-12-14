@@ -36,6 +36,9 @@ export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
 	// Height of the ground at the pen (for its dot).
 	const k = Math.min(pts.length - 1, Math.max(0, Math.round(p * (pts.length - 1))));
 	const headY = pts[k][1];
+	const flood = useMemo(() => floodOf(spec), [spec]);
+	const rainAge = frame - (START + spec.draw + 6);
+	const level = flood ? flood.metres * easeInOut(clamp01((rainAge - 24) / Math.max(30, durationInFrames - START - spec.draw - 70))) : 0;
 	const push = 1 + 0.035 * easeOut(frame / Math.max(1, durationInFrames));
 	const ui = clamp01((frame - 2) / 12);
 
@@ -77,6 +80,18 @@ export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
 						<path d={ground} fill="none" stroke="rgba(0,0,0,0.55)" strokeWidth={9} strokeLinejoin="round" />
 						<path d={ground} fill="none" stroke="#f4f1ea" strokeWidth={3.5} strokeLinejoin="round" />
 					</g>
+					{/* illustration: rain runs down both slopes, then the water rises over the valley floor */}
+					{flood && rainAge > 0 ? (
+						<g opacity={clamp01(rainAge / 10)}>
+							<clipPath id="pfWater">
+								<path d={`${ground}L${X1},0L${X0},0Z`} />
+							</clipPath>
+							{flood.slopes.map((s, i) => (
+								<path key={i} d={s.map((j, n) => `${n ? 'L' : 'M'}${pts[j][0].toFixed(1)},${(pts[j][1] - 5).toFixed(1)}`).join('')} fill="none" stroke="#7cc4f2" strokeWidth={6} strokeLinecap="round" strokeDasharray="26 34" strokeDashoffset={-rainAge * 7} opacity={0.9} />
+							))}
+							<rect x={pts[flood.left][0]} width={pts[flood.right][0] - pts[flood.left][0]} y={yOf(spec.elev[flood.index] + level)} height={Math.max(0, level * vpx) + 4} fill="#3f9bdc" opacity={0.88} clipPath="url(#pfWater)" />
+						</g>
+					) : null}
 					{p > 0 && p < 1 ? <circle cx={head} cy={headY} r={9} fill={colors.accent} stroke="#ffffff" strokeWidth={3} /> : null}
 					{/* distance ticks under the earth band */}
 					<g opacity={0.8 * ui}>
@@ -136,9 +151,37 @@ export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
 						{`HEIGHTS ×${spec.exaggerate}`}
 					</text>
 				) : null}
+				{flood ? (
+					<text x={X1} y={spec.exaggerate > 1 ? 168 : 136} textAnchor="end" fontFamily={body} fontWeight={600} fontSize={22} letterSpacing={2} fill={colors.muted}>
+						RAIN AND WATER: ILLUSTRATION
+					</text>
+				) : null}
 			</svg>
 		</AbsoluteFill>
 	);
+};
+
+// The flooded valley: the ridge tops on both sides of its lowest sample (the highest ground within 900 m, where the rain
+// starts) and the span the risen water can cover.
+const floodOf = (spec: ProfileSpec) => {
+	if (!spec.flood) return null;
+	const {index, metres} = spec.flood;
+	const top = (dir: 1 | -1) => {
+		let best = index;
+		for (let i = index; i >= 0 && i < spec.elev.length && Math.abs(spec.km[i] - spec.km[index]) <= 0.9; i += dir) if (spec.elev[i] > spec.elev[best]) best = i;
+		return best;
+	};
+	const edge = (dir: 1 | -1) => {
+		let i = index;
+		while (i + dir >= 0 && i + dir < spec.elev.length && spec.elev[i + dir] < spec.elev[index] + metres) i += dir;
+		return Math.min(spec.elev.length - 1, Math.max(0, i + dir));
+	};
+	const run = (from: number) => {
+		const s: number[] = [];
+		for (let i = from; i !== index; i += from < index ? 1 : -1) s.push(i);
+		return s.concat(index);
+	};
+	return {index, metres, left: edge(-1), right: edge(1), slopes: [run(top(-1)), run(top(1))].filter((s) => s.length > 1)};
 };
 
 // The pen's progress follows easeInOut: the frame share at which it reaches a given share of the line.

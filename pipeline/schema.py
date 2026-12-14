@@ -258,6 +258,9 @@ class MapSpec(BaseModel):
     globe: bool = False  # open on a spinning globe that dives into the first view
     keep: bool = False  # keep the previous map shot's overlays instead of clearing them
     cut: bool = False  # start a new map block: a straight cut, no camera flight through coarse imagery
+    # Satellite imagery although the script uses map_terrain (2026-12-14): before/after wipes, close views of a mine or a
+    # town. One map block is all satellite or all terrain, so give the first shot of the block "cut" as well.
+    satellite: bool = False
     steps: list[MapStep] = Field(default_factory=list)
     # v2 shorthand (one step): countries to highlight + labelled points
     highlight: list[str] = Field(default_factory=list)
@@ -328,6 +331,9 @@ class Profile(BaseModel):
     marks: list[ProfileMark] = Field(default_factory=list, max_length=6)
     exaggerate: Optional[float] = Field(None, ge=1, le=10)  # None: chosen so the relief fills about 40 % of the height
     seconds: float = Field(3.2, gt=0.5, le=10)  # drawing the ground line
+    # An illustration of a flood (2026-12-14): once the ground is drawn, rain runs down the slopes into the valley of the
+    # first mark (else the lowest ground) and the water there rises this many metres. The screen says "illustration".
+    flood_m: Optional[float] = Field(None, gt=0, le=40)
 
 
 class Terrain3DMark(BaseModel):

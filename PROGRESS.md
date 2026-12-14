@@ -1478,3 +1478,21 @@ comment. Audio of the long render was never checked. No further work planned unl
   credits limit nothing: 5 more scripts at the normal ~2,950 words, no need to rush them all before 6 Jan. Topic shortlist
   with the same-day demand check: docs/topic-candidates-2026-12-14.md. Unused credits roll over on the same plan (help
   center: up to twice the monthly quota), so 6 Jan is no deadline. WAITING: the user picks the topics + listens to WV.
+- 2026-12-14 ~06:25 TR: USER: "önce 3 ocağı halledelim, devamına sonra bakarız" -> topic choice PARKED; only WV until it is
+  rendered. NOW: stage 2 pictures of episodes/west-virginia-coal/build_script.py.
+- 2026-12-14 ~06:45 TR: WV STAGE 2 STARTED. Photos chosen: episodes/west-virginia-coal/visuals.md. Coding two small features:
+  MapSpec.satellite (a map block shown as satellite although map_terrain is on: Hobet 1984/2015 wipe, close views) and
+  Profile.rain / water_m (rain runs down the slopes, water rises in the valley: P38). THEN: build_script.py stage 2 (helpers
+  from upper-peninsula: near/place/m/step/v/sat/photo/stat/chart/route/P), geo regions (Logan, Mingo, Berkeley, 3 change classes,
+  Central Appalachia skipped), episode_check --> 0 FIX, silent/normal full render.
+- 2026-12-14 ~07:30 TR: ALL WV SHOTS WRITTEN: episodes/west-virginia-coal/shots.py (not run yet). REMAINING, in order:
+  (1) helpers.py next to it = episodes/upper-peninsula/build_script.py lines 46-157 (near ... P, SHOTS, PARA_KW; P must get TEXT)
+  (2) geo/creeks.json {"elkhorn","tug","buffalo": [[lon,lat],...]} from USGS NHD (layer 6, gnis_name; the server gave 504 at 06:40,
+      retry; else trace from 3DEP lowest ground through the towns); county_fayette.geojson in make_regions.py
+  (3) two-series line chart: schema.Chart.second {unit, data, highlight, at} + ChartScene (each line on its own scale) for P21
+  (4) build_script.py: import shots, attach SHOTS/PARA_KW as upper-peninsula lines 665-672, beats 678-722, prefit_views 724-777;
+      script.sources += NHD, Landsat/Sentinel, "routes approximate"
+  (5) check PH_JFK's exact Commons name + licence; (6) python tools/episode_check.py west-virginia-coal -> 0 FIX
+  (7) covers (2 template C + 1 relief map); (8) commit + push (voice files too: the runner needs them) -> full render.
+  Code already done: MapSpec.satellite, Profile.flood_m, timeline keeps satellite/terrain blocks apart (tsc clean, not committed).
+  The user listens to the voice meanwhile; a fixed paragraph does not move the pictures (anchors are words).

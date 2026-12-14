@@ -4,6 +4,11 @@ Input (.cache/geo): cb_2023_us_county_5m.zip (Census cartographic boundary count
 Writes (into this folder, or the folder given as the first argument):
   county_mcdowell.geojson   McDowell County (research: 98,887 people in 1950, 16,878 in 2025)
   county_wyoming.geojson    Wyoming County (research: top ten owners hold 75.8 % of its private land, 2013 study)
+  county_logan / county_mingo / county_berkeley.geojson
+  change_half.geojson       counties that lost half of their people or more, 1950-2025 (data/wv_counties_1900_2025.tsv)
+  change_lost.geojson       counties that lost less than half
+  change_grew.geojson       counties with more people in 2025 than in 1950
+  coalfields.geojson        McDowell, Wyoming, Logan, Mingo, Mercer: the southern coalfields of this video (our choice)
 """
 import io
 import json
@@ -47,3 +52,25 @@ assert len(wv) == 55, len(wv)
 OUT.mkdir(parents=True, exist_ok=True)
 write("county_mcdowell.geojson", "McDowell County", wv["McDowell"])
 write("county_wyoming.geojson", "Wyoming County", wv["Wyoming"])
+for n in ("Logan", "Mingo", "Berkeley"):
+    write(f"county_{n.lower()}.geojson", f"{n} County", wv[n])
+
+
+def write_many(name, label, names):
+    feats = [{"type": "Feature", "properties": {"name": label, "credit": CEN},
+              "geometry": mapping(shapely.make_valid(wv[n].simplify(0.003)))} for n in names]
+    (OUT / name).write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+    print(f"{name:26s} {len(names)} counties: {', '.join(names)}")
+
+
+change = {}
+rows = (HERE.parent / "data" / "wv_counties_1900_2025.tsv").read_text(encoding="utf-8").splitlines()
+cols = rows[0].split("\t")
+for line in rows[1:]:
+    r_ = dict(zip(cols, line.split("\t")))
+    change[r_["county"].replace(" County", "")] = float(r_["pct_1950_2025"])
+assert set(change) == set(wv), set(change) ^ set(wv)
+write_many("change_half.geojson", "Lost half or more, 1950-2025", sorted(n for n, c in change.items() if c <= -50))
+write_many("change_lost.geojson", "Lost less than half, 1950-2025", sorted(n for n, c in change.items() if -50 < c < 0))
+write_many("change_grew.geojson", "Grew, 1950-2025", sorted(n for n, c in change.items() if c >= 0))
+write_many("coalfields.geojson", "Southern coalfields", ["McDowell", "Wyoming", "Logan", "Mingo", "Mercer"])

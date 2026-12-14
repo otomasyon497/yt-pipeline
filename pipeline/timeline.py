@@ -201,6 +201,7 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
     units: list[dict] = []
     for s in shots:
         if (s["kind"] == "map" and units and units[-1]["kind"] == "map" and not s["src"].map.globe
+                and units[-1]["subs"][-1]["src"].map.satellite == s["src"].map.satellite  # one picture per block
                 and (not s["src"].map.cut or _continues(units[-1], s))):
             units[-1]["subs"].append(s)
             continue

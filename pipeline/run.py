@@ -243,7 +243,13 @@ def profile_spec(p, frames: int) -> tuple[dict, str]:
     spec = {"km": [round(float(d) / 1000, 4) for d in dist], "elev": [round(float(e), 1) for e in elev],
             "lengthKm": round(length / 1000, 3), "min": round(lo, 1), "max": round(hi, 1), "exaggerate": ve,
             "title": p.title, "labelFrom": p.label_from, "labelTo": p.label_to, "marks": marks,
-            "draw": min(round(p.seconds * FPS), max(12, frames - 2 * FPS))}
+            "draw": min(round(p.seconds * FPS), max(12, frames - 2 * FPS)), "flood": None}
+    if p.flood_m:
+        # the valley: downhill on both sides from the first mark (else from the lowest ground) to its lowest sample
+        k = int(np.argmin(np.abs(dist / 1000 - marks[0]["km"]))) if marks else int(np.argmin(elev))
+        w = max(1, round(len(elev) * 0.06))
+        k = max(0, k - w) + int(np.argmin(elev[max(0, k - w): k + w + 1]))
+        spec["flood"] = {"index": k, "metres": p.flood_m}
     print(f"  profile: {length / 1000:.1f} km, {lo:.0f}-{hi:.0f} m, heights x{ve:g}, marks "
           + ", ".join(f"{m['text']} {m['km']:.2f} km {m['elev']:.0f} m" for m in marks))
     return spec, "Elevation: USGS 3D Elevation Program (public domain)."
@@ -378,7 +384,10 @@ def prepare(slug: str) -> None:
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
                          "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
                 os.environ["MAP_RELIEF"] = "1" if script.map_relief else "0"
-                os.environ["MAP_TERRAIN"] = "1" if script.map_terrain else "0"
+                sat = {s["src"].map.satellite for s in u["subs"] if s["src"] is not None and s["src"].map is not None}
+                if len(sat) > 1:
+                    raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")
+                os.environ["MAP_TERRAIN"] = "1" if script.map_terrain and True not in sat else "0"
                 res = maps.build_block(u["id"], subs, style, script.captions, u["drawFrames"], PUBLIC_MEDIA,
                                        ROOT / "episodes" / slug)
                 media_files[u["id"]] = res["file"]

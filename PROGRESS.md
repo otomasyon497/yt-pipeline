@@ -1547,3 +1547,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   California, 17 Jan Northern Pennsylvania, 24 Jan Far West Texas / Big Bend, 31 Jan Ozarks (question "isolated", not "empty"),
   7 Feb Mojave (needs a sharper question); reserve Eastern Kentucky. STARTED 10 Jan: slug northern-california. Steps: rival
   transcripts -> competitors.md, research.md, outline + budget, 5 titles, 3 openings -> gate 1 with the user (no voice/render before).
+- 2026-12-14 ~23:00 TR: northern-california: competitors.md written (6 rivals read; demand PASS, 20x-327x). GAP FOUND: 1964 (March tsunami
+  at Crescent City + Christmas flood) is in none of them; Klamath dam removal seen from space is ours. research.md has the region
+  question, leads, chapter idea and the ordered TODO. NEXT: TODO 1 (population + flat land + federal land), then 1964.

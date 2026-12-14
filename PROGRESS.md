@@ -1543,3 +1543,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   video card 4 Jan 02:30 TR. NEXT for WV, after publish (4 Jan 02:00 TR): `yt_upload.py comment --video iwClMflNnOw --slug-of
   west-virginia-coal`, pin it, check that the A/B test runs. Title: the user may still swap to "The Only State With Fewer People
   Than in 1950" (then cover C first). NOW OPEN: the parked choice of the next 5 topics; drafts for the 23 and 25 Dec posts.
+- 2026-12-14 ~22:20 TR: USER APPROVED THE NEXT 5 TOPICS in this order (docs/topic-candidates-2026-12-14.md): 10 Jan Far Northern
+  California, 17 Jan Northern Pennsylvania, 24 Jan Far West Texas / Big Bend, 31 Jan Ozarks (question "isolated", not "empty"),
+  7 Feb Mojave (needs a sharper question); reserve Eastern Kentucky. STARTED 10 Jan: slug northern-california. Steps: rival
+  transcripts -> competitors.md, research.md, outline + budget, 5 titles, 3 openings -> gate 1 with the user (no voice/render before).

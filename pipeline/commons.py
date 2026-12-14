@@ -164,12 +164,12 @@ def quality(img: Image.Image) -> dict:
         s = g.resize((w, max(1, round(g.height * w / g.width))), Image.LANCZOS)
         return ImageStat.Stat(s.filter(ImageFilter.FIND_EDGES)).mean[0]
 
-    # Detail is measured at the width the picture is shown at: 1600 px for a wide photo, less for one that stands framed
-    # in the 16:9 picture (a 4:5 portrait is about 720 px wide there; measured at 1600 a sharp one read as blurry, 2026-12-14).
+    # Detail at 1600 px (a wide photo fills the frame), or at the width a narrower one is shown at, whichever is better: a
+    # 4:5 portrait stands about 720 px wide in the 16:9 picture, and measured at 1600 only a sharp one read as blurry (2026-12-14).
     shown = max(400, min(1600, round(900 * g.width / g.height)))
-    coarse = edges(shown // 2)
+    detail = max((edges(w) / c if (c := edges(w // 2)) > 0 else 0.0) for w in {1600, shown})
     small = g.resize((400, max(1, round(g.height * 400 / g.width))))
-    return {"long": max(img.size), "detail": edges(shown) / coarse if coarse > 0 else 0.0,
+    return {"long": max(img.size), "detail": detail,
             "contrast": ImageStat.Stat(small).stddev[0]}
 
 

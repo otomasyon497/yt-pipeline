@@ -339,7 +339,7 @@ P("P23",
 P("P24",
   photo(0, PH_BLAST, "A mountaintop mine blast, Eunice, West Virginia, 2004"),
   m("and pushed the rock", v(near(-81.7, 38.0, 2.6), places=[HOBET])),
-  satm("In 1984 it is", {"view": near(-81.92, 38.095, 0.3), "compare": HOBET_WIPE},
+  satm("In 1984 it is", {"view": near(-81.95, 38.08, 0.3), "compare": HOBET_WIPE},
        text="The Hobet mine from orbit"))
 P("P25",
   m(0, v(APPV, highlight=[WV_RED], places=[APPAL_L]), step("about twenty-three hundred square", callouts=[

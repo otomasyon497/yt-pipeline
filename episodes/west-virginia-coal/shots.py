@@ -185,8 +185,9 @@ FLOOR = [{"from": [-81.45519, 37.41107], "to": [-81.45599, 37.41216], "label": "
 KEY_MARK = [{"text": "Keystone", "where": [-81.4552, 37.4111]}]
 SLICE = {"from": [-81.43541, 37.38387], "to": [-81.47499, 37.43833], "title": "A slice through McDowell County",
          "label_from": "South", "label_to": "North", "marks": KEY_MARK, "seconds": 3.4}
-SLICE_RAIN = {"from": [-81.44883, 37.40229], "to": [-81.46237, 37.42091], "title": "The same valley, in the rain",
-              "label_from": "South", "label_to": "North", "marks": KEY_MARK, "seconds": 1.6, "flood_m": 9}
+# The rain runs over the middle 0.8 km of the same line: on the whole 2.4 km the water was too thin to see (stills 2026-12-14).
+SLICE_RAIN = {"from": [-81.45294, 37.40802], "to": [-81.45746, 37.41424], "title": "The same valley floor, in the rain",
+              "label_from": "South", "label_to": "North", "marks": KEY_MARK, "seconds": 1.6, "exaggerate": 1.6, "flood_m": 9}
 # Clear Landsat days over the mine (Planetary Computer STAC, 2026-12-14: 1 % and 3 % cloud)
 HOBET_WIPE = {"before": "1984-09-17", "after": "2015-09-07", "source": "landsat", "label_before": "1984", "label_after": "2015"}
 # P21 "Follow the two lines on this chart" (schema.Chart.second: each line on its own scale). Sources: research.md, "The two
@@ -338,7 +339,7 @@ P("P23",
 P("P24",
   photo(0, PH_BLAST, "A mountaintop mine blast, Eunice, West Virginia, 2004"),
   m("and pushed the rock", v(near(-81.7, 38.0, 2.6), places=[HOBET])),
-  satm("In 1984 it is", {"view": near(-81.95, 38.08, 0.3), "compare": HOBET_WIPE},
+  satm("In 1984 it is", {"view": near(-81.92, 38.095, 0.3), "compare": HOBET_WIPE},
        text="The Hobet mine from orbit"))
 P("P25",
   m(0, v(APPV, highlight=[WV_RED], places=[APPAL_L]), step("about twenty-three hundred square", callouts=[

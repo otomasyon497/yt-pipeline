@@ -2637,8 +2637,8 @@
         "steps": [
          {
           "view": {
-           "lon": -81.95,
-           "lat": 38.08,
+           "lon": -81.92,
+           "lat": 38.095,
            "span": 0.3
           },
           "compare": {
@@ -3676,14 +3676,14 @@
        "at": "and this time, let",
        "profile": {
         "from": [
-         -81.44883,
-         37.40229
+         -81.45294,
+         37.40802
         ],
         "to": [
-         -81.46237,
-         37.42091
+         -81.45746,
+         37.41424
         ],
-        "title": "The same valley, in the rain",
+        "title": "The same valley floor, in the rain",
         "label_from": "South",
         "label_to": "North",
         "marks": [
@@ -3696,6 +3696,7 @@
          }
         ],
         "seconds": 1.6,
+        "exaggerate": 1.6,
         "flood_m": 9
        }
       },

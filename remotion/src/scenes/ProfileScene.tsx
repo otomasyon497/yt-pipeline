@@ -89,7 +89,19 @@ export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
 							{flood.slopes.map((s, i) => (
 								<path key={i} d={s.map((j, n) => `${n ? 'L' : 'M'}${pts[j][0].toFixed(1)},${(pts[j][1] - 5).toFixed(1)}`).join('')} fill="none" stroke="#7cc4f2" strokeWidth={6} strokeLinecap="round" strokeDasharray="26 34" strokeDashoffset={-rainAge * 7} opacity={0.9} />
 							))}
-							<rect x={pts[flood.left][0]} width={pts[flood.right][0] - pts[flood.left][0]} y={yOf(spec.elev[flood.index] + level)} height={Math.max(0, level * vpx) + 4} fill="#3f9bdc" opacity={0.88} clipPath="url(#pfWater)" />
+							<rect x={pts[flood.left][0]} width={pts[flood.right][0] - pts[flood.left][0]} y={yOf(spec.elev[flood.index] + level)} height={Math.max(0, level * vpx) + 4} fill="#3d9ff0" opacity={0.95} clipPath="url(#pfWater)" />
+							{/* the water's surface, so a few metres of depth read at a glance */}
+							{level > 0.3 ? (
+								<rect x={pts[flood.left][0]} width={pts[flood.right][0] - pts[flood.left][0]} y={yOf(spec.elev[flood.index] + level) - 3} height={6} fill="#d8f1ff" clipPath="url(#pfWater)" />
+							) : null}
+							{/* rain over the whole slice (fixed pattern, looping) */}
+							<g clipPath="url(#pfWater)" stroke="#a9d8ff" strokeLinecap="round">
+								{RAIN.map(([rx, ry, rl], i) => {
+									const y = ((ry + (frame * (15 + rl * 8)) / 1000) % 1) * 1000 - 60;
+									const x = X0 + rx * (X1 - X0) - y * 0.12;
+									return <line key={i} x1={x} y1={y} x2={x - 5 - 5 * rl} y2={y + 40 + 40 * rl} strokeWidth={2.5} opacity={0.2 + 0.28 * rl} />;
+								})}
+							</g>
 						</g>
 					) : null}
 					{p > 0 && p < 1 ? <circle cx={head} cy={headY} r={9} fill={colors.accent} stroke="#ffffff" strokeWidth={3} /> : null}
@@ -160,6 +172,9 @@ export const ProfileScene: React.FC<{spec: ProfileSpec}> = ({spec}) => {
 		</AbsoluteFill>
 	);
 };
+
+// Rain drops: place across, start height and length (0-1), from a fixed sequence so every frame and render agree.
+const RAIN = Array.from({length: 130}, (_, i) => [(i * 0.618034 + 0.05) % 1.12, (i * 0.414214) % 1, (i * 0.732051) % 1] as const);
 
 // The flooded valley: the ridge tops on both sides of its lowest sample (the highest ground within 900 m, where the rain
 // starts) and the span the risen water can cover.

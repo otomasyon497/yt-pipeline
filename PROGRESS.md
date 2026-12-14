@@ -1519,3 +1519,5 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~11:30 TR: storyboard findings FIXED (film starts 493/157/252, hold_views() keeps the camera on mark-only steps, Hobet wipe
   without a second step, chart unit, shorter captions); episode_check clean (a held camera now counts once). STILLS run started for the
   flood profile, the Hobet wipe and the fixed moments; if fine -> FULL render (thumbnails=false), then download, delete the release.
+- 2026-12-14 ~12:00 TR: stills OK (run 49241294823) except the flood cross-section (water too thin): now 0.8 km around Keystone, rain drawn,
+  bright water surface; Hobet view moved off the locator. Second small STILLS run, then the FULL render.

@@ -1522,3 +1522,6 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-14 ~12:00 TR: stills OK (run 49241294823) except the flood cross-section (water too thin): now 0.8 km around Keystone, rain drawn,
   bright water surface; Hobet view moved off the locator. Second small STILLS run, then the FULL render.
 - 2026-12-14 ~12:25 TR: stills run 49242863540 failed: Planetary Computer gives no Landsat token (502) for the moved Hobet view; view moved BACK to (-81.95, 38.08, 0.3), which is in the runner's cache. Do not move it.
+- 2026-12-14 ~12:00 TR: stills OK (flood scene clear now). **FULL RENDER of west-virginia-coal STARTED: run 49249290848** (thumbnails=false).
+  When done: download the release into Videos\yt-pipeline\west-virginia-coal\, check length/size, delete release + tag at once,
+  make covers (tools/package.py west-virginia-coal), give the user the full path. No upload before the user's OK (slot 2027-01-03T23:00Z).

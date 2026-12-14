@@ -1455,3 +1455,21 @@ comment. Audio of the long render was never checked. No further work planned unl
   fact-check pass -> episodes/west-virginia-coal/factcheck.md; (2) build_script.py (copy UP's structure: strips [sources],
   [ASK] -> ask cards) -> script.json text LOCKED; (3) pronunciations.json; (4) eleven_voice.py full --yes, seams, listen
   file for the user; (5) pictures with the new devices, 3D only 2-3 short shots.
+- 2026-12-14 ~08:00 TR: WV TEXT LOCKED + committed locally (684f00e, not pushed yet). factcheck.md: 91 claims, 0 FIX. Stage-1
+  build_script.py + script.json (61 paragraphs, c01-c09), pronunciations.json. FULL ELEVENLABS READ STARTED in the
+  background (16,765 characters, speed 1.08). If it stopped half way: `eleven_voice.py check west-virginia-coal`, then
+  `full west-virginia-coal --yes` again (reads only missing paragraphs). THEN: seams -> listen -> give the user
+  build/eleven/west-virginia-coal/west-virginia-coal_full_listen.mp3 (full Windows path) -> commit voice/ + push ->
+  stage 2 pictures: reuse the hook map of episodes/wv-hook-test (anchor "far fewer" is gone from the text), the
+  Keystone profile for P3 and again with water for P38, terrain3d at P3 and P53 (+ P24 at most), chart P21, Hobet Landsat
+  1984/2015 P24, NARA 541004 for P57, county change map P50.
+- 2026-12-14 ~08:10 TR: USER: check the ElevenLabs credits while going on; the credits must carry 6 videos on average, write
+  the texts to that. Balance 104,187 before the WV read, renewal 2027-01-06 18:16 UTC. PLAN: WV (16,765) + 5 more scripts of
+  ~16,500 characters (max 17,000), read before 6 Jan; slots 10, 17, 24, 31 Jan, 7 Feb 23:00 UTC; ~4,900 reserve for fixes.
+  Rule saved in memory + eleven-voice skill. NEXT besides the WV pictures: topic shortlist with a same-day demand check for
+  the 5 slots -> the user picks -> research, opening choice, text, OK, read (about one text every 4 days).
+- 2026-12-14 ~08:30 TR: WV VOICE DONE: 61/61 paragraphs, 18:00 in the listening file
+  (build/eleven/west-virginia-coal/west-virginia-coal_full_listen.mp3), measured 171 words/min. 13 joins flagged; levels
+  checked: every paragraph sits between -18.4 and -20.6 dB, the flags are falling sentence ends (loudest step 11:56).
+  Names for the user to listen to: Hobet 8:03, Matewan 5:22, Monongah 5:02, Muncy 7:22, Hickam 14:15, Appalachia 1:14.
+  WAITING: the user's listen. Voice files committed locally; push after the user's OK (before the render at the latest).

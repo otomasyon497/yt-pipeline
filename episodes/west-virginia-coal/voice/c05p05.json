@@ -1,0 +1,168 @@
+{
+ "text": "Many of the biggest owners were no longer coal companies, but timber investment funds. The largest one, from North Carolina, owned about half a million acres, spread over thirty-one counties.",
+ "text_hash": "d94e3cda596ceaad",
+ "words": [
+  [
+   "Many",
+   0.0,
+   0.32
+  ],
+  [
+   "of",
+   0.36,
+   0.4
+  ],
+  [
+   "the",
+   0.48,
+   0.64
+  ],
+  [
+   "biggest",
+   0.72,
+   0.96
+  ],
+  [
+   "owners",
+   1.12,
+   1.44
+  ],
+  [
+   "were",
+   1.56,
+   1.68
+  ],
+  [
+   "no",
+   1.76,
+   1.84
+  ],
+  [
+   "longer",
+   1.92,
+   2.24
+  ],
+  [
+   "coal",
+   2.36,
+   2.48
+  ],
+  [
+   "companies,",
+   2.56,
+   3.2
+  ],
+  [
+   "but",
+   3.28,
+   3.44
+  ],
+  [
+   "timber",
+   3.56,
+   3.76
+  ],
+  [
+   "investment",
+   3.84,
+   4.4
+  ],
+  [
+   "funds.",
+   4.48,
+   5.28
+  ],
+  [
+   "The",
+   5.36,
+   5.44
+  ],
+  [
+   "largest",
+   5.56,
+   5.84
+  ],
+  [
+   "one,",
+   5.92,
+   6.16
+  ],
+  [
+   "from",
+   6.24,
+   6.32
+  ],
+  [
+   "North",
+   6.4,
+   6.56
+  ],
+  [
+   "Carolina,",
+   6.64,
+   7.44
+  ],
+  [
+   "owned",
+   7.52,
+   7.68
+  ],
+  [
+   "about",
+   7.84,
+   8.0
+  ],
+  [
+   "half",
+   8.08,
+   8.32
+  ],
+  [
+   "a",
+   8.4,
+   8.48
+  ],
+  [
+   "million",
+   8.56,
+   8.88
+  ],
+  [
+   "acres,",
+   8.96,
+   9.44
+  ],
+  [
+   "spread",
+   9.52,
+   9.76
+  ],
+  [
+   "over",
+   9.84,
+   10.16
+  ],
+  [
+   "thirty-one",
+   10.24,
+   10.72
+  ],
+  [
+   "counties.",
+   10.88,
+   11.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 11.76,
+ "request_id": "dcD3HcdO0KNYGqFCbsYz",
+ "made": 1797217663
+}

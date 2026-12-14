@@ -1,0 +1,173 @@
+{
+ "text": "Scientists who mapped the region's surface mines from satellite images counted about twenty-three hundred square miles of land cleared for coal since the 1970s. That is seven percent of Central Appalachia.",
+ "text_hash": "e1f19d0b64e1a261",
+ "words": [
+  [
+   "Scientists",
+   0.0,
+   0.64
+  ],
+  [
+   "who",
+   0.72,
+   0.8
+  ],
+  [
+   "mapped",
+   0.88,
+   1.12
+  ],
+  [
+   "the",
+   1.2,
+   1.24
+  ],
+  [
+   "region's",
+   1.28,
+   1.68
+  ],
+  [
+   "surface",
+   1.88,
+   2.08
+  ],
+  [
+   "mines",
+   2.16,
+   2.4
+  ],
+  [
+   "from",
+   2.48,
+   2.56
+  ],
+  [
+   "satellite",
+   2.72,
+   3.12
+  ],
+  [
+   "images",
+   3.2,
+   3.52
+  ],
+  [
+   "counted",
+   3.76,
+   4.0
+  ],
+  [
+   "about",
+   4.08,
+   4.32
+  ],
+  [
+   "twenty-three",
+   4.4,
+   4.96
+  ],
+  [
+   "hundred",
+   5.2,
+   5.52
+  ],
+  [
+   "square",
+   5.68,
+   6.0
+  ],
+  [
+   "miles",
+   6.16,
+   6.48
+  ],
+  [
+   "of",
+   6.52,
+   6.56
+  ],
+  [
+   "land",
+   6.64,
+   6.96
+  ],
+  [
+   "cleared",
+   7.12,
+   7.44
+  ],
+  [
+   "for",
+   7.52,
+   7.6
+  ],
+  [
+   "coal",
+   7.68,
+   8.08
+  ],
+  [
+   "since",
+   8.2,
+   8.32
+  ],
+  [
+   "the",
+   8.36,
+   8.4
+  ],
+  [
+   "1970s.",
+   8.48,
+   9.52
+  ],
+  [
+   "That",
+   10.0,
+   10.08
+  ],
+  [
+   "is",
+   10.16,
+   10.32
+  ],
+  [
+   "seven",
+   10.4,
+   10.64
+  ],
+  [
+   "percent",
+   10.8,
+   11.28
+  ],
+  [
+   "of",
+   11.36,
+   11.44
+  ],
+  [
+   "Central",
+   11.52,
+   11.84
+  ],
+  [
+   "app-uh-LATCH-uh.",
+   11.92,
+   12.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 12.72,
+ "request_id": "tat8pilnsqLbLu5tIfwU",
+ "made": 1797217613
+}

@@ -31,6 +31,9 @@ Credits are money: every step below exists so the full read happens **once**.
    left in drafts/narration.md, and the **user has OK'd the text** (show a Turkish chapter-by-chapter summary;
    label your own descriptions as yours, never as narration).
 2. **Cost**: `python tools/eleven_voice.py cost <slug>` -> characters for the full read and for the hook sample.
+   Budget (user, 2026-12-14): the credits are spread over 6 videos (West Virginia + 5, before the renewal on 2027-01-06).
+   Target 16,500 characters per script (~2,950 words), never over 17,000. Run `credits` before every read and report
+   what is left and for how many videos; set the word budget at gate 1 from balance / videos left.
 3. **Hard names**: add respellings to `episodes/<slug>/pronunciations.json` (`"eleven": "..."`) before any read.
 4. **No paid sample** (user, 2026-12-06): the length is projected from the channel pace in `docs/voice-pace.json`
    (real pace of the last full read as played after shaping; Texas: 167 words/min, projection 17:20 vs real 17:19).

@@ -1,0 +1,158 @@
+{
+ "text": "Would you do it? If your job could come with you, would you take the twelve thousand dollars and move to these mountains, or stay where you are?",
+ "text_hash": "59cd4f9345481174",
+ "words": [
+  [
+   "Would",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.24,
+   0.32
+  ],
+  [
+   "do",
+   0.4,
+   0.48
+  ],
+  [
+   "it?",
+   0.56,
+   0.72
+  ],
+  [
+   "If",
+   1.12,
+   1.28
+  ],
+  [
+   "your",
+   1.36,
+   1.44
+  ],
+  [
+   "job",
+   1.52,
+   1.76
+  ],
+  [
+   "could",
+   1.84,
+   1.92
+  ],
+  [
+   "come",
+   2.0,
+   2.16
+  ],
+  [
+   "with",
+   2.24,
+   2.4
+  ],
+  [
+   "you,",
+   2.48,
+   2.88
+  ],
+  [
+   "would",
+   2.96,
+   3.04
+  ],
+  [
+   "you",
+   3.12,
+   3.2
+  ],
+  [
+   "take",
+   3.28,
+   3.36
+  ],
+  [
+   "the",
+   3.44,
+   3.52
+  ],
+  [
+   "twelve",
+   3.6,
+   3.84
+  ],
+  [
+   "thousand",
+   4.0,
+   4.24
+  ],
+  [
+   "dollars",
+   4.4,
+   4.72
+  ],
+  [
+   "and",
+   4.8,
+   4.88
+  ],
+  [
+   "move",
+   4.96,
+   5.12
+  ],
+  [
+   "to",
+   5.16,
+   5.2
+  ],
+  [
+   "these",
+   5.28,
+   5.44
+  ],
+  [
+   "mountains,",
+   5.52,
+   6.16
+  ],
+  [
+   "or",
+   6.28,
+   6.4
+  ],
+  [
+   "stay",
+   6.48,
+   6.64
+  ],
+  [
+   "where",
+   6.72,
+   6.8
+  ],
+  [
+   "you",
+   6.88,
+   6.96
+  ],
+  [
+   "are?",
+   7.04,
+   7.36
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.36,
+ "request_id": "B5ZTLxOClusGZ7nGPm1S",
+ "made": 1797217767
+}

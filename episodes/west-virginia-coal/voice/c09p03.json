@@ -1,0 +1,153 @@
+{
+ "text": "The street is still there. So are the creek, the railroad, and the two steep ridges on either side. The mountains never moved. Only the people did.",
+ "text_hash": "219451a467b758f4",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "street",
+   0.24,
+   0.56
+  ],
+  [
+   "is",
+   0.64,
+   0.72
+  ],
+  [
+   "still",
+   0.88,
+   1.04
+  ],
+  [
+   "there.",
+   1.2,
+   1.76
+  ],
+  [
+   "So",
+   1.84,
+   2.0
+  ],
+  [
+   "are",
+   2.04,
+   2.08
+  ],
+  [
+   "the",
+   2.16,
+   2.24
+  ],
+  [
+   "creek,",
+   2.32,
+   2.88
+  ],
+  [
+   "the",
+   2.96,
+   3.04
+  ],
+  [
+   "railroad,",
+   3.12,
+   3.84
+  ],
+  [
+   "and",
+   3.92,
+   4.0
+  ],
+  [
+   "the",
+   4.08,
+   4.16
+  ],
+  [
+   "two",
+   4.24,
+   4.4
+  ],
+  [
+   "steep",
+   4.56,
+   4.8
+  ],
+  [
+   "ridges",
+   4.88,
+   5.28
+  ],
+  [
+   "on",
+   5.36,
+   5.44
+  ],
+  [
+   "either",
+   5.56,
+   5.68
+  ],
+  [
+   "side.",
+   5.76,
+   6.56
+  ],
+  [
+   "The",
+   6.64,
+   6.72
+  ],
+  [
+   "mountains",
+   6.84,
+   7.36
+  ],
+  [
+   "never",
+   7.44,
+   7.68
+  ],
+  [
+   "moved.",
+   7.76,
+   8.48
+  ],
+  [
+   "Only",
+   8.6,
+   8.72
+  ],
+  [
+   "the",
+   8.8,
+   8.88
+  ],
+  [
+   "people",
+   9.04,
+   9.2
+  ],
+  [
+   "did.",
+   9.32,
+   10.0
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.0,
+ "request_id": "l0ZdK1ulDwXa70nToAho",
+ "made": 1797217800
+}

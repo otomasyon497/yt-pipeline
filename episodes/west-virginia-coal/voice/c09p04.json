@@ -1,0 +1,158 @@
+{
+ "text": "So here is our question: if good jobs came back to these valleys tomorrow, would people come back with them, or has this land already made its choice?",
+ "text_hash": "8c47ff433d0cbe31",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "here",
+   0.48,
+   0.64
+  ],
+  [
+   "is",
+   0.72,
+   0.8
+  ],
+  [
+   "our",
+   0.88,
+   0.96
+  ],
+  [
+   "question:",
+   1.2,
+   1.92
+  ],
+  [
+   "if",
+   2.0,
+   2.08
+  ],
+  [
+   "good",
+   2.16,
+   2.32
+  ],
+  [
+   "jobs",
+   2.4,
+   2.72
+  ],
+  [
+   "came",
+   2.84,
+   2.96
+  ],
+  [
+   "back",
+   3.04,
+   3.2
+  ],
+  [
+   "to",
+   3.28,
+   3.36
+  ],
+  [
+   "these",
+   3.44,
+   3.52
+  ],
+  [
+   "valleys",
+   3.6,
+   3.92
+  ],
+  [
+   "tomorrow,",
+   4.04,
+   4.8
+  ],
+  [
+   "would",
+   4.88,
+   4.96
+  ],
+  [
+   "people",
+   5.04,
+   5.28
+  ],
+  [
+   "come",
+   5.36,
+   5.52
+  ],
+  [
+   "back",
+   5.64,
+   5.76
+  ],
+  [
+   "with",
+   5.84,
+   5.92
+  ],
+  [
+   "them,",
+   6.0,
+   6.48
+  ],
+  [
+   "or",
+   6.6,
+   6.72
+  ],
+  [
+   "has",
+   6.8,
+   6.96
+  ],
+  [
+   "this",
+   7.04,
+   7.12
+  ],
+  [
+   "land",
+   7.2,
+   7.52
+  ],
+  [
+   "already",
+   7.72,
+   7.92
+  ],
+  [
+   "made",
+   8.0,
+   8.08
+  ],
+  [
+   "its",
+   8.16,
+   8.24
+  ],
+  [
+   "choice?",
+   8.32,
+   8.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.96,
+ "request_id": "hIj4IPCOAZGfPARlkVJ2",
+ "made": 1797217803
+}

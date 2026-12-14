@@ -1,0 +1,133 @@
+{
+ "text": "So why would anyone pack a hundred thousand people into valleys like these? Because inside the ridges lay something the whole country wanted.",
+ "text_hash": "c839c87ebd4c7ee1",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "why",
+   0.4,
+   0.56
+  ],
+  [
+   "would",
+   0.64,
+   0.8
+  ],
+  [
+   "anyone",
+   0.88,
+   1.2
+  ],
+  [
+   "pack",
+   1.28,
+   1.52
+  ],
+  [
+   "a",
+   1.6,
+   1.68
+  ],
+  [
+   "hundred",
+   1.76,
+   2.08
+  ],
+  [
+   "thousand",
+   2.24,
+   2.64
+  ],
+  [
+   "people",
+   2.72,
+   3.04
+  ],
+  [
+   "into",
+   3.16,
+   3.28
+  ],
+  [
+   "valleys",
+   3.36,
+   3.68
+  ],
+  [
+   "like",
+   3.76,
+   3.92
+  ],
+  [
+   "these?",
+   4.12,
+   4.56
+  ],
+  [
+   "Because",
+   4.8,
+   5.12
+  ],
+  [
+   "inside",
+   5.2,
+   5.68
+  ],
+  [
+   "the",
+   5.72,
+   5.76
+  ],
+  [
+   "ridges",
+   5.84,
+   6.24
+  ],
+  [
+   "lay",
+   6.36,
+   6.48
+  ],
+  [
+   "something",
+   6.68,
+   6.88
+  ],
+  [
+   "the",
+   7.0,
+   7.12
+  ],
+  [
+   "whole",
+   7.2,
+   7.44
+  ],
+  [
+   "country",
+   7.6,
+   8.0
+  ],
+  [
+   "wanted.",
+   8.08,
+   8.64
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.64,
+ "request_id": "RffqwzIgtzmiJUZybrbv",
+ "made": 1797217503
+}

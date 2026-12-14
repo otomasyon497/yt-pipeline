@@ -1,0 +1,143 @@
+{
+ "text": "So put yourself in that room in 1950. Would you have fought the machines to save every job, or taken better pay for fewer miners?",
+ "text_hash": "99a63e2647de45e8",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "put",
+   0.32,
+   0.48
+  ],
+  [
+   "yourself",
+   0.6,
+   0.96
+  ],
+  [
+   "in",
+   1.04,
+   1.2
+  ],
+  [
+   "that",
+   1.28,
+   1.36
+  ],
+  [
+   "room",
+   1.52,
+   1.76
+  ],
+  [
+   "in",
+   1.84,
+   1.92
+  ],
+  [
+   "1950.",
+   1.96,
+   3.28
+  ],
+  [
+   "Would",
+   3.36,
+   3.44
+  ],
+  [
+   "you",
+   3.48,
+   3.52
+  ],
+  [
+   "have",
+   3.64,
+   3.76
+  ],
+  [
+   "fought",
+   3.8,
+   4.0
+  ],
+  [
+   "the",
+   4.04,
+   4.08
+  ],
+  [
+   "machines",
+   4.2,
+   4.56
+  ],
+  [
+   "to",
+   4.64,
+   4.72
+  ],
+  [
+   "save",
+   4.8,
+   5.04
+  ],
+  [
+   "every",
+   5.12,
+   5.44
+  ],
+  [
+   "job,",
+   5.52,
+   6.16
+  ],
+  [
+   "or",
+   6.32,
+   6.48
+  ],
+  [
+   "taken",
+   6.64,
+   6.96
+  ],
+  [
+   "better",
+   7.04,
+   7.28
+  ],
+  [
+   "pay",
+   7.44,
+   7.6
+  ],
+  [
+   "for",
+   7.68,
+   7.76
+  ],
+  [
+   "fewer",
+   7.92,
+   8.08
+  ],
+  [
+   "miners?",
+   8.16,
+   8.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.8,
+ "request_id": "TzcTtL8ZdeopvoqUKK3l",
+ "made": 1797217629
+}

@@ -1,0 +1,153 @@
+{
+ "text": "Machines explain why the jobs went. They do not explain why so little came to replace them, and for that, we have to open the property list.",
+ "text_hash": "564e1f2f648c235d",
+ "words": [
+  [
+   "Machines",
+   0.0,
+   0.56
+  ],
+  [
+   "explain",
+   0.8,
+   1.04
+  ],
+  [
+   "why",
+   1.2,
+   1.44
+  ],
+  [
+   "the",
+   1.52,
+   1.6
+  ],
+  [
+   "jobs",
+   1.68,
+   1.92
+  ],
+  [
+   "went.",
+   2.0,
+   2.64
+  ],
+  [
+   "They",
+   2.72,
+   2.8
+  ],
+  [
+   "do",
+   2.92,
+   3.04
+  ],
+  [
+   "not",
+   3.12,
+   3.2
+  ],
+  [
+   "explain",
+   3.28,
+   3.68
+  ],
+  [
+   "why",
+   3.84,
+   4.0
+  ],
+  [
+   "so",
+   4.16,
+   4.32
+  ],
+  [
+   "little",
+   4.48,
+   4.8
+  ],
+  [
+   "came",
+   4.92,
+   5.04
+  ],
+  [
+   "to",
+   5.08,
+   5.12
+  ],
+  [
+   "replace",
+   5.2,
+   5.6
+  ],
+  [
+   "them,",
+   5.68,
+   6.16
+  ],
+  [
+   "and",
+   6.24,
+   6.32
+  ],
+  [
+   "for",
+   6.4,
+   6.48
+  ],
+  [
+   "that,",
+   6.6,
+   7.04
+  ],
+  [
+   "we",
+   7.12,
+   7.2
+  ],
+  [
+   "have",
+   7.28,
+   7.36
+  ],
+  [
+   "to",
+   7.44,
+   7.52
+  ],
+  [
+   "open",
+   7.64,
+   7.76
+  ],
+  [
+   "the",
+   7.8,
+   7.84
+  ],
+  [
+   "property",
+   7.92,
+   8.32
+  ],
+  [
+   "list.",
+   8.4,
+   8.88
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.88,
+ "request_id": "PlV0IVQ9wmUFeLPPVBJZ",
+ "made": 1797217633
+}

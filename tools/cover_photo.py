@@ -12,6 +12,9 @@ cover_photo.json:
      "zoom": 1.0,
      "lines": [{"t": "26% OF IT", "color": "white"}, {"t": "IS BELOW", "color": "yellow"}, {"t": "THE SEA", "color": "white"}],
      "text_at": [0.04, 0.05], "text_size": 150, "underline": true, "align": "left"}
+
+Instead of "photo", "relief": {"lon": -80.2, "lat": 38.9, "span": 8.5, "admin1": "West Virginia"} draws the ground itself
+(USGS 3DEP heights, US only) with that state in red: one of the three A/B covers may be such a map (user, 2026-12-13).
 """
 import argparse
 import json
@@ -98,9 +101,41 @@ def frame(img: Image.Image, focus, zoom: float) -> Image.Image:
     return img.crop((x, y, x + w, y + h))
 
 
+def relief(spec: dict) -> Image.Image:
+    """The ground around (lon, lat) from 3DEP heights, the admin-1 subject in red with a cream border."""
+    import dem
+    import geo
+    import numpy as np
+    import terrain
+    w, h = W * SS, H * SS
+    x, y, span = float(geo.mx(spec["lon"])), float(geo.my(spec["lat"])), spec["span"] / 360
+    box = (x - span / 2, y - span * h / w / 2, x + span / 2, y + span * h / w / 2)
+    z = dem.fetch_merc(box, w, h)
+    ground = span * 40075016.686 * np.cos(np.radians(spec["lat"])) / w
+    light = terrain.shade(z, box, terrain.exaggeration(ground) * spec.get("lift", 1.5))[..., None]
+    rgb = terrain.colour(z)
+    mask = Image.new("L", (w, h), 0)
+    d, rings = ImageDraw.Draw(mask), []
+    g = geo.admin1(spec["admin1"])[1]
+    for p in getattr(g, "geoms", [g]):
+        rings.append([((float(geo.mx(lo)) - box[0]) / span * w, (float(geo.my(la)) - box[1]) / span * w) for lo, la in p.exterior.coords])
+        d.polygon(rings[-1], fill=255)
+    inside = np.asarray(mask, dtype=np.float32)[..., None] / 255
+    red = 0.30 * rgb + 0.70 * np.array([236, 52, 40], dtype=np.float32)
+    rgb = (red * inside + rgb * (1 - inside)) * (0.30 + 0.72 * light)
+    img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(img)
+    for ring in rings:
+        d.line(ring + ring[:1], fill=CREAM, width=5 * SS, joint="curve")
+    return img
+
+
 def build(cfg: dict) -> Image.Image:
-    path, _ = commons.fetch(cfg["photo"])
-    img = frame(Image.open(path).convert("RGB"), cfg.get("focus", (0.5, 0.5)), cfg.get("zoom", 1.0))
+    if cfg.get("relief"):
+        img = relief(cfg["relief"])
+    else:
+        path, _ = commons.fetch(cfg["photo"])
+        img = frame(Image.open(path).convert("RGB"), cfg.get("focus", (0.5, 0.5)), cfg.get("zoom", 1.0))
     img = ImageEnhance.Color(img).enhance(1.3)
     img = ImageEnhance.Contrast(img).enhance(1.12)
     img = ImageEnhance.Brightness(img).enhance(1.05)

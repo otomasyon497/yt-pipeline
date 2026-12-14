@@ -1,0 +1,69 @@
+{
+ "photo": "File:View of New River Gorge Bridge.jpg",
+ "focus": [
+  0.5,
+  0.45
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "FEWER PEOPLE",
+   "color": "white"
+  },
+  {
+   "t": "THAN IN 1950",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 148,
+ "underline": true,
+ "place": "WEST VIRGINIA",
+ "locator": {
+  "admin1": "West Virginia"
+ },
+ "variants": [
+  {
+   "photo": "File:Row of homes along the dirt Pearly Road in the distressed Appalachian Mountains town of Elkhorn in southern West Virginia LCCN2015634399.tif",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "text_size": 146,
+   "place": "McDOWELL COUNTY, WV",
+   "lines": [
+    {
+     "t": "83% OF ITS",
+     "color": "white"
+    },
+    {
+     "t": "PEOPLE GONE",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "relief": {
+    "lon": -82.3,
+    "lat": 38.85,
+    "span": 9.4,
+    "admin1": "West Virginia"
+   },
+   "locator": null,
+   "text_size": 148,
+   "lines": [
+    {
+     "t": "NO ROOM",
+     "color": "white"
+    },
+    {
+     "t": "TO GROW",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

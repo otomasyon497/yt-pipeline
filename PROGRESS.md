@@ -1500,3 +1500,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   2 terrain3d). Done: helpers.py, geo/creeks.json (make_creeks.py), county_fayette, two-line chart (schema Chart.second,
   ChartScene TwoLines), build_script.py. Next: episode_check (slow on first run: run in the background, > 10 min), fix FIX
   lines, look at a storyboard/stills of the new scenes (flood profile, two-line chart), covers, push, full render.
+- 2026-12-14 ~07:20 TR (real clock): WV episode_check CLEAN (0 FIX, photos checked; close-view NAIP check skipped, server slow).
+  New: Shot.photo_restore (9 soft old scans rebuilt on the runner). Pushed to origin. STORYBOARD run 49210993508 started
+  (look at the flood profile, two-line chart, satellite blocks, restored scans), then the full render. Covers being made meanwhile.
+- 2026-12-14 ~07:40 TR: WV covers written (episodes/west-virginia-coal/cover_photo.json): A bridge "FEWER PEOPLE THAN IN 1950",
+  B Elkhorn "83% OF ITS PEOPLE GONE" (McDowell County), C relief map "NO ROOM TO GROW" (new "relief" option of tools/cover_photo.py).
+  Files are made at packaging time with tools/package.py; preview sheets in build/wv_covers.jpg and build/wv_cover_c.jpg.

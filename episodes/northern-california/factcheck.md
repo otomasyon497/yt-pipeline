@@ -35,4 +35,4 @@ at least 6); insurance line in P40 "a house you cannot insure" is a general rema
 | P43 | 64.4 % yes, no in all seven counties | certified result; NSPR |
 | P46 | 7 of 7 fewer people than in 2020, more deaths than births | PEP v2025 |
 | P13 photo | Nixon and Johnson arrive in Eureka for the new park, August 1969 | Nixon Library via DPLA/Commons: 27 Aug 1969, the day of the Lady Bird Johnson Grove dedication |
-| P10, P12, P14, P17 photos | sawmill 1972 (Fresno County, no place on screen); waste burner at night, Scotia, May 1972; old sawdust burner (2009, no place on screen); mud flats at low tide, Humboldt Bay, April 1972 | NARA DOCUMERICA / Flickr descriptions on Commons |
+| P10, P12, P14, P17 photos | sawmill 1972 (Fresno County, no place on screen); sawmill waste burner at night, 1972 (no place on screen); old sawdust burner (2009, no place on screen); mud flats at low tide, Humboldt Bay, April 1972 | NARA DOCUMERICA / Flickr descriptions on Commons |

@@ -4480,8 +4480,8 @@
       {
        "type": "photo",
        "at": "In Humboldt, lumber's share",
-       "photo": "File:WOOD CHIP BURNER AT NIGHT - NARA - 543002.jpg",
-       "on_screen_text": "A mill's waste burner at night, Scotia, 1972"
+       "photo": "File:WOOD CHIP BURNER - NARA - 543020.jpg",
+       "on_screen_text": "A sawmill's waste burner at night, 1972"
       },
       {
        "type": "photo",
@@ -4680,7 +4680,7 @@
        "type": "film",
        "at": "On the evening of",
        "film": "File:1964 Quake- The Great Alaska Earthquake.webm",
-       "film_start": 30.5,
+       "film_start": 34.5,
        "on_screen_text": "Alaska, March 27, 1964",
        "year": 1964
       },
@@ -4688,7 +4688,7 @@
        "type": "film",
        "at": "and it sent a",
        "film": "File:1964 Quake- The Great Alaska Earthquake.webm",
-       "film_start": 336,
+       "film_start": 342,
        "on_screen_text": "The wave crossing the Pacific, a NOAA model"
       },
       {

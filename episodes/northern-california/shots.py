@@ -72,7 +72,7 @@ PH_INDISC = ("INDISCRIMINATE LOGGING HAS DESTROYED TIMBER ON SLOPES OF THE REDWO
              "542864.jpg")
 PH_STACK = "STACKED LUMBER - NARA - 542866.jpg"
 PH_MEASURE = 'OLD STYLE "WIGWAM" BURNER, YANCEY LUMBER CO - NARA - 542620.tif'  # Fresno County: the place stays off the caption
-PH_BURNER = "WOOD CHIP BURNER AT NIGHT - NARA - 543002.jpg"
+PH_BURNER = "WOOD CHIP BURNER - NARA - 543020.jpg"  # the cone reads at a glance (543002 looked like a burning truck)
 PH_CHIPS = "One rarely sees sawdust burners anymore (3945362869).jpg"
 PH_LOWTIDE = "MUD FLATS, HUMBOLDT BAY AREA - NARA - 543058.jpg"
 PH_TRUCK101 = "LOGS ARE TRANSPORTED TO MILLS ALONG HIGHWAY 101 - NARA - 545930.jpg"
@@ -332,7 +332,7 @@ P("P11",
 P("P12",
   photo(0, PH_LOG05, "A single redwood log, 1905"),
   photo("Once the big trees", PH_INDISC, "Redwood Creek, 1972"),
-  photo("In Humboldt, lumber's share", PH_BURNER, "A mill's waste burner at night, Scotia, 1972"),
+  photo("In Humboldt, lumber's share", PH_BURNER, "A sawmill's waste burner at night, 1972"),
   photo("before most of the", PH_SCOTIA, "The mill town of Scotia, Humboldt County, 2015"))
 P("P13",
   photo(0, PH_DEDIC, "Nixon and Johnson arrive in Eureka for the new park, August 1969"),
@@ -354,8 +354,8 @@ P("P14",
 # ================================================================== 3. Twice in One Year
 P("P15",
   m(0, v(DNV, highlight=[DEL], places=[CRESCENT])),
-  {**film("On the evening of", QUAKE, 30.5, "Alaska, March 27, 1964"), "year": 1964},
-  film("and it sent a", QUAKE, 336, "The wave crossing the Pacific, a NOAA model"),
+  {**film("On the evening of", QUAKE, 34.5, "Alaska, March 27, 1964"), "year": 1964},
+  film("and it sent a", QUAKE, 342, "The wave crossing the Pacific, a NOAA model"),
   m("Just before midnight, the", v(near(-124.25, 41.74, 0.5), places=[CRESCENT], arrows=[arrow((-124.45, 41.66), (-124.21, 41.742))])))
 P("P16",
   photo(0, PH_MARINA, "Crescent City harbor, 2012"),

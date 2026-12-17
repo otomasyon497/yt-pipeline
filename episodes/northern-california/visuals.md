@@ -9,7 +9,7 @@ Every picture shows what the sentence says (user, 2026-12-17). Commons, PD / CC0
 | P5 | Scenery along the Eel River on NWP Train 3, the Redwood, on January 31, 1971 (32858082911).jpg; film 1246 s | tunnel above the Eel, 1971; rails hanging in the air, 1964 |
 | P8 | Looking up at redwoods - Flickr - chris.rycroft.jpg; Redwood NP Burl Cut May 2013 (2).jpg (ranger at a trunk: burl theft, not for size) | redwoods |
 | P9 | 19 ft diameter 320 ft long. Vance Woods - Circa 1905.jpg (Humboldt, Ericson); Group of men and one woman atop a large, long redwood log.jpg; "FALLER" ... 542785 = RED FIR, not redwood | loggers 1905 |
-| P10 | OLD STYLE "WIGWAM" BURNER, YANCEY LUMBER CO - NARA - 542620.tif; WOOD CHIP BURNER AT NIGHT - NARA - 543002.jpg (the soft 542857 / 542860 scans were refused, 2026-12-18); STACKED LUMBER - NARA - 542866.jpg; LOGS ARE TRANSPORTED TO MILLS ALONG HIGHWAY 101 - NARA - 545930.jpg | redwood mills, Humboldt / Del Norte, 1972 (all 1972: say so) |
+| P10 | OLD STYLE "WIGWAM" BURNER, YANCEY LUMBER CO - NARA - 542620.tif; WOOD CHIP BURNER - NARA - 543020.jpg (the soft 542857 / 542860 scans were refused, 2026-12-18); STACKED LUMBER - NARA - 542866.jpg; LOGS ARE TRANSPORTED TO MILLS ALONG HIGHWAY 101 - NARA - 545930.jpg | redwood mills, Humboldt / Del Norte, 1972 (all 1972: say so) |
 | P13 | Nixon and Johnson greeting the crowd at the Eureka airport, 27 Aug 1969 (DPLA; the soft dedication scan 194298 was refused); LOGGING TRUCKS MOVE THROUGH PARK ... 542858.jpg; INDISCRIMINATE LOGGING ... REDWOOD CREEK ... 542864.jpg | park and logging, 1969-72 |
 | P21 | M.C., photographer June 22, 1951 KLAMATH, DEL NORTE COUNTY ... (highway photo, crop the black border) | the old town of Klamath, 1951 |
 | P19-22 | film archive:car_000260 (PD, CA Dept. of Water Resources, 640x480). 408-485 s = AMERICAN RIVER (Sierra): DO NOT USE. 505-515 boat rescue, 520-555 flooded houses, 912-948 wrecked town, 952-968 houses, 975 cars, 1010-1018 Santa and reindeer on a roof, 1022 red house, 1100-1125 broken bridge, 1240-1255 rails in the air | flood of December 1964 |
@@ -29,7 +29,7 @@ Map regions: geo/make_regions.py. Lines (highways, railroad, rivers): geo/make_l
 ## Second pass (2026-12-17 ~23:50)
 - TSUNAMI (PD, US Navy report AD0455763, cut into media/*.jpg, use photo "repo:episodes/northern-california/media/<name>.jpg"): front_street (boarded windows on
   Front Street), barber_shop (a barber shop that floated across SECOND STREET), odd_fellows (hall moved 30 ft), home_half (home on Front Street broke in half).
-- WAVE: USGS film "File:1964 Quake- The Great Alaska Earthquake.webm" (PD, 1080p): 30-50 s Anchorage, 334-349 s the wave crossing to the West Coast (NOAA animation).
+- WAVE: USGS film "File:1964 Quake- The Great Alaska Earthquake.webm" (PD, 1080p): 34.5-42 s Anchorage, 342-352 s the wave crossing to the West Coast (NOAA animation).
 - BEARS: HAER CA-269-28 "REMAINS OF DOUGLAS MEMORIAL BRIDGE, OLD HIGHWAY 101 ..." = the old stub with its TWO concrete bears (PD, federal record: confirms P47);
   HAER CA-269-60 = the bridge in the flood of December 1955 (NOT 1964); HAER CA-269-61 = the town of Klamath, 22 June 1951. Crop the black borders.
 - FLOOD FILM places, from its own narration: 912-950 Pepperwood; 952-1010 Pepperwood; 1010-1030 Phillipsville / wrecked homes; 1032-1042 Ferndale; 1044-1056 Weott;

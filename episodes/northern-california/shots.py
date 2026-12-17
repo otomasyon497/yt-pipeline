@@ -71,10 +71,10 @@ PH_LOG05 = "Group of men and one woman atop a large, long redwood log.jpg"
 PH_INDISC = ("INDISCRIMINATE LOGGING HAS DESTROYED TIMBER ON SLOPES OF THE REDWOOD CREEK WATER SHED, CAUSING - NARA - "
              "542864.jpg")
 PH_STACK = "STACKED LUMBER - NARA - 542866.jpg"
-PH_MEASURE = "INVENTORY OF REDWOOD ARRIVING FROM THE LATEST CUT. MEN MEASURE LOGS WITH TAPE. WOODBURNER IN - NARA - 542857.jpg"
-PH_BURNER = "WOODBURNER IN REDWOOD PROCESSING PLANT - NARA - 542860.jpg"
-PH_CHIPS = "BURNING WOOD CHIPS - NARA - 542997.jpg"
-PH_LOWTIDE = "LOW TIDE WITH WOOD BURNER IN BACKGROUND - NARA - 542975.jpg"
+PH_MEASURE = 'OLD STYLE "WIGWAM" BURNER, YANCEY LUMBER CO - NARA - 542620.tif'  # Fresno County: the place stays off the caption
+PH_BURNER = "WOOD CHIP BURNER AT NIGHT - NARA - 543002.jpg"
+PH_CHIPS = "One rarely sees sawdust burners anymore (3945362869).jpg"
+PH_LOWTIDE = "MUD FLATS, HUMBOLDT BAY AREA - NARA - 543058.jpg"
 PH_TRUCK101 = "LOGS ARE TRANSPORTED TO MILLS ALONG HIGHWAY 101 - NARA - 545930.jpg"
 PH_TRUCKPARK = "LOGGING TRUCKS MOVE THROUGH PARK FROM CUTTING NEAR PARK BOUNDARY - NARA - 542858.jpg"
 PH_KLAM51 = ("M.C., photographer June 22, 1951 KLAMATH, DEL NORTE COUNTY, SECTION A, HIGHWAY 1. DN-1-A -452 NORTHERLY THROUGH "
@@ -82,7 +82,8 @@ PH_KLAM51 = ("M.C., photographer June 22, 1951 KLAMATH, DEL NORTE COUNTY, SECTIO
 PH_BEARS = ("REMAINS OF DOUGLAS MEMORIAL BRIDGE, OLD HIGHWAY 101. KLAMATH, DEL NORTE COUNTY, CALIFORNIA. LOOKING NE. - Redwood "
             "National and State Parks Roads, California coast from Crescent City to HAER CA-269-28.tif")
 PH_SCOTIA = "Scotia, CA. (21904264156).jpg"
-PH_DEDIC = "Dedication of Lady Bird Johnson Grove in Redwood National Park, California - NARA - 194298.tif"
+PH_DEDIC = ("President Richard Nixon and Former President Lyndon Baines Johnson Greeting the Crowd at the Eureka Airport in "
+            "California - DPLA - 346c9084e914d02575bc3241102ea669.jpg")
 PH_MARINA = "Boat marina in Crescent City, California LCCN2013632301.tif"
 PH_LIGHT = "Battery Point Lighthouse (3634177826).jpg"
 PH_CC12 = "Crescent City, CA.jpg"
@@ -93,7 +94,8 @@ PH_SMELTER = "A smelter at a mammoth copper mine in Shasta County, California, c
 PH_HOUSEBOAT = "Houseboats on Shasta Lake, Slaughterhouse Island (33354929163).jpg"
 PH_TDAM3 = "TrinityDam3.jpg"
 PH_TRIVER = "My Public Lands Roadtrip- Trinity Wild and Scenic River in California (18311853944).jpg"
-PH_AQUEDUCT = "CA Aqueduct crossing Interstate 5, 1968 (26251731774).jpg"
+PH_AQUEDUCT = ("The California Aqueduct, part of a system of canals, tunnels, and pipelines that conveys water collected from the "
+               "Sierra Nevada Mountains and valleys of Northern and Central California to Southern LCCN2013631236.tif")
 PH_YUROK = "Yurok fishing.jpg"
 PH_RALLY = "Klamath tribes dam removal demo (208453581).jpg"
 PH_IGOUT = "Iron Gate Dam removal.jpg"
@@ -108,7 +110,7 @@ PH_TULE1 = "Tule Lake Relocation Center, Newell, California. A view showing the 
 PH_TULEGEN = "Tule Lake Relocation Center, Newell, California. A general view, showing buildings which house the . . . - NARA - 536751.jpg"
 PH_PBAIR = "Aerial shot of Pelican Bay State Prison, taken 27-July-2009.jpg"
 PH_PB = "PelicanBayStatePrison.jpg"
-PH_SUS1 = "Downtown Susanville 1.jpg"
+PH_SUS1 = "Downtown Susanville 2.jpg"
 PH_AUG1 = "09272020-FS-AugustComplex-MM-01.jpg"
 PH_AUGROAD = "09282020-FS-AugustComplex-KC-02.jpg"
 PH_CARR1 = "180723-FS-SHF-BJ-003 (44237384981).jpg"
@@ -179,7 +181,7 @@ def satm(at, *steps, **kw):
     return s
 
 
-SOFT = {PH_DEDIC}  # a soft scan with no sharper copy: rebuilt on the runner
+SOFT: set[str] = set()  # soft scans to rebuild on the runner (none left: the soft ones were replaced, 2026-12-18)
 _photo = photo
 
 
@@ -321,7 +323,7 @@ P("P10",
   photo("the whole country was", PH_STACK, "Stacked redwood lumber, 1972"),
   m("In Humboldt County, twenty-four", v(near(-124.4, 40.75, 3.0), highlight=[HUM],
                                          callouts=[call(-125.2, 40.75, "160", "MILLS, FOUR YEARS LATER", count_from=24, color="gold")])),
-  photo("and through the 1950s", PH_MEASURE, "Measuring redwood logs, Crescent City, 1972"))
+  photo("and through the 1950s", PH_MEASURE, "A sawmill at work, California, 1972"))
 P("P11",
   m(0, v(near(-124.6, 41.0, 7.8), highlight=[HUM], callouts=[call(-126.3, 40.5, "104,892", "HUMBOLDT, 1960", count_from=45812)]),
     step("and next door in", highlight=[DEL], callouts=[call(-126.3, 41.75, "17,771", "DEL NORTE, 1960", count_from=4745)])),
@@ -330,10 +332,10 @@ P("P11",
 P("P12",
   photo(0, PH_LOG05, "A single redwood log, 1905"),
   photo("Once the big trees", PH_INDISC, "Redwood Creek, 1972"),
-  photo("In Humboldt, lumber's share", PH_BURNER, "Waste burner at a redwood mill, Crescent City, 1972"),
+  photo("In Humboldt, lumber's share", PH_BURNER, "A mill's waste burner at night, Scotia, 1972"),
   photo("before most of the", PH_SCOTIA, "The mill town of Scotia, Humboldt County, 2015"))
 P("P13",
-  photo(0, PH_DEDIC, "Dedicating a grove in the new park, August 1969"),
+  photo(0, PH_DEDIC, "Nixon and Johnson arrive in Eureka for the new park, August 1969"),
   m("and ten years later", v(near(-124.1, 41.25, 1.1), places=[REDWOODNP],
                              callouts=[call(-124.4, 41.33, "+48,000", "ACRES ADDED IN 1978", color="gold")]),
     step("most of them already", callouts=[call(-124.4, 41.13, "39,000", "OF THEM ALREADY LOGGED", color="red")])),
@@ -345,7 +347,7 @@ P("P13",
   document("and that incomes in", "dropped steeply in the two counties", "dropped steeply", "US General Accounting Office, HRD-94-16BR"))
 P("P14",
   photo(0, PH_LBJ12, "Lady Bird Johnson Grove, Redwood National Park, 2012"),
-  photo("and most of the", PH_CHIPS, "Burning wood chips, Crescent City, 1972"),
+  photo("and most of the", PH_CHIPS, "An old sawdust burner, long out of use"),
   photo("If it had been", PH_TRUCK101, "Logs on Highway 101, 1972"),
   ask=("would you have saved", "Save the trees, or save the mill?"))
 
@@ -364,7 +366,7 @@ P("P16",
   photo("So shop owners went", PH_FRONT, "Front Street, boarded up after the waves, 1964"))
 P("P17",
   satm(0, v(near(-124.17, 41.735, 0.34), date=SU, callouts=[call(-124.27, 41.725, "WAVE 3", "JUST BEFORE ONE IN THE MORNING", color="blue")])),
-  photo("and behind it the", PH_LOWTIDE, "Low tide at Crescent City, 1972"),
+  photo("and behind it the", PH_LOWTIDE, "Mud flats at low tide, Humboldt Bay, 1972"),
   satm("Then came the fourth", v(near(-124.21, 41.745, 0.22), date=SU, callouts=[call(-124.27, 41.735, "WAVE 4", "THE BIGGEST", color="red")],
                                  arrows=[arrow((-124.235, 41.722), (-124.2, 41.75), "red")])),
   photo("It lifted houses built", PH_HOME, "A home on Front Street, broken in half, 1964"),
@@ -412,7 +414,7 @@ P("P24",
     step("About three quarters of", callouts=[call(-127.2, 40.6, "75%", "OF THE RAIN AND SNOW", color="blue")]),
     step("but eighty percent of", callouts=[call(-124.6, 34.4, "80%", "OF THE WATER DEMAND", color="gold")])))
 P("P25",
-  photo(0, PH_AQUEDUCT, "The California Aqueduct, 1968"),
+  photo(0, PH_AQUEDUCT, "The California Aqueduct, 2012"),
   m("and it starts up", v(near(-121.4, 38.6, 9.5), places=[SHASTADAM, SACRAMENTO],
          arrows=[arrow((-122.35, 40.5), (-120.6, 36.6), "blue", "Water goes south", 0.12)]),
     step("Shasta Dam was finished", clear=True, view=near(-122.4, 40.73, 0.5), places=[SHASTADAM])),

@@ -1557,3 +1557,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   not checked yet). ASKED the user; nothing changed in Studio yet. If NM's layout changes, import later end screens from
   Upper Peninsula or West Virginia instead (endcard.STUDIO_TEMPLATE). northern-california: population, land, federal share and
   slope measured (research.md); NEXT there: 1964 primary pages, chapters, 5 titles, 3 openings -> gate 1.
+- 2026-12-17 ~22:35 TR: END SCREENS CHANGED in Studio (user OK; saved, reopened, measured). NEW MEXICO ZWFjF4tT0jM: boxes at
+  0.0234 / 0.6549, y 0.1476, subscribe left 0.7391 top 0.5729: the state is clear. TEXAS NRngddoDztk (user picked it in a question):
+  both videos stacked left (x 0.0234, y 0.1308 / 0.5245), subscribe right middle (0.7812 / 0.3519), box 2 from 17:21:00. The drawn
+  proposal was impossible: Studio's smallest video box is 0.3228. Before today both had already been moved by hand since 14 Dec
+  (Texas box 2 was at 0.6549/0.1308, subscribe 0.7391/0.5729). Upper Peninsula and West Virginia checked: exactly endcard.LAYOUT,
+  inside the neon frames. Import source for later videos is now WEST VIRGINIA (endcard.STUDIO_TEMPLATE). NEXT: northern-california
+  1964 primary pages, chapters, 5 titles, 3 openings -> gate 1.

@@ -10,11 +10,13 @@ box 1, "İzleyici için en iyisi" in box 2, the subscribe element in the ring, a
 """
 SECONDS = 9.0  # the end screen: the last 9 s (outro_sec 12 = 0.6 s breath + ~2.4 s recap map + 9 s; YouTube allows 5-20)
 LIGHT_UP = 6  # frames until the tubes are fully lit: the Studio elements start here
-STUDIO_TEMPLATE = "Videodan içe aktar: New Mexico (ZWFjF4tT0jM); then box 1 = the related video"
+STUDIO_TEMPLATE = "Videodan içe aktar: West Virginia (iwClMflNnOw); then box 1 = the related video"
 # Studio's boxes as fractions of the frame: video (left, top, width, height); subscribe (centre x, centre y, diameter
 # as a fraction of the frame width). Read 2026-12-12 from New Mexico's SAVED end screen (ZWFjF4tT0jM, element styles in
 # the 479.5 x 270 editor preview): Studio accepted these places (no overlap warning) and kept them exactly after saving.
-# New Mexico is the source for "Videodan içe aktar", so every later video gets these same places. The subscribe
+# New Mexico's own boxes moved on 2026-12-17 (its ending has no neon frames), so West Virginia (checked the same day:
+# exactly these places) is the source for "Videodan içe aktar" of every later video. Studio's limits, measured then: a
+# video box cannot be smaller than 0.3228 and must stay inside x 0.0234-0.9777, y 0.1308-0.8473. The subscribe
 # circle's hover card opens to its right; Studio refuses elements that overlap or sit too close.
 LAYOUT = {
     "video1": (0.0985, 0.1476, 0.3228, 0.3228),

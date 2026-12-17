@@ -1573,3 +1573,6 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-17 ~23:55 TR: northern-california drafts/narration.md DRAFT 1 written: 51 paragraphs, ~2,690 words (~16.9 min), 17 words per sentence,
   hook 10/10, 6 question cards + the pinned one (none yet in the fire chapter). TEN [CHECK] marks open: close them (factcheck.md) before the user's text OK. ASKED the user for
   the one-sentence reaction (human touch). NEXT: checks, room for ~200 more words, tsunami photos, Turkish summary -> text OK -> voice.
+- 2026-12-18 ~00:15 TR: northern-california narration DRAFT 2: ten checks closed (factcheck.md; two lines were wrong or unsourced and rewritten), 7 question
+  cards + pinned. Turkish summary shown to the user: WAITING for the text OK + their one-sentence reaction. Then build_script.py, pronunciations, voice
+  (ask credits first), tsunami photos (Navy AD0455763). Also due: drafts of the 23 and 25 Dec posts; NM public 21 Dec 02:00 TR (comment, pin, A/B check).

@@ -1,8 +1,8 @@
-# Why Only 1% of Californians Live in the Far North - narration draft 1 (2026-12-17)
+# Why Only 1% of Californians Live in the Far North - narration draft 2 (2026-12-17)
 
 Title 1 and opening A picked by the user (2026-12-17). Sources in [brackets] point to research.md and are stripped for the voice.
 [ASK] = engagement question (paragraph `ask` + question card). Counts are spelled out, years stay digits. US units.
-[CHECK] = open mark: must be closed in factcheck.md before the voice.
+All ten open marks closed 2026-12-17 (factcheck.md).
 
 ## Hook (curious)
 
@@ -12,13 +12,13 @@ P1: This is the green and rainy end of a thirsty state, with the tallest trees o
 
 ## 1. The Road That Turned Away (curious)
 
-P2: Highway 1 is the road people picture when they think of California, with the ocean right beside it for hundreds of miles. But north of a tiny place called Rockport, it leaves the water, climbs into the trees, and comes to an end. The state had planned to take it farther up this coast since 1933, and it was still drawn on the state's own map twenty years later. In 1984, that plan was finally dropped. [gribblenation; 1984: CHECK with a Caltrans page]
+P2: Highway 1 is the road people picture when they think of California, with the ocean right beside it for hundreds of miles. But north of a tiny place called Rockport, it leaves the water, climbs into the trees, and comes to an end. The state had planned to take it farther up this coast since 1933, and it was still drawn on the state's own map twenty years later. In 1984, the state gave the famous number to the inland road instead, and the coast was left without it. [gribblenation: 1984, Legislative Chapter 489, shown on the 1986 Caltrans map; Wikipedia SR 1 agrees. The old plan was never formally cancelled: do not say so]
 
 P3: Cut the coast open here, and you can see what the engineers were looking at. King Peak stands more than four thousand feet high, only three miles from the surf. The Bureau of Land Management, which looks after this land now, says it was simply too rugged for highway building. So people gave this shore a name that fits it. They call it the Lost Coast. [BLM King Range page: 4,088 ft, 3 miles, "too rugged for highway building"]
 
 P4: And the steep ground does not stop at the beach. We measured the slope of the whole region, and only about a third of it is close to level, most of that on the high, dry lava plains in the east. In Trinity County, right in the middle, it is five percent. There is very little room here for a city, even if one wanted to come. [OUR MEASUREMENT, 3DEP under 5 deg: region 35.5 %, Modoc 73.2, Lassen 55.1, Trinity 5.0]
 
-P5: The railroad tried as well. Its line up the canyon of the Eel River was finished in 1914, and the river never stopped pulling at it. Floods and slides closed it again and again, the trains stopped in 1998, and today the plan for the old route is a hiking trail. [last spike 23 Oct 1914; 1998; Great Redwood Trail: CHECK on an official page]
+P5: The railroad tried as well. Its line up the canyon of the Eel River was finished in 1914, and the river never stopped pulling at it. Floods and slides closed it again and again, the trains stopped in 1998, and today the plan for the old route is a hiking trail. [last spike 23 Oct 1914; federal Emergency Order 21, 25 Nov 1998 (state SB 1029 report, 2020); Great Redwood Trail Agency]
 
 P6: That leaves Highway 101, and south of Crescent City it crosses a slope called Last Chance Grade. Since the 1930s, parts of this road have moved forty feet sideways and thirty feet down. When it closes, the way around runs through Oregon and back, and it takes about eight hours. Last August, California approved a hundred and eighty million dollars just to design a tunnel behind it. [LA Times via Yahoo, Caltrans project manager Matteoli: 40 ft / 30 ft, 449 miles, 8 hours; ijpr 21 Aug 2026: USD 180 M]
 
@@ -27,7 +27,7 @@ P7: [ASK] Building that tunnel could cost more than two billion dollars, and the
 
 ## 2. A Land That Lived on Trees (warm)
 
-P8: If it is this hard to reach, why did anyone come at all? They came for these. The coast redwood is the tallest living thing on the planet, and the tallest one known grows here, in the national park, three hundred and seventy-nine feet high. Stand the Statue of Liberty next to it, pedestal and all, and the tree still wins. [NPS redw FAQ: 379 ft; statue 305 ft from ground to torch, NPS: CHECK]
+P8: If it is this hard to reach, why did anyone come at all? They came for these. The coast redwood is the tallest living thing on the planet, and the tallest one known grows here, in the national park, three hundred and seventy-nine feet high. Stand the Statue of Liberty next to it, pedestal and all, and the tree still wins. [NPS redw FAQ: 379 ft; statue 305 ft 1 in from ground to torch, NPS]
 
 P9: When settlers arrived, there were about two million acres of old redwood forest. With axes and hand saws, a single giant could keep a crew busy for a long time. Then, in the 1930s, came chainsaws and bulldozers, and whole hillsides could fall in days. By the 1960s, almost ninety percent of the original forest had been logged. [NPS redw area history]
 
@@ -44,7 +44,7 @@ P14: [ASK] Today about five percent of the old redwoods are still standing, and 
 
 ## 3. Twice in One Year (tense)
 
-P15: And that brings us back to 1964, when this timber country was near the top of its boom. On the evening of March 27, the strongest earthquake ever recorded in North America tore through the coast of Alaska, and it sent a wave south across the open ocean. Just before midnight, the water began to rise in Crescent City, California. [rctwg: M9.2, first surge 11:50 pm; "strongest in North America" USGS: CHECK]
+P15: And that brings us back to 1964, when this timber country was near the top of its boom. On the evening of March 27, the strongest earthquake ever recorded in North America tore through the coast of Alaska, and it sent a wave south across the open ocean. Just before midnight, the water began to rise in Crescent City, California. [rctwg: M9.2, first surge 11:50 pm; USGS: largest recorded in US history, second in the world; ready.alaska.gov: North American record]
 
 P16: The people here knew what that looked like. A wave had come in 1960, wet the docks and the lowest streets, and gone home again. This one did the same, and then a smaller one followed, and then, for about forty minutes, nothing happened. So shop owners went back down to Front Street to see what they had lost. [rctwg; NOAA 13442: merchants returned]
 
@@ -67,7 +67,7 @@ P23: [ASK] Imagine you own a shop on Front Street, and it is the spring of 1964.
 
 P24: That same year, something much quieter was finished in the hills behind the coast. To see why it mattered, look at all of California for a moment. About three quarters of its rain and snow falls north of Sacramento, but eighty percent of the demand for water is in the southern two thirds of the state. [DWR]
 
-P25: So a huge machine was built to move that water, and it starts up here. Shasta Dam was finished in 1945, six hundred and two feet high, and behind it the valley filled with water. There was a mining town in that valley, called Kennett. Today it lies under about four hundred feet of lake, and people steer houseboats over its streets. [USBR; JPR: Kennett under 400 ft; houseboats: CHECK]
+P25: So a huge machine was built to move that water, and it starts up here. Shasta Dam was finished in 1945, six hundred and two feet high, and behind it the valley filled with water. There was a mining town in that valley, called Kennett. Today it lies under about four hundred feet of lake, and families rent houseboats on the water above it. [USBR; JPR: Kennett under 400 ft; houseboat rentals at the Shasta Lake marinas]
 
 P26: Then came the Trinity, a river that had always run west, to the Pacific. In 1964, two new dams turned it around and sent it through the mountains toward the farms of the Central Valley. In those years, up to ninety percent of the river's normal flow at that point was taken away, and salmon lost more than a hundred miles of water to spawn in. Since the year 2000, more of it has been left in the river. [Federal Register 17 Nov 2000: up to 90 %, 109 miles; 2000 ROD]
 
@@ -75,7 +75,7 @@ P27: But on the Klamath, the story has just turned the other way. Four power dam
 
 P28: This is what happened next. Here is the reservoir behind Iron Gate Dam in the summer of 2022, and here is the same valley now. It was the largest dam removal in American history, and the last of the four came out in 2024. Within two years, more than twenty thousand chinook salmon had come back up the river. [USGS; ICN 27 Aug 2026; OUR Sentinel-2 wipe]
 
-P29: It is not a fairy tale. Last year was dry, the water ran warm again, and farmers and fish still need the same river. And some of the people who had a house on the lake have a house on a meadow now. [ICN: 2026 drought, Klamath Project 240,000 acres; lake homes: CHECK]
+P29: It is not a fairy tale. Last year was dry, the water ran warm again, and farmers and fish still need the same river. And about three hundred people lived around one of those lakes, in homes they had chosen for the view. The water is gone, and they are still there, looking at a young meadow with a river in it. [ICN: 2026 drought, Klamath Project 240,000 acres; JPR/OPB 2022-24: ~300 people around Copco Lake, property values fell]
 
 P30: [ASK] So which one would you rather have at the end of your street: the quiet lake, or the wild river?
 [ASK card: "The quiet lake, or the wild river?"]
@@ -90,7 +90,7 @@ P33: The camp closed in 1946, and the corner went quiet again. But forty years l
 
 P34: Pelican Bay opened in 1989, and it brought steady work, with about eleven hundred jobs in recent years. Between 1980 and 2000, the county's population jumped by half, although the prisoners are counted in that number too. A town that had lost its old center to the sea had found an employer that could not float away. [county CEDS 2020: ~1,100 staff in 2018; Census 18,217 -> 27,507 = +51 %]
 
-P35: But what the state brings, the state can also take away. Over in Lassen County, the town of Susanville had lived with prisons for sixty years, and in 2023, one of them closed. Since 2010, Lassen has lost almost one in five of its people, more than any other county up here. [CCC closed by 30 Jun 2023, opened 1963: CHECK; Census -19.4 %]
+P35: But what the state brings, the state can also take away. Over in Lassen County, the town of Susanville had lived with prisons for sixty years, and in 2023, the older one closed. Since 2010, Lassen has lost almost one in five of its people, more than any other county up here. [CCC 1963 - 30 Jun 2023 (CDCR via Lassen News); Census -19.4 % since 2010, Modoc next at -13 %]
 
 P36: [ASK] If your town had no work left, and the only employer who wanted to come was a prison, would you say yes?
 [ASK card: "Say yes to the prison?"]
@@ -103,7 +103,10 @@ P38: In Trinity County, it is more than half. Most of that burned in just two su
 
 P39: In July 2018, on an afternoon of a hundred and eleven degrees, a piece of metal dragging from a vehicle threw sparks on Highway 299. Within days, the fire had reached Redding, the biggest city in the whole region, and it was spinning. Inside the smoke stood a whirl of flame as strong as an F3 tornado. [NPS Whiskeytown: 23 July 2018, 111 F, "F3" fire tornado in Redding]
 
-P40: People here are used to hard winters and bad roads. But when the insurance bill comes, or the sky goes dark at noon, some of them start to look at the map themselves. [CHECK insurance: FAIR Plan figures, or cut the clause]
+P40: People here are used to hard winters and bad roads. But when the state's insurance department ranked California's counties by how many homes stand in the path of a fire like that, Trinity came second out of fifty-eight. A house you cannot insure is a hard thing to pass on to your children. [California Department of Insurance, Dec 2021: ranked by exposure, Tuolumne first, Trinity second]
+
+P40b: [ASK] If your family had lived here for four generations, and the fire had already come once, would you build again in the same place?
+[ASK card: "Build again, or start somewhere new?"]
 
 ## 7. Who Speaks for the North (calm)
 
@@ -111,7 +114,7 @@ P41: You might expect a place with this many grievances to raise its voice, and 
 
 P42: And what did they want most? Roads. They wanted the same thing that gave up at Rockport, a way into their own mountains. A few days later, Japan attacked Pearl Harbor, and the rebels put the country first and went home. [Oregon Encyclopedia: roads; pledged loyalty on 8 December]
 
-P43: The feeling never quite went away, because one percent of the people also means one percent of the votes. In November 2025, California voted on a new map for Congress, drawn in answer to one in Texas. About sixty-four percent of the state said yes, and every county up here said no. Now six of these seven counties share a district with Marin County, at the foot of the Golden Gate Bridge. [NSPR, preliminary 64 %: CHECK certified; SOS ballot title: response to Texas; Shasta Scout, KTVU]
+P43: The feeling never quite went away, because one percent of the people also means one percent of the votes. In November 2025, California voted on a new map for Congress, drawn in answer to one in Texas. About sixty-four percent of the state said yes, and every county up here said no. Now six of these seven counties share a district with Marin County, at the foot of the Golden Gate Bridge. [64.4 % yes, final; official title: "in Response to Texas' Partisan Redistricting"; every North State county no: NSPR; Shasta Scout, KTVU]
 
 P44: [ASK] So is that simply fair, one person and one vote, or should a place this big get a louder voice?
 [ASK card: "One person, one vote, or a louder voice?"]
@@ -122,7 +125,7 @@ P45: So why do only one percent of Californians live in the far north? The mount
 
 P46: Today all seven counties have fewer people than they did in 2020, and in every one of them, more people have died since then than have been born. [PEP v2025: births and deaths Apr 2020-Jul 2025, all seven]
 
-P47: But go and stand at the mouth of the Klamath, where the old highway bridge used to be. One end of it is still there, and on it, side by side, sit two of the concrete bears that watched the town float past them in 1964. [Wikipedia, Douglas Memorial Bridge: western stub preserved with its pair of bears: CHECK NPS]
+P47: But go and stand at the mouth of the Klamath, where the old highway bridge used to be. One end of it is still there, and on it, side by side, sit two of the concrete bears that watched the town float past them in 1964. [western stub preserved with its pair of bears: Wikipedia, Roadside America, gribblenation; 1515 Klamath Beach Rd]
 
 P48: They are still looking at the same river. Only now, there are no dams above them, and every autumn, the salmon go by on their way home.
 

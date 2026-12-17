@@ -64,3 +64,74 @@ REGION = the seven northernmost counties: Del Norte, Siskiyou, Modoc, Humboldt, 
 - Region 35.5 % (mean slope 11.7 deg). Trinity 5.0 % (under 2 deg: 1.7 %), Humboldt 10.0, Del Norte 10.1, Siskiyou 30.3, Shasta 34.9,
   Lassen 55.1, Modoc 73.2 (a lava plateau at 1,464 m median: flat but high and dry). For scale: West Virginia 19.4 %, Ohio 80.2 %.
   -> honest story: the WEST has no flat ground, the EAST has flat ground but no water, harbour or road.
+
+# Second research pass, 2026-12-17 (pages opened and read unless marked LEAD)
+
+## 1964, twice in one county (VERIFIED)
+- TSUNAMI, night of 27-28 Mar 1964, Crescent City (Del Norte). Great Alaska earthquake M9.2. First surge 11:50 pm, flooding like
+  the harmless one of May 1960; after the second, about 40 minutes of nothing: people went back to the shore; third a little before
+  1 am; the harbour drained "and people could see the seafloor in the moonlight"; the FOURTH was the largest, nearly 22 ft above low
+  water (Humboldt State / Redwood Coast Tsunami Work Group, rctwg.humboldt.edu/node/1522).
+- Damage: 29 city blocks with 172 businesses, 91 homes and 12 house trailers damaged or destroyed; 21 boats sunk; ~1,000 cars
+  (NOAA NGDC report by Lander et al. 1993, dnr.wa.gov copy of noaa 13442). Cost 11-16 M USD by later estimates (early one 7.4 M).
+- Deaths: TEN drowned in Crescent City + ONE at the mouth of the Klamath (Sgt. Donald McClure) = the plaque's eleven (NOAA).
+  NPS/NPR say eleven in the town. Script: "eleven people died along this shore". California total 13 (rctwg).
+- Second Street, the old heart of town: three blocks removed, a walkway, "no businesses returned to the area" (rctwg).
+- FLOOD, 21-23 Dec 1964: up to 22 in of rain in 48 h in the Eel basin. Eel at Scotia 752,000 cfs ("phenomenal"), 10 ft over 1955.
+  Klamath near Klamath 557,000 cfs, above 1861-62 and 1955. "The town of Klamath was virtually obliterated"; Pepperwood, rebuilt after
+  1955, "was obliterated"; Weott, Myers Flat, South Fork, Stafford almost completely devastated; Weitchpec destroyed; 4,000 cattle;
+  railroad shut for months (it carried ~75 % of the area's lumber) (USGS open-file report 65-130, Rantz, pubs.usgs.gov/of/1965/0130).
+- Douglas Memorial Bridge (US 101) washed out; US 199 closed (NPS Redwood history ch. 12, web.archive.org copy).
+- So: the SAME COUNTY lost its downtown to the sea in March and its second town to the river in December, nine months apart.
+  Del Norte 17,771 (1960) -> 14,580 (1970) = -18 % (Census). Do NOT say the disasters alone caused it: mills closed too.
+- Scale idea (CHECK source): 752,000 cfs is more than the Mississippi's average at New Orleans (~600,000, NPS).
+
+## The road and the railroad
+- BLM: the King Range coast "was too rugged for highway building, forcing State Highway 1 inland"; King Peak 4,088 ft, 3 miles from
+  the sea; 68,000 acres, 35 miles of coast; the nation's first National Conservation Area (1970) (blm.gov/visit/king-range-...).
+- Highway 1: coastal line added to the plans 1933, still drawn on the 1953 state map; moved to Rockport-Leggett in 1984
+  (gribblenation + Wikipedia agree; chapter number disputed, do not quote it).
+- Last Chance Grade (US 101, Del Norte): 3 miles; one-way control ~9 years until 2023; detour 8 hours (county supervisor Howard);
+  tunnel about 6,000 ft, longest Caltrans ever; USD 180 M for design approved Aug 2026 (ijpr.org 21 Aug 2026); ready to build 2031
+  (Caltrans release, search only); cost 2.1 bn (2024) to 2.5-3.5 bn (2026, CTC via Tunnels & Tunnelling, search only).
+- Railroad: last spike at Cain Rock 23 Oct 1914; stopped 1998; the line is becoming the Great Redwood Trail (agency since 2022) (LEAD:
+  scc.ca.gov/grta, Courthouse News).
+
+## Trees
+- ~2 M acres of old redwood before logging; by the 1960s almost 90 % logged; 5 % left today; Redwood NP 1968, enlarged 1978 by over
+  10,000 acres (nps.gov/redw area-history).
+- 1978 enlargement "put many timber workers out of work"; severance up to USD 45,000; few retrained; incomes "dropped steeply in the
+  two counties"; the prison in one county "produced about 1,800 jobs" (GAO HRD-94-16BR).
+- Over 250 sawmills in Humboldt County by 1950 (LEAD: state parks history pdf, not opened). Del Norte: 4 of 17 mills left when the
+  prison came, unemployment 20 % (Prison Legal News 1998: attribute).
+- Owl listed 1990; federal sales stopped by a judge 1991; Northwest Forest Plan 1994 (search only; region-wide job figures disputed).
+- Cannabis: Humboldt farms 905 -> 721 licences in four months (Oct 2021-Feb 2022, North Coast Journal, search only).
+
+## Water
+- California gets 75 % of its rain and snow north of Sacramento; 80 % of the demand is in the southern two thirds (DWR page, read).
+- Shasta Dam 602 ft, 1938-45; holds ~41 % of the CVP's stored water (USBR). Kennett lies under about 400 ft of water (JPR As It Was).
+- Trinity: dams finished 1964 (the same year!); up to 90 % of the river's yearly flow at Lewiston sent to the Central Valley; 109
+  miles of salmon water blocked (Federal Register 17 Nov 2000, read). Since 2000 more water stays in the river.
+- Klamath dams: four removed 2022-24, 2,200 acres of lakebed freed (USGS); built 1918-62; over 400 stream miles open (USGS/NOAA);
+  30,000+ salmon died in 2002; over 20,000 chinook in two years after; 2026 drought still hurts (Inside Climate News 27 Aug 2026).
+
+## The people the government sent
+- TULE LAKE (Modoc): camp for Japanese Americans, two thirds of the 120,000 were US citizens; built for 12,000, peak 18,789 (NPS).
+  Modoc County had 8,713 people in 1940 and 8,426 today: the camp held MORE THAN TWICE the county (own comparison). Closed March 1946.
+  Tone: plain and respectful; "incarcerated", never "lived there by choice".
+- PELICAN BAY opened 1989; Del Norte 18,217 (1980) -> 27,507 (2000), prisoners are counted. 2018: ~2,600 inmates, ~1,100 staff
+  (county CEDS 2020). SUSANVILLE: California Correctional Center closed by 30 Jun 2023; Lassen -19.4 % since 2010.
+
+## Fire (OUR MEASUREMENT, VERIFIED: data/measure_fires.py, CAL FIRE/FRAP perimeters, overlaps counted once)
+- 27.8 % of the seven counties burned 2000-2025 (7,497 sq mi); 11.3 % in the fifty years 1950-1999 (older maps miss some fires: say
+  "on the state's maps"). TRINITY 55.4 % since 2000, 38.9 % in 2020-21 alone; Del Norte 37.6; Siskiyou 34.1; Shasta 29.4; Lassen 25.1;
+  Modoc 12.7; Humboldt 9.0.
+- Largest inside: August Complex 2020 (397,574 acres inside, over 1 M in all), Rush 2012, Carr 2018, Monument 2021, Dixie 2021.
+- Carr 2018: started by a trailer part on the road, 111 F; an F3-strength fire tornado in Redding; 97 % of Whiskeytown burned (NPS).
+
+## Power
+- 1941: Jefferson proclaimed on the Siskiyou courthouse steps in November; newsreels came; Pearl Harbor ended it; the point was ROADS
+  (Oregon Encyclopedia). Siskiyou, Del Norte, Trinity, Modoc endorsed it + Curry, Oregon. Delaplane won a Pulitzer for the story.
+- Prop 50 (4 Nov 2025): about 64 % yes statewide, every North State county voted no (NSPR, preliminary). From the 2026 election the new
+  District 2 joins Shasta, Siskiyou, Modoc, Trinity, Del Norte, Humboldt with Marin at the Golden Gate; Lassen stays in District 1
+  (Shasta Scout, KTVU/Fox LA). Neutral wording only; no result of Nov 2026 in the script unless the certified page is opened.

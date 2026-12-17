@@ -115,7 +115,7 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
     after New Mexico): the recap map blurs and darkens, turquoise neon frames light up exactly around Studio's end
     screen boxes: "WATCH NEXT" (the related video: set `end_screen_related` to its YouTube id, episode_check demands
     it; its cover is drawn inside), "FOR YOU" (Studio: "İzleyici için en iyisi") and a "SUBSCRIBE" ring around the
-    channel picture. After upload, in Studio (Claude via Chrome): "Videodan içe aktar" from New Mexico (ZWFjF4tT0jM,
+    channel picture. After upload, in Studio (Claude via Chrome): "Videodan içe aktar" from West Virginia (iwClMflNnOw,
     whose saved boxes LAYOUT was read from), put the related video in box 1, start all elements at the time
     `yt_upload.py` prints, save, reopen and check the element styles still match LAYOUT.
   - Music: real tracks by chapter mood from music/library/ when present ("auto"), else the procedural beds.

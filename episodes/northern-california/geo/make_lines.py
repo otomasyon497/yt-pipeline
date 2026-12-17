@@ -52,7 +52,7 @@ def path(parts, a, b, gap=0.02):
     while out[-1] != s: out.append(prev[out[-1]])
     return out[::-1], d(s, a), d(t, b)
 done = json.loads(OUT.read_text()) if OUT.exists() else {}
-for key, (url, lays, where, box, a, b, tol) in L.items():
+for key, (url, lays, where, box, a, b, tol) in ((k, v) for k, v in L.items() if k not in ("us101", "nwp")):
     if key in done or (len(sys.argv) > 1 and key not in sys.argv[1:]): continue
     for lay in lays * 2:
         try:
@@ -60,3 +60,15 @@ for key, (url, lays, where, box, a, b, tol) in L.items():
             if ea > .06 or eb > .06: print(key, lay, f"ends off {ea:.3f} {eb:.3f}", flush=True); continue
         except Exception as x: print(key, lay, type(x).__name__, str(x)[:110], flush=True); time.sleep(4); continue
         s = LineString(pts).simplify(tol); done[key] = [[round(x, 4), round(y, 4)] for x, y in s.coords]; OUT.write_text(json.dumps(done)); print(key, lay, "ok", len(pts), "->", len(done[key]), flush=True); break
+# US 101: its freeway parts sit in the Primary layer, the rest in the Secondary one, so both are joined first.
+if "us101" not in done:
+    url, _, where, box, a, b, tol = L["us101"]
+    parts = fetch(url, 3, where, box) + fetch(url, 2, where, box); pts, ea, eb = path(parts, a, b, .2)
+    done["us101"] = [[round(x, 4), round(y, 4)] for x, y in LineString(pts).simplify(tol).coords]; print("us101", len(done["us101"]), ea, eb)
+# The railroad down the Eel: the rails are gone from the Census map in the canyon, so the line follows the river it ran beside (approximate), with
+# Willits and Outlet Creek at the south end and Loleta and Eureka at the north end.
+if "nwp" not in done:
+    e = done["eel"]; near = lambda x, y: min(range(len(e)), key=lambda i: (e[i][0] - x) ** 2 + (e[i][1] - y) ** 2)
+    i, j = near(-123.35, 39.62), near(-124.14, 40.58)
+    done["nwp"] = [[-123.3553, 39.4096], [-123.402, 39.52]] + e[i:j + 1] + [[-124.22, 40.645], [-124.195, 40.73], [-124.163, 40.802]]; print("nwp", len(done["nwp"]))
+OUT.write_text(json.dumps(done))

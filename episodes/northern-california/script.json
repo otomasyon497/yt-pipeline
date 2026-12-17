@@ -645,15 +645,27 @@
       },
       {
        "type": "photo",
-       "at": "the famous coast highway",
+       "at": "Today on Ink",
        "photo": "File:Beachside Bridge (Unsplash).jpg",
        "on_screen_text": "Highway 1 at Big Sur, 2016"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "the town that lies",
-       "photo": "File:Houseboats on Shasta Lake, Slaughterhouse Island (33354929163).jpg",
-       "on_screen_text": "Shasta Lake, 2016"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -122.4,
+           "lat": 40.75,
+           "span": 0.26
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       },
       {
        "type": "photo",
@@ -1997,8 +2009,14 @@
      "text": "The railroad tried as well. Its line up the canyon of the Eel River was finished in 1914, and the river never stopped pulling at it. Floods and slides closed it again and again, the trains stopped in 1998, and today the plan for the old route is a hiking trail.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Scenery along the Eel River on NWP Train 3, the Redwood, on January 31, 1971 (32858082911).jpg",
+       "on_screen_text": "The railroad along the Eel River, 1971"
+      },
+      {
+       "type": "map",
+       "at": "was finished in 1914",
        "map": {
         "steps": [
          {
@@ -2346,7 +2364,7 @@
             "mode": "line",
             "label": "The railroad",
             "color": "accent",
-            "seconds": 4.2,
+            "seconds": 3.0,
             "cross": true
            }
           ],
@@ -2358,10 +2376,7 @@
             "kind": "pin",
             "label": "Eureka"
            }
-          ]
-         },
-         {
-          "at": "was finished in 1914",
+          ],
           "callouts": [
            {
             "where": [
@@ -2371,12 +2386,7 @@
             "value": "1914",
             "label": "THE LAST SPIKE"
            }
-          ],
-          "view": {
-           "lon": -123.9,
-           "lat": 40.332,
-           "span": 3.929
-          }
+          ]
          }
         ],
         "cut": true
@@ -2388,12 +2398,6 @@
        "film": "archive:car_000260",
        "film_start": 1246,
        "on_screen_text": "The railroad after the flood of 1964"
-      },
-      {
-       "type": "photo",
-       "at": "the trains stopped in",
-       "photo": "File:Scenery along the Eel River on NWP Train 3, the Redwood, on January 31, 1971 (32858082911).jpg",
-       "on_screen_text": "The railroad along the Eel River, 1971"
       },
       {
        "type": "map",
@@ -4311,13 +4315,13 @@
         "source": "US Census Bureau, via FRED",
         "highlight": 1,
         "reveal": [
-         "the whole country was"
+         "After the Second World"
         ]
        }
       },
       {
        "type": "photo",
-       "at": "and these hills had",
+       "at": "the whole country was",
        "photo": "File:STACKED LUMBER - NARA - 542866.jpg",
        "on_screen_text": "Stacked redwood lumber, 1972"
       },
@@ -4494,7 +4498,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Dedication of Lady Bird Johnson Grove in Redwood National Park, California - NARA - 194298.tif",
-       "on_screen_text": "Dedicating a grove in the new park, August 1969"
+       "on_screen_text": "Dedicating a grove in the new park, August 1969",
+       "photo_restore": true
       },
       {
        "type": "map",
@@ -4527,6 +4532,25 @@
             "color": "gold"
            }
           ]
+         },
+         {
+          "at": "most of them already",
+          "callouts": [
+           {
+            "where": [
+             -124.4,
+             41.13
+            ],
+            "value": "39,000",
+            "label": "OF THEM ALREADY LOGGED",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -124.1,
+           "lat": 41.25,
+           "span": 1.1
+          }
          }
         ],
         "cut": true
@@ -4534,13 +4558,13 @@
       },
       {
        "type": "photo",
-       "at": "most of them already",
+       "at": "Washington promised to look",
        "photo": "File:LOGGING TRUCKS MOVE THROUGH PARK FROM CUTTING NEAR PARK BOUNDARY - NARA - 542858.jpg",
        "on_screen_text": "Log trucks driving through the park, 1972"
       },
       {
        "type": "stat",
-       "at": "Washington promised to look",
+       "at": "and some of them received",
        "stat": {
         "value": "$45,000",
         "label": "the most that some laid-off timber workers received",
@@ -4658,7 +4682,8 @@
        "at": "On the evening of",
        "film": "File:1964 Quake- The Great Alaska Earthquake.webm",
        "film_start": 30.5,
-       "on_screen_text": "Alaska, March 27, 1964"
+       "on_screen_text": "Alaska, March 27, 1964",
+       "year": 1964
       },
       {
        "type": "film",
@@ -4706,8 +4731,7 @@
         "cut": true
        }
       }
-     ],
-     "year": 1964
+     ]
     },
     {
      "text": "The people here knew what that looked like. A wave had come in 1960, wet the docks and the lowest streets, and gone home again. This one did the same, and then a smaller one followed, and then, for about forty minutes, nothing happened. So shop owners went back down to Front Street to see what they had lost.",
@@ -4720,21 +4744,21 @@
       },
       {
        "type": "map",
-       "at": "A wave had come in",
+       "at": "and the lowest streets",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -124.198,
-           "lat": 41.7505,
-           "span": 0.1
+           "lon": -124.197,
+           "lat": 41.7545,
+           "span": 0.072
           },
           "date": "2025-06-01/2025-09-15",
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.2195,
+             41.7475
             ],
             "value": "1960",
             "label": "WET THE DOCKS AND WENT HOME",
@@ -4743,22 +4767,13 @@
           ]
          },
          {
-          "at": 16,
-          "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.08
-          },
-          "date": "2025-06-01/2025-09-15"
-         },
-         {
           "at": "This one did the",
           "clear": true,
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.2195,
+             41.7475
             ],
             "value": "WAVE 1",
             "label": "MARCH 27, 1964",
@@ -4766,9 +4781,9 @@
            }
           ],
           "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.08
+           "lon": -124.197,
+           "lat": 41.7545,
+           "span": 0.072
           }
          },
          {
@@ -4777,8 +4792,8 @@
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.2195,
+             41.7475
             ],
             "value": "WAVE 2",
             "label": "A SMALLER ONE",
@@ -4786,9 +4801,9 @@
            }
           ],
           "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.08
+           "lon": -124.197,
+           "lat": 41.7545,
+           "span": 0.072
           }
          },
          {
@@ -4797,50 +4812,29 @@
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.2195,
+             41.7475
             ],
             "value": "40 MINUTES",
             "label": "NOTHING HAPPENS"
            }
           ],
           "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.08
+           "lon": -124.197,
+           "lat": 41.7545,
+           "span": 0.072
           }
-         },
-         {
-          "at": "So shop owners went",
-          "clear": true,
-          "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.06
-          },
-          "places": [
-           {
-            "name": "Front Street",
-            "lon": -124.2005,
-            "lat": 41.7505,
-            "kind": "pin",
-            "label": "Front Street"
-           }
-          ]
-         },
-         {
-          "at": 51,
-          "view": {
-           "lon": -124.2005,
-           "lat": 41.7525,
-           "span": 0.08
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true,
         "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "So shop owners went",
+       "photo": "repo:episodes/northern-california/media/front_street.jpg",
+       "on_screen_text": "Front Street, boarded up after the waves, 1964"
       }
      ]
     },
@@ -4854,16 +4848,16 @@
         "steps": [
          {
           "view": {
-           "lon": -124.198,
-           "lat": 41.7505,
-           "span": 0.1
+           "lon": -124.17,
+           "lat": 41.735,
+           "span": 0.34
           },
           "date": "2025-06-01/2025-09-15",
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.27,
+             41.725
             ],
             "value": "WAVE 3",
             "label": "JUST BEFORE ONE IN THE MORNING",
@@ -4889,16 +4883,16 @@
         "steps": [
          {
           "view": {
-           "lon": -124.198,
+           "lon": -124.21,
            "lat": 41.745,
-           "span": 0.116
+           "span": 0.22
           },
           "date": "2025-06-01/2025-09-15",
           "callouts": [
            {
             "where": [
-             -124.222,
-             41.745
+             -124.27,
+             41.735
             ],
             "value": "WAVE 4",
             "label": "THE BIGGEST",
@@ -4908,14 +4902,14 @@
           "arrows": [
            {
             "from": [
-             -124.215,
-             41.732
+             -124.235,
+             41.722
             ],
             "to": [
              -124.2,
-             41.7515
+             41.75
             ],
-            "color": "blue",
+            "color": "red",
             "bend": 0.2
            }
           ]
@@ -4932,34 +4926,48 @@
        "on_screen_text": "A home on Front Street, broken in half, 1964"
       },
       {
-       "type": "photo",
-       "at": "pushed cars through shop",
-       "photo": "repo:episodes/northern-california/media/front_street.jpg",
-       "on_screen_text": "Broken shop windows boarded up, Front Street, 1964"
-      },
-      {
        "type": "map",
-       "at": "and set fuel tanks",
+       "at": "pushed cars through shop",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -124.195,
-           "lat": 41.752,
-           "span": 0.085
+           "lon": -124.185,
+           "lat": 41.762,
+           "span": 0.075
           },
           "date": "2025-06-01/2025-09-15",
           "callouts": [
            {
             "where": [
-             -124.214,
-             41.746
+             -124.206,
+             41.7575
+            ],
+            "value": "CARS",
+            "label": "THROUGH SHOP WINDOWS",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and set fuel tanks",
+          "clear": true,
+          "callouts": [
+           {
+            "where": [
+             -124.206,
+             41.7575
             ],
             "value": "FUEL TANKS",
             "label": "BURNED FOR DAYS",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -124.185,
+           "lat": 41.762,
+           "span": 0.075
+          }
          }
         ],
         "cut": true,
@@ -4978,16 +4986,16 @@
         "steps": [
          {
           "view": {
-           "lon": -124.2,
-           "lat": 41.7535,
-           "span": 0.075
+           "lon": -124.199,
+           "lat": 41.7575,
+           "span": 0.06
           },
           "date": "2025-06-01/2025-09-15",
           "callouts": [
            {
             "where": [
-             -124.216,
-             41.7455
+             -124.2175,
+             41.752
             ],
             "value": "29",
             "label": "CITY BLOCKS HIT",
@@ -5057,13 +5065,13 @@
       },
       {
        "type": "photo",
-       "at": "but it never got",
+       "at": "heart back. Three blocks",
        "photo": "repo:episodes/northern-california/media/barber_shop.jpg",
        "now": {
         "lon": -124.1995,
         "lat": 41.7527,
         "span": 0.06,
-        "at": "cleared for a walkway",
+        "at": "were cleared for a",
         "then": "1964",
         "label": "SECOND STREET"
        },
@@ -7397,8 +7405,14 @@
      "text": "So a huge machine was built to move that water, and it starts up here. Shasta Dam was finished in 1945, six hundred and two feet high, and behind it the valley filled with water. There was a mining town in that valley, called Kennett. Today it lies under about four hundred feet of lake, and families rent houseboats on the water above it.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:CA Aqueduct crossing Interstate 5, 1968 (26251731774).jpg",
+       "on_screen_text": "The California Aqueduct, 1968"
+      },
+      {
+       "type": "map",
+       "at": "and it starts up",
        "map": {
         "steps": [
          {
@@ -7969,7 +7983,7 @@
       },
       {
        "type": "map",
-       "at": "turned it around and",
+       "at": "it through the mountains",
        "map": {
         "steps": [
          {
@@ -10261,7 +10275,7 @@
       },
       {
        "type": "photo",
-       "at": "spent the next twenty",
+       "at": "twenty years asking for",
        "photo": "File:Klamath tribes dam removal demo (208453581).jpg",
        "on_screen_text": "Calling for the dams to come down, 2006"
       }
@@ -10315,12 +10329,6 @@
       {
        "type": "photo",
        "at": "the largest dam removal",
-       "photo": "File:Iron Gate Dam removal.jpg",
-       "on_screen_text": "Iron Gate Dam coming out, July 2024"
-      },
-      {
-       "type": "photo",
-       "at": "and the last of",
        "photo": "File:Former Site of Iron Gate Dam.jpg",
        "on_screen_text": "Where Iron Gate Dam stood, September 2024"
       },
@@ -11483,16 +11491,16 @@
        "type": "photo",
        "at": "In 1942, the United",
        "photo": "File:Woodland, California. Evacuees of Japanese ancestry are boarding a special train for Merced Assembl . . . - NARA - 537818.jpg",
+       "year": 1942,
        "on_screen_text": "Woodland, California, May 20, 1942"
       },
       {
        "type": "photo",
-       "at": "Two thirds of them",
+       "at": "from their homes on",
        "photo": "File:Woodland, California. Farm families of Japanese ancestry waiting at the railroad station for the sp . . . - NARA - 537809.jpg",
        "on_screen_text": "Waiting for the train, Woodland, 1942"
       }
-     ],
-     "year": 1942
+     ]
     },
     {
      "text": "One of the ten camps was built here, at Tule Lake, in the far northeast corner of California. At its peak, it held eighteen thousand seven hundred and eighty-nine people behind barbed wire. All of Modoc County, the county around it, has fewer than half that many people today.",
@@ -11582,7 +11590,7 @@
         "lon": -121.3747,
         "lat": 41.8894,
         "span": 0.1,
-        "at": "and the corner went",
+        "at": "corner went quiet again",
         "then": "1943",
         "label": "THE CAMP"
        },
@@ -12160,7 +12168,7 @@
       },
       {
        "type": "photo",
-       "at": "threw sparks on Highway",
+       "at": "a piece of metal",
        "photo": "File:180723-FS-Shasta-Trinity-BK-001 (44217783411).jpg",
        "on_screen_text": "The Carr Fire, July 2018"
       },
@@ -12990,22 +12998,46 @@
           "highlight": [
            "file:region7.geojson@red"
           ]
+         },
+         {
+          "at": "The mountains turned the",
+          "callouts": [
+           {
+            "where": [
+             -125.75,
+             40.1
+            ],
+            "value": "NO ROAD",
+            "label": "THE MOUNTAINS TURNED IT AWAY"
+           }
+          ],
+          "view": {
+           "lon": -122.203,
+           "lat": 41.34,
+           "span": 12.576
+          }
+         },
+         {
+          "at": "and the big trees",
+          "callouts": [
+           {
+            "where": [
+             -125.75,
+             41.6
+            ],
+            "value": "FEW MILLS",
+            "label": "THE BIG TREES RAN OUT"
+           }
+          ],
+          "view": {
+           "lon": -122.203,
+           "lat": 41.34,
+           "span": 12.576
+          }
          }
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "The mountains turned the",
-       "photo": "File:Lost Coast Trail, The King Range National Conservation Area (50212489212).jpg",
-       "on_screen_text": "The Lost Coast, King Range"
-      },
-      {
-       "type": "photo",
-       "at": "and the big trees",
-       "photo": "File:INDISCRIMINATE LOGGING HAS DESTROYED TIMBER ON SLOPES OF THE REDWOOD CREEK WATER SHED, CAUSING - NARA - 542864.jpg",
-       "on_screen_text": "Redwood Creek, 1972"
       },
       {
        "type": "film",
@@ -13015,10 +13047,35 @@
        "on_screen_text": "Ferndale, December 1964"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "the water was sent",
-       "photo": "File:CA Aqueduct crossing Interstate 5, 1968 (26251731774).jpg",
-       "on_screen_text": "The California Aqueduct, 1968"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -121.4,
+           "lat": 38.941,
+           "span": 12.87
+          },
+          "arrows": [
+           {
+            "from": [
+             -122.35,
+             40.5
+            ],
+            "to": [
+             -120.9,
+             37.4
+            ],
+            "color": "blue",
+            "bend": 0.12,
+            "label": "Water goes south"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       },
       {
        "type": "photo",
@@ -13027,25 +13084,32 @@
        "on_screen_text": "Pelican Bay State Prison, July 2009"
       },
       {
-       "type": "photo",
-       "at": "Then came the fires",
-       "photo": "File:09282020-FS-AugustComplex-MM-02.jpg",
-       "on_screen_text": "The August Complex fire, September 2020"
-      },
-      {
        "type": "map",
-       "at": "No single one of",
+       "at": "Then came the fires",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -122.203,
-           "lat": 40.358,
-           "span": 12.969
+           "lon": -122.288,
+           "lat": 40.849,
+           "span": 9.825
           },
           "highlight": [
-           "file:region7.geojson@red"
+           "file:region7.geojson@neutral",
+           "file:burn_2000_2025.geojson@accent"
           ]
+         },
+         {
+          "at": "No single one of",
+          "clear": true,
+          "highlight": [
+           "file:region7.geojson@red"
+          ],
+          "view": {
+           "lon": -122.288,
+           "lat": 40.849,
+           "span": 9.825
+          }
          }
         ],
         "cut": true
@@ -13063,9 +13127,9 @@
         "steps": [
          {
           "view": {
-           "lon": -122.288,
-           "lat": 40.849,
-           "span": 9.825
+           "lon": -122.182,
+           "lat": 40.85,
+           "span": 8.88
           },
           "highlight": [
            "file:counties7.geojson@accent"
@@ -13100,9 +13164,9 @@
            }
           ],
           "view": {
-           "lon": -122.288,
-           "lat": 40.849,
-           "span": 9.825
+           "lon": -122.182,
+           "lat": 40.85,
+           "span": 8.88
           }
          }
         ],
@@ -13127,9 +13191,9 @@
         "steps": [
          {
           "view": {
-           "lon": -124.055,
+           "lon": -124.035,
            "lat": 41.53,
-           "span": 0.16
+           "span": 0.1
           },
           "places": [
            {

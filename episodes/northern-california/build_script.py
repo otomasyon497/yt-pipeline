@@ -37,7 +37,7 @@ def push_span(span):
         return max(2.55, round(span * 0.85, 3))
     if span > 2.0:
         return max(2.05, round(span * 0.75, 3))
-    return max(0.08, round(span * 0.62, 3))
+    return max(min(span, 0.08), round(span * 0.62, 3))  # never wider than the view itself
 
 
 def word_at(text, at):

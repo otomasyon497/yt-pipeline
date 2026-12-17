@@ -21,7 +21,7 @@ HOOK = near(-124.5, 41.7, 2.75)    # Del Norte County in the hook: the same fram
 CAV = near(-119.9, 37.3, 24.0)       # California
 DNV = near(-124.15, 41.68, 2.1)      # Del Norte County and the sea in front of it
 TRV = near(-123.1, 40.68, 3.4)       # Trinity County
-CCV = near(-124.198, 41.7505, 0.1)   # Crescent City
+CCV = near(-124.197, 41.7545, 0.072)  # Crescent City (kept inland: aerial photographs end at sea)
 NORTHEND = near(-123.78, 39.79, 0.5)  # Rockport to Leggett
 EELV = near(-123.9, 40.15, 3.2)      # the Eel River, Willits to Eureka
 LCGV = near(-124.13, 41.645, 0.26)   # Last Chance Grade
@@ -109,7 +109,7 @@ PH_TULEGEN = "Tule Lake Relocation Center, Newell, California. A general view, s
 PH_PBAIR = "Aerial shot of Pelican Bay State Prison, taken 27-July-2009.jpg"
 PH_PB = "PelicanBayStatePrison.jpg"
 PH_SUS1 = "Downtown Susanville 1.jpg"
-PH_AUG1, PH_AUG2 = "09272020-FS-AugustComplex-MM-01.jpg", "09282020-FS-AugustComplex-MM-02.jpg"
+PH_AUG1 = "09272020-FS-AugustComplex-MM-01.jpg"
 PH_AUGROAD = "09282020-FS-AugustComplex-KC-02.jpg"
 PH_CARR1 = "180723-FS-SHF-BJ-003 (44237384981).jpg"
 PH_CARR2 = "180723-FS-Shasta-Trinity-BK-001 (44217783411).jpg"
@@ -179,6 +179,17 @@ def satm(at, *steps, **kw):
     return s
 
 
+SOFT = {PH_DEDIC}  # a soft scan with no sharper copy: rebuilt on the runner
+_photo = photo
+
+
+def photo(at, name, text=None, crop=None, **kw):  # noqa: F811
+    d = _photo(at, name, text, crop, **kw)
+    if name in SOFT:
+        d["photo_restore"] = True
+    return d
+
+
 def document(at, text, highlight, source):
     return {"type": "document", "at": at, "document": {"text": text, "highlight": highlight, "source": source}}
 
@@ -231,8 +242,8 @@ P("P0",
 P("P1",
   photo(0, PH_UP, "Coast redwoods, Redwood National Park, 2025"),
   m("so it should be", v(REGC, highlight=[REG])),
-  photo("the famous coast highway", PH_BIXBY, "Highway 1 at Big Sur, 2016"),
-  photo("the town that lies", PH_HOUSEBOAT, "Shasta Lake, 2016"),
+  photo("Today on Ink", PH_BIXBY, "Highway 1 at Big Sur, 2016"),
+  satm("the town that lies", v(near(-122.40, 40.75, 0.26), date=SU)),
   photo("and the river that", PH_IGOUT, "Taking out Iron Gate Dam, Klamath River, July 2024"),
   m("Look at the top", v(near(-122.8, 40.4, 8.4), highlight=[REG]),
     step("and follow the coast", clear=True, view=near(-123.95, 39.72, 1.9), routes=[line("hwy1", "Highway 1", seconds=2.4)]),
@@ -270,10 +281,10 @@ P("P4",
   satm("but a town cannot", v(near(-122.942, 40.735, 0.16), date=SU, places=[WEAVERVILLE])),
   photo("So there is very", PH_ALPS25, "The Salmon Mountains from the air, 1925", CROP_ALPS))
 P("P5",
-  m(0, v(EELV, routes=[line("nwp", "The railroad", "accent", 4.2, on=EELV)], places=[EUREKA]),
-    step("was finished in 1914", callouts=[call(-125.0, 40.15, "1914", "THE LAST SPIKE")])),
+  photo(0, PH_EELRAIL, "The railroad along the Eel River, 1971"),
+  m("was finished in 1914", v(EELV, routes=[line("nwp", "The railroad", "accent", 3.0, on=EELV)], places=[EUREKA],
+                              callouts=[call(-125.0, 40.15, "1914", "THE LAST SPIKE")])),
   film("Floods and slides closed", FLOOD, 1246, "The railroad after the flood of 1964"),
-  photo("the trains stopped in", PH_EELRAIL, "The railroad along the Eel River, 1971"),
   m("and today the plan", v(near(-123.85, 40.25, 1.6), routes=[line("nwp", "Great Redwood Trail (plan)", "blue", 2.4, on=near(-123.85, 40.25, 1.6))])))
 P("P6",
   m(0, v(near(-124.13, 41.66, 0.5), routes=[line("lcg", "Highway 101")], places=[CRESCENT, LCG]),
@@ -306,8 +317,8 @@ P("P9",
   stat("By the 1960s, almost", "ALMOST 90%", "of the original redwood forest had been logged by the 1960s", "National Park Service"))
 P("P10",
   chart(0, "New homes started in the United States", "million a year", [["1946", 1.02], ["1950", 1.90]], "US Census Bureau, via FRED",
-        reveal=["the whole country was"], highlight=1),
-  photo("and these hills had", PH_STACK, "Stacked redwood lumber, 1972"),
+        reveal=["After the Second World"], highlight=1),
+  photo("the whole country was", PH_STACK, "Stacked redwood lumber, 1972"),
   m("In Humboldt County, twenty-four", v(near(-124.4, 40.75, 3.0), highlight=[HUM],
                                          callouts=[call(-125.2, 40.75, "160", "MILLS, FOUR YEARS LATER", count_from=24, color="gold")])),
   photo("and through the 1950s", PH_MEASURE, "Measuring redwood logs, Crescent City, 1972"))
@@ -324,9 +335,10 @@ P("P12",
 P("P13",
   photo(0, PH_DEDIC, "Dedicating a grove in the new park, August 1969"),
   m("and ten years later", v(near(-124.1, 41.25, 1.1), places=[REDWOODNP],
-                             callouts=[call(-124.4, 41.33, "+48,000", "ACRES ADDED IN 1978", color="gold")])),
-  photo("most of them already", PH_TRUCKPARK, "Log trucks driving through the park, 1972"),
-  stat("Washington promised to look", "$45,000", "the most that some laid-off timber workers received",
+                             callouts=[call(-124.4, 41.33, "+48,000", "ACRES ADDED IN 1978", color="gold")]),
+    step("most of them already", callouts=[call(-124.4, 41.13, "39,000", "OF THEM ALREADY LOGGED", color="red")])),
+  photo("Washington promised to look", PH_TRUCKPARK, "Log trucks driving through the park, 1972"),
+  stat("and some of them received", "$45,000", "the most that some laid-off timber workers received",
        "US General Accounting Office, HRD-94-16BR"),
   m("When auditors came back", v(near(-124.6, 41.0, 4.0), highlight=[HUM, DEL],
                                  callouts=[call(-125.7, 41.2, "FEW", "WORKERS WERE RETRAINED", color="red")])),
@@ -340,34 +352,33 @@ P("P14",
 # ================================================================== 3. Twice in One Year
 P("P15",
   m(0, v(DNV, highlight=[DEL], places=[CRESCENT])),
-  film("On the evening of", QUAKE, 30.5, "Alaska, March 27, 1964"),
+  {**film("On the evening of", QUAKE, 30.5, "Alaska, March 27, 1964"), "year": 1964},
   film("and it sent a", QUAKE, 336, "The wave crossing the Pacific, a NOAA model"),
-  m("Just before midnight, the", v(near(-124.25, 41.74, 0.5), places=[CRESCENT], arrows=[arrow((-124.45, 41.66), (-124.21, 41.742))])),
-  year=1964)
+  m("Just before midnight, the", v(near(-124.25, 41.74, 0.5), places=[CRESCENT], arrows=[arrow((-124.45, 41.66), (-124.21, 41.742))])))
 P("P16",
   photo(0, PH_MARINA, "Crescent City harbor, 2012"),
-  satm("A wave had come in", v(CCV, date=SU, callouts=[call(-124.222, 41.745, "1960", "WET THE DOCKS AND WENT HOME", color="blue")]),
-       step("This one did the", clear=True, callouts=[call(-124.222, 41.745, "WAVE 1", "MARCH 27, 1964", color="blue")]),
-       step("and then a smaller", clear=True, callouts=[call(-124.222, 41.745, "WAVE 2", "A SMALLER ONE", color="blue")]),
-       step("for about forty minutes", clear=True, callouts=[call(-124.222, 41.745, "40 MINUTES", "NOTHING HAPPENS")]),
-       step("So shop owners went", clear=True, view=near(-124.2005, 41.7525, 0.06), places=[pin("Front Street", -124.2005, 41.7505)])))
+  satm("and the lowest streets", v(CCV, date=SU, callouts=[call(-124.2195, 41.7475, "1960", "WET THE DOCKS AND WENT HOME", color="blue")]),
+       step("This one did the", clear=True, callouts=[call(-124.2195, 41.7475, "WAVE 1", "MARCH 27, 1964", color="blue")]),
+       step("and then a smaller", clear=True, callouts=[call(-124.2195, 41.7475, "WAVE 2", "A SMALLER ONE", color="blue")]),
+       step("for about forty minutes", clear=True, callouts=[call(-124.2195, 41.7475, "40 MINUTES", "NOTHING HAPPENS")])),
+  photo("So shop owners went", PH_FRONT, "Front Street, boarded up after the waves, 1964"))
 P("P17",
-  satm(0, v(CCV, date=SU, callouts=[call(-124.222, 41.745, "WAVE 3", "JUST BEFORE ONE IN THE MORNING", color="blue")])),
+  satm(0, v(near(-124.17, 41.735, 0.34), date=SU, callouts=[call(-124.27, 41.725, "WAVE 3", "JUST BEFORE ONE IN THE MORNING", color="blue")])),
   photo("and behind it the", PH_LOWTIDE, "Low tide at Crescent City, 1972"),
-  satm("Then came the fourth", v(CCV, date=SU, callouts=[call(-124.222, 41.745, "WAVE 4", "THE BIGGEST", color="red")],
-                                 arrows=[arrow((-124.215, 41.732), (-124.2, 41.7515))])),
+  satm("Then came the fourth", v(near(-124.21, 41.745, 0.22), date=SU, callouts=[call(-124.27, 41.735, "WAVE 4", "THE BIGGEST", color="red")],
+                                 arrows=[arrow((-124.235, 41.722), (-124.2, 41.75), "red")])),
   photo("It lifted houses built", PH_HOME, "A home on Front Street, broken in half, 1964"),
-  photo("pushed cars through shop", PH_FRONT, "Broken shop windows boarded up, Front Street, 1964"),
-  satm("and set fuel tanks", v(near(-124.195, 41.752, 0.085), date=SU,
-                               callouts=[call(-124.214, 41.746, "FUEL TANKS", "BURNED FOR DAYS", color="red")])))
+  satm("pushed cars through shop", v(near(-124.185, 41.762, 0.075), date=SU,
+                                      callouts=[call(-124.206, 41.7575, "CARS", "THROUGH SHOP WINDOWS", color="red")]),
+       step("and set fuel tanks", clear=True, callouts=[call(-124.206, 41.7575, "FUEL TANKS", "BURNED FOR DAYS", color="red")])))
 P("P18",
-  satm(0, v(near(-124.2, 41.7535, 0.075), date=SU, callouts=[call(-124.216, 41.7455, "29", "CITY BLOCKS HIT", color="blue")])),
+  satm(0, v(near(-124.199, 41.7575, 0.06), date=SU, callouts=[call(-124.2175, 41.752, "29", "CITY BLOCKS HIT", color="blue")])),
   photo("with a hundred and", PH_ODD, "The Odd Fellows Hall, moved thirty feet, 1964"),
   m("and eleven people were", v(near(-124.2, 41.66, 0.7), places=[CRESCENT, KLAMATH],
                                 callouts=[call(-124.4, 41.62, "11", "PEOPLE DEAD ALONG THIS SHORE", color="red")])),
   photo("The town did rebuild", PH_CC12, "Crescent City, 2012"),
-  photo("but it never got", PH_BARBER, "A barber shop carried across Second Street, 1964",
-        now={"lon": -124.1995, "lat": 41.7527, "span": 0.06, "at": "cleared for a walkway", "then": "1964", "label": "SECOND STREET"}))
+  photo("heart back. Three blocks", PH_BARBER, "A barber shop carried across Second Street, 1964",
+        now={"lon": -124.1995, "lat": 41.7527, "span": 0.06, "at": "were cleared for a", "then": "1964", "label": "SECOND STREET"}))
 P("P19",
   m(0, v(DNV, highlight=[DEL], places=[CRESCENT, KLAMATH]),
     step("a warm storm ran", clear=True, view=near(-124.3, 40.9, 5.4), arrows=[arrow((-126.4, 39.6), (-124.0, 40.6), "red", "Warm storm")]),
@@ -401,7 +412,8 @@ P("P24",
     step("About three quarters of", callouts=[call(-127.2, 40.6, "75%", "OF THE RAIN AND SNOW", color="blue")]),
     step("but eighty percent of", callouts=[call(-124.6, 34.4, "80%", "OF THE WATER DEMAND", color="gold")])))
 P("P25",
-  m(0, v(near(-121.4, 38.6, 9.5), places=[SHASTADAM, SACRAMENTO],
+  photo(0, PH_AQUEDUCT, "The California Aqueduct, 1968"),
+  m("and it starts up", v(near(-121.4, 38.6, 9.5), places=[SHASTADAM, SACRAMENTO],
          arrows=[arrow((-122.35, 40.5), (-120.6, 36.6), "blue", "Water goes south", 0.12)]),
     step("Shasta Dam was finished", clear=True, view=near(-122.4, 40.73, 0.5), places=[SHASTADAM])),
   photo("six hundred and two", PH_SHASTA, "Shasta Dam, 2017", from_map=[-122.4189, 40.7186]),
@@ -411,7 +423,7 @@ P("P25",
 P("P26",
   m(0, v(near(-123.3, 41.0, 3.2), routes=[line("trinity", "Trinity River", "blue", 3.0)])),
   photo("In 1964, two new", PH_TDAM3, "Trinity Dam, 2004"),
-  m("turned it around and", v(near(-122.3, 40.0, 3.6), places=[TRINITYDAM],
+  m("it through the mountains", v(near(-122.3, 40.0, 3.6), places=[TRINITYDAM],
                               arrows=[arrow((-122.76, 40.7), (-121.95, 39.2), "blue", "To the Central Valley", -0.15)])),
   m("In those years, up", v(near(-122.95, 40.75, 1.2), routes=[line("trinity", "Trinity River", "blue", 1.0, on=near(-122.95, 40.75, 1.2))], places=[LEWISTON],
                             callouts=[call(-123.2, 40.55, "UP TO 90%", "OF THE FLOW TAKEN AWAY", color="red")]),
@@ -425,11 +437,10 @@ P("P27",
     step("and in 2002, more", clear=True, view=near(-123.6, 41.65, 2.6), routes=[line("klamath", "Klamath River", "blue", 0.8, on=near(-123.6, 41.65, 2.6))],
          callouts=[call(-124.5, 41.95, "30,000+", "SALMON DEAD IN 2002", color="red")])),
   photo("The tribes who have", PH_YUROK, "Yurok fishing on the Klamath, 2011"),
-  photo("spent the next twenty", PH_RALLY, "Calling for the dams to come down, 2006"))
+  photo("twenty years asking for", PH_RALLY, "Calling for the dams to come down, 2006"))
 P("P28",
   satm(0, {"view": IGV, "compare": IG_WIPE}, step("and here is the", view=IGV, places=[IRONGATE])),
-  photo("the largest dam removal", PH_IGOUT, "Iron Gate Dam coming out, July 2024"),
-  photo("and the last of", PH_IGAFTER, "Where Iron Gate Dam stood, September 2024"),
+  photo("the largest dam removal", PH_IGAFTER, "Where Iron Gate Dam stood, September 2024"),
   m("Within two years, more", v(near(-123.2, 41.85, 3.6), routes=[line("", "", "blue", 2.4, LINES["klamath"][::-1])],
                                 callouts=[call(-124.35, 42.25, "20,000+", "CHINOOK SALMON BACK", color="teal")])))
 P("P29",
@@ -444,8 +455,8 @@ P("P30", photo(0, PH_KWILD, "The upper Klamath River, 2016"), ask=("the quiet la
 P("P31",
   m(0, v(near(-121.8, 40.6, 9.0), layer="night", highlight=[REG]),
     step("it looks at a", view=near(-121.6, 41.2, 6.6), layer="night")),
-  photo("In 1942, the United", PH_WOOD1, "Woodland, California, May 20, 1942"),
-  photo("Two thirds of them", PH_WOOD2, "Waiting for the train, Woodland, 1942"), year=1942)
+  photo("In 1942, the United", PH_WOOD1, "Woodland, California, May 20, 1942", year=1942),
+  photo("from their homes on", PH_WOOD2, "Waiting for the train, Woodland, 1942"))
 P("P32",
   m(0, v(near(-121.2, 41.6, 3.0), highlight=[MOD], places=[TULELAKE])),
   photo("At its peak, it", PH_TULE1, "Tule Lake, November 3, 1942"),
@@ -453,7 +464,7 @@ P("P32",
       call(-122.0, 41.8, "18,789", "IN THE CAMP, AT ITS PEAK", color="red"), call(-122.0, 41.3, "8,426", "IN MODOC COUNTY, 2025")])))
 P("P33",
   photo(0, PH_TULEGEN, "Tule Lake, February 1943",
-        now={"lon": -121.3747, "lat": 41.8894, "span": 0.1, "at": "and the corner went", "then": "1943", "label": "THE CAMP"}),
+        now={"lon": -121.3747, "lat": 41.8894, "span": 0.1, "at": "corner went quiet again", "then": "1943", "label": "THE CAMP"}),
   m("In Del Norte County", v(DNV, highlight=[DEL], callouts=[call(-124.85, 41.75, "20%", "OUT OF WORK, AS REPORTED", color="red")])),
   satm("California chose a site", v(near(-124.15, 41.85, 0.12), date=SU, places=[PELICAN])))
 P("P34",
@@ -481,7 +492,7 @@ P("P38",
 P("P39",
   m(0, v(near(-122.7, 40.68, 1.0), routes=[line("sr299", "Highway 299", "neutral", 1.6, on=near(-122.7, 40.68, 1.0))], places=[REDDING],
          callouts=[call(-122.95, 40.5, "111°F", "JULY 23, 2018", color="red")])),
-  photo("threw sparks on Highway", PH_CARR2, "The Carr Fire, July 2018"),
+  photo("a piece of metal", PH_CARR2, "The Carr Fire, July 2018"),
   m("Within days, the fire", v(near(-122.6, 40.68, 0.9), highlight=[CARR], places=[REDDING])),
   photo("and it was spinning", PH_CARR1, "The Carr Fire near homes, July 2018"))
 P("P40",
@@ -517,20 +528,20 @@ P("P44",
 
 # ================================================================== Ending: The Bears at the Bridge
 P("P45",
-  m(0, v(REGC, highlight=[REG])),
-  photo("The mountains turned the", PH_LOST2, "The Lost Coast, King Range"),
-  photo("and the big trees", PH_INDISC, "Redwood Creek, 1972"),
+  m(0, v(REGV, highlight=[REG]),
+    step("The mountains turned the", callouts=[call(-125.75, 40.1, "NO ROAD", "THE MOUNTAINS TURNED IT AWAY")]),
+    step("and the big trees", callouts=[call(-125.75, 41.6, "FEW MILLS", "THE BIG TREES RAN OUT")])),
   film("The sea and the", FLOOD, 1031, "Ferndale, December 1964"),
-  photo("the water was sent", PH_AQUEDUCT, "The California Aqueduct, 1968"),
+  m("the water was sent", v(near(-121.4, 38.9, 9.5), arrows=[arrow((-122.35, 40.5), (-120.9, 37.4), "blue", "Water goes south", 0.12)])),
   photo("and the jobs that", PH_PBAIR, "Pelican Bay State Prison, July 2009"),
-  photo("Then came the fires", PH_AUG2, "The August Complex fire, September 2020"),
-  m("No single one of", v(REGV, highlight=[REG])))
+  m("Then came the fires", v(REGV, highlight=[REGN, BURN00]),
+    step("No single one of", clear=True, highlight=[REG])))
 P("P46",
   m(0, v(REGV, highlight=[COUNTIES], callouts=[call(*SEA, "7 OF 7", "FEWER PEOPLE THAN IN 2020", color="red")]),
     step("and in every one", clear=True, highlight=[COUNTIES], callouts=[call(*SEA, "7 OF 7", "MORE DEATHS THAN BIRTHS", color="red")])))
 P("P47",
   photo(0, PH_MOUTH, "The mouth of the Klamath River"),
-  m("where the old highway", v(near(-124.055, 41.53, 0.16), places=[OLDBRIDGE])),
+  m("where the old highway", v(near(-124.035, 41.53, 0.10), places=[OLDBRIDGE])),
   photo("One end of it", PH_BEARS, "The two bears on the old bridge, Klamath", CROP_BEARS, from_map=[-124.0451, 41.5241]),
   film("that watched the town", FLOOD, 1066.5, "The flood at Klamath, December 1964"))
 P("P48",

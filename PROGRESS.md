@@ -1605,3 +1605,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   photo_restore did not lift the Documerica scans). New tools/photo_probe.py (+ tools.yml option) measures Commons candidates on a runner (this PC gets 429
   from upload.wikimedia.org): 7 photos replaced (sawmill 1972, Scotia burner at night, Nixon+LBJ in Eureka 27 Aug 1969, old sawdust burner, Humboldt Bay
   mud flats, California Aqueduct 2012, Downtown Susanville 2). STORYBOARD 50184144089 (commit 44a1a36) running. NEXT: sheets, full render, download.
+- 2026-12-18 ~02:55 TR: storyboard 50184144089 PASSED and reviewed (all 17 sheets): fixed quake film starts (34.5 s shaking, 342 s NOAA model; 336 was
+  Alaska wreckage under a NOAA caption) and the night burner (543002 read as a burning truck -> 543020). FULL RENDER 50187556696 (commit 08fcc01) running.
+  Artifacts deleted. NEXT: fetch_episode.ps1 northern-california -Delete, delete run artifacts, Turkish morning report. No upload before the user's OK.

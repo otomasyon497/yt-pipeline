@@ -509,7 +509,8 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         if r.path and (credit := line_credit(r.path)):
             plan.credits.add(credit)
         routes.append((r, pts))
-        frame_items.append(("line", pts))
+        if not r.cross:
+            frame_items.append(("line", pts))
     arrows = []
     for a in step.arrows:
         p0, p1 = resolve_point(a.from_), resolve_point(a.to)

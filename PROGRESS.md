@@ -1598,3 +1598,4 @@ comment. Audio of the long render was never checked. No further work planned unl
   geo/make_regions.py done (region7, counties, burn_*, federal, flat, wv_over); geo/make_lines.py: lines.json has hwy1, lcg, us199, i5, sr299, trinity, eel, klamath; us101 + nwp
   still fail (a gap). New photo source "repo:" in pipeline/commons.py. NEXT: us101/nwp lines, shots.py (one picture per idea, each matching its sentence), build_script.py
   stage 2, episode_check, storyboard/stills on Actions, full render, download, covers. Time limit: the user wakes up expecting the video.
+- 2026-12-18 ~00:55 TR: northern-california STAGE 2 WRITTEN (shots.py: 165 shots, build_script.py assembles them; Route.cross in schema/maps = a line that runs past the frame). Storyboard run started on Actions; then fix, full render (thumbnails=false), download, delete release, covers. No upload before the user's OK.

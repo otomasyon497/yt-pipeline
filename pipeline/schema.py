@@ -137,6 +137,8 @@ class Route(BaseModel):
     label: Optional[str] = None
     color: Tint = "accent"
     seconds: float = Field(3.0, gt=0.3, le=15)  # time to draw the line
+    # True: a river or road that runs on past the frame; it is drawn, but does not pull the camera back to show all of it
+    cross: bool = False
 
     @model_validator(mode="after")
     def _ends(self):

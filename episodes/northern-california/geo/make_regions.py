@@ -60,3 +60,13 @@ for i, row in enumerate(on):  # one box per run of gentle cells, joined and roun
 fl = P(unary_union(cells)).buffer(500).buffer(-1000).buffer(500).intersection(R)
 fl = poly(unary_union([q for q in shapely.get_parts(fl) if q.area > 4e6]))
 print(f"flat as drawn {100*fl.area/R.area:.1f} % (measured 35.5)"); write("flat.geojson", "Gentle land (slope under 5 degrees)", [I(fl.simplify(300))], "USGS 3DEP", 0.0005)
+
+# Layers cut to one county (flat_modoc, federal_trinity, burn00_trinity, burn21_trinity), so a county view stays on its county.
+from shapely.geometry import mapping as _mapping, shape as _shape  # noqa: E402
+from shapely.ops import unary_union as _union  # noqa: E402
+_g = lambda n: _union([_shape(f["geometry"]) for f in json.loads((HERE / f"{n}.geojson").read_text(encoding="utf-8"))["features"]]).buffer(0)  # noqa: E731
+for _out, _lay, _cty, _name in (("flat_modoc", "flat", "modoc", "Gentle land"), ("federal_trinity", "federal", "trinity", "Federal land"),
+                                ("burn00_trinity", "burn_2000_2025", "trinity", "Burned since 2000"),
+                                ("burn21_trinity", "burn_2020_2021", "trinity", "Burned in 2020 and 2021")):
+    (HERE / f"{_out}.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": _name},
+        "geometry": _mapping(_g(_lay).intersection(_g(f"county_{_cty}")))}]}), encoding="utf-8")

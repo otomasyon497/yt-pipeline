@@ -98,7 +98,7 @@ def sat(at, lon, lat, span, label=None, date=None, year=None, **kw):
 
 def photo(at, name, text=None, crop=None, **kw):
     """kw: the documentary devices (from_map, now, year, sfx; docs/script-rules.md)."""
-    d = {"type": "photo", "at": at, "photo": name if name.startswith(("File:", "nasa:")) else "File:" + name, **kw}
+    d = {"type": "photo", "at": at, "photo": name if name.startswith(("File:", "nasa:", "repo:")) else "File:" + name, **kw}
     if text:
         d["on_screen_text"] = text
     if crop:

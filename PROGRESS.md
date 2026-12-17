@@ -1568,3 +1568,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   2,980 words ~18.8 min, picture inventory); research.md second pass done (1964, road, trees, water, prisons, fire measurement, power).
   ASKED the user: title + opening. After the pick: verify list at the end of outline.md, tsunami photos (NOAA NCEI), then the script.
   Still open: 23 and 25 Dec community drafts; NM goes public 21 Dec 02:00 TR (comment + pin, A/B check).
+- 2026-12-17 ~23:30 TR: GATE 1 PASSED (northern-california): title 'Why Only 1% of Californians Live in the Far North', opening A (1964). NOW: verify list
+  at the end of outline.md, then drafts/narration.md (~2,980 words) -> Turkish summary -> the user's text OK -> voice.

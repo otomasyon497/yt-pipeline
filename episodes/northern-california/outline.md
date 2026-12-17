@@ -1,6 +1,6 @@
 # Far Northern California: gate 1 (2026-12-17) - 10 Jan 2027, 23:00 UTC
 
-WAITING FOR THE USER'S PICKS: title + opening. No voice and no render before that.
+USER'S PICKS (2026-12-17): title 1 "Why Only 1% of Californians Live in the Far North"; opening A (1964, hit twice). GATE 1 PASSED.
 
 ## Titles (max 55 characters; yt-package score)
 1. Why Only 1% of Californians Live in the Far North   (49, 98) - number; measured: 1.10 % (Claude's pick)

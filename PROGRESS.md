@@ -1600,3 +1600,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   stage 2, episode_check, storyboard/stills on Actions, full render, download, covers. Time limit: the user wakes up expecting the video.
 - 2026-12-18 ~00:55 TR: northern-california STAGE 2 WRITTEN (shots.py: 165 shots, build_script.py assembles them; Route.cross in schema/maps = a line that runs past the frame). Storyboard run started on Actions; then fix, full render (thumbnails=false), download, delete release, covers. No upload before the user's OK.
 - 2026-12-18 ~00:25 TR: episode_check clean except photos (Wikimedia throttled this PC, the runner checks them). STORYBOARD RUN 50160624313 (commit 6456feb) is the current one; earlier ones cancelled. Covers A/B/C made (package_sheet.jpg in Videos). NEXT: look at the sheets, fix, full render (thumbnails=false), tools/fetch_episode.ps1, delete release+tag+artifacts.
+- 2026-12-18 ~03:00 TR: storyboard 50160624313 FAILED (Iron Gate wipe: Sentinel-2 collection 1 has no Feb-Nov 2022 scenes) -> sentinel.py falls back to the older
+  collection "sentinel-2-l2a" for event days, its files already offset-corrected (offset 0). Storyboard 50172928173 FAILED: 7 soft photos (detail < 0.65;
+  photo_restore did not lift the Documerica scans). New tools/photo_probe.py (+ tools.yml option) measures Commons candidates on a runner (this PC gets 429
+  from upload.wikimedia.org): 7 photos replaced (sawmill 1972, Scotia burner at night, Nixon+LBJ in Eureka 27 Aug 1969, old sawdust burner, Humboldt Bay
+  mud flats, California Aqueduct 2012, Downtown Susanville 2). STORYBOARD 50184144089 (commit 44a1a36) running. NEXT: sheets, full render, download.

@@ -1,0 +1,168 @@
+{
+ "text": "Imagine you own a shop on Front Street, and it is the spring of 1964. Do you open again on the same street, or take what is left and go?",
+ "text_hash": "74adf7a216bf88c7",
+ "words": [
+  [
+   "Imagine",
+   0.0,
+   0.56
+  ],
+  [
+   "you",
+   0.64,
+   0.72
+  ],
+  [
+   "own",
+   0.8,
+   0.88
+  ],
+  [
+   "a",
+   0.92,
+   0.96
+  ],
+  [
+   "shop",
+   1.04,
+   1.28
+  ],
+  [
+   "on",
+   1.36,
+   1.44
+  ],
+  [
+   "Front",
+   1.6,
+   1.76
+  ],
+  [
+   "Street,",
+   1.84,
+   2.4
+  ],
+  [
+   "and",
+   2.52,
+   2.64
+  ],
+  [
+   "it",
+   2.72,
+   2.8
+  ],
+  [
+   "is",
+   2.88,
+   2.96
+  ],
+  [
+   "the",
+   3.04,
+   3.12
+  ],
+  [
+   "spring",
+   3.32,
+   3.52
+  ],
+  [
+   "of",
+   3.6,
+   3.68
+  ],
+  [
+   "1964.",
+   3.76,
+   5.52
+  ],
+  [
+   "Do",
+   5.56,
+   5.6
+  ],
+  [
+   "you",
+   5.68,
+   5.76
+  ],
+  [
+   "open",
+   5.84,
+   6.08
+  ],
+  [
+   "again",
+   6.24,
+   6.4
+  ],
+  [
+   "on",
+   6.44,
+   6.48
+  ],
+  [
+   "the",
+   6.56,
+   6.64
+  ],
+  [
+   "same",
+   6.72,
+   6.88
+  ],
+  [
+   "street,",
+   7.04,
+   7.6
+  ],
+  [
+   "or",
+   7.68,
+   7.92
+  ],
+  [
+   "take",
+   8.0,
+   8.16
+  ],
+  [
+   "what",
+   8.24,
+   8.32
+  ],
+  [
+   "is",
+   8.36,
+   8.4
+  ],
+  [
+   "left",
+   8.56,
+   8.88
+  ],
+  [
+   "and",
+   9.0,
+   9.12
+  ],
+  [
+   "go?",
+   9.28,
+   9.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.6,
+ "request_id": "Ton03sMGrZwMYf5lyaFH",
+ "made": 1797537107
+}

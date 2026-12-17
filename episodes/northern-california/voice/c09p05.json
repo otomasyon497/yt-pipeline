@@ -1,0 +1,163 @@
+{
+ "text": "So here is our question: what would it take to bring you up here, a better road, a steady job, or is the emptiness the best thing about it?",
+ "text_hash": "281827c18e835e8b",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "here",
+   0.48,
+   0.64
+  ],
+  [
+   "is",
+   0.68,
+   0.72
+  ],
+  [
+   "our",
+   0.8,
+   0.96
+  ],
+  [
+   "question:",
+   1.2,
+   2.0
+  ],
+  [
+   "what",
+   2.08,
+   2.16
+  ],
+  [
+   "would",
+   2.24,
+   2.32
+  ],
+  [
+   "it",
+   2.4,
+   2.48
+  ],
+  [
+   "take",
+   2.6,
+   2.72
+  ],
+  [
+   "to",
+   2.8,
+   2.88
+  ],
+  [
+   "bring",
+   2.96,
+   3.04
+  ],
+  [
+   "you",
+   3.12,
+   3.2
+  ],
+  [
+   "up",
+   3.28,
+   3.36
+  ],
+  [
+   "here,",
+   3.44,
+   4.0
+  ],
+  [
+   "a",
+   4.04,
+   4.08
+  ],
+  [
+   "better",
+   4.16,
+   4.4
+  ],
+  [
+   "road,",
+   4.6,
+   5.04
+  ],
+  [
+   "a",
+   5.12,
+   5.2
+  ],
+  [
+   "steady",
+   5.36,
+   5.52
+  ],
+  [
+   "job,",
+   5.72,
+   6.32
+  ],
+  [
+   "or",
+   6.48,
+   6.64
+  ],
+  [
+   "is",
+   6.72,
+   6.8
+  ],
+  [
+   "the",
+   6.88,
+   6.96
+  ],
+  [
+   "emptiness",
+   7.04,
+   7.52
+  ],
+  [
+   "the",
+   7.6,
+   7.68
+  ],
+  [
+   "best",
+   7.8,
+   7.92
+  ],
+  [
+   "thing",
+   7.96,
+   8.0
+  ],
+  [
+   "about",
+   8.08,
+   8.32
+  ],
+  [
+   "it?",
+   8.4,
+   8.72
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.72,
+ "request_id": "Lwdyv7NtiIfRSBLLVqRH",
+ "made": 1797537237
+}

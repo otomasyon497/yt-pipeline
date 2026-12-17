@@ -8,9 +8,9 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "words_per_sec": 2.848,
+ "words_per_sec": 3.0,
  "measured_speed": 1.08,
- "measured_from": "west-virginia-coal",
- "words": 2997,
- "seconds": 1052.4
+ "measured_from": "northern-california",
+ "words": 2769,
+ "seconds": 923.1
 }

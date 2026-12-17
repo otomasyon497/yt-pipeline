@@ -12,6 +12,9 @@ Every paragraph carries its source in brackets; the ten open marks of draft 1:
 | 8 | "when the insurance bill comes" | unsourced, replaced: Trinity 2nd of 58 in fire exposure (Dept. of Insurance 2021) |
 | 9 | Prop 50: 64 % | verified: 64.42 % |
 | 10 | Two bears still stand | verified by three secondary sources, no NPS page |
+| 11 | P13: 1978 park enlargement "ten thousand acres" | WRONG, fixed before the voice: 48,000 acres added, 39,000 already logged (NPS area history; the page's "over 10,000" is a partial figure) |
+| 12 | P27: "four power dams ... since 1918" | WRONG, fixed before the voice: first 1918, fourth 1962 (NOAA) |
+| 13 | P24/P26: Trinity dams finished 1964 | verified: Reclamation gives 1964 completion (structures topped out 1962-63) |
 Attributed or soft: Del Norte 20 % unemployment (Prison Legal News 1998, "reported at"); Last Chance Grade detour 8 h (a Caltrans memo says
 at least 6); insurance line in P40 "a house you cannot insure" is a general remark, not a claim about Trinity.
 Still to do on the final text: tools/claim_log.py after script.json exists.

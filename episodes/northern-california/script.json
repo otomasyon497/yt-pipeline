@@ -1,0 +1,361 @@
+{
+ "title": "Why Only 1% of Californians Live in the Far North",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "California@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "SLezbWJOSdw",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/northern-california/research.md and factcheck.md"
+ ],
+ "thumbnail": {
+  "text": "1% LIVE HERE"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "In 1964, the top corner of California lost much of a downtown to the ocean in March, but the year was not finished with it, because just before Christmas a river took a whole town in the very same county. The region around it is bigger than West Virginia, yet barely one percent of Californians live there. So why does almost nobody live in far northern California?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "California"
+          ],
+          "highlight": [
+           "California@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "This is the green and rainy end of a thirsty state, with the tallest trees on Earth, so it should be full of people. Today on Ink & Orbit, we go looking for the famous coast highway that gave up, the town that lies under a lake, and the river that is running free again since its dams were torn out. Look at the top of the map and follow the coast road north with me, because the first reason is the moment it turns away from the sea.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Road That Turned Away",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Highway 1 is the road people picture when they think of California, with the ocean right beside it for hundreds of miles. But north of a tiny place called Rockport, it leaves the water, climbs into the trees, and comes to an end. The state had planned to take it farther up this coast since 1933, and it was still drawn on the state's own map twenty years later. In 1984, the state gave the famous number to the inland road instead, and the coast was left without it.",
+     "shots": []
+    },
+    {
+     "text": "Cut the coast open here, and you can see what the engineers were looking at. King Peak stands more than four thousand feet high, only three miles from the surf. The Bureau of Land Management, which looks after this land now, says it was simply too rugged for highway building. So people gave this shore a name that fits it. They call it the Lost Coast.",
+     "shots": []
+    },
+    {
+     "text": "And the steep ground does not stop at the beach. We measured the slope of the whole region, and only about a third of it is close to level, most of that on the high, dry lava plains in the east. In Trinity County, right in the middle, it is five percent. There is very little room here for a city, even if one wanted to come.",
+     "shots": []
+    },
+    {
+     "text": "The railroad tried as well. Its line up the canyon of the Eel River was finished in 1914, and the river never stopped pulling at it. Floods and slides closed it again and again, the trains stopped in 1998, and today the plan for the old route is a hiking trail.",
+     "shots": []
+    },
+    {
+     "text": "That leaves Highway 101, and south of Crescent City it crosses a slope called Last Chance Grade. Since the 1930s, parts of this road have moved forty feet sideways and thirty feet down. When it closes, the way around runs through Oregon and back, and it takes about eight hours. Last August, California approved a hundred and eighty million dollars just to design a tunnel behind it.",
+     "shots": []
+    },
+    {
+     "text": "Building that tunnel could cost more than two billion dollars, and the county it protects has about twenty-six thousand people. So what would you do? Build it, or let the ocean have the road?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Build the tunnel, or let the road go?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "A Land That Lived on Trees",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "If it is this hard to reach, why did anyone come at all? They came for these. The coast redwood is the tallest living thing on the planet, and the tallest one known grows here, in the national park, three hundred and seventy-nine feet high. Stand the Statue of Liberty next to it, pedestal and all, and the tree still wins.",
+     "shots": []
+    },
+    {
+     "text": "When settlers arrived, there were about two million acres of old redwood forest. With axes and hand saws, a single giant could keep a crew busy for a long time. Then, in the 1930s, came chainsaws and bulldozers, and whole hillsides could fall in days. By the 1960s, almost ninety percent of the original forest had been logged.",
+     "shots": []
+    },
+    {
+     "text": "What drove it was a housing boom. After the Second World War, the whole country was building, and these hills had the lumber. In Humboldt County, twenty-four mills became a hundred and sixty in just four years, and through the 1950s, about one working person in two had a job in lumber.",
+     "shots": []
+    },
+    {
+     "text": "People poured in behind the work. Between 1940 and 1960, Humboldt's population more than doubled, and next door in Del Norte it nearly quadrupled. For one generation, the far north was not emptying at all. It was one of the places where America was moving to.",
+     "shots": []
+    },
+    {
+     "text": "But a forest that took a thousand years to grow is less like a farm and more like a mine. Once the big trees are gone, the next ones need longer than any company can wait. In Humboldt, lumber's share of the jobs was already falling in the early sixties, before most of the environmental rules that people often blame for it.",
+     "shots": []
+    },
+    {
+     "text": "Then came the fight over what was left. Congress made Redwood National Park in 1968, and ten years later it added forty-eight thousand more acres, most of them already logged. Washington promised to look after the workers who lost their jobs, and some of them received as much as forty-five thousand dollars. When auditors came back fifteen years later, they found that few had ever been retrained, and that incomes in both counties had dropped steeply.",
+     "shots": []
+    },
+    {
+     "text": "Today about five percent of the old redwoods are still standing, and most of the mills are gone. There was no easy side to take in that fight. If it had been your town, would you have saved the trees, or saved the mill?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Save the trees, or save the mill?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Twice in One Year",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "And that brings us back to 1964, when this timber country was near the top of its boom. On the evening of March 27, the strongest earthquake ever recorded in North America tore through the coast of Alaska, and it sent a wave south across the open ocean. Just before midnight, the water began to rise in Crescent City, California.",
+     "shots": []
+    },
+    {
+     "text": "The people here knew what that looked like. A wave had come in 1960, wet the docks and the lowest streets, and gone home again. This one did the same, and then a smaller one followed, and then, for about forty minutes, nothing happened. So shop owners went back down to Front Street to see what they had lost.",
+     "shots": []
+    },
+    {
+     "text": "The third wave came a little before one in the morning, and behind it the harbor drained so completely that people could see the sea floor in the moonlight. Then came the fourth, and it was the biggest. It lifted houses built of redwood off their foundations, pushed cars through shop windows, and set fuel tanks on fire that burned for days.",
+     "shots": []
+    },
+    {
+     "text": "By morning, twenty-nine city blocks had been hit, with a hundred and seventy-two businesses damaged or destroyed, and eleven people were dead along this shore. The town did rebuild, but it never got its old heart back. Three blocks of Second Street were cleared for a walkway and open ground, and the shops never came back to them.",
+     "shots": []
+    },
+    {
+     "text": "Nine months later, the same county was hit from the other side. In the last days before Christmas, a warm storm ran into these mountains, melted the snow, and dropped as much as twenty-two inches of rain in two days. Every river on this map came up at once.",
+     "shots": []
+    },
+    {
+     "text": "What you are watching is film from that flood. On the Eel River, which most Americans have never heard of, seven hundred and fifty-two thousand cubic feet of water went past every second. That is more than the Mississippi usually carries past New Orleans. Almost every river gauge in the valley was damaged or destroyed.",
+     "shots": []
+    },
+    {
+     "text": "And on the Klamath, back in Del Norte County, the water rose higher than in the great flood that people had told stories about for a hundred years. The government report says the town of Klamath was virtually obliterated. The highway bridge broke apart, and only the concrete bears at its ends were left standing guard. Remember those bears, because we will come back to them.",
+     "shots": []
+    },
+    {
+     "text": "So in one year, one county lost much of a downtown to the sea and a whole town to a river, and over that decade it lost almost one in five of its people. The water was not the only reason, because the mills were already in trouble. But when the work is leaving, a disaster gives people the day on which they decide.",
+     "shots": []
+    },
+    {
+     "text": "Imagine you own a shop on Front Street, and it is the spring of 1964. Do you open again on the same street, or take what is left and go?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Open again, or go?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Water Went South",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "That same year, something much quieter was finished in the hills behind the coast. To see why it mattered, look at all of California for a moment. About three quarters of its rain and snow falls north of Sacramento, but eighty percent of the demand for water is in the southern two thirds of the state.",
+     "shots": []
+    },
+    {
+     "text": "So a huge machine was built to move that water, and it starts up here. Shasta Dam was finished in 1945, six hundred and two feet high, and behind it the valley filled with water. There was a mining town in that valley, called Kennett. Today it lies under about four hundred feet of lake, and families rent houseboats on the water above it.",
+     "shots": []
+    },
+    {
+     "text": "Then came the Trinity, a river that had always run west, to the Pacific. In 1964, two new dams turned it around and sent it through the mountains toward the farms of the Central Valley. In those years, up to ninety percent of the river's normal flow at that point was taken away, and salmon lost more than a hundred miles of water to spawn in. Since the year 2000, more of it has been left in the river.",
+     "shots": []
+    },
+    {
+     "text": "But on the Klamath, the story has just turned the other way. Power dams had blocked that river since 1918, four of them in the end, and in 2002, more than thirty thousand salmon died in the low water below them. The tribes who have always fished here spent the next twenty years asking for the dams to come down.",
+     "shots": []
+    },
+    {
+     "text": "This is what happened next. Here is the reservoir behind Iron Gate Dam in the summer of 2022, and here is the same valley now. It was the largest dam removal in American history, and the last of the four came out in 2024. Within two years, more than twenty thousand chinook salmon had come back up the river.",
+     "shots": []
+    },
+    {
+     "text": "It is not a fairy tale. Last year was dry, the water ran warm again, and farmers and fish still need the same river. And about three hundred people lived around one of those lakes, in homes they had chosen for the view. The water is gone, and they are still there, looking at a young meadow with a river in it.",
+     "shots": []
+    },
+    {
+     "text": "So which one would you rather have at the end of your street: the quiet lake, or the wild river?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "The quiet lake, or the wild river?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The People the State Sent",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "There is another side to empty land. When a government needs to put people somewhere out of sight, it looks at a map like this one. In 1942, the United States forced nearly a hundred and twenty thousand people of Japanese ancestry from their homes on the West Coast. Two thirds of them were American citizens.",
+     "shots": []
+    },
+    {
+     "text": "One of the ten camps was built here, at Tule Lake, in the far northeast corner of California. At its peak, it held eighteen thousand seven hundred and eighty-nine people behind barbed wire. All of Modoc County, the county around it, has fewer than half that many people today.",
+     "shots": []
+    },
+    {
+     "text": "The camp closed in 1946, and the corner went quiet again. But forty years later, the state came back with the same kind of idea. In Del Norte County, with the mills closing and unemployment reported at twenty percent, California chose a site outside Crescent City for a new maximum-security prison.",
+     "shots": []
+    },
+    {
+     "text": "Pelican Bay opened in 1989, and it brought steady work, with about eleven hundred jobs in recent years. Between 1980 and 2000, the county's population jumped by half, although the prisoners are counted in that number too. A town that had lost its old center to the sea had found an employer that could not float away.",
+     "shots": []
+    },
+    {
+     "text": "But what the state brings, the state can also take away. Over in Lassen County, the town of Susanville had lived with prisons for sixty years, and in 2023, the older one closed. Since 2010, Lassen has lost almost one in five of its people, more than any other county up here.",
+     "shots": []
+    },
+    {
+     "text": "If your town had no work left, and the only employer who wanted to come was a prison, would you say yes?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Say yes to the prison?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Ground That Burns",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Now watch the map turn orange. We took the state's own records of every large fire, and measured how much of these seven counties has burned. In the whole second half of the last century, it was about eleven percent. Since the year 2000, it is almost twenty-eight percent.",
+     "shots": []
+    },
+    {
+     "text": "In Trinity County, it is more than half. Most of that burned in just two summers, 2020 and 2021, when one single fire complex grew to over a million acres.",
+     "shots": []
+    },
+    {
+     "text": "In July 2018, on an afternoon of a hundred and eleven degrees, a piece of metal dragging from a vehicle threw sparks on Highway 299. Within days, the fire had reached Redding, the biggest city in the whole region, and it was spinning. Inside the smoke stood a whirl of flame as strong as an F3 tornado.",
+     "shots": []
+    },
+    {
+     "text": "People here are used to hard winters and bad roads. But when the state's insurance department ranked California's counties by how many homes stand in the path of a fire like that, Trinity came second out of fifty-eight. A house you cannot insure is a hard thing to pass on to your children.",
+     "shots": []
+    },
+    {
+     "text": "If your family had lived here for four generations, and the fire had already come once, would you build again in the same place?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Build again, or start somewhere new?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Who Speaks for the North",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "You might expect a place with this many grievances to raise its voice, and it did. In the fall of 1941, men on the road outside Yreka were stopping cars and handing out news of a brand-new state. They called it Jefferson, they announced it on the steps of the county courthouse, and the newsreel cameras came to film it.",
+     "shots": []
+    },
+    {
+     "text": "And what did they want most? Roads. They wanted the same thing that gave up at Rockport, a way into their own mountains. A few days later, Japan attacked Pearl Harbor, and the rebels put the country first and went home.",
+     "shots": []
+    },
+    {
+     "text": "The feeling never quite went away, because one percent of the people also means one percent of the votes. In November 2025, California voted on a new map for Congress, drawn in answer to one in Texas. About sixty-four percent of the state said yes, and every county up here said no. Now six of these seven counties share a district with Marin County, at the foot of the Golden Gate Bridge.",
+     "shots": []
+    },
+    {
+     "text": "So is that simply fair, one person and one vote, or should a place this big get a louder voice?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "One person, one vote, or a louder voice?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Bears at the Bridge",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So why do only one percent of Californians live in the far north? The mountains turned the road away, and the big trees ran out. The sea and the river came in the same year, the water was sent south, and the jobs that arrived were the ones that other places did not want. Then came the fires. No single one of these emptied the land, but nobody here was ever given much time between them.",
+     "shots": []
+    },
+    {
+     "text": "Today all seven counties have fewer people than they did in 2020, and in every one of them, more people have died since then than have been born.",
+     "shots": []
+    },
+    {
+     "text": "But go and stand at the mouth of the Klamath, where the old highway bridge used to be. One end of it is still there, and on it, side by side, sit two of the concrete bears that watched the town float past them in 1964.",
+     "shots": []
+    },
+    {
+     "text": "They are still looking at the same river. Only now, there are no dams above them, and every autumn, the salmon go by on their way home.",
+     "shots": []
+    },
+    {
+     "text": "So here is our question: what would it take to bring you up here, a better road, a steady job, or is the emptiness the best thing about it?",
+     "shots": []
+    },
+    {
+     "text": "If this story stayed with you, thirteen counties just across the border want to leave Oregon for good, and that is the one to watch next. And every Sunday, we draw one more place where almost nobody lives.",
+     "shots": []
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Only 1% of Californians Live in the Far North",
+  "title_candidates": [
+   "Why Only 1% of Californians Live in the Far North",
+   "Why Almost Nobody Lives in Far Northern California",
+   "In 1964, California's Far North Was Hit Twice"
+  ],
+  "description": "The far north of California is bigger than West Virginia, yet only about one percent of Californians live there. Why? In 1964 the ocean took much of downtown Crescent City in March, and just before Christmas the Klamath River took a whole town in the same county. We follow Highway 1 to the place where it leaves the coast, then the redwood mills that boomed and closed, the town under Shasta Lake, the four Klamath dams that came out by 2024, the Tule Lake camp and the prisons that followed, the fires that have burned more than a quarter of the region since 2000, and the State of Jefferson. It ends at the mouth of the Klamath, where two concrete bears still guard a bridge that is gone.",
+  "tags": [
+   "Northern California",
+   "far northern California",
+   "Crescent City",
+   "Lost Coast",
+   "Klamath River",
+   "1964 tsunami",
+   "Christmas flood of 1964",
+   "Humboldt County",
+   "Trinity County",
+   "State of Jefferson",
+   "redwoods",
+   "why nobody lives in northern California"
+  ],
+  "hashtags": [
+   "California",
+   "NorthernCalifornia",
+   "Geography"
+  ],
+  "pinned_comment": "What would it take to bring you to far northern California: a better road, a steady job, or is the emptiness the best thing about it?"
+ }
+}

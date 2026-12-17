@@ -1,0 +1,153 @@
+{
+ "text": "They are still looking at the same river. Only now, there are no dams above them, and every autumn, the salmon go by on their way home.",
+ "text_hash": "34f385a136c18c2d",
+ "words": [
+  [
+   "They",
+   0.0,
+   0.16
+  ],
+  [
+   "are",
+   0.24,
+   0.32
+  ],
+  [
+   "still",
+   0.4,
+   0.64
+  ],
+  [
+   "looking",
+   0.72,
+   0.96
+  ],
+  [
+   "at",
+   1.0,
+   1.04
+  ],
+  [
+   "the",
+   1.12,
+   1.2
+  ],
+  [
+   "same",
+   1.28,
+   1.52
+  ],
+  [
+   "river.",
+   1.6,
+   2.32
+  ],
+  [
+   "Only",
+   2.44,
+   2.56
+  ],
+  [
+   "now,",
+   2.64,
+   3.12
+  ],
+  [
+   "there",
+   3.2,
+   3.28
+  ],
+  [
+   "are",
+   3.36,
+   3.44
+  ],
+  [
+   "no",
+   3.52,
+   3.6
+  ],
+  [
+   "dams",
+   3.68,
+   3.92
+  ],
+  [
+   "above",
+   4.0,
+   4.24
+  ],
+  [
+   "them,",
+   4.32,
+   4.72
+  ],
+  [
+   "and",
+   4.84,
+   4.96
+  ],
+  [
+   "every",
+   5.04,
+   5.28
+  ],
+  [
+   "autumn,",
+   5.36,
+   5.76
+  ],
+  [
+   "the",
+   5.8,
+   5.84
+  ],
+  [
+   "salmon",
+   5.92,
+   6.32
+  ],
+  [
+   "go",
+   6.36,
+   6.4
+  ],
+  [
+   "by",
+   6.56,
+   6.8
+  ],
+  [
+   "on",
+   6.88,
+   6.96
+  ],
+  [
+   "their",
+   7.04,
+   7.12
+  ],
+  [
+   "way",
+   7.2,
+   7.28
+  ],
+  [
+   "home.",
+   7.36,
+   8.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.24,
+ "request_id": "AF465JCo0eetcXy22fjw",
+ "made": 1797537233
+}

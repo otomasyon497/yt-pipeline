@@ -1,0 +1,168 @@
+{
+ "text": "In Trinity County, it is more than half. Most of that burned in just two summers, 2020 and 2021, when one single fire complex grew to over a million acres.",
+ "text_hash": "b7d566573ea5ed7f",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "Trinity",
+   0.24,
+   0.56
+  ],
+  [
+   "County,",
+   0.64,
+   1.12
+  ],
+  [
+   "it",
+   1.2,
+   1.28
+  ],
+  [
+   "is",
+   1.36,
+   1.44
+  ],
+  [
+   "more",
+   1.52,
+   1.6
+  ],
+  [
+   "than",
+   1.68,
+   1.76
+  ],
+  [
+   "half.",
+   1.92,
+   2.6
+  ],
+  [
+   "Most",
+   2.88,
+   3.12
+  ],
+  [
+   "of",
+   3.16,
+   3.2
+  ],
+  [
+   "that",
+   3.28,
+   3.44
+  ],
+  [
+   "burned",
+   3.52,
+   3.76
+  ],
+  [
+   "in",
+   3.84,
+   4.0
+  ],
+  [
+   "just",
+   4.16,
+   4.32
+  ],
+  [
+   "two",
+   4.44,
+   4.56
+  ],
+  [
+   "summers,",
+   4.72,
+   5.44
+  ],
+  [
+   "2020",
+   5.52,
+   5.68
+  ],
+  [
+   "and",
+   5.84,
+   6.4
+  ],
+  [
+   "2021,",
+   6.48,
+   7.52
+  ],
+  [
+   "when",
+   7.64,
+   7.76
+  ],
+  [
+   "one",
+   7.84,
+   8.0
+  ],
+  [
+   "single",
+   8.24,
+   8.56
+  ],
+  [
+   "fire",
+   8.64,
+   8.88
+  ],
+  [
+   "complex",
+   8.96,
+   9.52
+  ],
+  [
+   "grew",
+   9.6,
+   9.76
+  ],
+  [
+   "to",
+   9.84,
+   9.92
+  ],
+  [
+   "over",
+   10.0,
+   10.24
+  ],
+  [
+   "a",
+   10.32,
+   10.4
+  ],
+  [
+   "million",
+   10.56,
+   10.96
+  ],
+  [
+   "acres.",
+   11.04,
+   11.68
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 11.68,
+ "request_id": "uza375QFignVVAF85KKs",
+ "made": 1797537181
+}

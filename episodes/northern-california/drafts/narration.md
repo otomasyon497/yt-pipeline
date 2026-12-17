@@ -2,7 +2,7 @@
 
 Title 1 and opening A picked by the user (2026-12-17). Sources in [brackets] point to research.md and are stripped for the voice.
 [ASK] = engagement question (paragraph `ask` + question card). Counts are spelled out, years stay digits. US units.
-All ten open marks closed 2026-12-17 (factcheck.md).
+All ten open marks closed 2026-12-17 (factcheck.md). TEXT OK by the user 2026-12-17; two number fixes after it (P13, P27), then voiced.
 
 ## Hook (curious)
 
@@ -25,7 +25,7 @@ P6: That leaves Highway 101, and south of Crescent City it crosses a slope calle
 P7: [ASK] Building that tunnel could cost more than two billion dollars, and the county it protects has about twenty-six thousand people. So what would you do? Build it, or let the ocean have the road? [Tunnels & Tunnelling 2026, CTC: 2.5-3.5 bn; Del Norte 26,410 (2025)]
 [ASK card: "Build the tunnel, or let the road go?"]
 
-## 2. A Land That Lived on Trees (warm)
+## 2. A Land That Lived on Trees (calm)
 
 P8: If it is this hard to reach, why did anyone come at all? They came for these. The coast redwood is the tallest living thing on the planet, and the tallest one known grows here, in the national park, three hundred and seventy-nine feet high. Stand the Statue of Liberty next to it, pedestal and all, and the tree still wins. [NPS redw FAQ: 379 ft; statue 305 ft 1 in from ground to torch, NPS]
 
@@ -37,12 +37,12 @@ P11: People poured in behind the work. Between 1940 and 1960, Humboldt's populat
 
 P12: But a forest that took a thousand years to grow is less like a farm and more like a mine. Once the big trees are gone, the next ones need longer than any company can wait. In Humboldt, lumber's share of the jobs was already falling in the early sixties, before most of the environmental rules that people often blame for it. [Hackett: "before most environmental regulations were put in place"]
 
-P13: Then came the fight over what was left. Congress made Redwood National Park in 1968, and ten years later it bought ten thousand more acres from the logging companies. Washington promised to look after the workers who lost their jobs, and some of them received as much as forty-five thousand dollars. When auditors came back fifteen years later, they found that few had ever been retrained, and that incomes in both counties had dropped steeply. [NPS; GAO HRD-94-16BR]
+P13: Then came the fight over what was left. Congress made Redwood National Park in 1968, and ten years later it added forty-eight thousand more acres, most of them already logged. Washington promised to look after the workers who lost their jobs, and some of them received as much as forty-five thousand dollars. When auditors came back fifteen years later, they found that few had ever been retrained, and that incomes in both counties had dropped steeply. [NPS area history: 48,000 acres added March 1978, 39,000 of them already logged; GAO HRD-94-16BR]
 
 P14: [ASK] Today about five percent of the old redwoods are still standing, and most of the mills are gone. There was no easy side to take in that fight. If it had been your town, would you have saved the trees, or saved the mill? [NPS: 5 %]
 [ASK card: "Save the trees, or save the mill?"]
 
-## 3. Twice in One Year (tense)
+## 3. Twice in One Year (tension)
 
 P15: And that brings us back to 1964, when this timber country was near the top of its boom. On the evening of March 27, the strongest earthquake ever recorded in North America tore through the coast of Alaska, and it sent a wave south across the open ocean. Just before midnight, the water began to rise in Crescent City, California. [rctwg: M9.2, first surge 11:50 pm; USGS: largest recorded in US history, second in the world; ready.alaska.gov: North American record]
 
@@ -71,7 +71,7 @@ P25: So a huge machine was built to move that water, and it starts up here. Shas
 
 P26: Then came the Trinity, a river that had always run west, to the Pacific. In 1964, two new dams turned it around and sent it through the mountains toward the farms of the Central Valley. In those years, up to ninety percent of the river's normal flow at that point was taken away, and salmon lost more than a hundred miles of water to spawn in. Since the year 2000, more of it has been left in the river. [Federal Register 17 Nov 2000: up to 90 %, 109 miles; 2000 ROD]
 
-P27: But on the Klamath, the story has just turned the other way. Four power dams had blocked that river since 1918, and in 2002, more than thirty thousand salmon died in the low water below them. The tribes who have always fished here spent the next twenty years asking for the dams to come down. [NOAA: 1918, 2002 kill 30,000-70,000, Yurok and other tribes; USGS]
+P27: But on the Klamath, the story has just turned the other way. Power dams had blocked that river since 1918, four of them in the end, and in 2002, more than thirty thousand salmon died in the low water below them. The tribes who have always fished here spent the next twenty years asking for the dams to come down. [NOAA: built 1918-1962, 2002 kill 30,000-70,000, Yurok and other tribes; USGS]
 
 P28: This is what happened next. Here is the reservoir behind Iron Gate Dam in the summer of 2022, and here is the same valley now. It was the largest dam removal in American history, and the last of the four came out in 2024. Within two years, more than twenty thousand chinook salmon had come back up the river. [USGS; ICN 27 Aug 2026; OUR Sentinel-2 wipe]
 
@@ -80,7 +80,7 @@ P29: It is not a fairy tale. Last year was dry, the water ran warm again, and fa
 P30: [ASK] So which one would you rather have at the end of your street: the quiet lake, or the wild river?
 [ASK card: "The quiet lake, or the wild river?"]
 
-## 5. The People the State Sent (serious)
+## 5. The People the State Sent (calm)
 
 P31: There is another side to empty land. When a government needs to put people somewhere out of sight, it looks at a map like this one. In 1942, the United States forced nearly a hundred and twenty thousand people of Japanese ancestry from their homes on the West Coast. Two thirds of them were American citizens. [NPS camp layout pamphlet]
 
@@ -95,7 +95,7 @@ P35: But what the state brings, the state can also take away. Over in Lassen Cou
 P36: [ASK] If your town had no work left, and the only employer who wanted to come was a prison, would you say yes?
 [ASK card: "Say yes to the prison?"]
 
-## 6. The Ground That Burns (tense)
+## 6. The Ground That Burns (tension)
 
 P37: Now watch the map turn orange. We took the state's own records of every large fire, and measured how much of these seven counties has burned. In the whole second half of the last century, it was about eleven percent. Since the year 2000, it is almost twenty-eight percent. [OUR MEASUREMENT, FRAP perimeters: 11.3 % (1950-1999), 27.8 % (2000-2025), overlaps once]
 
@@ -119,7 +119,7 @@ P43: The feeling never quite went away, because one percent of the people also m
 P44: [ASK] So is that simply fair, one person and one vote, or should a place this big get a louder voice?
 [ASK card: "One person, one vote, or a louder voice?"]
 
-## Ending: The Bears at the Bridge (warm)
+## Ending: The Bears at the Bridge (calm)
 
 P45: So why do only one percent of Californians live in the far north? The mountains turned the road away, and the big trees ran out. The sea and the river came in the same year, the water was sent south, and the jobs that arrived were the ones that other places did not want. Then came the fires. No single one of these emptied the land, but nobody here was ever given much time between them.
 

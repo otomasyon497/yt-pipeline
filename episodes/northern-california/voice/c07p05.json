@@ -1,0 +1,138 @@
+{
+ "text": "If your family had lived here for four generations, and the fire had already come once, would you build again in the same place?",
+ "text_hash": "cc14e8967e4aa2d1",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "your",
+   0.24,
+   0.4
+  ],
+  [
+   "family",
+   0.48,
+   0.8
+  ],
+  [
+   "had",
+   0.88,
+   0.96
+  ],
+  [
+   "lived",
+   1.04,
+   1.2
+  ],
+  [
+   "here",
+   1.28,
+   1.36
+  ],
+  [
+   "for",
+   1.44,
+   1.68
+  ],
+  [
+   "four",
+   1.8,
+   1.92
+  ],
+  [
+   "generations,",
+   2.0,
+   2.96
+  ],
+  [
+   "and",
+   3.0,
+   3.04
+  ],
+  [
+   "the",
+   3.12,
+   3.2
+  ],
+  [
+   "fire",
+   3.32,
+   3.44
+  ],
+  [
+   "had",
+   3.56,
+   3.68
+  ],
+  [
+   "already",
+   3.76,
+   4.16
+  ],
+  [
+   "come",
+   4.28,
+   4.4
+  ],
+  [
+   "once,",
+   4.48,
+   5.12
+  ],
+  [
+   "would",
+   5.2,
+   5.36
+  ],
+  [
+   "you",
+   5.44,
+   5.52
+  ],
+  [
+   "build",
+   5.64,
+   5.76
+  ],
+  [
+   "again",
+   5.92,
+   6.08
+  ],
+  [
+   "in",
+   6.12,
+   6.16
+  ],
+  [
+   "the",
+   6.24,
+   6.32
+  ],
+  [
+   "same",
+   6.44,
+   6.56
+  ],
+  [
+   "place?",
+   6.76,
+   7.2
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.2,
+ "request_id": "xJncboExm9WSx7pZaQJZ",
+ "made": 1797537195
+}

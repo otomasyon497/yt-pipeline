@@ -1,0 +1,118 @@
+{
+ "text": "So is that simply fair, one person and one vote, or should a place this big get a louder voice?",
+ "text_hash": "7e487b20d7328ec5",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "is",
+   0.48,
+   0.64
+  ],
+  [
+   "that",
+   0.76,
+   0.88
+  ],
+  [
+   "simply",
+   1.0,
+   1.28
+  ],
+  [
+   "fair,",
+   1.44,
+   2.08
+  ],
+  [
+   "one",
+   2.16,
+   2.32
+  ],
+  [
+   "person",
+   2.4,
+   2.8
+  ],
+  [
+   "and",
+   2.88,
+   2.96
+  ],
+  [
+   "one",
+   3.04,
+   3.2
+  ],
+  [
+   "vote,",
+   3.28,
+   3.92
+  ],
+  [
+   "or",
+   4.0,
+   4.08
+  ],
+  [
+   "should",
+   4.24,
+   4.4
+  ],
+  [
+   "a",
+   4.44,
+   4.48
+  ],
+  [
+   "place",
+   4.64,
+   4.8
+  ],
+  [
+   "this",
+   4.96,
+   5.12
+  ],
+  [
+   "big",
+   5.28,
+   5.52
+  ],
+  [
+   "get",
+   5.6,
+   5.68
+  ],
+  [
+   "a",
+   5.72,
+   5.76
+  ],
+  [
+   "louder",
+   5.84,
+   6.16
+  ],
+  [
+   "voice?",
+   6.36,
+   6.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.8,
+ "request_id": "kNbT2yJj1mehauS342Yn",
+ "made": 1797537215
+}

@@ -1,0 +1,118 @@
+{
+ "text": "So which one would you rather have at the end of your street: the quiet lake, or the wild river?",
+ "text_hash": "3015a1feeec95232",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "which",
+   0.48,
+   0.72
+  ],
+  [
+   "one",
+   0.8,
+   0.88
+  ],
+  [
+   "would",
+   1.0,
+   1.12
+  ],
+  [
+   "you",
+   1.2,
+   1.28
+  ],
+  [
+   "rather",
+   1.36,
+   1.52
+  ],
+  [
+   "have",
+   1.68,
+   1.84
+  ],
+  [
+   "at",
+   1.88,
+   1.92
+  ],
+  [
+   "the",
+   1.96,
+   2.0
+  ],
+  [
+   "end",
+   2.08,
+   2.16
+  ],
+  [
+   "of",
+   2.2,
+   2.24
+  ],
+  [
+   "your",
+   2.32,
+   2.4
+  ],
+  [
+   "street:",
+   2.48,
+   3.2
+  ],
+  [
+   "the",
+   3.28,
+   3.36
+  ],
+  [
+   "quiet",
+   3.44,
+   3.76
+  ],
+  [
+   "lake,",
+   3.84,
+   4.4
+  ],
+  [
+   "or",
+   4.52,
+   4.64
+  ],
+  [
+   "the",
+   4.72,
+   4.8
+  ],
+  [
+   "wild",
+   4.88,
+   5.2
+  ],
+  [
+   "river?",
+   5.28,
+   5.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 5.76,
+ "request_id": "UkLhRCAgddQVZsIjutiR",
+ "made": 1797537145
+}

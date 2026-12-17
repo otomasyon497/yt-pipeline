@@ -1576,3 +1576,14 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 ~00:15 TR: northern-california narration DRAFT 2: ten checks closed (factcheck.md; two lines were wrong or unsourced and rewritten), 7 question
   cards + pinned. Turkish summary shown to the user: WAITING for the text OK + their one-sentence reaction. Then build_script.py, pronunciations, voice
   (ask credits first), tsunami photos (Navy AD0455763). Also due: drafts of the 23 and 25 Dec posts; NM public 21 Dec 02:00 TR (comment, pin, A/B check).
+- 2026-12-17 ~23:00 TR: USER OK on the northern-california text ("evet onaylıyorum seslendirebilirsin"; no reaction sentence given, so none added).
+  Stage-1 build_script.py + helpers.py + pronunciations.json made; two more wrong numbers fixed before the voice (P13: 48,000 acres, P27: dams
+  1918-1962). FULL ELEVENLABS READ STARTED (52 paragraphs, ~6,535 credits; balance before it 96,812). If it stopped half way: the same command
+  `tools/eleven_voice.py full northern-california --yes` reads only what is missing. Then seams, listen file, commit voice/.
+- 2026-12-17 ~23:10 TR: northern-california human touch: the user gave a reaction ("beni en çok dükkanına bakmak için geri dönenler etkiledi"),
+  saw the English line for the end of chapter 3 and chose NOT to add it. The narration stays as voiced; do not re-offer.
+- 2026-12-17 ~23:25 TR: northern-california FULL READ DONE: 52 paragraphs, 6,192 credits (90,620 left, renews 6 Jan 2027 21:16 TR), 13 joins flagged
+  (West Virginia had 13 too and was approved). Read faster than projected (180 vs 171 words/min): narration 15:47, video ~16:00 = ~12 s UNDER the
+  user's 16:12 floor, prepare would stop. PROPOSED to the user, waiting: ~65 words on federal land at the end of P4 (c02p03; our measurement: 54.9 %
+  of the region, Trinity 75.8 %), re-read of that one paragraph ~300 credits. Listening file: build/eleven/northern-california/. NEXT after the
+  user's listen + answer: stage 2 (shots.py, tsunami photos).

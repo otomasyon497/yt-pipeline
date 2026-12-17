@@ -1571,5 +1571,5 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-17 ~23:30 TR: GATE 1 PASSED (northern-california): title 'Why Only 1% of Californians Live in the Far North', opening A (1964). NOW: verify list
   at the end of outline.md, then drafts/narration.md (~2,980 words) -> Turkish summary -> the user's text OK -> voice.
 - 2026-12-17 ~23:55 TR: northern-california drafts/narration.md DRAFT 1 written: 51 paragraphs, ~2,690 words (~16.9 min), 17 words per sentence,
-  hook 10/10, 8 question cards + the pinned one. TEN [CHECK] marks open: close them (factcheck.md) before the user's text OK. ASKED the user for
+  hook 10/10, 6 question cards + the pinned one (none yet in the fire chapter). TEN [CHECK] marks open: close them (factcheck.md) before the user's text OK. ASKED the user for
   the one-sentence reaction (human touch). NEXT: checks, room for ~200 more words, tsunami photos, Turkish summary -> text OK -> voice.

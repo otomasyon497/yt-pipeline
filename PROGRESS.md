@@ -1564,3 +1564,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   (Texas box 2 was at 0.6549/0.1308, subscribe 0.7391/0.5729). Upper Peninsula and West Virginia checked: exactly endcard.LAYOUT,
   inside the neon frames. Import source for later videos is now WEST VIRGINIA (endcard.STUDIO_TEMPLATE). NEXT: northern-california
   1964 primary pages, chapters, 5 titles, 3 openings -> gate 1.
+- 2026-12-17 ~23:20 TR: northern-california GATE 1 DRAFT READY: episodes/northern-california/outline.md (5 titles, 3 openings, 8 chapters,
+  2,980 words ~18.8 min, picture inventory); research.md second pass done (1964, road, trees, water, prisons, fire measurement, power).
+  ASKED the user: title + opening. After the pick: verify list at the end of outline.md, tsunami photos (NOAA NCEI), then the script.
+  Still open: 23 and 25 Dec community drafts; NM goes public 21 Dec 02:00 TR (comment + pin, A/B check).

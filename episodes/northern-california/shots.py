@@ -208,7 +208,7 @@ SLICE = {"from": [-124.1500, 40.0940], "to": [-124.1050, 40.2045], "title": "Fro
          "label_from": "Pacific Ocean", "label_to": "Inland", "marks": [{"text": "King Peak, 4,088 ft", "where": [-124.1245, 40.1565]}],
          "seconds": 3.4}
 IG_WIPE = {"before": "2022-07-11", "after": "2026-07-25", "label_before": "JULY 2022", "label_after": "JULY 2026",
-           "until": "and here is the", "seconds": 2.4}
+           "until": "and here is the", "seconds": 2.0}
 COP_WIPE = {"before": "2022-07-11", "after": "2026-07-25", "label_before": "JULY 2022", "label_after": "JULY 2026",
             "until": "The water is gone", "seconds": 2.4}
 SEA = (-125.55, 40.9)  # where the region's numbers stand: open water left of the coast
@@ -428,7 +428,7 @@ P("P27",
   photo("spent the next twenty", PH_RALLY, "Calling for the dams to come down, 2006"))
 P("P28",
   satm(0, {"view": IGV, "compare": IG_WIPE}, step("and here is the", view=IGV, places=[IRONGATE])),
-  photo("It was the largest", PH_IGOUT, "Iron Gate Dam coming out, July 2024"),
+  photo("the largest dam removal", PH_IGOUT, "Iron Gate Dam coming out, July 2024"),
   photo("and the last of", PH_IGAFTER, "Where Iron Gate Dam stood, September 2024"),
   m("Within two years, more", v(near(-123.2, 41.85, 3.6), routes=[line("", "", "blue", 2.4, LINES["klamath"][::-1])],
                                 callouts=[call(-124.35, 42.25, "20,000+", "CHINOOK SALMON BACK", color="teal")])))

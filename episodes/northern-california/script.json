@@ -10287,7 +10287,7 @@
            "label_before": "JULY 2022",
            "label_after": "JULY 2026",
            "until": "and here is the",
-           "seconds": 2.4
+           "seconds": 2.0
           }
          },
          {
@@ -10314,7 +10314,7 @@
       },
       {
        "type": "photo",
-       "at": "It was the largest",
+       "at": "the largest dam removal",
        "photo": "File:Iron Gate Dam removal.jpg",
        "on_screen_text": "Iron Gate Dam coming out, July 2024"
       },

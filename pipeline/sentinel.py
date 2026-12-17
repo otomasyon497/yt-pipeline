@@ -31,6 +31,7 @@ from shapely.geometry import shape
 from config import CACHE_DIR
 
 STAC = "https://earth-search.aws.element84.com/v1/search"
+OLDER = "sentinel-2-l2a"  # the first collection, for days "sentinel-2-c1-l2a" does not have
 EARTH = 40075016.68557849  # Web Mercator world width (m)
 RECENT = ("2023-01-01", "2024-12-31")  # default window for "today" mosaics
 TONE_GAMMA = 0.72  # < 1 brightens dark ground; highlights barely move
@@ -211,7 +212,8 @@ def _search(lonlat_box, start: str, end: str, max_cloud: float) -> list[dict]:
     """
     base = {"collections": ["sentinel-2-c1-l2a"], "bbox": list(lonlat_box), "datetime": f"{start}T00:00:00Z/{end}T23:59:59Z"}
     if start == end or (date.fromisoformat(end) - date.fromisoformat(start)).days <= 7:  # event imagery: few items
-        return _by_pass(_post({**base, "limit": 200}), lonlat_box)
+        # Collection 1 has no scenes of February - November 2022 yet (Klamath dams, 2026-12-18): the older collection does.
+        return _by_pass(_post({**base, "limit": 200}) or _post({**base, "collections": [OLDER], "limit": 200}), lonlat_box)
     one_day = _covering_day(base, lonlat_box, max_cloud)
     probe_end = date.fromisoformat(end)
     probe = _post({**base, "datetime": f"{probe_end - timedelta(days=45)}T00:00:00Z/{probe_end}T23:59:59Z", "limit": 250,
@@ -464,6 +466,8 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
                 bands = []
                 for name, buf in zip(BANDS[:3], (red, green, blue)):
                     scale, offset = _scale_offset(it["assets"][name])
+                    if it.get("collection") == OLDER:  # its files have the offset taken off already, whatever the
+                        offset = 0.0  # metadata says (11 Jul 2022: values from 170 up, flagged "not applied")
                     bands.append(np.where(buf > 0, buf * scale + offset, np.nan))
                 rgb = np.stack(bands, -1)
                 ok = np.isfinite(rgb).all(-1)

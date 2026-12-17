@@ -46,6 +46,19 @@ def place_tag(img: Image.Image, text: str) -> None:
     d.text((x + pad_x, y + pad_y - bb[1]), text, font=f, fill=NAVY)
 
 
+def area(spec: dict):
+    """The subject's outline: "admin1" (a state) or "file" (a GeoJSON in the repo, e.g. episodes/<slug>/geo/region7.geojson)."""
+    import geo
+    if spec.get("file"):
+        import json
+        from shapely.geometry import shape
+        from shapely.ops import unary_union
+        data = json.loads((Path(__file__).resolve().parents[1] / spec["file"]).read_text(encoding="utf-8"))
+        return unary_union([shape(f["geometry"]) for f in data["features"]])
+    hit = geo.admin1(spec["admin1"]) if spec.get("admin1") else None
+    return hit[1] if hit else None
+
+
 def locator(img: Image.Image, spec: dict) -> None:
     """North America locator inset, top-right: cream land on navy, the subject in red (admin-1 name or lon/lat)."""
     import geo
@@ -68,11 +81,9 @@ def locator(img: Image.Image, spec: dict) -> None:
     for g in land:
         for pts in polys(g):
             d.polygon(pts, fill=CREAM)
-    if spec.get("admin1"):
-        hit = geo.admin1(spec["admin1"])
-        if hit:
-            for pts in polys(hit[1]):
-                d.polygon(pts, fill=COLORS["red"])
+    if (g := area(spec)) is not None:
+        for pts in polys(g):
+            d.polygon(pts, fill=COLORS["red"])
     if spec.get("lonlat"):
         lo, la = spec["lonlat"]
         cx, cy = (float(geo.mx(lo)) - x0) * sx, (float(geo.my(la)) - y0) * sx
@@ -114,9 +125,19 @@ def relief(spec: dict) -> Image.Image:
     ground = span * 40075016.686 * np.cos(np.radians(spec["lat"])) / w
     light = terrain.shade(z, box, terrain.exaggeration(ground) * spec.get("lift", 1.5))[..., None]
     rgb = terrain.colour(z)
+    if spec.get("sea"):  # a coast: the open water in dark blue (the height colours would paint it as green lowland)
+        sea = Image.new("L", (w, h), 255)
+        sd = ImageDraw.Draw(sea)
+        for c in ("USA", "CAN", "MEX"):
+            land = geo.country_geom(c, "10m")
+            for p in getattr(land, "geoms", [land]):
+                sd.polygon([((float(geo.mx(lo)) - box[0]) / span * w, (float(geo.my(la)) - box[1]) / span * w) for lo, la in p.exterior.coords], fill=0)
+        water = np.asarray(sea, dtype=np.float32)[..., None] / 255
+        rgb = rgb * (1 - water) + np.array([22, 58, 96], dtype=np.float32) * water
+        light = light * (1 - water) + 0.8 * water
     mask = Image.new("L", (w, h), 0)
     d, rings = ImageDraw.Draw(mask), []
-    g = geo.admin1(spec["admin1"])[1]
+    g = area(spec)
     for p in getattr(g, "geoms", [g]):
         rings.append([((float(geo.mx(lo)) - box[0]) / span * w, (float(geo.my(la)) - box[1]) / span * w) for lo, la in p.exterior.coords])
         d.polygon(rings[-1], fill=255)

@@ -2359,6 +2359,24 @@
             "label": "Eureka"
            }
           ]
+         },
+         {
+          "at": "was finished in 1914",
+          "callouts": [
+           {
+            "where": [
+             -125.0,
+             40.15
+            ],
+            "value": "1914",
+            "label": "THE LAST SPIKE"
+           }
+          ],
+          "view": {
+           "lon": -123.9,
+           "lat": 40.332,
+           "span": 3.929
+          }
          }
         ],
         "cut": true
@@ -4121,8 +4139,27 @@
      "text": "If it is this hard to reach, why did anyone come at all? They came for these. The coast redwood is the tallest living thing on the planet, and the tallest one known grows here, in the national park, three hundred and seventy-nine feet high. Stand the Statue of Liberty next to it, pedestal and all, and the tree still wins.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -122.498,
+           "lat": 41.242,
+           "span": 11.004
+          },
+          "highlight": [
+           "file:region7.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "They came for these",
        "photo": "File:Sequoia sempervirens LBJ1.jpg",
        "on_screen_text": "Coast redwoods, Redwood National Park, 2007"
       },
@@ -4683,7 +4720,7 @@
       },
       {
        "type": "map",
-       "at": "This one did the",
+       "at": "A wave had come in",
        "map": {
         "steps": [
          {
@@ -4699,10 +4736,40 @@
              -124.222,
              41.745
             ],
-            "value": "WAVE 1",
+            "value": "1960",
+            "label": "WET THE DOCKS AND WENT HOME",
             "color": "blue"
            }
           ]
+         },
+         {
+          "at": 16,
+          "view": {
+           "lon": -124.2005,
+           "lat": 41.7525,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": "This one did the",
+          "clear": true,
+          "callouts": [
+           {
+            "where": [
+             -124.222,
+             41.745
+            ],
+            "value": "WAVE 1",
+            "label": "MARCH 27, 1964",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -124.2005,
+           "lat": 41.7525,
+           "span": 0.08
+          }
          },
          {
           "at": "and then a smaller",
@@ -4719,9 +4786,9 @@
            }
           ],
           "view": {
-           "lon": -124.198,
-           "lat": 41.7505,
-           "span": 0.1
+           "lon": -124.2005,
+           "lat": 41.7525,
+           "span": 0.08
           }
          },
          {
@@ -4738,9 +4805,9 @@
            }
           ],
           "view": {
-           "lon": -124.198,
-           "lat": 41.7505,
-           "span": 0.1
+           "lon": -124.2005,
+           "lat": 41.7525,
+           "span": 0.08
           }
          },
          {
@@ -4781,8 +4848,37 @@
      "text": "The third wave came a little before one in the morning, and behind it the harbor drained so completely that people could see the sea floor in the moonlight. Then came the fourth, and it was the biggest. It lifted houses built of redwood off their foundations, pushed cars through shop windows, and set fuel tanks on fire that burned for days.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -124.198,
+           "lat": 41.7505,
+           "span": 0.1
+          },
+          "date": "2025-06-01/2025-09-15",
+          "callouts": [
+           {
+            "where": [
+             -124.222,
+             41.745
+            ],
+            "value": "WAVE 3",
+            "label": "JUST BEFORE ONE IN THE MORNING",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and behind it the",
        "photo": "File:LOW TIDE WITH WOOD BURNER IN BACKGROUND - NARA - 542975.jpg",
        "on_screen_text": "Low tide at Crescent City, 1972"
       },
@@ -6884,7 +6980,10 @@
             "kind": "pin",
             "label": "Scotia"
            }
-          ],
+          ]
+         },
+         {
+          "at": "seven hundred and fifty-two",
           "callouts": [
            {
             "where": [
@@ -6895,7 +6994,12 @@
             "label": "CUBIC FEET A SECOND",
             "color": "blue"
            }
-          ]
+          ],
+          "view": {
+           "lon": -124.0,
+           "lat": 40.3,
+           "span": 2.2
+          }
          }
         ],
         "cut": true
@@ -11353,14 +11457,23 @@
         "steps": [
          {
           "view": {
-           "lon": -122.498,
-           "lat": 41.242,
-           "span": 11.004
+           "lon": -121.515,
+           "lat": 40.849,
+           "span": 11.79
           },
           "layer": "night",
           "highlight": [
            "file:region7.geojson@red"
           ]
+         },
+         {
+          "at": "it looks at a",
+          "view": {
+           "lon": -121.6,
+           "lat": 41.2,
+           "span": 6.6
+          },
+          "layer": "night"
          }
         ],
         "cut": true
@@ -11694,8 +11807,28 @@
           ]
          },
          {
+          "at": "every large fire, and",
+          "callouts": [
+           {
+            "where": [
+             -125.55,
+             40.9
+            ],
+            "value": "1950-2025",
+            "label": "EVERY LARGE FIRE ON RECORD"
+           }
+          ],
+          "view": {
+           "lon": -122.391,
+           "lat": 40.849,
+           "span": 9.825
+          }
+         },
+         {
           "at": "In the whole second",
+          "clear": true,
           "highlight": [
+           "file:region7.geojson@neutral",
            "file:burn_1950_1999.geojson@accent"
           ],
           "callouts": [
@@ -12089,7 +12222,10 @@
           },
           "highlight": [
            "file:county_trinity.geojson@red"
-          ],
+          ]
+         },
+         {
+          "at": "Trinity came second out",
           "callouts": [
            {
             "where": [
@@ -12100,7 +12236,12 @@
             "label": "COUNTIES BY HOMES AT FIRE RISK",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -122.93,
+           "lat": 40.664,
+           "span": 5.92
+          }
          }
         ],
         "cut": true
@@ -12145,9 +12286,9 @@
         "steps": [
          {
           "view": {
-           "lon": -121.515,
+           "lon": -122.891,
            "lat": 40.849,
-           "span": 11.79
+           "span": 10.218
           },
           "highlight": [
            "file:region7.geojson@red"
@@ -12687,38 +12828,55 @@
             "color": "red"
            }
           ]
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
-       "type": "chart",
-       "at": "In November 2025, California",
-       "chart": {
-        "type": "bar",
-        "title": "California's vote on the new map",
-        "unit": "% of the vote",
-        "data": [
-         [
-          "Yes",
-          64.4
-         ],
-         [
-          "No",
-          35.6
-         ]
-        ],
-        "source": "California Secretary of State, November 4, 2025",
-        "highlight": 0
-       }
-      },
-      {
-       "type": "map",
-       "at": "and every county up",
-       "map": {
-        "steps": [
+         },
          {
+          "at": "In November 2025, California",
+          "clear": true,
+          "highlight": [
+           "California@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -127.2,
+             37.0
+            ],
+            "value": "NOVEMBER 2025",
+            "label": "A VOTE ON THE MAP FOR CONGRESS"
+           }
+          ],
+          "view": {
+           "lon": -118.963,
+           "lat": 37.341,
+           "span": 38.539
+          }
+         },
+         {
+          "at": "About sixty-four percent of",
+          "clear": true,
+          "highlight": [
+           "California@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -127.2,
+             37.0
+            ],
+            "value": "64.4%",
+            "label": "OF THE STATE SAID YES",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -118.963,
+           "lat": 37.341,
+           "span": 38.539
+          }
+         },
+         {
+          "at": "and every county up",
+          "clear": true,
           "view": {
            "lon": -122.202,
            "lat": 40.849,
@@ -12825,9 +12983,9 @@
         "steps": [
          {
           "view": {
-           "lon": -122.891,
-           "lat": 40.849,
-           "span": 10.218
+           "lon": -122.203,
+           "lat": 41.34,
+           "span": 12.576
           },
           "highlight": [
            "file:region7.geojson@red"
@@ -12881,9 +13039,9 @@
         "steps": [
          {
           "view": {
-           "lon": -122.288,
-           "lat": 40.849,
-           "span": 9.825
+           "lon": -122.203,
+           "lat": 40.358,
+           "span": 12.969
           },
           "highlight": [
            "file:region7.geojson@red"
@@ -12905,9 +13063,9 @@
         "steps": [
          {
           "view": {
-           "lon": -122.182,
-           "lat": 40.85,
-           "span": 8.88
+           "lon": -122.288,
+           "lat": 40.849,
+           "span": 9.825
           },
           "highlight": [
            "file:counties7.geojson@accent"
@@ -12942,9 +13100,9 @@
            }
           ],
           "view": {
-           "lon": -122.182,
-           "lat": 40.85,
-           "span": 8.88
+           "lon": -122.288,
+           "lat": 40.849,
+           "span": 9.825
           }
          }
         ],
@@ -13002,6 +13160,13 @@
         0.95,
         0.95
        ]
+      },
+      {
+       "type": "film",
+       "at": "that watched the town",
+       "film": "archive:car_000260",
+       "film_start": 1066.5,
+       "on_screen_text": "The flood at Klamath, December 1964"
       }
      ]
     },
@@ -13047,14 +13212,24 @@
         "steps": [
          {
           "view": {
-           "lon": -120.437,
-           "lat": 42.881,
-           "span": 27.743
+           "lon": -120.6,
+           "lat": 42.286,
+           "span": 22.436
           },
           "highlight": [
-           "file:region7.geojson@red",
-           "file:eastern_oregon.geojson@blue"
+           "file:region7.geojson@red"
           ]
+         },
+         {
+          "at": "thirteen counties just across",
+          "highlight": [
+           "file:eastern_oregon.geojson@blue"
+          ],
+          "view": {
+           "lon": -120.6,
+           "lat": 43.213,
+           "span": 24.86
+          }
          },
          {
           "at": "And every Sunday, we",

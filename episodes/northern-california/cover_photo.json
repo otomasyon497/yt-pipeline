@@ -1,0 +1,71 @@
+{
+ "photo": "File:Lost Coast Trail, The King Range National Conservation Area (50212489212).jpg",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "ONLY 1%",
+   "color": "yellow"
+  },
+  {
+   "t": "LIVE HERE",
+   "color": "white"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 170,
+ "underline": true,
+ "place": "FAR NORTHERN CALIFORNIA",
+ "locator": {
+  "file": "episodes/northern-california/geo/region7.geojson"
+ },
+ "variants": [
+  {
+   "photo": "File:REMAINS OF DOUGLAS MEMORIAL BRIDGE, OLD HIGHWAY 101. KLAMATH, DEL NORTE COUNTY, CALIFORNIA. LOOKING NE. - Redwood National and State Parks Roads, California coast from Crescent City to HAER CA-269-28.tif#crop=0.055,0.07,0.05,0.05",
+   "focus": [
+    0.62,
+    0.4
+   ],
+   "text_size": 160,
+   "place": "KLAMATH, CALIFORNIA",
+   "lines": [
+    {
+     "t": "THE TOWN",
+     "color": "white"
+    },
+    {
+     "t": "IS GONE",
+     "color": "yellow"
+    }
+   ],
+   "zoom": 1.3
+  },
+  {
+   "relief": {
+    "lon": -123.2,
+    "lat": 40.75,
+    "span": 8.2,
+    "file": "episodes/northern-california/geo/region7.geojson",
+    "sea": true
+   },
+   "locator": null,
+   "text_size": 140,
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "WEST VIRGINIA",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

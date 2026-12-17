@@ -10,6 +10,7 @@ on:
         type: choice
         options:
           - powell_shoreline
+          - photo_probe
         required: true
 
 jobs:
@@ -24,7 +25,12 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install
-        run: pip install numpy shapely rasterio requests
+        run: |
+          pip install numpy shapely rasterio requests Pillow
+          if [ "$TOOL" = photo_probe ]; then
+            pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+            pip install spandrel
+          fi
       - name: Run
         run: |
           mkdir -p out

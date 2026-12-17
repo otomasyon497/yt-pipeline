@@ -135,3 +135,13 @@ REGION = the seven northernmost counties: Del Norte, Siskiyou, Modoc, Humboldt, 
 - Prop 50 (4 Nov 2025): about 64 % yes statewide, every North State county voted no (NSPR, preliminary). From the 2026 election the new
   District 2 joins Shasta, Siskiyou, Modoc, Trinity, Del Norte, Humboldt with Marin at the Golden Gate; Lassen stays in District 1
   (Shasta Scout, KTVU/Fox LA). Neutral wording only; no result of Nov 2026 in the script unless the certified page is opened.
+
+## Third pass, 2026-12-17 evening (for the narration)
+- Last Chance Grade: parts moved 40 ft sideways, 30 ft down since the 1930s; 449 miles / 8 hours around; one-year closure = up to 3,800 jobs,
+  USD 456 M (LA Times via Yahoo, Caltrans manager Matteoli); cost 2.5-3.5 bn (CTC, Tunnels & Tunnelling 2026); a Caltrans memo says 6 hours.
+- Mills: Humboldt 24 -> 160 in four years by 1949; 174 in 1953, 1.25 bn board feet (Cal Poly Humboldt special collections); about one working
+  person in two in lumber in the 1950s; output peaked 1959; the shift away began early/mid 1960s "before most environmental regulations" (Hackett).
+- Tallest tree 379 ft (NPS redw FAQ). Mississippi 600,000 cfs at New Orleans (NPS riverfacts).
+- Douglas Memorial Bridge: western stub with its pair of concrete bears preserved (Wikipedia; confirm with NPS).
+- PICTURES 1964: flood film archive.org car_000260 (public domain mark, 27:20). Tsunami: Navy report AD0455763 (government photos), a US Army
+  photo of Van's Motel in NOAA 13442 (fig. 27), USGS 1960 wharf photo (public domain). Griffin / Crescent City Printing photos are COPYRIGHTED.

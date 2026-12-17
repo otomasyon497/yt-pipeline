@@ -1591,3 +1591,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   both neighbours; its way out is no longer flagged. Narration 16:08, video ~16:20 (OK). 90,314 credits before that re-read (~300). eleven_voice.py
   project() now counts the 12-s ending (WV: 18:12 = real). USER'S RULE for the pictures: "sesle görüntü arasında anlamsız görüntüler gözükmesin": every
   picture shows what the sentence says. NOW: stage 2 (visuals.md, shots.py).
+- 2026-12-17 ~23:20 TR: USER WENT TO BED: "sabaha video hazır olmuş olsun ... önerdiğin stili uygulayabilirsin ... izleyip onaylayıp o şekilde yükleriz".
+  So: no questions, use my recommended choices; build the pictures, storyboard, FULL RENDER on Actions, download to Videos\yt-pipeline\northern-california,
+  delete release + tag, covers. NO UPLOAD before the user's OK. Video must be on the PC by the morning of 2026-12-18.
+- 2026-12-18 ~00:00 TR: northern-california pictures FOUND (visuals.md, two passes: flood film places, Navy tsunami photos in media/, the two bears in HAER CA-269-28).
+  geo/make_regions.py done (region7, counties, burn_*, federal, flat, wv_over); geo/make_lines.py: lines.json has hwy1, lcg, us199, i5, sr299, trinity, eel, klamath; us101 + nwp
+  still fail (a gap). New photo source "repo:" in pipeline/commons.py. NEXT: us101/nwp lines, shots.py (one picture per idea, each matching its sentence), build_script.py
+  stage 2, episode_check, storyboard/stills on Actions, full render, download, covers. Time limit: the user wakes up expecting the video.

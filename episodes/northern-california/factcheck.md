@@ -11,7 +11,7 @@ Every paragraph carries its source in brackets; the ten open marks of draft 1:
 | 7 | Susanville prison 1963-2023 | verified |
 | 8 | "when the insurance bill comes" | unsourced, replaced: Trinity 2nd of 58 in fire exposure (Dept. of Insurance 2021) |
 | 9 | Prop 50: 64 % | verified: 64.42 % |
-| 10 | Two bears still stand | verified by three secondary sources, no NPS page |
+| 10 | Two bears still stand | verified: federal record HAER CA-269-28 (photo of the old stub with both bears) + three secondary sources |
 | 11 | P13: 1978 park enlargement "ten thousand acres" | WRONG, fixed before the voice: 48,000 acres added, 39,000 already logged (NPS area history; the page's "over 10,000" is a partial figure) |
 | 12 | P27: "four power dams ... since 1918" | WRONG, fixed before the voice: first 1918, fourth 1962 (NOAA) |
 | 13 | P24/P26: Trinity dams finished 1964 | verified: Reclamation gives 1964 completion (structures topped out 1962-63) |

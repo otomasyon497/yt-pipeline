@@ -39,7 +39,15 @@ def fetch(title: str) -> tuple[Path, str]:
     """Download a Commons file (2400 px rendition) and return (local path, credit line).
 
     "File:X.tif#crop=l,t,r,b" cuts those fractions off the left, top, right and bottom edges (for glass-negative
-    scans with black frames and a grey-scale strip); the cropped copy is cached under its own key."""
+    scans with black frames and a grey-scale strip); the cropped copy is cached under its own key.
+    "repo:episodes/<slug>/media/x.jpg" is a picture kept in this repo (cut from a US government report, say); x.json beside it
+    must state "licence" (public domain / CC0 / CC BY) and "credit"."""
+    if title.startswith("repo:"):
+        path = Path(__file__).resolve().parents[1] / title[5:]
+        meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        if not path.exists() or not _allowed("", meta["licence"]):
+            raise ValueError(f"{title}: missing, or licence {meta['licence']!r} is not public domain / CC0 / CC BY")
+        return path, meta["credit"]
     title = title if title.startswith("File:") else f"File:{title}"
     key = hashlib.sha1(title.encode()).hexdigest()
     title, _, crop = title.partition("#crop=")

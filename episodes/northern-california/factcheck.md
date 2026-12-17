@@ -18,4 +18,19 @@ Every paragraph carries its source in brackets; the ten open marks of draft 1:
 | 14 | P4 (added 2026-12-17, user OK): federal land over half, Trinity three quarters | verified, our measurement from the BLM map: 54.9 %, Trinity 75.8 %, national forest 42.6 % |
 Attributed or soft: Del Norte 20 % unemployment (Prison Legal News 1998, "reported at"); Last Chance Grade detour 8 h (a Caltrans memo says
 at least 6); insurance line in P40 "a house you cannot insure" is a general remark, not a claim about Trinity.
-Still to do on the final text: tools/claim_log.py after script.json exists.
+
+## On-screen text of stage 2 (2026-12-18, read against research.md)
+| Where | On screen | Source / result |
+|---|---|---|
+| P2 | 1933 a coast road is planned; 1953 still on the state's map | gribblenation; narration says the same |
+| P6 | 40 ft sideways, 30 ft down, 8 hours, USD 180 M | narration sources (LA Times, JPR 21 Aug 2026) |
+| P10 | New homes started: 1946 1.02 M, 1950 1.90 M a year | FRED HOUSTNF (Census), yearly mean of monthly annual rates, read 2026-12-18 |
+| P13 | +48,000 acres, 1978; up to USD 45,000; "dropped steeply in the two counties" | NPS; GAO HRD-94-16BR (quote as in research.md) |
+| P16-17 | Wave 1 on March 27 (11:50 pm), 40 minutes, wave 3 just before one, wave 4 the biggest | rctwg |
+| P18 | 29 blocks, 172 businesses, 11 dead along this shore | NOAA 13442 |
+| P20 | 752,000 against about 600,000 cubic feet a second | USGS; NPS |
+| P21 | Higher than in 1861-62 | USGS OFR 65-130 |
+| P29 | 240,000 acres of farms | Klamath Project, Inside Climate News 2026 |
+| P41 | Jefferson: its four California counties (Siskiyou, Del Norte, Trinity, Modoc) | Oregon Encyclopedia; the fifth, Curry, is in Oregon |
+| P43 | 64.4 % yes, no in all seven counties | certified result; NSPR |
+| P46 | 7 of 7 fewer people than in 2020, more deaths than births | PEP v2025 |

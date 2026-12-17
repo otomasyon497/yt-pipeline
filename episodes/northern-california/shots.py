@@ -496,7 +496,7 @@ P("P41",
   m(0, v(near(-122.5, 41.2, 5.6), highlight=[REG]),
     step("men on the road", clear=True, view=near(-122.65, 41.72, 1.0), places=[YREKA])),
   m("They called it Jefferson", v(near(-122.6, 41.6, 5.2), highlight=[blue(SIS), blue(DEL), blue(TRI), blue(MOD)],
-                                  callouts=[call(-122.4, 42.5, "JEFFERSON", "THE STATE THEY WANTED", color="blue")], places=[YREKA])),
+                                  callouts=[call(-122.4, 42.5, "JEFFERSON", "ITS FOUR CALIFORNIA COUNTIES", color="blue")], places=[YREKA])),
   photo("they announced it on", PH_YREKA, "The courthouse in Yreka, 1906", CROP_YREKA, from_map=[-122.6345, 41.7354]))
 P("P42",
   m(0, v(near(-123.2, 40.8, 5.0), routes=[line("hwy1", "Highway 1", "red", 1.6)], places=[ROCKPORT, YREKA]),

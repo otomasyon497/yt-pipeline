@@ -40,3 +40,12 @@ Map regions: geo/make_regions.py. Lines (highways, railroad, rivers): geo/make_l
 - Tule Lake: "... A view showing the artistic way in which the evacu . . . - NARA - 536361.jpg" (barracks, 3 Nov 1942). Yreka court house: 08164-Yreka, Cal.-1906-Court House-Brueck & Sohn (1906, CC0).
   USS Arizona burning Pearl Harbor.jpg (PD). New Orleans: Ronald Keohane visit 8.23.2024-08-23 Greater New Orleans Mississippi River.jpg (PD). Road sign: Exit to Fort Bragg Leggett Drive Thru Tree Rd.
 - Our read was transcribed (Whisper) and compared with the text: no misread word.
+
+## Placed (2026-12-18, shots.py: the script is the source of truth)
+- Extra finds: Bixby bridge and Big Sur in fog (Highway 1), US 101 coast and redwoods in Del Norte (2012, 2016), Crescent City marina (2012), low tide with a
+  wood burner (1972), burning wood chips (1972), Salmon Mountains from the air (1925), landslide on Highway 299 (2017), Trinity River (2009), California
+  Aqueduct (1968), chinook salmon (2014), upper Klamath River (2016), Klamath Basin (2011). All licences and sizes checked 2026-12-18.
+- Chart P10: new homes started in the US, 1946 1.02 M and 1950 1.90 M a year (FRED HOUSTNF: yearly mean of the monthly annual rates, 12,221/12 and 22,791/12
+  thousand).
+- Not used on purpose: the 1955 photo of the Klamath bridge (another flood), the gold bear of today's bridge, the Oregon photos of the 1964 flood.
+- The old plan for a coast road (P2) and the railroad (P5) are drawn through main points; the description says approximate.

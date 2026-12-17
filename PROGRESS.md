@@ -1587,3 +1587,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   user's 16:12 floor, prepare would stop. PROPOSED to the user, waiting: ~65 words on federal land at the end of P4 (c02p03; our measurement: 54.9 %
   of the region, Trinity 75.8 %), re-read of that one paragraph ~300 credits. Listening file: build/eleven/northern-california/. NEXT after the
   user's listen + answer: stage 2 (shots.py, tsunami photos).
+- 2026-12-17 ~23:05 TR: USER OK on the federal-land passage: added inside P4 (c02p03, before "So there is very little room here"), re-read and stitched to
+  both neighbours; its way out is no longer flagged. Narration 16:08, video ~16:20 (OK). 90,314 credits before that re-read (~300). eleven_voice.py
+  project() now counts the 12-s ending (WV: 18:12 = real). USER'S RULE for the pictures: "sesle görüntü arasında anlamsız görüntüler gözükmesin": every
+  picture shows what the sentence says. NOW: stage 2 (visuals.md, shots.py).

@@ -149,11 +149,14 @@ def tts(text: str, voice: str, settings: dict, prev: str = "", nxt: str = "",
 
 
 def project(slug: str, wps: float) -> float:
-    """Projected video length in seconds at `wps` words per second while speaking (pauses as the pipeline adds them)."""
+    """Projected video length in seconds at `wps` words per second while speaking: pauses between paragraphs as the pipeline
+    adds them, plus the ending after the last word (outro_sec; West Virginia: 18:12 projected and real)."""
     paras = paragraphs(slug)
     words = sum(len(t.split()) for _, t, _ in paras)
     chapters = len({c for _, _, c in paras})
-    return words / wps + len(paras) * PARA_PAUSE + chapters * CHAPTER_PAUSE
+    script = load_script(ROOT / "episodes" / slug / "script.json")
+    ending = script.outro_sec if script.format == "long" and (script.outro or script.auto_outro) else 0.0
+    return words / wps + (len(paras) - 1) * PARA_PAUSE + (chapters - 1) * CHAPTER_PAUSE + ending
 
 
 def mmss(sec: float) -> str:

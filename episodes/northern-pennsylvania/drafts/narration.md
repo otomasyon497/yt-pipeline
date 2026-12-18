@@ -27,11 +27,17 @@ P6: Ground like this keeps farmers away. It did not keep away the people who cam
 
 P7: Oil had been found in 1859 at Titusville, on the western edge of this region, and six years later a well on a small stream called Pithole Creek started gushing six hundred and fifty barrels a day. It was the first oil gusher in America, and it set off a stampede. [AOGHS: Frazier well 7 Jan 1865, 650 bbl/day, "the first U.S. oil gusher"; Drake 1859, CHECK the day]
 
+P7b: The first well there had been drilled by Edwin Drake in the summer of 1859, and it set off the first oil rush in history. Within a few years the valleys of the north-west were full of wooden derricks, and the young men coming home from the Civil War went looking for their fortune among them. [Drake 27 Aug 1859 (Drake Well Museum) CHECK; AOGHS: Union and Confederate veterans came to Pithole]
+
 P8: Within months there was a city on that hillside. Lots sold for three thousand dollars for half an acre, and by the count on the historical marker there, around fifteen thousand people came, with hotels, banks, churches, a newspaper and a railroad. [AOGHS: $3,000 per half acre; PHMC "Pithole City" marker: 15,000 with banks, churches, hotels, newspaper, post office, water system and railroad, CHECK marker wording]
+
+P8b: So much oil came out of the ground that thousands of teamsters crowded the muddy roads with their wagons of barrels, and the first oil pipeline in the world was laid from Pithole to a railroad five miles away. [AOGHS: about 3,000 teamsters; first oil pipeline 1865, five miles to a railroad station CHECK 'first in the world' wording]
 
 P9: It did not last two years. Fires burned through the main street in 1866, the wells began to run dry, and new strikes pulled the crowds somewhere else. By 1870 the census found two hundred and eighty people. In 1878, the county bought what was left of Pithole City for four dollars and thirty-seven cents. [marker "Pithole City Vanishes": 18 buildings burned April 1866; 280 in 1870; $4.37 in 1878]
 
 P10: The same story played out on a bigger stage around the town of Bradford, near the New York line. In 1881, the oil field there produced about three quarters of all the oil pumped anywhere on Earth, by the oil historians' count. Twenty years later, it was being called worn out. [AOGHS: 1881 peak, more than 27 M barrels, more than 75 % of world output; "considered exhausted" by 1900, CHECK primary]
+
+P10b: Bradford still refines oil today, in a plant that traces its start to that same boom, but the crowds that came for the field moved on to Ohio, to Texas and to Oklahoma, one strike at a time. [CHECK: PHMC marker 'Bradford Oil Refinery' (2006), American Refining Group; the moves west = general history, CHECK wording]
 
 P11: [ASK] Imagine it is the spring of 1865, and a man at Pithole offers you half an acre of mud for three thousand dollars. Do you buy it, or do you keep walking?
 [ASK card: "Buy the lot, or keep walking?"]
@@ -44,9 +50,13 @@ P13: Pennsylvania means Penn's Woods, and before settlers arrived, forest covere
 
 P14: For a few decades in the late 1800s, this was one of the great timber regions of the world. Logs rode the spring floods down every creek to the West Branch of the Susquehanna, where a seven-mile chain of booms caught them at Williamsport. [CHECK: Susquehanna Boom length, PHMC / paconservationheritage.org]
 
+P14b: That boom was a wonder of its own: three hundred and fifty-two stone islands, each twenty-two feet high, chained together across the river. It could hold three hundred million board feet of logs at once, and boys as young as twelve sorted them by the brand burned into each log's end. [paconservationheritage.org 'Susquehanna Log Boom': 352 cribs, 22 ft, 300 M board feet, boys as young as 12, sawmill brands; built 1851, dismantled 1908]
+
 P15: The money stayed there. Williamsport's lumbermen built a row of mansions on West Fourth Street, and the town claimed more millionaires per person than any city in America. [1947 PHMC marker: "at one point boasted more millionaires per capita than any other city in the United States" = the claim, said as a claim]
 
 P16: Then the railroads reached the deep woods, and the cutting did not stop until almost nothing was left. By 1907, forest covered only about a third of Pennsylvania. People called the stripped and burned-over hills the Pennsylvania Desert. Look at the population line now: the twelve counties had more people in 1910 than they have today. [32 % in 1907 (Penn State; Inquirer); "Pennsylvania Desert" (DCNR / Rothrock); 518,803 in 1910 vs 481,664]
+
+P16b: Whole towns were built only to cut one valley. Laquin, in Bradford County, had more than a thousand people, a hotel, two churches and a railroad station, and its mill sawed its last log on August 6, 1925. Today its main street is a dirt road through the forest. [Atlas transcript: CHECK in a PHMC / county history; Bradford County is outside the 12: say 'just east of the wilds']
 
 P17: One of the mill towns of that time was Austin, in Potter County, a town of a few thousand people that lived on its paper mill. In 1909, the mill's owners built a concrete dam on the creek, half a mile above the streets, to keep the mill running through dry summers. [NWS: dam half a mile above Austin, built 1909 for the Bayless Pulp and Paper Mill; ASDSO: ~2,500 people; marker: nearly 3,000 by 1910]
 
@@ -65,11 +75,15 @@ P22: By the 1920s, the mills were moving west and the hills were bare. Thousands
 
 P23: The answer was the state. In 1895, Pennsylvania created its first forestry office and put a botanist named Joseph Rothrock in charge, a man who had spent years photographing the damage. Two years later, the legislature let the state buy land for forest reserves. [DCNR: Division of Forestry 1895; Rothrock first commissioner; purchase law 1897]
 
+P23b: In 1901 the governor added Mira Lloyd Dock to the commission that chose the land, the first woman to serve on it, and she toured the cut-over country looking for ground worth saving. [Atlas transcript; CHECK a DCNR / PHMC page]
+
 P24: The first purchase came in 1898, along a stream with the lovely name of Young Womans Creek. After that the state kept buying, tract after tract of cut-over land that the lumber companies were glad to be rid of, often for a few dollars an acre. [DCNR: first purchase 1898, Young Womans Creek, Sproul State Forest; price CHECK: Atlas says $3/acre near Parker Dam in 1930]
 
 P25: In 1923, the federal government joined in. It bought a block of the cut-over hills along the Allegheny River and named it the Allegheny National Forest. Local people had a nickname for it at first, the Allegheny brush patch, because there was hardly a tree on it worth the name. [Proclamation 1675, 24 Sep 1923; Weeks Act purchases; "Allegheny Brush-patch" CHECK in a USFS page]
 
 P26: Then, in the 1930s, came the young men of the Civilian Conservation Corps, who planted the bare slopes in long straight rows, built the fire towers and fought the fires that kept sweeping the slash. [CCC: CHECK a DCNR / NPS page for planting, towers, fire fighting in Pennsylvania]
+
+P26b: The work was dangerous. On October 19, 1938, a crew from a camp near Emporium was sent up Pepper Hill to fight a fire. The flames, racing through leaves killed by an early frost, ran up the slope and caught nine of them. Eight young men died, and wildland firefighters still study what happened there. [NWCG day-in-history; wildfire.gov Lessons Learned: Hunts Run camp S-132, nine caught, eight killed]
 
 P27: Now look at what all that buying adds up to. We measured it. Today, a third of the land in these twelve counties belongs to the public, as state forest, national forest and state game lands. In Cameron County, it is three fifths. [OUR measurement, PAD-US 4.1: 34.1 %; Cameron 59.6 %]
 
@@ -80,9 +94,13 @@ P29: But public land is also land where nobody will ever build a house or open a
 P30: [ASK] So what do you think: is a forest that belongs to everyone a good neighbour for a small town, or a wall around it?
 [ASK card: "A good neighbour, or a wall?"]
 
+P30b: So far, every change in the north came from what lay inside it: the shape of its ground, the oil, the trees. The next decisions were made somewhere else, by people who needed the north for something, and none of them asked it to grow.
+
 ## 5. The Road Went South, the River Was Dammed (tension)
 
 P31: While the north was growing back its trees, the rest of the country was building highways. In 1970, Pennsylvania finished its part of Interstate 80, more than three hundred miles from Ohio to New Jersey. Watch where it runs: along the southern edge of the wilds, not through them. [FHWA "byday" 17 Sep 1970 (via pahighways): 313 miles, dedicated at Milesburg; route along the south of the 12 = map]
+
+P31b: The railroads had already given up. Back in 1882, the builders of a line into McKean County's coal, timber and oil had put up the Kinzua Viaduct, three hundred feet high, at the time the highest railroad bridge in the world. Freight stopped crossing it in 1959, and in 2003 a tornado threw most of it into the valley, where its towers still lie. [DCNR Kinzua Bridge SP history: 1882, highest railroad viaduct in the world, ~301 ft high, 2,053 ft long, to reach McKean's coal, timber and oil; freight ended 1959; tornado 21 Jul 2003 CHECK on the same page]
 
 P32: Up here, the main road across the state is still US Route 6, a two-lane highway through the valleys. To this day, no interstate crosses the north of Pennsylvania from east to west. [CHECK: I-86 is in New York; I-99/US 15 run north-south; I-80 is the nearest east-west interstate]
 
@@ -90,7 +108,11 @@ P33: In the north-western corner, the federal government did something else with
 
 P34: The lake behind it would drown land that belonged to the Seneca Nation. That land had been promised to them in 1794, in the Treaty of Canandaigua, signed for the United States by George Washington. The Seneca fought the dam in court and lost. [NARA blog: 1794 treaty, signed by George Washington, recognized the land as Haudenosaunee; 1958 court ruling allowed the taking; CHECK "fought in court and lost" wording]
 
+P34b: Their president wrote to President Kennedy, asking him to stop the work. In August 1961 Kennedy answered that the dam was needed for flood control and that construction would go on, and he offered help with moving the families. [American Presidency Project: letter to Basil Williams, 9 Aug 1961]
+
 P35: In September of 1966, the water rose over more than ten thousand acres of Seneca land. Hundreds of families were moved to two new settlements in New York, and the Pennsylvania villages of Kinzua and Corydon disappeared under the reservoir. [NARA blog: 16 Sep 1966, over 10,000 acres; resettlement at Jimersontown and Steamburg; ~600 people / 130-150 families disputed -> "hundreds of families" CHECK; Kinzua, Corydon (Wikipedia Allegheny Reservoir) CHECK]
+
+P35b: Even the dead were moved. The Army Corps dug up the grave of Cornplanter, the Seneca leader who had dealt with George Washington himself, together with hundreds of his people, and buried them again on higher ground. That same year, Johnny Cash recorded a song about it, called As Long as the Grass Shall Grow. [CHECK: Cornplanter reburial 1964-65, 300+; Cash, Bitter Tears 1964]
 
 P36: Here is the valley on an old government map from before the dam, with its farms and roads along the river. And here is the same place from space today. [USGS historical topo (Kinzua / Cornplanter quads, pre-1960) vs Sentinel-2: then-and-now device]
 
@@ -103,9 +125,13 @@ P38: So the north was left with forest, a two-lane road and a reservoir. And whe
 
 P39: The first was prisons. In 2004, the state opened a large prison at Marienville, in Forest County, one of the emptiest counties in Pennsylvania. In the 2020 census, more than a third of the people counted in Forest County were inmates. [DOC: SCI Forest first inmates 28 Oct 2004; Census 2020 PL P5: 2,653 of 6,973 = 38 %]
 
+P39b: Take the inmates away, and Forest County would have barely four thousand three hundred people, about as many as lived in a single lumber town a century ago. [Census 2020 PL: 6,973 - 2,653 = 4,320; comparison CHECK or cut the second half]
+
 P40: The second was gas. Deep under these hills lies the Marcellus Shale, and around 2008 the drilling rigs arrived. We counted the state's own records: more than three thousand six hundred shale gas wells have been drilled in these twelve counties, most of them in Tioga and Lycoming. [OUR COUNT, DEP SPUD data: 3,643; Tioga 1,313, Lycoming 1,268]
 
 P41: The busiest year was 2011, with seven hundred and fifty-seven new wells in a single year. Crews filled the motels, and trucks lined the two-lane roads. [OUR COUNT: 757 in 2011; motels and trucks CHECK a news source or cut]
+
+P41b: The state takes a fee for every new well and shares it with the counties and towns where the drilling happens, so the money is real. It just does not stay in the form of people. [CHECK: Act 13 of 2012 impact fee, PUC distribution to counties and municipalities]
 
 P42: But wells need people only while they are being drilled. Once a pad is finished, it runs with a handful of workers, and the crews move on to the next field. Between 2010 and 2025, these twelve counties lost about thirty thousand people. [population.tsv: 511,629 -> 481,664 = -29,965; "handful of workers" CHECK]
 

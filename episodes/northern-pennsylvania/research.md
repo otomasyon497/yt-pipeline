@@ -133,3 +133,10 @@ on the map but keep the numbers to the 12, said once in the video. Deep core for
   the United States"; a dozen towns make the same claim -> script: "it claimed more millionaires per person than any city in
   America" (the claim, never the fact). Millionaires' Row on West Fourth Street (lumberheritage.org). Logs came by rail more cheaply
   than by river by the late 1880s (marker).
+- PEPPER HILL FIRE (NWCG "6 Minutes for Safety" day-in-history + wildfire.gov Lessons Learned, search): 19 Oct 1938, crews from the
+  Hunts Run CCC camp (S-132) near Emporium, Cameron County; a fire run caught nine, killed eight, injured one; fuels dry after a drought
+  and an early frost; memorial along Route 120 ("CCC Memorial Highway"); marker in Emporium 2016. Wildland firefighters still study it.
+- KINZUA, more (search): Kennedy's reply to Seneca President Basil Williams, 9 Aug 1961 (American Presidency Project): construction
+  would continue, flood control needed, help offered with relocation. 1964: the Corps moved the memorial and the remains of Cornplanter
+  and more than 300 of his people (Wikipedia via search: CHECK). Johnny Cash, "As Long as the Grass Shall Grow" (Peter La Farge), 1964
+  album Bitter Tears, about the Seneca and the dam (CHECK).

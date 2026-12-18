@@ -1655,3 +1655,6 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 ~21:20 TR: California re-render 50302677552 SUCCESS, fetched to Videos\yt-pipeline\northern-california
   (northern-california.mp4, 16:20, 643 MB); release deleted, 0 artifacts left. Waiting for the user's watch + OK, then 4K,
   scheduled upload 2027-01-10T23:00Z, Studio end screen + A/B covers.
+- 2026-12-18 ~21:40 TR: PA storyboard 50322825478 SUCCESS: video 17:48 (1067.5 s, 106 units), 13 sheets in
+  Videos\yt-pipeline\northern-pennsylvania\storyboard\storyboard; artifact deleted. Waiting for the user's look at the sheets and
+  the California OK; then the full PA render.

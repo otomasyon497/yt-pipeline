@@ -1,23 +1,24 @@
-# Northern Pennsylvania, 2026-12-18: first photo search (one picture per thing the narration names)
-s:Austin Pennsylvania dam 1911
-s:Austin dam ruins Freeman Run
-s:Pithole City Pennsylvania
-s:Drake Well Titusville
-s:Bradford Pennsylvania oil derricks
-s:Susquehanna Boom Williamsport logs
-s:Millionaires Row Williamsport
-s:Pennsylvania logging 1890s hemlock
-c:Kinzua Bridge State Park
-s:Kinzua viaduct
-c:Kinzua Dam
-s:Allegheny Reservoir
-s:Cornplanter Seneca
-c:Allegheny National Forest
-s:Pine Creek Gorge
-c:Cherry Springs State Park
-s:Benezette elk
-s:Civilian Conservation Corps Pennsylvania camp
-s:Marcellus shale well pad Pennsylvania
-s:US Route 6 Pennsylvania Potter County
-s:Emporium Pennsylvania
-s:Laquin Pennsylvania
+# Northern Pennsylvania, 2026-12-18: second photo search (gaps after the first run)
+c:Austin Dam
+s:Austin Dam Memorial Park ruins
+s:John A. Mather oil photograph
+s:oil creek derricks 1860s Pennsylvania
+s:Bradford oil field McKean County
+s:Pithole 1865 photograph
+s:Joseph Trimble Rothrock
+s:Mira Lloyd Dock
+s:State Correctional Institution Forest Marienville
+s:Marcellus shale drilling rig Pennsylvania
+s:natural gas well pad Pennsylvania
+s:Williamsport lumber mill 1890s
+c:Susquehanna Boom
+s:hemlock bark peeling Pennsylvania lumber
+s:Pennsylvania Lumber Museum
+s:Cook Forest old growth
+s:Coudersport Pennsylvania
+s:Wellsboro Pennsylvania
+s:Roosevelt Highway US 6 Pennsylvania
+s:Civilian Conservation Corps film
+s:Kinzua Dam construction
+s:Seneca Nation Kinzua protest
+s:cutover land Pennsylvania 1900s stumps

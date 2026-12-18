@@ -1713,3 +1713,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   ElevenLabs: 82,810 credits before the read; cost ~7,012; FULL READ RUNNING (bn11377a4). NEXT: seams, commit voice/,
   episode_check OK, full render on Actions (no storyboard: user asked for a video by morning), download, delete release.
   PA Studio steps pending: video was still processing at ~03:50 (A/B + end screen disabled until then).
+- 2026-12-19 ~05:30 TR: PA STUDIO DONE (Chrome): A/B thumbnail-only A 'THE TOWNS EMPTIED' / B 'THE DAM BROKE' / C 'BIGGER THAN
+  MARYLAND'; end screen imported from WV, box 1 = West Virginia iwClMflNnOw, box 2 İzleyici için en iyisi, Abone ol,
+  17:38:19-17:47:12; saved. After publish (18 Jan 02:00 TR): `yt_upload.py comment --video MIuwAvRDUgc --slug-of
+  northern-pennsylvania` (system python) + A/B check. PA community quiz/card: drafts for the user's OK.

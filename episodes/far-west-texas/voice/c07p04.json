@@ -1,0 +1,113 @@
+{
+ "text": "Have you ever crossed a border on foot, or in a little boat? Tell us where in the comments.",
+ "text_hash": "ae6f249a5184f95b",
+ "words": [
+  [
+   "Have",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.2,
+   0.24
+  ],
+  [
+   "ever",
+   0.36,
+   0.48
+  ],
+  [
+   "crossed",
+   0.56,
+   0.84
+  ],
+  [
+   "a",
+   0.88,
+   0.96
+  ],
+  [
+   "border",
+   1.04,
+   1.28
+  ],
+  [
+   "on",
+   1.36,
+   1.52
+  ],
+  [
+   "foot,",
+   1.6,
+   2.16
+  ],
+  [
+   "or",
+   2.32,
+   2.48
+  ],
+  [
+   "in",
+   2.56,
+   2.64
+  ],
+  [
+   "a",
+   2.667,
+   2.693
+  ],
+  [
+   "little",
+   2.72,
+   2.96
+  ],
+  [
+   "boat?",
+   3.12,
+   3.68
+  ],
+  [
+   "Tell",
+   3.76,
+   3.84
+  ],
+  [
+   "us",
+   3.92,
+   4.0
+  ],
+  [
+   "where",
+   4.08,
+   4.32
+  ],
+  [
+   "in",
+   4.36,
+   4.4
+  ],
+  [
+   "the",
+   4.44,
+   4.48
+  ],
+  [
+   "comments.",
+   4.56,
+   5.2
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 5.2,
+ "request_id": "BtiWQ89RyLcBqVa4zSaS",
+ "made": 1797630990
+}

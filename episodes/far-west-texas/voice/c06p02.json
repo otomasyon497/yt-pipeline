@@ -1,0 +1,148 @@
+{
+ "text": "Loving County has never been big. It had thirty-three people in 1900, and even at its peak, in 1940, it had only two hundred and eighty-five.",
+ "text_hash": "cd25735bd1f38988",
+ "words": [
+  [
+   "Loving",
+   0.0,
+   0.32
+  ],
+  [
+   "County",
+   0.4,
+   0.72
+  ],
+  [
+   "has",
+   0.8,
+   0.96
+  ],
+  [
+   "never",
+   1.12,
+   1.36
+  ],
+  [
+   "been",
+   1.44,
+   1.6
+  ],
+  [
+   "big.",
+   1.68,
+   2.0
+  ],
+  [
+   "It",
+   2.4,
+   2.48
+  ],
+  [
+   "had",
+   2.6,
+   2.72
+  ],
+  [
+   "thirty-three",
+   2.8,
+   3.28
+  ],
+  [
+   "people",
+   3.44,
+   3.76
+  ],
+  [
+   "in",
+   3.8,
+   3.84
+  ],
+  [
+   "1900,",
+   3.92,
+   4.96
+  ],
+  [
+   "and",
+   5.04,
+   5.28
+  ],
+  [
+   "even",
+   5.36,
+   5.52
+  ],
+  [
+   "at",
+   5.56,
+   5.6
+  ],
+  [
+   "its",
+   5.68,
+   5.84
+  ],
+  [
+   "peak,",
+   5.92,
+   6.32
+  ],
+  [
+   "in",
+   6.36,
+   6.4
+  ],
+  [
+   "1940,",
+   6.48,
+   7.52
+  ],
+  [
+   "it",
+   7.6,
+   7.68
+  ],
+  [
+   "had",
+   7.76,
+   7.84
+  ],
+  [
+   "only",
+   7.92,
+   8.0
+  ],
+  [
+   "two",
+   8.16,
+   8.24
+  ],
+  [
+   "hundred",
+   8.4,
+   8.56
+  ],
+  [
+   "and",
+   8.64,
+   8.68
+  ],
+  [
+   "eighty-five.",
+   8.72,
+   9.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.6,
+ "request_id": "aJUrLyjDI8ARhNKaKNgB",
+ "made": 1797630944
+}

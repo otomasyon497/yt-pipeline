@@ -1,0 +1,148 @@
+{
+ "text": "Be honest: would you take a job that pays well but means living in a trailer two weeks at a time, hundreds of miles from home?",
+ "text_hash": "cb7c3e04b94cc531",
+ "words": [
+  [
+   "Be",
+   0.0,
+   0.16
+  ],
+  [
+   "honest:",
+   0.24,
+   0.72
+  ],
+  [
+   "would",
+   1.12,
+   1.28
+  ],
+  [
+   "you",
+   1.32,
+   1.36
+  ],
+  [
+   "take",
+   1.44,
+   1.6
+  ],
+  [
+   "a",
+   1.653,
+   1.707
+  ],
+  [
+   "job",
+   1.76,
+   2.0
+  ],
+  [
+   "that",
+   2.04,
+   2.08
+  ],
+  [
+   "pays",
+   2.24,
+   2.56
+  ],
+  [
+   "well",
+   2.64,
+   2.88
+  ],
+  [
+   "but",
+   2.96,
+   3.12
+  ],
+  [
+   "means",
+   3.24,
+   3.36
+  ],
+  [
+   "living",
+   3.44,
+   3.68
+  ],
+  [
+   "in",
+   3.72,
+   3.76
+  ],
+  [
+   "a",
+   3.84,
+   3.92
+  ],
+  [
+   "trailer",
+   4.0,
+   4.4
+  ],
+  [
+   "two",
+   4.48,
+   4.64
+  ],
+  [
+   "weeks",
+   4.76,
+   4.88
+  ],
+  [
+   "at",
+   4.96,
+   5.04
+  ],
+  [
+   "a",
+   5.067,
+   5.093
+  ],
+  [
+   "time,",
+   5.12,
+   5.68
+  ],
+  [
+   "hundreds",
+   5.72,
+   6.08
+  ],
+  [
+   "of",
+   6.16,
+   6.24
+  ],
+  [
+   "miles",
+   6.32,
+   6.64
+  ],
+  [
+   "from",
+   6.72,
+   6.8
+  ],
+  [
+   "home?",
+   6.88,
+   7.36
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.36,
+ "request_id": "jWSdhcZdFLttyQ00fjj4",
+ "made": 1797630970
+}

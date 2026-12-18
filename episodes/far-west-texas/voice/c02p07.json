@@ -1,0 +1,168 @@
+{
+ "text": "So here's a question for you: if the water under your land could be sold to a city far away, would you sell it, or keep it for the town?",
+ "text_hash": "f809872a6fc15d36",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "here's",
+   0.48,
+   0.64
+  ],
+  [
+   "a",
+   0.68,
+   0.72
+  ],
+  [
+   "question",
+   0.8,
+   1.12
+  ],
+  [
+   "for",
+   1.2,
+   1.36
+  ],
+  [
+   "you:",
+   1.44,
+   1.92
+  ],
+  [
+   "if",
+   2.0,
+   2.08
+  ],
+  [
+   "the",
+   2.12,
+   2.16
+  ],
+  [
+   "water",
+   2.32,
+   2.56
+  ],
+  [
+   "under",
+   2.64,
+   2.8
+  ],
+  [
+   "your",
+   2.96,
+   3.12
+  ],
+  [
+   "land",
+   3.2,
+   3.52
+  ],
+  [
+   "could",
+   3.6,
+   3.68
+  ],
+  [
+   "be",
+   3.72,
+   3.76
+  ],
+  [
+   "sold",
+   3.92,
+   4.16
+  ],
+  [
+   "to",
+   4.2,
+   4.24
+  ],
+  [
+   "a",
+   4.32,
+   4.4
+  ],
+  [
+   "city",
+   4.48,
+   4.8
+  ],
+  [
+   "far",
+   4.92,
+   5.04
+  ],
+  [
+   "away,",
+   5.12,
+   5.76
+  ],
+  [
+   "would",
+   5.84,
+   5.92
+  ],
+  [
+   "you",
+   6.0,
+   6.08
+  ],
+  [
+   "sell",
+   6.16,
+   6.24
+  ],
+  [
+   "it,",
+   6.32,
+   6.64
+  ],
+  [
+   "or",
+   6.72,
+   6.88
+  ],
+  [
+   "keep",
+   7.04,
+   7.12
+  ],
+  [
+   "it",
+   7.2,
+   7.28
+  ],
+  [
+   "for",
+   7.32,
+   7.36
+  ],
+  [
+   "the",
+   7.44,
+   7.52
+  ],
+  [
+   "town?",
+   7.68,
+   8.08
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.08,
+ "request_id": "IVjEKjUjclOJVgc5GbPX",
+ "made": 1797630829
+}

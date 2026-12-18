@@ -1,0 +1,128 @@
+{
+ "text": "If your town lost its mine, its rain and then its main street in one lifetime, how long would you have stayed?",
+ "text_hash": "0226b38ab9142930",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "your",
+   0.28,
+   0.4
+  ],
+  [
+   "town",
+   0.56,
+   0.72
+  ],
+  [
+   "lost",
+   0.88,
+   1.04
+  ],
+  [
+   "its",
+   1.12,
+   1.2
+  ],
+  [
+   "mine,",
+   1.28,
+   1.92
+  ],
+  [
+   "its",
+   2.0,
+   2.08
+  ],
+  [
+   "rain",
+   2.16,
+   2.56
+  ],
+  [
+   "and",
+   2.72,
+   2.88
+  ],
+  [
+   "then",
+   2.96,
+   3.04
+  ],
+  [
+   "its",
+   3.12,
+   3.2
+  ],
+  [
+   "main",
+   3.36,
+   3.6
+  ],
+  [
+   "street",
+   3.68,
+   4.0
+  ],
+  [
+   "in",
+   4.12,
+   4.24
+  ],
+  [
+   "one",
+   4.32,
+   4.48
+  ],
+  [
+   "lifetime,",
+   4.56,
+   5.52
+  ],
+  [
+   "how",
+   5.6,
+   5.68
+  ],
+  [
+   "long",
+   5.76,
+   5.84
+  ],
+  [
+   "would",
+   5.92,
+   6.08
+  ],
+  [
+   "you",
+   6.12,
+   6.16
+  ],
+  [
+   "have",
+   6.24,
+   6.32
+  ],
+  [
+   "stayed?",
+   6.4,
+   6.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.96,
+ "request_id": "UTqrX22F9lOLVNdH0RaP",
+ "made": 1797630903
+}

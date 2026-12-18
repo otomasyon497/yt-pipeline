@@ -1,0 +1,138 @@
+{
+ "text": "Think about it: would you move to a town that only exists because something else passes through it, a train, an army, a road?",
+ "text_hash": "447537a29b0bd1b3",
+ "words": [
+  [
+   "Think",
+   0.0,
+   0.24
+  ],
+  [
+   "about",
+   0.32,
+   0.48
+  ],
+  [
+   "it:",
+   0.56,
+   0.96
+  ],
+  [
+   "would",
+   1.04,
+   1.2
+  ],
+  [
+   "you",
+   1.24,
+   1.28
+  ],
+  [
+   "move",
+   1.36,
+   1.52
+  ],
+  [
+   "to",
+   1.6,
+   1.68
+  ],
+  [
+   "a",
+   1.72,
+   1.76
+  ],
+  [
+   "town",
+   1.84,
+   2.08
+  ],
+  [
+   "that",
+   2.2,
+   2.32
+  ],
+  [
+   "only",
+   2.4,
+   2.64
+  ],
+  [
+   "exists",
+   2.92,
+   3.2
+  ],
+  [
+   "because",
+   3.28,
+   3.52
+  ],
+  [
+   "something",
+   3.6,
+   3.92
+  ],
+  [
+   "else",
+   4.0,
+   4.16
+  ],
+  [
+   "passes",
+   4.24,
+   4.56
+  ],
+  [
+   "through",
+   4.64,
+   4.8
+  ],
+  [
+   "it,",
+   4.84,
+   5.2
+  ],
+  [
+   "a",
+   5.28,
+   5.36
+  ],
+  [
+   "train,",
+   5.6,
+   6.0
+  ],
+  [
+   "an",
+   6.04,
+   6.08
+  ],
+  [
+   "army,",
+   6.24,
+   6.8
+  ],
+  [
+   "a",
+   6.84,
+   6.88
+  ],
+  [
+   "road?",
+   6.96,
+   7.44
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.44,
+ "request_id": "nqD4AmJBbHTpKKMLIUXy",
+ "made": 1797630868
+}

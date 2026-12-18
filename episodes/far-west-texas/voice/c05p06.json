@@ -1,0 +1,138 @@
+{
+ "text": "So what do you think: is a park that keeps the land empty forever a gift to the region, or a wall around it?",
+ "text_hash": "963ba896a4f156a6",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.32
+  ],
+  [
+   "what",
+   0.56,
+   0.64
+  ],
+  [
+   "do",
+   0.68,
+   0.72
+  ],
+  [
+   "you",
+   0.8,
+   0.88
+  ],
+  [
+   "think:",
+   0.96,
+   1.6
+  ],
+  [
+   "is",
+   1.64,
+   1.68
+  ],
+  [
+   "a",
+   1.76,
+   1.84
+  ],
+  [
+   "park",
+   1.96,
+   2.08
+  ],
+  [
+   "that",
+   2.16,
+   2.24
+  ],
+  [
+   "keeps",
+   2.32,
+   2.56
+  ],
+  [
+   "the",
+   2.6,
+   2.64
+  ],
+  [
+   "land",
+   2.72,
+   2.96
+  ],
+  [
+   "empty",
+   3.04,
+   3.36
+  ],
+  [
+   "forever",
+   3.52,
+   4.0
+  ],
+  [
+   "a",
+   4.12,
+   4.24
+  ],
+  [
+   "gift",
+   4.36,
+   4.48
+  ],
+  [
+   "to",
+   4.52,
+   4.56
+  ],
+  [
+   "the",
+   4.64,
+   4.68
+  ],
+  [
+   "region,",
+   4.72,
+   5.36
+  ],
+  [
+   "or",
+   5.52,
+   5.68
+  ],
+  [
+   "a",
+   5.72,
+   5.76
+  ],
+  [
+   "wall",
+   5.92,
+   6.16
+  ],
+  [
+   "around",
+   6.32,
+   6.48
+  ],
+  [
+   "it?",
+   6.56,
+   6.88
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.88,
+ "request_id": "FnLZ4G43tTUyXzCetZF8",
+ "made": 1797630933
+}

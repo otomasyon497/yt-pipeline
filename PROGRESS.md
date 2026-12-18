@@ -1618,3 +1618,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   doubled; 22.9 % of the land, 3.69 % of the people; 34.1 % public land (PAD-US); 39.7 % flat (Cameron/Potter 24 %, Lancaster 83 %);
   Forest County 38 % prisoners (2020); the 3 least populous counties of PA are all here. Openings A/B/C 10/10 hook_check; titles 1-5.
   NEXT: user picks title + opening at gate 1; meanwhile verify the leads (oil shares, forest %, Kinzua dates, I-80/I-84, DEP wells).
+- 2026-12-18 ~16:15 TR: USER REVIEW of northern-california (watched): lines ran off the frame at 2:50 (red, Last Chance Grade),
+  7:25 (blue, Eel), 9:25 (blue, Trinity), 10:23 (blue, Klamath), 12:59 (white, Hwy 299); caption (top left) and question card
+  (right) sat half over FRAMED photos' edges (full-screen photos fine; do NOT make every photo full-screen). FIXED in 49743be:
+  remotion/src/components/printLayout.ts (caption under the print, question/tags in a column beside it, chapter under it; born
+  cards end at the new rect; photoSize from run.py), shots.py line(on=) cuts inside the view (no cross), episode_check
+  route_ends. Local stills checked. FULL RENDER 50302677552 started 13:13Z. Then: download, delete release/artifacts, user
+  re-watches; after OK: 4K + scheduled upload 2027-01-10T23:00Z + Studio steps. Pennsylvania: gate 1 PASSED (title 1, opening A).

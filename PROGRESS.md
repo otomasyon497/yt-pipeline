@@ -1674,3 +1674,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   poll, 8 Jan poll, 10 Jan NC quiz, 11 Jan 02:30 NC video card. Map quizzes 23 Dec + 6 Jan NOT posted: YouTube's quiz composer has
   no post picture (only per-answer images) -> asked the user. PA FULL RENDER fetched: Videos\yt-pipeline\northern-pennsylvania\
   northern-pennsylvania.mp4 (17:47, 573 MB), release + artifacts deleted -> user to watch. NC Studio (A/B covers, end screen) next.
+- 2026-12-19 ~01:00 TR: map quizzes SCHEDULED as image posts (user chose this; YouTube quiz posts take no picture): 23 Dec 20:00
+  (UP) and 6 Jan 20:00 (NC); pictures redrawn to fit the square preview (build/community, Videos\yt-pipeline\community).
+  ANSWER COMMENTS DUE: 24 Dec (B Michigan) and 7 Jan (B California). All 13 scheduled posts checked in Planlananlar.
+  NEXT: NC Studio (A/B covers A/B/C, end screen import WV iwClMflNnOw + box 1 SLezbWJOSdw); NM public 21 Dec 02:00 TR ->
+  pinned comment + A/B check; user to watch PA (17:47).

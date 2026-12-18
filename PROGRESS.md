@@ -1646,3 +1646,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   scratchpad probe_pa (Austin 1911 LOC, Kinzua viaduct before/after, Cherry Springs, elk, CCC, ANF FS photos, Pithole HABS);
   round 2 run 50320041618 (gaps: Bradford, wells, Rothrock, Dock, SCI Forest, lumber). NEXT: shots.py (stage 2), build_script
   stage 2 from NC. California render 50302677552 still running (watcher bjelofr99).
+- 2026-12-18 ~21:10 TR: PA voice DONE (65 paragraphs, 17:35, 82,810 credits left; listen file build/eleven/northern-pennsylvania/
+  northern-pennsylvania_full_listen.mp3, 16 joins flagged for the user). Stage-2 build_script + shots.py (115 shots, 0 FIX in
+  check2; many >8 s holds are notes). Photo rounds 1+2 placed; 1949 USGS Kinzua quad crop in media/kinzua_1949.jpg (pymupdf
+  installed in the venv for it). STORYBOARD run 50322825478 started (watcher bt9e0t1g8). California render 50302677552 still
+  rendering (watcher bjelofr99). After the storyboard: fetch, delete artifacts, show the user; full PA render only after the user's
+  OK on California.

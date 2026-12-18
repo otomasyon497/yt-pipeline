@@ -11,7 +11,7 @@ export const questionBox = (text: string, top: number, W: number): [number, numb
 	const lines = Math.max(1, Math.ceil((text.length * 44 * 0.52) / (640 - 60)));
 	return [W - 96 - 640, top - 10, W - 60, top + 22 + 40 + lines * 52 + 26 + 10];
 };
-export const QuestionCard: React.FC<{text: string; hold: number; top?: number}> = ({text, hold, top = QUESTION_TOP}) => {
+export const QuestionCard: React.FC<{text: string; hold: number; top?: number; at?: {left: number; top: number; width: number} | null}> = ({text, hold, top = QUESTION_TOP, at = null}) => {
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
 	const vertical = height > width;
@@ -24,14 +24,17 @@ export const QuestionCard: React.FC<{text: string; hold: number; top?: number}> 
 			style={
 				vertical
 					? {justifyContent: 'flex-start', alignItems: 'center', padding: '170px 60px 0'}
-					: {justifyContent: 'flex-start', alignItems: 'flex-end', padding: `${top}px 96px 96px`}
+					: at // beside a framed print (components/printLayout), never over it
+						? {justifyContent: 'flex-start', alignItems: 'flex-start', padding: `${at.top}px 0 0 ${at.left}px`}
+						: {justifyContent: 'flex-start', alignItems: 'flex-end', padding: `${top}px 96px 96px`}
 			}
 		>
 			<div
 				style={{
 					opacity,
 					transform: vertical ? `translateY(${interpolate(inP, [0, 1], [-40, 0])}px)` : `translateX(${interpolate(inP, [0, 1], [60, 0])}px)`,
-					maxWidth: vertical ? 900 : 640,
+					maxWidth: vertical ? 900 : at ? at.width : 640,
+					width: at && !vertical ? at.width : undefined, // one width beside every print
 					backgroundColor: 'rgba(8,10,18,0.84)',
 					borderRadius: 18,
 					padding: vertical ? '26px 34px 30px' : '22px 30px 26px',
@@ -44,7 +47,7 @@ export const QuestionCard: React.FC<{text: string; hold: number; top?: number}> 
 					<svg width={vertical ? 42 : 34} height={vertical ? 37 : 30} viewBox="0 0 34 30">
 						<path d="M4 2h26a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H14l-7 6v-6H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill={colors.accent} />
 					</svg>
-					<div style={{fontFamily: body, fontWeight: 700, fontSize: vertical ? 30 : 24, letterSpacing: 3, color: colors.accent}}>TELL ME IN THE COMMENTS</div>
+					<div style={{fontFamily: body, fontWeight: 700, fontSize: vertical ? 30 : 24, letterSpacing: 3, color: colors.accent, whiteSpace: 'nowrap'}}>TELL ME IN THE COMMENTS</div>
 				</div>
 				<div style={{fontFamily: body, fontWeight: 700, fontSize: vertical ? 58 : 44, lineHeight: 1.18, color: colors.text}}>{text}</div>
 			</div>

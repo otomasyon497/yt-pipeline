@@ -9,6 +9,7 @@ import {EndCard} from './components/EndCard';
 import {Locator} from './components/Locator';
 import {OnScreenText} from './components/OnScreenText';
 import {QUESTION_TOP, QuestionCard, questionBox} from './components/QuestionCard';
+import {CAPTION_FONT, printLayoutOf, printRect} from './components/printLayout';
 import {H, W, setFrame} from './map/geometry';
 import {textWidth} from './map/labels';
 import {MapBlock, MapNeighbours} from './map/MapBlock';
@@ -115,6 +116,8 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 		.filter((w) => w.until - w.delay > 24);
 	const stack: TopRightStack = {loc: locs.map((w) => ({from: w.delay - 2, to: w.until + 14})), bottom: locBottom(where?.label)};
 	const now = shot.now;
+	// A framed print's words stand beside or under it, never over it (components/printLayout, user 2026-12-18).
+	const L = printLayoutOf(shot, W, H);
 	const tags: {from: number; hold: number; text: string; kicker?: string}[] = shot.texts
 		.filter((t) => t.kind === 'year')
 		.map((t) => ({from: t.from, hold: t.hold ?? 90, text: t.text}));
@@ -133,7 +136,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 		<ShotBody shot={shot} />
 	);
 	// The top-right corner, one stacking rule (CornerTag): below the locator while it is up.
-	const tagTops = tags.map((t) => belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP));
+	const tagTops = tags.map((t) => (L?.column ? L.column.top : belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP)));
 	const questions = shot.texts
 		.filter((t) => t.kind === 'question')
 		.map((t) => ({t, top: belowLocator(stack, t.from, t.from + (t.hold ?? 120) + 10, QUESTION_TOP)}));
@@ -176,7 +179,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 			)}
 			{tags.map((t, k) => (
 				<Sequence key={`tag${k}`} from={t.from} layout="none">
-					<CornerTag text={t.text} kicker={t.kicker} hold={t.hold} top={tagTops[k]} />
+					<CornerTag text={t.text} kicker={t.kicker} hold={t.hold} top={tagTops[k]} left={L?.column ? L.column.left : undefined} />
 				</Sequence>
 			))}
 			{locs.map((w, k) => (
@@ -186,7 +189,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 				if (t.kind === 'question') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">
-							<QuestionCard text={t.text} hold={t.hold ?? 120} top={questions.find((q) => q.t === t)?.top} />
+							<QuestionCard text={t.text} hold={t.hold ?? 120} top={questions.find((q) => q.t === t)?.top} at={L?.column ?? null} />
 						</Sequence>
 					);
 				}
@@ -194,14 +197,14 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 				if (t.kind === 'chapter') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">
-							<ChapterTag text={t.text} n={t.n} hold={t.hold ?? 84} />
+							<ChapterTag text={t.text} n={t.n} hold={t.hold ?? 84} at={L?.chapter ?? null} />
 						</Sequence>
 					);
 				}
 				const hold = titleHold(shot, k, now);
 				return hold > 20 ? (
 					<Sequence key={k} from={t.from} layout="none">
-						<OnScreenText text={t.text} countUp={t.countUp} delay={0} hold={hold} instant={t.instant} />
+						<OnScreenText text={t.text} countUp={t.countUp} delay={0} hold={hold} instant={t.instant} at={L?.caption ? {...L.caption, font: CAPTION_FONT} : null} />
 					</Sequence>
 				) : null;
 			})}
@@ -217,7 +220,15 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 
 export const Episode: React.FC<Timeline> = ({shots, words, showCaptions, look, width, height, uiScale, endCard}) => {
 	setFrame(width, height, uiScale ?? 1); // before any map draws (see map/geometry.ts)
-	const placed = useMemo(() => moveChapters(shots), [shots]);
+	// A print born from the map ends its growth where its own layout puts it (printLayout), not at the old centre.
+	const placed = useMemo(
+		() =>
+			moveChapters(shots).map((s) => {
+				const L = s.born ? printLayoutOf(s, width, height) : null;
+				return L && s.born ? {...s, born: {...s.born, rect: printRect(L)}} : s;
+			}),
+		[shots, width, height],
+	);
 	return (
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			{placed.map((shot, i) => (

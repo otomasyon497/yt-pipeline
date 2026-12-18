@@ -201,16 +201,16 @@ US101N = [p for p in LINES["us101"] if 40.86 < p[1] < 41.6]  # Arcata to just so
 
 
 def line(name, label="", color="accent", seconds=3.0, pts=None, on=None):
-    """on = the step's view: the line is cut just outside the frame and runs on past it (Route.cross), so a close view
-    stays close and the name sits in the middle of the part that shows."""
+    """on = the step's view: the line is cut INSIDE the frame, so both its start and its end show (user, 2026-12-18:
+    lines that ran off the edge left the viewer asking where they came from or went). Margins keep the ends clear of
+    the locator inset (top right) and the scale bar (bottom left)."""
     q = pts or LINES[name]
     d = {"mode": "line", "label": label, "color": color, "seconds": seconds}
     if on:
-        half = (on["span"] * 0.53, on["span"] * 0.5625 * math.cos(math.radians(on["lat"])) * 0.54)
+        half = (on["span"] * 0.5 * 0.84, on["span"] * 0.5625 * math.cos(math.radians(on["lat"])) * 0.5 * 0.78)
         cut = LineString(q).intersection(box(on["lon"] - half[0], on["lat"] - half[1], on["lon"] + half[0], on["lat"] + half[1]))
         part = max(getattr(cut, "geoms", [cut]), key=lambda g: g.length)
         q = [[round(x, 4), round(y, 4)] for x, y in part.coords]
-        d["cross"] = True
     return {"from": q[0], "via": q[1:-1], "to": q[-1], **d}
 
 

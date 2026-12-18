@@ -26,7 +26,7 @@ export const TopRight = createContext<TopRightStack>({loc: [], bottom: 0});
 export const belowLocator = (stack: TopRightStack, from: number, to: number, base: number) =>
 	stack.loc.some((w) => w.from < to && from < w.to) ? Math.max(base, stack.bottom + 20) : base;
 
-export const CornerTag: React.FC<{text: string; kicker?: string; hold: number; top: number}> = ({text, kicker, hold, top}) => {
+export const CornerTag: React.FC<{text: string; kicker?: string; hold: number; top: number; left?: number}> = ({text, kicker, hold, top, left}) => {
 	const frame = useCurrentFrame();
 	const inP = easeOut(frame / 14);
 	const out = clamp01((frame - hold) / 16);
@@ -37,7 +37,7 @@ export const CornerTag: React.FC<{text: string; kicker?: string; hold: number; t
 			style={{
 				position: 'absolute',
 				top,
-				right: TAG_RIGHT,
+				...(left !== undefined ? {left} : {right: TAG_RIGHT}),
 				opacity,
 				transform: `translateX(${(1 - inP) * 18}px)`,
 				display: 'flex',

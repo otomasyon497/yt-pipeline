@@ -165,6 +165,36 @@ def compares(script) -> list[str]:
     return out
 
 
+def route_ends(script) -> list[str]:
+    """Every drawn line starts and ends inside its step's view (user, 2026-12-18, Northern California 2:50, 7:25, 9:25,
+    10:23, 12:59: lines cut just outside the frame ran off the edge, and the viewer could not see where they came from
+    or went). A line that runs off the frame (`cross`) or whose end lies outside the hand-picked view is refused: cut
+    it inside the view, or widen the view to hold it."""
+    import math
+    out = []
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for k, sh in enumerate(p.shots, 1):
+                if sh.type != "map" or not sh.map:
+                    continue
+                view = None
+                for st in sh.map.steps:
+                    view = st.view or view
+                    for r in st.routes:
+                        name = r.label or "a line"
+                        if getattr(r, "cross", False):
+                            out.append(f"c{ci:02d}p{pi:02d}s{k:02d}: {name} runs off the frame (cross): cut it inside the view")
+                            continue
+                        if view is None or r.from_ is None or r.to is None or isinstance(r.from_, str) or isinstance(r.to, str):
+                            continue
+                        hw = view.span / 2
+                        hh = view.span * 0.5625 * math.cos(math.radians(view.lat)) / 2
+                        for end, (x, y) in (("start", r.from_), ("end", r.to)):
+                            if abs(x - view.lon) > hw * 0.97 or abs(y - view.lat) > hh * 0.97:
+                                out.append(f"c{ci:02d}p{pi:02d}s{k:02d}: the {end} of {name} lies outside the view")
+    return out
+
+
 ASK_FIRST_BY = 4 * 60  # seconds: the first comment question comes by minute 2-4 (user, 2026-12-07: Texas's at 13 min was too late)
 
 
@@ -389,6 +419,7 @@ def main():
     for n in notes:
         print("  note (review, not an error): " + n)
     problems += compares(script)
+    problems += route_ends(script)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)

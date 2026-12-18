@@ -5,12 +5,13 @@ import type {CountUp} from '../types';
 
 // Lower-third label: slides in, holds, fades out. Numbers marked by the pipeline count up while it appears.
 // In a Short (vertical frame) it is a big headline near the top; `instant` = the hook line, fully there from frame 0.
-export const OnScreenText: React.FC<{text: string; countUp?: CountUp | null; delay?: number; hold?: number; instant?: boolean}> = ({
+export const OnScreenText: React.FC<{text: string; countUp?: CountUp | null; delay?: number; hold?: number; instant?: boolean; at?: {left: number; top: number; maxWidth: number; font: number} | null}> = ({
 	text,
 	countUp,
 	delay = 14,
 	hold = 96,
 	instant = false,
+	at = null,
 }) => {
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
@@ -56,6 +57,30 @@ export const OnScreenText: React.FC<{text: string; countUp?: CountUp | null; del
 					</div>
 				</div>
 			</AbsoluteFill>
+		);
+	}
+	if (at) {
+		// A framed print's label: left-aligned with the print, outside it (components/printLayout).
+		return (
+			<div
+				style={{
+					position: 'absolute',
+					left: at.left,
+					top: at.top,
+					maxWidth: at.maxWidth,
+					opacity,
+					transform: `translateX(${interpolate(inP, [0, 1], [-24, 0])}px)`,
+					display: 'flex',
+					alignItems: 'stretch',
+					backgroundColor: 'rgba(8,10,18,0.72)',
+					boxShadow: '0 6px 20px rgba(0,0,0,0.3)',
+				}}
+			>
+				{bar}
+				<div style={{padding: '12px 26px', fontFamily: body, fontWeight: 700, fontSize: at.font, lineHeight: 1.2, color: colors.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontVariantNumeric: 'tabular-nums'}}>
+					{shown}
+				</div>
+			</div>
 		);
 	}
 	return (

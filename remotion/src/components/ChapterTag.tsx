@@ -18,7 +18,7 @@ export const chapterBox = (text: string, n: number | undefined, H: number): [num
 	return [70, top - 22, 96 + 8 + 26 + Math.max(title, kicker) + 36, H - 245 + 22];
 };
 
-export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = ({text, n, hold = 84}) => {
+export const ChapterTag: React.FC<{text: string; n?: number; hold?: number; at?: {left: number; top: number} | null}> = ({text, n, hold = 84, at = null}) => {
 	const frame = useCurrentFrame();
 	const inP = easeOut(frame / 14);
 	const out = clamp01((frame - hold) / 12);
@@ -27,6 +27,7 @@ export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = (
 	const bar = easeOut((frame - 2) / 12);
 	return (
 		<AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'flex-start'}}>
+			{at ? null : (
 			<div
 				style={{
 					position: 'absolute',
@@ -38,7 +39,8 @@ export const ChapterTag: React.FC<{text: string; n?: number; hold?: number}> = (
 					background: 'linear-gradient(90deg, rgba(5,9,18,0.82) 0%, rgba(5,9,18,0.55) 45%, rgba(5,9,18,0) 100%)',
 				}}
 			/>
-			<div style={{position: 'absolute', left: 96, bottom: 245, display: 'flex', alignItems: 'stretch', opacity}}>
+			)}
+			<div style={{position: 'absolute', ...(at ? {left: at.left, top: at.top} : {left: 96, bottom: 245}), display: 'flex', alignItems: 'stretch', opacity}}>
 				<div style={{width: 8, backgroundColor: colors.accent, transformOrigin: 'bottom', transform: `scaleY(${bar})`}} />
 				<div style={{paddingLeft: 26, transform: `translateX(${(1 - inP) * -40 + out * -30}px)`}}>
 					{n ? (

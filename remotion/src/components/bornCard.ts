@@ -23,6 +23,7 @@ export type Camera = {at: (f: number) => View};
 // 84 % x 80 %, with its 6 px border; a small print stays at its own size unless the parallax canvas fills the box).
 export const photoRect = (b: BornSpec, fill: boolean): Rect => {
 	if (b.fit !== 'contain') return [0, 0, W, H];
+	if (b.rect) return b.rect; // the print's place in its own layout (printLayout, set in Episode)
 	const w = Math.min(W * 0.84, H * 0.8 * b.aspect, fill ? Infinity : b.px);
 	const h = w / b.aspect;
 	return [(W - w) / 2 - 6, (H - h) / 2 - 6, (W + w) / 2 + 6, (H + h) / 2 + 6];

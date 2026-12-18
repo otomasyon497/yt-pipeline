@@ -1,5 +1,6 @@
 import React, {createContext, useContext} from 'react';
-import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {PRINT_BORDER, printLayoutOf} from '../components/printLayout';
 import {easeInOut} from '../map/camera';
 import {body, clamp01, colors, easeOut} from '../theme';
 import type {NowSpec, ShotData} from '../types';
@@ -80,6 +81,8 @@ const Photo: React.FC<{scene: ShotData}> = ({scene}) => {
 		);
 	}
 	const zoom = 1 + 0.07 * t;
+	const {width: VW, height: VH} = useVideoConfig();
+	const L = printLayoutOf(scene, VW, VH); // placed with its words beside it, none over it (printLayout)
 	const print =
 		(tin > 0 ? clamp01((frame - tin / 2) / Math.max(1, tin / 2)) : 1) *
 		(tout > 0 ? 1 - clamp01((frame - (scene.durationFrames - tout)) / Math.max(1, tout / 2)) : 1);
@@ -89,6 +92,22 @@ const Photo: React.FC<{scene: ShotData}> = ({scene}) => {
 			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: print}}>
 				{scene.depth && scene.media ? (
 					<ParallaxPhoto media={scene.media} depth={scene.depth} durationFrames={scene.durationFrames} seed={scene.media.length + scene.durationFrames} framed />
+				) : (
+				L ? (
+				<Img
+					src={main}
+					style={{
+						position: 'absolute',
+						left: L.cx - L.w / 2 - PRINT_BORDER,
+						top: L.cy - L.h / 2 - PRINT_BORDER,
+						width: L.w,
+						height: L.h,
+						objectFit: 'fill',
+						transform: `scale(${zoom})`,
+						boxShadow: '0 18px 60px rgba(0,0,0,0.65)',
+						border: `${PRINT_BORDER}px solid rgba(244,241,234,0.92)`,
+					}}
+				/>
 				) : (
 				<Img
 					src={main}
@@ -101,6 +120,7 @@ const Photo: React.FC<{scene: ShotData}> = ({scene}) => {
 						border: '6px solid rgba(244,241,234,0.92)',
 					}}
 				/>
+				)
 				)}
 			</AbsoluteFill>
 		</AbsoluteFill>

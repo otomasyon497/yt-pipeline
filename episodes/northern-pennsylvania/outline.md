@@ -1,4 +1,6 @@
-# Northern Pennsylvania: gate 1 DRAFT (2026-12-18) - 17 Jan 2027, 23:00 UTC
+# Northern Pennsylvania: gate 1 (2026-12-18) - 17 Jan 2027, 23:00 UTC
+
+USER'S PICKS (2026-12-18): title 1 "Why Northern Pennsylvania Has Fewer People Than in 1900"; opening A (1900 + night map). GATE 1 PASSED.
 
 Region on screen and in every number: the 12 counties of the state's "Pennsylvania Wilds" (data/population.tsv). Said once in the
 video: "the twelve counties the state itself calls the Pennsylvania Wilds". Pithole and Titusville (oil) lie just west of them: the

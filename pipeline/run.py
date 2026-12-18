@@ -436,6 +436,10 @@ def prepare(slug: str) -> None:
                 except ValueError as exc:  # collect every refused photo, so one run lists them all
                     photo_errors.append(f"{u['id']}: {exc}")
                     continue
+                if photo_fit[u["id"]] == "contain":  # the print's pixels: Remotion lays its words out beside it (printLayout)
+                    from PIL import Image
+                    with Image.open(PUBLIC_MEDIA / f"{u['id']}.jpg") as im:
+                        extra.setdefault(u["id"], {})["photoSize"] = list(im.size)
                 if script.photo_motion == "parallax":  # full-frame and framed photos alike
                     import photo_enhance
                     photo_enhance.depth(PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_depth.png")

@@ -108,3 +108,28 @@ on the map but keep the numbers to the 12, said once in the video. Deep core for
    (NLCD 2021), night lights. 2. Austin 1911 primaries. 3. Kinzua primaries + topo then/now. 4. Pithole + Bradford primaries.
 5. Lumber primaries (DCNR, PHMC). 6. Gas wells per county (DEP SPUD). 7. I-80 / I-84 history. 8. Prison count in Forest County.
 9. Photos and film per chapter (LOC, PA State Archives via Commons, HAER). Then outline + word budget, 5 titles, 3 openings -> gate 1.
+
+# Second pass, 2026-12-18 afternoon (pages read unless marked)
+- FOREST LOW: 32 % of Pennsylvania (about 9.2 M acres) in 1907 (Penn State forest facts; Philadelphia Inquirer forest map) vs about
+  90 % before settlement; 57-59 % today (USFS FIA 2020: 57 %; Penn State: 59 %, steady since 1965). Script: "about a third" in 1907,
+  "almost three fifths" today. 1908: almost a million acres burning (search only: attribute or drop).
+- AUSTIN, more (NWS State College centenary page, read): dam a half-mile above Austin, built 1909 for the Bayless Pulp and Paper Mill;
+  trouble from the start (flooding downstream Jan 1910); 30 Sep 1911 a SUNNY day, reservoir full and spilling; a small hole on the
+  western end; burst in the afternoon (NWS 2:30 pm; ASDSO 2:00-2:15 pm -> script says "that afternoon"). Austin "nearly 3,000" by 1910
+  (PHMC-type marker, search), "approximately 2,500" (ASDSO), 2,000 (NWS) -> script: "a mill town of a few thousand people". 78 dead
+  (ASDSO). The mill survived the 1911 flood and a 1942 flood (marker, search; closure year still unverified: do not say). Second
+  deadliest flood in Pennsylvania after Johnstown 1889 (Wikipedia: CHECK before use or drop). Do NOT use NWS's water volume.
+- PITHOLE, more (American Oil & Gas Historical Society, read): Frazier well gushed 7 Jan 1865, 650 barrels a day, "the first U.S. oil
+  gusher"; more gushers 17 and 19 Jan (~800 a day); lots sold at $3,000 per half acre; ~3,000 teamsters hauled barrels; first oil
+  pipeline 1865 (five miles to a railroad). Peak population: the "Pithole City" markers say 15,000; sources range 10,000-20,000 ->
+  script "around fifteen thousand people, by the historical marker's count" or "thousands". 280 in 1870 and $4.37 in 1878 (marker,
+  read earlier).
+- BRADFORD OIL (search, 2026-12-18): AOGHS: output peaked 1881, "more than 27 million barrels ... more than 75 percent of the world's
+  total output that year"; a museum page says 77 % of the world (1881); the Penn-Brad Oil Museum: 83 % of US output (other baseline).
+  Harper: "the world's first giant oil field", ~85,000 acres in McKean County PA and Cattaraugus County NY. Script: "for a moment in
+  1881, the field around Bradford produced about three quarters of all the oil on Earth" -> attribute to the oil historians (AOGHS);
+  open aoghs.org/stocks/engineers-petroleum-company or the Bradford page before the script locks.
+- WILLIAMSPORT MILLIONAIRES: the 1947 PHMC marker says it "at one point boasted more millionaires per capita than any other city in
+  the United States"; a dozen towns make the same claim -> script: "it claimed more millionaires per person than any city in
+  America" (the claim, never the fact). Millionaires' Row on West Fourth Street (lumberheritage.org). Logs came by rail more cheaply
+  than by river by the late 1880s (marker).

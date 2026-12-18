@@ -1625,3 +1625,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   cards end at the new rect; photoSize from run.py), shots.py line(on=) cuts inside the view (no cross), episode_check
   route_ends. Local stills checked. FULL RENDER 50302677552 started 13:13Z. Then: download, delete release/artifacts, user
   re-watches; after OK: 4K + scheduled upload 2027-01-10T23:00Z + Studio steps. Pennsylvania: gate 1 PASSED (title 1, opening A).
+- 2026-12-18 ~17:00 TR: northern-pennsylvania drafts/narration.md DRAFT 1: 49 paragraphs, 2,089 words (target 2,950+: real pace
+  3.0 w/s). Research pass 2 in research.md (forest 32 % in 1907, Austin NWS/ASDSO, Pithole AOGHS, Bradford ~75 % of world oil
+  1881 per AOGHS, Williamsport millionaires = a claim). NEXT: ~900 more SOURCED words, candidates: Laquin / Masten ghost towns
+  (last logs 1925 / 1930), Susquehanna Boom detail, Sawdust War 1872, Pepper Hill fire 1938 (CCC, 8 dead), Kennedy's 1961 reply
+  to the Seneca, Cornplanter's grave moved, Johnny Cash 1964 song, Drake 1859, Pithole pipeline 1865; then close every [CHECK],
+  fact-check (claim_log), Turkish chapter summary to the user for the TEXT OK. California render 50302677552 running.

@@ -1652,3 +1652,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   installed in the venv for it). STORYBOARD run 50322825478 started (watcher bt9e0t1g8). California render 50302677552 still
   rendering (watcher bjelofr99). After the storyboard: fetch, delete artifacts, show the user; full PA render only after the user's
   OK on California.
+- 2026-12-18 ~21:20 TR: California re-render 50302677552 SUCCESS, fetched to Videos\yt-pipeline\northern-california
+  (northern-california.mp4, 16:20, 643 MB); release deleted, 0 artifacts left. Waiting for the user's watch + OK, then 4K,
+  scheduled upload 2027-01-10T23:00Z, Studio end screen + A/B covers.

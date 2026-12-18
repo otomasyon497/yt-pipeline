@@ -172,6 +172,12 @@ PH_CANOE = ("A guide from the Far Flung river-tour company brings up the rear of
             "the Rio Grande River through Santa Elena Canyon, deep in Big Bend National LCCN2014630612.tif")
 PH_MENTONE = "Mentone Courthouse.JPG"
 PH_PUMP = "Oil pumpjack in the Permian Basin.jpg"
+PH_TERLHABS = 'Town of Terlingua, Terlingua, Brewster County, TX HABS TEX,22-TERL,1- (sheet 1 of 1).tif'
+PH_TERLART = 'Funky art in the isolated Terlingua settlement, just north of Big Bend National Park in Texas\'s "Trans-Pecos" region LCCN2014631088.tif'
+PH_SBTRAIN = 'Eastbound freight train approaches Sierra Blanca, now virtually a ghost town in Hudspeth County, west Texas LCCN2014631004.tif'
+PH_SBTHEATER = 'An abandoned movie theater in Sierra Blanca, made a virtual ghost town when the interstate highway bypassed it in Hudspeth County, Texas LCCN2014631012.tif'
+PH_FDVIEW = 'A scenic view from outside Fort Davis, Texas. (24745840379).jpg'
+PH_BOQAMER = 'Gfp-mexico-boquilas-del-carmen-looking-at-america.jpg'
 PH_PECOS = "An abandoned shoestore and adjacent structures in Pecos, the seat of Reeves County, Texas LCCN2014630697.tif"
 PH_BOQCROSS = "Gfp-mexico-boquillas-del-carmen-crossing-the-rio-grande.jpg"
 PH_BOQTOWN = "Gfp-mexico-boquillas-del-carmen-looking-at-the-town.jpg"
@@ -208,7 +214,6 @@ P("P1",
     step("sitting on one of", callouts=[call(-103.55, 31.0, "64", "PEOPLE, 2020 CENSUS", color="red")])))
 P("P2",
   photo(0, PH_MARFAGRAIN, "Marfa, a railroad water stop of the 1880s"),
-  photo("a spring that a", PH_FTST, "Fort Stockton, Pecos County"),
   photo("a silver mine that", PH_SHAFTER, "Shafter, Presidio County"),
   photo("and a border crossing", PH_BOQCROSS, "Crossing the Rio Grande at Boquillas"),
   m("The first reason is", v(REGV, highlight=[REGN])))
@@ -234,8 +239,7 @@ P("P4",
          callouts=[call(-104.3, 28.7, "8.9 IN", "RAIN A YEAR, PRESIDIO", color="red"),
                    call(-95.3, 28.6, "55 IN", "RAIN A YEAR, ALVIN", color="blue")])),
   photo("The two big rivers", PH_RIOBED, "The Rio Grande in Big Bend National Park, its bed cracked dry"),
-  m("And the mountains decide", v(ALPMAR, places=[MARFA, ALPINE])),
-  photo("ends up wetter than", PH_ALPINE, "Alpine, Brewster County"))
+  m("And the mountains decide", v(ALPMAR, places=[MARFA, ALPINE])))
 P("P5",
   m(0, v(near(-108.5, 32.6, 9.0), places=[ELPASO, place("Phoenix", -112.074, 33.4484, "Phoenix", "city")])),
   m("Far West Texas had", v(REGV, highlight=[REGN], places=[FTSTOCKTON])))
@@ -248,10 +252,9 @@ P("P7",
   stat(0, "1954", "the court rules: the water under a man's land is his to pump",
        "Pecos County WCID No. 1 v. Williams, 271 S.W.2d 503 (Tex. Civ. App. 1954)"),
   stat("By 1961, Comanche Springs", "1961", "Comanche Springs runs dry", "US Geological Survey, WRI 92-4190"),
-  satm("The spring has flowed", v(FTSV, places=[COMSPR])))
+  satm("The spring has flowed", v(near(-102.879, 30.888, 0.25), places=[COMSPR])))
 P("P8",
-  m(0, v(DELLW, places=[DELLCITY, ELPASO])),
-  photo("the city of El", PH_DELL, "Dell City, Hudspeth County"),
+  photo(0, PH_DELL, "Dell City, Hudspeth County", from_map=[-105.2117, 31.9357]),
   stat("more than two hundred", "$222 M", "El Paso's land and water rights around Dell City, 2016-2021",
        "El Paso Water; El Paso Times"),
   satm("For now, much of", v(DELLV, places=[DELLCITY])),
@@ -286,8 +289,8 @@ P("P14",
   photo("Alpine, Valentine, Sierra Blanca", PH_SBCAFE, "Sierra Blanca, Hudspeth County"),
   photo("Towns like these were", PH_SANDTOWER, "Sanderson, Terrell County"))
 P("P15",
-  photo(0, PH_OJIFED, "Federal troops at Ojinaga, across from Presidio, 1913-14"),
-  m("and the United States", v(PRESV, places=[MARFA, PRESIDIO, OJINAGA])),
+  photo(0, PH_OJIFED, "Federal troops at Ojinaga, across from Presidio, 1913-14", now={"lon": -104.413, "lat": 29.563, "span": 0.06, "at": "The Mexican Revolution sent", "then": "1914", "label": "OJINAGA"}),
+  m("The army even put", v(PRESV, places=[MARFA, PRESIDIO, OJINAGA])),
   photo("In January 1914, about", PH_OJICROSS, "Crossing from Ojinaga to the United States, 1914", year=1914),
   m("and were marched sixty", v(PRESV, places=[MARFA, PRESIDIO, OJINAGA],
                                 arrows=[arrow((-104.37, 29.58), (-104.02, 30.29), "red", "60 MILES ON FOOT", 0.15)])))
@@ -297,7 +300,7 @@ P("P16",
   m("Today the county has", v(PRESV, highlight=[grey(PRE)], places=[MARFA, PRESIDIO],
                               callouts=[call(-104.15, 29.45, "5,433", "PEOPLE, 2025", color="red")])))
 P("P17",
-  photo(0, PH_SBCAFE, "Sierra Blanca, Hudspeth County"))
+  photo(0, PH_SBTRAIN, "A freight train at Sierra Blanca", from_map=[-105.2297, 31.1749]))
 P("P18",
   m(0, v(REGV, highlight=[REGN], places=[MARFA, FTDAVIS, SANDERSON, PRESIDIO])),
   m("and in one single", v(BBV, highlight=[grey(BRE), grey(PRE)], places=[SHAFTER, TERLINGUA])))
@@ -311,32 +314,31 @@ P("P19",
   stat("In 2000, Shafter had", "11", "people at Shafter in the 2000 census", "US Census Bureau"))
 P("P20",
   satm(0, v(TERLV, places=[TERLINGUA])),
-  photo("Its Chisos Mining Company", PH_TERLVIEW, "Terlingua, 1970s", year=1975),
+  photo("Its Chisos Mining Company", PH_TERLHABS, "Terlingua, Historic American Buildings Survey"),
   stat("on October first, 1942,", "1 Oct 1942", "the Chisos Mining Company files for bankruptcy", "Handbook of Texas"),
-  photo("In 1943 the whole", PH_TERLHOUSE, "An empty house in Terlingua, 1970s"),
-  photo("Today Terlingua is a", PH_TERLCH, "Terlingua's old church"))
+  satm("In 1943 the whole", v(near(-103.615, 29.321, 0.05), places=[TERLINGUA])),
+  photo("Today Terlingua is a", PH_TERLART, "Terlingua today"))
 P("P21",
   photo(0, PH_SHED, "Ranch country north of Alpine"),
   m("On the dry ranges", v(REGV, highlight=[REGN])),
   stat("Across Texas, the number", "345,000 to 247,000", "farms and ranches in Texas, through the 1950s drought",
        "Texas Monthly; NPR 2012"))
 P("P22",
-  satm(0, v(SANDV, places=[SANDERSON])),
-  photo("a small railroad and", PH_KERRS, "Kerr's Mercantile, Sanderson, 1982"),
+  photo(0, PH_KERRS, "Kerr's Mercantile, Sanderson, 1982", now={"lon": -102.4174, "lat": 30.1424, "span": 0.05, "at": "a wall of water", "then": "1982", "label": "SANDERSON"}),
   stat("It carried away houses", "26", "people killed by the Sanderson flood, June 11, 1965", "US Geological Survey"))
 P("P23",
   m(0, v(TERRV, highlight=[TER], places=[SANDERSON])),
   chart("Terrell County, around Sanderson,", "Terrell County, people", "people", TERRLINE,
         "US Census Bureau, decennial census; 2025 estimate", highlight=2, kind="line"))
 P("P24",
-  photo(0, PH_TERLHOUSE, "Terlingua"))
+  photo(0, PH_SBTHEATER, "An empty movie theater, Sierra Blanca"))
 P("P25",
   m(0, v(REGV, highlight=[REGN])),
   m("And most of it", v(RANCHV, highlight=[grey(PEC), grey(BRE)])))
 
 # ================================================================== 4. Land That Never Comes Up for Sale
 P("P26",
-  photo(0, PH_WARNOCK, "Ranch land at Big Bend Ranch, before it became a park"),
+  photo(0, PH_FDVIEW, "Ranch country outside Fort Davis"),
   m("Already in the 1890s,", v(RANCHV, highlight=[grey(PEC)], places=[FTSTOCKTON],
                                callouts=[call(-102.9, 29.85, "234 SQ MI", "ONE RANCH, 1890s", color="gold")])))
 P("P26b",
@@ -346,9 +348,8 @@ P("P27",
   photo("There is no edge", PH_BBRSP, "Big Bend Ranch State Park"))
 P("P28",
   m(0, v(PARKV, highlight=[BIBE], places=[TERLINGUA, PRESIDIO])),
-  photo("and Big Bend National", PH_CHISOS, "Big Bend National Park"),
   stat("more than eight hundred", "801,163", "acres in Big Bend National Park", "National Park Service"),
-  photo("In 1988, the state", PH_BBRSP, "Big Bend Ranch State Park, the largest state park in Texas"))
+  satm("In 1988, the state", v(near(-104.05, 29.45, 0.7), places=[PRESIDIO])))
 P("P29",
   m(0, v(PARKV, highlight=[BIBE], callouts=[call(-103.55, 28.85, "1.1 M ACRES", "OF PARKLAND", color="gold")])),
   photo("And people do come:", PH_CANOE, "Canoeing through Santa Elena Canyon"),
@@ -362,9 +363,8 @@ P("P31",
 
 # ================================================================== 5. Oil Next Door, and Nobody Stays
 P("P32",
-  photo(0, PH_MENTONE, "The courthouse at Mentone, Loving County"),
-  stat("In the 2020 census", "64", "people in Loving County, 2020: the fewest of any US county", "US Census Bureau"),
-  photo("And in September 2025", PH_PUMP, "A pumpjack in the Permian Basin"),
+  photo(0, PH_MENTONE, "The courthouse at Mentone, Loving County", from_map=[-103.5985, 31.7049]),
+  stat("it had sixty-four people", "64", "people in Loving County, 2020: the fewest of any US county", "US Census Bureau"),
   stat("its wells pumped more", "8.26 M", "barrels of crude from Loving County, September 2025 (3rd in Texas)",
        "Railroad Commission of Texas, preliminary data"))
 P("P32b",
@@ -390,7 +390,7 @@ P("P35",
   chart("And the region as", "Far West Texas, people (8 counties)", "people", REGLINE,
         "US Census Bureau, decennial census; 2025 estimate", highlight=4, kind="line"))
 P("P36",
-  photo(0, PH_PECOS, "Pecos, Reeves County"))
+  satm(0, v(near(-103.493, 31.423, 0.08), places=[PECOS])))
 P("P37",
   m(0, v(REGV, highlight=[REGN])),
   m("And on its southern", v(BOQW, places=[BOQUILLAS], routes=[line("riogrande", "Rio Grande", "blue", 2.5, on=BOQW)])))
@@ -402,14 +402,14 @@ P("P38",
   photo("lived on visitors who", PH_BOQCROSS, "Crossing to Boquillas by boat"))
 P("P39",
   stat(0, "May 2002", "the Boquillas crossing closes after September 11", "NPR, 2013"),
-  photo("The visitors stopped coming.", PH_BOQHOUSES, "Boquillas del Carmen, Coahuila"),
+  photo("with no date to", PH_BOQHOUSES, "Boquillas del Carmen, Coahuila"),
   stat("By 2006, only nineteen", "~100", "people left at Boquillas by 2006, of about 300", "Wikipedia: Boquillas del Carmen"))
 P("P40",
   stat(0, "11 YEARS", "the crossing stays closed, 2002-2013", "NPR; KPBS, April 2013"),
-  photo("In April 2013 a", PH_BOQTOWN, "Boquillas del Carmen today"),
-  m("A river that had", v(BOQW, places=[BOQUILLAS], routes=[line("riogrande", "Rio Grande", "blue", 2.5, on=BOQW)])))
+  photo("a little station inside", PH_BOQTOWN, "Boquillas del Carmen today"),
+  satm("A river that had", v(near(-102.955, 29.18, 0.3), places=[BOQUILLAS])))
 P("P41",
-  photo(0, PH_BOQCROSS, "The Rio Grande at Boquillas"))
+  photo(0, PH_BOQAMER, "From Boquillas, looking across at the United States"))
 P("P42",
   m(0, v(REGV, highlight=[REGN])),
   m("Some people came to", v(VALV, places=[MARFA, VALENTINE, PRADA])))
@@ -420,8 +420,8 @@ P("P43",
   photo("He bought old buildings,", PH_CHINATI, "The Chinati Foundation, Marfa"),
   photo("In 1986, his foundation", PH_MARFAART, "Art in Marfa"))
 P("P44",
-  m(0, v(VALV, places=[MARFA, VALENTINE, PRADA])),
-  photo("It has shoes and", PH_PRADA, "Prada Marfa, Elmgreen & Dragset, 2005"),
+  m(0, v(near(-104.5, 30.6, 0.3), places=[VALENTINE, PRADA])),
+  photo("It has shoes and", PH_PRADA, "Prada Marfa, Elmgreen & Dragset, 2005", from_map=[-104.5167, 30.6034]),
   photo("and now travelers pull", PH_PRADAT, "Prada Marfa at dusk"))
 P("P45",
   photo(0, PH_DAVISMTS, "The Davis Mountains"),
@@ -429,13 +429,12 @@ P("P45",
   m("In 2022, the land", v(DSKY, layer="night", highlight=[REGN], places=[MCDONALD],
                            callouts=[call(-103.7, 28.5, "15,000 SQ MI", "DARK SKY RESERVE", color="gold")])))
 P("P45b",
-  photo(0, PH_PUMP, "A drilling region that now dims its lights"),
-  m("lights pointed down at", v(DSKY, layer="night", highlight=[REGN], places=[MCDONALD, PECOS])))
+  m(0, v(DSKY, layer="night", highlight=[REGN], places=[MCDONALD, PECOS])))
 P("P46",
   m(0, v(REGV, highlight=[REG])),
   satm("Because it always had", v(FTSV, places=[COMSPR])),
-  photo("Because its towns were", PH_MARFAGRAIN, "Marfa"),
-  photo("its mines closed in", PH_TERLVIEW, "Terlingua"),
+  photo("Because its towns were", PH_SANDTOWER, "Sanderson"),
+  photo("its mines closed in", PH_TERLHABS, "Terlingua"),
   m("Because the land stays", v(PARKV, highlight=[BIBE])),
   photo("and even an oil", PH_PUMP, "The Permian Basin"))
 P("P47",

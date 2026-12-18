@@ -715,12 +715,6 @@
       },
       {
        "type": "photo",
-       "at": "a spring that a",
-       "photo": "File:Landscape Fort Stockton Texas 2023.jpg",
-       "on_screen_text": "Fort Stockton, Pecos County"
-      },
-      {
-       "type": "photo",
        "at": "a silver mine that",
        "photo": "File:A portion of tiny Shafter, an unincorporated community in Presidio County, Texas, near the Rio Grande River LCCN2014630298.tif",
        "on_screen_text": "Shafter, Presidio County"
@@ -1831,22 +1825,24 @@
           ]
          },
          {
-          "at": 94,
+          "at": 91,
           "view": {
            "lon": -103.85,
            "lat": 30.35,
            "span": 0.465
           }
+         },
+         {
+          "at": 102,
+          "view": {
+           "lon": -103.85,
+           "lat": 30.35,
+           "span": 0.744
+          }
          }
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "ends up wetter than",
-       "photo": "File:Alpine, Texas from atop Hancock Hill.JPG",
-       "on_screen_text": "Alpine, Brewster County"
       }
      ]
     },
@@ -2042,7 +2038,7 @@
           "view": {
            "lon": -102.879,
            "lat": 30.888,
-           "span": 0.08
+           "span": 0.25
           },
           "places": [
            {
@@ -2059,7 +2055,7 @@
           "view": {
            "lon": -102.879,
            "lat": 30.888,
-           "span": 0.08
+           "span": 0.155
           }
          }
         ],
@@ -2073,49 +2069,13 @@
      "text": "And the water is still moving away. Around Dell City, near the New Mexico line, the city of El Paso spent more than two hundred and twenty million dollars between 2016 and 2021 on farmland and its water rights. For now, much of that land is leased back to farmers. But not forever: some time around 2050, a pipeline is meant to carry that water west, to the city.",
      "shots": [
       {
-       "type": "map",
-       "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.85,
-           "lat": 31.85,
-           "span": 1.9
-          },
-          "places": [
-           {
-            "name": "Dell City",
-            "lon": -105.2014,
-            "lat": 31.9354,
-            "kind": "pin",
-            "label": "Dell City"
-           },
-           {
-            "name": "El Paso",
-            "lon": -106.485,
-            "lat": 31.7619,
-            "kind": "city",
-            "label": "El Paso"
-           }
-          ]
-         },
-         {
-          "at": 7,
-          "view": {
-           "lon": -105.85,
-           "lat": 31.85,
-           "span": 1.178
-          }
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
        "type": "photo",
-       "at": "the city of El",
+       "at": 0,
        "photo": "File:Dell City sign TX.jpg",
+       "from_map": [
+        -105.2117,
+        31.9357
+       ],
        "on_screen_text": "Dell City, Hudspeth County"
       },
       {
@@ -3616,11 +3576,19 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Mexico, Federalists at Ojinaga, watching advance of rebels LCCN97508907.jpg",
+       "now": {
+        "lon": -104.413,
+        "lat": 29.563,
+        "span": 0.06,
+        "at": "The Mexican Revolution sent",
+        "then": "1914",
+        "label": "OJINAGA"
+       },
        "on_screen_text": "Federal troops at Ojinaga, across from Presidio, 1913-14"
       },
       {
        "type": "map",
-       "at": "and the United States",
+       "at": "The army even put",
        "map": {
         "steps": [
          {
@@ -3654,7 +3622,7 @@
           ]
          },
          {
-          "at": 29,
+          "at": 33,
           "view": {
            "lon": -104.15,
            "lat": 29.95,
@@ -3830,8 +3798,12 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:A deserted cafe in Sierra Blanca, made a virtual ghost town when the interstate highway bypassed it in Hudspeth County, Texas LCCN2014631018.tif",
-       "on_screen_text": "Sierra Blanca, Hudspeth County"
+       "photo": "File:Eastbound freight train approaches Sierra Blanca, now virtually a ghost town in Hudspeth County, west Texas LCCN2014631004.tif",
+       "from_map": [
+        -105.2297,
+        31.1749
+       ],
+       "on_screen_text": "A freight train at Sierra Blanca"
       }
      ],
      "ask": {
@@ -4028,9 +4000,8 @@
       {
        "type": "photo",
        "at": "Its Chisos Mining Company",
-       "photo": "File:VIEW OF TERLINGUA - NARA - 545895.jpg",
-       "year": 1975,
-       "on_screen_text": "Terlingua, 1970s"
+       "photo": "File:Town of Terlingua, Terlingua, Brewster County, TX HABS TEX,22-TERL,1- (sheet 1 of 1).tif",
+       "on_screen_text": "Terlingua, Historic American Buildings Survey"
       },
       {
        "type": "stat",
@@ -4042,16 +4013,36 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "In 1943 the whole",
-       "photo": "File:ABANDONED HOUSE IN TERLINGUA. TERLINGUA HAD A THRIVING MERCURY MINE UNTIL THE END OF WORLD WAR II - NARA - 545810.jpg",
-       "on_screen_text": "An empty house in Terlingua, 1970s"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.615,
+           "lat": 29.321,
+           "span": 0.05
+          },
+          "places": [
+           {
+            "name": "Terlingua",
+            "lon": -103.616,
+            "lat": 29.322,
+            "kind": "pin",
+            "label": "Terlingua"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       },
       {
        "type": "photo",
        "at": "Today Terlingua is a",
-       "photo": "File:OLD CHURCH IN TERLINGUA - NARA - 545813.jpg",
-       "on_screen_text": "Terlingua's old church"
+       "photo": "File:Funky art in the isolated Terlingua settlement, just north of Big Bend National Park in Texas's \"Trans-Pecos\" region LCCN2014631088.tif",
+       "on_screen_text": "Terlingua today"
       }
      ]
     },
@@ -4098,51 +4089,17 @@
      "text": "And when the rain did come, it came all at once. At around seven o'clock on the morning of June 11, 1965, a wall of water fifteen feet high rolled down the canyon into Sanderson, a small railroad and ranching town. It carried away houses and railroad cars, and about two dozen people died.",
      "shots": [
       {
-       "type": "map",
-       "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -102.394,
-           "lat": 30.142,
-           "span": 0.08
-          },
-          "places": [
-           {
-            "name": "Sanderson",
-            "lon": -102.3941,
-            "lat": 30.1424,
-            "kind": "pin",
-            "label": "Sanderson"
-           }
-          ]
-         },
-         {
-          "at": 11,
-          "view": {
-           "lon": -102.394,
-           "lat": 30.142,
-           "span": 0.08
-          }
-         },
-         {
-          "at": 23,
-          "view": {
-           "lon": -102.394,
-           "lat": 30.142,
-           "span": 0.128
-          }
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
-      },
-      {
        "type": "photo",
-       "at": "a small railroad and",
+       "at": 0,
        "photo": "File:Kerr's Mercantile - 1982.jpg",
+       "now": {
+        "lon": -102.4174,
+        "lat": 30.1424,
+        "span": 0.05,
+        "at": "a wall of water",
+        "then": "1982",
+        "label": "SANDERSON"
+       },
        "on_screen_text": "Kerr's Mercantile, Sanderson, 1982"
       },
       {
@@ -4236,8 +4193,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:ABANDONED HOUSE IN TERLINGUA. TERLINGUA HAD A THRIVING MERCURY MINE UNTIL THE END OF WORLD WAR II - NARA - 545810.jpg",
-       "on_screen_text": "Terlingua"
+       "photo": "File:An abandoned movie theater in Sierra Blanca, made a virtual ghost town when the interstate highway bypassed it in Hudspeth County, Texas LCCN2014631012.tif",
+       "on_screen_text": "An empty movie theater, Sierra Blanca"
       }
      ],
      "ask": {
@@ -4301,8 +4258,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Dr. Warnock taking a break from field work at Big Bend Ranch prior to the formation of the state park.jpg",
-       "on_screen_text": "Ranch land at Big Bend Ranch, before it became a park"
+       "photo": "File:A scenic view from outside Fort Davis, Texas. (24745840379).jpg",
+       "on_screen_text": "Ranch country outside Fort Davis"
       },
       {
        "type": "map",
@@ -4426,12 +4383,6 @@
        }
       },
       {
-       "type": "photo",
-       "at": "and Big Bend National",
-       "photo": "File:BIG Bend Texas.jpg",
-       "on_screen_text": "Big Bend National Park"
-      },
-      {
        "type": "stat",
        "at": "more than eight hundred",
        "stat": {
@@ -4441,10 +4392,38 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "In 1988, the state",
-       "photo": "File:A view of the Rio Grande River, looking generally west, in Big Bend Ranch State Park, Brewster County, Texas. The United States to the right, a sliver of Mexico on the left LCCN2014631625.tif",
-       "on_screen_text": "Big Bend Ranch State Park, the largest state park in Texas"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.141,
+           "lat": 29.47,
+           "span": 0.7
+          },
+          "places": [
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           }
+          ]
+         },
+         {
+          "at": 82,
+          "view": {
+           "lon": -104.05,
+           "lat": 29.45,
+           "span": 0.434
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       }
      ]
     },
@@ -4579,22 +4558,20 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Mentone Courthouse.JPG",
+       "from_map": [
+        -103.5985,
+        31.7049
+       ],
        "on_screen_text": "The courthouse at Mentone, Loving County"
       },
       {
        "type": "stat",
-       "at": "In the 2020 census",
+       "at": "it had sixty-four people",
        "stat": {
         "value": "64",
         "label": "people in Loving County, 2020: the fewest of any US county",
         "source": "US Census Bureau"
        }
-      },
-      {
-       "type": "photo",
-       "at": "And in September 2025",
-       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
-       "on_screen_text": "A pumpjack in the Permian Basin"
       },
       {
        "type": "stat",
@@ -5017,10 +4994,38 @@
      "text": "Be honest: would you take a job that pays well but means living in a trailer two weeks at a time, hundreds of miles from home?",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:An abandoned shoestore and adjacent structures in Pecos, the seat of Reeves County, Texas LCCN2014630697.tif",
-       "on_screen_text": "Pecos, Reeves County"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.493,
+           "lat": 31.423,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           }
+          ]
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -103.493,
+           "lat": 31.423,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       }
      ],
      "ask": {
@@ -5290,7 +5295,7 @@
       },
       {
        "type": "photo",
-       "at": "The visitors stopped coming.",
+       "at": "with no date to",
        "photo": "File:Gfp-mexico-boquillas-del-carmen-houses-in-the-town.jpg",
        "on_screen_text": "Boquillas del Carmen, Coahuila"
       },
@@ -5319,7 +5324,7 @@
       },
       {
        "type": "photo",
-       "at": "In April 2013 a",
+       "at": "a little station inside",
        "photo": "File:Gfp-mexico-boquillas-del-carmen-looking-at-the-town.jpg",
        "on_screen_text": "Boquillas del Carmen today"
       },
@@ -5330,9 +5335,9 @@
         "steps": [
          {
           "view": {
-           "lon": -103.046,
-           "lat": 29.297,
-           "span": 1.275
+           "lon": -102.955,
+           "lat": 29.18,
+           "span": 0.3
           },
           "places": [
            {
@@ -5342,160 +5347,19 @@
             "kind": "pin",
             "label": "Boquillas"
            }
-          ],
-          "routes": [
-           {
-            "from": [
-             -103.0154,
-             29.1278
-            ],
-            "via": [
-             [
-              -103.0144,
-              29.1382
-             ],
-             [
-              -102.9957,
-              29.1612
-             ],
-             [
-              -102.9966,
-              29.1778
-             ],
-             [
-              -102.9773,
-              29.1862
-             ],
-             [
-              -102.9502,
-              29.1736
-             ],
-             [
-              -102.9442,
-              29.1892
-             ],
-             [
-              -102.9318,
-              29.1942
-             ],
-             [
-              -102.9178,
-              29.1907
-             ],
-             [
-              -102.9134,
-              29.2183
-             ],
-             [
-              -102.893,
-              29.2084
-             ],
-             [
-              -102.8672,
-              29.224
-             ],
-             [
-              -102.8714,
-              29.2416
-             ],
-             [
-              -102.9062,
-              29.2587
-             ],
-             [
-              -102.8993,
-              29.2691
-             ],
-             [
-              -102.9022,
-              29.2802
-             ],
-             [
-              -102.8883,
-              29.2919
-             ],
-             [
-              -102.8928,
-              29.3089
-             ],
-             [
-              -102.8872,
-              29.3113
-             ],
-             [
-              -102.8798,
-              29.3387
-             ],
-             [
-              -102.8837,
-              29.3481
-             ],
-             [
-              -102.8786,
-              29.3538
-             ],
-             [
-              -102.8616,
-              29.3516
-             ],
-             [
-              -102.8398,
-              29.3591
-             ],
-             [
-              -102.8452,
-              29.3744
-             ],
-             [
-              -102.8349,
-              29.3783
-             ],
-             [
-              -102.8256,
-              29.3967
-             ],
-             [
-              -102.8123,
-              29.4
-             ],
-             [
-              -102.8335,
-              29.4099
-             ],
-             [
-              -102.8273,
-              29.4194
-             ],
-             [
-              -102.831,
-              29.4443
-             ],
-             [
-              -102.8196,
-              29.4507
-             ],
-             [
-              -102.8256,
-              29.4577
-             ],
-             [
-              -102.8142,
-              29.4718
-             ]
-            ],
-            "to": [
-             -102.8142,
-             29.4722
-            ],
-            "mode": "line",
-            "label": "Rio Grande",
-            "color": "blue",
-            "seconds": 2.5
-           }
           ]
+         },
+         {
+          "at": 46,
+          "view": {
+           "lon": -102.955,
+           "lat": 29.18,
+           "span": 0.186
+          }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -5506,8 +5370,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Gfp-mexico-boquillas-del-carmen-crossing-the-rio-grande.jpg",
-       "on_screen_text": "The Rio Grande at Boquillas"
+       "photo": "File:Gfp-mexico-boquilas-del-carmen-looking-at-america.jpg",
+       "on_screen_text": "From Boquillas, looking across at the United States"
       }
      ],
      "ask": {
@@ -5637,18 +5501,11 @@
         "steps": [
          {
           "view": {
-           "lon": -104.27,
-           "lat": 30.454,
-           "span": 1.1
+           "lon": -104.5,
+           "lat": 30.6,
+           "span": 0.3
           },
           "places": [
-           {
-            "name": "Marfa",
-            "lon": -104.0207,
-            "lat": 30.3094,
-            "kind": "pin",
-            "label": "Marfa"
-           },
            {
             "name": "Valentine",
             "lon": -104.4983,
@@ -5668,9 +5525,9 @@
          {
           "at": 10,
           "view": {
-           "lon": -104.3,
-           "lat": 30.5,
-           "span": 0.372
+           "lon": -104.5,
+           "lat": 30.6,
+           "span": 0.186
           }
          }
         ],
@@ -5681,6 +5538,10 @@
        "type": "photo",
        "at": "It has shoes and",
        "photo": "File:2014-03-28 Prada Marfa - 13501163555.jpg",
+       "from_map": [
+        -104.5167,
+        30.6034
+       ],
        "on_screen_text": "Prada Marfa, Elmgreen & Dragset, 2005"
       },
       {
@@ -5752,14 +5613,8 @@
      "text": "Even the oil industry now helps keep it dark. In 2018, oil and gas groups and the observatory put out lighting rules for the drilling sites near the mountains: lights pointed down at the work, shielded so that nothing shines straight up into the sky.",
      "shots": [
       {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
-       "on_screen_text": "A drilling region that now dims its lights"
-      },
-      {
        "type": "map",
-       "at": "lights pointed down at",
+       "at": 0,
        "map": {
         "steps": [
          {
@@ -5854,13 +5709,13 @@
       {
        "type": "photo",
        "at": "Because its towns were",
-       "photo": "File:A grain elevator in Marfa, a surprising city in Presidio County, Texas LCCN2014630341.tif",
-       "on_screen_text": "Marfa"
+       "photo": "File:Hiking in Sanderson - Water Tower.jpg",
+       "on_screen_text": "Sanderson"
       },
       {
        "type": "photo",
        "at": "its mines closed in",
-       "photo": "File:VIEW OF TERLINGUA - NARA - 545895.jpg",
+       "photo": "File:Town of Terlingua, Terlingua, Brewster County, TX HABS TEX,22-TERL,1- (sheet 1 of 1).tif",
        "on_screen_text": "Terlingua"
       },
       {

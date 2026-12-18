@@ -1,0 +1,70 @@
+{
+ "photo": "File:BIG Bend Texas.jpg",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "ALMOST",
+   "color": "white"
+  },
+  {
+   "t": "EMPTY",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 160,
+ "underline": true,
+ "place": "FAR WEST TEXAS",
+ "locator": {
+  "file": "episodes/far-west-texas/geo/region8.geojson"
+ },
+ "variants": [
+  {
+   "photo": "File:2014-03-28 Prada Marfa twilight.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "text_size": 160,
+   "place": "VALENTINE, TEXAS",
+   "lines": [
+    {
+     "t": "NOBODY",
+     "color": "white"
+    },
+    {
+     "t": "INSIDE",
+     "color": "yellow"
+    }
+   ],
+   "zoom": 1.0
+  },
+  {
+   "relief": {
+    "lon": -103.8,
+    "lat": 30.5,
+    "span": 4.9,
+    "file": "episodes/far-west-texas/geo/region8.geojson"
+   },
+   "locator": null,
+   "text_size": 140,
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "S. CAROLINA",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

@@ -1717,3 +1717,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   MARYLAND'; end screen imported from WV, box 1 = West Virginia iwClMflNnOw, box 2 İzleyici için en iyisi, Abone ol,
   17:38:19-17:47:12; saved. After publish (18 Jan 02:00 TR): `yt_upload.py comment --video MIuwAvRDUgc --slug-of
   northern-pennsylvania` (system python) + A/B check. PA community quiz/card: drafts for the user's OK.
+- 2026-12-19 ~06:15 TR: FWT voice done (53 paragraphs, credits ~82.8k before, ~7.0k used); seams flags 6 joins
+  (6:17, 8:25, 8:46, 9:04, 11:06, 14:29) for the user's listen. episode_check fixes: repeats removed, soft NARA Terlingua
+  + Warnock replaced (HABS Terlingua sheet, Highsmith Terlingua art, Fort Davis view), from_map x4 (Dell City, Sierra
+  Blanca train, Mentone, Prada), then-and-now x2 (Ojinaga 1914, Kerr's 1982) -> OK, ready to render (~17.1 min).
+  FULL RENDER run 50398782357 started 22:09 UTC. Covers A 'ALMOST EMPTY' (Big Bend) / B 'NOBODY INSIDE' (Prada Marfa
+  twilight; first pick had a posing couple -> swapped) / C relief 'BIGGER THAN S. CAROLINA' in build/studio/far-west-texas.
+  NOTE for the user: in-video P44 photo PH_PRADA shows a posing couple (CC photo) - offer a swap to the twilight shot.
+  NEXT: when the run ends, tools/fetch_episode.ps1 far-west-texas -Delete, delete artifacts, report in Turkish.

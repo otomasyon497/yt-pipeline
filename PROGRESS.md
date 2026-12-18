@@ -1608,3 +1608,6 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 ~02:55 TR: storyboard 50184144089 PASSED and reviewed (all 17 sheets): fixed quake film starts (34.5 s shaking, 342 s NOAA model; 336 was
   Alaska wreckage under a NOAA caption) and the night burner (543002 read as a burning truck -> 543020). FULL RENDER 50187556696 (commit 08fcc01) running.
   Artifacts deleted. NEXT: fetch_episode.ps1 northern-california -Delete, delete run artifacts, Turkish morning report. No upload before the user's OK.
+- 2026-12-18 ~05:25 TR: FULL RENDER 50190338945 DONE (after 50187556696 stopped at the map sharpness check: both dam wipes widened to 0.22 deg).
+  Video 16:20.6, 1080p, in C:\Users\MONSTER\Videos\yt-pipeline\northern-california\northern-california.mp4; release, tag and artifacts deleted.
+  ElevenLabs 90,018 credits left. WAITING for the user's review; no upload before the OK.

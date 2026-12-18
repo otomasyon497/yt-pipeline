@@ -1636,3 +1636,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   the boom (352 cribs), Laquin, Mira Lloyd Dock, Pepper Hill fire 1938, Kinzua Viaduct 1882/2003, Kennedy's 1961 letter,
   Cornplanter's reburial + Johnny Cash song, Forest County without inmates, Act 13 fee. Many [CHECK] marks to close before the
   user's text OK. California render 50302677552 watched by a background loop; when done: fetch_episode.ps1 -Delete, delete artifacts.
+- 2026-12-18 evening TR: northern-pennsylvania narration draft 2 (2,953 words, hook 10/10, all checks closed) TEXT OK by the user.
+  NEXT: shots.py + build_script.py (copy the NC helpers incl. the in-frame line() rule), photo picks from photo_probe run
+  50316940420, episode_check, then ElevenLabs credits check and the full read. California render 50302677552 still running.

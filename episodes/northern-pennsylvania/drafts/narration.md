@@ -2,7 +2,7 @@
 
 Title 1 and opening A picked by the user (2026-12-18). Sources in [brackets] point to research.md and are stripped for the voice.
 [ASK] = engagement question (paragraph `ask` + question card). Counts are spelled out, years stay digits. US units.
-All [CHECK] marks closed 2026-12-18 (sources in each note; research.md second pass). Hook 10/10 on hook_check.
+All [CHECK] marks closed 2026-12-18 (sources in each note; research.md second pass). Hook 10/10 on hook_check. TEXT OK by the user 2026-12-18 (no personal line added).
 Region in every number: the twelve counties of the state's "Pennsylvania Wilds" (data/population.tsv).
 
 ## Hook (curious)

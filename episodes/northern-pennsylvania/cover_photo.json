@@ -1,0 +1,70 @@
+{
+ "photo": "File:Pine Creek Gorge (6299442065).jpg",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "THE TOWNS",
+   "color": "white"
+  },
+  {
+   "t": "EMPTIED",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 160,
+ "underline": true,
+ "place": "NORTHERN PENNSYLVANIA",
+ "locator": {
+  "file": "episodes/northern-pennsylvania/geo/counties12.geojson"
+ },
+ "variants": [
+  {
+   "photo": "File:Austin Dam Disaster, on bank of Sinnemahoning Creek, (Pennsylvania) LCCN2014689757.jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "text_size": 160,
+   "place": "AUSTIN, PENNSYLVANIA",
+   "lines": [
+    {
+     "t": "THE DAM",
+     "color": "white"
+    },
+    {
+     "t": "BROKE",
+     "color": "yellow"
+    }
+   ],
+   "zoom": 1.15
+  },
+  {
+   "relief": {
+    "lon": -78.25,
+    "lat": 41.55,
+    "span": 4.6,
+    "file": "episodes/northern-pennsylvania/geo/counties12.geojson"
+   },
+   "locator": null,
+   "text_size": 140,
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "MARYLAND",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

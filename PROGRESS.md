@@ -1685,3 +1685,13 @@ comment. Audio of the long render was never checked. No further work planned unl
   all 16:11:20-16:20:14; saved. NC is COMPLETE until publish (11 Jan 02:00 TR): then pinned comment
   (`yt_upload.py comment --video MJtPXWn3bDU --slug-of northern-california`, system python) + A/B check.
   OPEN: user watches PA (17:47); 21 Dec NM pinned comment + A/B check; 24 Dec + 7 Jan map-quiz answer comments.
+- 2026-12-19 ~01:40 TR: USER (going to sleep): "pennsylvania videosunu izledim 4k yap yükle ... yeni konu için araştırma yap
+  videoyu hazırla sabah izler düzenleriz veya direk paylaşırız"; "bana birşey soracaksan önerilen olan cevapları
+  verebilirsin" = for this night the user pre-approved the recommended option of every question, INCLUDING the text
+  lock + ElevenLabs full read + full render of the next topic (Far West Texas, 24 Jan slot). Night plan:
+  (1) PA: frame_audit approved, 4K running, covers A 'THE TOWNS EMPTIED' (Pine Creek Gorge) / B 'THE DAM BROKE'
+  (Austin 1911) / C relief 'BIGGER THAN MARYLAND' (land 10,245 > MD 9,711) made; upload with publishAt
+  2027-01-17T23:00Z, then Studio A/B + end screen (import from NC MJtPXWn3bDU, box 1 = a related video).
+  PA community quiz/card drafts: write, keep for the user's morning OK (do not post).
+  (2) Far West Texas: demand re-check, research, outline, script, factcheck, voice (credits check), render on Actions,
+  download, report in the morning.

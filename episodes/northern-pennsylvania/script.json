@@ -1,0 +1,403 @@
+{
+ "title": "Why Northern Pennsylvania Has Fewer People Than in 1900",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "Pennsylvania@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "iwClMflNnOw",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/northern-pennsylvania/research.md and factcheck.md"
+ ],
+ "thumbnail": {
+  "text": "FEWER THAN 1900"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Pennsylvania has doubled its population since 1900, but its wild northern quarter has fewer people today than it had back then. Look at northern Pennsylvania at night, between the glow of Pittsburgh and the lights of Scranton, and you will find a dark block bigger than Maryland. So why does almost nobody live in northern Pennsylvania, only a few hours' drive from the biggest cities on the East Coast?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "focus": [
+           "Pennsylvania"
+          ],
+          "highlight": [
+           "Pennsylvania@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "This was once one of the busiest corners of America, the place where the oil age began and where lumber money built a street of mansions for its millionaires. Today on Ink & Orbit we go looking for a boom town that was sold for less than five dollars, a dam that broke on a quiet Saturday afternoon, and a county where more than a third of the people counted by the census live behind prison walls. Follow the dark band across the top of the map with me, because the first reason is the ground itself.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "A Plateau Cut Into Pieces",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Across the middle of Pennsylvania run long, parallel ridges, with wide farm valleys between them. North of those ridges, the land is built differently. It is a high plateau, a tableland that stands well over a thousand feet above the sea, and for millions of years its streams have been cutting it into narrow, steep-sided valleys.",
+     "shots": []
+    },
+    {
+     "text": "From the air it looks like a crumpled green blanket, and the deepest fold is right here. Pine Creek has cut a gorge forty-seven miles long, and below the two state parks on its rims it is more than eight hundred feet deep. People in the state call it the Grand Canyon of Pennsylvania.",
+     "shots": []
+    },
+    {
+     "text": "We measured how much of this ground is gentle enough to call flat. Across the twelve counties that the state itself calls the Pennsylvania Wilds, it is about two fifths. In Potter and Cameron counties, it is barely a quarter. In Lancaster County, the farm country in the southeast, it is more than four fifths.",
+     "shots": []
+    },
+    {
+     "text": "Now put the people on that ground. These twelve counties cover almost a quarter of Pennsylvania, more than ten thousand square miles, yet fewer than four in every hundred Pennsylvanians live in them. That works out to forty-seven people per square mile. In the rest of the state, it is three hundred and sixty-five.",
+     "shots": []
+    },
+    {
+     "text": "And much of the flat land that does exist lies up on the plateau tops, away from the streams. So the towns of the north grew where the water ran, on narrow strips of valley floor, with the forest climbing straight up behind the last row of houses.",
+     "shots": []
+    },
+    {
+     "text": "So be honest: would you trade your town for a valley like this, with the forest climbing up behind your house and a long drive to anywhere?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Would you live in this valley?"
+     }
+    },
+    {
+     "text": "Ground like this keeps farmers away. It did not keep away the people who came for what was hidden under it, and they came by the thousands.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "Oil Came First, and Left First",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "In the summer of 1859, a man named Edwin Drake drilled a well at Titusville, on the western edge of this region, and struck oil. It started the first oil boom in America. Within a few years the valleys of the north-west were full of wooden derricks, and the young men coming home from the Civil War went looking for their fortune among them.",
+     "shots": []
+    },
+    {
+     "text": "Then, in January 1865, a well on a small stream called Pithole Creek started gushing six hundred and fifty barrels a day. It was the first oil gusher in America, and it set off a stampede.",
+     "shots": []
+    },
+    {
+     "text": "Within months there was a city on that hillside. Lots sold for three thousand dollars for half an acre, and by the count on the historical marker there, around fifteen thousand people came, with hotels, banks, churches, a newspaper and a railroad.",
+     "shots": []
+    },
+    {
+     "text": "So much oil came out of the ground that thousands of teamsters crowded the muddy roads with their wagons of barrels, and in 1865 one of the first oil pipelines ever built was laid from the Pithole wells to a railroad five miles away.",
+     "shots": []
+    },
+    {
+     "text": "It did not last two years. By January 1866, barely four thousand people were left. Fires burned through the main street in 1866, the wells began to run dry, and new strikes pulled the crowds somewhere else. By 1870 the census found two hundred and eighty people. In 1878, the county bought what was left of Pithole City for four dollars and thirty-seven cents.",
+     "shots": []
+    },
+    {
+     "text": "The same story played out on a bigger stage around the town of Bradford, near the New York line. In 1881, the oil field there produced about three quarters of all the oil pumped anywhere on Earth, by the oil historians' count.",
+     "shots": []
+    },
+    {
+     "text": "Bradford still has an oil refinery today. But the crowds that came for the field did not stay for long: they were already moving on to newer fields farther west, one strike at a time.",
+     "shots": []
+    },
+    {
+     "text": "Imagine it is the spring of 1865, and a man at Pithole offers you half an acre of mud for three thousand dollars. Do you buy it, or do you keep walking?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Buy the lot, or keep walking?"
+     }
+    },
+    {
+     "text": "Oil taught this region a lesson it would learn again and again. A town built for one thing lives exactly as long as that thing does. And the next thing the north had to sell was standing all around it.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Trees, and the Town Under the Dam",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Pennsylvania means Penn's Woods, and before settlers arrived, forest covered about nine tenths of it. Up here, the woods were white pine, tall and straight enough for ships' masts, and hemlock, whose bark the tanneries needed to turn hides into leather.",
+     "shots": []
+    },
+    {
+     "text": "For a few decades in the late 1800s, this was one of the great timber regions of the world. Logs rode the spring floods down every creek to the West Branch of the Susquehanna, where a seven-mile chain of booms caught them at Williamsport.",
+     "shots": []
+    },
+    {
+     "text": "That boom was a wonder of its own: three hundred and fifty-two stone islands, each twenty-two feet high, chained together across the river. It could hold three hundred million board feet of logs at once, and boys as young as twelve sorted them by the brand burned into each log's end.",
+     "shots": []
+    },
+    {
+     "text": "The money stayed there. Williamsport's lumbermen built a row of mansions on West Fourth Street, and the town claimed more millionaires per person than any city in America.",
+     "shots": []
+    },
+    {
+     "text": "Then the railroads reached the deep woods, and the cutting did not stop until almost nothing was left. By 1907, forest covered only about a third of Pennsylvania. People called the stripped and burned-over hills the Pennsylvania Desert. Look at the population line now: the twelve counties had more people in 1910 than they have today.",
+     "shots": []
+    },
+    {
+     "text": "Whole towns were built only to cut one valley. Laquin, just east of the wilds, grew to perhaps two thousand people around its sawmills, and on August 6, 1925, the last log went through the mill. Sixteen years later Laquin was a ghost town, and the woods have grown back over its streets.",
+     "shots": []
+    },
+    {
+     "text": "One of the mill towns of that time was Austin, in Potter County, a town of a few thousand people that lived on its paper mill. In 1909, the mill's owners built a concrete dam on the creek, half a mile above the streets, to keep the mill running through dry summers.",
+     "shots": []
+    },
+    {
+     "text": "Within weeks of filling, it slid and cracked. The owner wanted a second opinion on the repairs, and in the meantime the reservoir was allowed to fill again. On September 30, 1911, a sunny Saturday after weeks of rain, the water was within half an inch of the top, and the mill would not let any of it out.",
+     "shots": []
+    },
+    {
+     "text": "That afternoon, the dam burst. The water took most of Austin and the village of Costello below it, and seventy-eight people died. The engineer later said it was not the workmen's fault but his own poor judgment.",
+     "shots": []
+    },
+    {
+     "text": "Austin rebuilt, and its mill ran for decades more. But when the census came in 2020, it counted four hundred and eighty-two people.",
+     "shots": []
+    },
+    {
+     "text": "If you had lived through that afternoon in Austin, would you have stayed to rebuild, or packed what you had left and gone?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "Stay and rebuild, or go?"
+     }
+    },
+    {
+     "text": "By the 1920s, the mills were moving west and the hills were bare. Thousands of square miles of burned stumps were left behind, and their owners did not want them anymore. Which raised a strange question: who buys a desert?",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The State Bought What Was Left",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "The answer was the state. In 1895, Pennsylvania created its first forestry office and put a botanist named Joseph Rothrock in charge, a man who had spent years photographing the damage. Two years later, the legislature let the state buy land for forest reserves.",
+     "shots": []
+    },
+    {
+     "text": "In 1901 the governor put Mira Lloyd Dock on the commission that chose the land, the first woman ever to serve on it. She travelled the state inspecting the cut-over ground and recommending what to buy, and by the time she left in 1913, the state owned more than a million acres of forest reserves.",
+     "shots": []
+    },
+    {
+     "text": "The first purchase came in 1898, along a stream with the lovely name of Young Womans Creek. After that the state kept buying, tract after tract of cut-over land that the lumber companies no longer wanted.",
+     "shots": []
+    },
+    {
+     "text": "In 1923, the federal government joined in. It bought a block of the cut-over hills along the Allegheny River and named it the Allegheny National Forest. Local people had a nickname for it at first, the Allegheny brush patch, because there was hardly a tree on it worth the name.",
+     "shots": []
+    },
+    {
+     "text": "Then, in the 1930s, came the young men of the Civilian Conservation Corps. In Pennsylvania alone they planted tens of millions of trees, built thousands of miles of roads and trails, and put up dozens of fire towers to watch over the new forest.",
+     "shots": []
+    },
+    {
+     "text": "The work was dangerous. On October 19, 1938, a crew from a camp near Emporium was sent up Pepper Hill to fight a fire. The flames, racing through leaves killed by an early frost, ran up the slope and caught nine of them. Eight young men died, and wildland firefighters still study what happened there.",
+     "shots": []
+    },
+    {
+     "text": "Now look at what all that buying adds up to. We measured it. Today, a third of the land in these twelve counties belongs to the public, as state forest, national forest and state game lands. In Cameron County, it is three fifths.",
+     "shots": []
+    },
+    {
+     "text": "That land is why the north is green again. Forest covers almost three fifths of Pennsylvania now, nearly twice the low of 1907, and even the elk are back. The last wild ones were shot out in the 1870s, so in 1913 the state brought fifty more by train from Yellowstone, and their descendants, more than thirteen hundred elk by the state's last count, now graze in the fields around a little town called Benezette.",
+     "shots": []
+    },
+    {
+     "text": "But public land is also land where nobody will ever build a house or open a factory. The forest saved the hills, and it also put a fence around the towns that were left.",
+     "shots": []
+    },
+    {
+     "text": "So what do you think: is a forest that belongs to everyone a good neighbor for a small town, or a wall around it?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "A good neighbor, or a wall?"
+     }
+    },
+    {
+     "text": "So far, every change in the north came from what lay inside it: the shape of its ground, the oil, the trees. The next decisions were made somewhere else, by people who needed the north for something, and none of them asked it to grow.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "The Road Went South, the River Was Dammed",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "While the north was growing back its trees, the rest of the country was building highways. In 1970, Pennsylvania finished its part of Interstate 80, more than three hundred miles from Ohio to New Jersey. Watch where it runs: along the southern edge of the wilds, skirting the deep forest instead of crossing it.",
+     "shots": []
+    },
+    {
+     "text": "North of that line, between Erie in the west and Scranton in the east, there is no east-west interstate at all. The main road across the top of the state is still US Route 6, mostly two lanes winding through the valleys.",
+     "shots": []
+    },
+    {
+     "text": "The railroads had already given up. Back in 1882, the builders of a line into McKean County's coal, timber and oil had put up the Kinzua Viaduct, three hundred feet high, at the time the highest railroad bridge in the world. Freight stopped crossing it in 1959, and in July 2003 a tornado tore eleven of its towers off their bases and threw them into the valley, where they still lie. Today six of the old towers carry a walkway out over the valley, so visitors can stand above the wreck.",
+     "shots": []
+    },
+    {
+     "text": "In the north-western corner, the federal government did something else with the land. In 1960, the Army Corps of Engineers began a dam across the Allegheny River near Warren, to hold back the floods that kept reaching Pittsburgh downstream.",
+     "shots": []
+    },
+    {
+     "text": "The lake behind it would drown land that belonged to the Seneca Nation. That land had been promised to them in 1794, in the Treaty of Canandaigua, signed for the United States by George Washington. The Seneca fought the dam in court and lost.",
+     "shots": []
+    },
+    {
+     "text": "Their president wrote to President Kennedy, asking him to stop the work. In August 1961 Kennedy answered that the dam was needed for flood control and that construction would go on, and he offered help with moving the families.",
+     "shots": []
+    },
+    {
+     "text": "In September of 1966, the water rose over more than ten thousand acres of Seneca land. About six hundred Seneca were moved to two new settlements in New York, and the Pennsylvania village of Corydon disappeared under the reservoir, along with several others.",
+     "shots": []
+    },
+    {
+     "text": "Even the dead were moved. Up the river lay the Cornplanter Grant, land that Pennsylvania had given to the Seneca leader Cornplanter, and in 1866 the state raised a monument over his grave there. Before the water came, the Army Corps moved the monument, his remains and more than three hundred other graves to a cemetery on higher ground. In 1964 Johnny Cash recorded a song about the Seneca and their broken treaty. It is called As Long as the Grass Shall Grow.",
+     "shots": []
+    },
+    {
+     "text": "Here is the valley on an old government map from before the dam, with its farms, its roads and its villages along the river. And here is the same place from space today, under the water.",
+     "shots": []
+    },
+    {
+     "text": "Safety from floods for a big city downstream, or a promise kept to the people upstream: which should have come first?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "The city's safety, or the promise?"
+     }
+    },
+    {
+     "text": "So the north was left with forest, a two-lane road and a reservoir. And when the jobs finally came back, they were not the kind that bring families.",
+     "shots": []
+    }
+   ]
+  },
+  {
+   "title": "What Came Instead",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "The first was prisons. In 2004, the state opened a large prison at Marienville, in Forest County, one of the emptiest counties in Pennsylvania. In the 2020 census, more than a third of the people counted in Forest County were inmates.",
+     "shots": []
+    },
+    {
+     "text": "Take the inmates away, and Forest County has barely four thousand three hundred people.",
+     "shots": []
+    },
+    {
+     "text": "You can even see the prison in the census. Forest County had eleven thousand people in 1900, and by 2000 it was down to under five thousand. Then the prison opened, and at the next count the county seemed to grow by more than half, with almost all of the newcomers living behind the fence.",
+     "shots": []
+    },
+    {
+     "text": "The second was gas. Deep under these hills lies the Marcellus Shale, and around 2008 the drilling rigs arrived. We counted the state's own records: more than three thousand six hundred shale gas wells have been drilled in these twelve counties, most of them in Tioga and Lycoming.",
+     "shots": []
+    },
+    {
+     "text": "The busiest year was 2011, with seven hundred and fifty-seven new wells in a single year. And every well needed a crowd: a workforce study by Penn State and Penn College counted about four hundred people, in a hundred and fifty different jobs, to develop and drill just one.",
+     "shots": []
+    },
+    {
+     "text": "But almost all of those jobs, ninety-eight in every hundred by that same study, end when the well is finished, and the crews move on to the next field. Between 2010 and 2025, these twelve counties lost about thirty thousand people.",
+     "shots": []
+    },
+    {
+     "text": "Since 2012, the state has charged a fee on every shale well and sent a large share of it to the counties and towns where the drilling happens. Across Pennsylvania, that fee has paid out more than three billion dollars. So the money is real. It just does not stay in the form of people.",
+     "shots": []
+    },
+    {
+     "text": "And the numbers that decide the future are even quieter. In every one of the twelve counties, more people have died than were born since 2020. In Cameron County, the smallest in Pennsylvania, almost three people have died for every baby born. The young families left a long time ago, and the people who stayed are growing old.",
+     "shots": []
+    },
+    {
+     "text": "If your town had to pick one, which would you rather have as its biggest employer: a prison, or a gas field?",
+     "shots": [],
+     "ask": {
+      "at": 0,
+      "text": "A prison, or a gas field?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "The Darkest Sky in the East",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "There is one thing the north has that the rest of the East has lost. On a hilltop in Potter County, at a park called Cherry Springs, the night is dark enough to show the Milky Way, the planets and faint things that most Americans never see. Astronomers come from around the world, and in 2008 it was named one of the first International Dark Sky Parks.",
+     "shots": []
+    },
+    {
+     "text": "That darkness is the whole story in one picture. The oil boom that built a city, then sold it for less than five dollars. The forests that were cut to the ground. The dam that broke on a Saturday afternoon, the treaty land under the lake, the prison and the wells.",
+     "shots": []
+    },
+    {
+     "text": "Every boom came for something the north had, and none of them came for the north itself. The forest grew back, the elk came back, and the stars are still there. The people never did.",
+     "shots": []
+    },
+    {
+     "text": "So here is our question: what would it take to bring you to northern Pennsylvania, a good job, a real highway, or is the dark sky reason enough?",
+     "shots": []
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Northern Pennsylvania Has Fewer People Than in 1900",
+  "title_candidates": [
+   "Why Northern Pennsylvania Has Fewer People Than in 1900",
+   "Why Almost Nobody Lives in Northern Pennsylvania",
+   "Why Pennsylvania's Wild North Is Still Empty"
+  ],
+  "description": "Pennsylvania has doubled its population since 1900, but its wild northern quarter has fewer people today than it had back then. Why? We follow the ground first, a high plateau cut into steep valleys, then Pithole, the oil boom town sold for $4.37, the Bradford field, the lumber boom at Williamsport and the Austin dam that broke in 1911. Then the state bought the cut-over hills, the CCC planted them, and the elk came back. Interstate 80 went south, Kinzua Dam flooded Seneca treaty land, and the jobs that came later, a prison and the Marcellus gas wells, did not bring families. It ends under the dark sky of Cherry Springs.",
+  "tags": [
+   "Northern Pennsylvania",
+   "Pennsylvania Wilds",
+   "Pithole",
+   "Austin Dam",
+   "Kinzua Dam",
+   "Kinzua Bridge",
+   "Allegheny National Forest",
+   "Cherry Springs",
+   "Pennsylvania elk",
+   "Marcellus Shale",
+   "Williamsport",
+   "why nobody lives in northern Pennsylvania"
+  ],
+  "hashtags": [
+   "Pennsylvania",
+   "PennsylvaniaWilds",
+   "Geography"
+  ],
+  "pinned_comment": "What would it take to bring you to northern Pennsylvania: a good job, a real highway, or is the dark sky reason enough?"
+ }
+}

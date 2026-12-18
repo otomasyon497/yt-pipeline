@@ -2,7 +2,7 @@
 
 Title 1 and opening A picked by the user (2026-12-18). Sources in [brackets] point to research.md and are stripped for the voice.
 [ASK] = engagement question (paragraph `ask` + question card). Counts are spelled out, years stay digits. US units.
-All [CHECK] marks closed 2026-12-18 (sources in each note; research.md second pass). Hook 10/10 on hook_check. TEXT OK by the user 2026-12-18 (no personal line added).
+All [CHECK] marks closed 2026-12-18 (sources in each note; research.md second pass). Hook 10/10 on hook_check. TEXT OK by the user 2026-12-18 (no personal line added); P5b question added after it (episode_check: first question by 4:00, no fact).
 Region in every number: the twelve counties of the state's "Pennsylvania Wilds" (data/population.tsv).
 
 ## Hook (curious)
@@ -22,6 +22,9 @@ P4: We measured how much of this ground is gentle enough to call flat. Across th
 P4b: Now put the people on that ground. These twelve counties cover almost a quarter of Pennsylvania, more than ten thousand square miles, yet fewer than four in every hundred Pennsylvanians live in them. That works out to forty-seven people per square mile. In the rest of the state, it is three hundred and sixty-five. [OUR numbers: 10,245 sq mi = 22.9 % of the state; 3.69 % of the people (2025); 47 vs 365 per sq mi]
 
 P5: And much of the flat land that does exist lies up on the plateau tops, away from the streams. So the towns of the north grew where the water ran, on narrow strips of valley floor, with the forest climbing straight up behind the last row of houses. [map: flat-land layer over the valleys; no climate claim]
+
+P5b: [ASK] So be honest: would you trade your town for a valley like this, with the forest climbing up behind your house and a long drive to anywhere?
+[ASK card: "Would you live in this valley?"]
 
 P6: Ground like this keeps farmers away. It did not keep away the people who came for what was hidden under it, and they came by the thousands.
 
@@ -148,7 +151,7 @@ P44: [ASK] If your town had to pick one, which would you rather have as its bigg
 
 P45: There is one thing the north has that the rest of the East has lost. On a hilltop in Potter County, at a park called Cherry Springs, the night is dark enough to show the Milky Way, the planets and faint things that most Americans never see. Astronomers come from around the world, and in 2008 it was named one of the first International Dark Sky Parks. [DCNR park page: Milky Way, planets, hard-to-see objects; astronomers from around the world; DCNR history: Gold Level IDSP June 2008, 'the second in the world' (Wikipedia: 2007) -> 'one of the first'; Pithole Jan 1866 ~4,000 (PA state Pithole page) for P9]
 
-P46: That darkness is the whole story in one picture. The oil boom that built a city and sold it for four dollars. The forests that were cut to the ground. The dam that broke on a Saturday afternoon, the treaty land under the lake, the prison and the wells.
+P46: That darkness is the whole story in one picture. The oil boom that built a city, then sold it for less than five dollars. The forests that were cut to the ground. The dam that broke on a Saturday afternoon, the treaty land under the lake, the prison and the wells.
 
 P47: Every boom came for something the north had, and none of them came for the north itself. The forest grew back, the elk came back, and the stars are still there. The people never did.
 

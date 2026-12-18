@@ -917,32 +917,22 @@
           ]
          },
          {
-          "at": 25,
+          "at": 23,
           "view": {
            "lon": -79.5,
            "lat": 41.62,
            "span": 0.806
           }
-         },
-         {
-          "at": 38,
-          "view": {
-           "lon": -79.5,
-           "lat": 41.62,
-           "span": 1.29
-          }
-         },
-         {
-          "at": 51,
-          "view": {
-           "lon": -79.5,
-           "lat": 41.62,
-           "span": 0.8
-          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "Within a few years",
+       "photo": "File:Penn oil 1864.jpg",
+       "on_screen_text": "Oil wells in Pennsylvania, 1864"
       }
      ]
     },
@@ -1104,28 +1094,24 @@
             "label": "Bradford"
            }
           ]
-         },
-         {
-          "at": "In 1881, the oil",
-          "callouts": [
-           {
-            "where": [
-             -78.62,
-             41.52
-            ],
-            "value": "~75%",
-            "label": "OF THE WORLD'S OIL IN 1881",
-            "color": "gold"
-           }
-          ],
-          "view": {
-           "lon": -78.58,
-           "lat": 41.798,
-           "span": 1.722
-          }
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1881, the oil",
+       "photo": "File:Oil Well -- Bradford Oil fields, oil metropolis of the world (69693).jpg",
+       "on_screen_text": "The Bradford field, 'oil metropolis of the world'"
+      },
+      {
+       "type": "stat",
+       "at": "anywhere on Earth",
+       "stat": {
+        "value": "~75%",
+        "label": "of the world's oil came from the Bradford field in 1881",
+        "source": "American Oil & Gas Historical Society"
        }
       }
      ]
@@ -1134,8 +1120,14 @@
      "text": "Bradford still has an oil refinery today. But the crowds that came for the field did not stay for long: they were already moving on to newer fields farther west, one strike at a time.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Standard drilling rig, Bradford Oil fields (72328).jpg",
+       "on_screen_text": "A drilling rig in the Bradford field"
+      },
+      {
+       "type": "map",
+       "at": "they were already moving",
        "map": {
         "steps": [
          {
@@ -1269,8 +1261,8 @@
       {
        "type": "photo",
        "at": "Up here, the woods",
-       "photo": "File:The gorge north from Harrison Park, Grand Canyon of Pa (66792).jpg",
-       "on_screen_text": "Pine Creek Gorge, early 1900s"
+       "photo": "File:Cook Forest State Park Dense.jpg",
+       "on_screen_text": "Old white pine and hemlock, Cook Forest State Park"
       }
      ]
     },
@@ -1751,6 +1743,12 @@
       {
        "type": "photo",
        "at": 0,
+       "photo": "File:Colton Point Locomotive.jpg",
+       "on_screen_text": "A logging locomotive, Colton Point State Park"
+      },
+      {
+       "type": "photo",
+       "at": "People called the stripped",
        "photo": "File:1935XXXX-FS-Allegheny-TCF-308678 (45393306834).jpg",
        "on_screen_text": "Cut-over hills in the Allegheny country, 1935"
       },
@@ -2020,18 +2018,32 @@
           "highlight": [
            "file:region12.geojson@neutral"
           ]
-         },
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "put a botanist named",
+       "photo": "File:Joseph T Rothrock.jpg",
+       "on_screen_text": "Joseph Rothrock"
+      },
+      {
+       "type": "map",
+       "at": "Two years later, the",
+       "map": {
+        "steps": [
          {
-          "at": "Two years later, the",
+          "view": {
+           "lon": -78.074,
+           "lat": 41.63,
+           "span": 7.037
+          },
           "highlight": [
            "file:region12.geojson@neutral",
            "file:statefor.geojson@accent"
-          ],
-          "view": {
-           "lon": -78.459,
-           "lat": 41.355,
-           "span": 5.718
-          }
+          ]
          }
         ],
         "cut": true
@@ -2050,8 +2062,8 @@
          {
           "view": {
            "lon": -78.074,
-           "lat": 41.63,
-           "span": 7.037
+           "lat": 41.08,
+           "span": 7.257
           },
           "highlight": [
            "file:region12.geojson@neutral",
@@ -2125,8 +2137,8 @@
          {
           "view": {
            "lon": -78.074,
-           "lat": 41.08,
-           "span": 7.257
+           "lat": 41.37,
+           "span": 5.629
           },
           "highlight": [
            "file:region12.geojson@neutral",
@@ -2270,9 +2282,9 @@
         "steps": [
          {
           "view": {
-           "lon": -78.074,
-           "lat": 41.37,
-           "span": 5.629
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
           },
           "highlight": [
            "file:region12.geojson@neutral"
@@ -2297,9 +2309,9 @@
            }
           ],
           "view": {
-           "lon": -78.074,
-           "lat": 41.37,
-           "span": 5.629
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
           }
          },
          {
@@ -2310,9 +2322,9 @@
            "file:statefor.geojson@accent"
           ],
           "view": {
-           "lon": -78.074,
-           "lat": 41.37,
-           "span": 5.629
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
           }
          },
          {
@@ -2324,9 +2336,9 @@
            "file:anf.geojson@accent"
           ],
           "view": {
-           "lon": -78.074,
-           "lat": 41.37,
-           "span": 5.629
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
           }
          },
          {
@@ -2339,9 +2351,9 @@
            "file:gamelands.geojson@accent"
           ],
           "view": {
-           "lon": -78.074,
-           "lat": 41.37,
-           "span": 5.629
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
           }
          },
          {
@@ -4641,33 +4653,21 @@
      "text": "Here is the valley on an old government map from before the dam, with its farms, its roads and its villages along the river. And here is the same place from space today, under the water.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "repo:episodes/northern-pennsylvania/media/kinzua_1949.jpg",
+       "on_screen_text": "The valley at Kinzua on the USGS map of 1949"
+      },
+      {
+       "type": "map",
+       "at": "And here is the",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -79.05,
-           "lat": 41.99,
-           "span": 0.22
-          },
-          "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 12,
-          "view": {
-           "lon": -79.05,
-           "lat": 41.99,
-           "span": 0.136
-          },
-          "date": "2025-06-01/2025-09-15"
-         },
-         {
-          "at": 24,
-          "view": {
-           "lon": -79.05,
-           "lat": 41.99,
-           "span": 0.218
+           "lon": -78.913,
+           "lat": 41.887,
+           "span": 0.173
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -4703,9 +4703,9 @@
         "steps": [
          {
           "view": {
-           "lon": -77.799,
-           "lat": 41.465,
-           "span": 6.116
+           "lon": -78.349,
+           "lat": 41.245,
+           "span": 6.569
           },
           "highlight": [
            "file:region12.geojson@neutral",
@@ -5209,9 +5209,9 @@
         "steps": [
          {
           "view": {
-           "lon": -78.349,
-           "lat": 41.245,
-           "span": 6.569
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
           },
           "highlight": [
            "file:region12.geojson@neutral"
@@ -5236,9 +5236,9 @@
            }
           ],
           "view": {
-           "lon": -78.349,
-           "lat": 41.245,
-           "span": 6.569
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
           }
          },
          {
@@ -5520,9 +5520,9 @@
         "steps": [
          {
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           },
           "highlight": [
            "file:region12.geojson@neutral"
@@ -5540,9 +5540,9 @@
            }
           ],
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           }
          },
          {
@@ -5561,9 +5561,9 @@
            }
           ],
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           }
          },
          {
@@ -5589,9 +5589,9 @@
            }
           ],
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           }
          },
          {
@@ -5624,9 +5624,9 @@
            }
           ],
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           }
          },
          {
@@ -5668,9 +5668,9 @@
            }
           ],
           "view": {
-           "lon": -77.909,
-           "lat": 41.135,
-           "span": 7.022
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.342
           }
          }
         ],

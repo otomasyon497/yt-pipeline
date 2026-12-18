@@ -94,6 +94,12 @@ PH_CCCCAMP = "Civilian Conservation Corps - Camps - Pennsylvania - DPLA - 60c48a
 PH_MEADOW = "BeaverMeadowsAlleghenyForest.jpg"
 PH_ELK = "Benzetteelk.jpg"
 PH_NIGHT = "A night at Cherry Springs.jpg"
+PH_OIL1864 = "Penn oil 1864.jpg"
+PH_BRADWELL = "Oil Well -- Bradford Oil fields, oil metropolis of the world (69693).jpg"
+PH_BRADRIG = "Standard drilling rig, Bradford Oil fields (72328).jpg"
+PH_ROTHROCK = "Joseph T Rothrock.jpg"
+PH_LOCO = "Colton Point Locomotive.jpg"
+PH_COOK = "Cook Forest State Park Dense.jpg"
 PH_SKYRIFT = "CSSP Sky Rift.jpg"
 
 
@@ -235,7 +241,8 @@ P("P6",
 # ================================================================== 2. Oil Came First, and Left First
 P("P7",
   photo(0, PH_DRAKE, "Edwin Drake", year=1859),
-  m("at Titusville, on the", v(OILV, places=[TITUSVILLE, DRAKE, OILCITY])))
+  m("at Titusville, on the", v(OILV, places=[TITUSVILLE, DRAKE, OILCITY])),
+  photo("Within a few years", PH_OIL1864, "Oil wells in Pennsylvania, 1864"))
 P("P7b",
   photo(0, PH_USWELL, "A gusher at Pithole: the United States Well, 1865",
         now={"lon": -79.5797, "lat": 41.5228, "span": 0.08, "at": "started gushing six", "then": "1865", "label": "PITHOLE"}))
@@ -253,11 +260,14 @@ P("P9",
   stat("In 1878, the county", "$4.37", "what the county paid for what was left of Pithole City, 1878",
        "Pithole City historical marker (PHMC)"))
 P("P10",
-  m(0, v(BRADV, highlight=[MCK], places=[BRADFORD]),
-    step("In 1881, the oil", callouts=[call(-78.62, 41.52, "~75%", "OF THE WORLD'S OIL IN 1881", color="gold")])))
+  m(0, v(BRADV, highlight=[MCK], places=[BRADFORD])),
+  photo("In 1881, the oil", PH_BRADWELL, "The Bradford field, 'oil metropolis of the world'"),
+  stat("anywhere on Earth", "~75%", "of the world's oil came from the Bradford field in 1881",
+       "American Oil & Gas Historical Society"))
 P("P10b",
-  m(0, v(near(-79.6, 41.7, 3.2), places=[BRADFORD, TITUSVILLE],
-         arrows=[arrow((-79.2, 41.75), (-80.7, 41.5), color="accent", label="NEW FIELDS")])))
+  photo(0, PH_BRADRIG, "A drilling rig in the Bradford field"),
+  m("they were already moving", v(near(-79.6, 41.7, 3.2), places=[BRADFORD, TITUSVILLE],
+                                  arrows=[arrow((-79.2, 41.75), (-80.7, 41.5), color="accent", label="NEW FIELDS")])))
 P("P11",
   photo(0, PH_PITHMAP, "Pithole Creek on the map of 1865"))
 P("P12",
@@ -267,7 +277,7 @@ P("P12",
 # ================================================================== 3. The Trees, and the Town Under the Dam
 P("P13",
   satm(0, v(near(-77.8, 41.55, 1.2), date="2025-06-01/2025-09-15")),
-  photo("Up here, the woods", PH_GORGEOLD, "Pine Creek Gorge, early 1900s"))
+  photo("Up here, the woods", PH_COOK, "Old white pine and hemlock, Cook Forest State Park"))
 P("P14",
   photo(0, PH_LOGDRIVE, "A log drive on Pine Creek"),
   m("to the West Branch", v(WMSPT, places=[WILLIAMSPORT, LOCKHAVEN],
@@ -280,7 +290,8 @@ P("P15",
   m(0, v(near(-77.01, 41.245, 0.12), places=[WILLIAMSPORT])),
   photo("Williamsport's lumbermen built a", PH_MROW, "Millionaires' Row, West Fourth Street, Williamsport", from_map=[-77.0211, 41.2410]))
 P("P16",
-  photo(0, PH_ANF35B, "Cut-over hills in the Allegheny country, 1935"),
+  photo(0, PH_LOCO, "A logging locomotive, Colton Point State Park"),
+  photo("People called the stripped", PH_ANF35B, "Cut-over hills in the Allegheny country, 1935"),
   chart("Look at the population", "People in the twelve counties", "people", POPLINE, "US Census Bureau; our sum of the twelve counties",
         highlight=1, kind="line"))
 P("P16b",
@@ -304,8 +315,9 @@ P("P22",
 
 # ================================================================== 4. The State Bought What Was Left
 P("P23",
-  m(0, v(WILDS, highlight=[REGN]),
-    step("Two years later, the", highlight=[REGN, SFOR])))
+  m(0, v(WILDS, highlight=[REGN])),
+  photo("put a botanist named", PH_ROTHROCK, "Joseph Rothrock"),
+  m("Two years later, the", v(WILDS, highlight=[REGN, SFOR])))
 P("P23b",
   m(0, v(WILDS, highlight=[REGN, SFOR],
          callouts=[call(*SOUTH, "1 MILLION", "ACRES OF STATE FOREST BY 1913", color="gold")])))
@@ -379,7 +391,8 @@ P("P35b",
   stat("Before the water came", "357", "graves moved from the Cornplanter cemetery to higher ground",
        "Warren County cemetery records (PAGenWeb)"))
 P("P36",
-  satm(0, v(near(-79.05, 41.99, 0.22), date="2025-06-01/2025-09-15")))
+  photo(0, "repo:episodes/northern-pennsylvania/media/kinzua_1949.jpg", "The valley at Kinzua on the USGS map of 1949"),
+  satm("And here is the", v(near(-78.913, 41.887, 0.173), date="2025-06-01/2025-09-15")))
 P("P37",
   photo(0, PH_KDAM2, "Kinzua Dam, Warren County"))
 P("P38",

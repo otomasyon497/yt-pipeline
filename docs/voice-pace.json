@@ -8,9 +8,9 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "words_per_sec": 3.0,
+ "words_per_sec": 2.905,
  "measured_speed": 1.08,
- "measured_from": "northern-california",
- "words": 2769,
- "seconds": 923.1
+ "measured_from": "northern-pennsylvania",
+ "words": 2982,
+ "seconds": 1026.6
 }

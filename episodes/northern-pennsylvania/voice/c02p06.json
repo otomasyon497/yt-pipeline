@@ -1,0 +1,153 @@
+{
+ "text": "So be honest: would you trade your town for a valley like this, with the forest climbing up behind your house and a long drive to anywhere?",
+ "text_hash": "5bb35e72892b392d",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "be",
+   0.48,
+   0.64
+  ],
+  [
+   "honest:",
+   0.68,
+   1.44
+  ],
+  [
+   "would",
+   1.52,
+   1.6
+  ],
+  [
+   "you",
+   1.68,
+   1.76
+  ],
+  [
+   "trade",
+   1.92,
+   2.08
+  ],
+  [
+   "your",
+   2.16,
+   2.24
+  ],
+  [
+   "town",
+   2.32,
+   2.64
+  ],
+  [
+   "for",
+   2.68,
+   2.72
+  ],
+  [
+   "a",
+   2.8,
+   2.96
+  ],
+  [
+   "valley",
+   3.04,
+   3.28
+  ],
+  [
+   "like",
+   3.4,
+   3.52
+  ],
+  [
+   "this,",
+   3.6,
+   4.08
+  ],
+  [
+   "with",
+   4.16,
+   4.24
+  ],
+  [
+   "the",
+   4.32,
+   4.4
+  ],
+  [
+   "forest",
+   4.48,
+   4.8
+  ],
+  [
+   "climbing",
+   4.96,
+   5.36
+  ],
+  [
+   "up",
+   5.44,
+   5.52
+  ],
+  [
+   "behind",
+   5.6,
+   5.84
+  ],
+  [
+   "your",
+   5.92,
+   6.0
+  ],
+  [
+   "house",
+   6.2,
+   6.4
+  ],
+  [
+   "and",
+   6.44,
+   6.48
+  ],
+  [
+   "a",
+   6.56,
+   6.72
+  ],
+  [
+   "long",
+   6.88,
+   7.04
+  ],
+  [
+   "drive",
+   7.12,
+   7.44
+  ],
+  [
+   "to",
+   7.56,
+   7.68
+  ],
+  [
+   "anywhere?",
+   7.84,
+   8.4
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.4,
+ "request_id": "GGyEODuanSWHjCCfPeH3",
+ "made": 1797605445
+}

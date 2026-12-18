@@ -55,7 +55,7 @@ flat = np.where(np.isfinite(sl), (sl < 5).astype(float), 0.0)
 k = np.exp(-0.5 * (np.arange(-24, 25) / 9.0) ** 2); k /= k.sum()
 for ax in (0, 1): flat = np.apply_along_axis(lambda v: np.convolve(v, k, "same"), ax, flat)
 lat = dem.pixel_lats(el, bb, res); lon = bb[0] + (np.arange(flat.shape[1]) + .5) * res
-on = flat[::4, ::4] > 0.5; h = 4 * res; cells = []
+on = flat[::4, ::4] > 0.43; h = 4 * res; cells = []  # 0.43: the drawn share comes close to the measured one
 for i, row in enumerate(on):
     d = np.diff(np.concatenate([[0], row.astype(int), [0]])); y = lat[i * 4]
     cells += [box(lon[0] + x0 * h - h / 2, y - h / 2 - 1e-5, lon[0] + x1 * h - h / 2, y + h / 2 + 1e-5) for x0, x1 in zip(np.where(d == 1)[0], np.where(d == -1)[0])]

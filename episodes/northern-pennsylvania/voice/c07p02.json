@@ -1,0 +1,88 @@
+{
+ "text": "Take the inmates away, and Forest County has barely four thousand three hundred people.",
+ "text_hash": "598528d27aeb4a7e",
+ "words": [
+  [
+   "Take",
+   0.0,
+   0.24
+  ],
+  [
+   "the",
+   0.32,
+   0.4
+  ],
+  [
+   "inmates",
+   0.48,
+   0.8
+  ],
+  [
+   "away,",
+   0.88,
+   1.44
+  ],
+  [
+   "and",
+   1.52,
+   1.6
+  ],
+  [
+   "Forest",
+   1.68,
+   2.0
+  ],
+  [
+   "County",
+   2.08,
+   2.4
+  ],
+  [
+   "has",
+   2.48,
+   2.64
+  ],
+  [
+   "barely",
+   2.72,
+   3.04
+  ],
+  [
+   "four",
+   3.12,
+   3.28
+  ],
+  [
+   "thousand",
+   3.44,
+   3.84
+  ],
+  [
+   "three",
+   3.92,
+   4.08
+  ],
+  [
+   "hundred",
+   4.16,
+   4.4
+  ],
+  [
+   "people.",
+   4.56,
+   5.28
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 5.28,
+ "request_id": "lmAgyVDLFXmZHrLsau6M",
+ "made": 1797605681
+}

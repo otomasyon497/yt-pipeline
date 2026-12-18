@@ -1,0 +1,133 @@
+{
+ "text": "If you had lived through that afternoon in Austin, would you have stayed to rebuild, or packed what you had left and gone?",
+ "text_hash": "1dadc402b0e980c5",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "you",
+   0.2,
+   0.24
+  ],
+  [
+   "had",
+   0.32,
+   0.4
+  ],
+  [
+   "lived",
+   0.48,
+   0.64
+  ],
+  [
+   "through",
+   0.72,
+   0.88
+  ],
+  [
+   "that",
+   0.96,
+   1.04
+  ],
+  [
+   "afternoon",
+   1.2,
+   1.52
+  ],
+  [
+   "in",
+   1.56,
+   1.6
+  ],
+  [
+   "Austin,",
+   1.68,
+   2.4
+  ],
+  [
+   "would",
+   2.48,
+   2.56
+  ],
+  [
+   "you",
+   2.6,
+   2.64
+  ],
+  [
+   "have",
+   2.72,
+   2.8
+  ],
+  [
+   "stayed",
+   2.88,
+   3.12
+  ],
+  [
+   "to",
+   3.2,
+   3.28
+  ],
+  [
+   "rebuild,",
+   3.4,
+   4.08
+  ],
+  [
+   "or",
+   4.16,
+   4.24
+  ],
+  [
+   "packed",
+   4.48,
+   4.72
+  ],
+  [
+   "what",
+   4.8,
+   4.88
+  ],
+  [
+   "you",
+   4.92,
+   4.96
+  ],
+  [
+   "had",
+   5.04,
+   5.12
+  ],
+  [
+   "left",
+   5.2,
+   5.44
+  ],
+  [
+   "and",
+   5.52,
+   5.6
+  ],
+  [
+   "gone?",
+   5.8,
+   6.24
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.24,
+ "request_id": "MShYRQGRduVkwVODniXA",
+ "made": 1797605550
+}

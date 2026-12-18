@@ -5,7 +5,7 @@
  "voice_tempo": 1.0,
  "captions": false,
  "music": "auto",
- "outro_region": "Pennsylvania@red",
+ "outro_region": "file:region12.geojson@red",
  "outro_sec": 12.0,
  "end_screen_related": "iwClMflNnOw",
  "map_style": "satellite",
@@ -15,7 +15,9 @@
  "photo_motion": "kenburns",
  "devices": true,
  "sources": [
-  "episodes/northern-pennsylvania/research.md and factcheck.md"
+  "episodes/northern-pennsylvania/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "Counties: US Census Bureau; rivers: USGS National Hydrography Dataset; roads: US Census Bureau; heights: USGS 3DEP; public land: USGS PAD-US 4.1; city lights: NASA VIIRS"
  ],
  "thumbnail": {
   "text": "FEWER THAN 1900"
@@ -34,12 +36,151 @@
        "map": {
         "steps": [
          {
-          "focus": [
-           "Pennsylvania"
-          ],
+          "view": {
+           "lon": -77.609,
+           "lat": 41.121,
+           "span": 12.073
+          },
           "highlight": [
-           "Pennsylvania@red"
+           "Pennsylvania@neutral"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -77.6,
+             39.35
+            ],
+            "value": "x2",
+            "label": "PEOPLE SINCE 1900"
+           }
           ]
+         },
+         {
+          "at": "but its wild northern",
+          "clear": true,
+          "view": {
+           "lon": -77.005,
+           "lat": 41.362,
+           "span": 13.039
+          },
+          "highlight": [
+           "Pennsylvania@neutral",
+           "file:region12.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             42.45
+            ],
+            "value": "FEWER",
+            "label": "THAN IN 1900",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "Look at northern Pennsylvania",
+          "clear": true,
+          "view": {
+           "lon": -77.178,
+           "lat": 40.704,
+           "span": 9.176
+          },
+          "layer": "night",
+          "highlight": []
+         },
+         {
+          "at": "between the glow of",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Pittsburgh",
+            "lon": -79.9959,
+            "lat": 40.4406,
+            "kind": "city",
+            "label": "Pittsburgh"
+           }
+          ]
+         },
+         {
+          "at": "and the lights of",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Pittsburgh",
+            "lon": -79.9959,
+            "lat": 40.4406,
+            "kind": "city",
+            "label": "Pittsburgh"
+           },
+           {
+            "name": "Scranton",
+            "lon": -75.6624,
+            "lat": 41.409,
+            "kind": "city",
+            "label": "Scranton"
+           }
+          ]
+         },
+         {
+          "at": "a dark block",
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         },
+         {
+          "at": "bigger than Maryland",
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red",
+           "file:md_over.geojson@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             39.9
+            ],
+            "value": "MARYLAND",
+            "label": "AT THE SAME SCALE",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -78.494,
+           "lat": 41.254,
+           "span": 7.789
+          }
+         },
+         {
+          "at": "So why does almost",
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Philadelphia",
+            "lon": -75.1652,
+            "lat": 39.9526,
+            "kind": "city",
+            "label": "Philadelphia"
+           },
+           {
+            "name": "Pittsburgh",
+            "lon": -79.9959,
+            "lat": 40.4406,
+            "kind": "city",
+            "label": "Pittsburgh"
+           }
+          ],
+          "view": {
+           "lon": -77.609,
+           "lat": 40.968,
+           "span": 8.762
+          }
          }
         ]
        }
@@ -48,7 +189,92 @@
     },
     {
      "text": "This was once one of the busiest corners of America, the place where the oil age began and where lumber money built a street of mansions for its millionaires. Today on Ink & Orbit we go looking for a boom town that was sold for less than five dollars, a dam that broke on a quiet Saturday afternoon, and a county where more than a third of the people counted by the census live behind prison walls. Follow the dark band across the top of the map with me, because the first reason is the ground itself.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:UnitedStatesWell-PitholePA.jpg",
+       "on_screen_text": "The United States Well at Pithole, 1865"
+      },
+      {
+       "type": "photo",
+       "at": "and where lumber money",
+       "photo": "File:Millionaire's Row Historic District Apr 11.JPG",
+       "on_screen_text": "Millionaires' Row, Williamsport"
+      },
+      {
+       "type": "photo",
+       "at": "a boom town that",
+       "photo": "File:Scale model of Pithole.jpg",
+       "on_screen_text": "A model of Pithole as it stood in 1865"
+      },
+      {
+       "type": "photo",
+       "at": "a dam that broke",
+       "photo": "File:Austin Dam Disaster, on bank of Sinnemahoning Creek, (Pennsylvania) LCCN2014689757.jpg",
+       "on_screen_text": "Austin, Pennsylvania, after the dam broke, 1911"
+      },
+      {
+       "type": "map",
+       "at": "and a county where",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.239,
+           "lat": 41.474,
+           "span": 1.294
+          },
+          "highlight": [
+           "file:county_forest.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Marienville",
+            "lon": -79.124,
+            "lat": 41.4689,
+            "kind": "pin",
+            "label": "Marienville"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Follow the dark band",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.622,
+           "lat": 41.296,
+           "span": 8.288
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         },
+         {
+          "at": "because the first reason",
+          "clear": true,
+          "view": {
+           "lon": -78.074,
+           "lat": 41.355,
+           "span": 5.498
+          },
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -58,27 +284,533 @@
    "paragraphs": [
     {
      "text": "Across the middle of Pennsylvania run long, parallel ridges, with wide farm valleys between them. North of those ridges, the land is built differently. It is a high plateau, a tableland that stands well over a thousand feet above the sea, and for millions of years its streams have been cutting it into narrow, steep-sided valleys.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.563,
+           "lat": 40.642,
+           "span": 3.2
+          },
+          "places": [
+           {
+            "name": "Harrisburg",
+            "lon": -76.8867,
+            "lat": 40.2732,
+            "kind": "capital",
+            "label": "Harrisburg"
+           }
+          ]
+         },
+         {
+          "at": "North of those ridges",
+          "clear": true,
+          "view": {
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 5.938
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "It is a high plateau",
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             40.62
+            ],
+            "value": "1,670 FT",
+            "label": "TYPICAL HEIGHT ABOVE THE SEA",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 5.938
+          }
+         },
+         {
+          "at": "and for millions of",
+          "clear": true,
+          "view": {
+           "lon": -78.0,
+           "lat": 41.45,
+           "span": 0.9
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "From the air it looks like a crumpled green blanket, and the deepest fold is right here. Pine Creek has cut a gorge forty-seven miles long, and below the two state parks on its rims it is more than eight hundred feet deep. People in the state call it the Grand Canyon of Pennsylvania.",
-     "shots": []
+     "shots": [
+      {
+       "type": "terrain3d",
+       "at": 0,
+       "terrain3d": {
+        "center": [
+         -77.43,
+         41.6
+        ],
+        "size_km": 30,
+        "exaggerate": 1.8,
+        "heading_deg": 190,
+        "orbit_deg": 24,
+        "tilt_deg": 40,
+        "title": "Pine Creek Gorge"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Pine Creek has cut",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.38,
+           "lat": 41.502,
+           "span": 1.65
+          },
+          "routes": [
+           {
+            "from": [
+             -77.4438,
+             41.6262
+            ],
+            "via": [
+             [
+              -77.4156,
+              41.6162
+             ],
+             [
+              -77.4054,
+              41.6084
+             ],
+             [
+              -77.3997,
+              41.5968
+             ],
+             [
+              -77.3866,
+              41.5893
+             ],
+             [
+              -77.384,
+              41.5705
+             ],
+             [
+              -77.386,
+              41.5615
+             ],
+             [
+              -77.3818,
+              41.551
+             ],
+             [
+              -77.4088,
+              41.5369
+             ],
+             [
+              -77.4257,
+              41.534
+             ],
+             [
+              -77.4238,
+              41.5243
+             ],
+             [
+              -77.4268,
+              41.5209
+             ],
+             [
+              -77.441,
+              41.5288
+             ],
+             [
+              -77.4474,
+              41.5275
+             ],
+             [
+              -77.4479,
+              41.5129
+             ],
+             [
+              -77.4612,
+              41.5055
+             ],
+             [
+              -77.4755,
+              41.504
+             ],
+             [
+              -77.4817,
+              41.4887
+             ],
+             [
+              -77.5001,
+              41.4842
+             ],
+             [
+              -77.5041,
+              41.4766
+             ],
+             [
+              -77.5024,
+              41.4671
+             ],
+             [
+              -77.5133,
+              41.4571
+             ],
+             [
+              -77.5195,
+              41.4458
+             ],
+             [
+              -77.5162,
+              41.4406
+             ],
+             [
+              -77.4962,
+              41.4327
+             ],
+             [
+              -77.4888,
+              41.4193
+             ],
+             [
+              -77.4724,
+              41.4118
+             ],
+             [
+              -77.4658,
+              41.4024
+             ],
+             [
+              -77.4582,
+              41.3993
+             ],
+             [
+              -77.4567,
+              41.3869
+             ],
+             [
+              -77.4245,
+              41.3728
+             ],
+             [
+              -77.4194,
+              41.3624
+             ],
+             [
+              -77.4063,
+              41.3562
+             ],
+             [
+              -77.3997,
+              41.3446
+             ],
+             [
+              -77.392,
+              41.3393
+             ],
+             [
+              -77.3908,
+              41.3271
+             ],
+             [
+              -77.3824,
+              41.3202
+             ]
+            ],
+            "to": [
+             -77.38,
+             41.3138
+            ],
+            "mode": "line",
+            "label": "Pine Creek",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Leonard Harrison State Park",
+            "lon": -77.4553,
+            "lat": 41.6966,
+            "kind": "pin",
+            "label": "Leonard Harrison State Park"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "People in the state",
+       "photo": "File:Pine Creek Gorge (6299442065).jpg",
+       "on_screen_text": "Pine Creek Gorge, Tioga County"
+      }
+     ]
     },
     {
      "text": "We measured how much of this ground is gentle enough to call flat. Across the twelve counties that the state itself calls the Pennsylvania Wilds, it is about two fifths. In Potter and Cameron counties, it is barely a quarter. In Lancaster County, the farm country in the southeast, it is more than four fifths.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.349,
+           "lat": 41.245,
+           "span": 6.378
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "Across the twelve counties",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:flat.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             40.62
+            ],
+            "value": "40%",
+            "label": "GENTLE ENOUGH TO CALL FLAT",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -78.349,
+           "lat": 41.245,
+           "span": 6.378
+          }
+         },
+         {
+          "at": "In Potter and Cameron",
+          "clear": true,
+          "view": {
+           "lon": -78.065,
+           "lat": 41.355,
+           "span": 5.494
+          },
+          "highlight": [
+           "file:county_potter.geojson@neutral",
+           "file:county_cameron.geojson@neutral",
+           "file:flat.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -77.95,
+             41.05
+            ],
+            "value": "24%",
+            "label": "POTTER AND CAMERON",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": "In Lancaster County, the",
+          "clear": true,
+          "view": {
+           "lon": -77.787,
+           "lat": 40.852,
+           "span": 9.733
+          },
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:county_lancaster.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Lancaster",
+            "lon": -76.3055,
+            "lat": 40.0379,
+            "kind": "city",
+            "label": "Lancaster"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -76.3,
+             39.55
+            ],
+            "value": "83%",
+            "label": "LANCASTER COUNTY",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Now put the people on that ground. These twelve counties cover almost a quarter of Pennsylvania, more than ten thousand square miles, yet fewer than four in every hundred Pennsylvanians live in them. That works out to forty-seven people per square mile. In the rest of the state, it is three hundred and sixty-five.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.213,
+           "lat": 40.88,
+           "span": 14.005
+          },
+          "highlight": [
+           "Pennsylvania@neutral",
+           "file:region12.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             42.45
+            ],
+            "value": "23%",
+            "label": "OF THE LAND",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "yet fewer than four",
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             42.45
+            ],
+            "value": "23%",
+            "label": "OF THE LAND",
+            "color": "red"
+           },
+           {
+            "where": [
+             -77.6,
+             39.35
+            ],
+            "value": "3.7%",
+            "label": "OF THE PEOPLE",
+            "color": "white"
+           }
+          ],
+          "view": {
+           "lon": -78.213,
+           "lat": 40.88,
+           "span": 14.005
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "That works out to",
+       "stat": {
+        "value": "47 vs 365",
+        "label": "people per square mile: the twelve counties vs the rest of Pennsylvania",
+        "source": "Our calculation: US Census Bureau, 2025 estimates and land areas"
+       }
+      }
+     ]
     },
     {
      "text": "And much of the flat land that does exist lies up on the plateau tops, away from the streams. So the towns of the north grew where the water ran, on narrow strips of valley floor, with the forest climbing straight up behind the last row of houses.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.235,
+           "lat": 41.512,
+           "span": 0.09
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Emporium",
+            "lon": -78.2353,
+            "lat": 41.5115,
+            "kind": "pin",
+            "label": "Emporium"
+           }
+          ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -78.235,
+           "lat": 41.512,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -78.235,
+           "lat": 41.512,
+           "span": 0.128
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "with the forest climbing",
+       "photo": "File:Emporium, Pennsylvania Courthouse View.jpg",
+       "on_screen_text": "Emporium, Cameron County"
+      }
+     ]
     },
     {
      "text": "So be honest: would you trade your town for a valley like this, with the forest climbing up behind your house and a long drive to anywhere?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:092717-FS-Allegheny-JLP-005 (23501796048).jpg",
+       "on_screen_text": "The Allegheny National Forest"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Would you live in this valley?"
@@ -86,7 +818,52 @@
     },
     {
      "text": "Ground like this keeps farmers away. It did not keep away the people who came for what was hidden under it, and they came by the thousands.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 6.818
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "It did not keep",
+          "clear": true,
+          "view": {
+           "lon": -79.157,
+           "lat": 41.677,
+           "span": 2.376
+          },
+          "places": [
+           {
+            "name": "Titusville",
+            "lon": -79.6742,
+            "lat": 41.627,
+            "kind": "pin",
+            "label": "Titusville"
+           },
+           {
+            "name": "Bradford",
+            "lon": -78.6447,
+            "lat": 41.9559,
+            "kind": "city",
+            "label": "Bradford"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -96,35 +873,325 @@
    "paragraphs": [
     {
      "text": "In the summer of 1859, a man named Edwin Drake drilled a well at Titusville, on the western edge of this region, and struck oil. It started the first oil boom in America. Within a few years the valleys of the north-west were full of wooden derricks, and the young men coming home from the Civil War went looking for their fortune among them.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The History of the Standard Oil Company Vol 1 - E. L. Drake.png",
+       "year": 1859,
+       "on_screen_text": "Edwin Drake"
+      },
+      {
+       "type": "map",
+       "at": "at Titusville, on the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.5,
+           "lat": 41.579,
+           "span": 1.3
+          },
+          "places": [
+           {
+            "name": "Titusville",
+            "lon": -79.6742,
+            "lat": 41.627,
+            "kind": "pin",
+            "label": "Titusville"
+           },
+           {
+            "name": "Drake Well",
+            "lon": -79.6575,
+            "lat": 41.6106,
+            "kind": "pin",
+            "label": "Drake Well"
+           },
+           {
+            "name": "Oil City",
+            "lon": -79.7064,
+            "lat": 41.4342,
+            "kind": "city",
+            "label": "Oil City"
+           }
+          ]
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -79.5,
+           "lat": 41.62,
+           "span": 0.806
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -79.5,
+           "lat": 41.62,
+           "span": 1.29
+          }
+         },
+         {
+          "at": 51,
+          "view": {
+           "lon": -79.5,
+           "lat": 41.62,
+           "span": 0.8
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Then, in January 1865, a well on a small stream called Pithole Creek started gushing six hundred and fifty barrels a day. It was the first oil gusher in America, and it set off a stampede.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:UnitedStatesWell-PitholePA.jpg",
+       "now": {
+        "lon": -79.5797,
+        "lat": 41.5228,
+        "span": 0.08,
+        "at": "started gushing six",
+        "then": "1865",
+        "label": "PITHOLE"
+       },
+       "on_screen_text": "A gusher at Pithole: the United States Well, 1865"
+      }
+     ]
     },
     {
      "text": "Within months there was a city on that hillside. Lots sold for three thousand dollars for half an acre, and by the count on the historical marker there, around fifteen thousand people came, with hotels, banks, churches, a newspaper and a railroad.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Scale model of Pithole.jpg",
+       "on_screen_text": "A model of Pithole as it stood in 1865"
+      },
+      {
+       "type": "stat",
+       "at": "and by the count",
+       "stat": {
+        "value": "15,000",
+        "label": "people at Pithole in 1865, by the historical marker's count",
+        "source": "Pennsylvania Historical and Museum Commission marker"
+       }
+      }
+     ]
     },
     {
      "text": "So much oil came out of the ground that thousands of teamsters crowded the muddy roads with their wagons of barrels, and in 1865 one of the first oil pipelines ever built was laid from the Pithole wells to a railroad five miles away.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Harper's weekly (1865) (14785389603).jpg",
+       "on_screen_text": "Oil country in Harper's Weekly, 1865",
+       "photo_crop": [
+        0.02,
+        0.53,
+        0.98,
+        0.985
+       ]
+      },
+      {
+       "type": "map",
+       "at": "one of the first",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.6,
+           "lat": 41.5,
+           "span": 0.3
+          },
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -79.6,
+             41.43
+            ],
+            "value": "5 MILES",
+            "label": "OF PIPE TO THE RAILROAD, 1865",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": 34,
+          "view": {
+           "lon": -79.6,
+           "lat": 41.5,
+           "span": 0.186
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "It did not last two years. By January 1866, barely four thousand people were left. Fires burned through the main street in 1866, the wells began to run dry, and new strikes pulled the crowds somewhere else. By 1870 the census found two hundred and eighty people. In 1878, the county bought what was left of Pithole City for four dollars and thirty-seven cents.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "4,000",
+        "label": "people left at Pithole by January 1866",
+        "source": "Pennsylvania Historical and Museum Commission"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "By 1870 the census",
+       "stat": {
+        "value": "280",
+        "label": "people at Pithole in the census of 1870",
+        "source": "Pithole City historical marker (PHMC)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In 1878, the county",
+       "stat": {
+        "value": "$4.37",
+        "label": "what the county paid for what was left of Pithole City, 1878",
+        "source": "Pithole City historical marker (PHMC)"
+       }
+      }
+     ]
     },
     {
      "text": "The same story played out on a bigger stage around the town of Bradford, near the New York line. In 1881, the oil field there produced about three quarters of all the oil pumped anywhere on Earth, by the oil historians' count.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.58,
+           "lat": 41.798,
+           "span": 1.722
+          },
+          "highlight": [
+           "file:county_mckean.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bradford",
+            "lon": -78.6447,
+            "lat": 41.9559,
+            "kind": "city",
+            "label": "Bradford"
+           }
+          ]
+         },
+         {
+          "at": "In 1881, the oil",
+          "callouts": [
+           {
+            "where": [
+             -78.62,
+             41.52
+            ],
+            "value": "~75%",
+            "label": "OF THE WORLD'S OIL IN 1881",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -78.58,
+           "lat": 41.798,
+           "span": 1.722
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Bradford still has an oil refinery today. But the crowds that came for the field did not stay for long: they were already moving on to newer fields farther west, one strike at a time.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.44,
+           "lat": 41.764,
+           "span": 3.456
+          },
+          "places": [
+           {
+            "name": "Bradford",
+            "lon": -78.6447,
+            "lat": 41.9559,
+            "kind": "city",
+            "label": "Bradford"
+           },
+           {
+            "name": "Titusville",
+            "lon": -79.6742,
+            "lat": 41.627,
+            "kind": "pin",
+            "label": "Titusville"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -79.2,
+             41.75
+            ],
+            "to": [
+             -80.7,
+             41.5
+            ],
+            "color": "accent",
+            "bend": 0.2,
+            "label": "NEW FIELDS"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Imagine it is the spring of 1865, and a man at Pithole offers you half an acre of mud for three thousand dollars. Do you buy it, or do you keep walking?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Map of Cornplanter Township. (with) Plan of Pithole Creek. (with) Siverlyville. Entered ... 1865 ... Southern District of New (IA dr map-of-cornplanter-township-with-plan-of-pithole-creek-with-siverlyvi-00604070).jpg",
+       "on_screen_text": "Pithole Creek on the map of 1865"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Buy the lot, or keep walking?"
@@ -132,7 +1199,36 @@
     },
     {
      "text": "Oil taught this region a lesson it would learn again and again. A town built for one thing lives exactly as long as that thing does. And the next thing the north had to sell was standing all around it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.239,
+           "lat": 41.575,
+           "span": 6.158
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "And the next thing",
+          "clear": true,
+          "view": {
+           "lon": -77.9,
+           "lat": 41.5,
+           "span": 1.6
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -142,47 +1238,730 @@
    "paragraphs": [
     {
      "text": "Pennsylvania means Penn's Woods, and before settlers arrived, forest covered about nine tenths of it. Up here, the woods were white pine, tall and straight enough for ships' masts, and hemlock, whose bark the tanneries needed to turn hides into leather.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.8,
+           "lat": 41.55,
+           "span": 1.2
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -77.8,
+           "lat": 41.55,
+           "span": 0.744
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Up here, the woods",
+       "photo": "File:The gorge north from Harrison Park, Grand Canyon of Pa (66792).jpg",
+       "on_screen_text": "Pine Creek Gorge, early 1900s"
+      }
+     ]
     },
     {
      "text": "For a few decades in the late 1800s, this was one of the great timber regions of the world. Logs rode the spring floods down every creek to the West Branch of the Susquehanna, where a seven-mile chain of booms caught them at Williamsport.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pine Creek Log Drive.jpg",
+       "on_screen_text": "A log drive on Pine Creek"
+      },
+      {
+       "type": "map",
+       "at": "to the West Branch",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.25,
+           "lat": 41.431,
+           "span": 2.579
+          },
+          "places": [
+           {
+            "name": "Williamsport",
+            "lon": -77.0011,
+            "lat": 41.2412,
+            "kind": "city",
+            "label": "Williamsport"
+           },
+           {
+            "name": "Lock Haven",
+            "lon": -77.447,
+            "lat": 41.137,
+            "kind": "city",
+            "label": "Lock Haven"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -77.4301,
+             41.7349
+            ],
+            "via": [
+             [
+              -77.4304,
+              41.7308
+             ],
+             [
+              -77.4446,
+              41.717
+             ],
+             [
+              -77.4558,
+              41.7155
+             ],
+             [
+              -77.4629,
+              41.7055
+             ],
+             [
+              -77.4589,
+              41.6987
+             ],
+             [
+              -77.4587,
+              41.6863
+             ],
+             [
+              -77.4685,
+              41.6578
+             ],
+             [
+              -77.4588,
+              41.6482
+             ],
+             [
+              -77.4421,
+              41.6442
+             ],
+             [
+              -77.4392,
+              41.6338
+             ],
+             [
+              -77.4448,
+              41.6265
+             ],
+             [
+              -77.4156,
+              41.6162
+             ],
+             [
+              -77.4054,
+              41.6084
+             ],
+             [
+              -77.3997,
+              41.5968
+             ],
+             [
+              -77.3866,
+              41.5893
+             ],
+             [
+              -77.384,
+              41.5705
+             ],
+             [
+              -77.386,
+              41.5615
+             ],
+             [
+              -77.3818,
+              41.551
+             ],
+             [
+              -77.4088,
+              41.5369
+             ],
+             [
+              -77.4257,
+              41.534
+             ],
+             [
+              -77.4238,
+              41.5243
+             ],
+             [
+              -77.4268,
+              41.5209
+             ],
+             [
+              -77.441,
+              41.5288
+             ],
+             [
+              -77.4474,
+              41.5275
+             ],
+             [
+              -77.4479,
+              41.5129
+             ],
+             [
+              -77.4612,
+              41.5055
+             ],
+             [
+              -77.4755,
+              41.504
+             ],
+             [
+              -77.4817,
+              41.4887
+             ],
+             [
+              -77.5001,
+              41.4842
+             ],
+             [
+              -77.5041,
+              41.4766
+             ],
+             [
+              -77.5024,
+              41.4671
+             ],
+             [
+              -77.5133,
+              41.4571
+             ],
+             [
+              -77.5195,
+              41.4458
+             ],
+             [
+              -77.5162,
+              41.4406
+             ],
+             [
+              -77.4962,
+              41.4327
+             ],
+             [
+              -77.4888,
+              41.4193
+             ],
+             [
+              -77.4724,
+              41.4118
+             ],
+             [
+              -77.4658,
+              41.4024
+             ],
+             [
+              -77.4582,
+              41.3993
+             ],
+             [
+              -77.4567,
+              41.3869
+             ],
+             [
+              -77.4245,
+              41.3728
+             ],
+             [
+              -77.4194,
+              41.3624
+             ],
+             [
+              -77.4063,
+              41.3562
+             ],
+             [
+              -77.3997,
+              41.3446
+             ],
+             [
+              -77.392,
+              41.3393
+             ],
+             [
+              -77.3908,
+              41.3271
+             ],
+             [
+              -77.3824,
+              41.3202
+             ],
+             [
+              -77.3791,
+              41.3113
+             ],
+             [
+              -77.3636,
+              41.3075
+             ],
+             [
+              -77.3527,
+              41.3009
+             ],
+             [
+              -77.3377,
+              41.2816
+             ],
+             [
+              -77.3176,
+              41.2817
+             ],
+             [
+              -77.3188,
+              41.2771
+             ],
+             [
+              -77.3302,
+              41.2705
+             ],
+             [
+              -77.3341,
+              41.2624
+             ],
+             [
+              -77.3241,
+              41.2447
+             ],
+             [
+              -77.337,
+              41.2358
+             ],
+             [
+              -77.3239,
+              41.2206
+             ]
+            ],
+            "to": [
+             -77.2906,
+             41.1949
+            ],
+            "mode": "line",
+            "label": "Pine Creek",
+            "color": "blue",
+            "seconds": 2.6
+           },
+           {
+            "from": [
+             -77.4455,
+             41.1403
+            ],
+            "via": [
+             [
+              -77.4185,
+              41.14
+             ],
+             [
+              -77.4097,
+              41.1359
+             ],
+             [
+              -77.3882,
+              41.1397
+             ],
+             [
+              -77.38,
+              41.1441
+             ],
+             [
+              -77.3758,
+              41.1579
+             ],
+             [
+              -77.3504,
+              41.1747
+             ],
+             [
+              -77.3404,
+              41.1735
+             ],
+             [
+              -77.3301,
+              41.1633
+             ],
+             [
+              -77.3103,
+              41.1706
+             ],
+             [
+              -77.2888,
+              41.1658
+             ],
+             [
+              -77.2647,
+              41.1719
+             ],
+             [
+              -77.2427,
+              41.1835
+             ],
+             [
+              -77.2431,
+              41.1943
+             ],
+             [
+              -77.2524,
+              41.2036
+             ],
+             [
+              -77.2413,
+              41.2136
+             ],
+             [
+              -77.2166,
+              41.2154
+             ],
+             [
+              -77.1997,
+              41.2061
+             ],
+             [
+              -77.1925,
+              41.1954
+             ],
+             [
+              -77.1864,
+              41.1921
+             ],
+             [
+              -77.1656,
+              41.199
+             ],
+             [
+              -77.1496,
+              41.2216
+             ],
+             [
+              -77.1383,
+              41.229
+             ],
+             [
+              -77.0756,
+              41.2188
+             ],
+             [
+              -77.0594,
+              41.2205
+             ],
+             [
+              -77.0356,
+              41.2289
+             ],
+             [
+              -77.0181,
+              41.2291
+             ]
+            ],
+            "to": [
+             -76.9975,
+             41.2372
+            ],
+            "mode": "line",
+            "label": "West Branch Susquehanna",
+            "color": "blue",
+            "seconds": 2.2
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "That boom was a wonder of its own: three hundred and fifty-two stone islands, each twenty-two feet high, chained together across the river. It could hold three hundred million board feet of logs at once, and boys as young as twelve sorted them by the brand burned into each log's end.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Susquehanna Log Boom 1898.JPG",
+       "year": 1898,
+       "on_screen_text": "The Susquehanna Boom at Williamsport, 1898"
+      },
+      {
+       "type": "photo",
+       "at": "It could hold three",
+       "photo": "File:Little Pine Creek Log Drive 1905.jpg",
+       "on_screen_text": "A log drive on Little Pine Creek, 1905"
+      }
+     ]
     },
     {
      "text": "The money stayed there. Williamsport's lumbermen built a row of mansions on West Fourth Street, and the town claimed more millionaires per person than any city in America.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.01,
+           "lat": 41.245,
+           "span": 0.12
+          },
+          "places": [
+           {
+            "name": "Williamsport",
+            "lon": -77.0011,
+            "lat": 41.2412,
+            "kind": "city",
+            "label": "Williamsport"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Williamsport's lumbermen built a",
+       "photo": "File:Millionaire's Row Historic District Apr 11.JPG",
+       "from_map": [
+        -77.0211,
+        41.241
+       ],
+       "on_screen_text": "Millionaires' Row, West Fourth Street, Williamsport"
+      }
+     ]
     },
     {
      "text": "Then the railroads reached the deep woods, and the cutting did not stop until almost nothing was left. By 1907, forest covered only about a third of Pennsylvania. People called the stripped and burned-over hills the Pennsylvania Desert. Look at the population line now: the twelve counties had more people in 1910 than they have today.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:1935XXXX-FS-Allegheny-TCF-308678 (45393306834).jpg",
+       "on_screen_text": "Cut-over hills in the Allegheny country, 1935"
+      },
+      {
+       "type": "chart",
+       "at": "Look at the population",
+       "chart": {
+        "type": "line",
+        "title": "People in the twelve counties",
+        "unit": "people",
+        "data": [
+         [
+          "1900",
+          499856
+         ],
+         [
+          "1910",
+          518803
+         ],
+         [
+          "1930",
+          489010
+         ],
+         [
+          "1950",
+          509288
+         ],
+         [
+          "1970",
+          513220
+         ],
+         [
+          "1980",
+          539497
+         ],
+         [
+          "2000",
+          524321
+         ],
+         [
+          "2010",
+          511629
+         ],
+         [
+          "2020",
+          492903
+         ],
+         [
+          "2025",
+          481664
+         ]
+        ],
+        "source": "US Census Bureau; our sum of the twelve counties",
+        "highlight": 1
+       }
+      }
+     ]
     },
     {
      "text": "Whole towns were built only to cut one valley. Laquin, just east of the wilds, grew to perhaps two thousand people around its sawmills, and on August 6, 1925, the last log went through the mill. Sixteen years later Laquin was a ghost town, and the woods have grown back over its streets.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "AUG 6, 1925",
+        "label": "the last log through the mill at Laquin",
+        "source": "Barclay Mountain history (Joyce M. Tice collection)"
+       }
+      }
+     ]
     },
     {
      "text": "One of the mill towns of that time was Austin, in Potter County, a town of a few thousand people that lived on its paper mill. In 1909, the mill's owners built a concrete dam on the creek, half a mile above the streets, to keep the mill running through dry summers.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.904,
+           "lat": 41.734,
+           "span": 2.267
+          },
+          "highlight": [
+           "file:county_potter.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -78.0894,
+            "lat": 41.6328,
+            "kind": "pin",
+            "label": "Austin"
+           },
+           {
+            "name": "Coudersport",
+            "lon": -78.0203,
+            "lat": 41.7745,
+            "kind": "pin",
+            "label": "Coudersport"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "In 1909, the mill's",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.09,
+           "lat": 41.629,
+           "span": 0.105
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Austin",
+            "lon": -78.0894,
+            "lat": 41.6328,
+            "kind": "pin",
+            "label": "Austin"
+           },
+           {
+            "name": "The dam",
+            "lon": -78.087,
+            "lat": 41.641,
+            "kind": "pin",
+            "label": "The dam"
+           }
+          ]
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -78.09,
+           "lat": 41.625,
+           "span": 0.08
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
     },
     {
      "text": "Within weeks of filling, it slid and cracked. The owner wanted a second opinion on the repairs, and in the meantime the reservoir was allowed to fill again. On September 30, 1911, a sunny Saturday after weeks of rain, the water was within half an inch of the top, and the mill would not let any of it out.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "SEPT 30, 1911",
+        "label": "a sunny Saturday: the reservoir full to within half an inch of the top",
+        "source": "Association of State Dam Safety Officials; NWS State College"
+       }
+      }
+     ]
     },
     {
      "text": "That afternoon, the dam burst. The water took most of Austin and the village of Costello below it, and seventy-eight people died. The engineer later said it was not the workmen's fault but his own poor judgment.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Austin Dam Disaster, on bank of Sinnemahoning Creek, (Pennsylvania) LCCN2014689757.jpg",
+       "year": 1911,
+       "on_screen_text": "Austin after the dam broke, September 1911"
+      },
+      {
+       "type": "photo",
+       "at": "and the village of",
+       "photo": "File:RR Station, Costello, After Flood LCCN2014689751.jpg",
+       "on_screen_text": "The railroad station at Costello, after the flood"
+      }
+     ]
     },
     {
      "text": "Austin rebuilt, and its mill ran for decades more. But when the census came in 2020, it counted four hundred and eighty-two people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "482",
+        "label": "people in Austin in the 2020 census",
+        "source": "US Census Bureau, 2020"
+       }
+      }
+     ]
     },
     {
      "text": "If you had lived through that afternoon in Austin, would you have stayed to rebuild, or packed what you had left and gone?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Austin. Stable Housing Refugees LCCN2014689754.jpg",
+       "on_screen_text": "Austin, 1911: the flood's refugees"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "Stay and rebuild, or go?"
@@ -190,7 +1969,33 @@
     },
     {
      "text": "By the 1920s, the mills were moving west and the hills were bare. Thousands of square miles of burned stumps were left behind, and their owners did not want them anymore. Which raised a strange question: who buys a desert?",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:1935XXXX-FS-Allegheny-AWC-309628 (46117295571).jpg",
+       "on_screen_text": "The cut-over country, Allegheny National Forest, 1935"
+      },
+      {
+       "type": "map",
+       "at": "Which raised a strange",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.689,
+           "lat": 41.355,
+           "span": 6.598
+          },
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -200,43 +2005,491 @@
    "paragraphs": [
     {
      "text": "The answer was the state. In 1895, Pennsylvania created its first forestry office and put a botanist named Joseph Rothrock in charge, a man who had spent years photographing the damage. Two years later, the legislature let the state buy land for forest reserves.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.459,
+           "lat": 41.355,
+           "span": 5.718
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "Two years later, the",
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "view": {
+           "lon": -78.459,
+           "lat": 41.355,
+           "span": 5.718
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "In 1901 the governor put Mira Lloyd Dock on the commission that chose the land, the first woman ever to serve on it. She travelled the state inspecting the cut-over ground and recommending what to buy, and by the time she left in 1913, the state owned more than a million acres of forest reserves.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.074,
+           "lat": 41.63,
+           "span": 7.037
+          },
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             40.62
+            ],
+            "value": "1 MILLION",
+            "label": "ACRES OF STATE FOREST BY 1913",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The first purchase came in 1898, along a stream with the lovely name of Young Womans Creek. After that the state kept buying, tract after tract of cut-over land that the lumber companies no longer wanted.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.107,
+           "lat": 41.278,
+           "span": 4.812
+          },
+          "places": [
+           {
+            "name": "Young Womans Creek",
+            "lon": -77.69,
+            "lat": 41.336,
+            "kind": "pin",
+            "label": "Young Womans Creek"
+           }
+          ],
+          "highlight": [
+           "file:statefor.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -77.72,
+             41.18
+            ],
+            "value": "1898",
+            "label": "THE FIRST STATE PURCHASE",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "After that the state",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.074,
+           "lat": 41.08,
+           "span": 7.257
+          },
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "In 1923, the federal government joined in. It bought a block of the cut-over hills along the Allegheny River and named it the Allegheny National Forest. Local people had a nickname for it at first, the Allegheny brush patch, because there was hardly a tree on it worth the name.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.061,
+           "lat": 41.669,
+           "span": 2.811
+          },
+          "highlight": [
+           "file:anf.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Warren",
+            "lon": -79.145,
+            "lat": 41.8439,
+            "kind": "city",
+            "label": "Warren"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -79.0,
+             41.08
+            ],
+            "value": "1923",
+            "label": "ALLEGHENY NATIONAL FOREST",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Local people had a",
+       "photo": "File:1935XXXX-FS-Allegheny-AWC-309628 (46117295571).jpg",
+       "year": 1935,
+       "on_screen_text": "The Allegheny National Forest, 1935"
+      }
+     ]
     },
     {
      "text": "Then, in the 1930s, came the young men of the Civilian Conservation Corps. In Pennsylvania alone they planted tens of millions of trees, built thousands of miles of roads and trails, and put up dozens of fire towers to watch over the new forest.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Civilian Conservation Corps - Pennsylvania - DPLA - abd445cab81b2c5f9d76ea5d4cd0382b.jpg",
+       "on_screen_text": "The Civilian Conservation Corps in Pennsylvania"
+      },
+      {
+       "type": "photo",
+       "at": "built thousands of miles",
+       "photo": "File:Civilian Conservation Corps - Camps - Pennsylvania - DPLA - 60c48a09ed6b7926e71b21f101be45fe.jpg",
+       "on_screen_text": "A CCC camp in Pennsylvania"
+      }
+     ]
     },
     {
      "text": "The work was dangerous. On October 19, 1938, a crew from a camp near Emporium was sent up Pepper Hill to fight a fire. The flames, racing through leaves killed by an early frost, ran up the slope and caught nine of them. Eight young men died, and wildland firefighters still study what happened there.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.205,
+           "lat": 41.414,
+           "span": 1.725
+          },
+          "highlight": [
+           "file:county_cameron.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Emporium",
+            "lon": -78.2353,
+            "lat": 41.5115,
+            "kind": "pin",
+            "label": "Emporium"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             41.2
+            ],
+            "value": "OCT 19, 1938",
+            "label": "THE PEPPER HILL FIRE",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Eight young men died",
+       "stat": {
+        "value": "8",
+        "label": "CCC firefighters killed on Pepper Hill, October 19, 1938",
+        "source": "NWCG / Wildland Fire Lessons Learned Center"
+       }
+      }
+     ]
     },
     {
      "text": "Now look at what all that buying adds up to. We measured it. Today, a third of the land in these twelve counties belongs to the public, as state forest, national forest and state game lands. In Cameron County, it is three fifths.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.074,
+           "lat": 41.37,
+           "span": 5.629
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "Today, a third of",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:public.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             40.62
+            ],
+            "value": "34%",
+            "label": "BELONGS TO THE PUBLIC",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -78.074,
+           "lat": 41.37,
+           "span": 5.629
+          }
+         },
+         {
+          "at": "as state forest, national",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "view": {
+           "lon": -78.074,
+           "lat": 41.37,
+           "span": 5.629
+          }
+         },
+         {
+          "at": "national forest and state",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent",
+           "file:anf.geojson@accent"
+          ],
+          "view": {
+           "lon": -78.074,
+           "lat": 41.37,
+           "span": 5.629
+          }
+         },
+         {
+          "at": "and state game lands",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent",
+           "file:anf.geojson@accent",
+           "file:gamelands.geojson@accent"
+          ],
+          "view": {
+           "lon": -78.074,
+           "lat": 41.37,
+           "span": 5.629
+          }
+         },
+         {
+          "at": "In Cameron County, it",
+          "clear": true,
+          "view": {
+           "lon": -78.167,
+           "lat": 41.354,
+           "span": 5.485
+          },
+          "highlight": [
+           "file:county_cameron.geojson@neutral",
+           "file:public.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.2,
+             41.2
+            ],
+            "value": "60%",
+            "label": "OF CAMERON COUNTY",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "That land is why the north is green again. Forest covers almost three fifths of Pennsylvania now, nearly twice the low of 1907, and even the elk are back. The last wild ones were shot out in the 1870s, so in 1913 the state brought fifty more by train from Yellowstone, and their descendants, more than thirteen hundred elk by the state's last count, now graze in the fields around a little town called Benezette.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:BeaverMeadowsAlleghenyForest.jpg",
+       "on_screen_text": "Beaver Meadows, Allegheny National Forest"
+      },
+      {
+       "type": "stat",
+       "at": "so in 1913 the",
+       "stat": {
+        "value": "50 ELK",
+        "label": "brought by train from Yellowstone, 1913",
+        "source": "Pennsylvania Game Commission"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and their descendants, more",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.386,
+           "lat": 41.313,
+           "span": 0.15
+          },
+          "places": [
+           {
+            "name": "Benezette",
+            "lon": -78.3858,
+            "lat": 41.3128,
+            "kind": "pin",
+            "label": "Benezette"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.386,
+             41.27
+            ],
+            "value": "1,342",
+            "label": "ELK IN THE 2025 COUNT",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "now graze in the",
+       "photo": "File:Benzetteelk.jpg",
+       "from_map": [
+        -78.3858,
+        41.3128
+       ],
+       "on_screen_text": "Elk at Benezette"
+      }
+     ]
     },
     {
      "text": "But public land is also land where nobody will ever build a house or open a factory. The forest saved the hills, and it also put a fence around the towns that were left.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.893,
+           "lat": 41.464,
+           "span": 5.924
+          },
+          "highlight": [
+           "file:public.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Emporium",
+            "lon": -78.2353,
+            "lat": 41.5115,
+            "kind": "pin",
+            "label": "Emporium"
+           },
+           {
+            "name": "Benezette",
+            "lon": -78.3858,
+            "lat": 41.3128,
+            "kind": "pin",
+            "label": "Benezette"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "So what do you think: is a forest that belongs to everyone a good neighbor for a small town, or a wall around it?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:1935XXXX-FS-Allegheny-TCF-308678 (45393306834).jpg",
+       "on_screen_text": "The forest the CCC planted, 1935"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "A good neighbor, or a wall?"
@@ -244,7 +2497,51 @@
     },
     {
      "text": "So far, every change in the north came from what lay inside it: the shape of its ground, the oil, the trees. The next decisions were made somewhere else, by people who needed the north for something, and none of them asked it to grow.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.247,
+           "lat": 40.638,
+           "span": 14.971
+          },
+          "highlight": [
+           "Pennsylvania@neutral",
+           "file:region12.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Harrisburg",
+            "lon": -76.8867,
+            "lat": 40.2732,
+            "kind": "capital",
+            "label": "Harrisburg"
+           },
+           {
+            "name": "Pittsburgh",
+            "lon": -79.9959,
+            "lat": 40.4406,
+            "kind": "city",
+            "label": "Pittsburgh"
+           },
+           {
+            "name": "Philadelphia",
+            "lon": -75.1652,
+            "lat": 39.9526,
+            "kind": "city",
+            "label": "Philadelphia"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -254,43 +2551,2143 @@
    "paragraphs": [
     {
      "text": "While the north was growing back its trees, the rest of the country was building highways. In 1970, Pennsylvania finished its part of Interstate 80, more than three hundred miles from Ohio to New Jersey. Watch where it runs: along the southern edge of the wilds, skirting the deep forest instead of crossing it.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.971,
+           "lat": 41.604,
+           "span": 13.522
+          },
+          "highlight": [
+           "Pennsylvania@neutral"
+          ]
+         },
+         {
+          "at": "In 1970, Pennsylvania finished",
+          "routes": [
+           {
+            "from": [
+             -80.372,
+             41.1852
+            ],
+            "via": [
+             [
+              -80.3439,
+              41.1863
+             ],
+             [
+              -80.3131,
+              41.1804
+             ],
+             [
+              -80.2315,
+              41.1942
+             ],
+             [
+              -79.9247,
+              41.2043
+             ],
+             [
+              -79.8678,
+              41.1895
+             ],
+             [
+              -79.8163,
+              41.1963
+             ],
+             [
+              -79.756,
+              41.1762
+             ],
+             [
+              -79.7048,
+              41.1694
+             ],
+             [
+              -79.6921,
+              41.1795
+             ],
+             [
+              -79.6324,
+              41.1983
+             ],
+             [
+              -79.6056,
+              41.1877
+             ],
+             [
+              -79.5757,
+              41.1953
+             ],
+             [
+              -79.5535,
+              41.185
+             ],
+             [
+              -79.5259,
+              41.1824
+             ],
+             [
+              -79.5092,
+              41.195
+             ],
+             [
+              -79.4889,
+              41.2004
+             ],
+             [
+              -79.4384,
+              41.1959
+             ],
+             [
+              -79.3721,
+              41.1779
+             ],
+             [
+              -79.3183,
+              41.1816
+             ],
+             [
+              -79.2715,
+              41.173
+             ],
+             [
+              -79.2168,
+              41.1906
+             ],
+             [
+              -79.1744,
+              41.1878
+             ],
+             [
+              -79.0972,
+              41.1707
+             ],
+             [
+              -79.0157,
+              41.1707
+             ],
+             [
+              -78.9931,
+              41.148
+             ],
+             [
+              -78.9694,
+              41.1381
+             ],
+             [
+              -78.9275,
+              41.1526
+             ],
+             [
+              -78.8515,
+              41.1494
+             ],
+             [
+              -78.8257,
+              41.1589
+             ],
+             [
+              -78.6804,
+              41.122
+             ],
+             [
+              -78.5571,
+              41.1219
+             ],
+             [
+              -78.4843,
+              41.0683
+             ],
+             [
+              -78.4368,
+              41.0561
+             ],
+             [
+              -78.411,
+              41.039
+             ],
+             [
+              -78.383,
+              41.0365
+             ],
+             [
+              -78.3674,
+              41.0234
+             ],
+             [
+              -78.287,
+              41.0126
+             ],
+             [
+              -78.2605,
+              40.9935
+             ],
+             [
+              -78.2239,
+              40.9962
+             ],
+             [
+              -78.192,
+              40.9861
+             ],
+             [
+              -78.1533,
+              40.9865
+             ],
+             [
+              -78.1276,
+              40.9789
+             ],
+             [
+              -78.1045,
+              40.9613
+             ],
+             [
+              -78.0428,
+              40.9755
+             ],
+             [
+              -78.0298,
+              40.9877
+             ],
+             [
+              -77.9646,
+              41.0087
+             ],
+             [
+              -77.9443,
+              41.0227
+             ],
+             [
+              -77.9143,
+              41.0245
+             ],
+             [
+              -77.8803,
+              41.0137
+             ],
+             [
+              -77.8534,
+              40.9957
+             ],
+             [
+              -77.801,
+              40.9821
+             ],
+             [
+              -77.7767,
+              40.9565
+             ],
+             [
+              -77.7479,
+              40.954
+             ],
+             [
+              -77.728,
+              40.9438
+             ],
+             [
+              -77.6405,
+              40.9687
+             ],
+             [
+              -77.5826,
+              41.0168
+             ],
+             [
+              -77.4613,
+              41.0416
+             ],
+             [
+              -77.411,
+              41.0686
+             ],
+             [
+              -77.3921,
+              41.0603
+             ],
+             [
+              -77.3668,
+              41.0613
+             ],
+             [
+              -77.3288,
+              41.0468
+             ],
+             [
+              -77.2185,
+              41.0635
+             ],
+             [
+              -77.207,
+              41.0536
+             ],
+             [
+              -77.1501,
+              41.0502
+             ],
+             [
+              -77.136,
+              41.0401
+             ],
+             [
+              -77.0316,
+              41.074
+             ],
+             [
+              -76.935,
+              41.0769
+             ],
+             [
+              -76.8802,
+              41.0528
+             ],
+             [
+              -76.817,
+              41.0436
+             ],
+             [
+              -76.7839,
+              41.0125
+             ],
+             [
+              -76.7183,
+              40.9857
+             ],
+             [
+              -76.6617,
+              40.9898
+             ],
+             [
+              -76.6381,
+              40.9984
+             ],
+             [
+              -76.502,
+              41.0091
+             ],
+             [
+              -76.465,
+              41.0226
+             ],
+             [
+              -76.4346,
+              41.0279
+             ],
+             [
+              -76.4091,
+              41.0246
+             ],
+             [
+              -76.3592,
+              41.0388
+             ],
+             [
+              -76.3388,
+              41.035
+             ],
+             [
+              -76.2949,
+              41.0105
+             ],
+             [
+              -76.2427,
+              41.0086
+             ],
+             [
+              -76.175,
+              41.0192
+             ],
+             [
+              -76.1585,
+              41.0035
+             ],
+             [
+              -76.0305,
+              41.0421
+             ],
+             [
+              -75.9409,
+              41.0583
+             ],
+             [
+              -75.8692,
+              41.0621
+             ],
+             [
+              -75.8479,
+              41.0525
+             ],
+             [
+              -75.7476,
+              41.0605
+             ],
+             [
+              -75.7227,
+              41.0557
+             ],
+             [
+              -75.6595,
+              41.0801
+             ],
+             [
+              -75.5126,
+              41.0781
+             ],
+             [
+              -75.4925,
+              41.0722
+             ],
+             [
+              -75.4174,
+              41.0717
+             ],
+             [
+              -75.3328,
+              41.0614
+             ],
+             [
+              -75.3167,
+              41.0519
+             ],
+             [
+              -75.2997,
+              41.0133
+             ],
+             [
+              -75.27,
+              40.9978
+             ],
+             [
+              -75.1994,
+              40.9787
+             ],
+             [
+              -75.1467,
+              40.9978
+             ]
+            ],
+            "to": [
+             -75.1323,
+             40.9714
+            ],
+            "mode": "line",
+            "label": "Interstate 80",
+            "color": "red",
+            "seconds": 3.6
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -77.6,
+             39.35
+            ],
+            "value": "313 MILES",
+            "label": "FINISHED IN 1970",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -77.971,
+           "lat": 41.604,
+           "span": 13.522
+          }
+         },
+         {
+          "at": "along the southern edge",
+          "highlight": [
+           "Pennsylvania@neutral",
+           "file:region12.geojson@red"
+          ],
+          "routes": [
+           {
+            "from": [
+             -80.372,
+             41.1852
+            ],
+            "via": [
+             [
+              -80.3439,
+              41.1863
+             ],
+             [
+              -80.3131,
+              41.1804
+             ],
+             [
+              -80.2315,
+              41.1942
+             ],
+             [
+              -79.9247,
+              41.2043
+             ],
+             [
+              -79.8678,
+              41.1895
+             ],
+             [
+              -79.8163,
+              41.1963
+             ],
+             [
+              -79.756,
+              41.1762
+             ],
+             [
+              -79.7048,
+              41.1694
+             ],
+             [
+              -79.6921,
+              41.1795
+             ],
+             [
+              -79.6324,
+              41.1983
+             ],
+             [
+              -79.6056,
+              41.1877
+             ],
+             [
+              -79.5757,
+              41.1953
+             ],
+             [
+              -79.5535,
+              41.185
+             ],
+             [
+              -79.5259,
+              41.1824
+             ],
+             [
+              -79.5092,
+              41.195
+             ],
+             [
+              -79.4889,
+              41.2004
+             ],
+             [
+              -79.4384,
+              41.1959
+             ],
+             [
+              -79.3721,
+              41.1779
+             ],
+             [
+              -79.3183,
+              41.1816
+             ],
+             [
+              -79.2715,
+              41.173
+             ],
+             [
+              -79.2168,
+              41.1906
+             ],
+             [
+              -79.1744,
+              41.1878
+             ],
+             [
+              -79.0972,
+              41.1707
+             ],
+             [
+              -79.0157,
+              41.1707
+             ],
+             [
+              -78.9931,
+              41.148
+             ],
+             [
+              -78.9694,
+              41.1381
+             ],
+             [
+              -78.9275,
+              41.1526
+             ],
+             [
+              -78.8515,
+              41.1494
+             ],
+             [
+              -78.8257,
+              41.1589
+             ],
+             [
+              -78.6804,
+              41.122
+             ],
+             [
+              -78.5571,
+              41.1219
+             ],
+             [
+              -78.4843,
+              41.0683
+             ],
+             [
+              -78.4368,
+              41.0561
+             ],
+             [
+              -78.411,
+              41.039
+             ],
+             [
+              -78.383,
+              41.0365
+             ],
+             [
+              -78.3674,
+              41.0234
+             ],
+             [
+              -78.287,
+              41.0126
+             ],
+             [
+              -78.2605,
+              40.9935
+             ],
+             [
+              -78.2239,
+              40.9962
+             ],
+             [
+              -78.192,
+              40.9861
+             ],
+             [
+              -78.1533,
+              40.9865
+             ],
+             [
+              -78.1276,
+              40.9789
+             ],
+             [
+              -78.1045,
+              40.9613
+             ],
+             [
+              -78.0428,
+              40.9755
+             ],
+             [
+              -78.0298,
+              40.9877
+             ],
+             [
+              -77.9646,
+              41.0087
+             ],
+             [
+              -77.9443,
+              41.0227
+             ],
+             [
+              -77.9143,
+              41.0245
+             ],
+             [
+              -77.8803,
+              41.0137
+             ],
+             [
+              -77.8534,
+              40.9957
+             ],
+             [
+              -77.801,
+              40.9821
+             ],
+             [
+              -77.7767,
+              40.9565
+             ],
+             [
+              -77.7479,
+              40.954
+             ],
+             [
+              -77.728,
+              40.9438
+             ],
+             [
+              -77.6405,
+              40.9687
+             ],
+             [
+              -77.5826,
+              41.0168
+             ],
+             [
+              -77.4613,
+              41.0416
+             ],
+             [
+              -77.411,
+              41.0686
+             ],
+             [
+              -77.3921,
+              41.0603
+             ],
+             [
+              -77.3668,
+              41.0613
+             ],
+             [
+              -77.3288,
+              41.0468
+             ],
+             [
+              -77.2185,
+              41.0635
+             ],
+             [
+              -77.207,
+              41.0536
+             ],
+             [
+              -77.1501,
+              41.0502
+             ],
+             [
+              -77.136,
+              41.0401
+             ],
+             [
+              -77.0316,
+              41.074
+             ],
+             [
+              -76.935,
+              41.0769
+             ],
+             [
+              -76.8802,
+              41.0528
+             ],
+             [
+              -76.817,
+              41.0436
+             ],
+             [
+              -76.7839,
+              41.0125
+             ],
+             [
+              -76.7183,
+              40.9857
+             ],
+             [
+              -76.6617,
+              40.9898
+             ],
+             [
+              -76.6381,
+              40.9984
+             ],
+             [
+              -76.502,
+              41.0091
+             ],
+             [
+              -76.465,
+              41.0226
+             ],
+             [
+              -76.4346,
+              41.0279
+             ],
+             [
+              -76.4091,
+              41.0246
+             ],
+             [
+              -76.3592,
+              41.0388
+             ],
+             [
+              -76.3388,
+              41.035
+             ],
+             [
+              -76.2949,
+              41.0105
+             ],
+             [
+              -76.2427,
+              41.0086
+             ],
+             [
+              -76.175,
+              41.0192
+             ],
+             [
+              -76.1585,
+              41.0035
+             ],
+             [
+              -76.0305,
+              41.0421
+             ],
+             [
+              -75.9409,
+              41.0583
+             ],
+             [
+              -75.8692,
+              41.0621
+             ],
+             [
+              -75.8479,
+              41.0525
+             ],
+             [
+              -75.7476,
+              41.0605
+             ],
+             [
+              -75.7227,
+              41.0557
+             ],
+             [
+              -75.6595,
+              41.0801
+             ],
+             [
+              -75.5126,
+              41.0781
+             ],
+             [
+              -75.4925,
+              41.0722
+             ],
+             [
+              -75.4174,
+              41.0717
+             ],
+             [
+              -75.3328,
+              41.0614
+             ],
+             [
+              -75.3167,
+              41.0519
+             ],
+             [
+              -75.2997,
+              41.0133
+             ],
+             [
+              -75.27,
+              40.9978
+             ],
+             [
+              -75.1994,
+              40.9787
+             ],
+             [
+              -75.1467,
+              40.9978
+             ]
+            ],
+            "to": [
+             -75.1323,
+             40.9714
+            ],
+            "mode": "line",
+            "label": "Interstate 80",
+            "color": "red",
+            "seconds": 0.8
+           }
+          ],
+          "view": {
+           "lon": -77.971,
+           "lat": 41.604,
+           "span": 13.522
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "North of that line, between Erie in the west and Scranton in the east, there is no east-west interstate at all. The main road across the top of the state is still US Route 6, mostly two lanes winding through the valleys.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -76.764,
+           "lat": 41.121,
+           "span": 14.488
+          },
+          "highlight": [
+           "Pennsylvania@neutral",
+           "file:region12.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Erie",
+            "lon": -80.0851,
+            "lat": 42.1292,
+            "kind": "city",
+            "label": "Erie"
+           },
+           {
+            "name": "Scranton",
+            "lon": -75.6624,
+            "lat": 41.409,
+            "kind": "city",
+            "label": "Scranton"
+           }
+          ]
+         },
+         {
+          "at": "The main road across",
+          "clear": true,
+          "view": {
+           "lon": -78.074,
+           "lat": 41.377,
+           "span": 5.69
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -79.1462,
+             41.8481
+            ],
+            "via": [
+             [
+              -79.171,
+              41.8387
+             ],
+             [
+              -79.1681,
+              41.8347
+             ],
+             [
+              -79.1449,
+              41.837
+             ],
+             [
+              -79.0953,
+              41.8098
+             ],
+             [
+              -79.0938,
+              41.8045
+             ],
+             [
+              -79.1033,
+              41.7948
+             ],
+             [
+              -79.1029,
+              41.7884
+             ],
+             [
+              -79.0857,
+              41.7727
+             ],
+             [
+              -79.0791,
+              41.7559
+             ],
+             [
+              -79.0649,
+              41.7443
+             ],
+             [
+              -79.0601,
+              41.7318
+             ],
+             [
+              -79.0356,
+              41.704
+             ],
+             [
+              -79.0002,
+              41.704
+             ],
+             [
+              -78.9753,
+              41.718
+             ],
+             [
+              -78.9653,
+              41.736
+             ],
+             [
+              -78.9566,
+              41.739
+             ],
+             [
+              -78.9405,
+              41.7259
+             ],
+             [
+              -78.9308,
+              41.7253
+             ],
+             [
+              -78.8723,
+              41.6927
+             ],
+             [
+              -78.849,
+              41.692
+             ],
+             [
+              -78.8145,
+              41.6713
+             ],
+             [
+              -78.8081,
+              41.6585
+             ],
+             [
+              -78.7762,
+              41.6656
+             ],
+             [
+              -78.7621,
+              41.6735
+             ],
+             [
+              -78.7491,
+              41.6682
+             ],
+             [
+              -78.7327,
+              41.672
+             ],
+             [
+              -78.716,
+              41.6974
+             ],
+             [
+              -78.6967,
+              41.7047
+             ],
+             [
+              -78.688,
+              41.718
+             ],
+             [
+              -78.6773,
+              41.7234
+             ],
+             [
+              -78.6261,
+              41.7248
+             ],
+             [
+              -78.615,
+              41.7227
+             ],
+             [
+              -78.592,
+              41.7053
+             ],
+             [
+              -78.5698,
+              41.7084
+             ],
+             [
+              -78.5419,
+              41.7297
+             ],
+             [
+              -78.5202,
+              41.7641
+             ],
+             [
+              -78.4958,
+              41.7844
+             ],
+             [
+              -78.4684,
+              41.7923
+             ],
+             [
+              -78.4516,
+              41.8095
+             ],
+             [
+              -78.4185,
+              41.8088
+             ],
+             [
+              -78.3827,
+              41.8249
+             ],
+             [
+              -78.3688,
+              41.8204
+             ],
+             [
+              -78.3371,
+              41.8283
+             ],
+             [
+              -78.309,
+              41.828
+             ],
+             [
+              -78.2983,
+              41.8188
+             ],
+             [
+              -78.2869,
+              41.8201
+             ],
+             [
+              -78.277,
+              41.8054
+             ],
+             [
+              -78.2389,
+              41.7901
+             ],
+             [
+              -78.2147,
+              41.7929
+             ],
+             [
+              -78.2012,
+              41.7869
+             ],
+             [
+              -78.1851,
+              41.7917
+             ],
+             [
+              -78.1339,
+              41.7772
+             ],
+             [
+              -78.1052,
+              41.7529
+             ],
+             [
+              -78.0813,
+              41.7419
+             ],
+             [
+              -78.0214,
+              41.7696
+             ],
+             [
+              -78.021,
+              41.7746
+             ],
+             [
+              -77.9887,
+              41.7749
+             ],
+             [
+              -77.9688,
+              41.7631
+             ],
+             [
+              -77.9317,
+              41.7531
+             ],
+             [
+              -77.8854,
+              41.7628
+             ],
+             [
+              -77.8578,
+              41.777
+             ],
+             [
+              -77.8396,
+              41.7736
+             ],
+             [
+              -77.776,
+              41.7897
+             ],
+             [
+              -77.7127,
+              41.7764
+             ],
+             [
+              -77.6923,
+              41.7669
+             ],
+             [
+              -77.6697,
+              41.7453
+             ],
+             [
+              -77.6461,
+              41.7354
+             ],
+             [
+              -77.5606,
+              41.7522
+             ],
+             [
+              -77.5379,
+              41.7474
+             ],
+             [
+              -77.5156,
+              41.7557
+             ],
+             [
+              -77.4758,
+              41.7496
+             ],
+             [
+              -77.4615,
+              41.7426
+             ],
+             [
+              -77.4273,
+              41.7467
+             ],
+             [
+              -77.3977,
+              41.7731
+             ],
+             [
+              -77.3521,
+              41.7697
+             ],
+             [
+              -77.3319,
+              41.792
+             ],
+             [
+              -77.3103,
+              41.7856
+             ],
+             [
+              -77.2993,
+              41.7493
+             ],
+             [
+              -77.2562,
+              41.743
+             ],
+             [
+              -77.1583,
+              41.785
+             ],
+             [
+              -77.1335,
+              41.7873
+             ],
+             [
+              -77.1105,
+              41.7988
+             ]
+            ],
+            "to": [
+             -77.0759,
+             41.8075
+            ],
+            "mode": "line",
+            "label": "US Route 6",
+            "color": "accent",
+            "seconds": 3.2
+           }
+          ],
+          "places": [
+           {
+            "name": "Warren",
+            "lon": -79.145,
+            "lat": 41.8439,
+            "kind": "city",
+            "label": "Warren"
+           },
+           {
+            "name": "Coudersport",
+            "lon": -78.0203,
+            "lat": 41.7745,
+            "kind": "pin",
+            "label": "Coudersport"
+           },
+           {
+            "name": "Wellsboro",
+            "lon": -77.3006,
+            "lat": 41.7487,
+            "kind": "pin",
+            "label": "Wellsboro"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The railroads had already given up. Back in 1882, the builders of a line into McKean County's coal, timber and oil had put up the Kinzua Viaduct, three hundred feet high, at the time the highest railroad bridge in the world. Freight stopped crossing it in 1959, and in July 2003 a tornado tore eleven of its towers off their bases and threw them into the valley, where they still lie. Today six of the old towers carry a walkway out over the valley, so visitors can stand above the wreck.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Photocopied 1982 from Erie Railway Company files. ORIGINAL KINZUA VIADUCT, BEFORE 1900 RECONSTRUCTION - Erie Railway, Bradford Division, Bridge 27.66, Spanning Kinzua Creek HAER PA,42-MOJEW.V,1-27.tif",
+       "from_map": [
+        -78.5878,
+        41.7576
+       ],
+       "year": 1882,
+       "on_screen_text": "The Kinzua Viaduct before 1900"
+      },
+      {
+       "type": "photo",
+       "at": "Freight stopped crossing it",
+       "photo": "File:Kinzuabridge1.jpg",
+       "now": {
+        "lon": -78.5878,
+        "lat": 41.7576,
+        "span": 0.06,
+        "at": "a tornado tore eleven",
+        "then": "BEFORE 2003",
+        "label": "KINZUA VIADUCT"
+       },
+       "on_screen_text": "The Kinzua Viaduct"
+      },
+      {
+       "type": "photo",
+       "at": "Today six of the",
+       "photo": "File:Glassed In End of Kinzua Bridge.jpg",
+       "on_screen_text": "The skywalk on the old towers"
+      }
+     ]
     },
     {
      "text": "In the north-western corner, the federal government did something else with the land. In 1960, the Army Corps of Engineers began a dam across the Allegheny River near Warren, to hold back the floods that kept reaching Pittsburgh downstream.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.5,
+           "lat": 41.134,
+           "span": 6.015
+          },
+          "places": [
+           {
+            "name": "Kinzua Dam",
+            "lon": -79.0042,
+            "lat": 41.839,
+            "kind": "pin",
+            "label": "Kinzua Dam"
+           },
+           {
+            "name": "Pittsburgh",
+            "lon": -79.9959,
+            "lat": 40.4406,
+            "kind": "city",
+            "label": "Pittsburgh"
+           },
+           {
+            "name": "Warren",
+            "lon": -79.145,
+            "lat": 41.8439,
+            "kind": "city",
+            "label": "Warren"
+           }
+          ]
+         },
+         {
+          "at": "to hold back the",
+          "routes": [
+           {
+            "from": [
+             -79.005,
+             41.8397
+            ],
+            "via": [
+             [
+              -79.0494,
+              41.8488
+             ],
+             [
+              -79.0669,
+              41.8448
+             ],
+             [
+              -79.0784,
+              41.8308
+             ],
+             [
+              -79.1154,
+              41.8237
+             ],
+             [
+              -79.1533,
+              41.8448
+             ],
+             [
+              -79.1612,
+              41.8406
+             ],
+             [
+              -79.1648,
+              41.8303
+             ],
+             [
+              -79.1798,
+              41.837
+             ],
+             [
+              -79.2102,
+              41.835
+             ],
+             [
+              -79.2316,
+              41.8446
+             ],
+             [
+              -79.2512,
+              41.8429
+             ],
+             [
+              -79.2751,
+              41.8192
+             ],
+             [
+              -79.2855,
+              41.7972
+             ],
+             [
+              -79.2856,
+              41.7791
+             ],
+             [
+              -79.295,
+              41.7569
+             ],
+             [
+              -79.3137,
+              41.748
+             ],
+             [
+              -79.3297,
+              41.7255
+             ],
+             [
+              -79.3486,
+              41.7126
+             ],
+             [
+              -79.3564,
+              41.6941
+             ],
+             [
+              -79.3703,
+              41.6845
+             ],
+             [
+              -79.3939,
+              41.6792
+             ],
+             [
+              -79.4145,
+              41.6806
+             ],
+             [
+              -79.4211,
+              41.6764
+             ],
+             [
+              -79.3996,
+              41.6229
+             ],
+             [
+              -79.4003,
+              41.6054
+             ],
+             [
+              -79.4111,
+              41.5902
+             ],
+             [
+              -79.4056,
+              41.5699
+             ],
+             [
+              -79.4383,
+              41.5454
+             ],
+             [
+              -79.4428,
+              41.5196
+             ],
+             [
+              -79.4595,
+              41.4996
+             ],
+             [
+              -79.4602,
+              41.4865
+             ],
+             [
+              -79.4676,
+              41.4779
+             ],
+             [
+              -79.4844,
+              41.469
+             ],
+             [
+              -79.5171,
+              41.4753
+             ],
+             [
+              -79.5567,
+              41.4679
+             ],
+             [
+              -79.5607,
+              41.4639
+             ],
+             [
+              -79.5602,
+              41.4527
+             ],
+             [
+              -79.5681,
+              41.4475
+             ],
+             [
+              -79.5804,
+              41.4519
+             ],
+             [
+              -79.5936,
+              41.4669
+             ],
+             [
+              -79.615,
+              41.4532
+             ],
+             [
+              -79.6464,
+              41.4668
+             ],
+             [
+              -79.6512,
+              41.4572
+             ],
+             [
+              -79.6386,
+              41.4469
+             ],
+             [
+              -79.6382,
+              41.4406
+             ],
+             [
+              -79.6702,
+              41.4284
+             ],
+             [
+              -79.6853,
+              41.4144
+             ],
+             [
+              -79.6936,
+              41.4151
+             ],
+             [
+              -79.6994,
+              41.4252
+             ],
+             [
+              -79.7103,
+              41.4308
+             ],
+             [
+              -79.7254,
+              41.4257
+             ],
+             [
+              -79.74,
+              41.4047
+             ],
+             [
+              -79.7777,
+              41.4152
+             ],
+             [
+              -79.8186,
+              41.3941
+             ],
+             [
+              -79.8175,
+              41.3767
+             ],
+             [
+              -79.7907,
+              41.3674
+             ],
+             [
+              -79.7891,
+              41.3498
+             ],
+             [
+              -79.7739,
+              41.3425
+             ],
+             [
+              -79.77,
+              41.3328
+             ],
+             [
+              -79.7845,
+              41.3255
+             ],
+             [
+              -79.8264,
+              41.3314
+             ],
+             [
+              -79.8535,
+              41.3179
+             ],
+             [
+              -79.8453,
+              41.3043
+             ],
+             [
+              -79.8543,
+              41.2908
+             ],
+             [
+              -79.8319,
+              41.2907
+             ],
+             [
+              -79.8254,
+              41.2867
+             ],
+             [
+              -79.8455,
+              41.2742
+             ],
+             [
+              -79.8453,
+              41.2678
+             ],
+             [
+              -79.8324,
+              41.2612
+             ],
+             [
+              -79.8171,
+              41.2763
+             ],
+             [
+              -79.7988,
+              41.2764
+             ],
+             [
+              -79.7968,
+              41.2529
+             ],
+             [
+              -79.7823,
+              41.24
+             ],
+             [
+              -79.7782,
+              41.2278
+             ],
+             [
+              -79.7537,
+              41.2304
+             ],
+             [
+              -79.7623,
+              41.2107
+             ],
+             [
+              -79.7583,
+              41.2065
+             ],
+             [
+              -79.7455,
+              41.2103
+             ],
+             [
+              -79.7443,
+              41.2232
+             ],
+             [
+              -79.7385,
+              41.2309
+             ],
+             [
+              -79.7268,
+              41.2308
+             ],
+             [
+              -79.7295,
+              41.2116
+             ],
+             [
+              -79.7117,
+              41.2017
+             ],
+             [
+              -79.7081,
+              41.195
+             ],
+             [
+              -79.7191,
+              41.1798
+             ],
+             [
+              -79.6921,
+              41.1725
+             ],
+             [
+              -79.6791,
+              41.1615
+             ],
+             [
+              -79.6856,
+              41.1457
+             ],
+             [
+              -79.6776,
+              41.1329
+             ],
+             [
+              -79.6783,
+              41.0937
+             ],
+             [
+              -79.675,
+              41.0852
+             ],
+             [
+              -79.6544,
+              41.0687
+             ],
+             [
+              -79.6658,
+              41.0564
+             ],
+             [
+              -79.6655,
+              41.0501
+             ],
+             [
+              -79.6236,
+              41.0353
+             ],
+             [
+              -79.5997,
+              41.037
+             ],
+             [
+              -79.6002,
+              41.0222
+             ],
+             [
+              -79.6083,
+              41.0082
+             ],
+             [
+              -79.5841,
+              41.0016
+             ],
+             [
+              -79.5756,
+              40.9851
+             ],
+             [
+              -79.5531,
+              40.9828
+             ],
+             [
+              -79.5467,
+              40.9734
+             ],
+             [
+              -79.5488,
+              40.9545
+             ],
+             [
+              -79.5437,
+              40.9428
+             ],
+             [
+              -79.4937,
+              40.9213
+             ],
+             [
+              -79.4868,
+              40.9249
+             ],
+             [
+              -79.4838,
+              40.9376
+             ],
+             [
+              -79.4719,
+              40.9393
+             ],
+             [
+              -79.4632,
+              40.932
+             ],
+             [
+              -79.4646,
+              40.9059
+             ],
+             [
+              -79.4856,
+              40.8906
+             ],
+             [
+              -79.4804,
+              40.8739
+             ],
+             [
+              -79.4844,
+              40.8633
+             ],
+             [
+              -79.5295,
+              40.8409
+             ],
+             [
+              -79.5305,
+              40.8228
+             ],
+             [
+              -79.5159,
+              40.8026
+             ],
+             [
+              -79.5345,
+              40.7728
+             ],
+             [
+              -79.5522,
+              40.7541
+             ],
+             [
+              -79.5875,
+              40.7452
+             ],
+             [
+              -79.586,
+              40.726
+             ],
+             [
+              -79.5791,
+              40.7163
+             ],
+             [
+              -79.5816,
+              40.7075
+             ],
+             [
+              -79.6297,
+              40.6915
+             ],
+             [
+              -79.6577,
+              40.6936
+             ],
+             [
+              -79.6746,
+              40.6737
+             ],
+             [
+              -79.6952,
+              40.6664
+             ],
+             [
+              -79.6888,
+              40.6478
+             ],
+             [
+              -79.6932,
+              40.636
+             ],
+             [
+              -79.7225,
+              40.6073
+             ],
+             [
+              -79.7579,
+              40.5964
+             ],
+             [
+              -79.7726,
+              40.5836
+             ],
+             [
+              -79.7744,
+              40.5694
+             ],
+             [
+              -79.7638,
+              40.5468
+             ],
+             [
+              -79.7686,
+              40.5389
+             ],
+             [
+              -79.7816,
+              40.5341
+             ],
+             [
+              -79.8181,
+              40.5369
+             ],
+             [
+              -79.8475,
+              40.5267
+             ],
+             [
+              -79.8498,
+              40.4965
+             ],
+             [
+              -79.858,
+              40.4877
+             ],
+             [
+              -79.8841,
+              40.4837
+             ],
+             [
+              -79.9314,
+              40.4921
+             ],
+             [
+              -79.9518,
+              40.4879
+             ],
+             [
+              -79.9931,
+              40.4502
+             ]
+            ],
+            "to": [
+             -80.0144,
+             40.443
+            ],
+            "mode": "line",
+            "label": "Allegheny River",
+            "color": "blue",
+            "seconds": 3.2
+           }
+          ],
+          "view": {
+           "lon": -79.5,
+           "lat": 41.134,
+           "span": 6.015
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The lake behind it would drown land that belonged to the Seneca Nation. That land had been promised to them in 1794, in the Treaty of Canandaigua, signed for the United States by George Washington. The Seneca fought the dam in court and lost.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Kinzua Dam water release 2013-09.jpg",
+       "on_screen_text": "Kinzua Dam, 2013"
+      },
+      {
+       "type": "photo",
+       "at": "That land had been",
+       "photo": "File:TreatyOfCanandaiguaCommemoration2023CouncilRockPlaque.jpg",
+       "on_screen_text": "A plaque for the Treaty of Canandaigua, 1794"
+      },
+      {
+       "type": "photo",
+       "at": "The Seneca fought the",
+       "photo": "File:USACE Kinzua Dam upriver.jpg",
+       "on_screen_text": "The Allegheny Reservoir above Kinzua Dam"
+      }
+     ]
     },
     {
      "text": "Their president wrote to President Kennedy, asking him to stop the work. In August 1961 Kennedy answered that the dam was needed for flood control and that construction would go on, and he offered help with moving the families.",
-     "shots": []
+     "shots": [
+      {
+       "type": "document",
+       "at": 0,
+       "document": {
+        "text": "construction would continue on the dam",
+        "highlight": "construction would continue",
+        "source": "President Kennedy to Basil Williams, President of the Seneca Nation, August 9, 1961 (American Presidency Project)"
+       }
+      }
+     ]
     },
     {
      "text": "In September of 1966, the water rose over more than ten thousand acres of Seneca land. About six hundred Seneca were moved to two new settlements in New York, and the Pennsylvania village of Corydon disappeared under the reservoir, along with several others.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.95,
+           "lat": 41.919,
+           "span": 0.706
+          },
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Kinzua Dam",
+            "lon": -79.0042,
+            "lat": 41.839,
+            "kind": "pin",
+            "label": "Kinzua Dam"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -78.95,
+           "lat": 41.95,
+           "span": 0.384
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       },
+       "year": 1966
+      },
+      {
+       "type": "photo",
+       "at": "About six hundred Seneca",
+       "photo": "File:Allegheny Reservoir Pennsylvania.jpg",
+       "on_screen_text": "The Allegheny Reservoir today"
+      }
+     ]
     },
     {
      "text": "Even the dead were moved. Up the river lay the Cornplanter Grant, land that Pennsylvania had given to the Seneca leader Cornplanter, and in 1866 the state raised a monument over his grave there. Before the water came, the Army Corps moved the monument, his remains and more than three hundred other graves to a cemetery on higher ground. In 1964 Johnny Cash recorded a song about the Seneca and their broken treaty. It is called As Long as the Grass Shall Grow.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Bass Otis, after F. Bartoli, Ki-On-Twog-Ky, or Cornplanter, 1837, NGA 160492.jpg",
+       "on_screen_text": "Cornplanter, Seneca leader (portrait after F. Bartoli, 1837)"
+      },
+      {
+       "type": "stat",
+       "at": "Before the water came",
+       "stat": {
+        "value": "357",
+        "label": "graves moved from the Cornplanter cemetery to higher ground",
+        "source": "Warren County cemetery records (PAGenWeb)"
+       }
+      }
+     ]
     },
     {
      "text": "Here is the valley on an old government map from before the dam, with its farms, its roads and its villages along the river. And here is the same place from space today, under the water.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.05,
+           "lat": 41.99,
+           "span": 0.22
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -79.05,
+           "lat": 41.99,
+           "span": 0.136
+          },
+          "date": "2025-06-01/2025-09-15"
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -79.05,
+           "lat": 41.99,
+           "span": 0.218
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
     },
     {
      "text": "Safety from floods for a big city downstream, or a promise kept to the people upstream: which should have come first?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Kinzua Dam, Warren County, Pennsylvania.jpg",
+       "on_screen_text": "Kinzua Dam, Warren County"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "The city's safety, or the promise?"
@@ -298,7 +4695,383 @@
     },
     {
      "text": "So the north was left with forest, a two-lane road and a reservoir. And when the jobs finally came back, they were not the kind that bring families.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.799,
+           "lat": 41.465,
+           "span": 6.116
+          },
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:anf.geojson@accent"
+          ],
+          "routes": [
+           {
+            "from": [
+             -79.1462,
+             41.8481
+            ],
+            "via": [
+             [
+              -79.171,
+              41.8387
+             ],
+             [
+              -79.1681,
+              41.8347
+             ],
+             [
+              -79.1449,
+              41.837
+             ],
+             [
+              -79.0953,
+              41.8098
+             ],
+             [
+              -79.0938,
+              41.8045
+             ],
+             [
+              -79.1033,
+              41.7948
+             ],
+             [
+              -79.1029,
+              41.7884
+             ],
+             [
+              -79.0857,
+              41.7727
+             ],
+             [
+              -79.0791,
+              41.7559
+             ],
+             [
+              -79.0649,
+              41.7443
+             ],
+             [
+              -79.0601,
+              41.7318
+             ],
+             [
+              -79.0356,
+              41.704
+             ],
+             [
+              -79.0002,
+              41.704
+             ],
+             [
+              -78.9753,
+              41.718
+             ],
+             [
+              -78.9653,
+              41.736
+             ],
+             [
+              -78.9566,
+              41.739
+             ],
+             [
+              -78.9405,
+              41.7259
+             ],
+             [
+              -78.9308,
+              41.7253
+             ],
+             [
+              -78.8723,
+              41.6927
+             ],
+             [
+              -78.849,
+              41.692
+             ],
+             [
+              -78.8145,
+              41.6713
+             ],
+             [
+              -78.8081,
+              41.6585
+             ],
+             [
+              -78.7762,
+              41.6656
+             ],
+             [
+              -78.7621,
+              41.6735
+             ],
+             [
+              -78.7491,
+              41.6682
+             ],
+             [
+              -78.7327,
+              41.672
+             ],
+             [
+              -78.716,
+              41.6974
+             ],
+             [
+              -78.6967,
+              41.7047
+             ],
+             [
+              -78.688,
+              41.718
+             ],
+             [
+              -78.6773,
+              41.7234
+             ],
+             [
+              -78.6261,
+              41.7248
+             ],
+             [
+              -78.615,
+              41.7227
+             ],
+             [
+              -78.592,
+              41.7053
+             ],
+             [
+              -78.5698,
+              41.7084
+             ],
+             [
+              -78.5419,
+              41.7297
+             ],
+             [
+              -78.5202,
+              41.7641
+             ],
+             [
+              -78.4958,
+              41.7844
+             ],
+             [
+              -78.4684,
+              41.7923
+             ],
+             [
+              -78.4516,
+              41.8095
+             ],
+             [
+              -78.4185,
+              41.8088
+             ],
+             [
+              -78.3827,
+              41.8249
+             ],
+             [
+              -78.3688,
+              41.8204
+             ],
+             [
+              -78.3371,
+              41.8283
+             ],
+             [
+              -78.309,
+              41.828
+             ],
+             [
+              -78.2983,
+              41.8188
+             ],
+             [
+              -78.2869,
+              41.8201
+             ],
+             [
+              -78.277,
+              41.8054
+             ],
+             [
+              -78.2389,
+              41.7901
+             ],
+             [
+              -78.2147,
+              41.7929
+             ],
+             [
+              -78.2012,
+              41.7869
+             ],
+             [
+              -78.1851,
+              41.7917
+             ],
+             [
+              -78.1339,
+              41.7772
+             ],
+             [
+              -78.1052,
+              41.7529
+             ],
+             [
+              -78.0813,
+              41.7419
+             ],
+             [
+              -78.0214,
+              41.7696
+             ],
+             [
+              -78.021,
+              41.7746
+             ],
+             [
+              -77.9887,
+              41.7749
+             ],
+             [
+              -77.9688,
+              41.7631
+             ],
+             [
+              -77.9317,
+              41.7531
+             ],
+             [
+              -77.8854,
+              41.7628
+             ],
+             [
+              -77.8578,
+              41.777
+             ],
+             [
+              -77.8396,
+              41.7736
+             ],
+             [
+              -77.776,
+              41.7897
+             ],
+             [
+              -77.7127,
+              41.7764
+             ],
+             [
+              -77.6923,
+              41.7669
+             ],
+             [
+              -77.6697,
+              41.7453
+             ],
+             [
+              -77.6461,
+              41.7354
+             ],
+             [
+              -77.5606,
+              41.7522
+             ],
+             [
+              -77.5379,
+              41.7474
+             ],
+             [
+              -77.5156,
+              41.7557
+             ],
+             [
+              -77.4758,
+              41.7496
+             ],
+             [
+              -77.4615,
+              41.7426
+             ],
+             [
+              -77.4273,
+              41.7467
+             ],
+             [
+              -77.3977,
+              41.7731
+             ],
+             [
+              -77.3521,
+              41.7697
+             ],
+             [
+              -77.3319,
+              41.792
+             ],
+             [
+              -77.3103,
+              41.7856
+             ],
+             [
+              -77.2993,
+              41.7493
+             ],
+             [
+              -77.2562,
+              41.743
+             ],
+             [
+              -77.1583,
+              41.785
+             ],
+             [
+              -77.1335,
+              41.7873
+             ],
+             [
+              -77.1105,
+              41.7988
+             ]
+            ],
+            "to": [
+             -77.0759,
+             41.8075
+            ],
+            "mode": "line",
+            "label": "US 6",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ],
+          "places": [
+           {
+            "name": "Kinzua Dam",
+            "lon": -79.0042,
+            "lat": 41.839,
+            "kind": "pin",
+            "label": "Kinzua Dam"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   },
@@ -308,39 +5081,365 @@
    "paragraphs": [
     {
      "text": "The first was prisons. In 2004, the state opened a large prison at Marienville, in Forest County, one of the emptiest counties in Pennsylvania. In the 2020 census, more than a third of the people counted in Forest County were inmates.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -79.239,
+           "lat": 41.474,
+           "span": 1.294
+          },
+          "highlight": [
+           "file:county_forest.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Marienville",
+            "lon": -79.124,
+            "lat": 41.4689,
+            "kind": "pin",
+            "label": "Marienville"
+           }
+          ]
+         },
+         {
+          "at": "In the 2020 census",
+          "callouts": [
+           {
+            "where": [
+             -79.2,
+             41.2
+            ],
+            "value": "38%",
+            "label": "OF THE PEOPLE COUNTED WERE INMATES",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -79.239,
+           "lat": 41.474,
+           "span": 1.294
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Take the inmates away, and Forest County has barely four thousand three hundred people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "4,320",
+        "label": "people in Forest County without the inmates, 2020",
+        "source": "Our calculation: US Census Bureau, 2020"
+       }
+      }
+     ]
     },
     {
      "text": "You can even see the prison in the census. Forest County had eleven thousand people in 1900, and by 2000 it was down to under five thousand. Then the prison opened, and at the next count the county seemed to grow by more than half, with almost all of the newcomers living behind the fence.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "People in Forest County",
+        "unit": "people",
+        "data": [
+         [
+          "1900",
+          11039
+         ],
+         [
+          "1920",
+          7477
+         ],
+         [
+          "1940",
+          5791
+         ],
+         [
+          "1960",
+          4485
+         ],
+         [
+          "1980",
+          5072
+         ],
+         [
+          "2000",
+          4946
+         ],
+         [
+          "2010",
+          7716
+         ],
+         [
+          "2020",
+          6973
+         ],
+         [
+          "2025",
+          6614
+         ]
+        ],
+        "source": "US Census Bureau",
+        "highlight": 6
+       }
+      }
+     ]
     },
     {
      "text": "The second was gas. Deep under these hills lies the Marcellus Shale, and around 2008 the drilling rigs arrived. We counted the state's own records: more than three thousand six hundred shale gas wells have been drilled in these twelve counties, most of them in Tioga and Lycoming.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -78.349,
+           "lat": 41.245,
+           "span": 6.569
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "We counted the state's",
+          "clear": true,
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:tioga_lycoming.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -78.15,
+             40.62
+            ],
+            "value": "3,643",
+            "label": "SHALE GAS WELLS DRILLED",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -78.349,
+           "lat": 41.245,
+           "span": 6.569
+          }
+         },
+         {
+          "at": "most of them in",
+          "clear": true,
+          "view": {
+           "lon": -77.039,
+           "lat": 41.529,
+           "span": 4.023
+          },
+          "highlight": [
+           "file:tioga_lycoming.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Williamsport",
+            "lon": -77.0011,
+            "lat": 41.2412,
+            "kind": "city",
+            "label": "Williamsport"
+           },
+           {
+            "name": "Wellsboro",
+            "lon": -77.3006,
+            "lat": 41.7487,
+            "kind": "pin",
+            "label": "Wellsboro"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "The busiest year was 2011, with seven hundred and fifty-seven new wells in a single year. And every well needed a crowd: a workforce study by Penn State and Penn College counted about four hundred people, in a hundred and fifty different jobs, to develop and drill just one.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "New shale gas wells in the twelve counties, 2008-2017",
+        "unit": "wells a year",
+        "data": [
+         [
+          "2008",
+          61
+         ],
+         [
+          "2009",
+          213
+         ],
+         [
+          "2010",
+          557
+         ],
+         [
+          "2011",
+          757
+         ],
+         [
+          "2012",
+          387
+         ],
+         [
+          "2013",
+          234
+         ],
+         [
+          "2014",
+          195
+         ],
+         [
+          "2015",
+          131
+         ],
+         [
+          "2016",
+          84
+         ],
+         [
+          "2017",
+          118
+         ]
+        ],
+        "source": "PA DEP SPUD data report; our count",
+        "highlight": 3
+       }
+      },
+      {
+       "type": "stat",
+       "at": "And every well needed",
+       "stat": {
+        "value": "~400",
+        "label": "people in 150 jobs to develop and drill one well",
+        "source": "Marcellus Shale Education & Training Center, 2011"
+       }
+      }
+     ]
     },
     {
      "text": "But almost all of those jobs, ninety-eight in every hundred by that same study, end when the well is finished, and the crews move on to the next field. Between 2010 and 2025, these twelve counties lost about thirty thousand people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "98%",
+        "label": "of those jobs end when the well is finished",
+        "source": "Marcellus Shale Education & Training Center, 2011"
+       }
+      },
+      {
+       "type": "chart",
+       "at": "Between 2010 and 2025",
+       "chart": {
+        "type": "line",
+        "title": "People in the twelve counties",
+        "unit": "people",
+        "data": [
+         [
+          "2010",
+          511629
+         ],
+         [
+          "2020",
+          492903
+         ],
+         [
+          "2025",
+          481664
+         ]
+        ],
+        "source": "US Census Bureau; our sum of the twelve counties",
+        "highlight": 2
+       }
+      }
+     ]
     },
     {
      "text": "Since 2012, the state has charged a fee on every shale well and sent a large share of it to the counties and towns where the drilling happens. Across Pennsylvania, that fee has paid out more than three billion dollars. So the money is real. It just does not stay in the form of people.",
-     "shots": []
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "$3 BILLION+",
+        "label": "paid out by the shale gas impact fee since 2012",
+        "source": "Pennsylvania Public Utility Commission, June 2026"
+       }
+      }
+     ]
     },
     {
      "text": "And the numbers that decide the future are even quieter. In every one of the twelve counties, more people have died than were born since 2020. In Cameron County, the smallest in Pennsylvania, almost three people have died for every baby born. The young families left a long time ago, and the people who stayed are growing old.",
-     "shots": []
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Births and deaths, 2020-2025",
+        "unit": "people",
+        "data": [
+         [
+          "Births",
+          23530
+         ],
+         [
+          "Deaths",
+          35265
+         ]
+        ],
+        "source": "US Census Bureau, Vintage 2025 estimates; our sum of the twelve counties",
+        "highlight": 1
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In Cameron County, the",
+       "stat": {
+        "value": "398 vs 145",
+        "label": "deaths vs births in Cameron County, 2020-2025",
+        "source": "US Census Bureau, Vintage 2025 estimates"
+       }
+      }
+     ]
     },
     {
      "text": "If your town had to pick one, which would you rather have as its biggest employer: a prison, or a gas field?",
-     "shots": [],
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:BeaverMeadowsAlleghenyForest.jpg",
+       "on_screen_text": "The Allegheny National Forest"
+      }
+     ],
      "ask": {
       "at": 0,
       "text": "A prison, or a gas field?"
@@ -354,19 +5453,293 @@
    "paragraphs": [
     {
      "text": "There is one thing the north has that the rest of the East has lost. On a hilltop in Potter County, at a park called Cherry Springs, the night is dark enough to show the Milky Way, the planets and faint things that most Americans never see. Astronomers come from around the world, and in 2008 it was named one of the first International Dark Sky Parks.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.03,
+           "lat": 41.148,
+           "span": 7.992
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         },
+         {
+          "at": "at a park called",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Cherry Springs",
+            "lon": -77.8236,
+            "lat": 41.6627,
+            "kind": "pin",
+            "label": "Cherry Springs"
+           }
+          ],
+          "view": {
+           "lon": -77.03,
+           "lat": 41.148,
+           "span": 7.992
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the night is dark",
+       "photo": "File:A night at Cherry Springs.jpg",
+       "from_map": [
+        -77.8236,
+        41.6627
+       ],
+       "on_screen_text": "The Milky Way over Cherry Springs State Park"
+      },
+      {
+       "type": "photo",
+       "at": "Astronomers come from around",
+       "photo": "File:CSSP Sky Rift.jpg",
+       "on_screen_text": "Cherry Springs State Park"
+      }
+     ]
     },
     {
      "text": "That darkness is the whole story in one picture. The oil boom that built a city, then sold it for less than five dollars. The forests that were cut to the ground. The dam that broke on a Saturday afternoon, the treaty land under the lake, the prison and the wells.",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          },
+          "highlight": [
+           "file:region12.geojson@neutral"
+          ]
+         },
+         {
+          "at": "The oil boom that",
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           }
+          ],
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          }
+         },
+         {
+          "at": "The forests that were",
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           }
+          ],
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          }
+         },
+         {
+          "at": "The dam that broke",
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           },
+           {
+            "name": "Austin",
+            "lon": -78.0894,
+            "lat": 41.6328,
+            "kind": "pin",
+            "label": "Austin"
+           }
+          ],
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          }
+         },
+         {
+          "at": "the treaty land under",
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           },
+           {
+            "name": "Austin",
+            "lon": -78.0894,
+            "lat": 41.6328,
+            "kind": "pin",
+            "label": "Austin"
+           },
+           {
+            "name": "Kinzua Dam",
+            "lon": -79.0042,
+            "lat": 41.839,
+            "kind": "pin",
+            "label": "Kinzua Dam"
+           }
+          ],
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          }
+         },
+         {
+          "at": "the prison and the",
+          "highlight": [
+           "file:region12.geojson@neutral",
+           "file:statefor.geojson@accent",
+           "file:county_forest.geojson@red",
+           "file:tioga_lycoming.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Pithole",
+            "lon": -79.5797,
+            "lat": 41.5228,
+            "kind": "pin",
+            "label": "Pithole"
+           },
+           {
+            "name": "Austin",
+            "lon": -78.0894,
+            "lat": 41.6328,
+            "kind": "pin",
+            "label": "Austin"
+           },
+           {
+            "name": "Kinzua Dam",
+            "lon": -79.0042,
+            "lat": 41.839,
+            "kind": "pin",
+            "label": "Kinzua Dam"
+           },
+           {
+            "name": "Marienville",
+            "lon": -79.124,
+            "lat": 41.4689,
+            "kind": "pin",
+            "label": "Marienville"
+           }
+          ],
+          "view": {
+           "lon": -77.909,
+           "lat": 41.135,
+           "span": 7.022
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "Every boom came for something the north had, and none of them came for the north itself. The forest grew back, the elk came back, and the stars are still there. The people never did.",
-     "shots": []
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pine Creek Gorge (6299442065).jpg",
+       "on_screen_text": "Pine Creek Gorge"
+      },
+      {
+       "type": "photo",
+       "at": "the elk came back",
+       "photo": "File:Benzetteelk.jpg",
+       "on_screen_text": "Elk at Benezette"
+      },
+      {
+       "type": "map",
+       "at": "The people never did",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.77,
+           "lat": 40.852,
+           "span": 8.584
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     },
     {
      "text": "So here is our question: what would it take to bring you to northern Pennsylvania, a good job, a real highway, or is the dark sky reason enough?",
-     "shots": []
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -77.798,
+           "lat": 41.214,
+           "span": 7.392
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region12.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
     }
    ]
   }

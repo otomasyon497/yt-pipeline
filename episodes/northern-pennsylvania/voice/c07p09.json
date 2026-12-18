@@ -1,0 +1,128 @@
+{
+ "text": "If your town had to pick one, which would you rather have as its biggest employer: a prison, or a gas field?",
+ "text_hash": "ca9ae54767eb4d70",
+ "words": [
+  [
+   "If",
+   0.0,
+   0.16
+  ],
+  [
+   "your",
+   0.24,
+   0.32
+  ],
+  [
+   "town",
+   0.4,
+   0.64
+  ],
+  [
+   "had",
+   0.72,
+   0.8
+  ],
+  [
+   "to",
+   0.84,
+   0.88
+  ],
+  [
+   "pick",
+   0.96,
+   1.12
+  ],
+  [
+   "one,",
+   1.28,
+   1.84
+  ],
+  [
+   "which",
+   1.92,
+   2.08
+  ],
+  [
+   "would",
+   2.16,
+   2.24
+  ],
+  [
+   "you",
+   2.32,
+   2.4
+  ],
+  [
+   "rather",
+   2.52,
+   2.64
+  ],
+  [
+   "have",
+   2.8,
+   2.96
+  ],
+  [
+   "as",
+   3.04,
+   3.12
+  ],
+  [
+   "its",
+   3.24,
+   3.36
+  ],
+  [
+   "biggest",
+   3.44,
+   3.68
+  ],
+  [
+   "employer:",
+   3.92,
+   4.56
+  ],
+  [
+   "a",
+   4.64,
+   4.72
+  ],
+  [
+   "prison,",
+   4.8,
+   5.493
+  ],
+  [
+   "or",
+   5.547,
+   5.6
+  ],
+  [
+   "a",
+   5.653,
+   5.707
+  ],
+  [
+   "gas",
+   5.76,
+   6.0
+  ],
+  [
+   "field?",
+   6.08,
+   6.56
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.56,
+ "request_id": "tWSPEyuprSNW2Wb8iUYc",
+ "made": 1797605717
+}

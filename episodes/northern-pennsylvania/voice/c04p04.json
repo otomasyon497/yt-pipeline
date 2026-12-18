@@ -1,0 +1,158 @@
+{
+ "text": "The money stayed there. Williamsport's lumbermen built a row of mansions on West Fourth Street, and the town claimed more millionaires per person than any city in America.",
+ "text_hash": "bd93e67f91453130",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "money",
+   0.24,
+   0.48
+  ],
+  [
+   "stayed",
+   0.64,
+   0.96
+  ],
+  [
+   "there.",
+   1.12,
+   1.52
+  ],
+  [
+   "Williamsport's",
+   1.76,
+   2.4
+  ],
+  [
+   "lumbermen",
+   2.48,
+   2.96
+  ],
+  [
+   "built",
+   3.04,
+   3.2
+  ],
+  [
+   "a",
+   3.24,
+   3.28
+  ],
+  [
+   "row",
+   3.44,
+   3.6
+  ],
+  [
+   "of",
+   3.64,
+   3.68
+  ],
+  [
+   "mansions",
+   3.84,
+   4.24
+  ],
+  [
+   "on",
+   4.32,
+   4.4
+  ],
+  [
+   "West",
+   4.48,
+   4.72
+  ],
+  [
+   "Fourth",
+   4.8,
+   4.96
+  ],
+  [
+   "Street,",
+   5.04,
+   5.52
+  ],
+  [
+   "and",
+   5.56,
+   5.6
+  ],
+  [
+   "the",
+   5.68,
+   5.76
+  ],
+  [
+   "town",
+   5.84,
+   6.08
+  ],
+  [
+   "claimed",
+   6.16,
+   6.48
+  ],
+  [
+   "more",
+   6.56,
+   6.8
+  ],
+  [
+   "millionaires",
+   6.88,
+   7.36
+  ],
+  [
+   "per",
+   7.44,
+   7.6
+  ],
+  [
+   "person",
+   7.68,
+   8.08
+  ],
+  [
+   "than",
+   8.16,
+   8.4
+  ],
+  [
+   "any",
+   8.52,
+   8.64
+  ],
+  [
+   "city",
+   8.8,
+   9.04
+  ],
+  [
+   "in",
+   9.08,
+   9.12
+  ],
+  [
+   "America.",
+   9.2,
+   9.92
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.92,
+ "request_id": "PeVw1qqUz3LxqqNlzJSM",
+ "made": 1797605515
+}

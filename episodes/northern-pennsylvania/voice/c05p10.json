@@ -1,0 +1,138 @@
+{
+ "text": "So what do you think: is a forest that belongs to everyone a good neighbor for a small town, or a wall around it?",
+ "text_hash": "abd1b5b6f298abe5",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "what",
+   0.48,
+   0.56
+  ],
+  [
+   "do",
+   0.6,
+   0.64
+  ],
+  [
+   "you",
+   0.72,
+   0.8
+  ],
+  [
+   "think:",
+   0.88,
+   1.52
+  ],
+  [
+   "is",
+   1.6,
+   1.68
+  ],
+  [
+   "a",
+   1.76,
+   1.84
+  ],
+  [
+   "forest",
+   2.0,
+   2.16
+  ],
+  [
+   "that",
+   2.24,
+   2.32
+  ],
+  [
+   "belongs",
+   2.52,
+   2.72
+  ],
+  [
+   "to",
+   2.84,
+   2.96
+  ],
+  [
+   "everyone",
+   3.04,
+   3.52
+  ],
+  [
+   "a",
+   3.6,
+   3.72
+  ],
+  [
+   "good",
+   3.84,
+   4.0
+  ],
+  [
+   "neighbor",
+   4.08,
+   4.4
+  ],
+  [
+   "for",
+   4.44,
+   4.48
+  ],
+  [
+   "a",
+   4.56,
+   4.6
+  ],
+  [
+   "small",
+   4.64,
+   4.88
+  ],
+  [
+   "town,",
+   4.96,
+   5.52
+  ],
+  [
+   "or",
+   5.6,
+   5.84
+  ],
+  [
+   "a",
+   5.92,
+   6.0
+  ],
+  [
+   "wall",
+   6.08,
+   6.32
+  ],
+  [
+   "around",
+   6.48,
+   6.64
+  ],
+  [
+   "it?",
+   6.72,
+   7.04
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.04,
+ "request_id": "BMlhnXv3Vo8OHY192bRt",
+ "made": 1797605610
+}

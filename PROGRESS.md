@@ -1631,3 +1631,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   (last logs 1925 / 1930), Susquehanna Boom detail, Sawdust War 1872, Pepper Hill fire 1938 (CCC, 8 dead), Kennedy's 1961 reply
   to the Seneca, Cornplanter's grave moved, Johnny Cash 1964 song, Drake 1859, Pithole pipeline 1865; then close every [CHECK],
   fact-check (claim_log), Turkish chapter summary to the user for the TEXT OK. California render 50302677552 running.
+- 2026-12-18 ~17:40 TR: Pennsylvania narration draft 1 now 62 paragraphs, 2,677 words (needs ~280-300 more sourced words to pass
+  2,950), five ASK cards (P11, P21, P30, P37, P44) + pinned P48. Added: Drake 1859, Pithole teamsters/pipeline, Bradford refinery,
+  the boom (352 cribs), Laquin, Mira Lloyd Dock, Pepper Hill fire 1938, Kinzua Viaduct 1882/2003, Kennedy's 1961 letter,
+  Cornplanter's reburial + Johnny Cash song, Forest County without inmates, Act 13 fee. Many [CHECK] marks to close before the
+  user's text OK. California render 50302677552 watched by a background loop; when done: fetch_episode.ps1 -Delete, delete artifacts.

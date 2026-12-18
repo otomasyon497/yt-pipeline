@@ -1,18 +1,23 @@
-# Northern California, 2026-12-18: seven photos refused as soft on the storyboard run
-r:Dedication of Lady Bird Johnson Grove in Redwood National Park, California - NARA - 194298.tif
-r:INVENTORY OF REDWOOD ARRIVING FROM THE LATEST CUT. MEN MEASURE LOGS WITH TAPE. WOODBURNER IN - NARA - 542857.jpg
-c:Lady Bird Johnson Grove
-c:Lyndon B. Johnson and Richard Nixon
-c:Wood chips burners
-s:wigwam burner
-s:teepee burner sawmill
-c:NARA images of Del Norte County, California
-c:NARA images of Humboldt County, California
-c:Transport of timber in California
-c:Pacific Lumber Company
-c:Scotia, California
-s:abandoned sawmill California
-s:Samoa pulp mill
-c:California Aqueduct
-c:Susanville, California
-s:Crescent City harbor
+# Northern Pennsylvania, 2026-12-18: first photo search (one picture per thing the narration names)
+s:Austin Pennsylvania dam 1911
+s:Austin dam ruins Freeman Run
+s:Pithole City Pennsylvania
+s:Drake Well Titusville
+s:Bradford Pennsylvania oil derricks
+s:Susquehanna Boom Williamsport logs
+s:Millionaires Row Williamsport
+s:Pennsylvania logging 1890s hemlock
+c:Kinzua Bridge State Park
+s:Kinzua viaduct
+c:Kinzua Dam
+s:Allegheny Reservoir
+s:Cornplanter Seneca
+c:Allegheny National Forest
+s:Pine Creek Gorge
+c:Cherry Springs State Park
+s:Benezette elk
+s:Civilian Conservation Corps Pennsylvania camp
+s:Marcellus shale well pad Pennsylvania
+s:US Route 6 Pennsylvania Potter County
+s:Emporium Pennsylvania
+s:Laquin Pennsylvania

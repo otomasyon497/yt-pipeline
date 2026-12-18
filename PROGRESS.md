@@ -1679,3 +1679,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   ANSWER COMMENTS DUE: 24 Dec (B Michigan) and 7 Jan (B California). All 13 scheduled posts checked in Planlananlar.
   NEXT: NC Studio (A/B covers A/B/C, end screen import WV iwClMflNnOw + box 1 SLezbWJOSdw); NM public 21 Dec 02:00 TR ->
   pinned comment + A/B check; user to watch PA (17:47).
+- 2026-12-19 ~01:20 TR: NC STUDIO DONE (Chrome): A/B test thumbnail-only A 'ONLY 1% LIVE HERE' / B 'THE TOWN IS GONE' /
+  C 'BIGGER THAN WEST VIRGINIA', report says 'Test henüz başlamadı' (starts when public). End screen: imported from WV,
+  box 1 = Eastern Oregon SLezbWJOSdw ('Why 13 Counties Want to Leave Oregon'), box 2 İzleyici için en iyisi, Abone ol,
+  all 16:11:20-16:20:14; saved. NC is COMPLETE until publish (11 Jan 02:00 TR): then pinned comment
+  (`yt_upload.py comment --video MJtPXWn3bDU --slug-of northern-california`, system python) + A/B check.
+  OPEN: user watches PA (17:47); 21 Dec NM pinned comment + A/B check; 24 Dec + 7 Jan map-quiz answer comments.

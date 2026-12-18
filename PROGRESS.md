@@ -1704,3 +1704,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   helpers.py/shots.py/build_script.py copied from northern-pennsylvania and rewritten, find_media per chapter,
   claim_log fact-check, episode_check, cover_photo.json, then ElevenLabs full read (credits check) + storyboard/full render.
   PA 4K: frame_audit approved; upscale running (bp50zqhd3); then upload publishAt 2027-01-17T23:00Z + Studio steps.
+- 2026-12-19 ~03:40 TR: PENNSYLVANIA UPLOADED: MIuwAvRDUgc, private, publishAt 2027-01-17T23:00Z (18 Jan 02:00 TR), 4K,
+  captions en, cover A set, both "Why Almost Nobody Lives Here" playlists. NEXT: Studio A/B (cover_A/B/C) + end screen
+  (import WV iwClMflNnOw; box 1 = iwClMflNnOw specific); PA quiz 17 Jan 20:00 TR + card 18 Jan 02:30 TR = drafts for the user.

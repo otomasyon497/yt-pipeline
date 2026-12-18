@@ -17,7 +17,8 @@
         "new-mexico-empty",
         "upper-peninsula",
         "west-virginia-coal",
-        "northern-california"
+        "northern-california",
+        "northern-pennsylvania"
       ]
     },
     {
@@ -64,7 +65,8 @@
         "new-mexico-empty",
         "upper-peninsula",
         "west-virginia-coal",
-        "northern-california"
+        "northern-california",
+        "northern-pennsylvania"
       ]
     },
     {
@@ -149,6 +151,7 @@
     "texas-panhandle": "NRngddoDztk",
     "upper-peninsula": "fHSIFTVqUKg",
     "west-virginia-coal": "iwClMflNnOw",
-    "northern-california": "MJtPXWn3bDU"
+    "northern-california": "MJtPXWn3bDU",
+    "northern-pennsylvania": "MIuwAvRDUgc"
   }
 }

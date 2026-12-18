@@ -25,9 +25,9 @@ CCV = near(-124.197, 41.7545, 0.072)  # Crescent City (kept inland: aerial photo
 NORTHEND = near(-123.78, 39.79, 0.5)  # Rockport to Leggett
 EELV = near(-123.9, 40.15, 3.2)      # the Eel River, Willits to Eureka
 LCGV = near(-124.13, 41.645, 0.26)   # Last Chance Grade
-IGV = near(-122.40, 41.955, 0.14)    # the reservoir behind Iron Gate Dam
+IGV = near(-122.42, 41.95, 0.22)    # the reservoir behind Iron Gate Dam (0.22: Sentinel-2 at its own 10 m, sharp)
 RIVERS = near(-123.3, 40.75, 5.8)    # the Klamath, the Trinity and the Eel
-COPV = near(-122.305, 41.978, 0.11)  # Copco Lake
+COPV = near(-122.335, 41.972, 0.22)  # Copco Lake (0.22 as above)
 
 REG = "file:region7.geojson@red"
 REGN = "file:region7.geojson@neutral"

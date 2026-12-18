@@ -44,3 +44,23 @@ Said once in the video: "the eight counties between the Pecos River and El Paso"
   (PEP v2025, our table). RRC Sept 2025 preliminary: 8,257,007 barrels of crude in the month, 3rd in Texas (~275,000 bbl/day).
 - Pecos / Reeves oil boom: man camps and RV parks; transient workers not counted; housing strain (Bloomberg 2018; Marketplace 2018;
   Texas Tribune "Shale Life"). Our table: Reeves 14,748 (2020) -> 12,138 (2025), domestic migration -3,245.
+- Water export: El Paso Water bought >70,000 acres of land + water rights around Dell City (Hudspeth) 2016-2021 for $222.38 million;
+  pipeline ~$600 million; imports not before ~2050; leases ~50,000 acres back to farmers (epwater.org importation page; Yahoo/El Paso
+  Times "We're still here"). Bone Spring-Victorio Peak aquifer (TWDB).
+- Big Bend NP: established 12 Jun 1944 (FDR), 801,163 acres (1,252 sq mi); 561,459 visitors in 2024 (NPS fact sheet) = about 59
+  visitors a year for every person living in Brewster County (9,458).
+- Fort Davis: founded 23 Oct 1854 to guard the San Antonio-El Paso Road; Comanche and Kiowa raiders crossed it toward Mexico (the Great
+  Comanche War Trail, Comanche Springs); Buffalo Soldiers (9th Cavalry) from 1867; abandoned 1891 (NPS FODA pages).
+- Drought of record 1950-1957 (Texas Monthly; NPR 2012): ranchers sold herds, "drove us to town"; Texas farms+ranches 345,000 -> 247,000.
+  Trans-Pecos sheep/goats peaked in the 1940s (TPWD); 1890s Downie Ranch stocking ~4.1 acres per animal unit, rangeland degraded
+  over the next decades (TPWD Trans-Pecos history).
+- Demand: topic_radar 2026-12-14 PASS (Coordinate X Big Bend 56,756 in 11 days = 45x; now 67,338); re-check 2026-12-19 failed with
+  HTTP 429 (search quota). yt-dlp search 2026-12-19: Versed 194,942; Geography Explored 155,502; Coordinate X 67,338; Explains-it 14,982.
+- Comanche Springs, Fort Stockton (Pecos County): irrigation wells from ~1951 (Clayton Williams Sr. and neighbours) lowered the
+  aquifer; downstream farmers sued Williams and 25 neighbours; lost in 1954 (Pecos County WCID No. 1 v. Williams, 271 S.W.2d 503,
+  affirmed: groundwater belongs to the landowner = Texas "rule of capture"). Springs dry since 1961 (USGS WRI 92-4190), flowed again
+  briefly from Oct 1986 and in some winters (TPR/Marfa Public Radio 2017; Texas Observer).
+- Big Bend Ranch State Park: bought 1988 (~212,000-280,000 acres, sources differ), now ~311,000 acres, Texas's largest state park
+  (TPWD). With Big Bend NP (801,163 acres): 1.1 million acres of parkland = ~1,740 sq mi.
+- Rain, NOAA 1991-2020 annual normals (NCEI normals-annualseasonal): Presidio USC00417262 8.92 in; Alvin (south of Houston)
+  USC00410204 55.07 in; Floydada (Panhandle) 20.19 in.

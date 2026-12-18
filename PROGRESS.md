@@ -1639,3 +1639,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 evening TR: northern-pennsylvania narration draft 2 (2,953 words, hook 10/10, all checks closed) TEXT OK by the user.
   NEXT: shots.py + build_script.py (copy the NC helpers incl. the in-frame line() rule), photo picks from photo_probe run
   50316940420, episode_check, then ElevenLabs credits check and the full read. California render 50302677552 still running.
+- 2026-12-18 ~19:00 TR: PA stage 1 done: script.json (2,982 words, 65 paragraphs, 6 question cards; P5b ASK added after the
+  text OK, no fact), factcheck.md filled (71 verified, 15 own, 4 attributed, 0 FIX), pronunciations.json. FULL ElevenLabs read
+  running locally (task bz3p333n7, pace 3.0 w/s at speed 1.08, ~7,250 credits; 90,018 before). geo/make_regions.py + lines.json
+  built (flat threshold 0.36 so drawn ~ measured). visuals.md = picture plan per paragraph. photo_probe round 1 report in
+  scratchpad probe_pa (Austin 1911 LOC, Kinzua viaduct before/after, Cherry Springs, elk, CCC, ANF FS photos, Pithole HABS);
+  round 2 run 50320041618 (gaps: Bradford, wells, Rothrock, Dock, SCI Forest, lumber). NEXT: shots.py (stage 2), build_script
+  stage 2 from NC. California render 50302677552 still running (watcher bjelofr99).

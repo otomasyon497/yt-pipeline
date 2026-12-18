@@ -32,6 +32,19 @@ on the map but keep the numbers to the 12, said once in the video. Deep core for
   populous counties in Pennsylvania are all here.
 - AUSTIN (Potter): 482 people in 2020 (Census PL); "approximately 2,500" when the dam broke (ASDSO). Emporium (Cameron's seat) 1,923.
 
+- GAS WELLS (OUR COUNT, data/count_wells.py on PA DEP's SPUD Data Report 2000-01-01..2026-12-17, unconventional, drilled): whole
+  state 15,424; **Wilds 12: 3,643** (Tioga 1,313, Lycoming 1,268, Elk 251, Clearfield 153, McKean 150, Potter 138, Cameron 125,
+  Clinton 120); next door Susquehanna 2,230, Bradford 2,035. Wilds by year: 61 (2008) -> 557 (2010) -> **757 (2011, peak)** -> 387
+  (2012) -> 55-145 a year since 2016. Meanwhile the 12 went 511,629 (2010) -> 481,664 (2025) = -29,965; Tioga 41,981 -> 40,502,
+  Lycoming 116,111 -> 112,587, Bradford 62,622 -> 59,600.
+- Forest share of Pennsylvania: 57 % (16.6 M acres, USFS FIA resource update, 2020 data; 58 % of land without water) -> use
+  "almost three fifths" or "57 percent". The c. 1907 low (32 %) still needs a primary (DCNR / Forest Service history).
+- Cherry Springs: DCNR history page says Gold Level International Dark Sky Park in June 2008, "the second in the world"; Wikipedia says
+  11 Jun 2007. Use "one of the first International Dark Sky Parks" unless DarkSky's own page settles it (its listing shows 2008).
+- Kinzua people moved: ~600 Seneca (Wikipedia), "150 families" (WNY PBS), "more than 600 families" (Ohi:yo' project) = conflict.
+  Script: "hundreds of Seneca families" unless a Corps / Seneca primary gives a number. Two resettlement sites: Jimersontown and
+  Steamburg (New York). Construction from Oct 1960; dam done 1965; reservoir filled 1966-67; court allowed the taking 14 Apr 1958.
+
 ## Primary pages read 2026-12-18
 - AUSTIN DAM (ASDSO "Dam Failures and Lessons Learned", damfailures.org, read): concrete gravity dam, 50 ft high, 544 ft long, built
   May-Nov 1909 on Freeman's Run for the Bayless Paper Mill, "the primary employer"; budget $85,000, owner pressed the engineer to cut

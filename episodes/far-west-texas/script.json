@@ -1,0 +1,5998 @@
+{
+ "title": "Why Almost Nobody Lives in Far West Texas",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "file:region8.geojson@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "NRngddoDztk",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/far-west-texas/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "Counties: US Census Bureau; rivers: USGS National Hydrography Dataset; roads: US Census Bureau; heights: USGS 3DEP; parks: National Park Service; city lights: NASA VIIRS"
+ ],
+ "thumbnail": {
+  "text": "BIGGER THAN SOUTH CAROLINA"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Texas has almost thirty-two million people, and it adds more every year. But look at this red block at its western tip. It is bigger than South Carolina, yet only about fifty thousand people live in all of it. So why does almost nobody live in Far West Texas?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.088,
+           "lat": 31.233,
+           "span": 40.302
+          },
+          "highlight": [
+           "Texas@neutral"
+          ],
+          "places": [
+           {
+            "name": "Dallas",
+            "lon": -96.797,
+            "lat": 32.7767,
+            "kind": "city",
+            "label": "Dallas"
+           },
+           {
+            "name": "Houston",
+            "lon": -95.3698,
+            "lat": 29.7604,
+            "kind": "city",
+            "label": "Houston"
+           },
+           {
+            "name": "San Antonio",
+            "lon": -98.4936,
+            "lat": 29.4241,
+            "kind": "city",
+            "label": "San Antonio"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -97.2,
+             27.2
+            ],
+            "value": "31.7 M",
+            "label": "TEXANS, 2025"
+           }
+          ]
+         },
+         {
+          "at": "But look at this",
+          "clear": true,
+          "view": {
+           "lon": -98.073,
+           "lat": 32.039,
+           "span": 43.526
+          },
+          "highlight": [
+           "Texas@neutral",
+           "file:region8.geojson@red"
+          ]
+         },
+         {
+          "at": "It is bigger than",
+          "view": {
+           "lon": -103.936,
+           "lat": 30.408,
+           "span": 11.838
+          },
+          "highlight": [
+           "file:region8.geojson@red",
+           "file:sc_over.geojson@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -103.75,
+             28.95
+            ],
+            "value": "SOUTH CAROLINA",
+            "label": "AT THE SAME SCALE",
+            "color": "blue"
+           }
+          ]
+         },
+         {
+          "at": "yet only about fifty",
+          "clear": true,
+          "view": {
+           "lon": -103.822,
+           "lat": 30.474,
+           "span": 11.352
+          },
+          "highlight": [
+           "file:region8.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -103.75,
+             28.95
+            ],
+            "value": "49,702",
+            "label": "PEOPLE, 2025",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "So why does almost",
+          "view": {
+           "lon": -103.254,
+           "lat": 30.701,
+           "span": 12.26
+          },
+          "highlight": [
+           "file:region8.geojson@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "Look at it at night from space. The east of the state is a sheet of light, from Dallas down to Houston and San Antonio. But out here, most of the land is dark, with only a few small dots where the towns are.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -100.875,
+           "lat": 30.73,
+           "span": 15.66
+          },
+          "layer": "night",
+          "highlight": []
+         },
+         {
+          "at": "from Dallas down to",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Dallas",
+            "lon": -96.797,
+            "lat": 32.7767,
+            "kind": "city",
+            "label": "Dallas"
+           },
+           {
+            "name": "Houston",
+            "lon": -95.3698,
+            "lat": 29.7604,
+            "kind": "city",
+            "label": "Houston"
+           },
+           {
+            "name": "San Antonio",
+            "lon": -98.4936,
+            "lat": 29.4241,
+            "kind": "city",
+            "label": "San Antonio"
+           }
+          ],
+          "view": {
+           "lon": -100.875,
+           "lat": 30.73,
+           "span": 15.66
+          }
+         },
+         {
+          "at": "But out here, most",
+          "layer": "night",
+          "highlight": [
+           "file:region8.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           }
+          ],
+          "view": {
+           "lon": -101.993,
+           "lat": 30.619,
+           "span": 12.46
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Right next door, El Paso County is only a thirtieth of that size. Yet almost nine hundred thousand people live there. And just across the river to the east lies a county where the last census found only sixty-four people, sitting on one of the busiest oil fields in America.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.146,
+           "lat": 30.474,
+           "span": 11.352
+          },
+          "highlight": [
+           "file:region8.geojson@red",
+           "file:county_el_paso.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             30.35
+            ],
+            "value": "1/30",
+            "label": "OF THE LAND",
+            "color": "blue"
+           }
+          ]
+         },
+         {
+          "at": "Yet almost nine hundred",
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             30.35
+            ],
+            "value": "877,858",
+            "label": "PEOPLE IN EL PASO COUNTY",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -104.146,
+           "lat": 30.474,
+           "span": 11.352
+          }
+         },
+         {
+          "at": "And just across the",
+          "clear": true,
+          "view": {
+           "lon": -104.39,
+           "lat": 30.247,
+           "span": 13.168
+          },
+          "highlight": [
+           "file:region8.geojson@neutral",
+           "file:county_loving.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mentone",
+            "lon": -103.5988,
+            "lat": 31.7057,
+            "kind": "pin",
+            "label": "Mentone"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.9027,
+             31.8972
+            ],
+            "via": [
+             [
+              -103.8815,
+              31.8911
+             ],
+             [
+              -103.8856,
+              31.8704
+             ],
+             [
+              -103.8793,
+              31.8645
+             ],
+             [
+              -103.8578,
+              31.8822
+             ],
+             [
+              -103.8297,
+              31.8884
+             ],
+             [
+              -103.8287,
+              31.8625
+             ],
+             [
+              -103.8127,
+              31.8541
+             ],
+             [
+              -103.8213,
+              31.8373
+             ],
+             [
+              -103.8084,
+              31.8268
+             ],
+             [
+              -103.8095,
+              31.7943
+             ],
+             [
+              -103.7971,
+              31.7701
+             ],
+             [
+              -103.783,
+              31.7746
+             ],
+             [
+              -103.778,
+              31.7689
+             ],
+             [
+              -103.7815,
+              31.7641
+             ],
+             [
+              -103.7708,
+              31.7627
+             ],
+             [
+              -103.7709,
+              31.7576
+             ],
+             [
+              -103.7662,
+              31.7608
+             ],
+             [
+              -103.7631,
+              31.7491
+             ],
+             [
+              -103.757,
+              31.7514
+             ],
+             [
+              -103.7583,
+              31.7448
+             ],
+             [
+              -103.7456,
+              31.7438
+             ],
+             [
+              -103.7463,
+              31.7389
+             ],
+             [
+              -103.6912,
+              31.7476
+             ],
+             [
+              -103.6693,
+              31.7154
+             ],
+             [
+              -103.6257,
+              31.705
+             ],
+             [
+              -103.6208,
+              31.6891
+             ],
+             [
+              -103.6356,
+              31.6903
+             ],
+             [
+              -103.6354,
+              31.6841
+             ],
+             [
+              -103.6323,
+              31.6733
+             ],
+             [
+              -103.6192,
+              31.6644
+             ],
+             [
+              -103.6162,
+              31.6508
+             ],
+             [
+              -103.6008,
+              31.6499
+             ],
+             [
+              -103.573,
+              31.6323
+             ],
+             [
+              -103.5622,
+              31.6329
+             ],
+             [
+              -103.5516,
+              31.6448
+             ],
+             [
+              -103.5318,
+              31.6426
+             ],
+             [
+              -103.5262,
+              31.6344
+             ],
+             [
+              -103.5302,
+              31.6325
+             ],
+             [
+              -103.5094,
+              31.6259
+             ],
+             [
+              -103.5143,
+              31.6132
+             ],
+             [
+              -103.5042,
+              31.5967
+             ],
+             [
+              -103.5148,
+              31.5769
+             ],
+             [
+              -103.4953,
+              31.5495
+             ],
+             [
+              -103.5028,
+              31.5283
+             ],
+             [
+              -103.4957,
+              31.5217
+             ],
+             [
+              -103.504,
+              31.5151
+             ],
+             [
+              -103.5038,
+              31.5063
+             ],
+             [
+              -103.4809,
+              31.4752
+             ],
+             [
+              -103.489,
+              31.4688
+             ],
+             [
+              -103.4891,
+              31.456
+             ],
+             [
+              -103.4542,
+              31.4257
+             ],
+             [
+              -103.4432,
+              31.4259
+             ],
+             [
+              -103.4424,
+              31.4338
+             ],
+             [
+              -103.4177,
+              31.4261
+             ],
+             [
+              -103.3989,
+              31.4339
+             ],
+             [
+              -103.3826,
+              31.4174
+             ],
+             [
+              -103.3581,
+              31.4151
+             ],
+             [
+              -103.3489,
+              31.4235
+             ],
+             [
+              -103.33,
+              31.4119
+             ],
+             [
+              -103.2933,
+              31.4217
+             ],
+             [
+              -103.2784,
+              31.4144
+             ],
+             [
+              -103.2747,
+              31.4237
+             ],
+             [
+              -103.2625,
+              31.4276
+             ],
+             [
+              -103.2552,
+              31.4204
+             ],
+             [
+              -103.2578,
+              31.4071
+             ],
+             [
+              -103.2451,
+              31.3891
+             ],
+             [
+              -103.1946,
+              31.372
+             ],
+             [
+              -103.16,
+              31.3726
+             ],
+             [
+              -103.107,
+              31.361
+             ],
+             [
+              -103.0661,
+              31.3657
+             ],
+             [
+              -103.0665,
+              31.3775
+             ],
+             [
+              -103.0578,
+              31.3853
+             ],
+             [
+              -103.011,
+              31.3776
+             ],
+             [
+              -102.996,
+              31.3569
+             ],
+             [
+              -102.9787,
+              31.353
+             ],
+             [
+              -102.9726,
+              31.3591
+             ],
+             [
+              -102.966,
+              31.3513
+             ],
+             [
+              -102.9336,
+              31.3501
+             ],
+             [
+              -102.9277,
+              31.3379
+             ],
+             [
+              -102.9137,
+              31.339
+             ],
+             [
+              -102.8999,
+              31.3243
+             ],
+             [
+              -102.8756,
+              31.3166
+             ],
+             [
+              -102.8773,
+              31.3052
+             ],
+             [
+              -102.8374,
+              31.285
+             ],
+             [
+              -102.8269,
+              31.2669
+             ],
+             [
+              -102.7744,
+              31.2953
+             ],
+             [
+              -102.7556,
+              31.2914
+             ],
+             [
+              -102.7538,
+              31.2791
+             ]
+            ],
+            "to": [
+             -102.752,
+             31.2795
+            ],
+            "mode": "line",
+            "label": "Pecos River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         },
+         {
+          "at": "sitting on one of",
+          "callouts": [
+           {
+            "where": [
+             -103.55,
+             31.0
+            ],
+            "value": "64",
+            "label": "PEOPLE, 2020 CENSUS",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -104.39,
+           "lat": 30.247,
+           "span": 13.168
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Today on Ink & Orbit we follow a railroad that built towns just to water its engines, a spring that a court let run dry, a silver mine that shut in the middle of a war, and a border crossing that closed for eleven years. The first reason is the one everybody guesses, and it is only half right.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:A grain elevator in Marfa, a surprising city in Presidio County, Texas LCCN2014630341.tif",
+       "on_screen_text": "Marfa, a railroad water stop of the 1880s"
+      },
+      {
+       "type": "photo",
+       "at": "a spring that a",
+       "photo": "File:Landscape Fort Stockton Texas 2023.jpg",
+       "on_screen_text": "Fort Stockton, Pecos County"
+      },
+      {
+       "type": "photo",
+       "at": "a silver mine that",
+       "photo": "File:A portion of tiny Shafter, an unincorporated community in Presidio County, Texas, near the Rio Grande River LCCN2014630298.tif",
+       "on_screen_text": "Shafter, Presidio County"
+      },
+      {
+       "type": "photo",
+       "at": "and a border crossing",
+       "photo": "File:Gfp-mexico-boquillas-del-carmen-crossing-the-rio-grande.jpg",
+       "on_screen_text": "Crossing the Rio Grande at Boquillas"
+      },
+      {
+       "type": "map",
+       "at": "The first reason is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.481,
+           "lat": 30.02,
+           "span": 14.076
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "West of the Pecos",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "This is the region we're talking about: the eight counties between the Pecos River and El Paso. Brewster County alone is bigger than Connecticut, and it is the largest county in Texas. It has three and a half times the land of Harris County, home to Houston. Harris has more than five million people. Brewster has about nine and a half thousand. Out here, the Rio Grande bends south around the mountains, and that bend gave the most famous corner of the region its name: the Big Bend. Texans call the whole region the Trans-Pecos, the land across the Pecos.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.942,
+           "lat": 30.474,
+           "span": 11.352
+          },
+          "highlight": [
+           "file:counties8.geojson@accent"
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.5039,
+             31.5091
+            ],
+            "via": [
+             [
+              -103.5038,
+              31.5063
+             ],
+             [
+              -103.4809,
+              31.4752
+             ],
+             [
+              -103.489,
+              31.4688
+             ],
+             [
+              -103.4891,
+              31.456
+             ],
+             [
+              -103.4542,
+              31.4257
+             ],
+             [
+              -103.4432,
+              31.4259
+             ],
+             [
+              -103.4424,
+              31.4338
+             ],
+             [
+              -103.4177,
+              31.4261
+             ],
+             [
+              -103.3989,
+              31.4339
+             ],
+             [
+              -103.3826,
+              31.4174
+             ],
+             [
+              -103.3581,
+              31.4151
+             ],
+             [
+              -103.3489,
+              31.4235
+             ],
+             [
+              -103.33,
+              31.4119
+             ],
+             [
+              -103.2933,
+              31.4217
+             ],
+             [
+              -103.2784,
+              31.4144
+             ],
+             [
+              -103.2747,
+              31.4237
+             ],
+             [
+              -103.2625,
+              31.4276
+             ],
+             [
+              -103.2552,
+              31.4204
+             ],
+             [
+              -103.2578,
+              31.4071
+             ],
+             [
+              -103.2451,
+              31.3891
+             ],
+             [
+              -103.1946,
+              31.372
+             ],
+             [
+              -103.16,
+              31.3726
+             ],
+             [
+              -103.107,
+              31.361
+             ],
+             [
+              -103.0661,
+              31.3657
+             ],
+             [
+              -103.0665,
+              31.3775
+             ],
+             [
+              -103.0578,
+              31.3853
+             ],
+             [
+              -103.011,
+              31.3776
+             ],
+             [
+              -102.996,
+              31.3569
+             ],
+             [
+              -102.9787,
+              31.353
+             ],
+             [
+              -102.9726,
+              31.3591
+             ],
+             [
+              -102.966,
+              31.3513
+             ],
+             [
+              -102.9336,
+              31.3501
+             ],
+             [
+              -102.9277,
+              31.3379
+             ],
+             [
+              -102.9137,
+              31.339
+             ],
+             [
+              -102.8999,
+              31.3243
+             ],
+             [
+              -102.8756,
+              31.3166
+             ],
+             [
+              -102.8773,
+              31.3052
+             ],
+             [
+              -102.8374,
+              31.285
+             ],
+             [
+              -102.8269,
+              31.2669
+             ],
+             [
+              -102.7744,
+              31.2953
+             ],
+             [
+              -102.7556,
+              31.2914
+             ],
+             [
+              -102.7538,
+              31.2791
+             ],
+             [
+              -102.7392,
+              31.2826
+             ],
+             [
+              -102.73,
+              31.2877
+             ],
+             [
+              -102.7323,
+              31.2983
+             ],
+             [
+              -102.7249,
+              31.3084
+             ],
+             [
+              -102.7076,
+              31.3113
+             ],
+             [
+              -102.6757,
+              31.33
+             ],
+             [
+              -102.6662,
+              31.3251
+             ],
+             [
+              -102.6652,
+              31.3139
+             ],
+             [
+              -102.6481,
+              31.3156
+             ],
+             [
+              -102.6353,
+              31.3054
+             ],
+             [
+              -102.6357,
+              31.2939
+             ],
+             [
+              -102.6086,
+              31.2861
+             ],
+             [
+              -102.5965,
+              31.264
+             ],
+             [
+              -102.5941,
+              31.2674
+             ],
+             [
+              -102.5878,
+              31.2602
+             ],
+             [
+              -102.5805,
+              31.2631
+             ],
+             [
+              -102.579,
+              31.2718
+             ],
+             [
+              -102.5758,
+              31.2677
+             ],
+             [
+              -102.567,
+              31.2727
+             ],
+             [
+              -102.5332,
+              31.2607
+             ],
+             [
+              -102.5113,
+              31.2597
+             ],
+             [
+              -102.4906,
+              31.2351
+             ],
+             [
+              -102.4857,
+              31.2383
+             ],
+             [
+              -102.4658,
+              31.2267
+             ],
+             [
+              -102.4693,
+              31.2197
+             ],
+             [
+              -102.4561,
+              31.2237
+             ],
+             [
+              -102.4506,
+              31.2133
+             ],
+             [
+              -102.4422,
+              31.2128
+             ],
+             [
+              -102.4251,
+              31.1783
+             ],
+             [
+              -102.4305,
+              31.1747
+             ],
+             [
+              -102.4228,
+              31.1489
+             ],
+             [
+              -102.43,
+              31.1464
+             ],
+             [
+              -102.4253,
+              31.137
+             ],
+             [
+              -102.4303,
+              31.1293
+             ],
+             [
+              -102.4135,
+              31.1088
+             ],
+             [
+              -102.4062,
+              31.0879
+             ],
+             [
+              -102.3711,
+              31.0853
+             ],
+             [
+              -102.3477,
+              31.074
+             ],
+             [
+              -102.3494,
+              31.0701
+             ],
+             [
+              -102.3297,
+              31.0683
+             ],
+             [
+              -102.3184,
+              31.0608
+             ],
+             [
+              -102.3174,
+              31.0525
+             ],
+             [
+              -102.3038,
+              31.0519
+             ],
+             [
+              -102.2994,
+              31.0418
+             ],
+             [
+              -102.2848,
+              31.0338
+             ],
+             [
+              -102.2468,
+              31.0423
+             ],
+             [
+              -102.202,
+              31.0309
+             ],
+             [
+              -102.1903,
+              31.0031
+             ],
+             [
+              -102.1809,
+              31.0167
+             ],
+             [
+              -102.1741,
+              31.007
+             ],
+             [
+              -102.1519,
+              31.0073
+             ],
+             [
+              -102.1394,
+              30.9949
+             ],
+             [
+              -102.126,
+              31.0011
+             ],
+             [
+              -102.11,
+              30.9903
+             ],
+             [
+              -102.097,
+              30.9956
+             ],
+             [
+              -102.0791,
+              30.9869
+             ],
+             [
+              -102.0489,
+              31.0036
+             ],
+             [
+              -102.0277,
+              30.9981
+             ],
+             [
+              -102.0117,
+              30.9793
+             ],
+             [
+              -101.9931,
+              30.9894
+             ],
+             [
+              -101.9836,
+              30.9872
+             ],
+             [
+              -101.9611,
+              30.9707
+             ],
+             [
+              -101.952,
+              30.9557
+             ],
+             [
+              -101.9362,
+              30.9578
+             ],
+             [
+              -101.9377,
+              30.9505
+             ],
+             [
+              -101.9215,
+              30.9468
+             ],
+             [
+              -101.9194,
+              30.9352
+             ],
+             [
+              -101.9079,
+              30.928
+             ],
+             [
+              -101.8834,
+              30.9257
+             ],
+             [
+              -101.8743,
+              30.9118
+             ],
+             [
+              -101.8912,
+              30.8904
+             ],
+             [
+              -101.8603,
+              30.8739
+             ],
+             [
+              -101.8499,
+              30.8569
+             ],
+             [
+              -101.8473,
+              30.8287
+             ],
+             [
+              -101.8315,
+              30.8017
+             ],
+             [
+              -101.8399,
+              30.7853
+             ],
+             [
+              -101.835,
+              30.7803
+             ],
+             [
+              -101.839,
+              30.7639
+             ],
+             [
+              -101.8158,
+              30.752
+             ],
+             [
+              -101.808,
+              30.7255
+             ],
+             [
+              -101.8101,
+              30.7024
+             ],
+             [
+              -101.7798,
+              30.686
+             ],
+             [
+              -101.7689,
+              30.6532
+             ],
+             [
+              -101.7616,
+              30.6583
+             ],
+             [
+              -101.751,
+              30.6495
+             ],
+             [
+              -101.7116,
+              30.6547
+             ],
+             [
+              -101.6886,
+              30.6386
+             ],
+             [
+              -101.6698,
+              30.6379
+             ],
+             [
+              -101.6524,
+              30.6202
+             ],
+             [
+              -101.6586,
+              30.617
+             ],
+             [
+              -101.6562,
+              30.6041
+             ],
+             [
+              -101.6635,
+              30.5887
+             ],
+             [
+              -101.6485,
+              30.567
+             ],
+             [
+              -101.6465,
+              30.5511
+             ],
+             [
+              -101.6676,
+              30.528
+             ],
+             [
+              -101.6792,
+              30.5235
+             ],
+             [
+              -101.6751,
+              30.5019
+             ],
+             [
+              -101.6918,
+              30.4914
+             ],
+             [
+              -101.689,
+              30.4675
+             ],
+             [
+              -101.7027,
+              30.4574
+             ],
+             [
+              -101.7218,
+              30.471
+             ],
+             [
+              -101.7318,
+              30.4676
+             ],
+             [
+              -101.7317,
+              30.4599
+             ],
+             [
+              -101.7189,
+              30.4548
+             ],
+             [
+              -101.7201,
+              30.4428
+             ],
+             [
+              -101.7406,
+              30.422
+             ],
+             [
+              -101.7287,
+              30.4083
+             ],
+             [
+              -101.7003,
+              30.4013
+             ],
+             [
+              -101.6945,
+              30.3933
+             ],
+             [
+              -101.6974,
+              30.3805
+             ],
+             [
+              -101.6585,
+              30.3579
+             ],
+             [
+              -101.6589,
+              30.3426
+             ],
+             [
+              -101.6748,
+              30.3397
+             ],
+             [
+              -101.6944,
+              30.3468
+             ],
+             [
+              -101.7154,
+              30.3398
+             ],
+             [
+              -101.7372,
+              30.3269
+             ],
+             [
+              -101.7445,
+              30.3013
+             ],
+             [
+              -101.7588,
+              30.2871
+             ],
+             [
+              -101.7487,
+              30.279
+             ],
+             [
+              -101.7231,
+              30.279
+             ],
+             [
+              -101.6983,
+              30.2537
+             ],
+             [
+              -101.6706,
+              30.2464
+             ],
+             [
+              -101.6607,
+              30.2354
+             ],
+             [
+              -101.6586,
+              30.2142
+             ],
+             [
+              -101.651,
+              30.2049
+             ],
+             [
+              -101.6159,
+              30.2133
+             ],
+             [
+              -101.595,
+              30.1801
+             ],
+             [
+              -101.5749,
+              30.1682
+             ],
+             [
+              -101.5756,
+              30.1348
+             ],
+             [
+              -101.566,
+              30.122
+             ],
+             [
+              -101.5521,
+              30.117
+             ],
+             [
+              -101.5078,
+              30.1293
+             ],
+             [
+              -101.5055,
+              30.1099
+             ],
+             [
+              -101.5192,
+              30.0954
+             ],
+             [
+              -101.5194,
+              30.0772
+             ],
+             [
+              -101.505,
+              30.0607
+             ],
+             [
+              -101.4821,
+              30.0599
+             ],
+             [
+              -101.4773,
+              30.0476
+             ],
+             [
+              -101.4974,
+              30.0351
+             ],
+             [
+              -101.5225,
+              30.0345
+             ],
+             [
+              -101.528,
+              30.0234
+             ],
+             [
+              -101.5005,
+              29.9922
+             ],
+             [
+              -101.4698,
+              29.9782
+             ],
+             [
+              -101.4621,
+              29.9543
+             ],
+             [
+              -101.4713,
+              29.9391
+             ],
+             [
+              -101.4916,
+              29.9256
+             ],
+             [
+              -101.534,
+              29.9184
+             ],
+             [
+              -101.5328,
+              29.8908
+             ],
+             [
+              -101.5105,
+              29.8849
+             ],
+             [
+              -101.4851,
+              29.8974
+             ],
+             [
+              -101.458,
+              29.8912
+             ],
+             [
+              -101.4376,
+              29.875
+             ],
+             [
+              -101.4156,
+              29.8704
+             ]
+            ],
+            "to": [
+             -101.398,
+             29.8592
+            ],
+            "mode": "line",
+            "label": "Pecos River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ],
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           }
+          ]
+         },
+         {
+          "at": "Brewster County alone is",
+          "clear": true,
+          "highlight": [
+           "file:region8.geojson@neutral",
+           "file:county_brewster.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -103.2,
+             28.95
+            ],
+            "value": "6,184 SQ MI",
+            "label": "BREWSTER COUNTY",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -103.942,
+           "lat": 30.474,
+           "span": 11.352
+          }
+         },
+         {
+          "at": "It has three and",
+          "clear": true,
+          "view": {
+           "lon": -99.355,
+           "lat": 30.815,
+           "span": 13.955
+          },
+          "highlight": [
+           "file:county_brewster.geojson@red",
+           "file:county_harris.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Houston",
+            "lon": -95.3698,
+            "lat": 29.7604,
+            "kind": "city",
+            "label": "Houston"
+           }
+          ]
+         },
+         {
+          "at": "Harris has more than",
+          "callouts": [
+           {
+            "where": [
+             -95.4,
+             28.4
+            ],
+            "value": "5,045,026",
+            "label": "HARRIS COUNTY",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -99.355,
+           "lat": 30.815,
+           "span": 13.955
+          }
+         },
+         {
+          "at": "Brewster has about nine",
+          "callouts": [
+           {
+            "where": [
+             -95.4,
+             28.4
+            ],
+            "value": "5,045,026",
+            "label": "HARRIS COUNTY",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -103.3,
+             28.5
+            ],
+            "value": "9,458",
+            "label": "BREWSTER COUNTY",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -99.355,
+           "lat": 30.815,
+           "span": 13.955
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "terrain3d",
+       "at": "Out here, the Rio",
+       "terrain3d": {
+        "center": [
+         -103.35,
+         29.25
+        ],
+        "size_km": 60,
+        "exaggerate": 1.6,
+        "heading_deg": 200,
+        "orbit_deg": 22,
+        "tilt_deg": 42,
+        "title": "The Big Bend of the Rio Grande"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Texans call the whole",
+       "photo": "File:Big Bend National Park, United States (Unsplash jZmFZZuNyaI).jpg",
+       "on_screen_text": "Big Bend National Park"
+      }
+     ]
+    },
+    {
+     "text": "Now the guess everybody makes: it's a desert. And that part is true. In an average year the town of Presidio, on the Rio Grande, gets less than nine inches of rain. Near Houston, the town of Alvin gets fifty-five. The two big rivers that frame the region, the Rio Grande and the Pecos, are often thin and salty by the time they get here. Even the little rain there is comes mostly in summer storms, between May and September. And the mountains decide who gets it: a low range of hills between Alpine and Marfa blocks so much of the rain that Alpine, only half an hour away, ends up wetter than Marfa.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:BIG Bend Texas.jpg",
+       "on_screen_text": "The Chihuahuan Desert below the Chisos Mountains"
+      },
+      {
+       "type": "map",
+       "at": "In an average year",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.103,
+           "lat": 30.427,
+           "span": 46.75
+          },
+          "highlight": [
+           "Texas@neutral"
+          ],
+          "places": [
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -104.3,
+             28.7
+            ],
+            "value": "8.9 IN",
+            "label": "RAIN A YEAR, PRESIDIO",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "Near Houston, the town",
+          "places": [
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           },
+           {
+            "name": "Alvin",
+            "lon": -95.2441,
+            "lat": 29.4238,
+            "kind": "pin",
+            "label": "Alvin"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -104.3,
+             28.7
+            ],
+            "value": "8.9 IN",
+            "label": "RAIN A YEAR, PRESIDIO",
+            "color": "red"
+           },
+           {
+            "where": [
+             -95.3,
+             28.6
+            ],
+            "value": "55 IN",
+            "label": "RAIN A YEAR, ALVIN",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -102.103,
+           "lat": 30.427,
+           "span": 46.75
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The two big rivers",
+       "photo": "File:Big Bend National Park - Rio Grande riverbed with cracked mud.jpg",
+       "on_screen_text": "The Rio Grande in Big Bend National Park, its bed cracked dry"
+      },
+      {
+       "type": "map",
+       "at": "And the mountains decide",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.85,
+           "lat": 30.35,
+           "span": 0.75
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Alpine",
+            "lon": -103.661,
+            "lat": 30.3585,
+            "kind": "pin",
+            "label": "Alpine"
+           }
+          ]
+         },
+         {
+          "at": 94,
+          "view": {
+           "lon": -103.85,
+           "lat": 30.35,
+           "span": 0.465
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "ends up wetter than",
+       "photo": "File:Alpine, Texas from atop Hancock Hill.JPG",
+       "on_screen_text": "Alpine, Brewster County"
+      }
+     ]
+    },
+    {
+     "text": "But a desert alone doesn't explain it. El Paso sits in the same desert, and Phoenix and Las Vegas are just as dry. Those cities found water and pulled it in. Far West Texas had water too, in springs that came up out of the rock. And what happened to the biggest of them tells you a lot about who this land was really working for.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -108.05,
+           "lat": 32.78,
+           "span": 9.72
+          },
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           },
+           {
+            "name": "Phoenix",
+            "lon": -112.074,
+            "lat": 33.4484,
+            "kind": "city",
+            "label": "Phoenix"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -108.5,
+           "lat": 32.6,
+           "span": 7.65
+          }
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -108.5,
+           "lat": 32.6,
+           "span": 6.503
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Far West Texas had",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.163,
+           "lat": 30.928,
+           "span": 12.714
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Fort Stockton",
+            "lon": -102.8794,
+            "lat": 30.894,
+            "kind": "pin",
+            "label": "Fort Stockton"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In Fort Stockton, in Pecos County, Comanche Springs once gushed out of the ground. The raiders' trail ran right past it, and later the farmers downstream watered their fields with it. Then, around 1951, irrigation wells were drilled into the aquifer that fed the spring, and the water level began to drop.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.879,
+           "lat": 30.888,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Comanche Springs",
+            "lon": -102.877,
+            "lat": 30.887,
+            "kind": "pin",
+            "label": "Comanche Springs"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The raiders' trail ran",
+       "photo": "File:Landscape Fort Stockton Texas 2023.jpg",
+       "on_screen_text": "Fort Stockton today"
+      },
+      {
+       "type": "map",
+       "at": "Then, around 1951, irrigation",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.9,
+           "lat": 30.9,
+           "span": 0.6
+          },
+          "places": [
+           {
+            "name": "Fort Stockton",
+            "lon": -102.8794,
+            "lat": 30.894,
+            "kind": "pin",
+            "label": "Fort Stockton"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -102.9,
+             30.72
+            ],
+            "value": "1951",
+            "label": "IRRIGATION WELLS DRILLED",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -102.9,
+           "lat": 30.9,
+           "span": 0.372
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The farmers downstream went to court to stop the pumping, and they sued Clayton Williams and twenty-five of his neighbors. In 1954 they lost. The court said the water under a man's land belonged to that man, and he could pump as much as he liked. By 1961, Comanche Springs had gone dry. That ruling is still the rule for groundwater in Texas today. The spring has flowed again now and then since 1986, in some winters, when the farms stop pumping. But it has never come back for good.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "1954",
+        "label": "the court rules: the water under a man's land is his to pump",
+        "source": "Pecos County WCID No. 1 v. Williams, 271 S.W.2d 503 (Tex. Civ. App. 1954)"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "By 1961, Comanche Springs",
+       "stat": {
+        "value": "1961",
+        "label": "Comanche Springs runs dry",
+        "source": "US Geological Survey, WRI 92-4190"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The spring has flowed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.879,
+           "lat": 30.888,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Comanche Springs",
+            "lon": -102.877,
+            "lat": 30.887,
+            "kind": "pin",
+            "label": "Comanche Springs"
+           }
+          ]
+         },
+         {
+          "at": 77,
+          "view": {
+           "lon": -102.879,
+           "lat": 30.888,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the water is still moving away. Around Dell City, near the New Mexico line, the city of El Paso spent more than two hundred and twenty million dollars between 2016 and 2021 on farmland and its water rights. For now, much of that land is leased back to farmers. But not forever: some time around 2050, a pipeline is meant to carry that water west, to the city.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.85,
+           "lat": 31.85,
+           "span": 1.9
+          },
+          "places": [
+           {
+            "name": "Dell City",
+            "lon": -105.2014,
+            "lat": 31.9354,
+            "kind": "pin",
+            "label": "Dell City"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           }
+          ]
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -105.85,
+           "lat": 31.85,
+           "span": 1.178
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the city of El",
+       "photo": "File:Dell City sign TX.jpg",
+       "on_screen_text": "Dell City, Hudspeth County"
+      },
+      {
+       "type": "stat",
+       "at": "more than two hundred",
+       "stat": {
+        "value": "$222 M",
+        "label": "El Paso's land and water rights around Dell City, 2016-2021",
+        "source": "El Paso Water; El Paso Times"
+       }
+      },
+      {
+       "type": "map",
+       "at": "For now, much of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.2,
+           "lat": 31.93,
+           "span": 0.45
+          },
+          "places": [
+           {
+            "name": "Dell City",
+            "lon": -105.2014,
+            "lat": 31.9354,
+            "kind": "pin",
+            "label": "Dell City"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "some time around 2050,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.85,
+           "lat": 31.85,
+           "span": 1.9
+          },
+          "places": [
+           {
+            "name": "Dell City",
+            "lon": -105.2014,
+            "lat": 31.9354,
+            "kind": "pin",
+            "label": "Dell City"
+           },
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -105.2,
+             31.93
+            ],
+            "to": [
+             -106.4,
+             31.78
+            ],
+            "color": "blue",
+            "bend": 0.2,
+            "label": "WATER TO THE CITY"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So here's a question for you: if the water under your land could be sold to a city far away, would you sell it, or keep it for the town?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.25,
+           "lat": 31.9,
+           "span": 0.3
+          },
+          "places": [
+           {
+            "name": "Dell City",
+            "lon": -105.2014,
+            "lat": 31.9354,
+            "kind": "pin",
+            "label": "Dell City"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -105.25,
+           "lat": 31.9,
+           "span": 0.186
+          }
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -105.25,
+           "lat": 31.9,
+           "span": 0.298
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Sell the water to the city, or keep it for the town?"
+     }
+    },
+    {
+     "text": "So water was always scarce here, and the little there was could be pumped away or sold. But that only explains why the region stayed small. It doesn't explain why the places that did grow later shrank, and for that we have to look at who built the towns in the first place.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.027,
+           "lat": 30.474,
+           "span": 13.622
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and for that we",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.489,
+           "lat": 30.474,
+           "span": 11.352
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           },
+           {
+            "name": "San Antonio",
+            "lon": -98.4936,
+            "lat": 29.4241,
+            "kind": "city",
+            "label": "San Antonio"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Towns Built for Someone Passing Through",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "For centuries, this land was a road, not a place to stay. Comanche and Kiowa riders came down from the High Plains along a trail that crossed the region on its way to raid towns in northern Mexico. When the United States built a road from San Antonio to El Paso, it ran straight across that trail.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.502,
+           "lat": 30.938,
+           "span": 15.437
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -101.5,
+             33.0
+            ],
+            "to": [
+             -104.4,
+             28.9
+            ],
+            "color": "red",
+            "bend": 0.1,
+            "label": "RAIDERS' TRAIL"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "When the United States",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.489,
+           "lat": 30.938,
+           "span": 15.437
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "El Paso",
+            "lon": -106.485,
+            "lat": 31.7619,
+            "kind": "city",
+            "label": "El Paso"
+           },
+           {
+            "name": "San Antonio",
+            "lon": -98.4936,
+            "lat": 29.4241,
+            "kind": "city",
+            "label": "San Antonio"
+           },
+           {
+            "name": "Fort Davis",
+            "lon": -103.8941,
+            "lat": 30.5882,
+            "kind": "pin",
+            "label": "Fort Davis"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -101.5,
+             33.0
+            ],
+            "to": [
+             -104.4,
+             28.9
+            ],
+            "color": "red",
+            "bend": 0.1
+           },
+           {
+            "from": [
+             -98.6,
+             29.5
+            ],
+            "to": [
+             -106.3,
+             31.75
+            ],
+            "color": "blue",
+            "bend": -0.08,
+            "label": "SAN ANTONIO-EL PASO ROAD"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So one of the first American outposts out here was a fort. Fort Davis was founded in 1854, named after the Secretary of War, Jefferson Davis, to guard the road, the mail and the wagons heading west to California. After the Civil War, Black cavalry soldiers, the Buffalo Soldiers, rode patrols from it for years. Then, in 1891, the road was safe, the cattlemen had moved in, and the army simply left. Its stone and adobe buildings still stand today, as a national historic site.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.893,
+           "lat": 30.599,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Fort Davis",
+            "lon": -103.8941,
+            "lat": 30.5882,
+            "kind": "pin",
+            "label": "Fort Davis"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -103.893,
+           "lat": 30.599,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "named after the Secretary",
+       "photo": "File:A portion of Fort Davis National Historic Site in the Texas town of Fort Davis, Texas LCCN2014631186.tif",
+       "on_screen_text": "Fort Davis National Historic Site"
+      },
+      {
+       "type": "photo",
+       "at": "After the Civil War,",
+       "photo": "File:Fort Davis National Historic Site FODA2881.jpg",
+       "on_screen_text": "The officers' row at Fort Davis"
+      },
+      {
+       "type": "map",
+       "at": "Then, in 1891, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.617,
+           "lat": 30.474,
+           "span": 11.806
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Fort Davis",
+            "lon": -103.8941,
+            "lat": 30.5882,
+            "kind": "pin",
+            "label": "Fort Davis"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The next builder was the railroad. In January 1883, tracks laid from the east and the west were joined near the Pecos River, and a second line now crossed the whole continent. Steam engines need water every few dozen miles, so the railroad needed stops, and it planted towns to give it them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.822,
+           "lat": 31.042,
+           "span": 14.531
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -102.4128,
+             30.1445
+            ],
+            "via": [
+             [
+              -102.4493,
+              30.1484
+             ],
+             [
+              -102.4593,
+              30.164
+             ],
+             [
+              -102.4815,
+              30.1678
+             ],
+             [
+              -102.5263,
+              30.1574
+             ],
+             [
+              -102.549,
+              30.1377
+             ],
+             [
+              -102.5665,
+              30.1341
+             ],
+             [
+              -102.6332,
+              30.1601
+             ],
+             [
+              -102.6551,
+              30.1624
+             ],
+             [
+              -102.6848,
+              30.1509
+             ],
+             [
+              -102.7326,
+              30.1117
+             ],
+             [
+              -102.7663,
+              30.0954
+             ],
+             [
+              -102.7961,
+              30.0927
+             ],
+             [
+              -102.8537,
+              30.0711
+             ],
+             [
+              -102.8641,
+              30.0774
+             ],
+             [
+              -102.8788,
+              30.1098
+             ],
+             [
+              -102.8875,
+              30.1158
+             ],
+             [
+              -102.9077,
+              30.1174
+             ],
+             [
+              -102.9441,
+              30.1076
+             ],
+             [
+              -102.9753,
+              30.1124
+             ],
+             [
+              -103.0031,
+              30.1384
+             ],
+             [
+              -103.0521,
+              30.1588
+             ],
+             [
+              -103.0839,
+              30.2021
+             ],
+             [
+              -103.1955,
+              30.2067
+             ],
+             [
+              -103.225,
+              30.2027
+             ],
+             [
+              -103.3461,
+              30.2183
+             ],
+             [
+              -103.4486,
+              30.2816
+             ],
+             [
+              -103.4743,
+              30.3361
+             ],
+             [
+              -103.4971,
+              30.357
+             ],
+             [
+              -103.5828,
+              30.3897
+             ],
+             [
+              -103.6238,
+              30.3659
+             ],
+             [
+              -103.6834,
+              30.3506
+             ],
+             [
+              -103.7123,
+              30.3535
+             ],
+             [
+              -103.7476,
+              30.3409
+             ],
+             [
+              -103.8032,
+              30.309
+             ],
+             [
+              -103.8017,
+              30.2818
+             ],
+             [
+              -103.8328,
+              30.2708
+             ],
+             [
+              -103.8936,
+              30.2773
+             ],
+             [
+              -103.982,
+              30.2997
+             ],
+             [
+              -103.9987,
+              30.3127
+             ],
+             [
+              -104.0318,
+              30.3088
+             ],
+             [
+              -104.1076,
+              30.3285
+             ],
+             [
+              -104.1322,
+              30.3477
+             ],
+             [
+              -104.1588,
+              30.3491
+             ],
+             [
+              -104.2405,
+              30.3839
+             ],
+             [
+              -104.717,
+              30.7604
+             ],
+             [
+              -104.7363,
+              30.7844
+             ],
+             [
+              -104.7893,
+              30.9066
+             ],
+             [
+              -104.8056,
+              30.9262
+             ],
+             [
+              -104.868,
+              30.952
+             ],
+             [
+              -104.9201,
+              30.9358
+             ],
+             [
+              -105.0406,
+              31.0251
+             ]
+            ],
+            "to": [
+             -105.3571,
+             31.1758
+            ],
+            "mode": "line",
+            "label": "Southern Pacific, 1883",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "tracks laid from the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.164,
+           "lat": 30.391,
+           "span": 4.815
+          },
+          "places": [
+           {
+            "name": "Pecos River bridge",
+            "lon": -101.45,
+            "lat": 29.78,
+            "kind": "pin",
+            "label": "Rails joined, 1883"
+           },
+           {
+            "name": "Sanderson",
+            "lon": -102.3941,
+            "lat": 30.1424,
+            "kind": "pin",
+            "label": "Sanderson"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -102.3001,
+             31.0433
+            ],
+            "via": [
+             [
+              -102.2994,
+              31.0418
+             ],
+             [
+              -102.2848,
+              31.0338
+             ],
+             [
+              -102.2468,
+              31.0423
+             ],
+             [
+              -102.202,
+              31.0309
+             ],
+             [
+              -102.1903,
+              31.0031
+             ],
+             [
+              -102.1809,
+              31.0167
+             ],
+             [
+              -102.1741,
+              31.007
+             ],
+             [
+              -102.1519,
+              31.0073
+             ],
+             [
+              -102.1394,
+              30.9949
+             ],
+             [
+              -102.126,
+              31.0011
+             ],
+             [
+              -102.11,
+              30.9903
+             ],
+             [
+              -102.097,
+              30.9956
+             ],
+             [
+              -102.0791,
+              30.9869
+             ],
+             [
+              -102.0489,
+              31.0036
+             ],
+             [
+              -102.0277,
+              30.9981
+             ],
+             [
+              -102.0117,
+              30.9793
+             ],
+             [
+              -101.9931,
+              30.9894
+             ],
+             [
+              -101.9836,
+              30.9872
+             ],
+             [
+              -101.9611,
+              30.9707
+             ],
+             [
+              -101.952,
+              30.9557
+             ],
+             [
+              -101.9362,
+              30.9578
+             ],
+             [
+              -101.9377,
+              30.9505
+             ],
+             [
+              -101.9215,
+              30.9468
+             ],
+             [
+              -101.9194,
+              30.9352
+             ],
+             [
+              -101.9079,
+              30.928
+             ],
+             [
+              -101.8834,
+              30.9257
+             ],
+             [
+              -101.8743,
+              30.9118
+             ],
+             [
+              -101.8912,
+              30.8904
+             ],
+             [
+              -101.8603,
+              30.8739
+             ],
+             [
+              -101.8499,
+              30.8569
+             ],
+             [
+              -101.8473,
+              30.8287
+             ],
+             [
+              -101.8315,
+              30.8017
+             ],
+             [
+              -101.8399,
+              30.7853
+             ],
+             [
+              -101.835,
+              30.7803
+             ],
+             [
+              -101.839,
+              30.7639
+             ],
+             [
+              -101.8158,
+              30.752
+             ],
+             [
+              -101.808,
+              30.7255
+             ],
+             [
+              -101.8101,
+              30.7024
+             ],
+             [
+              -101.7798,
+              30.686
+             ],
+             [
+              -101.7689,
+              30.6532
+             ],
+             [
+              -101.7616,
+              30.6583
+             ],
+             [
+              -101.751,
+              30.6495
+             ],
+             [
+              -101.7116,
+              30.6547
+             ],
+             [
+              -101.6886,
+              30.6386
+             ],
+             [
+              -101.6698,
+              30.6379
+             ],
+             [
+              -101.6524,
+              30.6202
+             ],
+             [
+              -101.6586,
+              30.617
+             ],
+             [
+              -101.6562,
+              30.6041
+             ],
+             [
+              -101.6635,
+              30.5887
+             ],
+             [
+              -101.6485,
+              30.567
+             ],
+             [
+              -101.6465,
+              30.5511
+             ],
+             [
+              -101.6676,
+              30.528
+             ],
+             [
+              -101.6792,
+              30.5235
+             ],
+             [
+              -101.6751,
+              30.5019
+             ],
+             [
+              -101.6918,
+              30.4914
+             ],
+             [
+              -101.689,
+              30.4675
+             ],
+             [
+              -101.7027,
+              30.4574
+             ],
+             [
+              -101.7218,
+              30.471
+             ],
+             [
+              -101.7318,
+              30.4676
+             ],
+             [
+              -101.7317,
+              30.4599
+             ],
+             [
+              -101.7189,
+              30.4548
+             ],
+             [
+              -101.7201,
+              30.4428
+             ],
+             [
+              -101.7406,
+              30.422
+             ],
+             [
+              -101.7287,
+              30.4083
+             ],
+             [
+              -101.7003,
+              30.4013
+             ],
+             [
+              -101.6945,
+              30.3933
+             ],
+             [
+              -101.6974,
+              30.3805
+             ],
+             [
+              -101.6585,
+              30.3579
+             ],
+             [
+              -101.6589,
+              30.3426
+             ],
+             [
+              -101.6748,
+              30.3397
+             ],
+             [
+              -101.6944,
+              30.3468
+             ],
+             [
+              -101.7154,
+              30.3398
+             ],
+             [
+              -101.7372,
+              30.3269
+             ],
+             [
+              -101.7445,
+              30.3013
+             ],
+             [
+              -101.7588,
+              30.2871
+             ],
+             [
+              -101.7487,
+              30.279
+             ],
+             [
+              -101.7231,
+              30.279
+             ],
+             [
+              -101.6983,
+              30.2537
+             ],
+             [
+              -101.6706,
+              30.2464
+             ],
+             [
+              -101.6607,
+              30.2354
+             ],
+             [
+              -101.6586,
+              30.2142
+             ],
+             [
+              -101.651,
+              30.2049
+             ],
+             [
+              -101.6159,
+              30.2133
+             ],
+             [
+              -101.595,
+              30.1801
+             ],
+             [
+              -101.5749,
+              30.1682
+             ],
+             [
+              -101.5756,
+              30.1348
+             ],
+             [
+              -101.566,
+              30.122
+             ],
+             [
+              -101.5521,
+              30.117
+             ],
+             [
+              -101.5078,
+              30.1293
+             ],
+             [
+              -101.5055,
+              30.1099
+             ],
+             [
+              -101.5192,
+              30.0954
+             ],
+             [
+              -101.5194,
+              30.0772
+             ],
+             [
+              -101.505,
+              30.0607
+             ],
+             [
+              -101.4821,
+              30.0599
+             ],
+             [
+              -101.4773,
+              30.0476
+             ],
+             [
+              -101.4974,
+              30.0351
+             ],
+             [
+              -101.5225,
+              30.0345
+             ],
+             [
+              -101.528,
+              30.0234
+             ],
+             [
+              -101.5005,
+              29.9922
+             ],
+             [
+              -101.4698,
+              29.9782
+             ],
+             [
+              -101.4621,
+              29.9543
+             ],
+             [
+              -101.4713,
+              29.9391
+             ],
+             [
+              -101.4916,
+              29.9256
+             ],
+             [
+              -101.534,
+              29.9184
+             ],
+             [
+              -101.5328,
+              29.8908
+             ],
+             [
+              -101.5105,
+              29.8849
+             ],
+             [
+              -101.4851,
+              29.8974
+             ],
+             [
+              -101.458,
+              29.8912
+             ],
+             [
+              -101.4376,
+              29.875
+             ],
+             [
+              -101.4156,
+              29.8704
+             ],
+             [
+              -101.3871,
+              29.8523
+             ],
+             [
+              -101.3842,
+              29.8398
+             ],
+             [
+              -101.3939,
+              29.8284
+             ],
+             [
+              -101.4403,
+              29.8194
+             ],
+             [
+              -101.4514,
+              29.8076
+             ],
+             [
+              -101.3959,
+              29.79
+             ],
+             [
+              -101.3718,
+              29.8105
+             ],
+             [
+              -101.36,
+              29.8035
+             ],
+             [
+              -101.3476,
+              29.7741
+             ]
+            ],
+            "to": [
+             -101.3598,
+             29.7567
+            ],
+            "mode": "line",
+            "label": "Pecos River",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Steam engines need water",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.77,
+           "lat": 30.642,
+           "span": 4.968
+          },
+          "places": [
+           {
+            "name": "Sanderson",
+            "lon": -102.3941,
+            "lat": 30.1424,
+            "kind": "pin",
+            "label": "Sanderson"
+           },
+           {
+            "name": "Alpine",
+            "lon": -103.661,
+            "lat": 30.3585,
+            "kind": "pin",
+            "label": "Alpine"
+           },
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Valentine",
+            "lon": -104.4983,
+            "lat": 30.5874,
+            "kind": "pin",
+            "label": "Valentine"
+           },
+           {
+            "name": "Sierra Blanca",
+            "lon": -105.3572,
+            "lat": 31.174,
+            "kind": "pin",
+            "label": "Sierra Blanca"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -102.4128,
+             30.1445
+            ],
+            "via": [
+             [
+              -102.4493,
+              30.1484
+             ],
+             [
+              -102.4593,
+              30.164
+             ],
+             [
+              -102.4815,
+              30.1678
+             ],
+             [
+              -102.5263,
+              30.1574
+             ],
+             [
+              -102.549,
+              30.1377
+             ],
+             [
+              -102.5665,
+              30.1341
+             ],
+             [
+              -102.6332,
+              30.1601
+             ],
+             [
+              -102.6551,
+              30.1624
+             ],
+             [
+              -102.6848,
+              30.1509
+             ],
+             [
+              -102.7326,
+              30.1117
+             ],
+             [
+              -102.7663,
+              30.0954
+             ],
+             [
+              -102.7961,
+              30.0927
+             ],
+             [
+              -102.8537,
+              30.0711
+             ],
+             [
+              -102.8641,
+              30.0774
+             ],
+             [
+              -102.8788,
+              30.1098
+             ],
+             [
+              -102.8875,
+              30.1158
+             ],
+             [
+              -102.9077,
+              30.1174
+             ],
+             [
+              -102.9441,
+              30.1076
+             ],
+             [
+              -102.9753,
+              30.1124
+             ],
+             [
+              -103.0031,
+              30.1384
+             ],
+             [
+              -103.0521,
+              30.1588
+             ],
+             [
+              -103.0839,
+              30.2021
+             ],
+             [
+              -103.1955,
+              30.2067
+             ],
+             [
+              -103.225,
+              30.2027
+             ],
+             [
+              -103.3461,
+              30.2183
+             ],
+             [
+              -103.4486,
+              30.2816
+             ],
+             [
+              -103.4743,
+              30.3361
+             ],
+             [
+              -103.4971,
+              30.357
+             ],
+             [
+              -103.5828,
+              30.3897
+             ],
+             [
+              -103.6238,
+              30.3659
+             ],
+             [
+              -103.6834,
+              30.3506
+             ],
+             [
+              -103.7123,
+              30.3535
+             ],
+             [
+              -103.7476,
+              30.3409
+             ],
+             [
+              -103.8032,
+              30.309
+             ],
+             [
+              -103.8017,
+              30.2818
+             ],
+             [
+              -103.8328,
+              30.2708
+             ],
+             [
+              -103.8936,
+              30.2773
+             ],
+             [
+              -103.982,
+              30.2997
+             ],
+             [
+              -103.9987,
+              30.3127
+             ],
+             [
+              -104.0318,
+              30.3088
+             ],
+             [
+              -104.1076,
+              30.3285
+             ],
+             [
+              -104.1322,
+              30.3477
+             ],
+             [
+              -104.1588,
+              30.3491
+             ],
+             [
+              -104.2405,
+              30.3839
+             ],
+             [
+              -104.717,
+              30.7604
+             ],
+             [
+              -104.7363,
+              30.7844
+             ],
+             [
+              -104.7893,
+              30.9066
+             ],
+             [
+              -104.8056,
+              30.9262
+             ],
+             [
+              -104.868,
+              30.952
+             ],
+             [
+              -104.9201,
+              30.9358
+             ],
+             [
+              -105.0406,
+              31.0251
+             ]
+            ],
+            "to": [
+             -105.3571,
+             31.1758
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "accent",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "That is how Marfa began, as a water stop and freight depot on the new line. The story goes that a railroad executive's wife named it after a character in a Russian novel. Alpine, Valentine, Sierra Blanca and Sanderson grew up along the same tracks. Towns like these were built for trains that only stopped long enough to drink.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.02,
+           "lat": 30.31,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -104.02,
+           "lat": 30.31,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The story goes that",
+       "photo": "File:A grain elevator in Marfa, a surprising city in Presidio County, Texas LCCN2014630341.tif",
+       "on_screen_text": "Marfa, Presidio County"
+      },
+      {
+       "type": "photo",
+       "at": "Alpine, Valentine, Sierra Blanca",
+       "photo": "File:A deserted cafe in Sierra Blanca, made a virtual ghost town when the interstate highway bypassed it in Hudspeth County, Texas LCCN2014631018.tif",
+       "on_screen_text": "Sierra Blanca, Hudspeth County"
+      },
+      {
+       "type": "photo",
+       "at": "Towns like these were",
+       "photo": "File:Hiking in Sanderson - Water Tower.jpg",
+       "on_screen_text": "Sanderson, Terrell County"
+      }
+     ]
+    },
+    {
+     "text": "Then, in the 1910s, a war came to the river. The Mexican Revolution sent fighting into northern Mexico, and the United States sent cavalry to Marfa. The army even put up canvas hangars there, and biplanes flew patrols along the border. In January 1914, about two thousand Mexican soldiers and refugees crossed at Presidio and were marched sixty miles north to Camp Marfa.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Mexico, Federalists at Ojinaga, watching advance of rebels LCCN97508907.jpg",
+       "on_screen_text": "Federal troops at Ojinaga, across from Presidio, 1913-14"
+      },
+      {
+       "type": "map",
+       "at": "and the United States",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.15,
+           "lat": 29.93,
+           "span": 2.788
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           },
+           {
+            "name": "Ojinaga",
+            "lon": -104.4083,
+            "lat": 29.5667,
+            "kind": "pin",
+            "label": "Ojinaga"
+           }
+          ]
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -104.15,
+           "lat": 29.95,
+           "span": 0.806
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In January 1914, about",
+       "photo": "File:Mexican crossing to U.S. at Ojinaga LCCN2014695632.jpg",
+       "year": 1914,
+       "on_screen_text": "Crossing from Ojinaga to the United States, 1914"
+      },
+      {
+       "type": "map",
+       "at": "and were marched sixty",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.011,
+           "lat": 29.986,
+           "span": 3.011
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           },
+           {
+            "name": "Ojinaga",
+            "lon": -104.4083,
+            "lat": 29.5667,
+            "kind": "pin",
+            "label": "Ojinaga"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -104.37,
+             29.58
+            ],
+            "to": [
+             -104.02,
+             30.29
+            ],
+            "color": "red",
+            "bend": 0.15,
+            "label": "60 MILES ON FOOT"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "With soldiers still stationed at Camp Marfa, the 1920 census counted more than twelve thousand people in Presidio County. It has never had that many again. After 1920 the fighting in Mexico calmed down, and in the 1930s a drought came. Today the county has about five thousand four hundred people, fewer than half.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "Presidio County, people",
+        "unit": "people",
+        "data": [
+         [
+          "1900",
+          3673
+         ],
+         [
+          "1910",
+          5218
+         ],
+         [
+          "1920",
+          12202
+         ],
+         [
+          "1930",
+          10154
+         ],
+         [
+          "1950",
+          7354
+         ],
+         [
+          "1970",
+          4842
+         ],
+         [
+          "2000",
+          7304
+         ],
+         [
+          "2025",
+          5433
+         ]
+        ],
+        "source": "US Census Bureau, decennial census; 2025 estimate",
+        "highlight": 2
+       }
+      },
+      {
+       "type": "map",
+       "at": "Today the county has",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.386,
+           "lat": 29.937,
+           "span": 5.087
+          },
+          "highlight": [
+           "file:county_presidio.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -104.15,
+             29.45
+            ],
+            "value": "5,433",
+            "label": "PEOPLE, 2025",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Think about it: would you move to a town that only exists because something else passes through it, a train, an army, a road?",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:A deserted cafe in Sierra Blanca, made a virtual ghost town when the interstate highway bypassed it in Hudspeth County, Texas LCCN2014631018.tif",
+       "on_screen_text": "Sierra Blanca, Hudspeth County"
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Would you live in a town built for passers-by?"
+     }
+    },
+    {
+     "text": "Forts, rails and army camps had all filled the map with people for a while. But the money that was supposed to keep them here was coming out of the ground, and in one single year, two of the biggest mines in the region gave up.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.822,
+           "lat": 29.906,
+           "span": 14.985
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Fort Davis",
+            "lon": -103.8941,
+            "lat": 30.5882,
+            "kind": "pin",
+            "label": "Fort Davis"
+           },
+           {
+            "name": "Sanderson",
+            "lon": -102.3941,
+            "lat": 30.1424,
+            "kind": "pin",
+            "label": "Sanderson"
+           },
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and in one single",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.65,
+           "lat": 29.808,
+           "span": 6.302
+          },
+          "highlight": [
+           "file:county_brewster.geojson@neutral",
+           "file:county_presidio.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Shafter",
+            "lon": -104.3047,
+            "lat": 29.8213,
+            "kind": "pin",
+            "label": "Shafter"
+           },
+           {
+            "name": "Terlingua",
+            "lon": -103.616,
+            "lat": 29.322,
+            "kind": "pin",
+            "label": "Terlingua"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Year the Mines Gave Up",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "The first was silver, at Shafter, in Presidio County. Its mine opened in 1883, the same year the railroad was finished. From 1883 to 1940, its mine recorded about thirty-one million ounces of silver. Then came the Second World War. Miners left for the war and the factories, prices fell, and in September 1942 the mine closed. In 2000, Shafter had eleven people. Its old mining district is now on the National Register of Historic Places.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.305,
+           "lat": 29.82,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Shafter",
+            "lon": -104.3047,
+            "lat": 29.8213,
+            "kind": "pin",
+            "label": "Shafter"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its mine opened in",
+       "photo": "File:A portion of tiny Shafter, an unincorporated community in Presidio County, Texas, near the Rio Grande River LCCN2014630298.tif",
+       "on_screen_text": "Shafter today"
+      },
+      {
+       "type": "stat",
+       "at": "From 1883 to 1940,",
+       "stat": {
+        "value": "31 M oz",
+        "label": "silver recorded at Shafter, 1883-1940",
+        "source": "Shafter Historic Mining District records"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Then came the Second",
+       "photo": "File:The community church in tiny Shafter, an unincorporated community in Presidio County, Texas, near the Rio Grande River LCCN2014630301.tif",
+       "on_screen_text": "Shafter's church"
+      },
+      {
+       "type": "stat",
+       "at": "In 2000, Shafter had",
+       "stat": {
+        "value": "11",
+        "label": "people at Shafter in the 2000 census",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The second was mercury, at Terlingua, near the Big Bend. Its Chisos Mining Company was the biggest single producer of mercury in the United States by 1918. But production was falling, and on October first, 1942, a month after Shafter shut, the company filed for bankruptcy. In 1943 the whole property sold for just eighty-one thousand dollars. Today Terlingua is a ghost town that tourists drive out to see.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.616,
+           "lat": 29.322,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Terlingua",
+            "lon": -103.616,
+            "lat": 29.322,
+            "kind": "pin",
+            "label": "Terlingua"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its Chisos Mining Company",
+       "photo": "File:VIEW OF TERLINGUA - NARA - 545895.jpg",
+       "year": 1975,
+       "on_screen_text": "Terlingua, 1970s"
+      },
+      {
+       "type": "stat",
+       "at": "on October first, 1942,",
+       "stat": {
+        "value": "1 Oct 1942",
+        "label": "the Chisos Mining Company files for bankruptcy",
+        "source": "Handbook of Texas"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1943 the whole",
+       "photo": "File:ABANDONED HOUSE IN TERLINGUA. TERLINGUA HAD A THRIVING MERCURY MINE UNTIL THE END OF WORLD WAR II - NARA - 545810.jpg",
+       "on_screen_text": "An empty house in Terlingua, 1970s"
+      },
+      {
+       "type": "photo",
+       "at": "Today Terlingua is a",
+       "photo": "File:OLD CHURCH IN TERLINGUA - NARA - 545813.jpg",
+       "on_screen_text": "Terlingua's old church"
+      }
+     ]
+    },
+    {
+     "text": "Then the sky ran dry. From 1950 to 1957, Texas lived through the worst drought in its recorded history. On the dry ranges of the west, ranchers sold off their herds just to survive. One of them later said the drought simply drove them to town. Across Texas, the number of farms and ranches fell by more than a quarter.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:A pitched-metal-roof structure, common in rural West Texas, north of Alpine LCCN2014630334.tif",
+       "on_screen_text": "Ranch country north of Alpine"
+      },
+      {
+       "type": "map",
+       "at": "On the dry ranges",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.254,
+           "lat": 30.701,
+           "span": 12.628
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Across Texas, the number",
+       "stat": {
+        "value": "345,000 to 247,000",
+        "label": "farms and ranches in Texas, through the 1950s drought",
+        "source": "Texas Monthly; NPR 2012"
+       }
+      }
+     ]
+    },
+    {
+     "text": "And when the rain did come, it came all at once. At around seven o'clock on the morning of June 11, 1965, a wall of water fifteen feet high rolled down the canyon into Sanderson, a small railroad and ranching town. It carried away houses and railroad cars, and about two dozen people died.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.394,
+           "lat": 30.142,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Sanderson",
+            "lon": -102.3941,
+            "lat": 30.1424,
+            "kind": "pin",
+            "label": "Sanderson"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -102.394,
+           "lat": 30.142,
+           "span": 0.08
+          }
+         },
+         {
+          "at": 23,
+          "view": {
+           "lon": -102.394,
+           "lat": 30.142,
+           "span": 0.128
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "a small railroad and",
+       "photo": "File:Kerr's Mercantile - 1982.jpg",
+       "on_screen_text": "Kerr's Mercantile, Sanderson, 1982"
+      },
+      {
+       "type": "stat",
+       "at": "It carried away houses",
+       "stat": {
+        "value": "26",
+        "label": "people killed by the Sanderson flood, June 11, 1965",
+        "source": "US Geological Survey"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Put it all together, the war, the mines, the drought and the flood, and the count is brutal. Terrell County, around Sanderson, had almost three thousand two hundred people in 1950. Today it has about seven hundred. That's nearly four out of every five people, gone.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.107,
+           "lat": 30.214,
+           "span": 3.268
+          },
+          "highlight": [
+           "file:county_terrell.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Sanderson",
+            "lon": -102.3941,
+            "lat": 30.1424,
+            "kind": "pin",
+            "label": "Sanderson"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "Terrell County, around Sanderson,",
+       "chart": {
+        "type": "line",
+        "title": "Terrell County, people",
+        "unit": "people",
+        "data": [
+         [
+          "1910",
+          1430
+         ],
+         [
+          "1930",
+          2660
+         ],
+         [
+          "1950",
+          3189
+         ],
+         [
+          "1970",
+          1940
+         ],
+         [
+          "1990",
+          1410
+         ],
+         [
+          "2010",
+          984
+         ],
+         [
+          "2025",
+          702
+         ]
+        ],
+        "source": "US Census Bureau, decennial census; 2025 estimate",
+        "highlight": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "If your town lost its mine, its rain and then its main street in one lifetime, how long would you have stayed?",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:ABANDONED HOUSE IN TERLINGUA. TERLINGUA HAD A THRIVING MERCURY MINE UNTIL THE END OF WORLD WAR II - NARA - 545810.jpg",
+       "on_screen_text": "Terlingua"
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Mine gone, rain gone, street gone: would you stay?"
+     }
+    },
+    {
+     "text": "By the middle of the century, the region's old jobs were gone. But one thing hadn't changed: the land itself. And most of it belonged to someone who wasn't about to sell it for a new town.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.39,
+           "lat": 30.247,
+           "span": 13.563
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And most of it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.785,
+           "lat": 30.159,
+           "span": 8.959
+          },
+          "highlight": [
+           "file:county_pecos.geojson@neutral",
+           "file:county_brewster.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Land That Never Comes Up for Sale",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "Out here, a ranch is not a farm with some cows. The land is so dry that one animal needs a huge area to feed on, so ranches are measured in square miles, not acres. Already in the 1890s, one ranch in Pecos County ran its cattle, sheep and goats over two hundred and thirty-four square miles.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dr. Warnock taking a break from field work at Big Bend Ranch prior to the formation of the state park.jpg",
+       "on_screen_text": "Ranch land at Big Bend Ranch, before it became a park"
+      },
+      {
+       "type": "map",
+       "at": "Already in the 1890s,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.677,
+           "lat": 30.703,
+           "span": 4.95
+          },
+          "highlight": [
+           "file:county_pecos.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Fort Stockton",
+            "lon": -102.8794,
+            "lat": 30.894,
+            "kind": "pin",
+            "label": "Fort Stockton"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -102.9,
+             29.85
+            ],
+            "value": "234 SQ MI",
+            "label": "ONE RANCH, 1890s",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the land paid for it. Ranches kept far more animals than the dry grass could feed, decade after decade, and the range wore thin. Sheep and goat herds in the Trans-Pecos peaked in the 1940s, and land that is grazed bare feeds even fewer animals, and fewer families, than before.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:A pitched-metal-roof structure, common in rural West Texas, north of Alpine LCCN2014630334.tif",
+       "on_screen_text": "Grazing land north of Alpine"
+      }
+     ]
+    },
+    {
+     "text": "A ranch like that might be home to a single family. There is no edge of town where a farm gets cut into house lots, because there is no town pushing out against it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.337,
+           "lat": 30.338,
+           "span": 9.676
+          },
+          "highlight": [
+           "file:county_pecos.geojson@neutral",
+           "file:county_brewster.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "There is no edge",
+       "photo": "File:A view of the Rio Grande River, looking generally west, in Big Bend Ranch State Park, Brewster County, Texas. The United States to the right, a sliver of Mexico on the left LCCN2014631625.tif",
+       "on_screen_text": "Big Bend Ranch State Park"
+      }
+     ]
+    },
+    {
+     "text": "The biggest owners of all are the parks. In 1944, Texas handed the land along the Big Bend to the nation, after Congress had approved the idea back in 1935 and the state had gathered up the land, and Big Bend National Park was born: more than eight hundred thousand acres, or about twelve hundred and fifty square miles, one of the biggest parks in the whole national park system. In 1988, the state bought a huge ranch next door, and it grew into Big Bend Ranch State Park, more than three hundred thousand acres.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.606,
+           "lat": 29.328,
+           "span": 2.678
+          },
+          "highlight": [
+           "file:park_bibe.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Terlingua",
+            "lon": -103.616,
+            "lat": 29.322,
+            "kind": "pin",
+            "label": "Terlingua"
+           },
+           {
+            "name": "Presidio",
+            "lon": -104.3724,
+            "lat": 29.5608,
+            "kind": "pin",
+            "label": "Presidio"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and Big Bend National",
+       "photo": "File:BIG Bend Texas.jpg",
+       "on_screen_text": "Big Bend National Park"
+      },
+      {
+       "type": "stat",
+       "at": "more than eight hundred",
+       "stat": {
+        "value": "801,163",
+        "label": "acres in Big Bend National Park",
+        "source": "National Park Service"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 1988, the state",
+       "photo": "File:A view of the Rio Grande River, looking generally west, in Big Bend Ranch State Park, Brewster County, Texas. The United States to the right, a sliver of Mexico on the left LCCN2014631625.tif",
+       "on_screen_text": "Big Bend Ranch State Park, the largest state park in Texas"
+      }
+     ]
+    },
+    {
+     "text": "Together that is more than a million acres, about seventeen hundred square miles, where almost nobody will ever build a house. And people do come: in 2024, Big Bend National Park counted more than five hundred and sixty thousand visits. That's about fifty-nine visits for every person who lives in Brewster County.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.395,
+           "lat": 29.328,
+           "span": 2.678
+          },
+          "highlight": [
+           "file:park_bibe.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -103.55,
+             28.85
+            ],
+            "value": "1.1 M ACRES",
+            "label": "OF PARKLAND",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And people do come:",
+       "photo": "File:A guide from the Far Flung river-tour company brings up the rear of a canoe excursion by the Berkman family of Houston on the Rio Grande River through Santa Elena Canyon, deep in Big Bend National LCCN2014630612.tif",
+       "on_screen_text": "Canoeing through Santa Elena Canyon"
+      },
+      {
+       "type": "stat",
+       "at": "That's about fifty-nine visits",
+       "stat": {
+        "value": "59",
+        "label": "park visits in 2024 for every person in Brewster County",
+        "source": "Our calculation: NPS (561,459 visits) and US Census Bureau (9,458 people)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "So what do you think: is a park that keeps the land empty forever a gift to the region, or a wall around it?",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Big Bend National Park, United States (Unsplash jZmFZZuNyaI).jpg",
+       "on_screen_text": "Big Bend National Park"
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Is a giant park a gift, or a wall?"
+     }
+    },
+    {
+     "text": "So the land was locked up, the jobs were gone, and the water was scarce. But then, in the twenty-first century, the biggest boom in the region's history arrived, just across the river. And it still didn't fill the map.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.481,
+           "lat": 30.02,
+           "span": 14.499
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "just across the river.",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.163,
+           "lat": 30.928,
+           "span": 13.096
+          },
+          "highlight": [
+           "file:region8.geojson@neutral",
+           "file:county_loving.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mentone",
+            "lon": -103.5988,
+            "lat": 31.7057,
+            "kind": "pin",
+            "label": "Mentone"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Oil Next Door, and Nobody Stays",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Remember that county across the Pecos? This is Loving County. In the 2020 census it had sixty-four people, the smallest population of any county in the United States. And in September 2025 alone, its wells pumped more than eight million barrels of crude oil, the third most of any county in Texas.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Mentone Courthouse.JPG",
+       "on_screen_text": "The courthouse at Mentone, Loving County"
+      },
+      {
+       "type": "stat",
+       "at": "In the 2020 census",
+       "stat": {
+        "value": "64",
+        "label": "people in Loving County, 2020: the fewest of any US county",
+        "source": "US Census Bureau"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And in September 2025",
+       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
+       "on_screen_text": "A pumpjack in the Permian Basin"
+      },
+      {
+       "type": "stat",
+       "at": "its wells pumped more",
+       "stat": {
+        "value": "8.26 M",
+        "label": "barrels of crude from Loving County, September 2025 (3rd in Texas)",
+        "source": "Railroad Commission of Texas, preliminary data"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Loving County has never been big. It had thirty-three people in 1900, and even at its peak, in 1940, it had only two hundred and eighty-five.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "Loving County, people",
+        "unit": "people",
+        "data": [
+         [
+          "1900",
+          33
+         ],
+         [
+          "1920",
+          82
+         ],
+         [
+          "1940",
+          285
+         ],
+         [
+          "1960",
+          226
+         ],
+         [
+          "1980",
+          91
+         ],
+         [
+          "2000",
+          67
+         ],
+         [
+          "2020",
+          64
+         ],
+         [
+          "2025",
+          52
+         ]
+        ],
+        "source": "US Census Bureau, decennial census; 2025 estimate",
+        "highlight": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "Loving County sits on the Delaware Basin, the western half of the Permian, one of the richest oil fields on Earth. The same rock runs under Reeves County, inside our red block, around the town of Pecos. When fracking took off, thousands of workers poured in to drill it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.311,
+           "lat": 31.412,
+           "span": 4.948
+          },
+          "highlight": [
+           "file:county_loving.geojson@red",
+           "file:county_reeves.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Mentone",
+            "lon": -103.5988,
+            "lat": 31.7057,
+            "kind": "pin",
+            "label": "Mentone"
+           },
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The same rock runs",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.199,
+           "lat": 31.458,
+           "span": 5.305
+          },
+          "highlight": [
+           "file:county_loving.geojson@red",
+           "file:county_reeves.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mentone",
+            "lon": -103.5988,
+            "lat": 31.7057,
+            "kind": "pin",
+            "label": "Mentone"
+           },
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "When fracking took off,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.5,
+           "lat": 31.42,
+           "span": 0.1
+          },
+          "places": [
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And this isn't the region's first oil boom. In October 1926, a well on Ira Yates's ranch in southeastern Pecos County blew in, and a tent town sprang up around a red barn. The Yates field went on to produce more than two billion barrels of oil. The town that grew there was named Iraan, after Ira and his wife Ann. In 2020 it had about a thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.9,
+           "lat": 30.91,
+           "span": 0.35
+          },
+          "places": [
+           {
+            "name": "Iraan",
+            "lon": -101.8979,
+            "lat": 30.914,
+            "kind": "pin",
+            "label": "Iraan"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -101.9,
+             30.8
+            ],
+            "value": "1926",
+            "label": "YATES FIELD",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -101.9,
+           "lat": 30.91,
+           "span": 0.217
+          }
+         },
+         {
+          "at": 22,
+          "view": {
+           "lon": -101.9,
+           "lat": 30.91,
+           "span": 0.347
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "The Yates field went",
+       "stat": {
+        "value": "2 BILLION",
+        "label": "barrels from the Yates field by 1995",
+        "source": "Oil & Gas Journal via OSTI"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The town that grew",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.898,
+           "lat": 30.914,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Iraan",
+            "lon": -101.8979,
+            "lat": 30.914,
+            "kind": "pin",
+            "label": "Iraan"
+           }
+          ]
+         },
+         {
+          "at": 58,
+          "view": {
+           "lon": -101.898,
+           "lat": 30.914,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "But they didn't move here. They lived in man camps, long rows of company rooms built out in the scrub, in trailers and RV parks, and in motels rented by the month. One company built a whole camp of rooms just outside Pecos. Rents across the region shot up to their highest level in years, and teachers and nurses couldn't find homes. And because the workers were only passing through, most of them were never counted as living here at all.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
+       "on_screen_text": "Oil country, Permian Basin"
+      },
+      {
+       "type": "photo",
+       "at": "Rents across the region",
+       "photo": "File:An abandoned shoestore and adjacent structures in Pecos, the seat of Reeves County, Texas LCCN2014630697.tif",
+       "on_screen_text": "Pecos, Reeves County"
+      },
+      {
+       "type": "map",
+       "at": "And because the workers",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.37,
+           "lat": 31.404,
+           "span": 4.888
+          },
+          "highlight": [
+           "file:county_reeves.geojson@red",
+           "file:county_loving.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           },
+           {
+            "name": "Mentone",
+            "lon": -103.5988,
+            "lat": 31.7057,
+            "kind": "pin",
+            "label": "Mentone"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the census shows it. Since 2020, Reeves County has lost more than two thousand six hundred people, even with the oil still flowing. Between 2020 and 2025, more than three thousand two hundred more people moved out of Reeves than moved in. Loving County itself is down to about fifty. And the region as a whole peaked in 2000, at almost fifty-six thousand people. It has lost about six thousand since.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "Reeves County, people",
+        "unit": "people",
+        "data": [
+         [
+          "1950",
+          11745
+         ],
+         [
+          "1960",
+          17644
+         ],
+         [
+          "1980",
+          15801
+         ],
+         [
+          "2000",
+          13137
+         ],
+         [
+          "2010",
+          13783
+         ],
+         [
+          "2020",
+          14748
+         ],
+         [
+          "2025",
+          12138
+         ]
+        ],
+        "source": "US Census Bureau, decennial census; 2025 estimate",
+        "highlight": 6
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Between 2020 and 2025,",
+       "stat": {
+        "value": "-3,245",
+        "label": "net people moving from Reeves County to elsewhere in the US, 2020-2025",
+        "source": "US Census Bureau, population estimates v2025"
+       }
+      },
+      {
+       "type": "chart",
+       "at": "And the region as",
+       "chart": {
+        "type": "line",
+        "title": "Far West Texas, people (8 counties)",
+        "unit": "people",
+        "data": [
+         [
+          "1920",
+          30252
+         ],
+         [
+          "1940",
+          43723
+         ],
+         [
+          "1960",
+          51814
+         ],
+         [
+          "1980",
+          52465
+         ],
+         [
+          "2000",
+          55723
+         ],
+         [
+          "2010",
+          55540
+         ],
+         [
+          "2020",
+          53764
+         ],
+         [
+          "2025",
+          49702
+         ]
+        ],
+        "source": "US Census Bureau, decennial census; 2025 estimate",
+        "highlight": 4
+       }
+      }
+     ]
+    },
+    {
+     "text": "Be honest: would you take a job that pays well but means living in a trailer two weeks at a time, hundreds of miles from home?",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:An abandoned shoestore and adjacent structures in Pecos, the seat of Reeves County, Texas LCCN2014630697.tif",
+       "on_screen_text": "Pecos, Reeves County"
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Big oil money, but life in a man camp: yes or no?"
+     }
+    },
+    {
+     "text": "So even the biggest boom in the region's history didn't fill it up. And on its southern edge, the region was about to lose one of the oldest things it had: its neighbor across the river.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.027,
+           "lat": 30.474,
+           "span": 14.031
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And on its southern",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.046,
+           "lat": 29.297,
+           "span": 1.275
+          },
+          "places": [
+           {
+            "name": "Boquillas",
+            "lon": -102.9542,
+            "lat": 29.1853,
+            "kind": "pin",
+            "label": "Boquillas"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.0154,
+             29.1278
+            ],
+            "via": [
+             [
+              -103.0144,
+              29.1382
+             ],
+             [
+              -102.9957,
+              29.1612
+             ],
+             [
+              -102.9966,
+              29.1778
+             ],
+             [
+              -102.9773,
+              29.1862
+             ],
+             [
+              -102.9502,
+              29.1736
+             ],
+             [
+              -102.9442,
+              29.1892
+             ],
+             [
+              -102.9318,
+              29.1942
+             ],
+             [
+              -102.9178,
+              29.1907
+             ],
+             [
+              -102.9134,
+              29.2183
+             ],
+             [
+              -102.893,
+              29.2084
+             ],
+             [
+              -102.8672,
+              29.224
+             ],
+             [
+              -102.8714,
+              29.2416
+             ],
+             [
+              -102.9062,
+              29.2587
+             ],
+             [
+              -102.8993,
+              29.2691
+             ],
+             [
+              -102.9022,
+              29.2802
+             ],
+             [
+              -102.8883,
+              29.2919
+             ],
+             [
+              -102.8928,
+              29.3089
+             ],
+             [
+              -102.8872,
+              29.3113
+             ],
+             [
+              -102.8798,
+              29.3387
+             ],
+             [
+              -102.8837,
+              29.3481
+             ],
+             [
+              -102.8786,
+              29.3538
+             ],
+             [
+              -102.8616,
+              29.3516
+             ],
+             [
+              -102.8398,
+              29.3591
+             ],
+             [
+              -102.8452,
+              29.3744
+             ],
+             [
+              -102.8349,
+              29.3783
+             ],
+             [
+              -102.8256,
+              29.3967
+             ],
+             [
+              -102.8123,
+              29.4
+             ],
+             [
+              -102.8335,
+              29.4099
+             ],
+             [
+              -102.8273,
+              29.4194
+             ],
+             [
+              -102.831,
+              29.4443
+             ],
+             [
+              -102.8196,
+              29.4507
+             ],
+             [
+              -102.8256,
+              29.4577
+             ],
+             [
+              -102.8142,
+              29.4718
+             ]
+            ],
+            "to": [
+             -102.8142,
+             29.4722
+            ],
+            "mode": "line",
+            "label": "Rio Grande",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The River That Closed",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "For as long as anyone could remember, the Rio Grande here was less of a wall than a street. Families lived on both banks, shopped on both banks, and crossed in rowboats. Across from Big Bend National Park, the Mexican village of Boquillas lived on visitors who paddled over for lunch.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Boquillas Canyon, United States (Unsplash).jpg",
+       "on_screen_text": "Boquillas Canyon on the Rio Grande"
+      },
+      {
+       "type": "map",
+       "at": "Across from Big Bend",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.96,
+           "lat": 29.19,
+           "span": 0.25
+          },
+          "places": [
+           {
+            "name": "Boquillas",
+            "lon": -102.9542,
+            "lat": 29.1853,
+            "kind": "pin",
+            "label": "Boquillas"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "lived on visitors who",
+       "photo": "File:Gfp-mexico-boquillas-del-carmen-crossing-the-rio-grande.jpg",
+       "on_screen_text": "Crossing to Boquillas by boat"
+      }
+     ]
+    },
+    {
+     "text": "Then came September 11, 2001. In May 2002, the crossing at Boquillas was closed, with no date to reopen. The visitors stopped coming. By 2006, only nineteen families, about ninety to a hundred people, were left in a village that had had around three hundred.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "May 2002",
+        "label": "the Boquillas crossing closes after September 11",
+        "source": "NPR, 2013"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The visitors stopped coming.",
+       "photo": "File:Gfp-mexico-boquillas-del-carmen-houses-in-the-town.jpg",
+       "on_screen_text": "Boquillas del Carmen, Coahuila"
+      },
+      {
+       "type": "stat",
+       "at": "By 2006, only nineteen",
+       "stat": {
+        "value": "~100",
+        "label": "people left at Boquillas by 2006, of about 300",
+        "source": "Wikipedia: Boquillas del Carmen"
+       }
+      }
+     ]
+    },
+    {
+     "text": "It stayed closed for eleven years. In April 2013 a small official crossing finally opened again, a little station inside the national park, and the village came back, slowly. Mexico's 2020 census counted about two hundred people there. A river that had joined two small towns for generations had become a line between two countries.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "11 YEARS",
+        "label": "the crossing stays closed, 2002-2013",
+        "source": "NPR; KPBS, April 2013"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In April 2013 a",
+       "photo": "File:Gfp-mexico-boquillas-del-carmen-looking-at-the-town.jpg",
+       "on_screen_text": "Boquillas del Carmen today"
+      },
+      {
+       "type": "map",
+       "at": "A river that had",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.046,
+           "lat": 29.297,
+           "span": 1.275
+          },
+          "places": [
+           {
+            "name": "Boquillas",
+            "lon": -102.9542,
+            "lat": 29.1853,
+            "kind": "pin",
+            "label": "Boquillas"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.0154,
+             29.1278
+            ],
+            "via": [
+             [
+              -103.0144,
+              29.1382
+             ],
+             [
+              -102.9957,
+              29.1612
+             ],
+             [
+              -102.9966,
+              29.1778
+             ],
+             [
+              -102.9773,
+              29.1862
+             ],
+             [
+              -102.9502,
+              29.1736
+             ],
+             [
+              -102.9442,
+              29.1892
+             ],
+             [
+              -102.9318,
+              29.1942
+             ],
+             [
+              -102.9178,
+              29.1907
+             ],
+             [
+              -102.9134,
+              29.2183
+             ],
+             [
+              -102.893,
+              29.2084
+             ],
+             [
+              -102.8672,
+              29.224
+             ],
+             [
+              -102.8714,
+              29.2416
+             ],
+             [
+              -102.9062,
+              29.2587
+             ],
+             [
+              -102.8993,
+              29.2691
+             ],
+             [
+              -102.9022,
+              29.2802
+             ],
+             [
+              -102.8883,
+              29.2919
+             ],
+             [
+              -102.8928,
+              29.3089
+             ],
+             [
+              -102.8872,
+              29.3113
+             ],
+             [
+              -102.8798,
+              29.3387
+             ],
+             [
+              -102.8837,
+              29.3481
+             ],
+             [
+              -102.8786,
+              29.3538
+             ],
+             [
+              -102.8616,
+              29.3516
+             ],
+             [
+              -102.8398,
+              29.3591
+             ],
+             [
+              -102.8452,
+              29.3744
+             ],
+             [
+              -102.8349,
+              29.3783
+             ],
+             [
+              -102.8256,
+              29.3967
+             ],
+             [
+              -102.8123,
+              29.4
+             ],
+             [
+              -102.8335,
+              29.4099
+             ],
+             [
+              -102.8273,
+              29.4194
+             ],
+             [
+              -102.831,
+              29.4443
+             ],
+             [
+              -102.8196,
+              29.4507
+             ],
+             [
+              -102.8256,
+              29.4577
+             ],
+             [
+              -102.8142,
+              29.4718
+             ]
+            ],
+            "to": [
+             -102.8142,
+             29.4722
+            ],
+            "mode": "line",
+            "label": "Rio Grande",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Have you ever crossed a border on foot, or in a little boat? Tell us where in the comments.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Gfp-mexico-boquillas-del-carmen-crossing-the-rio-grande.jpg",
+       "on_screen_text": "The Rio Grande at Boquillas"
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Crossed a border on foot? Where?"
+     }
+    },
+    {
+     "text": "So the road, the railroad, the mines, the rain, the land and even the river all pushed people away. But at the very end of this story, something strange happened. Some people came to Far West Texas because it was empty.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.617,
+           "lat": 30.474,
+           "span": 12.16
+          },
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Some people came to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.27,
+           "lat": 30.454,
+           "span": 1.1
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Valentine",
+            "lon": -104.4983,
+            "lat": 30.5874,
+            "kind": "pin",
+            "label": "Valentine"
+           },
+           {
+            "name": "Prada Marfa",
+            "lon": -104.5203,
+            "lat": 30.6031,
+            "kind": "pin",
+            "label": "Prada Marfa"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Emptiness Became the Point",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "In 1971, an artist from New York named Donald Judd moved to Marfa. He bought old buildings, nearly forty thousand acres of ranch land and the old army fort, Fort D. A. Russell, and filled them with huge, simple works of art. In 1986, his foundation opened to the public. Today visitors come from around the world to see it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.02,
+           "lat": 30.31,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He bought old buildings,",
+       "photo": "File:2019-02-17 — CHINATI foundation – Marfa, Texas - 05.jpg",
+       "on_screen_text": "The Chinati Foundation, Marfa"
+      },
+      {
+       "type": "photo",
+       "at": "In 1986, his foundation",
+       "photo": "File:An art installation in Marfa, a surprising city in Presidio County, Texas LCCN2014630314.tif",
+       "on_screen_text": "Art in Marfa"
+      }
+     ]
+    },
+    {
+     "text": "In 2005, two European artists built a fake Prada shop beside Highway 90, near the tiny railroad stop of Valentine. It has shoes and bags in the window, and nobody inside. It's a joke about luxury in the middle of nowhere, and now travelers pull over just to photograph it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.27,
+           "lat": 30.454,
+           "span": 1.1
+          },
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           },
+           {
+            "name": "Valentine",
+            "lon": -104.4983,
+            "lat": 30.5874,
+            "kind": "pin",
+            "label": "Valentine"
+           },
+           {
+            "name": "Prada Marfa",
+            "lon": -104.5203,
+            "lat": 30.6031,
+            "kind": "pin",
+            "label": "Prada Marfa"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -104.3,
+           "lat": 30.5,
+           "span": 0.372
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It has shoes and",
+       "photo": "File:2014-03-28 Prada Marfa - 13501163555.jpg",
+       "on_screen_text": "Prada Marfa, Elmgreen & Dragset, 2005"
+      },
+      {
+       "type": "photo",
+       "at": "and now travelers pull",
+       "photo": "File:2014-03-28 Prada Marfa twilight.jpg",
+       "on_screen_text": "Prada Marfa at dusk"
+      }
+     ]
+    },
+    {
+     "text": "And the emptiness has one more gift: the dark. Since 1939, astronomers have watched the sky from McDonald Observatory in the Davis Mountains. In 2022, the land around it became the Greater Big Bend International Dark Sky Reserve, about fifteen thousand square miles, half the size of our red block, the largest in the world, and the first to cross a border, reaching from the Davis Mountains down into Mexico.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Sunset on Davis Mountains (52095257874).jpg",
+       "on_screen_text": "The Davis Mountains"
+      },
+      {
+       "type": "photo",
+       "at": "Since 1939, astronomers have",
+       "photo": "File:Distant view of two facilities at the McDonald Observatory on Mount Locke, above the city of Fort Davis in the Davis Mountains of West Texas LCCN2014630333.tif",
+       "on_screen_text": "McDonald Observatory, Mount Locke"
+      },
+      {
+       "type": "map",
+       "at": "In 2022, the land",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.822,
+           "lat": 31.042,
+           "span": 14.966
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "McDonald Observatory",
+            "lon": -104.0225,
+            "lat": 30.6797,
+            "kind": "pin",
+            "label": "McDonald Observatory"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -103.7,
+             28.5
+            ],
+            "value": "15,000 SQ MI",
+            "label": "DARK SKY RESERVE",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Even the oil industry now helps keep it dark. In 2018, oil and gas groups and the observatory put out lighting rules for the drilling sites near the mountains: lights pointed down at the work, shielded so that nothing shines straight up into the sky.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
+       "on_screen_text": "A drilling region that now dims its lights"
+      },
+      {
+       "type": "map",
+       "at": "lights pointed down at",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.822,
+           "lat": 29.906,
+           "span": 15.434
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region8.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "McDonald Observatory",
+            "lon": -104.0225,
+            "lat": 30.6797,
+            "kind": "pin",
+            "label": "McDonald Observatory"
+           },
+           {
+            "name": "Pecos",
+            "lon": -103.4932,
+            "lat": 31.4229,
+            "kind": "pin",
+            "label": "Pecos"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So why does almost nobody live in Far West Texas? Because it always had little water, and the courts and the cities could take even that. Because its towns were built for people passing through, its mines closed in one wartime year, and the drought drove the ranchers to town. Because the land stays in huge ranches and parks, and even an oil boom only sends workers who go home again.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.254,
+           "lat": 30.701,
+           "span": 13.007
+          },
+          "highlight": [
+           "file:region8.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Because it always had",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.879,
+           "lat": 30.888,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Comanche Springs",
+            "lon": -102.877,
+            "lat": 30.887,
+            "kind": "pin",
+            "label": "Comanche Springs"
+           }
+          ]
+         },
+         {
+          "at": 18,
+          "view": {
+           "lon": -102.879,
+           "lat": 30.888,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Because its towns were",
+       "photo": "File:A grain elevator in Marfa, a surprising city in Presidio County, Texas LCCN2014630341.tif",
+       "on_screen_text": "Marfa"
+      },
+      {
+       "type": "photo",
+       "at": "its mines closed in",
+       "photo": "File:VIEW OF TERLINGUA - NARA - 545895.jpg",
+       "on_screen_text": "Terlingua"
+      },
+      {
+       "type": "map",
+       "at": "Because the land stays",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -103.261,
+           "lat": 29.382,
+           "span": 2.892
+          },
+          "highlight": [
+           "file:park_bibe.geojson@accent"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and even an oil",
+       "photo": "File:Oil pumpjack in the Permian Basin.jpg",
+       "on_screen_text": "The Permian Basin"
+      }
+     ]
+    },
+    {
+     "text": "In 1920, about one Texan in every hundred and fifty lived out here. Today it's fewer than one in six hundred. But stand in Marfa on a clear night, under some of the darkest skies in the country, and you'll understand why the few who stay would never trade it for anywhere else.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Far West Texas, share of all Texans",
+        "unit": "%",
+        "data": [
+         [
+          "1920",
+          0.65
+         ],
+         [
+          "1950",
+          0.62
+         ],
+         [
+          "1970",
+          0.47
+         ],
+         [
+          "1990",
+          0.33
+         ],
+         [
+          "2010",
+          0.22
+         ],
+         [
+          "2025",
+          0.16
+         ]
+        ],
+        "source": "US Census Bureau; our calculation",
+        "highlight": 5
+       }
+      },
+      {
+       "type": "map",
+       "at": "But stand in Marfa",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.304,
+           "lat": 30.803,
+           "span": 13.871
+          },
+          "layer": "night",
+          "highlight": [
+           "file:region8.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Marfa",
+            "lon": -104.0207,
+            "lat": 30.3094,
+            "kind": "pin",
+            "label": "Marfa"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in Far West Texas",
+  "title_candidates": [
+   "Why Almost Nobody Lives in Far West Texas",
+   "Why Only 1 in 600 Texans Lives in Far West Texas",
+   "Why Texas's Emptiest Corner Is Still Empty"
+  ],
+  "description": "The eight counties between the Pecos River and El Paso are bigger than South Carolina, yet only about 50,000 people live there, fewer than one Texan in six hundred. Why? We follow the water first: Comanche Springs, pumped dry after a 1954 court ruling, and the Dell City water bought by El Paso. Then the towns built for people passing through, Fort Davis and the 1883 railroad water stops like Marfa, the Mexican Revolution, the silver of Shafter and the mercury of Terlingua that both gave up in 1942, the drought of the 1950s and the Sanderson flood of 1965. Then the ranches and parks that never come up for sale, the oil boom next door in Loving County, the Boquillas crossing that closed for eleven years, and the end: Marfa's art, Prada Marfa and the world's largest dark sky reserve.",
+  "tags": [
+   "Far West Texas",
+   "West Texas",
+   "Big Bend",
+   "Trans-Pecos",
+   "Marfa",
+   "Prada Marfa",
+   "Terlingua",
+   "Shafter",
+   "Comanche Springs",
+   "Loving County",
+   "Boquillas",
+   "McDonald Observatory",
+   "Fort Davis",
+   "why nobody lives in West Texas"
+  ],
+  "hashtags": [
+   "Texas",
+   "BigBend",
+   "Geography"
+  ],
+  "pinned_comment": "Would you trade a city for Far West Texas: a dark sky, a long drive to anywhere and a neighbour twenty miles away? Tell us what would make you stay."
+ }
+}

@@ -1707,3 +1707,9 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-19 ~03:40 TR: PENNSYLVANIA UPLOADED: MIuwAvRDUgc, private, publishAt 2027-01-17T23:00Z (18 Jan 02:00 TR), 4K,
   captions en, cover A set, both "Why Almost Nobody Lives Here" playlists. NEXT: Studio A/B (cover_A/B/C) + end screen
   (import WV iwClMflNnOw; box 1 = iwClMflNnOw specific); PA quiz 17 Jan 20:00 TR + card 18 Jan 02:30 TR = drafts for the user.
+- 2026-12-19 ~05:00 TR: FAR WEST TEXAS built: geo (make_regions.py, make_lines.py: rail/riogrande/pecos), helpers/shots/
+  build_script (141 shots: 64 map, 53 photo, 17 stat, 6 chart, 1 terrain3d), narration 2,905 words after fact softening,
+  factcheck.md 125 rows, 0 empty, 0 FIX (data/fill_factcheck.py), pronunciations.json. episode_check: ~17.1 min, notes only.
+  ElevenLabs: 82,810 credits before the read; cost ~7,012; FULL READ RUNNING (bn11377a4). NEXT: seams, commit voice/,
+  episode_check OK, full render on Actions (no storyboard: user asked for a video by morning), download, delete release.
+  PA Studio steps pending: video was still processing at ~03:50 (A/B + end screen disabled until then).

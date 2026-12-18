@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Jeff Davis County", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-104.1024, 31.1052], [-103.5851, 30.7665], [-103.44, 30.6659], [-103.8007, 30.4125], [-103.901, 30.4122], [-104.9798, 30.6293], [-104.1024, 31.1052]]]}}]}

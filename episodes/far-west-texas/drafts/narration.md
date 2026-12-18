@@ -20,9 +20,9 @@ P3: This is the region we're talking about: the eight counties between the Pecos
 
 P4: Now the guess everybody makes: it's a desert. And that part is true. In an average year the town of Presidio, on the Rio Grande, gets less than nine inches of rain. Near Houston, the town of Alvin gets fifty-five. The two big rivers that frame the region, the Rio Grande and the Pecos, are often thin and salty by the time they get here. Even the little rain there is comes mostly in summer storms, between May and September. And the mountains decide who gets it: a low range of hills between Alpine and Marfa blocks so much of the rain that Alpine, only half an hour away, ends up wetter than Marfa. [Marfa Public Radio: monsoon May-Sept; Paisano Pass] [NOAA normals 1991-2020: Presidio 8.92, Alvin 55.07 in]
 
-P5: But a desert alone doesn't explain it. El Paso sits in the same desert, and so do Phoenix and Las Vegas. Those cities found water and pulled it in. Far West Texas had water too, in springs that came up out of the rock. And what happened to the biggest of them tells you a lot about who this land was really working for.
+P5: But a desert alone doesn't explain it. El Paso sits in the same desert, and Phoenix and Las Vegas are just as dry. Those cities found water and pulled it in. Far West Texas had water too, in springs that came up out of the rock. And what happened to the biggest of them tells you a lot about who this land was really working for.
 
-P6: In Fort Stockton, in Pecos County, Comanche Springs once gushed out of the ground. Raiders and soldiers had camped beside it, and later the farmers downstream watered their fields with it. Then, around 1951, irrigation wells were drilled into the aquifer that fed the spring, and the water level began to drop. [research: Comanche Springs]
+P6: In Fort Stockton, in Pecos County, Comanche Springs once gushed out of the ground. The raiders' trail ran right past it, and later the farmers downstream watered their fields with it. Then, around 1951, irrigation wells were drilled into the aquifer that fed the spring, and the water level began to drop. [research: Comanche Springs]
 
 P7: The farmers downstream went to court to stop the pumping, and they sued Clayton Williams and twenty-five of his neighbors. In 1954 they lost. The court said the water under a man's land belonged to that man, and he could pump as much as he liked. By 1961, Comanche Springs had gone dry. That ruling is still the rule for groundwater in Texas today. The spring has flowed again now and then since 1986, in some winters, when the farms stop pumping. But it has never come back for good. [271 S.W.2d 503 (1954); USGS dry since 1961]
 
@@ -37,15 +37,15 @@ P10: So water was always scarce here, and the little there was could be pumped a
 
 P11: For centuries, this land was a road, not a place to stay. Comanche and Kiowa riders came down from the High Plains along a trail that crossed the region on its way to raid towns in northern Mexico. When the United States built a road from San Antonio to El Paso, it ran straight across that trail. [NPS FODA]
 
-P12: So the first American town out here was a fort. Fort Davis was founded in 1854, named after the Secretary of War, Jefferson Davis, to guard the road, the mail and the wagons heading west to California. After the Civil War, Black cavalry soldiers, the Buffalo Soldiers, rode patrols from it for years. Then, in 1891, the road was safe, the cattlemen had moved in, and the army simply left. [NPS: 23 Oct 1854; 9th Cavalry from 1867; abandoned 1891]
+P12: So one of the first American outposts out here was a fort. Fort Davis was founded in 1854, named after the Secretary of War, Jefferson Davis, to guard the road, the mail and the wagons heading west to California. After the Civil War, Black cavalry soldiers, the Buffalo Soldiers, rode patrols from it for years. Then, in 1891, the road was safe, the cattlemen had moved in, and the army simply left. Its stone and adobe buildings still stand today, as a national historic site. [NPS: 23 Oct 1854; 9th Cavalry from 1867; abandoned 1891]
 
 P13: The next builder was the railroad. In January 1883, tracks laid from the east and the west were joined near the Pecos River, and a second line now crossed the whole continent. Steam engines need water every few dozen miles, so the railroad needed stops, and it planted towns to give it them. [1883 in rail transport; Trains.com]
 
-P14: That is how Marfa began, as a water stop and freight depot on the new line. The story goes that a railroad executive's wife named it after a character in a Russian novel. [cityofmarfa.com: 'reportedly'; Popik doubts it] Alpine, Valentine, Sierra Blanca and Sanderson grew up along the same tracks. Every one of these towns was built for a train that only stopped long enough to drink. [Texas Almanac: Marfa 1883 water stop]
+P14: That is how Marfa began, as a water stop and freight depot on the new line. The story goes that a railroad executive's wife named it after a character in a Russian novel. [cityofmarfa.com: 'reportedly'; Popik doubts it] Alpine, Valentine, Sierra Blanca and Sanderson grew up along the same tracks. Towns like these were built for trains that only stopped long enough to drink. [Texas Almanac: Marfa 1883 water stop]
 
-P15: Then, in the 1910s, a war came to the river. The Mexican Revolution sent fighting into northern Mexico, and the United States sent cavalry to Marfa. The army even put up canvas hangars there, and biplanes flew out over the border to watch the fighting. In January 1914, about two thousand Mexican soldiers and refugees crossed at Presidio and were marched sixty miles north to Camp Marfa. [Texas Almanac; Chinati]
+P15: Then, in the 1910s, a war came to the river. The Mexican Revolution sent fighting into northern Mexico, and the United States sent cavalry to Marfa. The army even put up canvas hangars there, and biplanes flew patrols along the border. In January 1914, about two thousand Mexican soldiers and refugees crossed at Presidio and were marched sixty miles north to Camp Marfa. [Texas Almanac; Chinati]
 
-P16: Refugees, soldiers and ranch hands all showed up in the 1920 census, and Presidio County counted more than twelve thousand people. It has never had that many again. When the fighting in Mexico calmed down, the soldiers left, and in the 1930s a drought came. Today the county has about five thousand four hundred people, fewer than half. [population.tsv: 12,202 (1920) -> 5,433 (2025)]
+P16: With soldiers still stationed at Camp Marfa, the 1920 census counted more than twelve thousand people in Presidio County. It has never had that many again. After 1920 the fighting in Mexico calmed down, and in the 1930s a drought came. Today the county has about five thousand four hundred people, fewer than half. [population.tsv: 12,202 (1920) -> 5,433 (2025)]
 
 P17: [ASK] Think about it: would you move to a town that only exists because something else passes through it, a train, an army, a road?
 [ASK card: "Would you live in a town built for passers-by?"]
@@ -54,7 +54,7 @@ P18: Forts, rails and army camps had all filled the map with people for a while.
 
 ## 3. The Year the Mines Gave Up (tension)
 
-P19: The first was silver, at Shafter, in Presidio County. Its mine opened in 1883, the same year the railroad was finished. From 1883 to 1940, its mine recorded about thirty-one million ounces of silver, by far the most of any mine in Texas. Then came the Second World War. Miners left for the war and the factories, prices fell, and in September 1942 the mine closed. In 2000, Shafter had eleven people. Its old mining district is now on the National Register of Historic Places. [Wikipedia Shafter; NRHP district]
+P19: The first was silver, at Shafter, in Presidio County. Its mine opened in 1883, the same year the railroad was finished. From 1883 to 1940, its mine recorded about thirty-one million ounces of silver. Then came the Second World War. Miners left for the war and the factories, prices fell, and in September 1942 the mine closed. In 2000, Shafter had eleven people. Its old mining district is now on the National Register of Historic Places. [Wikipedia Shafter; NRHP district]
 
 P20: The second was mercury, at Terlingua, near the Big Bend. Its Chisos Mining Company was the biggest single producer of mercury in the United States by 1918. But production was falling, and on October first, 1942, a month after Shafter shut, the company filed for bankruptcy. In 1943 the whole property sold for just eighty-one thousand dollars. Today Terlingua is a ghost town that tourists drive out to see. [Handbook via HistoryNet]
 
@@ -75,9 +75,9 @@ P26: Out here, a ranch is not a farm with some cows. The land is so dry that one
 
 P26b: And the land paid for it. Ranches kept far more animals than the dry grass could feed, decade after decade, and the range wore thin. Sheep and goat herds in the Trans-Pecos peaked in the 1940s, and land that is grazed bare feeds even fewer animals, and fewer families, than before. [TPWD Trans-Pecos history]
 
-P27: A ranch like that holds a single family where a farming county back east would hold thousands. And these ranches rarely change hands. When they do, they are usually sold whole, as another ranch. There is no edge of town where a farm gets cut into house lots, because there is no town pushing out against it.
+P27: A ranch like that might be home to a single family. There is no edge of town where a farm gets cut into house lots, because there is no town pushing out against it.
 
-P28: The biggest owners of all are the parks. In 1944, Texas handed the land along the Big Bend to the nation, after Congress had approved the idea back in 1935, and Big Bend National Park was born: more than eight hundred thousand acres, or about twelve hundred and fifty square miles, one of the biggest parks in the whole national park system. In 1988, the state bought a huge ranch next door, and it grew into Big Bend Ranch State Park, more than three hundred thousand acres. [NPS fact sheet; TPWD]
+P28: The biggest owners of all are the parks. In 1944, Texas handed the land along the Big Bend to the nation, after Congress had approved the idea back in 1935 and the state had gathered up the land, and Big Bend National Park was born: more than eight hundred thousand acres, or about twelve hundred and fifty square miles, one of the biggest parks in the whole national park system. In 1988, the state bought a huge ranch next door, and it grew into Big Bend Ranch State Park, more than three hundred thousand acres. [NPS fact sheet; TPWD]
 
 P29: Together that is more than a million acres, about seventeen hundred square miles, where almost nobody will ever build a house. And people do come: in 2024, Big Bend National Park counted more than five hundred and sixty thousand visits. That's about fifty-nine visits for every person who lives in Brewster County. [801,163 + ~311,000 acres; NPS 2024: 561,459; Brewster 9,458]
 
@@ -96,7 +96,7 @@ P33: Loving County sits on the Delaware Basin, the western half of the Permian, 
 
 P33b: And this isn't the region's first oil boom. In October 1926, a well on Ira Yates's ranch in southeastern Pecos County blew in, and a tent town sprang up around a red barn. The Yates field went on to produce more than two billion barrels of oil. The town that grew there was named Iraan, after Ira and his wife Ann. In 2020 it had about a thousand people. [THC marker; OSTI; Census 2020: 1,055]
 
-P34: But they didn't move here. They lived in man camps, long rows of company rooms built out in the scrub, in trailers and RV parks, and in motels rented by the month. Rents across the region shot up to their highest level in years, and teachers and nurses couldn't find homes. [Bloomberg 2018: highest since at least 2005] Many of them worked here for weeks at a time, then drove home to families somewhere else. [Bloomberg 2018; Marketplace 2018; Texas Tribune]
+P34: But they didn't move here. They lived in man camps, long rows of company rooms built out in the scrub, in trailers and RV parks, and in motels rented by the month. One company built a whole camp of rooms just outside Pecos. Rents across the region shot up to their highest level in years, and teachers and nurses couldn't find homes. [Bloomberg 2018: highest since at least 2005] And because the workers were only passing through, most of them were never counted as living here at all. [Bloomberg 2018; Marketplace 2018; Texas Tribune]
 
 P35: And the census shows it. Since 2020, Reeves County has lost more than two thousand six hundred people, even with the oil still flowing. Between 2020 and 2025, more than three thousand two hundred more people moved out of Reeves than moved in. Loving County itself is down to about fifty. And the region as a whole peaked in 2000, at almost fifty-six thousand people. It has lost about six thousand since. [population.tsv: 55,723 (2000) -> 49,702 (2025)] [population.tsv: 14,748 -> 12,138; domestic -3,245; Loving 52]
 
@@ -111,7 +111,7 @@ P38: For as long as anyone could remember, the Rio Grande here was less of a wal
 
 P39: Then came September 11, 2001. In May 2002, the crossing at Boquillas was closed, with no date to reopen. The visitors stopped coming. By 2006, only nineteen families, about ninety to a hundred people, were left in a village that had had around three hundred. [NPR 2013; Wikipedia Boquillas del Carmen]
 
-P40: It stayed closed for eleven years. In April 2013 a small official crossing finally opened again, and the village came back, slowly. Mexico's 2020 census counted about two hundred people there. A river that had joined two small towns for generations had become a line between two countries. [KPBS/NPR 10 Apr 2013; INEGI 2020: 202]
+P40: It stayed closed for eleven years. In April 2013 a small official crossing finally opened again, a little station inside the national park, and the village came back, slowly. Mexico's 2020 census counted about two hundred people there. A river that had joined two small towns for generations had become a line between two countries. [KPBS/NPR 10 Apr 2013; INEGI 2020: 202]
 
 P41: [ASK] Have you ever crossed a border on foot, or in a little boat? Tell us where in the comments.
 [ASK card: "Crossed a border on foot? Where?"]
@@ -120,7 +120,7 @@ P42: So the road, the railroad, the mines, the rain, the land and even the river
 
 ## Ending: The Emptiness Became the Point (calm)
 
-P43: In 1971, an artist from New York named Donald Judd moved to Marfa. He bought old buildings, nearly forty thousand acres of ranch land and the old army fort, Fort D. A. Russell, and filled them with huge, simple works of art. In 1986, his foundation opened to the public. Today people fly in from around the world to see it. [Chinati; NPR 2009]
+P43: In 1971, an artist from New York named Donald Judd moved to Marfa. He bought old buildings, nearly forty thousand acres of ranch land and the old army fort, Fort D. A. Russell, and filled them with huge, simple works of art. In 1986, his foundation opened to the public. Today visitors come from around the world to see it. [Chinati; NPR 2009]
 
 P44: In 2005, two European artists built a fake Prada shop beside Highway 90, near the tiny railroad stop of Valentine. It has shoes and bags in the window, and nobody inside. It's a joke about luxury in the middle of nowhere, and now travelers pull over just to photograph it. [Prada Marfa, Elmgreen & Dragset 2005]
 

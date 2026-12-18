@@ -1695,3 +1695,12 @@ comment. Audio of the long render was never checked. No further work planned unl
   PA community quiz/card drafts: write, keep for the user's morning OK (do not post).
   (2) Far West Texas: demand re-check, research, outline, script, factcheck, voice (credits check), render on Actions,
   download, report in the morning.
+- 2026-12-19 ~03:00 TR: FAR WEST TEXAS (slug far-west-texas, 24 Jan 2027 23:00 UTC): competitors.md, data/population.tsv
+  (make_population.py), research.md (all stories web-checked, sources inline), drafts/narration.md draft 1 = 2,901 words
+  (PA 2,982 -> 17:47; NC 2,836 -> 16:21), hook_check 9/10 (only miss = checker reads "thirty-two million" as two numbers).
+  Title (Claude's pick, user pre-approved recommended): "Why Almost Nobody Lives in Far West Texas". Region = 8 counties
+  Brewster, Culberson, Hudspeth, Jeff Davis, Pecos, Presidio, Reeves, Terrell (FIPS 48043 109 229 243 371 377 389 443);
+  Loving 48301 "just across the river". NEXT: geo/make_regions.py (region8, El Paso, Loving, counties, Big Bend NP),
+  helpers.py/shots.py/build_script.py copied from northern-pennsylvania and rewritten, find_media per chapter,
+  claim_log fact-check, episode_check, cover_photo.json, then ElevenLabs full read (credits check) + storyboard/full render.
+  PA 4K: frame_audit approved; upscale running (bp50zqhd3); then upload publishAt 2027-01-17T23:00Z + Studio steps.

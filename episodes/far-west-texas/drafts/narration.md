@@ -6,13 +6,13 @@ digits, US units. Region in every number: the eight counties between the Pecos R
 
 ## Hook (curious)
 
-P0: Texas has almost thirty-two million people, and it adds more every single year. But look at this red block at its western tip. It is bigger than South Carolina, and only about fifty thousand people live in all of it. That's fewer than one Texan in every six hundred. [population.tsv 2025: 49,702 of 31,709,821 = 1 in 638; land 30,443 vs SC 30,064 sq mi]
+P0: Texas has almost thirty-two million people, and it adds more every year. But look at this red block at its western tip. It is bigger than South Carolina, yet only about fifty thousand people live in all of it. So why does almost nobody live in Far West Texas? [population.tsv 2025: 49,702 of 31,709,821; land 30,443 vs SC 30,064 sq mi]
 
-P0b: Look at Texas at night from space. The east is a sheet of light, from Dallas down to Houston and San Antonio. But out here at the western tip, most of the land is dark, with only a few small dots where the towns are. [VIIRS night lights, own map]
+P0b: Look at it at night from space. The east of the state is a sheet of light, from Dallas down to Houston and San Antonio. But out here, most of the land is dark, with only a few small dots where the towns are. [VIIRS night lights, own map]
 
-P1: Right next door, El Paso County fits almost nine hundred thousand people onto a thirtieth of that land. And just across the river to the east lies a county where the 2020 census found only sixty-four people, sitting on one of the busiest oil fields in America. [El Paso 877,858 on 1,013 sq mi; Loving 64 (2020), RRC Sept 2025]
+P1: Right next door, El Paso County is only a thirtieth of that size. Yet almost nine hundred thousand people live there. And just across the river to the east lies a county where the last census found only sixty-four people, sitting on one of the busiest oil fields in America. [El Paso 877,858 on 1,013 sq mi; Loving 64 (2020), RRC Sept 2025]
 
-P2: So why does almost nobody live in Far West Texas? Today on Ink & Orbit we follow a railroad that built towns just to water its engines, a spring that a court let run dry, a silver mine that shut in the middle of a war, and a border crossing that closed for eleven years. The first reason is the one everybody guesses, and it is only half right.
+P2: Today on Ink & Orbit we follow a railroad that built towns just to water its engines, a spring that a court let run dry, a silver mine that shut in the middle of a war, and a border crossing that closed for eleven years. The first reason is the one everybody guesses, and it is only half right.
 
 ## 1. West of the Pecos (curious)
 
@@ -41,7 +41,7 @@ P12: So the first American town out here was a fort. Fort Davis was founded in 1
 
 P13: The next builder was the railroad. In January 1883, tracks laid from the east and the west were joined near the Pecos River, and a second line now crossed the whole continent. Steam engines need water every few dozen miles, so the railroad needed stops, and it planted towns to give it them. [1883 in rail transport; Trains.com]
 
-P14: That is how Marfa began, as a water stop and freight depot on the new line. Alpine, Valentine, Sierra Blanca and Sanderson grew up along the same tracks. Every one of these towns was built for a train that only stopped long enough to drink. [Texas Almanac: Marfa 1883 water stop]
+P14: That is how Marfa began, as a water stop and freight depot on the new line. The story goes that a railroad executive's wife named it after a character in a Russian novel. [cityofmarfa.com: 'reportedly'; Popik doubts it] Alpine, Valentine, Sierra Blanca and Sanderson grew up along the same tracks. Every one of these towns was built for a train that only stopped long enough to drink. [Texas Almanac: Marfa 1883 water stop]
 
 P15: Then, in the 1910s, a war came to the river. The Mexican Revolution sent fighting into northern Mexico, and the United States sent cavalry to Marfa. The army even put up canvas hangars there, and biplanes flew out over the border to watch the fighting. In January 1914, about two thousand Mexican soldiers and refugees crossed at Presidio and were marched sixty miles north to Camp Marfa. [Texas Almanac; Chinati]
 
@@ -54,7 +54,7 @@ P18: Forts, rails and army camps had all filled the map with people for a while.
 
 ## 3. The Year the Mines Gave Up (tension)
 
-P19: The first was silver, at Shafter, in Presidio County. Its mine opened in 1883, the same year the railroad was finished. From 1883 to 1940, its mine recorded about thirty-one million ounces of silver, by far the most of any mine in Texas. Then came the Second World War. Miners left for the war and the factories, prices fell, and in September 1942 the mine closed. In 2000, Shafter had eleven people. [Wikipedia Shafter; NRHP district]
+P19: The first was silver, at Shafter, in Presidio County. Its mine opened in 1883, the same year the railroad was finished. From 1883 to 1940, its mine recorded about thirty-one million ounces of silver, by far the most of any mine in Texas. Then came the Second World War. Miners left for the war and the factories, prices fell, and in September 1942 the mine closed. In 2000, Shafter had eleven people. Its old mining district is now on the National Register of Historic Places. [Wikipedia Shafter; NRHP district]
 
 P20: The second was mercury, at Terlingua, near the Big Bend. Its Chisos Mining Company was the biggest single producer of mercury in the United States by 1918. But production was falling, and on October first, 1942, a month after Shafter shut, the company filed for bankruptcy. In 1943 the whole property sold for just eighty-one thousand dollars. Today Terlingua is a ghost town that tourists drive out to see. [Handbook via HistoryNet]
 
@@ -77,7 +77,7 @@ P26b: And the land paid for it. Ranches kept far more animals than the dry grass
 
 P27: A ranch like that holds a single family where a farming county back east would hold thousands. And these ranches rarely change hands. When they do, they are usually sold whole, as another ranch. There is no edge of town where a farm gets cut into house lots, because there is no town pushing out against it.
 
-P28: The biggest owners of all are the parks. In 1944, Texas handed the land along the Big Bend to the nation, after Congress had approved the idea back in 1935, and Big Bend National Park was born: more than eight hundred thousand acres, or about twelve hundred and fifty square miles. In 1988, the state bought a huge ranch next door, and it grew into Big Bend Ranch State Park, more than three hundred thousand acres. [NPS fact sheet; TPWD]
+P28: The biggest owners of all are the parks. In 1944, Texas handed the land along the Big Bend to the nation, after Congress had approved the idea back in 1935, and Big Bend National Park was born: more than eight hundred thousand acres, or about twelve hundred and fifty square miles, one of the biggest parks in the whole national park system. In 1988, the state bought a huge ranch next door, and it grew into Big Bend Ranch State Park, more than three hundred thousand acres. [NPS fact sheet; TPWD]
 
 P29: Together that is more than a million acres, about seventeen hundred square miles, where almost nobody will ever build a house. And people do come: in 2024, Big Bend National Park counted more than five hundred and sixty thousand visits. That's about fifty-nine visits for every person who lives in Brewster County. [801,163 + ~311,000 acres; NPS 2024: 561,459; Brewster 9,458]
 
@@ -96,7 +96,7 @@ P33: Loving County sits on the Delaware Basin, the western half of the Permian, 
 
 P33b: And this isn't the region's first oil boom. In October 1926, a well on Ira Yates's ranch in southeastern Pecos County blew in, and a tent town sprang up around a red barn. The Yates field went on to produce more than two billion barrels of oil. The town that grew there was named Iraan, after Ira and his wife Ann. In 2020 it had about a thousand people. [THC marker; OSTI; Census 2020: 1,055]
 
-P34: But they didn't move here. They lived in man camps, in rows of trailers and RV parks, and in motels rented by the month. Rents across the region shot up to their highest level in years, and teachers and nurses couldn't find homes. [Bloomberg 2018: highest since at least 2005] Many of them worked here for weeks at a time, then drove home to families somewhere else. [Bloomberg 2018; Marketplace 2018; Texas Tribune]
+P34: But they didn't move here. They lived in man camps, long rows of company rooms built out in the scrub, in trailers and RV parks, and in motels rented by the month. Rents across the region shot up to their highest level in years, and teachers and nurses couldn't find homes. [Bloomberg 2018: highest since at least 2005] Many of them worked here for weeks at a time, then drove home to families somewhere else. [Bloomberg 2018; Marketplace 2018; Texas Tribune]
 
 P35: And the census shows it. Since 2020, Reeves County has lost more than two thousand six hundred people, even with the oil still flowing. Between 2020 and 2025, more than three thousand two hundred more people moved out of Reeves than moved in. Loving County itself is down to about fifty. And the region as a whole peaked in 2000, at almost fifty-six thousand people. It has lost about six thousand since. [population.tsv: 55,723 (2000) -> 49,702 (2025)] [population.tsv: 14,748 -> 12,138; domestic -3,245; Loving 52]
 
@@ -109,7 +109,7 @@ P37: So even the biggest boom in the region's history didn't fill it up. And on 
 
 P38: For as long as anyone could remember, the Rio Grande here was less of a wall than a street. Families lived on both banks, shopped on both banks, and crossed in rowboats. Across from Big Bend National Park, the Mexican village of Boquillas lived on visitors who paddled over for lunch.
 
-P39: Then came September 11, 2001. In May 2002, the crossing at Boquillas was closed, with no date to reopen. The visitors stopped coming. By 2006, only about ninety to a hundred people were left in a village that had had around three hundred. [NPR 2013; Wikipedia Boquillas del Carmen]
+P39: Then came September 11, 2001. In May 2002, the crossing at Boquillas was closed, with no date to reopen. The visitors stopped coming. By 2006, only nineteen families, about ninety to a hundred people, were left in a village that had had around three hundred. [NPR 2013; Wikipedia Boquillas del Carmen]
 
 P40: It stayed closed for eleven years. In April 2013 a small official crossing finally opened again, and the village came back, slowly. Mexico's 2020 census counted about two hundred people there. A river that had joined two small towns for generations had become a line between two countries. [KPBS/NPR 10 Apr 2013; INEGI 2020: 202]
 

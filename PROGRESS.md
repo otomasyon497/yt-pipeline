@@ -1665,3 +1665,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   yt-pipeline\northern-california), end screen import from WV iwClMflNnOw with box 1 = Eastern Oregon SLezbWJOSdw; community quiz
   + video card drafts to the USER first; pinned comment after publish (11 Jan 02:00 TR). PA: when the render lands, fetch with
   -Delete, tell the user (path, length), covers via package.py.
+- 2026-12-18 ~23:40 TR: NORTHERN CALIFORNIA UPLOADED: MJtPXWn3bDU, private, publishAt 2027-01-10T23:00Z, 4K file (3,259 MB),
+  captions en, cover set, both "Why Almost Nobody Lives Here" playlists. (venv python lacks google.auth: run yt_upload.py with the
+  SYSTEM python.) User approved ALL community drafts ("evet, hepsini zamanla kur"): 23 Dec map quiz, 25 Dec vote, 30 Dec number
+  guess, 1 Jan cabin poll, 6 Jan NC map quiz, 8 Jan poll, 10 Jan NC quiz + 11 Jan 02:30 NC card -> scheduling in Chrome now.
+  NEXT: Studio for NC: A/B covers A/B/C, end screen import WV iwClMflNnOw, box 1 Eastern Oregon SLezbWJOSdw.

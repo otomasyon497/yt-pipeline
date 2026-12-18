@@ -1611,3 +1611,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 ~05:25 TR: FULL RENDER 50190338945 DONE (after 50187556696 stopped at the map sharpness check: both dam wipes widened to 0.22 deg).
   Video 16:20.6, 1080p, in C:\Users\MONSTER\Videos\yt-pipeline\northern-california\northern-california.mp4; release, tag and artifacts deleted.
   ElevenLabs 90,018 credits left. WAITING for the user's review; no upload before the OK.
+- 2026-12-18 ~06:30 TR: NORTHERN PENNSYLVANIA STARTED (17 Jan; user: "start the next topic while I watch Northern California").
+  Slug northern-pennsylvania. Demand re-checked today: PASS (8 at 3x+, best 84x; no rival made the clean "why empty" explainer).
+  competitors.md (5 transcripts), research.md, data/make_population.py + measure_land.py, drafts/openings.txt, outline.md (gate 1
+  draft). KEY FACTS (own data): the 12 Pennsylvania Wilds counties have FEWER people than in 1900 (481,664 vs 499,856) while the state
+  doubled; 22.9 % of the land, 3.69 % of the people; 34.1 % public land (PAD-US); 39.7 % flat (Cameron/Potter 24 %, Lancaster 83 %);
+  Forest County 38 % prisoners (2020); the 3 least populous counties of PA are all here. Openings A/B/C 10/10 hook_check; titles 1-5.
+  NEXT: user picks title + opening at gate 1; meanwhile verify the leads (oil shares, forest %, Kinzua dates, I-80/I-84, DEP wells).

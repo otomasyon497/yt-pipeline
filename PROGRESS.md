@@ -1658,3 +1658,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-18 ~21:40 TR: PA storyboard 50322825478 SUCCESS: video 17:48 (1067.5 s, 106 units), 13 sheets in
   Videos\yt-pipeline\northern-pennsylvania\storyboard\storyboard; artifact deleted. Waiting for the user's look at the sheets and
   the California OK; then the full PA render.
+- 2026-12-18 ~22:00 TR: USER OK on California ("videoyu izledim 4k yap yükle") + "pennsylvania için devam". RUNNING: frame_audit
+  record for NC (local task b0hasp5ad); PA FULL RENDER 50374038899 (watcher bo356upkt). NC NEXT, in order: frame_audit --approve
+  "the user watched the whole render and approved it, 2026-12-18" (+ --accept-flags if any); upscale_4k.py northern-california;
+  yt_upload.py northern-california --publish-at 2027-01-10T23:00:00Z; Studio via Chrome: A/B covers (cover_A/B/C.jpg in Videos\
+  yt-pipeline\northern-california), end screen import from WV iwClMflNnOw with box 1 = Eastern Oregon SLezbWJOSdw; community quiz
+  + video card drafts to the USER first; pinned comment after publish (11 Jan 02:00 TR). PA: when the render lands, fetch with
+  -Delete, tell the user (path, length), covers via package.py.

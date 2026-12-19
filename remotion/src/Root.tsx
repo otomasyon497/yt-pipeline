@@ -1,6 +1,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Episode} from './Episode';
+import {ChartScene} from './scenes/ChartScene';
 import {Thumbnail} from './Thumbnail';
 import type {Timeline} from './types';
 
@@ -26,6 +27,16 @@ export const RemotionRoot: React.FC = () => (
 		width={1080}
 		height={1920}
 		defaultProps={{text: 'Sample Title', background: 'thumb_V.jpg', layout: 'vsplit' as const}}
+	/>
+	{/* One chart alone, for tools/chart_check.py: the drawn chart as a still, checked before every render. */}
+	<Composition
+		id="ChartStill"
+		component={ChartScene}
+		durationInFrames={400}
+		fps={24}
+		width={1920}
+		height={1080}
+		defaultProps={{chart: {type: 'line' as const, title: 'Sample', unit: 'people', data: [['2000', 1], ['2025', 2]] as [string, number][]}}}
 	/>
 	<Composition
 		id="Episode"

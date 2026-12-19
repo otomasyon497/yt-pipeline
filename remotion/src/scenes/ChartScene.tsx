@@ -20,7 +20,13 @@ const Title: React.FC<{text: string | null | undefined; p: number}> = ({text, p}
 // Everything stays above y ~ 880: captions sit at the bottom of the frame.
 // 2,063 / 55.5 / 0.7: whole numbers from 100 up, one decimal below.
 // Decimals follow the data: 150.6 stays 150.6, whole-number series stay whole while they count up.
-const decimalsOf = (chart: ChartSpec) => (chart.data.some(([, v]) => !Number.isInteger(v)) ? 1 : 0);
+// Shares under 1 (0.65 %, 0.16 %) keep two decimals: one decimal showed 0.22 and 0.16 both as 0.2 (Far West Texas).
+const decimalsOf = (chart: ChartSpec) => {
+	const vals = chart.data.map(([, v]) => v);
+	if (vals.every((v) => Number.isInteger(v))) return 0;
+	const small = Math.max(...vals.map(Math.abs)) < 1 && vals.some((v) => Math.abs(v * 10 - Math.round(v * 10)) > 1e-9);
+	return small ? 2 : 1;
+};
 // Large values usually lose their decimals (2,063 not 2,063.0), but a narrow series of large values (lake levels such
 // as 4,189.4 and 4,211.6 ft) keeps them: rounding would hide the change the chart is about.
 const keepsDecimals = (chart: ChartSpec) => {
@@ -31,9 +37,119 @@ const keepsDecimals = (chart: ChartSpec) => {
 };
 const num = (v: number, dec = 0, keep = false) => {
 	const d = Math.abs(v) >= 1000 && !keep ? 0 : dec;
-	return (d ? Math.round(v * 10) / 10 : Math.round(v)).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+	return (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 };
 const fmt = (v: number, unit: string, dec = 0, keep = false) => `${num(v, dec, keep)}${unit}`;
+
+// ---- Label layout. Close years on a true time axis (2020 and 2025 out of 1900-2025) used to print over each other,
+// and values over each other and under the line (user, Far West Texas 2026-12-19). tools/chart_check.py shows every chart.
+// Widths: Inter 500 digits ~0.6 em; Bebas Neue digits ~0.42 em, comma and point ~0.2 em; Bebas caps 0.7 em high.
+const bodyWidth = (s: string, size: number) => s.length * size * 0.6;
+const displayWidth = (s: string, size: number) => [...s].reduce((a, ch) => a + (ch === ',' || ch === '.' ? 0.2 : 0.42), 0) * size;
+const CAP = 0.7;
+
+// Centres for labels near their (ascending) anchors, at least `gap` apart and inside [lo, hi]: labels that would touch
+// form a group placed as close to its anchors as it can be (least squares); a group that then touches the one before merges.
+const spreadLabels = (anchors: number[], widths: number[], gap: number, lo: number, hi: number): number[] => {
+	type G = {i: number; j: number; x: number}; // labels i..j, left edge x
+	const span = (g: G) => widths.slice(g.i, g.j + 1).reduce((a, w) => a + w, 0) + gap * (g.j - g.i);
+	const place = (g: G) => {
+		let off = 0;
+		let sum = 0;
+		for (let k = g.i; k <= g.j; k++) {
+			sum += anchors[k] - (off + widths[k] / 2);
+			off += widths[k] + gap;
+		}
+		g.x = Math.max(Math.min(sum / (g.j - g.i + 1), hi - span(g)), lo);
+	};
+	const groups: G[] = [];
+	anchors.forEach((_, k) => {
+		const g: G = {i: k, j: k, x: 0};
+		place(g);
+		groups.push(g);
+		while (groups.length > 1) {
+			const b = groups[groups.length - 1];
+			const a = groups[groups.length - 2];
+			if (a.x + span(a) + gap <= b.x) break;
+			const m: G = {i: a.i, j: b.j, x: 0};
+			place(m);
+			groups.splice(-2, 2, m);
+		}
+	});
+	const out: number[] = [];
+	groups.forEach((g) => {
+		let x = g.x;
+		for (let k = g.i; k <= g.j; k++) {
+			out.push(x + widths[k] / 2);
+			x += widths[k] + gap;
+		}
+	});
+	return out;
+};
+
+type Box = {x0: number; y0: number; x1: number; y1: number};
+const overlaps = (a: Box, b: Box, pad: number) => a.x0 - pad < b.x1 && b.x0 - pad < a.x1 && a.y0 - pad < b.y1 && b.y0 - pad < a.y1;
+
+// Value labels of a line: the highlighted point first, then left to right, each takes the first free spot around its
+// point (above, then beside, below, higher) that touches no other label, no dot, not the line and stays above the axis.
+const placeValues = (
+	xs: number[],
+	ys: number[],
+	texts: string[],
+	sizes: number[],
+	first: number,
+	keepOut: Box[],
+	floor: number,
+): {x: number; y: number}[] => {
+	const n = xs.length;
+	const samples: [number, number][] = [];
+	for (let i = 1; i < n; i++) {
+		const steps = Math.max(1, Math.ceil(Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) / 6));
+		for (let k = 0; k <= steps; k++) samples.push([xs[i - 1] + ((xs[i] - xs[i - 1]) * k) / steps, ys[i - 1] + ((ys[i] - ys[i - 1]) * k) / steps]);
+	}
+	const dots: Box[] = xs.map((x, i) => ({x0: x - 17, y0: ys[i] - 17, x1: x + 17, y1: ys[i] + 17}));
+	const placed: Box[] = [];
+	const out: {x: number; y: number}[] = new Array(n);
+	const order = [first, ...xs.map((_, i) => i).filter((i) => i !== first)];
+	order.forEach((i) => {
+		const w = displayWidth(texts[i], sizes[i]);
+		const h = sizes[i] * CAP;
+		const x = xs[i];
+		const y = ys[i];
+		// Centre x and baseline y of each candidate spot.
+		const spots: [number, number][] = [
+			[x, y - 34],
+			[x + w / 2 + 26, y + h / 2],
+			[x - w / 2 - 26, y + h / 2],
+			[x + w / 2 + 16, y - 22],
+			[x - w / 2 - 16, y - 22],
+			[x, y + 34 + h],
+			[x, y - 44 - h],
+		];
+		let best = spots[0];
+		let bestCost = Infinity;
+		for (const [cx, by] of spots) {
+			const b: Box = {x0: cx - w / 2, y0: by - h, x1: cx + w / 2, y1: by};
+			if (b.x0 < 30 || b.x1 > 1890 || b.y0 < 200 || b.y1 > floor) continue;
+			const labels = placed.filter((o) => overlaps(b, o, 16)).length + keepOut.filter((o) => overlaps(b, o, 10)).length;
+			// A value must read as its own point's: nearer to its dot than to any other.
+			const d = (k: number) => Math.hypot(Math.max(b.x0 - xs[k], 0, xs[k] - b.x1), Math.max(b.y0 - ys[k], 0, ys[k] - b.y1));
+			const own = d(i);
+			const stray = xs.some((_, k) => k !== i && d(k) < own) ? 1 : 0;
+			const dotHits = dots.filter((d, k) => k !== i && overlaps(b, d, 4)).length + (overlaps(b, dots[i], 2) ? 1 : 0);
+			const lineHits = samples.filter(([sx, sy]) => sx > b.x0 - 6 && sx < b.x1 + 6 && sy > b.y0 - 6 && sy < b.y1 + 6).length;
+			const cost = labels * 1000 + dotHits * 100 + stray * 50 + lineHits;
+			if (cost < bestCost) {
+				bestCost = cost;
+				best = [cx, by];
+			}
+			if (cost === 0) break;
+		}
+		out[i] = {x: best[0], y: best[1]};
+		placed.push({x0: best[0] - w / 2, y0: best[1] - h, x1: best[0] + w / 2, y1: best[1]});
+	});
+	return out;
+};
 
 const Bars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	const refV = chart.ref ? chart.ref[0] : 0;
@@ -126,6 +242,12 @@ const Line: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	const valueSize = n > 6 ? 44 : 56;
 	const dec = decimalsOf(chart);
 	const keep = keepsDecimals(chart);
+	const labelX = spreadLabels(xs, chart.data.map(([label]) => bodyWidth(label, 34)), 22, 170, 1750);
+	const texts = vals.map((v) => num(v, dec, keep));
+	const sizes = vals.map((_, i) => (i === hiIdx ? valueSize + 14 : valueSize));
+	const unitBox: Box[] = chart.unit.trim() ? [{x0: 1720 - bodyWidth(chart.unit.trim(), 30), y0: 222, x1: 1720, y1: 256}] : [];
+	const refBox: Box[] = chart.ref ? [{x0: 210, y0: yOf(chart.ref[0]) + 10, x1: 210 + bodyWidth(chart.ref[1], 32), y1: yOf(chart.ref[0]) + 46}] : [];
+	const at = placeValues(xs, ys, texts, sizes, Math.min(Math.max(hiIdx, 0), n - 1), [...unitBox, ...refBox], 788);
 	return (
 		<>
 			{chart.unit.trim() ? (
@@ -150,10 +272,12 @@ const Line: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 				return (
 					<g key={`${label}${i}`} opacity={shown}>
 						<circle cx={xs[i]} cy={ys[i]} r={big ? 17 : 12} fill={big ? colors.accent : colors.text} />
-						<text x={xs[i]} y={ys[i] - 34} fontFamily={display} fontSize={big ? valueSize + 14 : valueSize} fill={colors.text} textAnchor="middle">
-							{num(value, dec, keep)}
+						<text x={at[i].x} y={at[i].y} fontFamily={display} fontSize={sizes[i]} fill={colors.text} textAnchor="middle">
+							{texts[i]}
 						</text>
-						<text x={xs[i]} y={850} fontFamily={body} fontWeight={500} fontSize={34} fill={colors.muted} textAnchor="middle">
+						{/* A tick marks the year's true place; its label may sit a little aside when years are close. */}
+						<line x1={xs[i]} y1={800} x2={xs[i]} y2={812} stroke={colors.muted} strokeWidth={3} />
+						<text x={labelX[i]} y={850} fontFamily={body} fontWeight={500} fontSize={34} fill={colors.muted} textAnchor="middle">
 							{label}
 						</text>
 					</g>
@@ -196,6 +320,7 @@ const TwoLines: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =
 				const drawn = len * easeOut((frame - s.from) / took);
 				const dec = s.data.some(([, v]) => !Number.isInteger(v)) ? 1 : 0;
 				const intro = clamp01((frame - s.from + 6) / 12);
+				const yearX = spreadLabels(s.pts.map((p) => p[0]), s.data.map(([y]) => bodyWidth(y, 32)), 20, 170, 1750);
 				return (
 					<g key={s.unit}>
 						<g opacity={intro}>
@@ -218,7 +343,7 @@ const TwoLines: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =
 									<text x={px} y={below ? py + (big ? 76 : 56) : py - 32} fontFamily={display} fontSize={big ? 72 : 46} fill={colors.text} textAnchor="middle">
 										{num(v, dec)}
 									</text>
-									<text x={px} y={838 + si * 42} fontFamily={body} fontWeight={600} fontSize={32} fill={s.color} textAnchor="middle">
+									<text x={yearX[i]} y={838 + si * 42} fontFamily={body} fontWeight={600} fontSize={32} fill={s.color} textAnchor="middle">
 										{y}
 									</text>
 								</g>

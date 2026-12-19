@@ -6,7 +6,7 @@ the voice. [ASK] = engagement question. Counts spelled out, years digits, US uni
 
 ## Hook (curious)
 
-P0: Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, and this green line is the Mojave, drawn the way ecologists draw it, spilling across state lines. Millions of people live inside that line, yet look closely at where they live, because almost all of them are squeezed into a few small patches of the map. So why does almost nobody live in the rest of the Mojave? At the last census, about three point seven million people lived in it, and ninety percent of them were packed onto a tiny share of its land. [measure_population: 49,301 sq mi vs PA 46,054 total; 3,657,878; 90 % on 2.4 % (on screen)]
+P0: Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, and this red line is the Mojave, drawn the way ecologists draw it, spilling across state lines. Millions of people live inside that line, yet look closely at where they live, because almost all of them are squeezed into a few small patches of the map. So why does almost nobody live in the rest of the Mojave? At the last census, about three point seven million people lived in it, and ninety percent of them were packed onto a tiny share of its land. [measure_population: 49,301 sq mi vs PA 46,054 total; 3,657,878; 90 % on 2.4 % (on screen)]
 
 P0b: From space at night you can see it for yourself: Las Vegas burns at the eastern end, and just over the mountains to the west the whole Los Angeles area glows, while in between lies mile after mile of dark, broken only by a few small dots along the highways. [VIIRS night lights, own map]
 

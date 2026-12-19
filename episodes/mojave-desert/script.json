@@ -1,0 +1,7365 @@
+{
+ "title": "Why Almost Nobody Lives in the Mojave Desert",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "file:region.geojson@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "NRngddoDztk",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/mojave-desert/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2023-2025",
+  "Ecoregion: US EPA; counties and places: US Census Bureau; land ownership: BLM Surface Management Agency; rivers and aqueducts: USGS NHD; roads and rail: US Census Bureau; heights: USGS 3DEP; parks: National Park Service; bases: USGS Federal Lands; city lights: NASA VIIRS"
+ ],
+ "thumbnail": {
+  "text": "BIGGER THAN PENNSYLVANIA"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, and this red line is the Mojave, drawn the way ecologists draw it, spilling across state lines. Millions of people live inside that line, yet look closely at where they live, because almost all of them are squeezed into a few small patches of the map. So why does almost nobody live in the rest of the Mojave? At the last census, about three point seven million people lived in it, and ninety percent of them were packed onto a tiny share of its land.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.422,
+           "lat": 35.126,
+           "span": 8.562
+          },
+          "highlight": [],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           }
+          ]
+         },
+         {
+          "at": "and this red line",
+          "view": {
+           "lon": -115.897,
+           "lat": 35.572,
+           "span": 15.114
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         },
+         {
+          "at": "Millions of people live",
+          "view": {
+           "lon": -115.828,
+           "lat": 35.572,
+           "span": 15.114
+          },
+          "highlight": [
+           "file:region.geojson@red",
+           "file:pa_over.geojson@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.0,
+             33.6
+            ],
+            "value": "PENNSYLVANIA",
+            "label": "AT THE SAME SCALE",
+            "color": "blue"
+           }
+          ]
+         },
+         {
+          "at": "yet look closely at",
+          "clear": true,
+          "view": {
+           "lon": -115.141,
+           "lat": 35.874,
+           "span": 16.323
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:cells90.geojson@red"
+          ]
+         },
+         {
+          "at": "At the last census,",
+          "view": {
+           "lon": -116.653,
+           "lat": 35.27,
+           "span": 17.532
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:cells90.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.0,
+             33.6
+            ],
+            "value": "3,657,878",
+            "label": "PEOPLE, 2020 CENSUS",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "and ninety percent of",
+          "view": {
+           "lon": -115.444,
+           "lat": 34.967,
+           "span": 18.741
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:cells90.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.0,
+             33.6
+            ],
+            "value": "90 % ON 2.4 %",
+            "label": "OF THE PEOPLE / OF THE LAND",
+            "color": "red"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "From space at night you can see it for yourself: Las Vegas burns at the eastern end, and just over the mountains to the west the whole Los Angeles area glows, while in between lies mile after mile of dark, broken only by a few small dots along the highways.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.025,
+           "lat": 35.03,
+           "span": 9.86
+          },
+          "layer": "night",
+          "highlight": []
+         },
+         {
+          "at": "Las Vegas burns at",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           }
+          ],
+          "view": {
+           "lon": -117.025,
+           "lat": 35.03,
+           "span": 9.86
+          }
+         },
+         {
+          "at": "the whole Los Angeles",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "view": {
+           "lon": -117.025,
+           "lat": 35.03,
+           "span": 9.86
+          }
+         },
+         {
+          "at": "while in between lies",
+          "layer": "night",
+          "highlight": [
+           "file:region.geojson@red"
+          ],
+          "view": {
+           "lon": -116.35,
+           "lat": 36.177,
+           "span": 16.928
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "broken only by a",
+       "photo": "File:A very long and very brown road in the Mojave National Preserve in California LCCN2013631122.tif",
+       "on_screen_text": "A road through the Mojave National Preserve"
+      }
+     ]
+    },
+    {
+     "text": "Out there, a city drawn up for four hundred thousand people has about fifteen thousand, and a whole town, with its café, its motel and its post office, was sold to one man for less than half a million dollars. And deep in the desert, the Army keeps whole villages where nobody really lives, built for soldiers to practice in.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:California city boulevard (28709921564).jpg",
+       "on_screen_text": "California City: a paved boulevard, and no houses"
+      },
+      {
+       "type": "photo",
+       "at": "and a whole town,",
+       "photo": "File:Amboy (15107043407).jpg",
+       "on_screen_text": "Amboy, on old Route 66"
+      },
+      {
+       "type": "photo",
+       "at": "the Army keeps whole",
+       "photo": "File:'Bulldog' brigade trains at NTC DVIDS418526.jpg",
+       "on_screen_text": "A mock town at the Army's National Training Center, Fort Irwin"
+      }
+     ]
+    },
+    {
+     "text": "Today on Ink & Orbit we follow lakes that turned into salt, a river that runs underground, a dish that heard a spacecraft pass Neptune, and a man who bought London Bridge and rebuilt it in the desert. The first reason is the one you can see from the freeway, and it starts at the coast.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Badwater (247367949).jpeg",
+       "on_screen_text": "Salt on the floor of Death Valley"
+      },
+      {
+       "type": "photo",
+       "at": "a river that runs",
+       "photo": "File:Afton Canyon (32916606184).jpg",
+       "on_screen_text": "The Mojave River at Afton Canyon"
+      },
+      {
+       "type": "photo",
+       "at": "a dish that heard",
+       "photo": "File:Neptune Full Disk View - GPN-2000-000443.jpg",
+       "year": 1989,
+       "on_screen_text": "Neptune, from Voyager 2, 1989"
+      },
+      {
+       "type": "photo",
+       "at": "and a man who",
+       "photo": "File:ENGLAND'S LONDON BRIDGE, \"AT HOME\" IN LAKE HAVASU CITY SINCE 1971 - NARA - 548816.jpg",
+       "year": 1972,
+       "on_screen_text": "London Bridge at Lake Havasu City, 1972"
+      },
+      {
+       "type": "map",
+       "at": "The first reason is",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.839,
+           "lat": 35.572,
+           "span": 18.137
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Wall That Takes the Rain",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Storms roll in off the Pacific and hit a wall of mountains: the San Gabriels and the San Bernardinos in the south, the Sierra Nevada in the north. On the ocean side, they drop their rain. Downtown Los Angeles gets about fourteen inches in an average year. Just over the top, Barstow gets less than four. Death Valley gets a little over two.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.625,
+           "lat": 35.533,
+           "span": 15.418
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -120.2,
+             33.6
+            ],
+            "to": [
+             -118.4,
+             34.2
+            ],
+            "color": "blue",
+            "bend": 0.1,
+            "label": "PACIFIC STORMS"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "terrain3d",
+       "at": "the San Gabriels and",
+       "terrain3d": {
+        "center": [
+         -117.9,
+         34.35
+        ],
+        "size_km": 90,
+        "exaggerate": 1.5,
+        "heading_deg": 20,
+        "orbit_deg": 20,
+        "tilt_deg": 45,
+        "title": "The San Gabriel Mountains: the wall"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Downtown Los Angeles gets",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.21,
+           "lat": 35.13,
+           "span": 8.596
+          },
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           },
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           },
+           {
+            "name": "Badwater",
+            "lon": -116.8325,
+            "lat": 36.2297,
+            "kind": "pin",
+            "label": "Badwater"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -118.6,
+             33.6
+            ],
+            "value": "14.3 IN",
+            "label": "RAIN A YEAR, LOS ANGELES",
+            "color": "blue"
+           }
+          ]
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -117.17,
+           "lat": 35.292,
+           "span": 4.223
+          }
+         },
+         {
+          "at": "Barstow gets less than",
+          "callouts": [
+           {
+            "where": [
+             -118.6,
+             33.6
+            ],
+            "value": "14.3 IN",
+            "label": "RAIN A YEAR, LOS ANGELES",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -116.6,
+             34.4
+            ],
+            "value": "3.8 IN",
+            "label": "BARSTOW",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -117.17,
+           "lat": 35.292,
+           "span": 4.223
+          }
+         },
+         {
+          "at": "Death Valley gets a",
+          "callouts": [
+           {
+            "where": [
+             -118.6,
+             33.6
+            ],
+            "value": "14.3 IN",
+            "label": "RAIN A YEAR, LOS ANGELES",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -116.6,
+             34.4
+            ],
+            "value": "3.8 IN",
+            "label": "BARSTOW",
+            "color": "red"
+           },
+           {
+            "where": [
+             -116.4,
+             36.9
+            ],
+            "value": "2.2 IN",
+            "label": "DEATH VALLEY",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -117.17,
+           "lat": 35.292,
+           "span": 4.223
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And most of the little rain that does fall never reaches the sea. The Mojave is a maze of bare mountain ranges and flat basins. Water runs down into the low ground, has nowhere to go, and simply dries up there. Remember that, because it comes back in a big way.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.9,
+           "lat": 36.3,
+           "span": 1.3
+          },
+          "places": [
+           {
+            "name": "Badwater",
+            "lon": -116.8325,
+            "lat": 36.2297,
+            "kind": "pin",
+            "label": "Badwater"
+           }
+          ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -116.9,
+           "lat": 36.3,
+           "span": 0.806
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Water runs down into",
+       "photo": "File:Barren salt flats on road to Zyzzyx - panoramio.jpg",
+       "on_screen_text": "A dry lakebed on the road to Zzyzx"
+      }
+     ]
+    },
+    {
+     "text": "That makes the Mojave the driest of North America's big deserts. It also has a plant that grows nowhere else: the Joshua tree, with its shaggy, twisted arms. Where Joshua trees grow wild, you are in the Mojave. And it gets hot. In July 1913, Death Valley recorded a hundred and thirty-four degrees Fahrenheit, which still stands as the official record for the hottest air on Earth.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.955,
+           "lat": 35.572,
+           "span": 15.719
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the Joshua tree, with",
+       "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0874 DxO.jpg",
+       "on_screen_text": "Joshua trees, Joshua Tree National Park"
+      },
+      {
+       "type": "photo",
+       "at": "Where Joshua trees grow",
+       "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0879 DxO.jpg",
+       "on_screen_text": "Joshua Tree National Park"
+      },
+      {
+       "type": "photo",
+       "at": "And it gets hot.",
+       "photo": "File:119 F - panoramio.jpg",
+       "on_screen_text": "Badwater Basin, Death Valley"
+      },
+      {
+       "type": "stat",
+       "at": "In July 1913, Death",
+       "stat": {
+        "value": "134 °F",
+        "label": "Death Valley, July 10, 1913: the world's official hottest air",
+        "source": "World Meteorological Organization"
+       }
+      }
+     ]
+    },
+    {
+     "text": "People have lived here for a very long time, but look at where. The Mohave people call themselves the people by the river. For centuries they farmed the floodplain of the Colorado, planting corn in the rich silt the spring floods left behind. Even then, life in this desert crowded onto the one strip of land that had water.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Four Mojave Indian chiefs-The second file from the left is \"Rowdy\", a Yuma Indian, acting as interpreter LCCN99471781.jpg",
+       "year": 1887,
+       "on_screen_text": "Mohave men, 1887"
+      },
+      {
+       "type": "map",
+       "at": "For centuries they farmed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.528,
+           "lat": 34.57,
+           "span": 2.151
+          },
+          "places": [
+           {
+            "name": "Needles",
+            "lon": -114.6144,
+            "lat": 34.8481,
+            "kind": "pin",
+            "label": "Needles"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.5198,
+             34.7394
+            ],
+            "via": [
+             [
+              -114.5161,
+              34.7364
+             ],
+             [
+              -114.492,
+              34.7257
+             ],
+             [
+              -114.4867,
+              34.7157
+             ],
+             [
+              -114.4699,
+              34.7105
+             ],
+             [
+              -114.4502,
+              34.666
+             ],
+             [
+              -114.4581,
+              34.657
+             ],
+             [
+              -114.4435,
+              34.6461
+             ],
+             [
+              -114.4395,
+              34.6239
+             ],
+             [
+              -114.4216,
+              34.6063
+             ],
+             [
+              -114.4358,
+              34.594
+             ],
+             [
+              -114.4022,
+              34.5668
+             ],
+             [
+              -114.3809,
+              34.5291
+             ],
+             [
+              -114.3837,
+              34.4552
+             ],
+             [
+              -114.3726,
+              34.4468
+             ],
+             [
+              -114.3377,
+              34.4514
+             ],
+             [
+              -114.3287,
+              34.44
+             ],
+             [
+              -114.2958,
+              34.4228
+             ],
+             [
+              -114.2892,
+              34.407
+             ],
+             [
+              -114.2614,
+              34.3993
+             ],
+             [
+              -114.228,
+              34.3663
+             ],
+             [
+              -114.1844,
+              34.3548
+             ],
+             [
+              -114.1718,
+              34.3349
+             ],
+             [
+              -114.1366,
+              34.3047
+             ]
+            ],
+            "to": [
+             -114.1384,
+             34.2995
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Even then, life in",
+       "photo": "File:PSM V41 D821 House style built by mojave indians of arizona.jpg",
+       "on_screen_text": "A Mohave house, drawn in 1892"
+      }
+     ]
+    },
+    {
+     "text": "But heat and drought can't be the whole story. Las Vegas gets barely more rain than Barstow, and more than two million people live there. So this desert can hold a city. The question is what most of it was missing. And the first clue is lying right on the ground, in wide white crusts of salt.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.897,
+           "lat": 36.328,
+           "span": 19.346
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           },
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -114.6,
+             36.9
+            ],
+            "value": "4.2 IN",
+            "label": "RAIN A YEAR, LAS VEGAS",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -117.4,
+             34.3
+            ],
+            "value": "3.8 IN",
+            "label": "BARSTOW",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "And the first clue",
+       "photo": "File:Bad Water and Telescope Peak, Death Valley National Monument, California - DPLA - d28da371315d32b3da6c250534d188bb.jpg",
+       "on_screen_text": "Badwater, Death Valley, an old postcard"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Lakes That Turned to Salt",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "During the ice ages, this was a land of lakes. Rivers ran down from the Sierra and filled one basin after another. In Death Valley, a lake about a hundred miles long, called Lake Manly, covered the valley floor. When the climate warmed and dried, the lakes shrank and vanished. What they left behind were flat, white beds of borax, salt and potash.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.9,
+           "lat": 36.3,
+           "span": 1.3
+          },
+          "places": [
+           {
+            "name": "Badwater",
+            "lon": -116.8325,
+            "lat": 36.2297,
+            "kind": "pin",
+            "label": "Badwater"
+           }
+          ]
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -116.9,
+           "lat": 36.3,
+           "span": 0.806
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -116.9,
+           "lat": 36.3,
+           "span": 1.29
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "When the climate warmed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.83,
+           "lat": 36.24,
+           "span": 0.12
+          }
+         },
+         {
+          "at": 51,
+          "view": {
+           "lon": -116.83,
+           "lat": 36.24,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Every so often, the old lake tries to come back. In early 2024, after months of heavy rain, a shallow lake spread across the floor of Death Valley, and for a few weeks people paddled kayaks across one of the driest places on Earth. By March, the wind had pushed it two miles north, and it was drying up fast.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.83,
+           "lat": 36.24,
+           "span": 0.12
+          },
+          "compare": {
+           "before": "2023-10-15/2023-12-15",
+           "after": "2024-02-20/2024-03-02",
+           "label_before": "LATE 2023",
+           "label_after": "FEBRUARY 2024",
+           "seconds": 3.0
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "By March, the wind",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.85,
+           "lat": 36.3,
+           "span": 0.5
+          },
+          "date": "2024-03-10/2024-03-31",
+          "places": [
+           {
+            "name": "Badwater",
+            "lon": -116.8325,
+            "lat": 36.2297,
+            "kind": "pin",
+            "label": "Badwater"
+           }
+          ]
+         },
+         {
+          "at": 52,
+          "view": {
+           "lon": -116.85,
+           "lat": 36.3,
+           "span": 0.31
+          },
+          "date": "2024-03-10/2024-03-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the 1880s, those salts were worth hauling across the desert. The Harmony Borax Works in Death Valley loaded its borax onto huge wagons pulled by teams of twenty mules. Each trip ran a hundred and sixty-five miles to the railroad at the town of Mojave, and took about ten days each way. After about five years, the works shut down.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Borax Smith's mine at Borate or Harmony, California, ca.1890-1900 (CHS-1598).jpg",
+       "year": 1890,
+       "on_screen_text": "Borax works in the desert, 1890s"
+      },
+      {
+       "type": "photo",
+       "at": "loaded its borax onto",
+       "photo": "File:\"Twenty mule team\" borax wagons at the Harmony Borax Works in California's Death Valley LCCN2013631223.tif",
+       "on_screen_text": "Twenty-mule-team wagons at the Harmony Borax Works"
+      },
+      {
+       "type": "map",
+       "at": "Each trip ran a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.507,
+           "lat": 35.757,
+           "span": 5.679
+          },
+          "places": [
+           {
+            "name": "Harmony Borax Works",
+            "lon": -116.875,
+            "lat": 36.48,
+            "kind": "pin",
+            "label": "Harmony Borax Works"
+           },
+           {
+            "name": "Mojave",
+            "lon": -118.1739,
+            "lat": 35.0525,
+            "kind": "pin",
+            "label": "Mojave"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -116.88,
+             36.47
+            ],
+            "to": [
+             -118.15,
+             35.07
+            ],
+            "color": "red",
+            "bend": 0.15,
+            "label": "165 MILES, ABOUT 10 DAYS"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "After about five years,",
+       "photo": "File:20 mule Borax team, Mojave, Cal. Valley line LCCN2013647267.jpg",
+       "year": 1880,
+       "on_screen_text": "A twenty-mule borax team at Mojave"
+      }
+     ]
+    },
+    {
+     "text": "Further west, in 1913, men drilling for water hit something else: boron. Mining there went underground at first, and in 1957 it turned into an open pit. Today it's the largest open-pit mine in California, and one of the biggest borax mines in the world. Yet the town beside it, called Boron, counted just over two thousand people in 2020, fewer than ten years before.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.847,
+           "lat": 35.048,
+           "span": 0.9
+          },
+          "places": [
+           {
+            "name": "Boron",
+            "lon": -117.6489,
+            "lat": 34.9994,
+            "kind": "pin",
+            "label": "Boron"
+           },
+           {
+            "name": "Mojave",
+            "lon": -118.1739,
+            "lat": 35.0525,
+            "kind": "pin",
+            "label": "Mojave"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -117.7,
+           "lat": 35.05,
+           "span": 0.558
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and in 1957 it",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.679,
+           "lat": 35.021,
+           "span": 0.177
+          },
+          "places": [
+           {
+            "name": "Boron",
+            "lon": -117.6489,
+            "lat": 34.9994,
+            "kind": "pin",
+            "label": "Boron"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Today it's the largest",
+       "photo": "File:Rio Tinto Boron mine and plant.jpg",
+       "on_screen_text": "The borax mine and plant at Boron"
+      },
+      {
+       "type": "stat",
+       "at": "Yet the town beside",
+       "stat": {
+        "value": "2,086",
+        "label": "people in Boron, 2020 (2,253 in 2010)",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    },
+    {
+     "text": "On Searles Lake, the salts built a whole company town. Trona was founded in 1914, and during the First World War it was America's only reliable source of potash. In 1974, a new owner bought the chemical plant and didn't want to run a town. Today, the census place still called Trona counted just eleven people in 2020. Many of the plant's workers drive in from Ridgecrest, a bigger town to the west.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.36,
+           "lat": 35.736,
+           "span": 0.22
+          },
+          "places": [
+           {
+            "name": "Trona",
+            "lon": -117.3703,
+            "lat": 35.7627,
+            "kind": "pin",
+            "label": "Trona"
+           }
+          ]
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -117.36,
+           "lat": 35.73,
+           "span": 0.136
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "during the First World",
+       "photo": "File:Argus Cogeneration Plant.jpg",
+       "on_screen_text": "The plant at Trona, on Searles Lake"
+      },
+      {
+       "type": "stat",
+       "at": "Today, the census place",
+       "stat": {
+        "value": "11",
+        "label": "people in the census place of Trona, 2020",
+        "source": "US Census Bureau"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Many of the plant's",
+       "photo": "File:Searles Valley Mineral Company Building.jpg",
+       "on_screen_text": "Searles Valley Minerals, Trona"
+      }
+     ]
+    },
+    {
+     "text": "A salt town lasts only as long as the salt pays. But most towns in the Mojave were built for a different reason. They were built for people who never meant to stop.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.897,
+           "lat": 34.816,
+           "span": 19.95
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           },
+           {
+            "name": "Baker",
+            "lon": -116.0731,
+            "lat": 35.2655,
+            "kind": "pin",
+            "label": "Baker"
+           },
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Built for the Trip Across",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "Long before the railroad, the Mojave was already a road. In the winter of 1829, a trading party set out from New Mexico on what became the Old Spanish Trail. For years afterward, mule trains crossed this desert, carrying woolen blankets west to California and driving horses and mules back east. What the traders wanted lay at the far end. The middle was something to get through.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -112.341,
+           "lat": 35.568,
+           "span": 17.182
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.9378,
+            "lat": 35.687,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "For years afterward, mule",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -112.322,
+           "lat": 35.568,
+           "span": 17.233
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Santa Fe",
+            "lon": -105.9378,
+            "lat": 35.687,
+            "kind": "capital",
+            "label": "Santa Fe"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -105.9,
+             35.7
+            ],
+            "to": [
+             -118.2,
+             34.1
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "OLD SPANISH TRAIL, 1829"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The middle was something",
+       "photo": "File:A very long and very brown road in the Mojave National Preserve in California LCCN2013631122.tif",
+       "on_screen_text": "The middle: the eastern Mojave today"
+      }
+     ]
+    },
+    {
+     "text": "In 1883, a railroad was finished across the eastern Mojave, toward the Colorado River. Out in the empty stretch, the line needed water stops and sidings, and they were named in alphabetical order, from west to east. A for Amboy, then B, then C for Cadiz, D for Danby, and on toward the river. Most of them are ghost towns now, or just a name on a sign by the tracks.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.141,
+           "lat": 35.874,
+           "span": 16.813
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.0296,
+             34.9044
+            ],
+            "via": [
+             [
+              -117.008,
+              34.902
+             ],
+             [
+              -116.9914,
+              34.8868
+             ],
+             [
+              -116.9245,
+              34.867
+             ],
+             [
+              -116.403,
+              34.7991
+             ],
+             [
+              -116.377,
+              34.7841
+             ],
+             [
+              -116.3576,
+              34.7613
+             ],
+             [
+              -116.3011,
+              34.7191
+             ],
+             [
+              -116.2647,
+              34.7277
+             ],
+             [
+              -116.2048,
+              34.7164
+             ],
+             [
+              -116.081,
+              34.7264
+             ],
+             [
+              -116.0427,
+              34.6923
+             ],
+             [
+              -116.0144,
+              34.6822
+             ],
+             [
+              -116.0173,
+              34.6618
+             ],
+             [
+              -116.0065,
+              34.6372
+             ],
+             [
+              -115.957,
+              34.6035
+             ],
+             [
+              -115.6474,
+              34.5307
+             ],
+             [
+              -115.4774,
+              34.5175
+             ],
+             [
+              -115.4266,
+              34.5439
+             ],
+             [
+              -115.3835,
+              34.5808
+             ],
+             [
+              -115.3116,
+              34.6824
+             ],
+             [
+              -115.2262,
+              34.7461
+             ],
+             [
+              -115.1836,
+              34.8133
+             ],
+             [
+              -115.1232,
+              34.858
+             ],
+             [
+              -115.0914,
+              34.8991
+             ],
+             [
+              -115.0622,
+              34.92
+             ],
+             [
+              -114.9292,
+              34.9191
+             ],
+             [
+              -114.89,
+              34.9322
+             ],
+             [
+              -114.8041,
+              34.9453
+             ],
+             [
+              -114.7812,
+              34.9301
+             ],
+             [
+              -114.7578,
+              34.8906
+             ],
+             [
+              -114.6942,
+              34.889
+             ],
+             [
+              -114.6506,
+              34.8547
+             ]
+            ],
+            "to": [
+             -114.6135,
+             34.8446
+            ],
+            "mode": "line",
+            "label": "Railroad, 1883",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "A for Amboy, then",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.7,
+           "lat": 34.81,
+           "span": 3.24
+          },
+          "places": [
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           },
+           {
+            "name": "Cadiz",
+            "lon": -115.51,
+            "lat": 34.52,
+            "kind": "pin",
+            "label": "Cadiz"
+           },
+           {
+            "name": "Danby",
+            "lon": -115.359,
+            "lat": 34.649,
+            "kind": "pin",
+            "label": "Danby"
+           },
+           {
+            "name": "Needles",
+            "lon": -114.6144,
+            "lat": 34.8481,
+            "kind": "pin",
+            "label": "Needles"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.0296,
+             34.9044
+            ],
+            "via": [
+             [
+              -117.008,
+              34.902
+             ],
+             [
+              -116.9914,
+              34.8868
+             ],
+             [
+              -116.9245,
+              34.867
+             ],
+             [
+              -116.403,
+              34.7991
+             ],
+             [
+              -116.377,
+              34.7841
+             ],
+             [
+              -116.3576,
+              34.7613
+             ],
+             [
+              -116.3011,
+              34.7191
+             ],
+             [
+              -116.2647,
+              34.7277
+             ],
+             [
+              -116.2048,
+              34.7164
+             ],
+             [
+              -116.081,
+              34.7264
+             ],
+             [
+              -116.0427,
+              34.6923
+             ],
+             [
+              -116.0144,
+              34.6822
+             ],
+             [
+              -116.0173,
+              34.6618
+             ],
+             [
+              -116.0065,
+              34.6372
+             ],
+             [
+              -115.957,
+              34.6035
+             ],
+             [
+              -115.6474,
+              34.5307
+             ],
+             [
+              -115.4774,
+              34.5175
+             ],
+             [
+              -115.4266,
+              34.5439
+             ],
+             [
+              -115.3835,
+              34.5808
+             ],
+             [
+              -115.3116,
+              34.6824
+             ],
+             [
+              -115.2262,
+              34.7461
+             ],
+             [
+              -115.1836,
+              34.8133
+             ],
+             [
+              -115.1232,
+              34.858
+             ],
+             [
+              -115.0914,
+              34.8991
+             ],
+             [
+              -115.0622,
+              34.92
+             ],
+             [
+              -114.9292,
+              34.9191
+             ],
+             [
+              -114.89,
+              34.9322
+             ],
+             [
+              -114.8041,
+              34.9453
+             ],
+             [
+              -114.7812,
+              34.9301
+             ],
+             [
+              -114.7578,
+              34.8906
+             ],
+             [
+              -114.6942,
+              34.889
+             ],
+             [
+              -114.6506,
+              34.8547
+             ]
+            ],
+            "to": [
+             -114.6135,
+             34.8446
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Most of them are",
+       "photo": "File:Kelso Depot Mojave Preserve (49030556192).jpg",
+       "on_screen_text": "Kelso Depot, a railroad stop of 1924, now a visitor center"
+      }
+     ]
+    },
+    {
+     "text": "Then came the car. In 1926, Route 66 was laid out along the same line, and the stops turned into gas stations, motels and cafés. Amboy got a famous one in 1938: Roy's Motel and Café. For decades, almost everyone driving between Chicago and Los Angeles on this road went right past its door.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.0,
+           "lat": 34.69,
+           "span": 3.48
+          },
+          "places": [
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           },
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           },
+           {
+            "name": "Needles",
+            "lon": -114.6144,
+            "lat": 34.8481,
+            "kind": "pin",
+            "label": "Needles"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -116.6922,
+             34.8282
+            ],
+            "via": [
+             [
+              -116.3902,
+              34.7773
+             ],
+             [
+              -116.3045,
+              34.7351
+             ],
+             [
+              -116.2392,
+              34.7267
+             ],
+             [
+              -116.1233,
+              34.7246
+             ],
+             [
+              -116.027,
+              34.6816
+             ],
+             [
+              -116.0073,
+              34.6372
+             ],
+             [
+              -115.9588,
+              34.6037
+             ],
+             [
+              -115.754,
+              34.5549
+             ],
+             [
+              -115.4981,
+              34.5632
+             ]
+            ],
+            "to": [
+             -115.2468,
+             34.734
+            ],
+            "mode": "line",
+            "label": "Route 66, 1926",
+            "color": "red",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Amboy got a famous",
+       "photo": "File:Route 66 at Roy's.jpg",
+       "on_screen_text": "Roy's Motel and Café, Amboy"
+      },
+      {
+       "type": "map",
+       "at": "For decades, almost everyone",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.745,
+           "lat": 34.558,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           }
+          ]
+         },
+         {
+          "at": 45,
+          "view": {
+           "lon": -115.745,
+           "lat": 34.558,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the early 1970s, Interstate 40 opened a few miles to the north, and the traffic that had kept Amboy alive drove straight past it. In 2005, the whole place, with its café, its motel, its church and its post office, was sold to a restaurant owner named Albert Okura. He paid four hundred and twenty-five thousand dollars, cash.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.76,
+           "lat": 34.63,
+           "span": 3.72
+          },
+          "places": [
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -116.6922,
+             34.8282
+            ],
+            "via": [
+             [
+              -116.3902,
+              34.7773
+             ],
+             [
+              -116.3045,
+              34.7351
+             ],
+             [
+              -116.2392,
+              34.7267
+             ],
+             [
+              -116.1233,
+              34.7246
+             ],
+             [
+              -116.027,
+              34.6816
+             ],
+             [
+              -116.0073,
+              34.6372
+             ],
+             [
+              -115.9588,
+              34.6037
+             ],
+             [
+              -115.754,
+              34.5549
+             ],
+             [
+              -115.4981,
+              34.5632
+             ]
+            ],
+            "to": [
+             -115.2468,
+             34.734
+            ],
+            "mode": "line",
+            "label": "Route 66",
+            "color": "red",
+            "seconds": 2.0
+           },
+           {
+            "from": [
+             -117.0138,
+             34.8861
+            ],
+            "via": [
+             [
+              -116.9901,
+              34.8859
+             ],
+             [
+              -116.9525,
+              34.8681
+             ],
+             [
+              -116.8552,
+              34.848
+             ],
+             [
+              -116.6728,
+              34.8277
+             ],
+             [
+              -116.4181,
+              34.7842
+             ],
+             [
+              -116.3649,
+              34.7717
+             ],
+             [
+              -116.3153,
+              34.7405
+             ],
+             [
+              -116.2763,
+              34.7307
+             ],
+             [
+              -116.1982,
+              34.7242
+             ],
+             [
+              -116.0823,
+              34.7277
+             ],
+             [
+              -116.0456,
+              34.7159
+             ],
+             [
+              -115.9131,
+              34.7282
+             ],
+             [
+              -115.8811,
+              34.7366
+             ],
+             [
+              -115.8023,
+              34.7206
+             ],
+             [
+              -115.7473,
+              34.7168
+             ],
+             [
+              -115.5632,
+              34.7326
+             ],
+             [
+              -115.4101,
+              34.7938
+             ],
+             [
+              -115.3708,
+              34.8035
+             ],
+             [
+              -115.3153,
+              34.8015
+             ],
+             [
+              -115.0269,
+              34.8297
+             ],
+             [
+              -114.9252,
+              34.8579
+             ],
+             [
+              -114.8877,
+              34.8554
+             ],
+             [
+              -114.7877,
+              34.8827
+             ],
+             [
+              -114.7545,
+              34.8783
+             ],
+             [
+              -114.7005,
+              34.8917
+             ],
+             [
+              -114.6688,
+              34.8824
+             ]
+            ],
+            "to": [
+             -114.6321,
+             34.858
+            ],
+            "mode": "line",
+            "label": "Interstate 40",
+            "color": "accent",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In 2005, the whole",
+       "photo": "File:Roy's Motel & Cafe at dusk.jpg",
+       "on_screen_text": "Roy's at dusk, Amboy"
+      },
+      {
+       "type": "stat",
+       "at": "He paid four hundred",
+       "stat": {
+        "value": "$425,000",
+        "label": "the price of Amboy, 2005",
+        "source": "Los Angeles Times; Planetizen"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The same thing happens on Interstate 15 today. On a holiday weekend, it fills with cars driving from Los Angeles to Las Vegas. Most of them cross the Mojave in a few hours and spend their money at the other end. In Baker, one of the last stops before the Nevada line, the census counted seven hundred and thirty-five people in 2010, and four hundred and forty-two in 2020.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.692,
+           "lat": 35.1,
+           "span": 8.357
+          },
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           },
+           {
+            "name": "Baker",
+            "lon": -116.0731,
+            "lat": 35.2655,
+            "kind": "pin",
+            "label": "Baker"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.4007,
+             34.4
+            ],
+            "via": [
+             [
+              -117.3416,
+              34.4761
+             ],
+             [
+              -117.3105,
+              34.5386
+             ],
+             [
+              -117.2909,
+              34.5517
+             ],
+             [
+              -117.2172,
+              34.6451
+             ],
+             [
+              -117.2098,
+              34.6683
+             ],
+             [
+              -117.2125,
+              34.6876
+             ],
+             [
+              -117.1941,
+              34.7221
+             ],
+             [
+              -117.1664,
+              34.753
+             ],
+             [
+              -117.0991,
+              34.8077
+             ],
+             [
+              -117.0815,
+              34.8648
+             ],
+             [
+              -117.0631,
+              34.8824
+             ],
+             [
+              -117.0101,
+              34.886
+             ],
+             [
+              -116.9713,
+              34.9082
+             ],
+             [
+              -116.8975,
+              34.901
+             ],
+             [
+              -116.8058,
+              34.9108
+             ],
+             [
+              -116.7232,
+              34.928
+             ],
+             [
+              -116.5587,
+              35.001
+             ],
+             [
+              -116.4708,
+              35.0326
+             ],
+             [
+              -116.4005,
+              35.0783
+             ],
+             [
+              -116.3242,
+              35.0871
+             ],
+             [
+              -116.2615,
+              35.1029
+             ],
+             [
+              -116.2152,
+              35.1299
+             ],
+             [
+              -116.1555,
+              35.1919
+             ],
+             [
+              -116.1216,
+              35.2001
+             ],
+             [
+              -116.0874,
+              35.2542
+             ],
+             [
+              -115.9115,
+              35.3679
+             ],
+             [
+              -115.7931,
+              35.402
+             ],
+             [
+              -115.589,
+              35.4735
+             ],
+             [
+              -115.5029,
+              35.4702
+             ],
+             [
+              -115.4729,
+              35.461
+             ],
+             [
+              -115.4517,
+              35.47
+             ],
+             [
+              -115.3885,
+              35.6131
+             ],
+             [
+              -115.3762,
+              35.6828
+             ],
+             [
+              -115.3534,
+              35.7462
+             ]
+            ],
+            "to": [
+             -115.314,
+             35.8
+            ],
+            "mode": "line",
+            "label": "Interstate 15",
+            "color": "accent",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Most of them cross",
+       "photo": "File:Sunset over the Soda Mountains and the Barstow Freeway (Interstate Highway 15) east of Baker, California LCCN2013630754.tif",
+       "on_screen_text": "Interstate 15 east of Baker"
+      },
+      {
+       "type": "map",
+       "at": "In Baker, one of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.073,
+           "lat": 35.266,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Baker",
+            "lon": -116.0731,
+            "lat": 35.2655,
+            "kind": "pin",
+            "label": "Baker"
+           }
+          ]
+         },
+         {
+          "at": 51,
+          "view": {
+           "lon": -116.073,
+           "lat": 35.266,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and four hundred and",
+       "stat": {
+        "value": "442",
+        "label": "people in Baker, 2020 (735 in 2010)",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Roads like these can be built across a desert in a few years. A city needs something more. It needs water. And the Mojave's water story is the strangest part of all, because the water is already here. It just doesn't stay.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Needles sf.jpg",
+       "on_screen_text": "Needles, on the Colorado River"
+      },
+      {
+       "type": "map",
+       "at": "It needs water.",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.653,
+           "lat": 35.27,
+           "span": 18.058
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.7422,
+             36.0115
+            ],
+            "via": [
+             [
+              -114.7437,
+              35.9846
+             ],
+             [
+              -114.7296,
+              35.9614
+             ],
+             [
+              -114.7311,
+              35.9436
+             ],
+             [
+              -114.7076,
+              35.9283
+             ],
+             [
+              -114.7084,
+              35.9117
+             ],
+             [
+              -114.6981,
+              35.8992
+             ],
+             [
+              -114.6622,
+              35.8724
+             ],
+             [
+              -114.7049,
+              35.8516
+             ],
+             [
+              -114.6956,
+              35.831
+             ],
+             [
+              -114.712,
+              35.8064
+             ],
+             [
+              -114.7,
+              35.7917
+             ],
+             [
+              -114.7013,
+              35.7712
+             ],
+             [
+              -114.6947,
+              35.7569
+             ],
+             [
+              -114.7034,
+              35.7067
+             ],
+             [
+              -114.681,
+              35.6835
+             ],
+             [
+              -114.6896,
+              35.6513
+             ],
+             [
+              -114.6537,
+              35.6079
+             ],
+             [
+              -114.6563,
+              35.594
+             ],
+             [
+              -114.676,
+              35.5794
+             ],
+             [
+              -114.6653,
+              35.5677
+             ],
+             [
+              -114.662,
+              35.5286
+             ],
+             [
+              -114.6807,
+              35.504
+             ],
+             [
+              -114.6718,
+              35.4734
+             ],
+             [
+              -114.605,
+              35.3589
+             ],
+             [
+              -114.5946,
+              35.323
+             ],
+             [
+              -114.5989,
+              35.2951
+             ],
+             [
+              -114.5853,
+              35.2564
+             ],
+             [
+              -114.5813,
+              35.2124
+             ],
+             [
+              -114.5675,
+              35.1992
+             ],
+             [
+              -114.5721,
+              35.196
+             ],
+             [
+              -114.5696,
+              35.1672
+             ],
+             [
+              -114.5773,
+              35.1302
+             ],
+             [
+              -114.5897,
+              35.1232
+             ],
+             [
+              -114.6305,
+              35.1181
+             ],
+             [
+              -114.6472,
+              35.1011
+             ],
+             [
+              -114.6143,
+              35.0838
+             ],
+             [
+              -114.6031,
+              35.0703
+             ],
+             [
+              -114.6058,
+              35.0599
+             ],
+             [
+              -114.6272,
+              35.0444
+             ],
+             [
+              -114.6373,
+              35.0276
+             ],
+             [
+              -114.629,
+              34.9906
+             ],
+             [
+              -114.6353,
+              34.966
+             ],
+             [
+              -114.6295,
+              34.9408
+             ],
+             [
+              -114.6353,
+              34.8748
+             ],
+             [
+              -114.6275,
+              34.8629
+             ],
+             [
+              -114.5868,
+              34.8355
+             ],
+             [
+              -114.5711,
+              34.7939
+             ],
+             [
+              -114.5523,
+              34.7665
+             ],
+             [
+              -114.5161,
+              34.7364
+             ],
+             [
+              -114.492,
+              34.7257
+             ],
+             [
+              -114.4867,
+              34.7157
+             ],
+             [
+              -114.4699,
+              34.7105
+             ],
+             [
+              -114.4502,
+              34.666
+             ],
+             [
+              -114.4581,
+              34.657
+             ],
+             [
+              -114.4435,
+              34.6461
+             ],
+             [
+              -114.4395,
+              34.6239
+             ],
+             [
+              -114.4216,
+              34.6063
+             ],
+             [
+              -114.4358,
+              34.594
+             ],
+             [
+              -114.4022,
+              34.5668
+             ]
+            ],
+            "to": [
+             -114.3953,
+             34.5545
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Water Goes Straight Through",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "In 1913, Los Angeles finished an aqueduct more than two hundred miles long. It carried water from the Owens Valley, east of the Sierra, down across the western Mojave by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.3,
+           "lat": 35.389,
+           "span": 9.505
+          },
+          "places": [
+           {
+            "name": "Owens Valley",
+            "lon": -118.06,
+            "lat": 36.6,
+            "kind": "pin",
+            "label": "Owens Valley"
+           },
+           {
+            "name": "San Fernando Valley",
+            "lon": -118.45,
+            "lat": 34.2,
+            "kind": "pin",
+            "label": "San Fernando Valley"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.9518,
+             36.008
+            ],
+            "via": [
+             [
+              -117.9532,
+              35.9863
+             ],
+             [
+              -117.9438,
+              35.9759
+             ],
+             [
+              -117.9409,
+              35.9602
+             ],
+             [
+              -117.926,
+              35.9497
+             ],
+             [
+              -117.9149,
+              35.9177
+             ],
+             [
+              -117.9261,
+              35.8457
+             ],
+             [
+              -117.9114,
+              35.8332
+             ],
+             [
+              -117.9139,
+              35.8172
+             ],
+             [
+              -117.9019,
+              35.7927
+             ],
+             [
+              -117.9149,
+              35.7749
+             ],
+             [
+              -117.9137,
+              35.7638
+             ],
+             [
+              -117.9041,
+              35.7578
+             ],
+             [
+              -117.9151,
+              35.7492
+             ],
+             [
+              -117.9051,
+              35.74
+             ],
+             [
+              -117.9106,
+              35.7083
+             ],
+             [
+              -117.9019,
+              35.7014
+             ],
+             [
+              -117.9083,
+              35.676
+             ],
+             [
+              -117.8865,
+              35.6594
+             ],
+             [
+              -117.9168,
+              35.5972
+             ],
+             [
+              -117.9325,
+              35.5777
+             ],
+             [
+              -117.963,
+              35.5561
+             ],
+             [
+              -117.9927,
+              35.548
+             ],
+             [
+              -117.998,
+              35.5372
+             ],
+             [
+              -118.0192,
+              35.5229
+             ],
+             [
+              -118.0133,
+              35.4788
+             ],
+             [
+              -117.9954,
+              35.4541
+             ],
+             [
+              -118.0122,
+              35.427
+             ],
+             [
+              -118.0259,
+              35.4193
+             ],
+             [
+              -118.0232,
+              35.396
+             ],
+             [
+              -118.0284,
+              35.3768
+             ],
+             [
+              -118.0435,
+              35.3587
+             ],
+             [
+              -118.0379,
+              35.3461
+             ],
+             [
+              -118.0469,
+              35.3078
+             ],
+             [
+              -118.0877,
+              35.2491
+             ],
+             [
+              -118.0872,
+              35.2184
+             ],
+             [
+              -118.1703,
+              35.1354
+             ],
+             [
+              -118.2035,
+              35.0826
+             ],
+             [
+              -118.2529,
+              35.0333
+             ],
+             [
+              -118.2594,
+              35.0061
+             ],
+             [
+              -118.3148,
+              34.9701
+             ],
+             [
+              -118.345,
+              34.9363
+             ],
+             [
+              -118.4102,
+              34.9094
+             ],
+             [
+              -118.4545,
+              34.9004
+             ],
+             [
+              -118.447,
+              34.8847
+             ],
+             [
+              -118.4895,
+              34.8564
+             ],
+             [
+              -118.5164,
+              34.8578
+             ],
+             [
+              -118.5535,
+              34.8496
+             ],
+             [
+              -118.5613,
+              34.8412
+             ],
+             [
+              -118.588,
+              34.8339
+             ]
+            ],
+            "to": [
+             -118.5867,
+             34.792
+            ],
+            "mode": "line",
+            "label": "Los Angeles Aqueduct, 1913",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "down across the western",
+       "photo": "File:FIRST AND SECOND AQUEDUCTS LOOKING EAST-NORTHEAST - Los Angeles Aqueduct, From Lee Vining Intake (Mammoth Lakes) to Van Norman Reservoir Complex (San Fernando Valley), Los Angeles, Los HAER CA-298-83.tif",
+       "on_screen_text": "The first and second Los Angeles Aqueducts in the western Mojave"
+      },
+      {
+       "type": "stat",
+       "at": "On the day it",
+       "stat": {
+        "value": "30,000",
+        "label": "people watched the water arrive, November 5, 1913",
+        "source": "American Society of Civil Engineers; LADWP"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1939, water began running through a second one. The Colorado River Aqueduct starts at Lake Havasu, on the Arizona line, and runs two hundred and forty-two miles west to the coast. Since 1941, it has delivered water to the cities of Southern California.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.197,
+           "lat": 34.084,
+           "span": 5.492
+          },
+          "places": [
+           {
+            "name": "Lake Havasu",
+            "lon": -114.15,
+            "lat": 34.3,
+            "kind": "pin",
+            "label": "Lake Havasu"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.1974,
+             34.2875
+            ],
+            "via": [
+             [
+              -114.2332,
+              34.2848
+             ],
+             [
+              -114.2836,
+              34.2574
+             ],
+             [
+              -114.3091,
+              34.239
+             ],
+             [
+              -114.3226,
+              34.2192
+             ],
+             [
+              -114.4021,
+              34.2064
+             ],
+             [
+              -114.5919,
+              34.1956
+             ],
+             [
+              -114.6521,
+              34.1499
+             ],
+             [
+              -114.6945,
+              34.1071
+             ],
+             [
+              -114.7553,
+              34.087
+             ],
+             [
+              -114.8314,
+              34.081
+             ],
+             [
+              -114.9015,
+              34.1083
+             ],
+             [
+              -114.9548,
+              34.0952
+             ],
+             [
+              -114.9625,
+              34.0839
+             ],
+             [
+              -115.0054,
+              34.0697
+             ],
+             [
+              -115.0358,
+              34.0674
+             ],
+             [
+              -115.1042,
+              34.0829
+             ],
+             [
+              -115.1197,
+              34.0921
+             ],
+             [
+              -115.1266,
+              34.1112
+             ],
+             [
+              -115.1199,
+              34.1463
+             ],
+             [
+              -115.1305,
+              34.1517
+             ],
+             [
+              -115.2534,
+              34.1191
+             ],
+             [
+              -115.2706,
+              34.0487
+             ],
+             [
+              -115.26,
+              33.9955
+             ],
+             [
+              -115.2825,
+              33.9511
+             ],
+             [
+              -115.2771,
+              33.9335
+             ],
+             [
+              -115.2949,
+              33.9023
+             ],
+             [
+              -115.2961,
+              33.8877
+             ],
+             [
+              -115.3538,
+              33.8691
+             ],
+             [
+              -115.3758,
+              33.8812
+             ],
+             [
+              -115.3975,
+              33.9135
+             ],
+             [
+              -115.4104,
+              33.9132
+             ],
+             [
+              -115.448,
+              33.87
+             ],
+             [
+              -115.45,
+              33.8081
+             ],
+             [
+              -115.4817,
+              33.7966
+             ],
+             [
+              -115.4831,
+              33.7723
+             ],
+             [
+              -115.5021,
+              33.7617
+             ],
+             [
+              -115.5329,
+              33.7077
+             ],
+             [
+              -115.5478,
+              33.6976
+             ],
+             [
+              -115.5981,
+              33.6907
+             ],
+             [
+              -115.6337,
+              33.7121
+             ],
+             [
+              -115.6585,
+              33.7121
+             ],
+             [
+              -115.6791,
+              33.699
+             ],
+             [
+              -115.9951,
+              33.6925
+             ],
+             [
+              -116.0648,
+              33.7684
+             ],
+             [
+              -116.1458,
+              33.8341
+             ],
+             [
+              -116.2577,
+              33.8916
+             ],
+             [
+              -116.273,
+              33.8919
+             ],
+             [
+              -116.3978,
+              33.942
+             ],
+             [
+              -116.4432,
+              33.9706
+             ],
+             [
+              -116.493,
+              33.9847
+             ],
+             [
+              -116.5171,
+              34.0005
+             ],
+             [
+              -116.572,
+              33.9958
+             ],
+             [
+              -116.6134,
+              33.9402
+             ],
+             [
+              -116.6709,
+              33.9338
+             ],
+             [
+              -116.7005,
+              33.9369
+             ],
+             [
+              -116.7384,
+              33.9257
+             ],
+             [
+              -116.7621,
+              33.9015
+             ],
+             [
+              -116.8215,
+              33.8824
+             ],
+             [
+              -116.8793,
+              33.8757
+             ],
+             [
+              -116.9721,
+              33.8188
+             ],
+             [
+              -117.0296,
+              33.8205
+             ],
+             [
+              -117.0655,
+              33.8379
+             ],
+             [
+              -117.102,
+              33.8303
+             ]
+            ],
+            "to": [
+             -117.3854,
+             33.8392
+            ],
+            "mode": "line",
+            "label": "Colorado River Aqueduct",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and runs two hundred",
+       "photo": "File:Colorado-River-Aqueduct-Map1.jpg",
+       "year": 1939,
+       "on_screen_text": "The Colorado River Aqueduct, map of 1939"
+      }
+     ]
+    },
+    {
+     "text": "Both of them cross the Mojave and keep on going. The coast paid for that water, and the coast drinks it. The desert towns along the way drink something else: groundwater, pumped up from under their own feet.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.444,
+           "lat": 34.967,
+           "span": 19.304
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -118.2121,
+             36.8585
+            ],
+            "via": [
+             [
+              -118.1615,
+              36.7978
+             ],
+             [
+              -118.1538,
+              36.7563
+             ],
+             [
+              -118.1364,
+              36.7341
+             ],
+             [
+              -118.1279,
+              36.7034
+             ],
+             [
+              -118.1071,
+              36.6765
+             ],
+             [
+              -118.0979,
+              36.6736
+             ],
+             [
+              -118.0935,
+              36.6392
+             ],
+             [
+              -118.0727,
+              36.6076
+             ],
+             [
+              -118.0777,
+              36.5901
+             ],
+             [
+              -118.0702,
+              36.5857
+             ],
+             [
+              -118.0717,
+              36.5751
+             ],
+             [
+              -118.0362,
+              36.5118
+             ],
+             [
+              -118.0413,
+              36.4906
+             ],
+             [
+              -118.0369,
+              36.4791
+             ],
+             [
+              -118.043,
+              36.4667
+             ],
+             [
+              -118.0379,
+              36.4494
+             ],
+             [
+              -118.0439,
+              36.4416
+             ],
+             [
+              -118.0352,
+              36.4295
+             ],
+             [
+              -118.0402,
+              36.4035
+             ],
+             [
+              -118.0267,
+              36.3909
+             ],
+             [
+              -118.0345,
+              36.3803
+             ],
+             [
+              -118.0267,
+              36.3366
+             ],
+             [
+              -118.0386,
+              36.318
+             ],
+             [
+              -118.0328,
+              36.3093
+             ],
+             [
+              -118.0366,
+              36.2931
+             ],
+             [
+              -117.9858,
+              36.2369
+             ],
+             [
+              -117.9642,
+              36.225
+             ],
+             [
+              -117.9588,
+              36.2081
+             ],
+             [
+              -117.9631,
+              36.1974
+             ],
+             [
+              -117.9552,
+              36.1856
+             ],
+             [
+              -117.9582,
+              36.1663
+             ],
+             [
+              -117.9446,
+              36.1602
+             ],
+             [
+              -117.9669,
+              36.0909
+             ],
+             [
+              -117.9668,
+              36.0425
+             ],
+             [
+              -117.951,
+              36.0193
+             ],
+             [
+              -117.9532,
+              35.9863
+             ],
+             [
+              -117.9438,
+              35.9759
+             ],
+             [
+              -117.9409,
+              35.9602
+             ],
+             [
+              -117.926,
+              35.9497
+             ],
+             [
+              -117.9149,
+              35.9177
+             ],
+             [
+              -117.9261,
+              35.8457
+             ],
+             [
+              -117.9114,
+              35.8332
+             ],
+             [
+              -117.9139,
+              35.8172
+             ],
+             [
+              -117.9019,
+              35.7927
+             ],
+             [
+              -117.9149,
+              35.7749
+             ],
+             [
+              -117.9137,
+              35.7638
+             ],
+             [
+              -117.9041,
+              35.7578
+             ],
+             [
+              -117.9151,
+              35.7492
+             ],
+             [
+              -117.9051,
+              35.74
+             ],
+             [
+              -117.9106,
+              35.7083
+             ],
+             [
+              -117.9019,
+              35.7014
+             ],
+             [
+              -117.9083,
+              35.676
+             ],
+             [
+              -117.8865,
+              35.6594
+             ],
+             [
+              -117.9168,
+              35.5972
+             ],
+             [
+              -117.9325,
+              35.5777
+             ],
+             [
+              -117.963,
+              35.5561
+             ],
+             [
+              -117.9927,
+              35.548
+             ],
+             [
+              -117.998,
+              35.5372
+             ],
+             [
+              -118.0192,
+              35.5229
+             ],
+             [
+              -118.0133,
+              35.4788
+             ],
+             [
+              -117.9954,
+              35.4541
+             ],
+             [
+              -118.0122,
+              35.427
+             ],
+             [
+              -118.0259,
+              35.4193
+             ],
+             [
+              -118.0232,
+              35.396
+             ],
+             [
+              -118.0284,
+              35.3768
+             ],
+             [
+              -118.0435,
+              35.3587
+             ],
+             [
+              -118.0379,
+              35.3461
+             ],
+             [
+              -118.0469,
+              35.3078
+             ],
+             [
+              -118.0877,
+              35.2491
+             ],
+             [
+              -118.0872,
+              35.2184
+             ],
+             [
+              -118.1703,
+              35.1354
+             ],
+             [
+              -118.2035,
+              35.0826
+             ],
+             [
+              -118.2529,
+              35.0333
+             ],
+             [
+              -118.2594,
+              35.0061
+             ],
+             [
+              -118.3148,
+              34.9701
+             ],
+             [
+              -118.345,
+              34.9363
+             ],
+             [
+              -118.4102,
+              34.9094
+             ],
+             [
+              -118.4545,
+              34.9004
+             ],
+             [
+              -118.447,
+              34.8847
+             ],
+             [
+              -118.4895,
+              34.8564
+             ],
+             [
+              -118.5164,
+              34.8578
+             ],
+             [
+              -118.5535,
+              34.8496
+             ],
+             [
+              -118.5613,
+              34.8412
+             ],
+             [
+              -118.588,
+              34.8339
+             ],
+             [
+              -118.5862,
+              34.7742
+             ],
+             [
+              -118.5233,
+              34.7456
+             ],
+             [
+              -118.4969,
+              34.7446
+             ],
+             [
+              -118.4845,
+              34.7284
+             ],
+             [
+              -118.4706,
+              34.73
+             ],
+             [
+              -118.4574,
+              34.7199
+             ],
+             [
+              -118.439,
+              34.7233
+             ],
+             [
+              -118.4264,
+              34.7066
+             ],
+             [
+              -118.4414,
+              34.6341
+             ],
+             [
+              -118.4551,
+              34.6107
+             ],
+             [
+              -118.4513,
+              34.5846
+             ],
+             [
+              -118.4578,
+              34.568
+             ],
+             [
+              -118.5252,
+              34.5344
+             ],
+             [
+              -118.5336,
+              34.5036
+             ],
+             [
+              -118.5245,
+              34.4779
+             ],
+             [
+              -118.5251,
+              34.4465
+             ],
+             [
+              -118.5143,
+              34.4346
+             ],
+             [
+              -118.5057,
+              34.3964
+             ],
+             [
+              -118.4982,
+              34.391
+             ],
+             [
+              -118.5034,
+              34.3352
+             ]
+            ],
+            "to": [
+             -118.4972,
+             34.3241
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           },
+           {
+            "from": [
+             -114.1974,
+             34.2875
+            ],
+            "via": [
+             [
+              -114.2332,
+              34.2848
+             ],
+             [
+              -114.2836,
+              34.2574
+             ],
+             [
+              -114.3091,
+              34.239
+             ],
+             [
+              -114.3226,
+              34.2192
+             ],
+             [
+              -114.4021,
+              34.2064
+             ],
+             [
+              -114.5919,
+              34.1956
+             ],
+             [
+              -114.6521,
+              34.1499
+             ],
+             [
+              -114.6945,
+              34.1071
+             ],
+             [
+              -114.7553,
+              34.087
+             ],
+             [
+              -114.8314,
+              34.081
+             ],
+             [
+              -114.9015,
+              34.1083
+             ],
+             [
+              -114.9548,
+              34.0952
+             ],
+             [
+              -114.9625,
+              34.0839
+             ],
+             [
+              -115.0054,
+              34.0697
+             ],
+             [
+              -115.0358,
+              34.0674
+             ],
+             [
+              -115.1042,
+              34.0829
+             ],
+             [
+              -115.1197,
+              34.0921
+             ],
+             [
+              -115.1266,
+              34.1112
+             ],
+             [
+              -115.1199,
+              34.1463
+             ],
+             [
+              -115.1305,
+              34.1517
+             ],
+             [
+              -115.2534,
+              34.1191
+             ],
+             [
+              -115.2706,
+              34.0487
+             ],
+             [
+              -115.26,
+              33.9955
+             ],
+             [
+              -115.2825,
+              33.9511
+             ],
+             [
+              -115.2771,
+              33.9335
+             ],
+             [
+              -115.2949,
+              33.9023
+             ],
+             [
+              -115.2961,
+              33.8877
+             ],
+             [
+              -115.3538,
+              33.8691
+             ],
+             [
+              -115.3758,
+              33.8812
+             ],
+             [
+              -115.3975,
+              33.9135
+             ],
+             [
+              -115.4104,
+              33.9132
+             ],
+             [
+              -115.448,
+              33.87
+             ],
+             [
+              -115.45,
+              33.8081
+             ],
+             [
+              -115.4817,
+              33.7966
+             ]
+            ],
+            "to": [
+             -115.482,
+             33.7906
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The desert towns along",
+       "photo": "File:2009-0727-CA-Helendale.jpg",
+       "on_screen_text": "Helendale, on the Mojave River"
+      }
+     ]
+    },
+    {
+     "text": "A third aqueduct came later. Since the early 1970s, the East Branch of the California Aqueduct has carried water from Northern California across the Antelope Valley, up over the mountains to Silverwood Lake, and on toward Riverside County. The desert's water agency buys some of it, but mostly to pour back into the ground and refill the wells.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.983,
+           "lat": 34.545,
+           "span": 2.028
+          },
+          "places": [
+           {
+            "name": "Lancaster",
+            "lon": -118.1542,
+            "lat": 34.6868,
+            "kind": "pin",
+            "label": "Lancaster"
+           },
+           {
+            "name": "Silverwood Lake",
+            "lon": -117.33,
+            "lat": 34.29,
+            "kind": "pin",
+            "label": "Silverwood Lake"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -118.664,
+             34.8074
+            ],
+            "via": [
+             [
+              -118.638,
+              34.7961
+             ],
+             [
+              -118.5849,
+              34.7871
+             ],
+             [
+              -118.5235,
+              34.752
+             ],
+             [
+              -118.4925,
+              34.7519
+             ],
+             [
+              -118.4795,
+              34.7363
+             ],
+             [
+              -118.4262,
+              34.7201
+             ],
+             [
+              -118.4158,
+              34.6997
+             ],
+             [
+              -118.4041,
+              34.6994
+             ],
+             [
+              -118.3734,
+              34.68
+             ],
+             [
+              -118.3391,
+              34.6709
+             ],
+             [
+              -118.3158,
+              34.6559
+             ],
+             [
+              -118.2512,
+              34.6318
+             ],
+             [
+              -118.2314,
+              34.6152
+             ],
+             [
+              -118.2087,
+              34.6116
+             ],
+             [
+              -118.1883,
+              34.5938
+             ],
+             [
+              -118.1811,
+              34.5748
+             ],
+             [
+              -118.11,
+              34.5355
+             ],
+             [
+              -118.025,
+              34.5275
+             ],
+             [
+              -118.0015,
+              34.5138
+             ],
+             [
+              -117.9294,
+              34.5251
+             ],
+             [
+              -117.9211,
+              34.5181
+             ],
+             [
+              -117.9141,
+              34.4837
+             ],
+             [
+              -117.8979,
+              34.4781
+             ],
+             [
+              -117.8782,
+              34.4819
+             ],
+             [
+              -117.8577,
+              34.4752
+             ],
+             [
+              -117.7961,
+              34.4823
+             ],
+             [
+              -117.7682,
+              34.4926
+             ],
+             [
+              -117.6498,
+              34.4853
+             ],
+             [
+              -117.5927,
+              34.4976
+             ],
+             [
+              -117.4919,
+              34.4763
+             ],
+             [
+              -117.415,
+              34.4504
+             ],
+             [
+              -117.3613,
+              34.4209
+             ],
+             [
+              -117.3554,
+              34.4078
+             ],
+             [
+              -117.3281,
+              34.3825
+             ],
+             [
+              -117.3152,
+              34.3526
+             ],
+             [
+              -117.3029,
+              34.3436
+             ]
+            ],
+            "to": [
+             -117.3237,
+             34.3004
+            ],
+            "mode": "line",
+            "label": "California Aqueduct, East Branch",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The desert's water agency",
+       "photo": "File:ATSF 3419, 3398, 3386, and 4 more including what looks like a CF7 just east of Summit, CA (Cajon Pass) in August 1981 (31578941511).jpg",
+       "on_screen_text": "Cajon Pass, where the water and the railroad climb the wall"
+      }
+     ]
+    },
+    {
+     "text": "Their own river is a strange one. The Mojave River runs about a hundred and ten miles, but for most of that length you can't see it. It flows underground, through the sand, and comes up only where rock forces it to the surface, like here in Afton Canyon. Then it sinks again and ends in a dry lake.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.87,
+           "lat": 34.746,
+           "span": 2.272
+          },
+          "places": [
+           {
+            "name": "Victorville",
+            "lon": -117.2928,
+            "lat": 34.5362,
+            "kind": "pin",
+            "label": "Victorville"
+           },
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           },
+           {
+            "name": "Afton Canyon",
+            "lon": -116.38,
+            "lat": 35.04,
+            "kind": "pin",
+            "label": "Afton Canyon"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.2551,
+             34.4616
+            ],
+            "via": [
+             [
+              -117.2561,
+              34.4636
+             ],
+             [
+              -117.2529,
+              34.4954
+             ],
+             [
+              -117.2627,
+              34.5146
+             ],
+             [
+              -117.2887,
+              34.535
+             ],
+             [
+              -117.301,
+              34.5618
+             ],
+             [
+              -117.3361,
+              34.5762
+             ],
+             [
+              -117.3381,
+              34.591
+             ],
+             [
+              -117.3508,
+              34.6035
+             ],
+             [
+              -117.3571,
+              34.6381
+             ],
+             [
+              -117.3602,
+              34.6612
+             ],
+             [
+              -117.3471,
+              34.7186
+             ],
+             [
+              -117.3322,
+              34.7472
+             ],
+             [
+              -117.3015,
+              34.7744
+             ],
+             [
+              -117.2795,
+              34.7826
+             ],
+             [
+              -117.2587,
+              34.8001
+             ],
+             [
+              -117.2306,
+              34.8
+             ],
+             [
+              -117.205,
+              34.8162
+             ],
+             [
+              -117.194,
+              34.8274
+             ],
+             [
+              -117.1891,
+              34.8516
+             ],
+             [
+              -117.1729,
+              34.8589
+             ],
+             [
+              -117.1525,
+              34.8827
+             ],
+             [
+              -117.1196,
+              34.8979
+             ],
+             [
+              -117.0669,
+              34.899
+             ],
+             [
+              -117.0024,
+              34.9109
+             ],
+             [
+              -116.9813,
+              34.889
+             ],
+             [
+              -116.9495,
+              34.8861
+             ],
+             [
+              -116.9208,
+              34.8718
+             ],
+             [
+              -116.8901,
+              34.8698
+             ],
+             [
+              -116.8684,
+              34.8807
+             ],
+             [
+              -116.837,
+              34.8825
+             ],
+             [
+              -116.8226,
+              34.8921
+             ],
+             [
+              -116.7836,
+              34.8992
+             ],
+             [
+              -116.7575,
+              34.8962
+             ],
+             [
+              -116.7438,
+              34.9083
+             ],
+             [
+              -116.7175,
+              34.9105
+             ],
+             [
+              -116.6992,
+              34.9206
+             ],
+             [
+              -116.647,
+              34.9231
+             ],
+             [
+              -116.6272,
+              34.9371
+             ],
+             [
+              -116.5953,
+              34.939
+             ],
+             [
+              -116.5645,
+              34.9575
+             ],
+             [
+              -116.5521,
+              34.9567
+             ],
+             [
+              -116.5498,
+              34.95
+             ],
+             [
+              -116.5453,
+              34.9666
+             ],
+             [
+              -116.5326,
+              34.9774
+             ],
+             [
+              -116.5136,
+              34.979
+             ],
+             [
+              -116.5077,
+              34.9855
+             ],
+             [
+              -116.4994,
+              34.9781
+             ],
+             [
+              -116.4822,
+              34.9835
+             ],
+             [
+              -116.4538,
+              35.0254
+             ],
+             [
+              -116.4338,
+              35.0275
+             ]
+            ],
+            "to": [
+             -116.4266,
+             35.0384
+            ],
+            "mode": "line",
+            "label": "Mojave River",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It flows underground, through",
+       "photo": "File:Mojave River Narrows bridge near Victorville, ca.1905-1910 (CHS-1481).jpg",
+       "year": 1905,
+       "on_screen_text": "The Mojave River near Victorville, about 1905"
+      },
+      {
+       "type": "photo",
+       "at": "like here in Afton",
+       "photo": "File:Afton Canyon (32916610284).jpg",
+       "on_screen_text": "Afton Canyon: the river above ground"
+      },
+      {
+       "type": "map",
+       "at": "Then it sinks again",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.38,
+           "lat": 35.04,
+           "span": 0.1
+          },
+          "places": [
+           {
+            "name": "Afton Canyon",
+            "lon": -116.38,
+            "lat": 35.04,
+            "kind": "pin",
+            "label": "Afton Canyon"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "By the 1950s, the towns along it were pumping out more water than the river put back. In 1990, the city of Barstow went to court over it, and in 1996 a judgment set limits on how much everyone in the basin could pump. Anyone who pumps more than their share now has to pay for water to replace it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.02,
+           "lat": 34.89,
+           "span": 0.15
+          },
+          "places": [
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -117.02,
+           "lat": 34.89,
+           "span": 0.093
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "in 1996 a judgment",
+       "stat": {
+        "value": "1996",
+        "label": "a court judgment sets how much each pumper in the basin may take",
+        "source": "Mojave Water Agency"
+       }
+      }
+     ]
+    },
+    {
+     "text": "And sometimes the water is meant to leave. Since the 1980s, a company called Cadiz has owned land and water rights in a remote valley near the old alphabet stop of Cadiz. Its plan is to pump water from under the desert and send it by pipeline to the cities. Tribes and environmental groups have fought it in court for decades, and it is still not finished.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.085,
+           "lat": 34.275,
+           "span": 2.187
+          },
+          "places": [
+           {
+            "name": "Cadiz",
+            "lon": -115.51,
+            "lat": 34.52,
+            "kind": "pin",
+            "label": "Cadiz"
+           },
+           {
+            "name": "Amboy",
+            "lon": -115.7444,
+            "lat": 34.558,
+            "kind": "pin",
+            "label": "Amboy"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -115.4,
+             34.3
+            ],
+            "to": [
+             -116.9,
+             34.0
+            ],
+            "color": "blue",
+            "bend": 0.1,
+            "label": "PIPELINE TO THE CITIES"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Tribes and environmental groups",
+       "photo": "File:Barren salt flats on road to Zyzzyx - panoramio.jpg",
+       "on_screen_text": "The dry Mojave"
+      }
+     ]
+    },
+    {
+     "text": "So the water passes through. And the land it passes over? Most of it was never for sale in the first place.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.994,
+           "lat": 35.572,
+           "span": 15.114
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -118.2121,
+             36.8585
+            ],
+            "via": [
+             [
+              -118.1615,
+              36.7978
+             ],
+             [
+              -118.1538,
+              36.7563
+             ],
+             [
+              -118.1364,
+              36.7341
+             ],
+             [
+              -118.1279,
+              36.7034
+             ],
+             [
+              -118.1071,
+              36.6765
+             ],
+             [
+              -118.0979,
+              36.6736
+             ],
+             [
+              -118.0935,
+              36.6392
+             ],
+             [
+              -118.0727,
+              36.6076
+             ],
+             [
+              -118.0777,
+              36.5901
+             ],
+             [
+              -118.0702,
+              36.5857
+             ],
+             [
+              -118.0717,
+              36.5751
+             ],
+             [
+              -118.0362,
+              36.5118
+             ],
+             [
+              -118.0413,
+              36.4906
+             ],
+             [
+              -118.0369,
+              36.4791
+             ],
+             [
+              -118.043,
+              36.4667
+             ],
+             [
+              -118.0379,
+              36.4494
+             ],
+             [
+              -118.0439,
+              36.4416
+             ],
+             [
+              -118.0352,
+              36.4295
+             ],
+             [
+              -118.0402,
+              36.4035
+             ],
+             [
+              -118.0267,
+              36.3909
+             ],
+             [
+              -118.0345,
+              36.3803
+             ],
+             [
+              -118.0267,
+              36.3366
+             ],
+             [
+              -118.0386,
+              36.318
+             ],
+             [
+              -118.0328,
+              36.3093
+             ],
+             [
+              -118.0366,
+              36.2931
+             ],
+             [
+              -117.9858,
+              36.2369
+             ],
+             [
+              -117.9642,
+              36.225
+             ],
+             [
+              -117.9588,
+              36.2081
+             ],
+             [
+              -117.9631,
+              36.1974
+             ],
+             [
+              -117.9552,
+              36.1856
+             ],
+             [
+              -117.9582,
+              36.1663
+             ],
+             [
+              -117.9446,
+              36.1602
+             ],
+             [
+              -117.9669,
+              36.0909
+             ],
+             [
+              -117.9668,
+              36.0425
+             ],
+             [
+              -117.951,
+              36.0193
+             ],
+             [
+              -117.9532,
+              35.9863
+             ],
+             [
+              -117.9438,
+              35.9759
+             ],
+             [
+              -117.9409,
+              35.9602
+             ],
+             [
+              -117.926,
+              35.9497
+             ],
+             [
+              -117.9149,
+              35.9177
+             ],
+             [
+              -117.9261,
+              35.8457
+             ],
+             [
+              -117.9114,
+              35.8332
+             ],
+             [
+              -117.9139,
+              35.8172
+             ],
+             [
+              -117.9019,
+              35.7927
+             ],
+             [
+              -117.9149,
+              35.7749
+             ],
+             [
+              -117.9137,
+              35.7638
+             ],
+             [
+              -117.9041,
+              35.7578
+             ],
+             [
+              -117.9151,
+              35.7492
+             ],
+             [
+              -117.9051,
+              35.74
+             ],
+             [
+              -117.9106,
+              35.7083
+             ],
+             [
+              -117.9019,
+              35.7014
+             ],
+             [
+              -117.9083,
+              35.676
+             ],
+             [
+              -117.8865,
+              35.6594
+             ],
+             [
+              -117.9168,
+              35.5972
+             ],
+             [
+              -117.9325,
+              35.5777
+             ],
+             [
+              -117.963,
+              35.5561
+             ],
+             [
+              -117.9927,
+              35.548
+             ],
+             [
+              -117.998,
+              35.5372
+             ],
+             [
+              -118.0192,
+              35.5229
+             ],
+             [
+              -118.0133,
+              35.4788
+             ],
+             [
+              -117.9954,
+              35.4541
+             ],
+             [
+              -118.0122,
+              35.427
+             ],
+             [
+              -118.0259,
+              35.4193
+             ],
+             [
+              -118.0232,
+              35.396
+             ],
+             [
+              -118.0284,
+              35.3768
+             ],
+             [
+              -118.0435,
+              35.3587
+             ],
+             [
+              -118.0379,
+              35.3461
+             ],
+             [
+              -118.0469,
+              35.3078
+             ],
+             [
+              -118.0877,
+              35.2491
+             ],
+             [
+              -118.0872,
+              35.2184
+             ],
+             [
+              -118.1703,
+              35.1354
+             ],
+             [
+              -118.2035,
+              35.0826
+             ],
+             [
+              -118.2529,
+              35.0333
+             ],
+             [
+              -118.2594,
+              35.0061
+             ],
+             [
+              -118.3148,
+              34.9701
+             ],
+             [
+              -118.345,
+              34.9363
+             ],
+             [
+              -118.4102,
+              34.9094
+             ],
+             [
+              -118.4545,
+              34.9004
+             ],
+             [
+              -118.447,
+              34.8847
+             ],
+             [
+              -118.4895,
+              34.8564
+             ],
+             [
+              -118.5164,
+              34.8578
+             ],
+             [
+              -118.5535,
+              34.8496
+             ],
+             [
+              -118.5613,
+              34.8412
+             ],
+             [
+              -118.588,
+              34.8339
+             ],
+             [
+              -118.5862,
+              34.7742
+             ],
+             [
+              -118.5233,
+              34.7456
+             ],
+             [
+              -118.4969,
+              34.7446
+             ],
+             [
+              -118.4845,
+              34.7284
+             ],
+             [
+              -118.4706,
+              34.73
+             ],
+             [
+              -118.4574,
+              34.7199
+             ],
+             [
+              -118.439,
+              34.7233
+             ],
+             [
+              -118.4264,
+              34.7066
+             ],
+             [
+              -118.4414,
+              34.6341
+             ],
+             [
+              -118.4551,
+              34.6107
+             ],
+             [
+              -118.4513,
+              34.5846
+             ],
+             [
+              -118.4578,
+              34.568
+             ],
+             [
+              -118.5252,
+              34.5344
+             ],
+             [
+              -118.5336,
+              34.5036
+             ],
+             [
+              -118.5245,
+              34.4779
+             ],
+             [
+              -118.5251,
+              34.4465
+             ],
+             [
+              -118.5143,
+              34.4346
+             ],
+             [
+              -118.5057,
+              34.3964
+             ],
+             [
+              -118.4982,
+              34.391
+             ],
+             [
+              -118.5034,
+              34.3352
+             ]
+            ],
+            "to": [
+             -118.4972,
+             34.3241
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           },
+           {
+            "from": [
+             -114.1974,
+             34.2875
+            ],
+            "via": [
+             [
+              -114.2332,
+              34.2848
+             ],
+             [
+              -114.2836,
+              34.2574
+             ],
+             [
+              -114.3091,
+              34.239
+             ],
+             [
+              -114.3226,
+              34.2192
+             ],
+             [
+              -114.4021,
+              34.2064
+             ],
+             [
+              -114.5919,
+              34.1956
+             ],
+             [
+              -114.6521,
+              34.1499
+             ],
+             [
+              -114.6945,
+              34.1071
+             ],
+             [
+              -114.7553,
+              34.087
+             ],
+             [
+              -114.8314,
+              34.081
+             ],
+             [
+              -114.9015,
+              34.1083
+             ],
+             [
+              -114.9548,
+              34.0952
+             ],
+             [
+              -114.9625,
+              34.0839
+             ],
+             [
+              -115.0054,
+              34.0697
+             ],
+             [
+              -115.0358,
+              34.0674
+             ],
+             [
+              -115.1042,
+              34.0829
+             ],
+             [
+              -115.1197,
+              34.0921
+             ],
+             [
+              -115.1266,
+              34.1112
+             ],
+             [
+              -115.1199,
+              34.1463
+             ],
+             [
+              -115.1305,
+              34.1517
+             ],
+             [
+              -115.2534,
+              34.1191
+             ],
+             [
+              -115.2706,
+              34.0487
+             ],
+             [
+              -115.26,
+              33.9955
+             ],
+             [
+              -115.2825,
+              33.9511
+             ],
+             [
+              -115.2771,
+              33.9335
+             ],
+             [
+              -115.2949,
+              33.9023
+             ],
+             [
+              -115.2961,
+              33.8877
+             ],
+             [
+              -115.3538,
+              33.8691
+             ],
+             [
+              -115.3758,
+              33.8812
+             ],
+             [
+              -115.3975,
+              33.9135
+             ],
+             [
+              -115.4104,
+              33.9132
+             ],
+             [
+              -115.448,
+              33.87
+             ],
+             [
+              -115.45,
+              33.8081
+             ],
+             [
+              -115.4817,
+              33.7966
+             ]
+            ],
+            "to": [
+             -115.482,
+             33.7906
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Desert Washington Kept",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.897,
+           "lat": 35.568,
+           "span": 15.146
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:park_deva.geojson@accent",
+           "file:park_jotr.geojson@accent",
+           "file:park_moja.geojson@accent",
+           "file:park_lake.geojson@accent",
+           "file:base_irwin.geojson@red",
+           "file:base_chinalake.geojson@red",
+           "file:base_edwards.geojson@red",
+           "file:base_twentynine.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.0,
+             33.6
+            ],
+            "value": "83 %",
+            "label": "FEDERAL LAND, BY OUR COUNT",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "Some of it is",
+          "view": {
+           "lon": -115.14,
+           "lat": 35.871,
+           "span": 16.358
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:park_deva.geojson@accent",
+           "file:park_jotr.geojson@accent",
+           "file:park_moja.geojson@accent"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and created the Mojave",
+       "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0874 DxO.jpg",
+       "on_screen_text": "Joshua Tree National Park"
+      }
+     ]
+    },
+    {
+     "text": "Even the wildlife has a say. In 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Mojave Desert Tortoise (Gopherus agassizii) (6012499810).jpg",
+       "on_screen_text": "A Mojave desert tortoise"
+      },
+      {
+       "type": "photo",
+       "at": "The government named roads,",
+       "photo": "File:Desert Tortoise in the Mojave Desert (28563281534).jpg",
+       "on_screen_text": "A desert tortoise in the Mojave"
+      }
+     ]
+    },
+    {
+     "text": "In 2011, that review stopped part of one of the biggest solar plants in the world. At Ivanpah, near the Nevada line, surveys had predicted only a few dozen tortoises on the site. After the rains, crews found well over a hundred. Most of the work was halted for weeks, and the company had to buy more land to make up for the lost habitat.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.46,
+           "lat": 35.556,
+           "span": 0.1
+          },
+          "places": [
+           {
+            "name": "Ivanpah",
+            "lon": -115.4552,
+            "lat": 35.5568,
+            "kind": "pin",
+            "label": "Ivanpah"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -115.46,
+           "lat": 35.556,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "surveys had predicted only",
+       "photo": "File:Ivanpah Solar Electric Generating System (ISEGS) (14010508645).jpg",
+       "on_screen_text": "The Ivanpah solar plant"
+      },
+      {
+       "type": "photo",
+       "at": "and the company had",
+       "photo": "File:Desert Tortoise Enclosure at Ivanpah Solar Electricity Generating Plant (14010958854).jpg",
+       "on_screen_text": "A tortoise enclosure at Ivanpah, 2014"
+      }
+     ]
+    },
+    {
+     "text": "And a lot of the desert belongs to the military. In 1940, President Roosevelt set aside about a thousand square miles as an anti-aircraft range. Today it's Fort Irwin, home of the Army's National Training Center. Out in the training ground, which soldiers call the box, stand mock towns built to look like villages in Iraq and Afghanistan. During exercises, hundreds of paid actors fill them, playing shopkeepers, mayors and fighters.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.623,
+           "lat": 35.256,
+           "span": 2.892
+          },
+          "highlight": [
+           "file:base_irwin.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Fort Irwin",
+            "lon": -116.684,
+            "lat": 35.263,
+            "kind": "pin",
+            "label": "Fort Irwin"
+           },
+           {
+            "name": "Barstow",
+            "lon": -117.0228,
+            "lat": 34.8958,
+            "kind": "pin",
+            "label": "Barstow"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Out in the training",
+       "photo": "File:'Ready First Brigade' Troops Prepare for Deployment at National Training Center DVIDS204375.jpg",
+       "on_screen_text": "A mock town at the National Training Center"
+      },
+      {
+       "type": "photo",
+       "at": "During exercises, hundreds of",
+       "photo": "File:\"Hunters\" and Iraqi army run insurgents out of town DVIDS46688.jpg",
+       "on_screen_text": "An exercise in a mock town, National Training Center, 2006"
+      }
+     ]
+    },
+    {
+     "text": "Further west, the Navy's China Lake weapons station covers more than one point one million acres. That's bigger than Rhode Island, and it's the largest single piece of land the Navy holds anywhere. It has been a test range for rockets and missiles since 1943. And east of Joshua Tree, the Marines train at Twentynine Palms, their largest base, on more than a thousand square miles of desert.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.442,
+           "lat": 35.745,
+           "span": 3.818
+          },
+          "highlight": [
+           "file:base_chinalake.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Ridgecrest",
+            "lon": -117.6709,
+            "lat": 35.6225,
+            "kind": "pin",
+            "label": "Ridgecrest"
+           },
+           {
+            "name": "Trona",
+            "lon": -117.3703,
+            "lat": 35.7627,
+            "kind": "pin",
+            "label": "Trona"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It has been a",
+       "photo": "File:AIM-9 explodes F-89 ground target 1979.jpeg",
+       "year": 1979,
+       "on_screen_text": "A missile test at China Lake, 1979"
+      },
+      {
+       "type": "map",
+       "at": "And east of Joshua",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.883,
+           "lat": 34.195,
+           "span": 4.151
+          },
+          "highlight": [
+           "file:base_twentynine.geojson@red",
+           "file:park_jotr.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Twentynine Palms",
+            "lon": -116.0542,
+            "lat": 34.1356,
+            "kind": "pin",
+            "label": "Twentynine Palms"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Washington did once try to hand some of it out. The Small Tract Act of 1938, asked for mostly by veterans of the First World War who wanted dry desert air, let Americans claim up to five acres of federal desert, as long as they built something on it. After the Second World War, people from Los Angeles came out to get away from the smog. East of Twentynine Palms, in a place now called Wonder Valley, they put up little cabins by the thousand. Thousands have since been left empty, and in the early 2000s hundreds were torn down.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.35,
+           "lat": 36.177,
+           "span": 17.436
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "let Americans claim up",
+       "photo": "File:Shadow Mountain Road. Wonder Valley. August 2, 2022.jpg",
+       "on_screen_text": "A small-tract cabin, Wonder Valley, 2022"
+      },
+      {
+       "type": "map",
+       "at": "East of Twentynine Palms,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 34.16,
+           "span": 0.1
+          },
+          "places": [
+           {
+            "name": "Wonder Valley",
+            "lon": -115.9,
+            "lat": 34.16,
+            "kind": "pin",
+            "label": "Wonder Valley"
+           }
+          ]
+         },
+         {
+          "at": 75,
+          "view": {
+           "lon": -115.9,
+           "lat": 34.16,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Thousands have since been",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.0,
+           "lat": 34.3,
+           "span": 1.309
+          },
+          "places": [
+           {
+            "name": "Twentynine Palms",
+            "lon": -116.0542,
+            "lat": 34.1356,
+            "kind": "pin",
+            "label": "Twentynine Palms"
+           },
+           {
+            "name": "Wonder Valley",
+            "lon": -115.9,
+            "lat": 34.16,
+            "kind": "pin",
+            "label": "Wonder Valley"
+           }
+          ]
+         },
+         {
+          "at": 92,
+          "view": {
+           "lon": -116.0,
+           "lat": 34.35,
+           "span": 0.806
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you? Or should it stay the way it is? Tell me in the comments.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.654,
+           "lat": 35.265,
+           "span": 17.569
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:park_deva.geojson@accent",
+           "file:park_jotr.geojson@accent",
+           "file:park_moja.geojson@accent",
+           "file:park_lake.geojson@accent",
+           "file:base_irwin.geojson@red",
+           "file:base_chinalake.geojson@red",
+           "file:base_edwards.geojson@red",
+           "file:base_twentynine.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": "If you could open",
+      "text": "Open the Mojave for new towns, or keep it as it is?"
+     }
+    }
+   ]
+  },
+  {
+   "title": "What the Emptiness Is For",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Some things need exactly what the Mojave has: nothing around them. In 1958, the Jet Propulsion Laboratory built a dish antenna in a bowl-shaped valley at Goldstone, on the Army's land. The site was chosen because it was far from power lines and radio stations. In a quiet valley, a dish can hear a very faint signal from space. That first dish is retired now, and it's a National Historic Landmark, but the valley around it is still full of antennas listening to spacecraft.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.889,
+           "lat": 35.426,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Goldstone",
+            "lon": -116.889,
+            "lat": 35.4267,
+            "kind": "pin",
+            "label": "Goldstone"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -116.889,
+           "lat": 35.426,
+           "span": 0.08
+          }
+         },
+         {
+          "at": 20,
+          "view": {
+           "lon": -116.889,
+           "lat": 35.426,
+           "span": 0.128
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The site was chosen",
+       "photo": "File:Goldstone Deep Space Communication Complex - GPN-2000-000506.jpg",
+       "on_screen_text": "Goldstone, in its desert valley"
+      }
+     ]
+    },
+    {
+     "text": "Goldstone's biggest dish was enlarged in the 1980s, partly for one job: to hear Voyager 2 as it flew past Neptune in 1989, almost three billion miles from Earth. The pictures it sent back that summer came in through dishes like this one.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dawn in the Apollo Valley, Goldstone Deep Space Communications Complex.jpg",
+       "on_screen_text": "The big dish at Goldstone"
+      },
+      {
+       "type": "photo",
+       "at": "The pictures it sent",
+       "photo": "File:Neptune Full Disk View - GPN-2000-000443.jpg",
+       "on_screen_text": "Neptune, from Voyager 2, 1989"
+      }
+     ]
+    },
+    {
+     "text": "To the west, at Edwards Air Force Base, a dry lakebed makes a natural runway that runs for miles. On April 14, 1981, the first space shuttle, Columbia, touched down on it. In all, fifty-four shuttle missions landed at Edwards.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.83,
+           "lat": 34.93,
+           "span": 0.28
+          },
+          "places": [
+           {
+            "name": "Edwards AFB",
+            "lon": -117.8834,
+            "lat": 34.9054,
+            "kind": "pin",
+            "label": "Edwards AFB"
+           }
+          ]
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -117.83,
+           "lat": 34.93,
+           "span": 0.174
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "On April 14, 1981,",
+       "photo": "File:The Space Shuttle Columbia on Rogers Dry lakebed at Edwards AFB after landing to complete its first orbital mission on April 14, 1981 (ECN-14697).jpg",
+       "year": 1981,
+       "on_screen_text": "Columbia on Rogers Dry Lake, April 14, 1981"
+      },
+      {
+       "type": "photo",
+       "at": "In all, fifty-four shuttle",
+       "photo": "File:Large crowds gathered on Rogers Dry Lake at Edwards AFB to see the first landing of the Space Shuttle Columbia, completing its first orbital mission (ED06-0045-2).jpg",
+       "on_screen_text": "Crowds on the lakebed for the first landing, 1981"
+      }
+     ]
+    },
+    {
+     "text": "Just up the road, in the small town of Mojave, an airport turned into a spaceport. On June 21, 2004, a little rocket plane called SpaceShipOne was carried up from there under a mother ship, then fired its engine and climbed past sixty-two miles, to the edge of space. It was the first human spaceflight paid for by private money.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.15,
+           "lat": 35.06,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Mojave",
+            "lon": -118.1739,
+            "lat": 35.0525,
+            "kind": "pin",
+            "label": "Mojave"
+           }
+          ]
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -118.15,
+           "lat": 35.06,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "was carried up from",
+       "photo": "File:White Knight ^ Space Ship 1 - Flickr - rmahle.jpg",
+       "on_screen_text": "SpaceShipOne under its mother ship, White Knight"
+      },
+      {
+       "type": "photo",
+       "at": "It was the first",
+       "photo": "File:Space Ship 1 Landing - Flickr - rmahle.jpg",
+       "on_screen_text": "SpaceShipOne lands at Mojave"
+      }
+     ]
+    },
+    {
+     "text": "And when the world stopped flying in 2020, airlines sent their jets here. The dry air slows down corrosion, and there's room for hundreds of planes. At Victorville, Qantas parked most of its giant Airbus A380s from July 2020, and some of them sat out in the desert for years. Its old Boeing 747s were flown to the airport at Mojave in July 2020, and retired there for good.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:2009-0727-CA-VictorvilleBoneyard.jpg",
+       "on_screen_text": "Stored airliners at Victorville"
+      },
+      {
+       "type": "map",
+       "at": "At Victorville, Qantas parked",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.347,
+           "lat": 34.571,
+           "span": 0.279
+          },
+          "places": [
+           {
+            "name": "Victorville",
+            "lon": -117.2928,
+            "lat": 34.5362,
+            "kind": "pin",
+            "label": "Victorville"
+           }
+          ]
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -117.385,
+           "lat": 34.6,
+           "span": 0.08
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its old Boeing 747s",
+       "photo": "File:Mojave Air and Space Port.jpg",
+       "on_screen_text": "Stored jets at the Mojave Air and Space Port"
+      }
+     ]
+    },
+    {
+     "text": "The Mojave turns out to be very good at storing things. It's much worse at keeping people. But in a few places, people did stay, and two men tried to build whole cities on empty ground.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Parked planes at Southern California Logistics Airport.jpg",
+       "on_screen_text": "Parked planes, Victorville, 2020"
+      },
+      {
+       "type": "map",
+       "at": "But in a few",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.839,
+           "lat": 35.572,
+           "span": 18.681
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:city_california_city.geojson@red",
+           "file:city_lake_havasu_city.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "California City",
+            "lon": -117.9859,
+            "lat": 35.1258,
+            "kind": "pin",
+            "label": "California City"
+           },
+           {
+            "name": "Lake Havasu City",
+            "lon": -114.3225,
+            "lat": 34.4839,
+            "kind": "pin",
+            "label": "Lake Havasu City"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Cities on Empty Ground",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.883,
+           "lat": 35.144,
+           "span": 1.039
+          },
+          "highlight": [
+           "file:city_california_city.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "California City",
+            "lon": -117.9859,
+            "lat": 35.1258,
+            "kind": "pin",
+            "label": "California City"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He drew up a",
+       "photo": "File:California City - panoramio.jpg",
+       "on_screen_text": "California City's streets, cut into the desert"
+      }
+     ]
+    },
+    {
+     "text": "On a map, it's enormous: about two hundred and four square miles of land, the third-largest city in California, after only Los Angeles and San Diego. Its streets were scraped across the desert, and lots were sold to buyers all over the country. Most of those lots are still empty, and from above you can still see the streets running off into the sand. The lake in its central park is still there too. In 2020, California City had about fifteen thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.883,
+           "lat": 35.144,
+           "span": 1.039
+          },
+          "highlight": [
+           "file:city_california_city.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "California City",
+            "lon": -117.9859,
+            "lat": 35.1258,
+            "kind": "pin",
+            "label": "California City"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -117.95,
+             34.8
+            ],
+            "value": "204 SQ MI",
+            "label": "OF LAND, 3RD IN CALIFORNIA",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Its streets were scraped",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.93,
+           "lat": 35.15,
+           "span": 0.35
+          }
+         },
+         {
+          "at": 34,
+          "view": {
+           "lon": -117.93,
+           "lat": 35.15,
+           "span": 0.217
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Most of those lots",
+       "photo": "File:Proctor boulevard, California city (29224636192).jpg",
+       "on_screen_text": "A California City street with no houses"
+      },
+      {
+       "type": "map",
+       "at": "The lake in its",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.985,
+           "lat": 35.126,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "California City",
+            "lon": -117.9859,
+            "lat": 35.1258,
+            "kind": "pin",
+            "label": "California City"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In 2020, California City",
+       "stat": {
+        "value": "14,973",
+        "label": "people in California City, 2020",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    },
+    {
+     "text": "A few years later, a chainsaw maker named Robert McCulloch flew over a lake on the Colorado River and bought land on its shore. To bring buyers out to his new town, he bought London Bridge in 1968 for two million four hundred and sixty thousand dollars. It was taken apart, shipped across the ocean and rebuilt in the desert, and it opened again in 1971.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.528,
+           "lat": 34.516,
+           "span": 1.723
+          },
+          "highlight": [
+           "file:city_lake_havasu_city.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Lake Havasu City",
+            "lon": -114.3225,
+            "lat": 34.4839,
+            "kind": "pin",
+            "label": "Lake Havasu City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.5198,
+             34.7394
+            ],
+            "via": [
+             [
+              -114.5161,
+              34.7364
+             ],
+             [
+              -114.492,
+              34.7257
+             ],
+             [
+              -114.4867,
+              34.7157
+             ],
+             [
+              -114.4699,
+              34.7105
+             ],
+             [
+              -114.4502,
+              34.666
+             ],
+             [
+              -114.4581,
+              34.657
+             ],
+             [
+              -114.4435,
+              34.6461
+             ],
+             [
+              -114.4395,
+              34.6239
+             ],
+             [
+              -114.4216,
+              34.6063
+             ],
+             [
+              -114.4358,
+              34.594
+             ],
+             [
+              -114.4022,
+              34.5668
+             ],
+             [
+              -114.3809,
+              34.5291
+             ],
+             [
+              -114.3837,
+              34.4552
+             ],
+             [
+              -114.3726,
+              34.4468
+             ],
+             [
+              -114.3377,
+              34.4514
+             ],
+             [
+              -114.3287,
+              34.44
+             ],
+             [
+              -114.2958,
+              34.4228
+             ],
+             [
+              -114.2892,
+              34.407
+             ],
+             [
+              -114.2614,
+              34.3993
+             ],
+             [
+              -114.228,
+              34.3663
+             ],
+             [
+              -114.1844,
+              34.3548
+             ],
+             [
+              -114.1718,
+              34.3349
+             ],
+             [
+              -114.1366,
+              34.3047
+             ]
+            ],
+            "to": [
+             -114.1384,
+             34.2995
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "he bought London Bridge",
+       "stat": {
+        "value": "$2,460,000",
+        "label": "the price of London Bridge, 1968",
+        "source": "History.com; Lake Havasu City"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It was taken apart,",
+       "photo": "File:LONDON BRIDGE, TRANSPLANTED HERE IN 1971, CROSSES ARM OF HAVASU LAKE, WHICH IS FED BY COLORADO RIVER - NARA - 548945.jpg",
+       "year": 1972,
+       "on_screen_text": "London Bridge over its channel, 1972"
+      },
+      {
+       "type": "map",
+       "at": "and it opened again",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.347,
+           "lat": 34.472,
+           "span": 0.08
+          },
+          "places": [
+           {
+            "name": "Lake Havasu City",
+            "lon": -114.3225,
+            "lat": 34.4839,
+            "kind": "pin",
+            "label": "Lake Havasu City"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Lake Havasu City now has about fifty-seven thousand people. Same desert, same idea, same years. The difference is right under the bridge: water. Havasu was built on a lake, the very lake the Colorado River Aqueduct drinks from. California City was built on the dry side, with nothing but the groundwater under it.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "People, 2020",
+        "unit": "",
+        "data": [
+         [
+          "Lake Havasu City",
+          57144
+         ],
+         [
+          "California City",
+          14973
+         ]
+        ],
+        "source": "US Census Bureau",
+        "highlight": 0
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The difference is right",
+       "photo": "File:London Bridge, Lake Havasu City - 2011 (Aerial Photo).jpg",
+       "on_screen_text": "London Bridge and the channel, 2011"
+      },
+      {
+       "type": "map",
+       "at": "California City was built",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.188,
+           "lat": 34.984,
+           "span": 5.223
+          },
+          "highlight": [
+           "file:city_california_city.geojson@red",
+           "file:city_lake_havasu_city.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "California City",
+            "lon": -117.9859,
+            "lat": 35.1258,
+            "kind": "pin",
+            "label": "California City"
+           },
+           {
+            "name": "Lake Havasu City",
+            "lon": -114.3225,
+            "lat": 34.4839,
+            "kind": "pin",
+            "label": "Lake Havasu City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.6582,
+             35.5926
+            ],
+            "via": [
+             [
+              -114.676,
+              35.5794
+             ],
+             [
+              -114.6653,
+              35.5677
+             ],
+             [
+              -114.662,
+              35.5286
+             ],
+             [
+              -114.6807,
+              35.504
+             ],
+             [
+              -114.6718,
+              35.4734
+             ],
+             [
+              -114.605,
+              35.3589
+             ],
+             [
+              -114.5946,
+              35.323
+             ],
+             [
+              -114.5989,
+              35.2951
+             ],
+             [
+              -114.5853,
+              35.2564
+             ],
+             [
+              -114.5813,
+              35.2124
+             ],
+             [
+              -114.5675,
+              35.1992
+             ],
+             [
+              -114.5721,
+              35.196
+             ],
+             [
+              -114.5696,
+              35.1672
+             ],
+             [
+              -114.5773,
+              35.1302
+             ],
+             [
+              -114.5897,
+              35.1232
+             ],
+             [
+              -114.6305,
+              35.1181
+             ],
+             [
+              -114.6472,
+              35.1011
+             ],
+             [
+              -114.6143,
+              35.0838
+             ],
+             [
+              -114.6031,
+              35.0703
+             ],
+             [
+              -114.6058,
+              35.0599
+             ],
+             [
+              -114.6272,
+              35.0444
+             ],
+             [
+              -114.6373,
+              35.0276
+             ],
+             [
+              -114.629,
+              34.9906
+             ],
+             [
+              -114.6353,
+              34.966
+             ],
+             [
+              -114.6295,
+              34.9408
+             ],
+             [
+              -114.6353,
+              34.8748
+             ],
+             [
+              -114.6275,
+              34.8629
+             ],
+             [
+              -114.5868,
+              34.8355
+             ],
+             [
+              -114.5711,
+              34.7939
+             ],
+             [
+              -114.5523,
+              34.7665
+             ],
+             [
+              -114.5161,
+              34.7364
+             ],
+             [
+              -114.492,
+              34.7257
+             ],
+             [
+              -114.4867,
+              34.7157
+             ],
+             [
+              -114.4699,
+              34.7105
+             ],
+             [
+              -114.4502,
+              34.666
+             ],
+             [
+              -114.4581,
+              34.657
+             ],
+             [
+              -114.4435,
+              34.6461
+             ],
+             [
+              -114.4395,
+              34.6239
+             ],
+             [
+              -114.4216,
+              34.6063
+             ],
+             [
+              -114.4358,
+              34.594
+             ],
+             [
+              -114.4022,
+              34.5668
+             ],
+             [
+              -114.3809,
+              34.5291
+             ],
+             [
+              -114.3837,
+              34.4552
+             ],
+             [
+              -114.3726,
+              34.4468
+             ]
+            ],
+            "to": [
+             -114.352,
+             34.4495
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The same rule shows up all over the map. Las Vegas grew around springs, and later took its water from the Colorado River. Today Clark County alone holds more than six in ten of all the people in the Mojave.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -114.971,
+           "lat": 35.918,
+           "span": 7.381
+          },
+          "highlight": [
+           "file:county_clark.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and later took its",
+       "photo": "File:Aerial view of Las Vegas, Nevada, and the spaghetti-bowl maze of highways into and around it LCCN2011633162.tif",
+       "on_screen_text": "Las Vegas from the air"
+      },
+      {
+       "type": "stat",
+       "at": "Today Clark County alone",
+       "stat": {
+        "value": "6 IN 10",
+        "label": "of the Mojave's people live in Clark County (2,265,461 of 3,657,878)",
+        "source": "US Census Bureau 2020; our count"
+       }
+      }
+     ]
+    },
+    {
+     "text": "St. George, in Utah, sits on the Virgin River and Interstate 15. Between 2000 and 2020 the city almost doubled, from about fifty thousand people to more than ninety-five thousand, and in the last decade its metro area was the third-fastest-growing in the country.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -113.563,
+           "lat": 37.103,
+           "span": 0.845
+          },
+          "highlight": [
+           "file:city_st_george.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "St. George",
+            "lon": -113.5684,
+            "lat": 37.0965,
+            "kind": "pin",
+            "label": "St. George"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Between 2000 and 2020",
+       "photo": "File:20230831 St George Panorama 7629 1 (53189688199).jpg",
+       "on_screen_text": "St. George, Utah, 2023"
+      },
+      {
+       "type": "stat",
+       "at": "from about fifty thousand",
+       "stat": {
+        "value": "95,342",
+        "label": "people in St. George, 2020 (49,663 in 2000)",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the Victor Valley grew where the freeway comes down through the Cajon Pass, the main gap in the mountain wall, close enough for the jobs of Los Angeles. Victorville had about sixty-four thousand people in 2000, and almost a hundred and thirty-five thousand in 2020.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -117.35,
+           "lat": 34.467,
+           "span": 1.375
+          },
+          "highlight": [
+           "file:city_victorville.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Victorville",
+            "lon": -117.2928,
+            "lat": 34.5362,
+            "kind": "pin",
+            "label": "Victorville"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -117.4536,
+             34.2942
+            ],
+            "via": [
+             [
+              -117.4794,
+              34.3167
+             ],
+             [
+              -117.4809,
+              34.3361
+             ],
+             [
+              -117.4411,
+              34.348
+             ],
+             [
+              -117.3416,
+              34.4761
+             ],
+             [
+              -117.3105,
+              34.5386
+             ],
+             [
+              -117.2909,
+              34.5517
+             ]
+            ],
+            "to": [
+             -117.2806,
+             34.5648
+            ],
+            "mode": "line",
+            "label": "Interstate 15",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the main gap in",
+       "photo": "File:AT&SF in Cajon Pass one evening in August 1981 (31465605552).jpg",
+       "year": 1981,
+       "on_screen_text": "Cajon Pass at dusk, 1981"
+      },
+      {
+       "type": "stat",
+       "at": "Victorville had about sixty-four",
+       "stat": {
+        "value": "134,810",
+        "label": "people in Victorville, 2020 (64,029 in 2000)",
+        "source": "US Census Bureau"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Where the Water Stops",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So why does almost nobody live in most of the Mojave? A wall of mountains takes the rain. The old lakes left salt, and a salt town lasts only while the salt pays. The railroad and the highways were built to get across the desert fast. The rivers that do cross it belong to the coast. And most of the land belongs to Washington, which keeps it for tortoises, tanks and quiet.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.955,
+           "lat": 35.572,
+           "span": 16.19
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The old lakes left",
+       "photo": "File:Bad Water and Telescope Peak, Death Valley National Monument, California - DPLA - d28da371315d32b3da6c250534d188bb.jpg",
+       "on_screen_text": "Badwater, Death Valley"
+      },
+      {
+       "type": "photo",
+       "at": "The railroad and the",
+       "photo": "File:Route 66 at Roy's.jpg",
+       "on_screen_text": "Route 66 at Amboy"
+      },
+      {
+       "type": "map",
+       "at": "The rivers that do",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.897,
+           "lat": 36.328,
+           "span": 19.926
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "routes": [
+           {
+            "from": [
+             -118.2121,
+             36.8585
+            ],
+            "via": [
+             [
+              -118.1615,
+              36.7978
+             ],
+             [
+              -118.1538,
+              36.7563
+             ],
+             [
+              -118.1364,
+              36.7341
+             ],
+             [
+              -118.1279,
+              36.7034
+             ],
+             [
+              -118.1071,
+              36.6765
+             ],
+             [
+              -118.0979,
+              36.6736
+             ],
+             [
+              -118.0935,
+              36.6392
+             ],
+             [
+              -118.0727,
+              36.6076
+             ],
+             [
+              -118.0777,
+              36.5901
+             ],
+             [
+              -118.0702,
+              36.5857
+             ],
+             [
+              -118.0717,
+              36.5751
+             ],
+             [
+              -118.0362,
+              36.5118
+             ],
+             [
+              -118.0413,
+              36.4906
+             ],
+             [
+              -118.0369,
+              36.4791
+             ],
+             [
+              -118.043,
+              36.4667
+             ],
+             [
+              -118.0379,
+              36.4494
+             ],
+             [
+              -118.0439,
+              36.4416
+             ],
+             [
+              -118.0352,
+              36.4295
+             ],
+             [
+              -118.0402,
+              36.4035
+             ],
+             [
+              -118.0267,
+              36.3909
+             ],
+             [
+              -118.0345,
+              36.3803
+             ],
+             [
+              -118.0267,
+              36.3366
+             ],
+             [
+              -118.0386,
+              36.318
+             ],
+             [
+              -118.0328,
+              36.3093
+             ],
+             [
+              -118.0366,
+              36.2931
+             ],
+             [
+              -117.9858,
+              36.2369
+             ],
+             [
+              -117.9642,
+              36.225
+             ],
+             [
+              -117.9588,
+              36.2081
+             ],
+             [
+              -117.9631,
+              36.1974
+             ],
+             [
+              -117.9552,
+              36.1856
+             ],
+             [
+              -117.9582,
+              36.1663
+             ],
+             [
+              -117.9446,
+              36.1602
+             ],
+             [
+              -117.9669,
+              36.0909
+             ],
+             [
+              -117.9668,
+              36.0425
+             ],
+             [
+              -117.951,
+              36.0193
+             ],
+             [
+              -117.9532,
+              35.9863
+             ],
+             [
+              -117.9438,
+              35.9759
+             ],
+             [
+              -117.9409,
+              35.9602
+             ],
+             [
+              -117.926,
+              35.9497
+             ],
+             [
+              -117.9149,
+              35.9177
+             ],
+             [
+              -117.9261,
+              35.8457
+             ],
+             [
+              -117.9114,
+              35.8332
+             ],
+             [
+              -117.9139,
+              35.8172
+             ],
+             [
+              -117.9019,
+              35.7927
+             ],
+             [
+              -117.9149,
+              35.7749
+             ],
+             [
+              -117.9137,
+              35.7638
+             ],
+             [
+              -117.9041,
+              35.7578
+             ],
+             [
+              -117.9151,
+              35.7492
+             ],
+             [
+              -117.9051,
+              35.74
+             ],
+             [
+              -117.9106,
+              35.7083
+             ],
+             [
+              -117.9019,
+              35.7014
+             ],
+             [
+              -117.9083,
+              35.676
+             ],
+             [
+              -117.8865,
+              35.6594
+             ],
+             [
+              -117.9168,
+              35.5972
+             ],
+             [
+              -117.9325,
+              35.5777
+             ],
+             [
+              -117.963,
+              35.5561
+             ],
+             [
+              -117.9927,
+              35.548
+             ],
+             [
+              -117.998,
+              35.5372
+             ],
+             [
+              -118.0192,
+              35.5229
+             ],
+             [
+              -118.0133,
+              35.4788
+             ],
+             [
+              -117.9954,
+              35.4541
+             ],
+             [
+              -118.0122,
+              35.427
+             ],
+             [
+              -118.0259,
+              35.4193
+             ],
+             [
+              -118.0232,
+              35.396
+             ],
+             [
+              -118.0284,
+              35.3768
+             ],
+             [
+              -118.0435,
+              35.3587
+             ],
+             [
+              -118.0379,
+              35.3461
+             ],
+             [
+              -118.0469,
+              35.3078
+             ],
+             [
+              -118.0877,
+              35.2491
+             ],
+             [
+              -118.0872,
+              35.2184
+             ],
+             [
+              -118.1703,
+              35.1354
+             ],
+             [
+              -118.2035,
+              35.0826
+             ],
+             [
+              -118.2529,
+              35.0333
+             ],
+             [
+              -118.2594,
+              35.0061
+             ],
+             [
+              -118.3148,
+              34.9701
+             ],
+             [
+              -118.345,
+              34.9363
+             ],
+             [
+              -118.4102,
+              34.9094
+             ],
+             [
+              -118.4545,
+              34.9004
+             ],
+             [
+              -118.447,
+              34.8847
+             ],
+             [
+              -118.4895,
+              34.8564
+             ],
+             [
+              -118.5164,
+              34.8578
+             ],
+             [
+              -118.5535,
+              34.8496
+             ],
+             [
+              -118.5613,
+              34.8412
+             ],
+             [
+              -118.588,
+              34.8339
+             ],
+             [
+              -118.5862,
+              34.7742
+             ],
+             [
+              -118.5233,
+              34.7456
+             ],
+             [
+              -118.4969,
+              34.7446
+             ],
+             [
+              -118.4845,
+              34.7284
+             ],
+             [
+              -118.4706,
+              34.73
+             ],
+             [
+              -118.4574,
+              34.7199
+             ],
+             [
+              -118.439,
+              34.7233
+             ],
+             [
+              -118.4264,
+              34.7066
+             ],
+             [
+              -118.4414,
+              34.6341
+             ],
+             [
+              -118.4551,
+              34.6107
+             ],
+             [
+              -118.4513,
+              34.5846
+             ],
+             [
+              -118.4578,
+              34.568
+             ],
+             [
+              -118.5252,
+              34.5344
+             ],
+             [
+              -118.5336,
+              34.5036
+             ],
+             [
+              -118.5245,
+              34.4779
+             ],
+             [
+              -118.5251,
+              34.4465
+             ],
+             [
+              -118.5143,
+              34.4346
+             ],
+             [
+              -118.5057,
+              34.3964
+             ],
+             [
+              -118.4982,
+              34.391
+             ],
+             [
+              -118.5034,
+              34.3352
+             ]
+            ],
+            "to": [
+             -118.4972,
+             34.3241
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           },
+           {
+            "from": [
+             -114.1974,
+             34.2875
+            ],
+            "via": [
+             [
+              -114.2332,
+              34.2848
+             ],
+             [
+              -114.2836,
+              34.2574
+             ],
+             [
+              -114.3091,
+              34.239
+             ],
+             [
+              -114.3226,
+              34.2192
+             ],
+             [
+              -114.4021,
+              34.2064
+             ],
+             [
+              -114.5919,
+              34.1956
+             ],
+             [
+              -114.6521,
+              34.1499
+             ],
+             [
+              -114.6945,
+              34.1071
+             ],
+             [
+              -114.7553,
+              34.087
+             ],
+             [
+              -114.8314,
+              34.081
+             ],
+             [
+              -114.9015,
+              34.1083
+             ],
+             [
+              -114.9548,
+              34.0952
+             ],
+             [
+              -114.9625,
+              34.0839
+             ],
+             [
+              -115.0054,
+              34.0697
+             ],
+             [
+              -115.0358,
+              34.0674
+             ],
+             [
+              -115.1042,
+              34.0829
+             ],
+             [
+              -115.1197,
+              34.0921
+             ],
+             [
+              -115.1266,
+              34.1112
+             ],
+             [
+              -115.1199,
+              34.1463
+             ],
+             [
+              -115.1305,
+              34.1517
+             ],
+             [
+              -115.2534,
+              34.1191
+             ],
+             [
+              -115.2706,
+              34.0487
+             ],
+             [
+              -115.26,
+              33.9955
+             ],
+             [
+              -115.2825,
+              33.9511
+             ],
+             [
+              -115.2771,
+              33.9335
+             ],
+             [
+              -115.2949,
+              33.9023
+             ],
+             [
+              -115.2961,
+              33.8877
+             ],
+             [
+              -115.3538,
+              33.8691
+             ],
+             [
+              -115.3758,
+              33.8812
+             ],
+             [
+              -115.3975,
+              33.9135
+             ],
+             [
+              -115.4104,
+              33.9132
+             ],
+             [
+              -115.448,
+              33.87
+             ],
+             [
+              -115.45,
+              33.8081
+             ],
+             [
+              -115.4817,
+              33.7966
+             ]
+            ],
+            "to": [
+             -115.482,
+             33.7906
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And most of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.443,
+           "lat": 34.962,
+           "span": 18.781
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:park_deva.geojson@accent",
+           "file:park_jotr.geojson@accent",
+           "file:park_moja.geojson@accent",
+           "file:park_lake.geojson@accent",
+           "file:base_irwin.geojson@red",
+           "file:base_chinalake.geojson@red",
+           "file:base_edwards.geojson@red",
+           "file:base_twentynine.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Wherever a town did find a river, a lake or a road to the coast, it grew. Las Vegas, Lake Havasu City, St. George and the Victor Valley all sit on one of those. Everywhere else, the desert stayed close to the way the ice age left it, a place you drive across, test a missile over, or park a jumbo jet in, and then leave.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.897,
+           "lat": 34.816,
+           "span": 20.549
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:cells90.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           },
+           {
+            "name": "Lake Havasu City",
+            "lon": -114.3225,
+            "lat": 34.4839,
+            "kind": "pin",
+            "label": "Lake Havasu City"
+           },
+           {
+            "name": "St. George",
+            "lon": -113.5684,
+            "lat": 37.0965,
+            "kind": "pin",
+            "label": "St. George"
+           },
+           {
+            "name": "Victorville",
+            "lon": -117.2928,
+            "lat": 34.5362,
+            "kind": "pin",
+            "label": "Victorville"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Everywhere else, the desert",
+       "photo": "File:Badwater (247367949).jpeg",
+       "on_screen_text": "Salt on the floor of Death Valley"
+      },
+      {
+       "type": "photo",
+       "at": "or park a jumbo",
+       "photo": "File:2009-0727-CA-VictorvilleBoneyard.jpg",
+       "on_screen_text": "Stored jets at Victorville"
+      }
+     ]
+    },
+    {
+     "text": "Stand in the middle of the preserve at night, and you can see what all of that adds up to. The sky is black and crowded with stars. Off to the northeast, a faint glow sits on the horizon. That's Las Vegas, the city that found its river. Everything between here and there is still the Mojave.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.175,
+           "lat": 35.37,
+           "span": 9.18
+          },
+          "layer": "night",
+          "highlight": [],
+          "places": [
+           {
+            "name": "Kelso",
+            "lon": -115.6536,
+            "lat": 35.0122,
+            "kind": "pin",
+            "label": "Kelso"
+           }
+          ]
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -116.175,
+           "lat": 35.37,
+           "span": 7.803
+          },
+          "layer": "night"
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The sky is black",
+       "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0879 DxO.jpg",
+       "on_screen_text": "Joshua Tree National Park"
+      },
+      {
+       "type": "map",
+       "at": "That's Las Vegas, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.53,
+           "lat": 35.579,
+           "span": 4.633
+          },
+          "places": [
+           {
+            "name": "Kelso",
+            "lon": -115.6536,
+            "lat": 35.0122,
+            "kind": "pin",
+            "label": "Kelso"
+           },
+           {
+            "name": "Las Vegas",
+            "lon": -115.1398,
+            "lat": 36.1699,
+            "kind": "city",
+            "label": "Las Vegas"
+           }
+          ]
+         },
+         {
+          "at": 48,
+          "view": {
+           "lon": -115.6,
+           "lat": 35.15,
+           "span": 0.992
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in the Mojave Desert",
+  "title_candidates": [
+   "Why Almost Nobody Lives in the Mojave Desert",
+   "Why 90% of the Mojave's People Live on 2% of It",
+   "The Desert Between LA and Vegas"
+  ],
+  "description": "Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, yet 90 percent of its 3.7 million people live on about 2 percent of its land. Why? We follow the rain that stops at the San Gabriels, the ice-age lakes that turned to salt (Death Valley's twenty-mule teams, Boron and Trona), the railroad and Route 66 towns built for people passing through (Amboy and Roy's, Baker on I-15), the aqueducts that carry water straight across to the coast, the Mojave River that runs underground, the federal land that covers more than four-fifths of the desert (tortoises, Fort Irwin, China Lake, the Small Tract Act cabins), Goldstone, Edwards and the jet boneyards, and two cities on empty ground: California City and Lake Havasu City with its London Bridge.",
+  "tags": [
+   "Mojave Desert",
+   "Mojave",
+   "Death Valley",
+   "Las Vegas",
+   "California City",
+   "Lake Havasu City",
+   "London Bridge",
+   "Amboy",
+   "Route 66",
+   "Fort Irwin",
+   "Goldstone",
+   "Wonder Valley",
+   "Small Tract Act",
+   "why nobody lives in the Mojave"
+  ],
+  "hashtags": [
+   "Mojave",
+   "California",
+   "Geography"
+  ],
+  "pinned_comment": "Most of the Mojave is federal land. If you could open part of it up for new towns, would you, or should it stay the way it is? Tell us below."
+ }
+}

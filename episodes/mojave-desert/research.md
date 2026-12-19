@@ -145,3 +145,29 @@ Our Nevada video (nevada-empty) already told Las Vegas 1905/1931, Hoover Dam, Ar
 ## Gaps to close before the script is locked
 - Federal share of the region: BLM Surface Management Agency layer clipped to mojave.geojson (geo step).
 - Mohave people (Aha Makhav) along the Colorado River: one sourced line for the "who was here first" beat (Fort Mojave tribe).
+
+## Added 2026-12-19 afternoon (after the user's plan OK)
+
+### Who holds the land (our measurement)
+- geo/measure_federal_tiles.py: BLM national Surface Management Agency map (cached tiles, level 9, ~250 m pixels),
+  each pixel inside the EPA L3 14 region classed by legend colour (97.9 % of pixels classed). Shares: BLM 40.7 %,
+  NPS 22.2 %, private or unknown 13.6 %, DOD 12.8 %, USFWS 2.5 %, other federal 2.3 %, state 1.7 %, USBR 1.5 %,
+  USFS 1.4 %, BIA 1.2 %, local 0.2 %. Federal total 83.4 % -> narration "more than eight acres in ten", "about one in
+  seven is private". Spot checks: Lancaster, California City, Victorville, Barstow, Las Vegas, Wonder Valley = private
+  (white); Kelso Dunes = NPS; Fort Irwin = DOD; open land near Ludlow = BLM.
+- NOT used: USGS small-scale federal lands (fedlanp010g, 2014) gave 90.5 % because its BLM outlines swallow towns
+  (geo/measure_federal.py, kept for the record). BLM SMA query service: BLM/state layers still "Unable to complete
+  operation" on 2026-12-19 17:30 TR.
+
+### Small Tract Act cabins (Wonder Valley) -> P25b
+- Act: 43 USC 682a, ch. 317, 52 Stat. 609 (1938); amended 1954 (68 Stat. 239); repealed by FLPMA, Pub. L. 94-579
+  s.702, Oct. 21, 1976 (law.justia.com 43 USC 682a-682e notes).
+- Bellesi (BLM, Public Lands Foundation archive doc 1306): enacted "in response to requests by primarily World War I
+  Servicemen who wanted to move out in the desert for health and recreational purposes"; after WWII Southern
+  Californians wanted acreage "to get away from the smog and burgeoning population centers"; thousands of requests
+  pending by 1959; some 4,000 classified small tracts later auctioned.
+- Wikipedia, Wonder Valley: parcels of up to five acres to citizens willing to build a residence, business or
+  recreational structure; "Thousands of cabins and other structures built by homesteaders ... have since been left
+  abandoned"; an early-2000s cleanup demolished hundreds of abandoned structures.
+- Rival: Johnny Roads QMsPQu4yhmg "Why Thousands of Tiny Cabins Are Scattered Across This Desert" (445K, 29 days).
+  Their $5 lease / $10-80 an acre / ~4,000 cabins figures are NOT used (no primary source read).

@@ -1768,3 +1768,19 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-19 ~07:40 TR: FWT FULL RENDER 50432950842 SUCCESS (04:35 UTC, ~1 h 55 min): length 17.5 min (1051.3 s, 25,231 frames).
   Downloaded to C:\Users\MONSTER\Videos\yt-pipeline\far-west-texas\far-west-texas.mp4 (589 MB); release deleted; no artifacts.
   Waiting for the user's review. NOT approved for upload.
+- 2026-12-19 ~17:30 TR: USER: "mojave planı tamam, devam et. Far West Texas videosunda 11:57 de grafiğin altındaki 2020 ile 2025
+  birbirine girmiş. 13:30 da da aynısı var. grafikleri bu şekilde kontrol et. bunları düzenledikten sonra 4k videoyu oluşturup
+  yükleyebilirsin. mojave için sürece devam edebilirsin" = FWT UPLOAD APPROVED after the chart fix (publishAt 2027-01-24T23:00Z).
+  DONE: ChartScene label layout (years spread + ticks, values placed clear of labels/line/dots, 2 decimals for shares <1) +
+  tools/chart_check.py (ChartStill composition; sheet in build/chart_check/<slug>) -> commit f636b51; FWT charts checked clean;
+  episode_check OK; FWT FULL RE-RENDER run 50498852926 started 14:27 UTC (watcher bli6hk82c). NEXT for FWT: fetch -Delete,
+  frame_audit record + --approve "the user watched the whole render and approved it after the chart fix, 2026-12-19",
+  upscale_4k.py far-west-texas, yt_upload.py far-west-texas --publish-at 2027-01-24T23:00:00Z (SYSTEM python), Studio A/B
+  (build/studio/far-west-texas cover A/B/C) + end screen (import from WV iwClMflNnOw; box 1 = Texas Panhandle NRngddoDztk),
+  FWT community quiz/card drafts for the user. Prada couple photo left as is (user watched, no objection).
+  MOJAVE (plan + title OK'd): demand PASS 19 (Johnny Roads cabins/Ivanpah/Death Valley); Ozarks PASS 24 now. Federal share
+  measured from BLM SMA cached tiles: 83.4 % federal, 13.6 % private (geo/measure_federal_tiles.py); P22 rewritten; new P25b
+  Small Tract Act cabins (Wonder Valley); narration 3,032 words. Lines: all 9 OK (rt66, mojaveriver, cra, eastbranch fixed).
+  Photos: picks in build/media/mojave-desert/picks.tsv (Commons category scans scan/, scan2/; scan3 running). NEXT: geo
+  regions (PA overlay, parks, bases, Clark, 90 % cells), helpers/shots/build_script from FWT, factcheck, episode_check,
+  chart_check, then ask the user for the TEXT LOCK before the ElevenLabs read.

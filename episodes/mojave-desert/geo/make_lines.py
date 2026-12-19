@@ -13,12 +13,12 @@ L = {
  "rail": (TW, (9,), "1=1", (-117.2, 34.3, -114.4, 35.2), (-117.03, 34.905), (-114.615, 34.843), .004),
  "i15": (TW, (2, 3), "BASENAME='15' OR NAME LIKE 'I- 15%' OR NAME LIKE 'I-15%'", (-117.6, 34.2, -115.0, 36.3), (-117.44, 34.30), (-115.17, 36.10), .004),
  "i40": (TW, (2, 3), "BASENAME='40' OR NAME LIKE 'I- 40%' OR NAME LIKE 'I-40%'", (-117.2, 34.6, -114.4, 35.0), (-117.03, 34.90), (-114.63, 34.86), .004),
- "rt66": (TW, (3, 4, 5, 8), "NAME LIKE 'National Trails%' OR NAME LIKE '%Route 66%' OR NAME LIKE '%Rte 66%'", (-116.6, 34.4, -115.3, 34.8), (-116.34, 34.76), (-115.50, 34.48), .004),
- "mojaveriver": (NHD, (4, 5, 6), "gnis_name='Mojave River'", (-117.5, 34.2, -116.0, 35.3), (-117.29, 34.37), (-116.09, 35.13), .004),
+ "rt66": (TW, (8,), "NAME LIKE 'National Trails%' OR NAME LIKE '%Route 66%' OR NAME LIKE '%Rte 66%'", (-116.8, 34.4, -115.1, 34.9), (-116.69, 34.83), (-115.24, 34.73), .004),
+ "mojaveriver": (NHD, (4, 5, 6), "gnis_name='Mojave River'", (-117.5, 34.2, -116.0, 35.3), (-117.24, 34.34), (-116.29, 35.06), .004),
  "colorado": (NHD, (4, 5, 6), "gnis_name='Colorado River'", (-114.9, 34.2, -114.0, 36.1), (-114.74, 36.01), (-114.14, 34.30), .004),
  "laaqueduct": (NHD, (4, 5, 6), "gnis_name='Los Angeles Aqueduct'", (-118.6, 34.2, -117.8, 37.0), (-118.21, 36.86), (-118.47, 34.33), .004),
- "cra": (NHD, (4, 5, 6), "gnis_name='Colorado River Aqueduct'", (-117.6, 33.7, -114.0, 34.5), (-114.20, 34.31), (-117.44, 33.86), .004),
- "eastbranch": (NHD, (4, 5, 6), "gnis_name='California Aqueduct' OR gnis_name='East Branch California Aqueduct'", (-118.6, 34.2, -117.2, 34.9), (-118.40, 34.83), (-117.33, 34.30), .004),
+ "cra": (NHD, (6,), "gnis_name='Colorado River Aqueduct'", (-117.6, 33.7, -114.0, 34.5), (-114.20, 34.31), (-117.44, 33.86), .004),
+ "eastbranch": (NHD, (6,), "gnis_name='Governor Edmund G Brown East Branch California Aqueduct'", (-118.75, 34.2, -117.2, 34.9), (-118.69, 34.82), (-117.33, 34.30), .004),
 }
 def fetch(url, lay, where, box):
     parts, off = [], 0
@@ -56,7 +56,7 @@ for key, (url, lays, where, box, a, b, tol) in L.items():
     if key in done or (len(sys.argv) > 1 and key not in sys.argv[1:]): continue
     for lay in lays * 2:
         try:
-            parts = fetch(url, lay, where, box); pts, ea, eb = path(parts, a, b, .12 if key in ("i15", "i40", "rt66", "laaqueduct", "cra", "eastbranch") else .02)
+            parts = fetch(url, lay, where, box); pts, ea, eb = path(parts, a, b, {"cra": .35}.get(key, .12 if key in ("i15", "i40", "rt66", "laaqueduct", "eastbranch") else .02))
             if ea > .08 or eb > .08: print(key, lay, f"ends off {ea:.3f} {eb:.3f}", flush=True); continue
         except Exception as x: print(key, lay, type(x).__name__, str(x)[:110], flush=True); time.sleep(4); continue
         s = LineString(pts).simplify(tol); done[key] = [[round(x, 4), round(y, 4)] for x, y in s.coords]; OUT.write_text(json.dumps(done)); print(key, lay, "ok", len(pts), "->", len(done[key]), flush=True); break

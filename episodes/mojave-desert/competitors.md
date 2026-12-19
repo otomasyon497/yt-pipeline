@@ -28,3 +28,10 @@ Our own Nevada video (nevada-empty) already told Las Vegas 1905/1931, Hoover Dam
 - Water crosses twice and stays nowhere: the Los Angeles Aqueduct (1913) through the western Mojave as well as the Colorado
   River Aqueduct; the Mojave River runs mostly underground.
 - Our own measurements: night-lights map, census series per place, rainfall from NOAA normals.
+
+## Demand re-check 2026-12-19 17:20 TR (quota reset)
+`topic_radar --check "Mojave Desert" "why nobody lives in the Mojave Desert"`: PASS, 19 videos at 3x their channel in a
+year. Biggest: Johnny Roads (9.6K subs) q4QNdNT3Ezg Death Valley full tank 939K, TnVkCzIRUhM Ivanpah "can't turn off"
+626K, QMsPQu4yhmg Small Tract cabins 445K; Unknown America CQj4KBzEWPI 90K; Zulk 4J3KyZThqtk 99K.
+Takeaway: the cabins story (we had nothing) -> P25b. Ivanpah is already in P23b (tortoises). Ozarks also PASSES now
+(24 videos; Hidden on Earth, Hard Truth Untold, Remember History) -> stays the next topic after Mojave.

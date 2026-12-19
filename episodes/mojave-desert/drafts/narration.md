@@ -74,7 +74,7 @@ P21: So the water passes through. And the land it passes over? Most of it was ne
 
 ## 5. The Desert Washington Kept (calm)
 
-P22: Most of the Mojave belongs to the federal government. [CHECK: share from BLM SMA (geo/fetch_sma.py); on 2026-12-19 the BLM layer query failed on the server, DOD/NPS/USFS/USBR/BIA fetched] Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
+P22: More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. [geo/measure_federal_tiles.py: BLM Surface Management Agency map, federal 83.4 %, private or unknown 13.6 %] Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
 
 P23: Even the wildlife has a say. In 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review. [USFWS 1990]
 
@@ -83,6 +83,8 @@ P23b: In 2011, that review stopped part of one of the biggest solar plants in th
 P24: And a lot of the desert belongs to the military. In 1940, President Roosevelt set aside about a thousand square miles as an anti-aircraft range. Today it's Fort Irwin, home of the Army's National Training Center. Out in the training ground, which soldiers call the box, stand mock towns built to look like villages in Iraq and Afghanistan. During exercises, hundreds of paid actors fill them, playing shopkeepers, mayors and fighters. [SB County history; NPR 2009; DVIDS; RFE/RL]
 
 P25: Further west, the Navy's China Lake weapons station covers more than one point one million acres. That's bigger than Rhode Island, and it's the largest single piece of land the Navy holds anywhere. It has been a test range for rockets and missiles since 1943. And east of Joshua Tree, the Marines train at Twentynine Palms, their largest base, on more than a thousand square miles of desert. [NAVFAC; CNIC; MCAGCC]
+
+P25b: Washington did once try to hand some of it out. The Small Tract Act of 1938, asked for mostly by veterans of the First World War who wanted dry desert air, let Americans claim up to five acres of federal desert, as long as they built something on it. After the Second World War, people from Los Angeles came out to get away from the smog. East of Twentynine Palms, in a place now called Wonder Valley, they put up little cabins by the thousand. Thousands have since been left empty, and in the early 2000s hundreds were torn down. [Bellesi, BLM and the Small Tract Act in the Southern California Desert (Public Lands Foundation); Wonder Valley (Wikipedia, history); 43 USC 682a, 52 Stat. 609, repealed by FLPMA 1976]
 
 P26: So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you? Or should it stay the way it is? Tell me in the comments. [ASK]
 

@@ -1830,3 +1830,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   - P1's three teasers after the question: at most two, moved before the question (rule 22).
   - Chapter 5 opens "In 1913, ...": rule 24.
   - Chapter 8 opens "In 1958, ...": rule 24.
+- Mojave render 4 (50536328062): success.
+  - Length 18:02.5.
+  - Fetched to Videos\yt-pipeline\mojave-desert. Release deleted, 0 artifacts.
+- Voice check (Whisper small on Actions, transcribe.yml save_cache=no):
+  - 97 % word match. No skipped or misread sentence; the hard names were read as respelled.
+  - "it" in "draw it" (c01p01) may be dropped.
+  - Temporary inputs release deleted.
+- Waiting for the user to watch. No upload before their OK.

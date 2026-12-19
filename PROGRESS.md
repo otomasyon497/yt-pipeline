@@ -1765,3 +1765,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   state layers return "Failed to execute query" from gis.blm.gov (even 0.25-deg tiles) -> federal share still open (P22 CHECK).
   find_media done for 33 subjects -> build/media/mojave-desert/<subject>/candidates.md + sheet.jpg (not yet reviewed).
   NEXT: user reads the draft (text OK + title), then shots/helpers/build_script from far-west-texas, photos, covers.
+- 2026-12-19 ~07:40 TR: FWT FULL RENDER 50432950842 SUCCESS (04:35 UTC, ~1 h 55 min): length 17.5 min (1051.3 s, 25,231 frames).
+  Downloaded to C:\Users\MONSTER\Videos\yt-pipeline\far-west-texas\far-west-texas.mp4 (589 MB); release deleted; no artifacts.
+  Waiting for the user's review. NOT approved for upload.

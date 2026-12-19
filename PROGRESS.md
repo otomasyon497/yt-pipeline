@@ -1741,3 +1741,22 @@ comment. Audio of the long render was never checked. No further work planned unl
   (877 frames). maps.py fetches ~6,800-px night rasters per night camera. Fix: P1 starts with a stat card, P46 with a
   photo (blocks break). render.yml timeout 240 -> 355 min (safety). Full render 50432950842 started 03:30 UTC.
   RULE: a night-layer map must be followed by a non-map shot (or a far view) so the night block stays short.
+- 2026-12-19 ~06:55 TR: NEXT TOPIC SWAP (user chose "Mojave'yi öne al"): Ozarks demand re-check FAIL today (only Hidden on
+  Earth -mvx9OS-cvg 172K 13.2x on topic + a 1902 crime story); search quota then ran out (resets 11:00 TR). MOJAVE moves to
+  31 Jan 2027 (slug mojave-desert), Ozarks later/replaced. Re-check Mojave + Ozarks demand after 11:00 TR and report.
+  Overlap to avoid: nevada-empty already told Las Vegas 1905/1931, Hoover Dam, Area 51, test site, SNWA water.
+- 2026-12-19 ~07:15 TR: MOJAVE (slug mojave-desert, 31 Jan 2027) started while FWT render 50432950842 runs. competitors.md
+  (Unlikely Latitudes XShuhPsSc78 = San Bernardino wall/aqueduct/federal/Route 66/California City; Barely Inhabited same
+  script; Chris Orr California City 142K; California Uncut dying towns 78K). Measured: EPA L3 ecoregion 14 = 49,301 sq mi,
+  3,657,878 people (2020 block groups), Clark Co 2.27M; 90 % of them on 2.4 % of the land (geo/measure_population.py,
+  geo/mojave.geojson). data/places.py = 2000/2010/2020 place counts (California City 14,973; Lake Havasu City 57,144;
+  Trona CDP 11; Baker 442). Outline idea: hook -> rain wall -> dead lakes & salt towns (borax/Trona) -> built to cross
+  (alphabet towns, I-40) -> water passes through (LA Aqueduct 1913, CRA 1939, groundwater) -> Washington's desert
+  (China Lake, Fort Irwin mock towns, tortoise) -> what the emptiness is for (plane storage, Goldstone, solar) -> where
+  people did go (London Bridge/Lake Havasu vs California City; St. George; Victor/Antelope valleys) -> ending.
+- 2026-12-19 ~07:30 TR: MOJAVE research.md (sourced, web-checked; CHECK/skip notes kept), drafts/narration.md DRAFT 1 = ~2,920
+  words, hook_check 10/10 (numbers held back: 3.7 M + 90 % in the hook, "2.4 %" goes on screen). Chapters: Wall That Takes the
+  Rain / Lakes That Turned to Salt / Built for the Trip Across / Water Goes Straight Through / Desert Washington Kept / What the
+  Emptiness Is For / Two Cities on Empty Ground / ending. Title idea: "Why Almost Nobody Lives in the Mojave Desert". NOT
+  locked: user must OK the text before any voice. Running: geo/fetch_sma.py (federal share, tiles; P22 has a [FED] gap),
+  find_media for 33 subjects -> build/media/mojave-desert/. FWT render 50432950842 still running.

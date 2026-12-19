@@ -1760,3 +1760,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   Emptiness Is For / Two Cities on Empty Ground / ending. Title idea: "Why Almost Nobody Lives in the Mojave Desert". NOT
   locked: user must OK the text before any voice. Running: geo/fetch_sma.py (federal share, tiles; P22 has a [FED] gap),
   find_media for 33 subjects -> build/media/mojave-desert/. FWT render 50432950842 still running.
+- 2026-12-19 ~07:45 TR: MOJAVE prep: geo/make_lines.py -> lines.json (rail Barstow-Needles, I-15, I-40, Colorado, LA Aqueduct OK;
+  rt66, Mojave River, CRA, East Branch end points need retuning). geo/fetch_sma.py: DOD/NPS/USFS/USBR/BIA fetched; BLM, USFWS and
+  state layers return "Failed to execute query" from gis.blm.gov (even 0.25-deg tiles) -> federal share still open (P22 CHECK).
+  find_media done for 33 subjects -> build/media/mojave-desert/<subject>/candidates.md + sheet.jpg (not yet reviewed).
+  NEXT: user reads the draft (text OK + title), then shots/helpers/build_script from far-west-texas, photos, covers.

@@ -74,7 +74,7 @@ P21: So the water passes through. And the land it passes over? Most of it was ne
 
 ## 5. The Desert Washington Kept (calm)
 
-P22: Most of the Mojave belongs to the federal government. [FED: share from BLM SMA, to compute] Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
+P22: Most of the Mojave belongs to the federal government. [CHECK: share from BLM SMA (geo/fetch_sma.py); on 2026-12-19 the BLM layer query failed on the server, DOD/NPS/USFS/USBR/BIA fetched] Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
 
 P23: Even the wildlife has a say. In 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review. [USFWS 1990]
 

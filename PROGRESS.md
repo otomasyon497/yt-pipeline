@@ -1784,3 +1784,12 @@ comment. Audio of the long render was never checked. No further work planned unl
   Photos: picks in build/media/mojave-desert/picks.tsv (Commons category scans scan/, scan2/; scan3 running). NEXT: geo
   regions (PA overlay, parks, bases, Clark, 90 % cells), helpers/shots/build_script from FWT, factcheck, episode_check,
   chart_check, then ask the user for the TEXT LOCK before the ElevenLabs read.
+- 2026-12-19 ~18:10 TR: MOJAVE BUILT (commit e80b1ba): geo/make_regions.py (region, pa_over 45,303 sq mi, cells90 1,195 sq mi,
+  parks deva/jotr/moja/lake, bases irwin/chinalake/edwards/twentynine, cities), helpers.py, shots.py (hand-placed, photos from
+  build/media/mojave-desert/picks.tsv), build_script.py -> script.json: 3,032 words, 52 paragraphs, 146 shots (67 map, 65 photo,
+  12 stat, 1 chart, 1 terrain3d), 1 question card. P0 now says "this red line" (no green highlight exists). P6b = Sentinel-2
+  wipe late 2023 -> Feb 2024 (Lake Manly) with date RANGES (check they resolve). RUNNING: episode_check mojave-desert ->
+  build/mojave_check.txt (task beem7n5xh). NEXT: fix its findings; chart_check; fact-check (claim_log -> factcheck.md);
+  cover_photo.json (A empty road PH_ROAD / B London Bridge 'WHY IS THIS HERE?' / C relief 'BIGGER THAN PENNSYLVANIA');
+  then the TEXT LOCK question to the user (Turkish chapter summary) before ElevenLabs. FWT render 50498852926 still running
+  (15:07 UTC), expected ~16:20 UTC.

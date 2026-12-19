@@ -235,9 +235,8 @@ P("P1",
   photo("and a whole town,", PH_ROYS, "Amboy, on old Route 66"),
   photo("the Army keeps whole", PH_IRWIN, "A mock town at the Army's National Training Center, Fort Irwin"))
 P("P2",
-  photo(0, PH_BADSALT, "Salt on the floor of Death Valley"),
-  photo("and a man who", PH_LBRAIR, "London Bridge, Lake Havasu City"),
-  m("The first reason is", v(MOJV, highlight=[REGN])))
+  photo(0, PH_LBRAIR, "London Bridge, Lake Havasu City"),
+  m("but the first reason", v(MOJV, highlight=[REGN])))
 
 # ================================================================== 1. The Wall That Takes the Rain
 P("P3",

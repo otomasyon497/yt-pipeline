@@ -12,7 +12,7 @@ P0b: From space at night you can see it for yourself: Las Vegas burns at the eas
 
 P1: Out there, a city drawn up for four hundred thousand people has about fifteen thousand, and a whole town, with its café, its motel and its post office, was sold to one man for less than half a million dollars. And deep in the desert, the Army keeps whole villages where nobody really lives, built for soldiers to practice in. [California City; Amboy 2005; Fort Irwin]
 
-P2: Today on Ink & Orbit we follow lakes that turned into salt, a river that runs underground, a dish that heard a spacecraft pass Neptune, and a man who bought London Bridge and rebuilt it in the desert. The first reason is the one you can see from the freeway, and it starts at the coast.
+P2: Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason is the one you can see from the freeway, and it starts at the coast.
 
 ## 1. The Wall That Takes the Rain (curious)
 

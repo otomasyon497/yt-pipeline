@@ -265,23 +265,17 @@
      ]
     },
     {
-     "text": "Today on Ink & Orbit we follow lakes that turned into salt, a river that runs underground, a dish that heard a spacecraft pass Neptune, and a man who bought London Bridge and rebuilt it in the desert. The first reason is the one you can see from the freeway, and it starts at the coast.",
+     "text": "Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason is the one you can see from the freeway, and it starts at the coast.",
      "shots": [
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Badwater (247367949).jpeg",
-       "on_screen_text": "Salt on the floor of Death Valley"
-      },
-      {
-       "type": "photo",
-       "at": "and a man who",
        "photo": "File:London Bridge, Lake Havasu City - 2011 (Aerial Photo).jpg",
        "on_screen_text": "London Bridge, Lake Havasu City"
       },
       {
        "type": "map",
-       "at": "The first reason is",
+       "at": "but the first reason",
        "map": {
         "steps": [
          {

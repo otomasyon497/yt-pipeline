@@ -16,43 +16,43 @@ P2: Today on Ink & Orbit we follow lakes that turned into salt, a river that run
 
 ## 1. The Wall That Takes the Rain (curious)
 
-P3: Storms roll in off the Pacific and hit a wall of mountains: the San Gabriels and the San Bernardinos in the south, the Sierra Nevada in the north. On the ocean side, they drop their rain. Downtown Los Angeles gets about fourteen inches in an average year. Just over the top, Barstow gets less than four. Death Valley gets a little over two. [NOAA normals 1991-2020: 14.25 / 3.77 / 2.20]
+P3: Storms roll in off the Pacific and hit a wall of mountains: the San Gabriels and the San Bernardinos in the south, the Sierra Nevada in the north. On the ocean side they drop their rain, and downtown Los Angeles gets about fourteen inches in an average year. Just over the top, Barstow gets less than four, and Death Valley gets a little over two. [NOAA normals 1991-2020: 14.25 / 3.77 / 2.20]
 
-P3b: And most of the little rain that does fall never reaches the sea. The Mojave is a maze of bare mountain ranges and flat basins. Water runs down into the low ground, has nowhere to go, and simply dries up there. Remember that, because it comes back in a big way. [USGS OFR 2004-1007; EPA "Mojave Basin and Range"]
+P3b: And most of the little rain that does fall never reaches the sea. The Mojave is a maze of bare mountain ranges and flat basins, so water runs down into the low ground, has nowhere to go, and simply dries up there. Remember that, because it comes back in a big way. [USGS OFR 2004-1007; EPA "Mojave Basin and Range"]
 
-P4: That makes the Mojave the driest of North America's big deserts. It also has a plant that grows nowhere else: the Joshua tree, with its shaggy, twisted arms. Where Joshua trees grow wild, you are in the Mojave. And it gets hot. In July 1913, Death Valley recorded a hundred and thirty-four degrees Fahrenheit, which still stands as the official record for the hottest air on Earth. [Wikipedia, USGS OFR 2004-1007; NPS JOTR; WMO record]
+P4: That makes the Mojave the driest of North America's big deserts. It also has a plant that grows nowhere else: the Joshua tree, with its shaggy, twisted arms, and where Joshua trees grow wild, you are in the Mojave. And it gets hot: in July 1913, Death Valley recorded a hundred and thirty-four degrees Fahrenheit, which still stands as the official record for the hottest air on Earth. [Wikipedia, USGS OFR 2004-1007; NPS JOTR; WMO record]
 
-P4b: People have lived here for a very long time, but look at where. The Mohave people call themselves the people by the river. For centuries they farmed the floodplain of the Colorado, planting corn in the rich silt the spring floods left behind. Even then, life in this desert crowded onto the one strip of land that had water. [NPS Mojave Tribe; Mohave people]
+P4b: People have lived here for a very long time, but look at where: the Mohave people call themselves the people by the river. For centuries they farmed the floodplain of the Colorado, planting corn in the rich silt the spring floods left behind. Even then, life in this desert crowded onto the one strip of land that had water. [NPS Mojave Tribe; Mohave people]
 
-P5: But heat and drought can't be the whole story. Las Vegas gets barely more rain than Barstow, and more than two million people live there. So this desert can hold a city. The question is what most of it was missing. And the first clue is lying right on the ground, in wide white crusts of salt. [NOAA Las Vegas 4.18 in; Clark County 2.27 M]
+P5: But heat and drought can't be the whole story, because Las Vegas gets barely more rain than Barstow, and more than two million people live there. So this desert can hold a city, and the question is what most of it was missing. And the first clue is lying right on the ground, in wide white crusts of salt. [NOAA Las Vegas 4.18 in; Clark County 2.27 M]
 
 ## 2. The Lakes That Turned to Salt (tension)
 
-P6: During the ice ages, this was a land of lakes. Rivers ran down from the Sierra and filled one basin after another. In Death Valley, a lake about a hundred miles long, called Lake Manly, covered the valley floor. When the climate warmed and dried, the lakes shrank and vanished. What they left behind were flat, white beds of borax, salt and potash. [NASA Earth Observatory; USGS 2024]
+P6: During the ice ages, this was a land of lakes, as rivers ran down from the Sierra and filled one basin after another. In Death Valley, a lake about a hundred miles long, called Lake Manly, covered the valley floor. When the climate warmed and dried, the lakes shrank and vanished. What they left behind were flat, white beds of borax, salt and potash. [NASA Earth Observatory; USGS 2024]
 
 P6b: Every so often, the old lake tries to come back. In early 2024, after months of heavy rain, a shallow lake spread across the floor of Death Valley, and for a few weeks people paddled kayaks across one of the driest places on Earth. By March, the wind had pushed it two miles north, and it was drying up fast. [NPS news releases 2024; Fortune; AP]
 
-P7: In the 1880s, those salts were worth hauling across the desert. The Harmony Borax Works in Death Valley loaded its borax onto huge wagons pulled by teams of twenty mules. Each trip ran a hundred and sixty-five miles to the railroad at the town of Mojave, and took about ten days each way. After about five years, the works shut down. [NPS Twenty Mule Teams; CA landmark 652]
+P7: In the 1880s, those salts were worth hauling across the desert. The Harmony Borax Works in Death Valley loaded its borax onto huge wagons pulled by teams of twenty mules. Each trip ran a hundred and sixty-five miles to the railroad at the town of Mojave, and took about ten days each way, and after about five years, the works shut down. [NPS Twenty Mule Teams; CA landmark 652]
 
 P8: Further west, in 1913, men drilling for water hit something else: boron. Mining there went underground at first, and in 1957 it turned into an open pit. Today it's the largest open-pit mine in California, and one of the biggest borax mines in the world. Yet the town beside it, called Boron, counted just over two thousand people in 2020, fewer than ten years before. [Wikipedia Rio Tinto Borax Mine; NASA EO; census 2,253 -> 2,086]
 
 P9: On Searles Lake, the salts built a whole company town. Trona was founded in 1914, and during the First World War it was America's only reliable source of potash. In 1974, a new owner bought the chemical plant and didn't want to run a town. Today, the census place still called Trona counted just eleven people in 2020. Many of the plant's workers drive in from Ridgecrest, a bigger town to the west. [Wikipedia Trona; PBS SoCal; census Trona CDP 11, Searles Valley CDP 1,565]
 
-P10: A salt town lasts only as long as the salt pays. But most towns in the Mojave were built for a different reason. They were built for people who never meant to stop.
+P10: A salt town lasts only as long as the salt pays, but most towns in the Mojave were built for a different reason: they were built for people who never meant to stop.
 
 ## 3. Built for the Trip Across (calm)
 
-P10b: Long before the railroad, the Mojave was already a road. In the winter of 1829, a trading party set out from New Mexico on what became the Old Spanish Trail. For years afterward, mule trains crossed this desert, carrying woolen blankets west to California and driving horses and mules back east. What the traders wanted lay at the far end. The middle was something to get through. [NPS Old Spanish Trail NHT]
+P10b: Long before the railroad, the Mojave was already a road. In the winter of 1829, a trading party set out from New Mexico on what became the Old Spanish Trail. For years afterward, mule trains crossed this desert, carrying woolen blankets west to California and driving horses and mules back east. What the traders wanted lay at the far end, and the middle was something to get through. [NPS Old Spanish Trail NHT]
 
 P11: In 1883, a railroad was finished across the eastern Mojave, toward the Colorado River. Out in the empty stretch, the line needed water stops and sidings, and they were named in alphabetical order, from west to east. A for Amboy, then B, then C for Cadiz, D for Danby, and on toward the river. Most of them are ghost towns now, or just a name on a sign by the tracks. [PBS SoCal Artbound; HMdb 310173]
 
-P12: Then came the car. In 1926, Route 66 was laid out along the same line, and the stops turned into gas stations, motels and cafés. Amboy got a famous one in 1938: Roy's Motel and Café. For decades, almost everyone driving between Chicago and Los Angeles on this road went right past its door. [Wikipedia Roy's; Route 66 1926]
+P12: Then came the car: in 1926, Route 66 was laid out along the same line, and the stops turned into gas stations, motels and cafés. Amboy got a famous one in 1938: Roy's Motel and Café. For decades, almost everyone driving between Chicago and Los Angeles on this road went right past its door. [Wikipedia Roy's; Route 66 1926]
 
 P13: In the early 1970s, Interstate 40 opened a few miles to the north, and the traffic that had kept Amboy alive drove straight past it. In 2005, the whole place, with its café, its motel, its church and its post office, was sold to a restaurant owner named Albert Okura. He paid four hundred and twenty-five thousand dollars, cash. [Wikipedia Amboy; Planetizen 2007]
 
-P14: The same thing happens on Interstate 15 today. On a holiday weekend, it fills with cars driving from Los Angeles to Las Vegas. Most of them cross the Mojave in a few hours and spend their money at the other end. In Baker, one of the last stops before the Nevada line, the census counted seven hundred and thirty-five people in 2010, and four hundred and forty-two in 2020. [census Baker CDP]
+P14: The same thing happens on Interstate 15 today, which fills on holiday weekends with cars driving from Los Angeles to Las Vegas. Most of them cross the Mojave in a few hours and spend their money at the other end. In Baker, one of the last stops before the Nevada line, the census counted seven hundred and thirty-five people in 2010, and four hundred and forty-two in 2020. [census Baker CDP]
 
-P15: Roads like these can be built across a desert in a few years. A city needs something more. It needs water. And the Mojave's water story is the strangest part of all, because the water is already here. It just doesn't stay.
+P15: Roads like these can be built across a desert in a few years, but a city needs something more. It needs water. And the Mojave's water story is the strangest part of all, because the water is already here; it just doesn't stay.
 
 ## 4. The Water Goes Straight Through (tension)
 
@@ -60,23 +60,23 @@ P16: In 1913, Los Angeles finished an aqueduct more than two hundred miles long.
 
 P17: In 1939, water began running through a second one. The Colorado River Aqueduct starts at Lake Havasu, on the Arizona line, and runs two hundred and forty-two miles west to the coast. Since 1941, it has delivered water to the cities of Southern California. [USBR Parker Dam; MWD fact sheet]
 
-P18: Both of them cross the Mojave and keep on going. The coast paid for that water, and the coast drinks it. The desert towns along the way drink something else: groundwater, pumped up from under their own feet. [Mojave Water Agency]
+P18: Both of them cross the Mojave and keep on going, because the coast paid for that water, and the coast drinks it. The desert towns along the way drink something else: groundwater, pumped up from under their own feet. [Mojave Water Agency]
 
 P18b: A third aqueduct came later. Since the early 1970s, the East Branch of the California Aqueduct has carried water from Northern California across the Antelope Valley, up over the mountains to Silverwood Lake, and on toward Riverside County. The desert's water agency buys some of it, but mostly to pour back into the ground and refill the wells. [DWR SWP South; Silverwood 1971; Mojave Water Agency]
 
-P19: Their own river is a strange one. The Mojave River runs about a hundred and ten miles, but for most of that length you can't see it. It flows underground, through the sand, and comes up only where rock forces it to the surface, like here in Afton Canyon. Then it sinks again and ends in a dry lake. [USGS OFR 2004-1007, OFR 01-245]
+P19: Their own river is a strange one: the Mojave River runs about a hundred and ten miles, but for most of that length you can't see it. It flows underground, through the sand, and comes up only where rock forces it to the surface, like here in Afton Canyon. Then it sinks again and ends in a dry lake. [USGS OFR 2004-1007, OFR 01-245]
 
 P20: By the 1950s, the towns along it were pumping out more water than the river put back. In 1990, the city of Barstow went to court over it, and in 1996 a judgment set limits on how much everyone in the basin could pump. Anyone who pumps more than their share now has to pay for water to replace it. [Mojave Water Agency judgment 1996]
 
 P20b: And sometimes the water is meant to leave. Since the 1980s, a company called Cadiz has owned land and water rights in a remote valley near the old alphabet stop of Cadiz. Its plan is to pump water from under the desert and send it by pipeline to the cities. Tribes and environmental groups have fought it in court for decades, and it is still not finished. [Cadiz: CBD, Earthjustice, PBS SoCal, AP 2026]
 
-P21: So the water passes through. And the land it passes over? Most of it was never for sale in the first place.
+P21: So the water passes through, and the land it passes over? Most of it was never for sale in the first place.
 
 ## 5. The Desert Washington Kept (calm)
 
-P22: More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. [geo/measure_federal_tiles.py: BLM Surface Management Agency map, federal 83.4 %, private or unknown 13.6 %] Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
+P22: More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. [geo/measure_federal_tiles.py: BLM Surface Management Agency map, federal 83.4 %, private or unknown 13.6 %] Some of it is parks: in 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on. [NPS JOTR Desert Protection Act]
 
-P23: Even the wildlife has a say. In 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review. [USFWS 1990]
+P23: Even the wildlife has a say: in 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review. [USFWS 1990]
 
 P23b: In 2011, that review stopped part of one of the biggest solar plants in the world. At Ivanpah, near the Nevada line, surveys had predicted only a few dozen tortoises on the site. After the rains, crews found well over a hundred. Most of the work was halted for weeks, and the company had to buy more land to make up for the lost habitat. [KQED 2011; PBS NewsHour; USFWS June 2011]
 
@@ -86,7 +86,7 @@ P25: Further west, the Navy's China Lake weapons station covers more than one po
 
 P25b: Washington did once try to hand some of it out. The Small Tract Act of 1938, asked for mostly by veterans of the First World War who wanted dry desert air, let Americans claim up to five acres of federal desert, as long as they built something on it. After the Second World War, people from Los Angeles came out to get away from the smog. East of Twentynine Palms, in a place now called Wonder Valley, they put up little cabins by the thousand. Thousands have since been left empty, and in the early 2000s hundreds were torn down. [Bellesi, BLM and the Small Tract Act in the Southern California Desert (Public Lands Foundation); Wonder Valley (Wikipedia, history); 43 USC 682a, 52 Stat. 609, repealed by FLPMA 1976]
 
-P26: So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you? Or should it stay the way it is? Tell me in the comments. [ASK]
+P26: So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you, or should it stay the way it is? Tell me in the comments. [ASK]
 
 ## 6. What the Emptiness Is For (curious)
 
@@ -100,7 +100,7 @@ P29b: Just up the road, in the small town of Mojave, an airport turned into a sp
 
 P30: And when the world stopped flying in 2020, airlines sent their jets here. The dry air slows down corrosion, and there's room for hundreds of planes. At Victorville, Qantas parked most of its giant Airbus A380s from July 2020, and some of them sat out in the desert for years. Its old Boeing 747s were flown to the airport at Mojave in July 2020, and retired there for good. [AirlineGeeks; Australian Aviation; NPR 23 Jul 2020; Sam Chui]
 
-P31: The Mojave turns out to be very good at storing things. It's much worse at keeping people. But in a few places, people did stay, and two men tried to build whole cities on empty ground.
+P31: The Mojave turns out to be very good at storing things, and much worse at keeping people. But in a few places, people did stay, and two men tried to build whole cities on empty ground.
 
 ## 7. Two Cities on Empty Ground (tension)
 
@@ -110,7 +110,7 @@ P33: On a map, it's enormous: about two hundred and four square miles of land, t
 
 P34: A few years later, a chainsaw maker named Robert McCulloch flew over a lake on the Colorado River and bought land on its shore. To bring buyers out to his new town, he bought London Bridge in 1968 for two million four hundred and sixty thousand dollars. It was taken apart, shipped across the ocean and rebuilt in the desert, and it opened again in 1971. [Wikipedia; History.com]
 
-P35: Lake Havasu City now has about fifty-seven thousand people. Same desert, same idea, same years. The difference is right under the bridge: water. Havasu was built on a lake, the very lake the Colorado River Aqueduct drinks from. California City was built on the dry side, with nothing but the groundwater under it. [census 57,144]
+P35: Lake Havasu City now has about fifty-seven thousand people. Same desert, same idea, same years, and the difference is right under the bridge: water. Havasu was built on a lake, the very lake the Colorado River Aqueduct drinks from. California City was built on the dry side, with nothing but the groundwater under it. [census 57,144]
 
 P36: The same rule shows up all over the map. Las Vegas grew around springs, and later took its water from the Colorado River. Today Clark County alone holds more than six in ten of all the people in the Mojave. [measure_population: 2,265,461 of 3,657,878]
 

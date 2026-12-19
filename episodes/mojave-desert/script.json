@@ -307,7 +307,7 @@
    "mood": "curious",
    "paragraphs": [
     {
-     "text": "Storms roll in off the Pacific and hit a wall of mountains: the San Gabriels and the San Bernardinos in the south, the Sierra Nevada in the north. On the ocean side, they drop their rain. Downtown Los Angeles gets about fourteen inches in an average year. Just over the top, Barstow gets less than four. Death Valley gets a little over two.",
+     "text": "Storms roll in off the Pacific and hit a wall of mountains: the San Gabriels and the San Bernardinos in the south, the Sierra Nevada in the north. On the ocean side they drop their rain, and downtown Los Angeles gets about fourteen inches in an average year. Just over the top, Barstow gets less than four, and Death Valley gets a little over two.",
      "shots": [
       {
        "type": "map",
@@ -415,7 +415,7 @@
           ]
          },
          {
-          "at": 43,
+          "at": 44,
           "view": {
            "lon": -117.17,
            "lat": 35.292,
@@ -494,7 +494,7 @@
      ]
     },
     {
-     "text": "And most of the little rain that does fall never reaches the sea. The Mojave is a maze of bare mountain ranges and flat basins. Water runs down into the low ground, has nowhere to go, and simply dries up there. Remember that, because it comes back in a big way.",
+     "text": "And most of the little rain that does fall never reaches the sea. The Mojave is a maze of bare mountain ranges and flat basins, so water runs down into the low ground, has nowhere to go, and simply dries up there. Remember that, because it comes back in a big way.",
      "shots": [
       {
        "type": "map",
@@ -518,7 +518,7 @@
           ]
          },
          {
-          "at": 12,
+          "at": 13,
           "view": {
            "lon": -116.9,
            "lat": 36.3,
@@ -538,7 +538,7 @@
      ]
     },
     {
-     "text": "That makes the Mojave the driest of North America's big deserts. It also has a plant that grows nowhere else: the Joshua tree, with its shaggy, twisted arms. Where Joshua trees grow wild, you are in the Mojave. And it gets hot. In July 1913, Death Valley recorded a hundred and thirty-four degrees Fahrenheit, which still stands as the official record for the hottest air on Earth.",
+     "text": "That makes the Mojave the driest of North America's big deserts. It also has a plant that grows nowhere else: the Joshua tree, with its shaggy, twisted arms, and where Joshua trees grow wild, you are in the Mojave. And it gets hot: in July 1913, Death Valley recorded a hundred and thirty-four degrees Fahrenheit, which still stands as the official record for the hottest air on Earth.",
      "shots": [
       {
        "type": "map",
@@ -577,7 +577,7 @@
      ]
     },
     {
-     "text": "People have lived here for a very long time, but look at where. The Mohave people call themselves the people by the river. For centuries they farmed the floodplain of the Colorado, planting corn in the rich silt the spring floods left behind. Even then, life in this desert crowded onto the one strip of land that had water.",
+     "text": "People have lived here for a very long time, but look at where: the Mohave people call themselves the people by the river. For centuries they farmed the floodplain of the Colorado, planting corn in the rich silt the spring floods left behind. Even then, life in this desert crowded onto the one strip of land that had water.",
      "shots": [
       {
        "type": "photo",
@@ -730,7 +730,7 @@
      ]
     },
     {
-     "text": "But heat and drought can't be the whole story. Las Vegas gets barely more rain than Barstow, and more than two million people live there. So this desert can hold a city. The question is what most of it was missing. And the first clue is lying right on the ground, in wide white crusts of salt.",
+     "text": "But heat and drought can't be the whole story, because Las Vegas gets barely more rain than Barstow, and more than two million people live there. So this desert can hold a city, and the question is what most of it was missing. And the first clue is lying right on the ground, in wide white crusts of salt.",
      "shots": [
       {
        "type": "map",
@@ -806,7 +806,7 @@
    "mood": "tension",
    "paragraphs": [
     {
-     "text": "During the ice ages, this was a land of lakes. Rivers ran down from the Sierra and filled one basin after another. In Death Valley, a lake about a hundred miles long, called Lake Manly, covered the valley floor. When the climate warmed and dried, the lakes shrank and vanished. What they left behind were flat, white beds of borax, salt and potash.",
+     "text": "During the ice ages, this was a land of lakes, as rivers ran down from the Sierra and filled one basin after another. In Death Valley, a lake about a hundred miles long, called Lake Manly, covered the valley floor. When the climate warmed and dried, the lakes shrank and vanished. What they left behind were flat, white beds of borax, salt and potash.",
      "shots": [
       {
        "type": "map",
@@ -871,7 +871,7 @@
           ]
          },
          {
-          "at": 51,
+          "at": 52,
           "view": {
            "lon": -116.86,
            "lat": 36.12,
@@ -951,7 +951,7 @@
      ]
     },
     {
-     "text": "In the 1880s, those salts were worth hauling across the desert. The Harmony Borax Works in Death Valley loaded its borax onto huge wagons pulled by teams of twenty mules. Each trip ran a hundred and sixty-five miles to the railroad at the town of Mojave, and took about ten days each way. After about five years, the works shut down.",
+     "text": "In the 1880s, those salts were worth hauling across the desert. The Harmony Borax Works in Death Valley loaded its borax onto huge wagons pulled by teams of twenty mules. Each trip ran a hundred and sixty-five miles to the railroad at the town of Mojave, and took about ten days each way, and after about five years, the works shut down.",
      "shots": [
       {
        "type": "photo",
@@ -1166,7 +1166,7 @@
      ]
     },
     {
-     "text": "A salt town lasts only as long as the salt pays. But most towns in the Mojave were built for a different reason. They were built for people who never meant to stop.",
+     "text": "A salt town lasts only as long as the salt pays, but most towns in the Mojave were built for a different reason: they were built for people who never meant to stop.",
      "shots": [
       {
        "type": "map",
@@ -1219,7 +1219,7 @@
    "mood": "calm",
    "paragraphs": [
     {
-     "text": "Long before the railroad, the Mojave was already a road. In the winter of 1829, a trading party set out from New Mexico on what became the Old Spanish Trail. For years afterward, mule trains crossed this desert, carrying woolen blankets west to California and driving horses and mules back east. What the traders wanted lay at the far end. The middle was something to get through.",
+     "text": "Long before the railroad, the Mojave was already a road. In the winter of 1829, a trading party set out from New Mexico on what became the Old Spanish Trail. For years afterward, mule trains crossed this desert, carrying woolen blankets west to California and driving horses and mules back east. What the traders wanted lay at the far end, and the middle was something to get through.",
      "shots": [
       {
        "type": "map",
@@ -1687,7 +1687,7 @@
      ]
     },
     {
-     "text": "Then came the car. In 1926, Route 66 was laid out along the same line, and the stops turned into gas stations, motels and cafés. Amboy got a famous one in 1938: Roy's Motel and Café. For decades, almost everyone driving between Chicago and Los Angeles on this road went right past its door.",
+     "text": "Then came the car: in 1926, Route 66 was laid out along the same line, and the stops turned into gas stations, motels and cafés. Amboy got a famous one in 1938: Roy's Motel and Café. For decades, almost everyone driving between Chicago and Los Angeles on this road went right past its door.",
      "shots": [
       {
        "type": "map",
@@ -2044,7 +2044,7 @@
      ]
     },
     {
-     "text": "The same thing happens on Interstate 15 today. On a holiday weekend, it fills with cars driving from Los Angeles to Las Vegas. Most of them cross the Mojave in a few hours and spend their money at the other end. In Baker, one of the last stops before the Nevada line, the census counted seven hundred and thirty-five people in 2010, and four hundred and forty-two in 2020.",
+     "text": "The same thing happens on Interstate 15 today, which fills on holiday weekends with cars driving from Los Angeles to Las Vegas. Most of them cross the Mojave in a few hours and spend their money at the other end. In Baker, one of the last stops before the Nevada line, the census counted seven hundred and thirty-five people in 2010, and four hundred and forty-two in 2020.",
      "shots": [
       {
        "type": "map",
@@ -2267,7 +2267,7 @@
           ]
          },
          {
-          "at": 51,
+          "at": 50,
           "view": {
            "lon": -116.073,
            "lat": 35.266,
@@ -2291,7 +2291,7 @@
      ]
     },
     {
-     "text": "Roads like these can be built across a desert in a few years. A city needs something more. It needs water. And the Mojave's water story is the strangest part of all, because the water is already here. It just doesn't stay.",
+     "text": "Roads like these can be built across a desert in a few years, but a city needs something more. It needs water. And the Mojave's water story is the strangest part of all, because the water is already here; it just doesn't stay.",
      "shots": [
       {
        "type": "photo",
@@ -3161,7 +3161,7 @@
      ]
     },
     {
-     "text": "Both of them cross the Mojave and keep on going. The coast paid for that water, and the coast drinks it. The desert towns along the way drink something else: groundwater, pumped up from under their own feet.",
+     "text": "Both of them cross the Mojave and keep on going, because the coast paid for that water, and the coast drinks it. The desert towns along the way drink something else: groundwater, pumped up from under their own feet.",
      "shots": [
       {
        "type": "map",
@@ -3991,7 +3991,7 @@
      ]
     },
     {
-     "text": "Their own river is a strange one. The Mojave River runs about a hundred and ten miles, but for most of that length you can't see it. It flows underground, through the sand, and comes up only where rock forces it to the surface, like here in Afton Canyon. Then it sinks again and ends in a dry lake.",
+     "text": "Their own river is a strange one: the Mojave River runs about a hundred and ten miles, but for most of that length you can't see it. It flows underground, through the sand, and comes up only where rock forces it to the surface, like here in Afton Canyon. Then it sinks again and ends in a dry lake.",
      "shots": [
       {
        "type": "map",
@@ -4399,7 +4399,7 @@
      ]
     },
     {
-     "text": "So the water passes through. And the land it passes over? Most of it was never for sale in the first place.",
+     "text": "So the water passes through, and the land it passes over? Most of it was never for sale in the first place.",
      "shots": [
       {
        "type": "map",
@@ -5015,7 +5015,7 @@
    "mood": "calm",
    "paragraphs": [
     {
-     "text": "More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. Some of it is parks. In 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on.",
+     "text": "More than eight acres in ten of the Mojave belong to the federal government, and only about one in seven is private land. Some of it is parks: in 1994, Congress turned Death Valley and Joshua Tree into national parks, and created the Mojave National Preserve between them. Land inside them can't be bought to build on.",
      "shots": [
       {
        "type": "map",
@@ -5078,7 +5078,7 @@
      ]
     },
     {
-     "text": "Even the wildlife has a say. In 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review.",
+     "text": "Even the wildlife has a say: in 1990, the Mojave desert tortoise was listed as a threatened species. The government named roads, energy projects and off-road driving among the threats, and since then, building on its habitat has needed a federal review.",
      "shots": [
       {
        "type": "photo",
@@ -5376,7 +5376,7 @@
      ]
     },
     {
-     "text": "So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you? Or should it stay the way it is? Tell me in the comments.",
+     "text": "So the government holds most of this desert, and some of it is closed even to people on foot. If you could open part of it up for new towns, would you, or should it stay the way it is? Tell me in the comments.",
      "shots": [
       {
        "type": "map",
@@ -5654,7 +5654,7 @@
      ]
     },
     {
-     "text": "The Mojave turns out to be very good at storing things. It's much worse at keeping people. But in a few places, people did stay, and two men tried to build whole cities on empty ground.",
+     "text": "The Mojave turns out to be very good at storing things, and much worse at keeping people. But in a few places, people did stay, and two men tried to build whole cities on empty ground.",
      "shots": [
       {
        "type": "photo",
@@ -6017,7 +6017,7 @@
      ]
     },
     {
-     "text": "Lake Havasu City now has about fifty-seven thousand people. Same desert, same idea, same years. The difference is right under the bridge: water. Havasu was built on a lake, the very lake the Colorado River Aqueduct drinks from. California City was built on the dry side, with nothing but the groundwater under it.",
+     "text": "Lake Havasu City now has about fifty-seven thousand people. Same desert, same idea, same years, and the difference is right under the bridge: water. Havasu was built on a lake, the very lake the Colorado River Aqueduct drinks from. California City was built on the dry side, with nothing but the groundwater under it.",
      "shots": [
       {
        "type": "chart",

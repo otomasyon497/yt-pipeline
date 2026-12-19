@@ -1730,3 +1730,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   merged by cut=False; 8 camera moves, 73 overlays, 18 images, lods 10m/50m/110m - the only shot with the 50m LOD; PA hook
   had 60 overlays/10 images and rendered fine). Diagnosis run: stills 50..1000 = run 50430457863 (watcher bhnt8t8fo).
   Likely fix: split P0/P0b (drop cut=False) and/or narrow the Texas view; then re-render.
+- 2026-12-19 ~07:20 TR: ROOT CAUSE: build_script prefit widened TXV (and RAINV) to 40.3 deg because "Texas@neutral" (12.5 deg
+  tall in Mercator) must fit the safe area; at >=40 deg the map hands off to the globe = ~7-19 s/frame on the runner.
+  Fix: no Texas highlight on those maps (state lines show it), TXV 21.5 deg; max span now 24.94. RULE: keep every view
+  <25 deg (no 50m LOD, no globe) unless a globe shot is wanted. New full render 50430775155 (queued behind) + timing
+  stills 50430786870 (frames 300/600/900/1200, watcher by6z6uknm). If stills are slow, cancel the full render.

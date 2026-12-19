@@ -16,6 +16,10 @@ on:
         description: "Whisper model"
         required: false
         default: small
+      save_cache:
+        description: "Save the Whisper model cache (no = keep the ~10 GB render asset cache, the repo's whole cache limit)"
+        required: false
+        default: "yes"
 
 jobs:
   transcribe:
@@ -51,7 +55,7 @@ jobs:
           path: out/transcript.txt
           retention-days: 2
       - name: Save Whisper model cache
-        if: always() && steps.hf.outputs.cache-hit != 'true'
+        if: always() && steps.hf.outputs.cache-hit != 'true' && inputs.save_cache != 'no'
         uses: actions/cache/save@v6
         with:
           path: ~/.cache/huggingface

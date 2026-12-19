@@ -22,7 +22,7 @@ RAINV = near(-117.4, 35.2, 4.6)         # coast, the wall, Barstow, Death Valley
 DVV = near(-116.9, 36.3, 1.3)           # Death Valley
 BADV = near(-116.83, 36.24, 0.12)       # Badwater basin floor
 MULEV = near(-117.4, 35.75, 2.8)        # Harmony to Mojave, the twenty-mule road
-BORV = near(-117.69, 35.035, 0.1)       # Rio Tinto borax pit
+BORV = near(-117.68, 35.035, 0.09)      # Rio Tinto borax pit (NAIP covers it fully here; wider views run into the Edwards AFB gap)
 TRONAV = near(-117.36, 35.73, 0.22)     # Searles Lake and Trona
 TRAILV = near(-112.0, 35.4, 14.0)       # Old Spanish Trail, Santa Fe to Los Angeles
 RAILV = near(-115.85, 34.75, 3.0)       # Barstow to Needles
@@ -42,7 +42,7 @@ CHLV = near(-117.6, 35.8, 1.8)          # China Lake
 TWPV = near(-116.0, 34.35, 1.3)         # Twentynine Palms and Wonder Valley
 WONV = near(-115.9, 34.16, 0.1)         # Wonder Valley cabins
 GOLDV = near(-116.889, 35.426, 0.08)    # Goldstone
-EDWV = near(-117.83, 34.93, 0.28)       # Rogers Dry Lake
+EDWV = near(-117.83, 34.93, 0.36)       # Rogers Dry Lake (no NAIP over the base: Sentinel-2 only, keep it wide)
 MJPV = near(-118.15, 35.06, 0.08)       # Mojave Air and Space Port
 SCLAV = near(-117.385, 34.6, 0.08)      # Victorville airport
 CALV = near(-117.93, 35.15, 0.35)       # California City's streets
@@ -86,6 +86,7 @@ BADWATER = pin("Badwater", -116.8325, 36.2297)
 HARMONY = pin("Harmony Borax Works", -116.875, 36.48)
 MOJAVE = pin("Mojave", -118.1739, 35.0525)
 BORON = pin("Boron", -117.6489, 34.9994)
+BORMINE = pin("Boron mine", -117.69, 35.04)
 TRONA = pin("Trona", -117.3703, 35.7627)
 RIDGE = pin("Ridgecrest", -117.6709, 35.6225)
 AMBOY = pin("Amboy", -115.7444, 34.558)
@@ -286,7 +287,7 @@ P("P7",
          arrows=[arrow((-116.88, 36.47), (-118.15, 35.07), "red", "165 MILES, ABOUT 10 DAYS", 0.15)])))
 P("P8",
   m(0, v(near(-117.7, 35.05, 0.9), places=[BORON, MOJAVE])),
-  satm("and in 1957 it", v(BORV, places=[BORON])),
+  satm("and in 1957 it", v(BORV, places=[BORMINE])),
   photo("Today it's the largest", PH_BORON, "The borax mine and plant at Boron", from_map=[-117.69, 35.04]),
   stat("Yet the town beside", "2,086", "people in Boron, 2020 (2,253 in 2010)", "US Census Bureau"))
 P("P9",
@@ -393,7 +394,7 @@ P("P28",
   stat(0, "2.8 BILLION MI", "from Earth to Voyager 2 at Neptune, 1989", "NASA"),
   photo("The pictures it sent", PH_NEPTUNE, "Neptune, from Voyager 2, 1989"))
 P("P29",
-  satm(0, v(EDWV, places=[EDWARDS])),
+  satm(0, v(EDWV, places=[EDWARDS]), step("a dry lakebed", view=near(-117.83, 34.93, 0.32))),
   photo("that runs for miles.", PH_STS1, "Columbia on Rogers Dry Lake, April 14, 1981",
         now={"lon": -117.83, "lat": 34.93, "span": 0.1, "at": "the first space shuttle,", "then": "1981", "label": "ROGERS DRY LAKE"}))
 P("P29b",

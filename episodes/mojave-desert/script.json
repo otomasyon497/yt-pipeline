@@ -1065,17 +1065,17 @@
         "steps": [
          {
           "view": {
-           "lon": -117.679,
-           "lat": 35.021,
-           "span": 0.177
+           "lon": -117.68,
+           "lat": 35.035,
+           "span": 0.09
           },
           "places": [
            {
-            "name": "Boron",
-            "lon": -117.6489,
-            "lat": 34.9994,
+            "name": "Boron mine",
+            "lon": -117.69,
+            "lat": 35.04,
             "kind": "pin",
-            "label": "Boron"
+            "label": "Boron mine"
            }
           ]
          }
@@ -5510,7 +5510,7 @@
           "view": {
            "lon": -117.83,
            "lat": 34.93,
-           "span": 0.28
+           "span": 0.36
           },
           "places": [
            {
@@ -5523,11 +5523,11 @@
           ]
          },
          {
-          "at": 7,
+          "at": "a dry lakebed",
           "view": {
            "lon": -117.83,
            "lat": 34.93,
-           "span": 0.174
+           "span": 0.32
           }
          }
         ],

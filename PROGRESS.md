@@ -1793,3 +1793,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   cover_photo.json (A empty road PH_ROAD / B London Bridge 'WHY IS THIS HERE?' / C relief 'BIGGER THAN PENNSYLVANIA');
   then the TEXT LOCK question to the user (Turkish chapter summary) before ElevenLabs. FWT render 50498852926 still running
   (15:07 UTC), expected ~16:20 UTC.
+- 2026-12-19 ~18:40 TR: Mojave episode_check down to 3 FIX (commit 1ec1ed3): (1) sentences average 15.5 words -> TEXT pass
+  (join short sentences to 17-20) before asking the user for the text lock; (2) P29 STS1 now.at "Columbia, touched down on"
+  gives 2.5 s, needs a hair more -> use "the first space shuttle,"; (3) from_map on PH_I15 (P14) is 53 s after KELSO ->
+  move it to PH_CALPAN in P32 (from_map=[-117.93, 35.15]). Mojave chart_check clean (1 bar chart). Then factcheck
+  (claim_log), cover_photo.json, Turkish chapter summary + AskUserQuestion for the TEXT LOCK. FWT render still running.

@@ -1798,3 +1798,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   gives 2.5 s, needs a hair more -> use "the first space shuttle,"; (3) from_map on PH_I15 (P14) is 53 s after KELSO ->
   move it to PH_CALPAN in P32 (from_map=[-117.93, 35.15]). Mojave chart_check clean (1 bar chart). Then factcheck
   (claim_log), cover_photo.json, Turkish chapter summary + AskUserQuestion for the TEXT LOCK. FWT render still running.
+- 2026-12-19 ~20:10 TR: FWT re-render (chart fix) fetched, release deleted, 0 artifacts; chart frames 11:57/13:30 clean;
+  audit approved (--accept-flags), 4K made (2,994 MB), UPLOADED NNiyQ-spd5Q, publishAt 2027-01-24T23:00:00Z, thumbnail set.
+  NEXT: Studio A/B (build/studio/far-west-texas A/B/C) + end screen (import from WV iwClMflNnOw, box 1 = NRngddoDztk).
+  Waiting for the user: Mojave TEXT LOCK (summary shown), FWT + PA community drafts OK. Mojave factcheck filled (1fd29f9).

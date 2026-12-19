@@ -5,4 +5,4 @@
    live in all of it?"
    A) About 5 million  B) About 1 million  C) About 500,000  D) About 50,000 (correct)
    Source: research.md: 30,443 sq mi land (South Carolina 30,064); 49,702 people (July 2025 estimate).
-2. Video card, 25 Jan 2027 02:30 TR (23:30 UTC 24 Jan): text = the video's youtu.be link (after upload) + the video attached.
+2. Video card, 25 Jan 2027 02:30 TR (23:30 UTC 24 Jan): text = https://youtu.be/NNiyQ-spd5Q + the video attached.

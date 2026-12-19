@@ -275,23 +275,9 @@
       },
       {
        "type": "photo",
-       "at": "a river that runs",
-       "photo": "File:Afton Canyon (32916606184).jpg",
-       "on_screen_text": "The Mojave River at Afton Canyon"
-      },
-      {
-       "type": "photo",
-       "at": "a dish that heard",
-       "photo": "File:Neptune Full Disk View - GPN-2000-000443.jpg",
-       "year": 1989,
-       "on_screen_text": "Neptune, from Voyager 2, 1989"
-      },
-      {
-       "type": "photo",
        "at": "and a man who",
-       "photo": "File:ENGLAND'S LONDON BRIDGE, \"AT HOME\" IN LAKE HAVASU CITY SINCE 1971 - NARA - 548816.jpg",
-       "year": 1972,
-       "on_screen_text": "London Bridge at Lake Havasu City, 1972"
+       "photo": "File:London Bridge, Lake Havasu City - 2011 (Aerial Photo).jpg",
+       "on_screen_text": "London Bridge, Lake Havasu City"
       },
       {
        "type": "map",
@@ -575,25 +561,13 @@
       },
       {
        "type": "photo",
-       "at": "the Joshua tree, with",
+       "at": "It also has a",
        "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0874 DxO.jpg",
        "on_screen_text": "Joshua trees, Joshua Tree National Park"
       },
       {
-       "type": "photo",
-       "at": "Where Joshua trees grow",
-       "photo": "File:2017-03-05 USA, CA, Joshua Tree DSC 0879 DxO.jpg",
-       "on_screen_text": "Joshua Tree National Park"
-      },
-      {
-       "type": "photo",
-       "at": "And it gets hot.",
-       "photo": "File:119 F - panoramio.jpg",
-       "on_screen_text": "Badwater Basin, Death Valley"
-      },
-      {
        "type": "stat",
-       "at": "In July 1913, Death",
+       "at": "And it gets hot.",
        "stat": {
         "value": "134 °F",
         "label": "Death Valley, July 10, 1913: the world's official hottest air",
@@ -819,7 +793,11 @@
        "photo": "File:Bad Water and Telescope Peak, Death Valley National Monument, California - DPLA - d28da371315d32b3da6c250534d188bb.jpg",
        "on_screen_text": "Badwater, Death Valley, an old postcard"
       }
-     ]
+     ],
+     "ask": {
+      "at": "The question is what",
+      "text": "Would you live in a desert city like Las Vegas?"
+     }
     }
    ]
   },
@@ -878,17 +856,26 @@
         "steps": [
          {
           "view": {
-           "lon": -116.83,
-           "lat": 36.24,
-           "span": 0.12
-          }
+           "lon": -116.86,
+           "lat": 36.158,
+           "span": 0.566
+          },
+          "places": [
+           {
+            "name": "Badwater",
+            "lon": -116.8325,
+            "lat": 36.2297,
+            "kind": "pin",
+            "label": "Badwater"
+           }
+          ]
          },
          {
           "at": 51,
           "view": {
-           "lon": -116.83,
-           "lat": 36.24,
-           "span": 0.08
+           "lon": -116.86,
+           "lat": 36.12,
+           "span": 0.217
           }
          }
         ],
@@ -913,9 +900,9 @@
            "span": 0.12
           },
           "compare": {
-           "before": "2023-10-15/2023-12-15",
+           "before": "2023-12-20/2024-01-15",
            "after": "2024-02-20/2024-03-02",
-           "label_before": "LATE 2023",
+           "label_before": "JANUARY 2024",
            "label_after": "FEBRUARY 2024",
            "seconds": 3.0
           }
@@ -975,7 +962,7 @@
       },
       {
        "type": "photo",
-       "at": "loaded its borax onto",
+       "at": "The Harmony Borax Works",
        "photo": "File:\"Twenty mule team\" borax wagons at the Harmony Borax Works in California's Death Valley LCCN2013631223.tif",
        "on_screen_text": "Twenty-mule-team wagons at the Harmony Borax Works"
       },
@@ -1025,13 +1012,6 @@
         ],
         "cut": true
        }
-      },
-      {
-       "type": "photo",
-       "at": "After about five years,",
-       "photo": "File:20 mule Borax team, Mojave, Cal. Valley line LCCN2013647267.jpg",
-       "year": 1880,
-       "on_screen_text": "A twenty-mule borax team at Mojave"
       }
      ]
     },
@@ -1108,6 +1088,10 @@
        "type": "photo",
        "at": "Today it's the largest",
        "photo": "File:Rio Tinto Boron mine and plant.jpg",
+       "from_map": [
+        -117.69,
+        35.04
+       ],
        "on_screen_text": "The borax mine and plant at Boron"
       },
       {
@@ -1324,7 +1308,7 @@
       },
       {
        "type": "photo",
-       "at": "The middle was something",
+       "at": "What the traders wanted",
        "photo": "File:A very long and very brown road in the Mojave National Preserve in California LCCN2013631122.tif",
        "on_screen_text": "The middle: the eastern Mojave today"
       }
@@ -1694,6 +1678,10 @@
        "type": "photo",
        "at": "Most of them are",
        "photo": "File:Kelso Depot Mojave Preserve (49030556192).jpg",
+       "from_map": [
+        -115.6536,
+        35.0122
+       ],
        "on_screen_text": "Kelso Depot, a railroad stop of 1924, now a visitor center"
       }
      ]
@@ -2255,6 +2243,10 @@
        "type": "photo",
        "at": "Most of them cross",
        "photo": "File:Sunset over the Soda Mountains and the Barstow Freeway (Interstate Highway 15) east of Baker, California LCCN2013630754.tif",
+       "from_map": [
+        -116.0,
+        35.27
+       ],
        "on_screen_text": "Interstate 15 east of Baker"
       },
       {
@@ -2843,7 +2835,7 @@
       },
       {
        "type": "photo",
-       "at": "down across the western",
+       "at": "It carried water from",
        "photo": "File:FIRST AND SECOND AQUEDUCTS LOOKING EAST-NORTHEAST - Los Angeles Aqueduct, From Lee Vining Intake (Mammoth Lakes) to Van Norman Reservoir Complex (San Fernando Valley), Los Angeles, Los HAER CA-298-83.tif",
        "on_screen_text": "The first and second Los Angeles Aqueducts in the western Mojave"
       },
@@ -4264,16 +4256,17 @@
       },
       {
        "type": "photo",
-       "at": "It flows underground, through",
+       "at": "but for most of",
        "photo": "File:Mojave River Narrows bridge near Victorville, ca.1905-1910 (CHS-1481).jpg",
-       "year": 1905,
+       "now": {
+        "lon": -117.27,
+        "lat": 34.56,
+        "span": 0.06,
+        "at": "and comes up only",
+        "then": "1905",
+        "label": "MOJAVE RIVER"
+       },
        "on_screen_text": "The Mojave River near Victorville, about 1905"
-      },
-      {
-       "type": "photo",
-       "at": "like here in Afton",
-       "photo": "File:Afton Canyon (32916610284).jpg",
-       "on_screen_text": "Afton Canyon: the river above ground"
       },
       {
        "type": "map",
@@ -5094,14 +5087,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Mojave Desert Tortoise (Gopherus agassizii) (6012499810).jpg",
-       "on_screen_text": "A Mojave desert tortoise"
-      },
-      {
-       "type": "photo",
-       "at": "The government named roads,",
-       "photo": "File:Desert Tortoise in the Mojave Desert (28563281534).jpg",
-       "on_screen_text": "A desert tortoise in the Mojave"
+       "photo": "File:Baby Mojave Desert tortoise (54154775592).jpg",
+       "on_screen_text": "A young Mojave desert tortoise"
       }
      ]
     },
@@ -5310,6 +5297,10 @@
        "type": "photo",
        "at": "let Americans claim up",
        "photo": "File:Shadow Mountain Road. Wonder Valley. August 2, 2022.jpg",
+       "from_map": [
+        -115.9,
+        34.16
+       ],
        "on_screen_text": "A small-tract cabin, Wonder Valley, 2022"
       },
       {
@@ -5455,7 +5446,7 @@
           ]
          },
          {
-          "at": 10,
+          "at": 14,
           "view": {
            "lon": -116.889,
            "lat": 35.426,
@@ -5463,11 +5454,19 @@
           }
          },
          {
-          "at": 20,
+          "at": 29,
           "view": {
            "lon": -116.889,
            "lat": 35.426,
            "span": 0.128
+          }
+         },
+         {
+          "at": 44,
+          "view": {
+           "lon": -116.889,
+           "lat": 35.426,
+           "span": 0.08
           }
          }
         ],
@@ -5477,9 +5476,9 @@
       },
       {
        "type": "photo",
-       "at": "The site was chosen",
-       "photo": "File:Goldstone Deep Space Communication Complex - GPN-2000-000506.jpg",
-       "on_screen_text": "Goldstone, in its desert valley"
+       "at": "That first dish is",
+       "photo": "File:Dawn in the Apollo Valley, Goldstone Deep Space Communications Complex.jpg",
+       "on_screen_text": "Antennas at Goldstone today"
       }
      ]
     },
@@ -5487,10 +5486,13 @@
      "text": "Goldstone's biggest dish was enlarged in the 1980s, partly for one job: to hear Voyager 2 as it flew past Neptune in 1989, almost three billion miles from Earth. The pictures it sent back that summer came in through dishes like this one.",
      "shots": [
       {
-       "type": "photo",
+       "type": "stat",
        "at": 0,
-       "photo": "File:Dawn in the Apollo Valley, Goldstone Deep Space Communications Complex.jpg",
-       "on_screen_text": "The big dish at Goldstone"
+       "stat": {
+        "value": "2.8 BILLION MI",
+        "label": "from Earth to Voyager 2 at Neptune, 1989",
+        "source": "NASA"
+       }
       },
       {
        "type": "photo",
@@ -5541,14 +5543,15 @@
        "type": "photo",
        "at": "On April 14, 1981,",
        "photo": "File:The Space Shuttle Columbia on Rogers Dry lakebed at Edwards AFB after landing to complete its first orbital mission on April 14, 1981 (ECN-14697).jpg",
-       "year": 1981,
+       "now": {
+        "lon": -117.83,
+        "lat": 34.93,
+        "span": 0.1,
+        "at": "Columbia, touched down on",
+        "then": "1981",
+        "label": "ROGERS DRY LAKE"
+       },
        "on_screen_text": "Columbia on Rogers Dry Lake, April 14, 1981"
-      },
-      {
-       "type": "photo",
-       "at": "In all, fifty-four shuttle",
-       "photo": "File:Large crowds gathered on Rogers Dry Lake at Edwards AFB to see the first landing of the Space Shuttle Columbia, completing its first orbital mission (ED06-0045-2).jpg",
-       "on_screen_text": "Crowds on the lakebed for the first landing, 1981"
       }
      ]
     },
@@ -5751,42 +5754,12 @@
      "text": "On a map, it's enormous: about two hundred and four square miles of land, the third-largest city in California, after only Los Angeles and San Diego. Its streets were scraped across the desert, and lots were sold to buyers all over the country. Most of those lots are still empty, and from above you can still see the streets running off into the sand. The lake in its central park is still there too. In 2020, California City had about fifteen thousand people.",
      "shots": [
       {
-       "type": "map",
+       "type": "stat",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -117.883,
-           "lat": 35.144,
-           "span": 1.039
-          },
-          "highlight": [
-           "file:city_california_city.geojson@red"
-          ],
-          "places": [
-           {
-            "name": "California City",
-            "lon": -117.9859,
-            "lat": 35.1258,
-            "kind": "pin",
-            "label": "California City"
-           }
-          ],
-          "callouts": [
-           {
-            "where": [
-             -117.95,
-             34.8
-            ],
-            "value": "204 SQ MI",
-            "label": "OF LAND, 3RD IN CALIFORNIA",
-            "color": "red"
-           }
-          ]
-         }
-        ],
-        "cut": true
+       "stat": {
+        "value": "204 SQ MI",
+        "label": "of land in California City, the 3rd-largest city in California",
+        "source": "US Census Bureau, Gazetteer 2020"
        }
       },
       {
@@ -6008,15 +5981,8 @@
        }
       },
       {
-       "type": "photo",
-       "at": "It was taken apart,",
-       "photo": "File:LONDON BRIDGE, TRANSPLANTED HERE IN 1971, CROSSES ARM OF HAVASU LAKE, WHICH IS FED BY COLORADO RIVER - NARA - 548945.jpg",
-       "year": 1972,
-       "on_screen_text": "London Bridge over its channel, 1972"
-      },
-      {
        "type": "map",
-       "at": "and it opened again",
+       "at": "It was taken apart,",
        "map": {
         "steps": [
          {
@@ -6034,6 +6000,14 @@
             "label": "Lake Havasu City"
            }
           ]
+         },
+         {
+          "at": 56,
+          "view": {
+           "lon": -114.347,
+           "lat": 34.472,
+           "span": 0.08
+          }
          }
         ],
         "cut": true,
@@ -6356,36 +6330,8 @@
      "text": "St. George, in Utah, sits on the Virgin River and Interstate 15. Between 2000 and 2020 the city almost doubled, from about fifty thousand people to more than ninety-five thousand, and in the last decade its metro area was the third-fastest-growing in the country.",
      "shots": [
       {
-       "type": "map",
-       "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -113.563,
-           "lat": 37.103,
-           "span": 0.845
-          },
-          "highlight": [
-           "file:city_st_george.geojson@blue"
-          ],
-          "places": [
-           {
-            "name": "St. George",
-            "lon": -113.5684,
-            "lat": 37.0965,
-            "kind": "pin",
-            "label": "St. George"
-           }
-          ]
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
        "type": "photo",
-       "at": "Between 2000 and 2020",
+       "at": 0,
        "photo": "File:20230831 St George Panorama 7629 1 (53189688199).jpg",
        "on_screen_text": "St. George, Utah, 2023"
       },

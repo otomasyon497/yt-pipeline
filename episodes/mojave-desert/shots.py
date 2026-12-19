@@ -235,9 +235,7 @@ P("P1",
   photo("the Army keeps whole", PH_IRWIN, "A mock town at the Army's National Training Center, Fort Irwin"))
 P("P2",
   photo(0, PH_BADSALT, "Salt on the floor of Death Valley"),
-  photo("a river that runs", PH_AFTON, "The Mojave River at Afton Canyon"),
-  photo("a dish that heard", PH_NEPTUNE, "Neptune, from Voyager 2, 1989", year=1989),
-  photo("and a man who", PH_LBR72, "London Bridge at Lake Havasu City, 1972", year=1972),
+  photo("and a man who", PH_LBRAIR, "London Bridge, Lake Havasu City"),
   m("The first reason is", v(MOJV, highlight=[REGN])))
 
 # ================================================================== 1. The Wall That Takes the Rain
@@ -259,10 +257,8 @@ P("P3b",
   photo("Water runs down into", PH_SODA, "A dry lakebed on the road to Zzyzx"))
 P("P4",
   m(0, v(MOJV, highlight=[REG])),
-  photo("the Joshua tree, with", PH_JOSHUA, "Joshua trees, Joshua Tree National Park"),
-  photo("Where Joshua trees grow", PH_JOSHUA2, "Joshua Tree National Park"),
-  photo("And it gets hot.", PH_BADWALK, "Badwater Basin, Death Valley"),
-  stat("In July 1913, Death", "134 °F", "Death Valley, July 10, 1913: the world's official hottest air",
+  photo("It also has a", PH_JOSHUA, "Joshua trees, Joshua Tree National Park"),
+  stat("And it gets hot.", "134 °F", "Death Valley, July 10, 1913: the world's official hottest air",
        "World Meteorological Organization"))
 P("P4b",
   photo(0, PH_MOHAVE, "Mohave men, 1887", year=1887),
@@ -272,26 +268,26 @@ P("P5",
   m(0, v(SWV, highlight=[REGN], places=[LV, BARSTOW],
          callouts=[call(-114.6, 36.9, "4.2 IN", "RAIN A YEAR, LAS VEGAS", color="blue"),
                    call(-117.4, 34.3, "3.8 IN", "BARSTOW", color="red")])),
-  photo("And the first clue", PH_BADOLD, "Badwater, Death Valley, an old postcard"))
+  photo("And the first clue", PH_BADOLD, "Badwater, Death Valley, an old postcard"),
+  ask=("The question is what", "Would you live in a desert city like Las Vegas?"))
 
 # ================================================================== 2. The Lakes That Turned to Salt
 P("P6",
   m(0, v(DVV, places=[BADWATER])),
-  satm("When the climate warmed", v(BADV)))
+  satm("When the climate warmed", v(near(-116.86, 36.12, 0.35), places=[BADWATER])))
 P("P6b",
-  satm(0, {"view": BADV, "compare": {"before": "2023-10-15/2023-12-15", "after": "2024-02-20/2024-03-02",
-                                     "label_before": "LATE 2023", "label_after": "FEBRUARY 2024", "seconds": 3.0}}),
+  satm(0, {"view": BADV, "compare": {"before": "2023-12-20/2024-01-15", "after": "2024-02-20/2024-03-02",
+                                     "label_before": "JANUARY 2024", "label_after": "FEBRUARY 2024", "seconds": 3.0}}),
   satm("By March, the wind", v(near(-116.85, 36.3, 0.5), date="2024-03-10/2024-03-31", places=[BADWATER])))
 P("P7",
   photo(0, PH_HARMONY, "Borax works in the desert, 1890s", year=1890),
-  photo("loaded its borax onto", PH_WAGONS, "Twenty-mule-team wagons at the Harmony Borax Works"),
+  photo("The Harmony Borax Works", PH_WAGONS, "Twenty-mule-team wagons at the Harmony Borax Works"),
   m("Each trip ran a", v(MULEV, places=[HARMONY, MOJAVE],
-         arrows=[arrow((-116.88, 36.47), (-118.15, 35.07), "red", "165 MILES, ABOUT 10 DAYS", 0.15)])),
-  photo("After about five years,", PH_MULEOLD, "A twenty-mule borax team at Mojave", year=1880))
+         arrows=[arrow((-116.88, 36.47), (-118.15, 35.07), "red", "165 MILES, ABOUT 10 DAYS", 0.15)])))
 P("P8",
   m(0, v(near(-117.7, 35.05, 0.9), places=[BORON, MOJAVE])),
   satm("and in 1957 it", v(BORV, places=[BORON])),
-  photo("Today it's the largest", PH_BORON, "The borax mine and plant at Boron"),
+  photo("Today it's the largest", PH_BORON, "The borax mine and plant at Boron", from_map=[-117.69, 35.04]),
   stat("Yet the town beside", "2,086", "people in Boron, 2020 (2,253 in 2010)", "US Census Bureau"))
 P("P9",
   satm(0, v(TRONAV, places=[TRONA])),
@@ -306,11 +302,11 @@ P("P10b",
   m(0, v(TRAILV, highlight=[REGN], places=[SANTAFE, LA])),
   m("For years afterward, mule", v(TRAILV, highlight=[REGN], places=[SANTAFE, LA],
          arrows=[arrow((-105.9, 35.7), (-118.2, 34.1), "red", "OLD SPANISH TRAIL, 1829", 0.12)])),
-  photo("The middle was something", PH_ROAD, "The middle: the eastern Mojave today"))
+  photo("What the traders wanted", PH_ROAD, "The middle: the eastern Mojave today"))
 P("P11",
   m(0, v(RAILV, highlight=[REGN], routes=[line("rail", "Railroad, 1883", "accent", 3.0, on=RAILV)])),
   m("A for Amboy, then", v(RAILV, places=[AMBOY, CADIZ, DANBY, NEEDLES], routes=[line("rail", "", "accent", 2.0, on=RAILV)])),
-  photo("Most of them are", PH_KELSO, "Kelso Depot, a railroad stop of 1924, now a visitor center"))
+  photo("Most of them are", PH_KELSO, "Kelso Depot, a railroad stop of 1924, now a visitor center", from_map=[-115.6536, 35.0122]))
 P("P12",
   m(0, v(RAILV, places=[AMBOY, BARSTOW, NEEDLES], routes=[line("rt66", "Route 66, 1926", "red", 2.5, on=RAILV)])),
   photo("Amboy got a famous", PH_ROYS66, "Roy's Motel and Café, Amboy"),
@@ -322,7 +318,7 @@ P("P13",
   stat("He paid four hundred", "$425,000", "the price of Amboy, 2005", "Los Angeles Times; Planetizen"))
 P("P14",
   m(0, v(I15V, places=[LA, LV, BAKER], routes=[line("i15", "Interstate 15", "accent", 3.0, on=I15V)])),
-  photo("Most of them cross", PH_I15, "Interstate 15 east of Baker"),
+  photo("Most of them cross", PH_I15, "Interstate 15 east of Baker", from_map=[-116.0, 35.27]),
   satm("In Baker, one of", v(BAKV, places=[BAKER])),
   stat("and four hundred and", "442", "people in Baker, 2020 (735 in 2010)", "US Census Bureau"))
 P("P15",
@@ -332,7 +328,7 @@ P("P15",
 # ================================================================== 4. The Water Goes Straight Through
 P("P16",
   m(0, v(LAQV, places=[LONEPINE, SFV], routes=[line("laaqueduct", "Los Angeles Aqueduct, 1913", "blue", 3.0, on=LAQV)])),
-  photo("down across the western", PH_LAAQ, "The first and second Los Angeles Aqueducts in the western Mojave"),
+  photo("It carried water from", PH_LAAQ, "The first and second Los Angeles Aqueducts in the western Mojave"),
   stat("On the day it", "30,000", "people watched the water arrive, November 5, 1913",
        "American Society of Civil Engineers; LADWP"))
 P("P17",
@@ -347,8 +343,8 @@ P("P18b",
   photo("The desert's water agency", PH_CAJON2, "Cajon Pass, where the water and the railroad climb the wall"))
 P("P19",
   m(0, v(MRV, places=[VICTOR, BARSTOW, AFTON], routes=[line("mojaveriver", "Mojave River", "blue", 3.0, on=MRV)])),
-  photo("It flows underground, through", PH_MRBRIDGE, "The Mojave River near Victorville, about 1905", year=1905),
-  photo("like here in Afton", PH_AFTON2, "Afton Canyon: the river above ground"),
+  photo("but for most of", PH_MRBRIDGE, "The Mojave River near Victorville, about 1905",
+        now={"lon": -117.27, "lat": 34.56, "span": 0.06, "at": "and comes up only", "then": "1905", "label": "MOJAVE RIVER"}),
   satm("Then it sinks again", v(AFTV, places=[AFTON])))
 P("P20",
   satm(0, v(BARV, places=[BARSTOW])),
@@ -367,8 +363,7 @@ P("P22",
     step("Some of it is", view=MOJV, highlight=[REGN, DEVA, JOTR, MOJA])),
   photo("and created the Mojave", PH_JOSHUA, "Joshua Tree National Park"))
 P("P23",
-  photo(0, PH_TORT, "A Mojave desert tortoise"),
-  photo("The government named roads,", PH_TORT2, "A desert tortoise in the Mojave"))
+  photo(0, "Baby Mojave Desert tortoise (54154775592).jpg", "A young Mojave desert tortoise"))
 P("P23b",
   satm(0, v(IVAV, places=[IVANPAH])),
   photo("surveys had predicted only", PH_IVANPAH, "The Ivanpah solar plant"),
@@ -383,7 +378,7 @@ P("P25",
   m("And east of Joshua", v(TWPV, highlight=[TWP, JOTR], places=[TWENTYNINE])))
 P("P25b",
   m(0, v(MOJV, highlight=[REGN])),
-  photo("let Americans claim up", PH_WONDER, "A small-tract cabin, Wonder Valley, 2022"),
+  photo("let Americans claim up", PH_WONDER, "A small-tract cabin, Wonder Valley, 2022", from_map=[-115.9, 34.16]),
   satm("East of Twentynine Palms,", v(WONV, places=[WONDER])),
   m("Thousands have since been", v(TWPV, places=[TWENTYNINE, WONDER])))
 P("P26",
@@ -393,14 +388,14 @@ P("P26",
 # ================================================================== 6. What the Emptiness Is For
 P("P27",
   satm(0, v(GOLDV, places=[GOLDSTONE])),
-  photo("The site was chosen", PH_GOLDAIR, "Goldstone, in its desert valley"))
+  photo("That first dish is", PH_GOLD, "Antennas at Goldstone today"))
 P("P28",
-  photo(0, PH_GOLD, "The big dish at Goldstone"),
+  stat(0, "2.8 BILLION MI", "from Earth to Voyager 2 at Neptune, 1989", "NASA"),
   photo("The pictures it sent", PH_NEPTUNE, "Neptune, from Voyager 2, 1989"))
 P("P29",
   satm(0, v(EDWV, places=[EDWARDS])),
-  photo("On April 14, 1981,", PH_STS1, "Columbia on Rogers Dry Lake, April 14, 1981", year=1981),
-  photo("In all, fifty-four shuttle", PH_STS1CROWD, "Crowds on the lakebed for the first landing, 1981"))
+  photo("On April 14, 1981,", PH_STS1, "Columbia on Rogers Dry Lake, April 14, 1981",
+        now={"lon": -117.83, "lat": 34.93, "span": 0.1, "at": "Columbia, touched down on", "then": "1981", "label": "ROGERS DRY LAKE"}))
 P("P29b",
   satm(0, v(MJPV, places=[MOJAVE])),
   photo("was carried up from", PH_SS1, "SpaceShipOne under its mother ship, White Knight"),
@@ -418,8 +413,7 @@ P("P32",
   m(0, v(near(-117.95, 35.13, 0.9), highlight=[CALC], places=[CALCITY])),
   photo("He drew up a", PH_CALPAN, "California City's streets, cut into the desert"))
 P("P33",
-  m(0, v(near(-117.95, 35.13, 0.9), highlight=[CALC], places=[CALCITY],
-         callouts=[call(-117.95, 34.8, "204 SQ MI", "OF LAND, 3RD IN CALIFORNIA", color="red")])),
+  stat(0, "204 SQ MI", "of land in California City, the 3rd-largest city in California", "US Census Bureau, Gazetteer 2020"),
   satm("Its streets were scraped", v(CALV)),
   photo("Most of those lots", PH_CALPROC, "A California City street with no houses"),
   satm("The lake in its", v(CALPV, places=[CALCITY])),
@@ -427,8 +421,7 @@ P("P33",
 P("P34",
   m(0, v(HAVV, highlight=[HAVC], places=[HAVASU], routes=[line("colorado", "Colorado River", "blue", 2.5, on=HAVV)])),
   stat("he bought London Bridge", "$2,460,000", "the price of London Bridge, 1968", "History.com; Lake Havasu City"),
-  photo("It was taken apart,", PH_LBRARM, "London Bridge over its channel, 1972", year=1972),
-  satm("and it opened again", v(LBRV, places=[HAVASU])))
+  satm("It was taken apart,", v(LBRV, places=[HAVASU])))
 P("P35",
   chart(0, "People, 2020", "", [["Lake Havasu City", 57144], ["California City", 14973]], "US Census Bureau", highlight=0),
   photo("The difference is right", PH_LBRAIR, "London Bridge and the channel, 2011"),
@@ -440,8 +433,7 @@ P("P36",
   stat("Today Clark County alone", "6 IN 10", "of the Mojave's people live in Clark County (2,265,461 of 3,657,878)",
        "US Census Bureau 2020; our count"))
 P("P36b",
-  m(0, v(STGV, highlight=[STGC], places=[STGEORGE])),
-  photo("Between 2000 and 2020", PH_STG, "St. George, Utah, 2023"),
+  photo(0, PH_STG, "St. George, Utah, 2023"),
   stat("from about fifty thousand", "95,342", "people in St. George, 2020 (49,663 in 2000)", "US Census Bureau"))
 P("P36c",
   m(0, v(VVV, highlight=[VICC], places=[VICTOR], routes=[line("i15", "Interstate 15", "accent", 2.0, on=VVV)])),

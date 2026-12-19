@@ -17,7 +17,7 @@ from helpers import P, chart, m, near, photo, place, stat, step, v  # noqa: F401
 HERE = Path(__file__).parent
 
 # ------------------------------------------------------------------ views
-TXV = near(-99.6, 31.3, 14.5)          # Texas
+TXV = near(-99.7, 31.3, 21.5)          # Texas
 NIGHT = near(-100.2, 31.0, 13.5)       # Texas at night
 REGV = near(-103.75, 30.45, 5.6)       # the eight counties
 ELPV = near(-104.9, 31.3, 4.2)         # El Paso County next to the region
@@ -193,9 +193,9 @@ PH_DAVISMTS = "Sunset on Davis Mountains (52095257874).jpg"
 
 # ================================================================== Hook
 P("P0",
-  m(0, {"view": TXV, "highlight": ["Texas@neutral"], "places": [DALLAS, HOUSTON, SANANT],
+  m(0, {"view": TXV, "highlight": [], "places": [DALLAS, HOUSTON, SANANT],
         "callouts": [call(-97.2, 27.2, "31.7 M", "TEXANS, 2025")]},
-    step("But look at this", clear=True, view=TXV, highlight=["Texas@neutral", REG]),
+    step("But look at this", clear=True, view=TXV, highlight=[REG]),
     step("It is bigger than", view=REGV, highlight=[REG, SCO],
          callouts=[call(-103.75, 28.95, "SOUTH CAROLINA", "AT THE SAME SCALE", color="blue")]),
     step("yet only about fifty", clear=True, view=REGV, highlight=[REG],
@@ -233,7 +233,7 @@ P("P3",
   photo("Texans call the whole", PH_BIGBEND, "Big Bend National Park"))
 P("P4",
   photo(0, PH_CHISOS, "The Chihuahuan Desert below the Chisos Mountains"),
-  m("In an average year", v(RAINV, highlight=["Texas@neutral"], places=[PRESIDIO],
+  m("In an average year", v(RAINV, places=[PRESIDIO],
                             callouts=[call(-104.3, 28.7, "8.9 IN", "RAIN A YEAR, PRESIDIO", color="red")]),
     step("Near Houston, the town", places=[PRESIDIO, ALVIN],
          callouts=[call(-104.3, 28.7, "8.9 IN", "RAIN A YEAR, PRESIDIO", color="red"),

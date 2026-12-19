@@ -37,13 +37,11 @@
         "steps": [
          {
           "view": {
-           "lon": -100.088,
-           "lat": 31.233,
-           "span": 40.302
+           "lon": -99.7,
+           "lat": 31.3,
+           "span": 21.5
           },
-          "highlight": [
-           "Texas@neutral"
-          ],
+          "highlight": [],
           "places": [
            {
             "name": "Dallas",
@@ -82,12 +80,11 @@
           "at": "But look at this",
           "clear": true,
           "view": {
-           "lon": -98.073,
-           "lat": 32.039,
-           "span": 43.526
+           "lon": -98.625,
+           "lat": 31.73,
+           "span": 23.22
           },
           "highlight": [
-           "Texas@neutral",
            "file:region8.geojson@red"
           ]
          },
@@ -1605,9 +1602,9 @@
           "at": "It has three and",
           "clear": true,
           "view": {
-           "lon": -99.355,
-           "lat": 30.815,
-           "span": 13.955
+           "lon": -100.775,
+           "lat": 30.87,
+           "span": 24.94
           },
           "highlight": [
            "file:county_brewster.geojson@red",
@@ -1637,9 +1634,9 @@
            }
           ],
           "view": {
-           "lon": -99.355,
-           "lat": 30.815,
-           "span": 13.955
+           "lon": -100.775,
+           "lat": 30.87,
+           "span": 24.94
           }
          },
          {
@@ -1665,9 +1662,9 @@
            }
           ],
           "view": {
-           "lon": -99.355,
-           "lat": 30.815,
-           "span": 13.955
+           "lon": -100.775,
+           "lat": 30.87,
+           "span": 24.94
           }
          }
         ],
@@ -1714,13 +1711,10 @@
         "steps": [
          {
           "view": {
-           "lon": -102.103,
-           "lat": 30.427,
-           "span": 46.75
+           "lon": -100.475,
+           "lat": 30.41,
+           "span": 11.34
           },
-          "highlight": [
-           "Texas@neutral"
-          ],
           "places": [
            {
             "name": "Presidio",
@@ -1741,6 +1735,14 @@
             "color": "red"
            }
           ]
+         },
+         {
+          "at": 22,
+          "view": {
+           "lon": -101.0,
+           "lat": 30.2,
+           "span": 8.925
+          }
          },
          {
           "at": "Near Houston, the town",
@@ -1781,9 +1783,9 @@
            }
           ],
           "view": {
-           "lon": -102.103,
-           "lat": 30.427,
-           "span": 46.75
+           "lon": -99.808,
+           "lat": 30.172,
+           "span": 12.247
           }
          }
         ],

@@ -18,7 +18,8 @@
         "upper-peninsula",
         "west-virginia-coal",
         "northern-california",
-        "northern-pennsylvania"
+        "northern-pennsylvania",
+        "far-west-texas"
       ]
     },
     {
@@ -66,7 +67,8 @@
         "upper-peninsula",
         "west-virginia-coal",
         "northern-california",
-        "northern-pennsylvania"
+        "northern-pennsylvania",
+        "far-west-texas"
       ]
     },
     {
@@ -152,6 +154,7 @@
     "upper-peninsula": "fHSIFTVqUKg",
     "west-virginia-coal": "iwClMflNnOw",
     "northern-california": "MJtPXWn3bDU",
-    "northern-pennsylvania": "MIuwAvRDUgc"
+    "northern-pennsylvania": "MIuwAvRDUgc",
+    "far-west-texas": "NNiyQ-spd5Q"
   }
 }

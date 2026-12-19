@@ -1806,3 +1806,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Texas Panhandle; added to playlists "Why Almost Nobody Lives Here" + "...: North America" (playlists.json, 430a2ab).
   Note for Mojave: add the slug to docs/playlists.json BEFORE yt_upload. Waiting for the user: Mojave TEXT LOCK; FWT + PA
   community drafts OK.
+- 2026-12-19 ~21:00 TR: user OK'd the Mojave text + the community drafts. Mojave voiced (eleven_v4, speed 1.08, 52 paragraphs,
+  17:34 of narration, 173 wpm; credits left 68,552), 15 joins flagged (listen file build/eleven/mojave-desert/
+  mojave-desert_full_listen.mp3). Commit 9b667b3. RENDER run 50520392460 started 17:57 UTC (watcher bfeqr5vho).
+  Community posts SCHEDULED (seen in Planlananlar): PA quiz 17 Jan 20:00 TR, PA card 18 Jan 02:30, FWT quiz 24 Jan 20:00,
+  FWT card 25 Jan 02:30. NEXT: fetch Mojave render -> user watches; add mojave-desert to docs/playlists.json before upload;
+  slot 7 Feb 23:00 UTC; cover_photo.json still to write (A road / B London Bridge / C relief).

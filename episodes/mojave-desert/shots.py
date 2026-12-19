@@ -318,7 +318,7 @@ P("P13",
   stat("He paid four hundred", "$425,000", "the price of Amboy, 2005", "Los Angeles Times; Planetizen"))
 P("P14",
   m(0, v(I15V, places=[LA, LV, BAKER], routes=[line("i15", "Interstate 15", "accent", 3.0, on=I15V)])),
-  photo("Most of them cross", PH_I15, "Interstate 15 east of Baker", from_map=[-116.0, 35.27]),
+  photo("Most of them cross", PH_I15, "Interstate 15 east of Baker"),
   satm("In Baker, one of", v(BAKV, places=[BAKER])),
   stat("and four hundred and", "442", "people in Baker, 2020 (735 in 2010)", "US Census Bureau"))
 P("P15",
@@ -394,8 +394,8 @@ P("P28",
   photo("The pictures it sent", PH_NEPTUNE, "Neptune, from Voyager 2, 1989"))
 P("P29",
   satm(0, v(EDWV, places=[EDWARDS])),
-  photo("On April 14, 1981,", PH_STS1, "Columbia on Rogers Dry Lake, April 14, 1981",
-        now={"lon": -117.83, "lat": 34.93, "span": 0.1, "at": "Columbia, touched down on", "then": "1981", "label": "ROGERS DRY LAKE"}))
+  photo("that runs for miles.", PH_STS1, "Columbia on Rogers Dry Lake, April 14, 1981",
+        now={"lon": -117.83, "lat": 34.93, "span": 0.1, "at": "the first space shuttle,", "then": "1981", "label": "ROGERS DRY LAKE"}))
 P("P29b",
   satm(0, v(MJPV, places=[MOJAVE])),
   photo("was carried up from", PH_SS1, "SpaceShipOne under its mother ship, White Knight"),
@@ -411,7 +411,7 @@ P("P31",
 # ================================================================== 7. Two Cities on Empty Ground
 P("P32",
   m(0, v(near(-117.95, 35.13, 0.9), highlight=[CALC], places=[CALCITY])),
-  photo("He drew up a", PH_CALPAN, "California City's streets, cut into the desert"))
+  photo("He drew up a", PH_CALPAN, "California City's streets, cut into the desert", from_map=[-117.93, 35.15]))
 P("P33",
   stat(0, "204 SQ MI", "of land in California City, the 3rd-largest city in California", "US Census Bureau, Gazetteer 2020"),
   satm("Its streets were scraped", v(CALV)),

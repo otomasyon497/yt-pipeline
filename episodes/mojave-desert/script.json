@@ -2243,10 +2243,6 @@
        "type": "photo",
        "at": "Most of them cross",
        "photo": "File:Sunset over the Soda Mountains and the Barstow Freeway (Interstate Highway 15) east of Baker, California LCCN2013630754.tif",
-       "from_map": [
-        -116.0,
-        35.27
-       ],
        "on_screen_text": "Interstate 15 east of Baker"
       },
       {
@@ -5527,7 +5523,7 @@
           ]
          },
          {
-          "at": 9,
+          "at": 7,
           "view": {
            "lon": -117.83,
            "lat": 34.93,
@@ -5541,13 +5537,13 @@
       },
       {
        "type": "photo",
-       "at": "On April 14, 1981,",
+       "at": "that runs for miles.",
        "photo": "File:The Space Shuttle Columbia on Rogers Dry lakebed at Edwards AFB after landing to complete its first orbital mission on April 14, 1981 (ECN-14697).jpg",
        "now": {
         "lon": -117.83,
         "lat": 34.93,
         "span": 0.1,
-        "at": "Columbia, touched down on",
+        "at": "the first space shuttle,",
         "then": "1981",
         "label": "ROGERS DRY LAKE"
        },
@@ -5746,6 +5742,10 @@
        "type": "photo",
        "at": "He drew up a",
        "photo": "File:California City - panoramio.jpg",
+       "from_map": [
+        -117.93,
+        35.15
+       ],
        "on_screen_text": "California City's streets, cut into the desert"
       }
      ]

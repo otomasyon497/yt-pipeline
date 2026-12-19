@@ -1735,3 +1735,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Fix: no Texas highlight on those maps (state lines show it), TXV 21.5 deg; max span now 24.94. RULE: keep every view
   <25 deg (no 50m LOD, no globe) unless a globe shot is wanted. New full render 50430775155 (queued behind) + timing
   stills 50430786870 (frames 300/600/900/1200, watcher by6z6uknm). If stills are slow, cancel the full render.
+- 2026-12-19 ~06:40 TR (03:30 UTC): timing stills (new script): frame 12.5 s 2 s, 25 s 86 s, 37.5 s 77 s, 50 s 0.6 s ->
+  the slow part was the NIGHT layer: timeline.group_units joins the next map shot when its view is close, so the
+  hook night (P0b) ran on through P1's El Paso map (one 47-s block), and DSKY night (P45/P45b) ran into P46's region map
+  (877 frames). maps.py fetches ~6,800-px night rasters per night camera. Fix: P1 starts with a stat card, P46 with a
+  photo (blocks break). render.yml timeout 240 -> 355 min (safety). Full render 50432950842 started 03:30 UTC.
+  RULE: a night-layer map must be followed by a non-map shot (or a far view) so the night block stays short.

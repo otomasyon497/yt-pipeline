@@ -35,7 +35,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     permissions:
       contents: write  # publish the finished episode as a private release
     env:

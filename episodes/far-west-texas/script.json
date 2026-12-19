@@ -230,8 +230,17 @@
      "text": "Right next door, El Paso County is only a thirtieth of that size. Yet almost nine hundred thousand people live there. And just across the river to the east lies a county where the last census found only sixty-four people, sitting on one of the busiest oil fields in America.",
      "shots": [
       {
-       "type": "map",
+       "type": "stat",
        "at": 0,
+       "stat": {
+        "value": "1/30",
+        "label": "El Paso County, next door: a thirtieth of the region's land",
+        "source": "US Census Bureau, Gazetteer 2020"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Yet almost nine hundred",
        "map": {
         "steps": [
          {
@@ -259,30 +268,11 @@
              -106.2,
              30.35
             ],
-            "value": "1/30",
-            "label": "OF THE LAND",
-            "color": "blue"
-           }
-          ]
-         },
-         {
-          "at": "Yet almost nine hundred",
-          "callouts": [
-           {
-            "where": [
-             -106.2,
-             30.35
-            ],
             "value": "877,858",
             "label": "PEOPLE IN EL PASO COUNTY",
             "color": "blue"
            }
-          ],
-          "view": {
-           "lon": -104.146,
-           "lat": 30.474,
-           "span": 11.352
-          }
+          ]
          },
          {
           "at": "And just across the",
@@ -5656,23 +5646,10 @@
      "text": "So why does almost nobody live in Far West Texas? Because it always had little water, and the courts and the cities could take even that. Because its towns were built for people passing through, its mines closed in one wartime year, and the drought drove the ranchers to town. Because the land stays in huge ranches and parks, and even an oil boom only sends workers who go home again.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -103.254,
-           "lat": 30.701,
-           "span": 13.007
-          },
-          "highlight": [
-           "file:region8.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:BIG Bend Texas.jpg",
+       "on_screen_text": "Far West Texas"
       },
       {
        "type": "map",

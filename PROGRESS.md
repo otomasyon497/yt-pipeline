@@ -1823,7 +1823,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - Mojave render run 2 stopped at the map sharpness check. Boron view moved inside NAIP coverage; Rogers Dry Lake widened (no NAIP over Edwards AFB).
 - Mojave render run 3 was cancelled to cut the P2 roadmap list. P2 now reads "Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason...", re-read with ElevenLabs.
 - Run 4 is 50536328062.
-- Decided by the user (2026-12-20, 00:35 TR): after watching render 4, ONE correction round with the user's fixes plus three retention-rule fixes, each a re-read:
+- Decided by the user (2026-12-20, ~00:40 TR):
+  - If the user asks for any fix after watching render 4, ONE correction round includes those fixes plus the three retention-rule fixes below, each a re-read.
+  - If the user asks for NO fixes, Mojave ships as rendered and the three fixes only apply to the next video (the rules already do).
+  - The three fixes:
   - P1's three teasers after the question: at most two, moved before the question (rule 22).
   - Chapter 5 opens "In 1913, ...": rule 24.
   - Chapter 8 opens "In 1958, ...": rule 24.

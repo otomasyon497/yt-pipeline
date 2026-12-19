@@ -1802,3 +1802,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   audit approved (--accept-flags), 4K made (2,994 MB), UPLOADED NNiyQ-spd5Q, publishAt 2027-01-24T23:00:00Z, thumbnail set.
   NEXT: Studio A/B (build/studio/far-west-texas A/B/C) + end screen (import from WV iwClMflNnOw, box 1 = NRngddoDztk).
   Waiting for the user: Mojave TEXT LOCK (summary shown), FWT + PA community drafts OK. Mojave factcheck filled (1fd29f9).
+- 2026-12-19 ~20:40 TR: FWT Studio done: A/B test (thumbnail only, A/B/C) saved; end screen imported from WV, box 1 =
+  Texas Panhandle; added to playlists "Why Almost Nobody Lives Here" + "...: North America" (playlists.json, 430a2ab).
+  Note for Mojave: add the slug to docs/playlists.json BEFORE yt_upload. Waiting for the user: Mojave TEXT LOCK; FWT + PA
+  community drafts OK.

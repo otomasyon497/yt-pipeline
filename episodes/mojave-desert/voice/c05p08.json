@@ -1,0 +1,128 @@
+{
+ "text": "So the water passes through, and the land it passes over? Most of it was never for sale in the first place.",
+ "text_hash": "aae559109b5986c1",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.16
+  ],
+  [
+   "the",
+   0.24,
+   0.32
+  ],
+  [
+   "water",
+   0.4,
+   0.64
+  ],
+  [
+   "passes",
+   0.72,
+   1.12
+  ],
+  [
+   "through,",
+   1.2,
+   1.76
+  ],
+  [
+   "and",
+   1.84,
+   2.08
+  ],
+  [
+   "the",
+   2.16,
+   2.24
+  ],
+  [
+   "land",
+   2.32,
+   2.56
+  ],
+  [
+   "it",
+   2.6,
+   2.64
+  ],
+  [
+   "passes",
+   2.72,
+   3.04
+  ],
+  [
+   "over?",
+   3.12,
+   3.44
+  ],
+  [
+   "Most",
+   3.92,
+   4.16
+  ],
+  [
+   "of",
+   4.24,
+   4.28
+  ],
+  [
+   "it",
+   4.32,
+   4.4
+  ],
+  [
+   "was",
+   4.48,
+   4.64
+  ],
+  [
+   "never",
+   4.72,
+   4.88
+  ],
+  [
+   "for",
+   4.96,
+   5.12
+  ],
+  [
+   "sale",
+   5.2,
+   5.44
+  ],
+  [
+   "in",
+   5.48,
+   5.52
+  ],
+  [
+   "the",
+   5.56,
+   5.6
+  ],
+  [
+   "first",
+   5.68,
+   5.84
+  ],
+  [
+   "place.",
+   5.92,
+   6.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.48,
+ "request_id": "xuI14GBxXTFMl5OCuhds",
+ "made": 1797702698
+}

@@ -1725,3 +1725,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   twilight; first pick had a posing couple -> swapped) / C relief 'BIGGER THAN S. CAROLINA' in build/studio/far-west-texas.
   NOTE for the user: in-video P44 photo PH_PRADA shows a posing couple (CC photo) - offer a swap to the twilight shot.
   NEXT: when the run ends, tools/fetch_episode.ps1 far-west-texas -Delete, delete artifacts, report in Turkish.
+- 2026-12-19 ~06:45 TR: FWT FULL RENDER 50398782357 CANCELLED at the 240-min job limit: only 967/25231 frames. Frames 0-100
+  fast, 100-500 ~7 s/frame, 500-966 ~19 s/frame = the hook map mc01p01s01 (P0 one-map hook TXV 14.5 deg + P0b night layer
+  merged by cut=False; 8 camera moves, 73 overlays, 18 images, lods 10m/50m/110m - the only shot with the 50m LOD; PA hook
+  had 60 overlays/10 images and rendered fine). Diagnosis run: stills 50..1000 = run 50430457863 (watcher bhnt8t8fo).
+  Likely fix: split P0/P0b (drop cut=False) and/or narrow the Texas view; then re-render.

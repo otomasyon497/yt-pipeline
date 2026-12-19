@@ -11,6 +11,7 @@ repeats the length and wipe checks on the real narration and stops the render wh
 Exit code 1 when anything must change before rendering.
 """
 import argparse
+import datetime as dt
 import re
 import sys
 from pathlib import Path
@@ -247,6 +248,29 @@ def flow_rules(script, slug: str) -> tuple[list[str], list[str]]:
         problems.append("no line in the first minute points at the map ('look at the top of the map', 'follow the river')")
     if hc.WORN.search(text):
         problems.append("worn teaser formula 'Along the way, we will find ...': say the teasers a new way")
+    # Retention analysis 2026-12-19 (docs/retention-analysis-2026-12-19.md, hook-guide rules 22-25, approved by the user)
+    lst = hc.roadmap_list(" ".join(words[:260]))
+    if lst:
+        problems.append(f"roadmap list in the hook (rule 22: all 7 videos with one lost 9-22 points in ~20 s): "
+                        f"'{lst[:90]}...' - keep one open loop at most, then start the first reason")
+    sent = lambda p: hc.sentences(p.text)[:2]
+    if len(script.chapters) > 1 and script.chapters[1].paragraphs:
+        opening = " ".join(sent(script.chapters[1].paragraphs[0]))
+        years = [int(y) for y in re.findall(r"\b(1[0-9]{3}|20[0-9]{2})\b", opening)]
+        if any(y <= dt.date.today().year - 50 for y in years) or re.search(r"years ago|centur(y|ies)|ice age", opening, re.I):
+            problems.append(f"reason one opens in the far past (rule 23: such openings lost ~2x the viewers in ~70 s): "
+                            f"'{opening[:90]}...' - open on a present-day picture or physical cause, history second")
+    for ci, ch in enumerate(script.chapters[1:], 2):
+        if ch.paragraphs and re.fullmatch(r"(reason|the) \w+( reason)?\.", (sent(ch.paragraphs[0]) or [""])[0].strip(), re.I):
+            problems.append(f"chapter {ci} opens on a bare '{sent(ch.paragraphs[0])[0]}' (rule 24): open on a picture "
+                            f"line or a sentence that picks up the last chapter")
+    first = script.chapters[0].paragraphs[0] if script.chapters and script.chapters[0].paragraphs else None
+    if first is not None and first.shots:
+        marks = [i for i in first.anchor_indices()[1:]] + [i for s in first.step_indices()[:1] for i in s if i > 0]
+        change = min(marks) if marks else len(first.text.split())
+        if change > 12:
+            problems.append(f"the first picture change comes at word {change} (~{change / 2.9:.0f} s; rule 25: by ~4 s, "
+                            f"about word 12): add a map step, a layer or a cut")
     voice = ROOT / "episodes" / slug / "voice"
     if problems and any(f.suffix in (".flac", ".mp3", ".wav") for f in voice.glob("*")):
         return [], [f"{x} - narration already recorded, applies from the next script" for x in problems]

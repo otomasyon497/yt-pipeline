@@ -69,7 +69,7 @@ About 40 % of viewers are gone by 1:00. "vs similar" is YouTube's `relativeReten
    - News and policy topics hold worst: Colorado 7.5 %, Outer Banks 14 %, Jakarta 17 %, Venice 22 %.
    - This confirms the 2026-11-13 production logic.
 
-## Proposals (not applied; the user decides)
+## Proposals (approved by the user and applied 2026-12-19: docs/hook-guide.md rules 22-26, docs/script-rules.md, tools/hook_check.py NO LIST, tools/episode_check.py flow_rules, tools/retention_map.py; Mojave P2 list cut and re-read)
 
 - Drop the roadmap list after the question. Ask the question, give at most one open loop, and start the first story.
 - Open reason one with a present-day picture or physical cause. History comes second.

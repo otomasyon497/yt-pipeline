@@ -92,3 +92,27 @@ Vermont and New Hampshire together, yet only one Idahoan in five lives there."
     look ("Look at the top of the map", "Follow the river north").
 18. **A new teaser phrase every video.** "Along the way, we will find ..." is retired (New Mexico and Upper Peninsula).
 Checked by tools/hook_check.py (FEW NUMS, MAP LINE, FLOW, FRESH) and tools/episode_check.py (flow_rules).
+
+## Added 2026-12-19 (our own retention analysis, docs/retention-analysis-2026-12-19.md; the user approved all five)
+These rules replace rule 3 (three teasers) and the list form of rules 5 and 16 wherever they disagree.
+
+22. **No roadmap list after the question.**
+    - The evidence: "The answer runs through A, B, C...", "This is the story of how...: X, Y, Z" and "Today on Ink & Orbit we follow A, B, C and D" lost 9-22 points in ~20 s in all 7 videos that used them. The two that asked the question with no list stayed flat (Mongolia, N. Maine).
+    - Concrete teasers (two at most) go BEFORE the question.
+    - After the question comes the branded line (rule 16) with at most ONE open loop. Best is the loop the A/B covers promise, e.g. Mojave: "Today on Ink & Orbit, we will also find out how London Bridge ended up out here". Then the first reason's story.
+23. **Reason one opens on the present day.**
+    - Open it with a picture or physical cause the viewer can see on the map: a wall of mountains, a cold sea, a river.
+    - Far past (a year 50+ years back, "centuries", "million years ago") comes second, inside the chapter.
+    - First chapters that opened in the far past lost ~26 % of the remaining viewers in ~70 s, against ~13 % for present-day openings: Uruguay 1600s 54→25, Chesapeake 35 million years ago 56→41.
+24. **Every chapter opens on a picture line or a hook sentence**, never on "Reason N." followed by a date or a dry fact.
+    - A picture line: "This is the source...", "Look at...".
+    - A hook sentence picks up the previous chapter's last line.
+    - The 20 s after a chapter start lose clearly more viewers than the rest of the chapter (all 18 videos measured).
+25. **The picture changes by 4 s, and the first 5 s show the title's promise.**
+    - A change is a cut, a new map layer or a camera step, so on the one-map hook the first new layer lands by ~4 s.
+    - The worst openings held their first shot 8-13 s: Outer Banks 53 % at 0:15, Jakarta, Kansai.
+26. **Measure every month.**
+    - Run `python tools/retention_map.py` (system python, read-only token). Next run 2027-01-19.
+    - First question to answer: does the one-map hook (WV, NC, PA, FWT) hold 0:15 / 0:30 as well as New Mexico's cut hook? If not, go back to cuts every 2-4 s.
+
+Checked by tools/hook_check.py (NO LIST) and tools/episode_check.py (flow_rules: roadmap list, reason one, chapter openings, first change).

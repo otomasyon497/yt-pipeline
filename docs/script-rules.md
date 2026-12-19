@@ -4,7 +4,7 @@ These add to the standing rules (two-sided questions, retention bridges, one con
 end CTA, the closing question as the pinned comment, never bend facts).
 
 ## Hook (first 30 s)
-See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an exact strange detail; contrast -> "But" -> three teasers (one live today) -> question by 0:25; first picture shows sentence one.
+See docs/hook-guide.md (2026-11-28, updated 2026-12-19): sentence one is a person, an event or an exact strange detail; contrast -> "But" -> at most two teasers -> question by 0:25 -> branded line with at most ONE open loop, never a roadmap list (rule 22) -> the first reason. The picture changes by 4 s and the first 5 s show the title's promise (rule 25).
 1. Sentence one carries tension or a curiosity gap, not a description ("Something strange is happening...",
    "a powerhouse, but with a fatal flaw").
 2. A scale anchor the target audience knows (the Caspian laid over the United States; "enough water for X homes").
@@ -22,6 +22,8 @@ See docs/hook-guide.md (2026-11-28): sentence one is a person, an event or an ex
 ## Body
 - Re-hook at every chapter turn: an open question the chapter answers, said in our voice (no stock phrases such as
   "here's where it gets interesting"; the humanizer pass removes them).
+- Reason one opens on the present day: a picture or physical cause on the map; far past (50+ years back) comes second (hook-guide rule 23, retention analysis 2026-12-19).
+- Every chapter opens on a picture line ("This is...", "Look at...") or a sentence that picks up the last chapter's final line, never "Reason N." plus a date or a dry fact (rule 24): the 20 s after a chapter start lose the most viewers.
 - Set up, then pay off: name the number or the turn early, show it later.
 - Second-best point first, best point second.
 - Pacing follows the story, not a clock (course stages 1 and 3; the user dropped the old fixed "a picture every

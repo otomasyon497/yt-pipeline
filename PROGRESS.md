@@ -1812,3 +1812,14 @@ comment. Audio of the long render was never checked. No further work planned unl
   Community posts SCHEDULED (seen in Planlananlar): PA quiz 17 Jan 20:00 TR, PA card 18 Jan 02:30, FWT quiz 24 Jan 20:00,
   FWT card 25 Jan 02:30. NEXT: fetch Mojave render -> user watches; add mojave-desert to docs/playlists.json before upload;
   slot 7 Feb 23:00 UTC; cover_photo.json still to write (A road / B London Bridge / C relief).
+
+## 2026-12-19 night: retention analysis applied; Mojave render 4
+- Retention analysis of all 20 videos with curves (docs/retention-analysis-2026-12-19.md): the roadmap list after the hook question loses 9-22 points; a long first shot, a far-past reason one and chapter starts lose viewers.
+- The user approved all five proposals.
+  - They are now hook-guide rules 22-26 and script-rules.
+  - Checks: hook_check NO LIST, and episode_check flow_rules for the roadmap list, reason one, bare "Reason N." openings and the first change by word 12.
+  - Monthly tool: `tools/retention_map.py`. Next run 2027-01-19.
+- Mojave render run 1 was cancelled by me in Prepare, which was slow but not stuck (USGS slow).
+- Mojave render run 2 stopped at the map sharpness check. Boron view moved inside NAIP coverage; Rogers Dry Lake widened (no NAIP over Edwards AFB).
+- Mojave render run 3 was cancelled to cut the P2 roadmap list. P2 now reads "Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason...", re-read with ElevenLabs.
+- Run 4 is 50536328062.

@@ -21,6 +21,9 @@ the user chose these rules). Pass the first MINUTE (~170 words) for them:
   MAP LINE   at least one line that points at the map ("look at the top of the map", "follow the river")
   FLOW       sentences in the first minute average 15+ words (rivals ~20, ours 13-16: every full stop is a voice pause)
   FRESH      no worn teaser formula ("Along the way, we will find ...", used in two videos running)
+Added 2026-12-19 (our own retention analysis, docs/retention-analysis-2026-12-19.md; hook-guide rule 22):
+  NO LIST    no roadmap list in the hook ("The answer runs through A, B, C", "Today on Ink & Orbit we follow
+             A, B and C"): all 7 videos that had one lost 9-22 points in ~20 s; one open loop at most
 
 Each check is pass / fail; the verdict is the number passed (out of ten; the calibration below used the first six). It is a checklist of our own retention
 lessons, NOT a predictor: on the same 19 rival videos the six checks averaged 3.57 on videos at 50x+ and 3.58 under
@@ -50,6 +53,16 @@ GLUE = {"point", "and", "a", "one"}  # "two point one million", "one hundred", "
 MAPLINE = re.compile(r"\b(look at|on (the|this) map|the map|this map|draw a|follow (the|this|it)|right here|top of the|"
                      r"edge of the|see how|notice how|zoom (in|out))\b", re.I)
 WORN = re.compile(r"along the way,? we will find|along the way,? we'll find", re.I)
+ROADMAP = re.compile(r"\b(the answer runs through|this is the story of|we (will )?(follow|go looking for|meet|visit|find)|we'll (follow|find|meet|visit)|along the way)\b", re.I)
+
+
+def roadmap_list(text: str) -> str | None:
+    """The first hook sentence that lists what is coming (a roadmap phrase plus 3+ commas or "and"s), before or after
+    the question: Venice put its list just before the question and lost 15 points there."""
+    for s in sentences(text):
+        if ROADMAP.search(s) and s.count(",") + len(re.findall(r"\band\b", s)) >= 3:
+            return s
+    return None
 
 
 def count_numbers(text):
@@ -90,6 +103,7 @@ def check(text, place):
         "MAP LINE": bool(MAPLINE.search(" ".join(w[:167]))),
         "FLOW": len(w[:167]) / max(1, len(sentences(" ".join(w[:167])))) >= 15,
         "FRESH": not WORN.search(text),
+        "NO LIST": roadmap_list(" ".join(w[:260])) is None,
     }
     return res, sum(res.values())
 
@@ -105,6 +119,7 @@ FIX = {
     "MAP LINE": "point the viewer at the map at least once (\"look at the top of the map\", \"follow the river north\")",
     "FLOW": "join related short sentences (commas, 'and', 'which'); keep short ones only for punch",
     "FRESH": "say the teasers a new way; 'Along the way, we will find' is retired",
+    "NO LIST": "cut the roadmap list after the question; keep one open loop at most, then start the first reason (hook-guide 22)",
 }
 
 

@@ -22,7 +22,7 @@ P4: Fifty years ago, the problem was the opposite. In September 1976, Tropical S
 
 P5: The sea kept rising, slowly, until the middle of the 1990s. The gauge near Westmorland, at the south end, recorded its highest level in April 1995, more than two hundred and twenty-six feet below sea level. Then the water turned around, and since 2003 it has dropped about fifteen feet, and it has fallen almost twice as fast since 2018 as it did before. [USGS 10254005: max -226.6 ft 8 Apr 1995; 2003 -228.45 -> 2026 -243.30; 2003-17 ~0.5 ft/yr vs 2018-25 ~0.9 ft/yr]
 
-P6: On a lake this flat and this shallow, fifteen feet is a long way. In some places, the shoreline has walked away from the towns by more than a mile, and the state counts tens of thousands of acres of old lake bed now lying open to the wind. [own shoreline measure, Landsat 2003 vs 2025 (TO MEASURE); SSMP 2026 / State Water Board 2026: ~24,490 acres net exposed playa]
+P6: On a lake this flat and this shallow, fifteen feet is a long way. In some places, the shoreline has walked far out from the towns, and the state counts tens of thousands of acres of old lake bed now lying open to the wind. [SSMP 2026 / State Water Board 2026: ~24,490 acres net exposed playa]
 
 P7: So the shore drowned these towns, and then it left them. A town can live beside a river that floods once in a while, or a coast that wears away slowly, but it is very hard to live beside a waterfront that moves this much, in both directions, within a single lifetime. And to understand why this water will not stay put, we have to ask where it comes from in the first place.
 
@@ -34,7 +34,7 @@ P9: In 1901, a private company, the California Development Company, dug the Alam
 
 P10: For nearly two years, most of the Colorado poured into the desert, and the Southern Pacific Railroad had to move its tracks away from the rising water. In early 1907, the railroad finally closed the break, dumping train loads of rock into the gap, and the lake it left stood about a hundred and ninety-seven feet below sea level. [BoR 1907 SP repairs breach, USGS -197 ft; Earth Magazine "Benchmarks: July 26, 1905"; closure date varies late Jan - 11 Feb 1907]
 
-P10b: The flood drowned more than empty desert. On the old basin floor stood a railroad station called Salton and a company that had been mining the white salt crust there since 1892, and both disappeared under the new lake. So did land of the Torres Martinez Desert Cahuilla people. In 1909, the government added twelve thousand acres to their reservation, nine thousand of them already under water, and it took until 2000 for Congress to pay the tribe for land that the farm drainage had kept drowned. [BoR 1892 New Liverpool Salt Co. near "Salton" station; flooding of the works: Places rival + Earth Magazine (CHECK); BoR 1909, 2000 Torres Martinez Settlement Act]
+P10b: The flood drowned more than empty desert. On the old basin floor stood a railroad station called Salton and a company that had been mining the white salt crust there for years, and both disappeared under the new lake. So did land of the Torres Martinez Desert Cahuilla people. In 1909, the government added twelve thousand acres to their reservation, nine thousand of them already under water, and it took until 2000 for Congress to pay the tribe for land that the farm drainage had kept drowned. [BoR 1892 New Liverpool Salt Co. near "Salton" station; submerged: Wikipedia 'California Development Company'; New Liverpool Salt Co. v. California Development Co., 172 F. 820 (9th Cir. 1909); BoR 1909, 2000 Torres Martinez Settlement Act]
 
 P11: Everyone expected it to dry up, like every lake in the basin before it, and at first it did shrink. But the farms around it kept growing, and the water they poured on their fields drained downhill, through the New and Alamo Rivers, into the only low place left: the new sea. The company that had caused the flood went bankrupt, and in 1911 the farmers voted to form their own irrigation district to take over its canals. [BoR 1920s; IID drainage; BoR 1911 IID formed]
 
@@ -52,7 +52,7 @@ P15: In that heat, the lake loses water off its surface every day, but the salt 
 
 P16: In the 1970s, the lake was already about as salty as the ocean. By 2015 it was more than half again as salty, and in December 2025 state samples found it more than twice as salty as the ocean. [BoR: ~38 ppt 1974; ~57 ppt 2015; SSMP 2026 A.3: 82,000-90,000 mg/l Dec 2025; ocean ~35,000]
 
-P17: In the 1950s, the state stocked the lake with ocean fish, and for a while it was one of the best fishing spots in the West. But one species after another died out as the salt rose, until only tilapia were left. [BoR 1950-56 corvina, sargo productive until 1958, only tilapia survives; "best fishing" = sport fishery report (CHECK wording or soften)]
+P17: In the 1950s, the state stocked the lake with ocean fish, and for a while its fishing was very productive. But one species after another died out as the salt rose, until only tilapia were left. [BoR 1950-56 corvina, sargo productive until 1958, only tilapia survives; "best fishing" = BoR: sargo 'very productive fishery until 1958']
 
 P18: Then came the die-offs. In 1992, an estimated hundred and fifty thousand eared grebes died here, and in 1996 avian botulism killed more than a thousand endangered brown pelicans. Two years later, in a single August, about seven point six million fish suffocated when an algae bloom used up the oxygen in the water. [BoR 1992, 1996, 1998]
 
@@ -68,7 +68,7 @@ P21: In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenan
 
 P21b: The military left one strange town behind. East of the lake, near Niland, the Marines trained artillery crews at Camp Dunlap, which opened in 1942. When the camp was torn down, only its concrete floors were left in the desert, and people began to park their trailers on them: snowbirds in winter, drifters and artists all year round. It is called Slab City, and at its gate stands Salvation Mountain, a whole hillside painted in bright colours by a man named Leonard Knight, who began it in 1984. [Wikipedia Slab City / Camp Dunlap; Salvation Mountain 1984]
 
-P22: After the war, the lake became a playground. In 1955 the state opened Salton Sea State Park, which at the time was the largest state park in California, and speedboat racers came because the dense, low-lying water made their boats faster. [BoR 1955 largest state park, 120,682 acres; speedboat records: rivals + CHECK]
+P22: After the war, the lake became a playground. In 1955 the state opened Salton Sea State Park, which at the time was the largest state park in California, and boaters, water-skiers and anglers filled its beaches on weekends. [BoR 1955 largest state park, 120,682 acres; LAO 2018: popular recreation area 1940s-1960s]
 
 P22b: Salton City's backers brought in politicians, Hollywood names and boat races to show it off, and for a few years the west shore looked like the next Palm Springs, only with a beach. [Wikipedia M. Penn Phillips: drew politicians, Hollywood figures and sporting events (Time 1959)]
 
@@ -94,7 +94,7 @@ P29: To soften the blow, the deal sent extra water to the lake for fifteen years
 
 P29b: Before 2018, the lake was dropping about half a foot a year. Since then it has been closer to a foot a year, and in July 2026 the gauge read two hundred and forty-four feet below sea level. In 2025, the state counted about eight hundred and ninety thousand acre-feet of water reaching the sea, less than in either of the two years before. [USGS 10254005: 2003-17 ~0.5 ft/yr, 2018-25 ~0.9 ft/yr, -244.0 on 25 Jul 2026; SSMP 2026 Table 4: 2023 987, 2024 906, 2025 890 TAFY]
 
-P30: Every foot it drops uncovers more of the old lake bed, a crust of salt, silt and whatever the farm water carried in for a century. The state now counts more than twenty thousand acres of it lying open, and when the desert wind blows, that dust blows straight into the towns around the shore. [State Water Board 2026 ~24,490 acres net exposed playa (CHECK when the PDF loads); SSMP 2026]
+P30: Every foot it drops uncovers more of the old lake bed, a crust of salt, silt and whatever the farm water carried in for a century. The state now counts more than twenty thousand acres of it lying open, and when the desert wind blows, that dust blows straight into the towns around the shore. [State Water Board 2026 ~24,490 acres net exposed playa (web summary of the May 2026 staff report; May 2025 ~22,400) -> 'more than twenty thousand' is safe; SSMP 2026]
 
 P31: A study led by the University of Southern California followed more than seven hundred children in this area and found that about one in four had asthma, around three times the national rate. Children living closest to the sea, with more hours of dust storms a year, wheezed more. [USC-led, Environmental Research 2024: 722 children, 24 %; national ~8 %; +9.5 points wheeze per 100 dust hours <11 km]
 
@@ -104,7 +104,7 @@ P32: The state's answer is a ring of new ponds at the south end, nine and a half
 
 ## Ending: The Heat Under the Lake (calm)
 
-P33: There is one more thing under this lake, and it might change the story. Here, at the south end, the San Andreas Fault runs out into the basin, the ground is pulling apart, and very hot, very salty water lies a mile or more below the surface. Since 1982, power plants on the south shore, about ten of them today, have pumped it up to make electricity. [BHE Renewables: Salton Sea 1, 1982; LBNL 2023: brine; San Andreas southern end (CHECK USGS wording)]
+P33: There is one more thing under this lake, and it might change the story. Here, at the south end, the San Andreas Fault runs out into the basin, the ground is pulling apart, and very hot, very salty water lies a mile or more below the surface. Since 1982, power plants on the south shore, about ten of them today, have pumped it up to make electricity. [BHE Renewables: Salton Sea 1, 1982; LBNL 2023: brine; USGS PCMSC: San Andreas runs to a terminus beneath the Salton Sea; USGS NSHM report 124 Brawley Seismic Zone: inferred spreading centre; Brothers et al. 2009 pull-apart]
 
 P33b: And the ground here is still on the move. Near Niland, a bubbling mud spring that people had known since the 1950s began to travel around 2016, creeping across the desert toward the main railroad line and State Route 111. In 2019, Caltrans closed the highway for about two weeks and spent eleven point seven million dollars on a detour, with channels beneath the road, so the mud could pass underneath. [Caltrans SR-111 Niland Geyser Mitigation Project; Wikipedia Niland Geyser (since 1953, moving since 2016)]
 

@@ -1895,3 +1895,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   rates + 2025 inflow, Niland mud spring (Caltrans $11.7 M), Bombay Beach bookend). Open [CHECK]s inside the brackets
   (salt works drowned, 'best fishing' wording, speedboats, San Andreas wording, playa acres). NEXT: user's text OK
   (Turkish summary), then shots.py/build_script.py, claim_log + factcheck, episode_check, voice.
+- 2026-12-20 ~23:30 TR: USER OK'd the Salton narration content ("Uygun, devam et", Turkish chapter summary shown). CHECKs
+  closed: salt works + Salton station drowned (9th Cir. 1909 case), fishing wording (BoR), speedboats dropped, San Andreas
+  terminus (USGS), playa "more than 20,000 acres". P6 "more than a mile" removed until measured (optional: measure the
+  shoreline retreat from Landsat 2003 vs 2025 and put the number back). NEXT: shots.py + build_script.py modeled on
+  episodes/mojave-desert (maps: lake region, shore towns, Imperial/Coachella valleys, Mexicali; NAIP Salton City grid;
+  Landsat chain 1984->2025 for the shrink; VIIRS night lights; Commons photos), then claim_log --force + factcheck,
+  chart_check, episode_check, hook_check, then credits + voice with the user's OK.

@@ -69,10 +69,10 @@ COACHV = near(-116.15, 33.62, 0.7)       # Coachella Valley
 SOCALV = near(-117.0, 33.3, 3.4)         # Los Angeles, San Diego and the lake
 WENV = near(-115.3, 37.1, 14.5)          # Wendover, Utah, to the Salton Sea
 SLABV = near(-115.47, 33.258, 0.22)      # Slab City and Salvation Mountain
-SCV = near(-115.97, 33.3, 0.24)          # Salton City's street grid
+SCV = near(-115.97, 33.3, 0.38)          # Salton City's street grid
 NSV = near(-115.925, 33.52, 0.22)        # North Shore
 AACV = near(-115.0, 32.75, 1.5)          # the All-American Canal
-SCHV = near(-115.69, 33.11, 0.26)        # the new ponds at the south end
+SCHV = near(-115.69, 33.11, 0.4)         # the new ponds at the south end
 GEOV = near(-115.6, 33.17, 0.26)         # the geothermal plants
 
 REG = "file:region.geojson@blue"
@@ -256,7 +256,7 @@ P("P11",
   photo("The company that had", PH_FIELDS, "The Imperial Valley and the Salton Sea from the air (1917-64)"))
 P("P11b",
   m(0, v(MEXV, highlight=[REGN], places=[MEXICALI, CALEX], routes=[line("new", "New River", "red", 3.0, on=MEXV)])),
-  satm("The cleanup has taken", v(near(-115.5, 32.665, 0.26), places=[CALEX])))
+  satm("The cleanup has taken", v(near(-115.5, 32.665, 0.4), places=[CALEX])))
 P("P12",
   stat(0, "1924 & 1928", "the land under the lake set aside as a permanent drainage reservoir",
        "Public Water Reserve Orders 90 and 114 (Reclamation chronology)"),

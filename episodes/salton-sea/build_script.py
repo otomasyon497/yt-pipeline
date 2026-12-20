@@ -16,7 +16,7 @@ from schema import Paragraph, load_script  # noqa: E402
 from helpers import PARA_KW, SHOTS, chapters, fresh, keys  # noqa: E402
 import shots as _placed  # noqa: E402,F401  (fills SHOTS and PARA_KW)
 
-TITLE = "Why Almost Nobody Lives in the Mojave Desert"
+TITLE = "Why Almost Nobody Lives at the Salton Sea"
 
 # ------------------------------------------------------------------ assemble in narration order
 flat = [p for c in chapters for p in c["paragraphs"]]
@@ -155,8 +155,8 @@ prefit_views()
 hold_views()
 
 # the closing question, worded for a comment that is read without the video
-PINNED = ("Most of the Mojave is federal land. If you could open part of it up for new towns, would you, or should it stay "
-          "the way it is? Tell us below.")
+PINNED = ("If lithium did bring jobs and new homes to the shore of the Salton Sea, would you move there, or would you "
+          "stay away from the dust? Tell us below.")
 
 script = {
     "title": TITLE,
@@ -167,7 +167,7 @@ script = {
     "music": "auto",
     "outro_region": "file:region.geojson@red",
     "outro_sec": 12.0,
-    "end_screen_related": "NRngddoDztk",
+    "end_screen_related": "0hw0LnFYlWY",
     "map_style": "satellite",
     "map_terrain": True,
     "look": "none",
@@ -175,26 +175,24 @@ script = {
     "photo_motion": "kenburns",
     "devices": True,
     "sources": ["episodes/salton-sea/research.md and factcheck.md",
-                "Contains modified Copernicus Sentinel data 2023-2025",
-                "Ecoregion: US EPA; counties and places: US Census Bureau; land ownership: BLM Surface Management Agency; "
-                "rivers and aqueducts: USGS NHD; roads and rail: US Census Bureau; heights: USGS 3DEP; parks: National Park "
-                "Service; bases: USGS Federal Lands; city lights: NASA VIIRS"],
-    "thumbnail": {"text": "BIGGER THAN PENNSYLVANIA"},
+                "Contains modified Copernicus Sentinel data 2016-2025",
+                "Lake, places and counties: US Census Bureau; borders: Natural Earth; lake level: USGS gauge 10254005; "
+                "heights: USGS 3DEP; city lights: NASA VIIRS"],
+    "thumbnail": {"text": "THE SHORE WALKED AWAY"},
     "chapters": chapters,
     "youtube": {
         "title": TITLE,
-        "title_candidates": [TITLE, "Why 90% of the Mojave's People Live on 2% of It", "The Desert Between LA and Vegas"],
-        "description": "Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, yet 90 percent of its "
-                       "3.7 million people live on about 2 percent of its land. Why? We follow the rain that stops at the "
-                       "San Gabriels, the ice-age lakes that turned to salt (Death Valley's twenty-mule teams, Boron and "
-                       "Trona), the railroad and Route 66 towns built for people passing through (Amboy and Roy's, Baker on "
-                       "I-15), the aqueducts that carry water straight across to the coast, the Mojave River that runs "
-                       "underground, the federal land that covers more than four-fifths of the desert (tortoises, Fort "
-                       "Irwin, China Lake, the Small Tract Act cabins), Goldstone, Edwards and the jet boneyards, and two "
-                       "cities on empty ground: California City and Lake Havasu City with its London Bridge.",
-        "tags": ["Mojave Desert", "Mojave", "Death Valley", "Las Vegas", "California City", "Lake Havasu City", "London Bridge",
-                 "Amboy", "Route 66", "Fort Irwin", "Goldstone", "Wonder Valley", "Small Tract Act", "why nobody lives in the Mojave"],
-        "hashtags": ["Mojave", "California", "Geography"],
+        "title_candidates": [TITLE, "The Lake That Left Its Towns Behind", "Why the Salton Sea Is Emptying Out"],
+        "description": "In 1976 a tropical storm put Bombay Beach under water. Today the Salton Sea, California's biggest lake, "
+                       "is fifteen feet lower, and only about 10,000 people live around it while a million live in Mexicali "
+                       "just to the south. Why? We follow the 1905 flood that made the lake by accident, the farm drainage that "
+                       "keeps it alive, the salt and the die-offs, the Salton Riviera of the 1950s (Salton City, the North "
+                       "Shore Yacht Club, Tibbets' B-29s, Slab City), the 2003 water deal with the coast, the dust from the "
+                       "old lake bed, and the lithium under the south shore.",
+        "tags": ["Salton Sea", "Bombay Beach", "Salton City", "Imperial Valley", "Coachella Valley", "Mexicali", "Slab City",
+                 "Salvation Mountain", "North Shore Yacht Club", "Colorado River", "lithium", "Lithium Valley",
+                 "why nobody lives at the Salton Sea"],
+        "hashtags": ["SaltonSea", "California", "Geography"],
         "pinned_comment": PINNED,
     },
 }

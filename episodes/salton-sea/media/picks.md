@@ -93,3 +93,4 @@ File:The Salton Sea, California's Imperial Valley LCCN2013630457.tif | 6144x4096
 File:The Salton Sea, California's Imperial Valley LCCN2013630459.tif | 6144x4096 | Public domain
 File:Trailer Homes (18083895285).jpg | 3648x2736 | CC BY-SA 2.0
 File:View of the Salton Sea showing salt incrustations (salt crust), Salton Sea Basin, Colorado Desert, east of Palm Springs, ca.1903-1904 (CHS-2305).jpg | 5100x4100 | Public domain
+File:J.M. Leathers Geothermal Plant.jpg | 8256x2989 | CC BY 2.0

@@ -1,0 +1,388 @@
+"""STAGE 2 of salton-sea: hand-placed shots per paragraph key (written 2026-12-21, as mojave-desert).
+
+Imported by build_script.py. Every shot shows what is being said at that moment; a picture from another year or place says so
+in its caption. Lines start AND end inside the frame (line(..., on=VIEW)). Views stay under 25 degrees (render-speed rule);
+the night map is followed by a non-map shot. Regions: geo/make_regions.py; numbers: research.md and data/*.py.
+Photos: Wikimedia Commons, public domain (NARA, LOC/Highsmith, CHS, FEMA, NASA, USFWS) or CC BY / CC0 (media/picks.md).
+"""
+import math
+import re
+from pathlib import Path
+
+from shapely.geometry import LineString, box
+
+from helpers import P, chart, fresh, m, near, photo, place, stat, step, v  # noqa: F401
+
+HERE = Path(__file__).parent
+
+# ------------------------------------------------------------------ photos (media/picks.md holds the full Commons titles)
+_PICKS = [ln.split(" | ")[0].strip() for ln in (HERE / "media" / "picks.md").read_text(encoding="utf-8").splitlines()
+          if ln.startswith("File:")]
+
+
+def pick(prefix):
+    hits = [t for t in _PICKS if t[5:].startswith(prefix)]
+    if len(hits) != 1:
+        raise SystemExit(f"pick({prefix!r}): {len(hits)} matches")
+    return hits[0]
+
+
+PH_BOMSUN = pick("Bombay Beach at Sunset")
+PH_BOMTRAIL = pick("Trailer Homes")
+PH_BOMBOAT = pick("Bombay boat")
+PH_PILLARS = pick("Pillars of Salt")
+PH_BOMMUD = pick("FEMA - 43179")
+PH_SCITY1 = pick("Salton City (March 2014) 01")
+PH_SCITY5 = pick("Salton City (March 2014) 05")
+PH_SCSHORE = pick("Salton City shore (March 2014) 02")
+PH_OLDEDGE = pick("Old edge of the prehistoric")
+PH_BREAK = pick("Canal congested")
+PH_SALTWORKS = pick("The Salt Works on the Salton")
+PH_SALTCRUST = pick("View of the Salton Sea showing salt")
+PH_NEWRIVER = pick("20210129161949 IMG 0769 New River")
+PH_FIELDS = pick("Salton Sea Calipatria Fields Aerial (cropped)")
+PH_FISH = pick("Dead Fish and Piers")
+PH_TILAPIA = pick("Dried Tilapia")
+PH_PEL1910 = pick("Pelicans at the Salton Sea, California, ca.1910")
+PH_PELWHITE = pick("Salton Sea Offers Wintering")
+PH_SEAPLANE = pick("Sounding in Salton Sea")
+PH_SALVATION = pick("Slab City Salvation Mountain")
+PH_YC2018 = pick("2018 North Shore Beach and Yacht Club 01")
+PH_YC2018B = pick("2018 North Shore Beach and Yacht Club 03")
+PH_GEO = pick("J.M. Leathers")
+PH_MUD = pick("Salton Sea mud volcano.jpg")
+PH_DUST = pick("Dust to dust")
+PH_LANDSAT = pick("The Imperial Valley as seen by Landsat 8")
+
+# ------------------------------------------------------------------ views
+WIDE = near(-115.85, 33.2, 2.5)          # Palm Springs to Mexicali, the lake in the middle
+NIGHT = near(-115.85, 33.2, 2.6)
+LAKEV = near(-115.83, 33.32, 0.95)       # the whole lake
+BOMV = near(-115.73, 33.35, 0.24)        # Bombay Beach and its flats
+SHOREV = near(-115.85, 33.38, 0.75)      # the shore towns
+GAUGEV = near(-115.75, 33.2, 0.6)        # south end, Westmorland
+FLATV = near(-115.66, 33.19, 0.3)        # south-east shore flats, 2016 vs 2025
+BASINV = near(-115.9, 33.15, 2.2)        # the basin on the relief
+RIVV = near(-115.2, 32.9, 1.9)           # the 1905 break to the lake
+MEXV = near(-115.58, 32.9, 1.0)          # Mexicali, the New River, the lake's south end
+IVV = near(-115.55, 32.95, 0.95)         # Imperial Valley farms
+COACHV = near(-116.15, 33.62, 0.7)       # Coachella Valley
+SOCALV = near(-117.0, 33.3, 3.4)         # Los Angeles, San Diego and the lake
+WENV = near(-115.3, 37.1, 14.5)          # Wendover, Utah, to the Salton Sea
+SLABV = near(-115.47, 33.258, 0.22)      # Slab City and Salvation Mountain
+SCV = near(-115.97, 33.3, 0.24)          # Salton City's street grid
+NSV = near(-115.925, 33.52, 0.22)        # North Shore
+AACV = near(-115.0, 32.75, 1.5)          # the All-American Canal
+SCHV = near(-115.69, 33.11, 0.26)        # the new ponds at the south end
+GEOV = near(-115.6, 33.17, 0.26)         # the geothermal plants
+
+REG = "file:region.geojson@blue"
+REGR = "file:region.geojson@red"
+REGN = "file:region.geojson@neutral"
+SHORE = [f"file:place_{n}.geojson@red" for n in ("salton_city", "bombay_beach", "desert_shores", "salton_sea_beach",
+                                                  "north_shore")]
+NILC = "file:place_niland.geojson@red"
+BOMC = "file:place_bombay_beach.geojson@red"
+SCC = "file:place_salton_city.geojson@red"
+VALLEY = [f"file:place_{n}.geojson@accent" for n in ("indio", "coachella", "palm_springs", "el_centro", "brawley",
+                                                      "calexico", "imperial")]
+IMPCO = "file:county_imperial.geojson@neutral"
+RIVCO = "file:county_riverside.geojson@neutral"
+
+
+def pin(name, lon, lat, label=None):
+    return place(name, lon, lat, label, "pin")
+
+
+# ------------------------------------------------------------------ places (Wikipedia coordinates)
+LA = place("Los Angeles", -118.2437, 34.0522, "Los Angeles", "city")
+SD = place("San Diego", -117.1611, 32.7157, "San Diego", "city")
+MEXICALI = place("Mexicali", -115.4545, 32.6245, "Mexicali", "city")
+PALMS = place("Palm Springs", -116.5453, 33.8303, "Palm Springs", "city")
+BOMBAY = pin("Bombay Beach", -115.7294, 33.3511)
+SALTONC = pin("Salton City", -115.9561, 33.2986)
+DSHORES = pin("Desert Shores", -116.0378, 33.4042)
+SSBEACH = pin("Salton Sea Beach", -116.0, 33.3758)
+NSHORE = pin("North Shore", -115.9256, 33.5214)
+NILAND = pin("Niland", -115.5186, 33.24)
+WESTM = pin("Westmorland", -115.6214, 33.0372)
+INDIO = pin("Indio", -116.2156, 33.7206)
+COACH = pin("Coachella", -116.1739, 33.6803)
+IMPERIAL = pin("Imperial", -115.5694, 32.8476)
+ELC = pin("El Centro", -115.5631, 32.792)
+BRAWLEY = pin("Brawley", -115.5303, 32.9787)
+CALEX = pin("Calexico", -115.4989, 32.6789)
+YUMA = pin("Yuma", -114.6277, 32.6927)
+WENDOVER = pin("Wendover, Utah", -114.0367, 40.7369)
+SLAB = pin("Slab City", -115.4664, 33.2592)
+SALVM = pin("Salvation Mountain", -115.4729, 33.2542)
+
+
+def call(lon, lat, value, label=None, **kw):
+    return {"where": [lon, lat], "value": value, **({"label": label} if label else {}), **kw}
+
+
+def arrow(a, b, color="blue", label=None, bend=0.2):
+    return {"from": list(a), "to": list(b), "color": color, "bend": bend, **({"label": label} if label else {})}
+
+
+def satm(at, *steps, **kw):
+    s = m(at, *steps, **kw)
+    s["map"]["satellite"] = True
+    return s
+
+
+# Rivers and canals: hand-traced from the USGS National Map (approximate courses; the map draws them, it measures nothing).
+LINES = {
+    "flood": [[-114.75, 32.71], [-114.95, 32.56], [-115.3, 32.55], [-115.5, 32.75], [-115.55, 32.98], [-115.62, 33.18]],
+    "new": [[-115.5, 32.6], [-115.5, 32.68], [-115.6, 32.8], [-115.62, 32.98], [-115.66, 33.08], [-115.7, 33.11]],
+    "alamo": [[-115.33, 32.67], [-115.38, 32.81], [-115.52, 32.98], [-115.53, 33.12], [-115.6, 33.19]],
+    "aac": [[-114.47, 32.88], [-114.62, 32.73], [-114.8, 32.7], [-115.1, 32.7], [-115.4, 32.68]],
+    "colorado": [[-114.47, 32.9], [-114.6, 32.75], [-114.72, 32.62], [-114.8, 32.45], [-114.85, 32.3]],
+}
+
+
+def line(name, label="", color="accent", seconds=3.0, on=None):
+    """on = the step's view: the line is cut INSIDE the frame, so both its start and its end show (user, 2026-12-18)."""
+    q = LINES[name]
+    d = {"mode": "line", "label": label, "color": color, "seconds": seconds}
+    if on:
+        half = (on["span"] * 0.5 * 0.84, on["span"] * 0.5625 * math.cos(math.radians(on["lat"])) * 0.5 * 0.78)
+        cut = LineString(q).intersection(box(on["lon"] - half[0], on["lat"] - half[1], on["lon"] + half[0], on["lat"] + half[1]))
+        part = max(getattr(cut, "geoms", [cut]), key=lambda g: g.length)
+        if part.is_empty:
+            raise SystemExit(f"line {name}: nothing inside the view")
+        q = [[round(x, 4), round(y, 4)] for x, y in part.coords]
+    return {"from": q[0], "via": q[1:-1], "to": q[-1], **d}
+
+
+# USGS gauge 10254005, yearly means (data/level.py -> data/level_out.txt)
+LEVEL = {int(a): float(b) for a, b in re.findall(r"^(\d{4}) mean (-?\d+\.\d+)",
+                                                 (HERE / "data" / "level_out.txt").read_text(encoding="utf-8"), re.M)}
+LEVEL_YEARS = [1995, 2000, 2003, 2006, 2009, 2012, 2015, 2018, 2021, 2025]
+
+# ================================================================== Hook
+P("P0",
+  m(0, v(BOMV, places=[BOMBAY]),
+    step("on the shore of", view=fresh(LAKEV), highlight=[REG], places=[BOMBAY]),
+    step("But today the lake", view=LAKEV, highlight=[REG, BOMC], places=[BOMBAY],
+         callouts=[call(-115.45, 33.55, "-15 FT", "SINCE 2003", color="red")]),
+    step("Look south on the", view=WIDE, highlight=[REG], places=[MEXICALI],
+         callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold")]),
+    step("Around this whole lake", view=WIDE, highlight=[REGR] + SHORE + [NILC], places=[MEXICALI],
+         callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold"),
+                   call(-116.45, 33.25, "~10,000", "AROUND THE LAKE", color="red")]), cut=False, year=1976))
+P("P1",
+  m(0, v(NIGHT, layer="night", highlight=[]),
+    step("Palm Springs and the", layer="night", places=[PALMS]),
+    step("Mexicali and the Imperial", layer="night", places=[PALMS, MEXICALI]),
+    step("and in between lies", layer="night", highlight=[REGR])))
+P("P2",
+  photo(0, PH_SEAPLANE, "Sounding the lake for a seaplane landing site, 1942", year=1942),
+  photo("but the first reason", PH_BOMSUN, "Bombay Beach at sunset"))
+
+# ================================================================== 1. The Shore That Will Not Stay Put
+P("P3",
+  satm(0, v(BOMV, places=[BOMBAY])),
+  photo("Walk to the end", PH_PILLARS, "Bombay Beach, 2015: what is left at the old waterline"),
+  photo("Between the last houses", PH_BOMBOAT, "The flats between Bombay Beach and the water"))
+P("P3b",
+  m(0, v(SHOREV, highlight=[REGN] + SHORE, places=[DSHORES, SSBEACH]),
+    step("Desert Shores and Salton", places=[DSHORES, SSBEACH],
+         callouts=[call(-116.2, 33.25, "1,636", "DESERT SHORES + SALTON SEA BEACH", color="red")]),
+    step("and Salton City, the", places=[DSHORES, SSBEACH, SALTONC],
+         callouts=[call(-116.2, 33.25, "5,155", "SALTON CITY, 2020", color="red")]),
+    step("Add them all up,", places=[SALTONC, NSHORE, BOMBAY],
+         callouts=[call(-116.2, 33.25, "10,607", "ALL SHORE TOWNS, 2020", color="red")])))
+P("P4",
+  m(0, v(fresh(LAKEV), highlight=[REG, BOMC, SCC], places=[BOMBAY, SALTONC]), year=1976),
+  photo("Marinas, motels and beach", PH_BOMTRAIL, "Bombay Beach, 2015: homes left after the floods"))
+P("P5",
+  chart(0, "Lake surface, feet (sea level = 0)", "",
+        [[str(y), round(LEVEL[y], 1)] for y in LEVEL_YEARS], "USGS gauge 10254005", kind="line",
+        highlight=0),
+  m("and it has fallen", v(GAUGEV, highlight=[REG], places=[WESTM])))
+P("P6",
+  satm(0, {"view": FLATV, "compare": {"before": "2016-03-01/2016-05-15", "after": "2025-03-01/2025-05-15",
+                                       "label_before": "SPRING 2016", "label_after": "SPRING 2025", "seconds": 3.0}}),
+  photo("and the state counts", PH_SALTCRUST, "Salt crust on the old lake bed (photo c. 1900s)"))
+P("P7",
+  photo(0, PH_BOMMUD, "Mud left in Bombay Beach after a 2010 flood"),
+  m("A town can live", v(fresh(LAKEV), highlight=[REGR])),
+  m("And to understand why", v(fresh(BASINV), highlight=[REG])))
+
+# ================================================================== 2. An Accident With a Job
+P("P8",
+  {"type": "terrain3d", "at": 0, "terrain3d": {
+      "center": [-115.9, 33.3], "size_km": 120, "exaggerate": 1.6, "heading_deg": 330, "orbit_deg": 20, "tilt_deg": 45,
+      "title": "The Salton basin, below sea level"}},
+  photo("The last big lake,", PH_OLDEDGE, "The old shoreline of Lake Cahuilla, c. 1903", year=1903))
+P("P9",
+  m(0, v(RIVV, highlight=[REGN], places=[YUMA], routes=[line("colorado", "Colorado River", "blue", 2.0, on=RIVV)]), year=1901),
+  m("In 1905 a series", v(RIVV, highlight=[REGN], places=[YUMA, MEXICALI],
+                          routes=[line("flood", "1905: the river turns north", "blue", 3.5, on=RIVV)]), year=1905))
+P("P10",
+  photo(0, PH_BREAK, "The break in the riverbank, c. 1905", year=1905),
+  m("In early 1907, the", v(fresh(LAKEV), highlight=[REG],
+                            callouts=[call(-115.45, 33.55, "-197 FT", "LAKE SURFACE, 1907", color="blue")]), year=1907))
+P("P10b",
+  photo(0, PH_SALTWORKS, "The salt works on the basin floor, before the flood"),
+  m("So did land of", v(fresh(LAKEV), highlight=[REG], places=[pin("Torres Martinez", -116.03, 33.56)],
+                        callouts=[call(-116.35, 33.2, "9,000 ACRES", "OF 12,000 UNDER WATER, 1909", color="red")]),
+    year=1909))
+P("P11",
+  m(0, v(fresh(IVV), highlight=[REG], places=[BRAWLEY, ELC])),
+  m("drained downhill, through the", v(IVV, highlight=[REG], places=[BRAWLEY, ELC],
+                                       routes=[line("new", "New River", "blue", 2.5, on=IVV),
+                                               line("alamo", "Alamo River", "blue", 2.5, on=IVV)])),
+  photo("The company that had", PH_FIELDS, "Imperial Valley fields at the south shore", year=1911))
+P("P11b",
+  m(0, v(MEXV, highlight=[REGN], places=[MEXICALI, CALEX], routes=[line("new", "New River", "red", 3.0, on=MEXV)])),
+  photo("The cleanup has taken", PH_NEWRIVER, "The New River at Brawley, 2021"))
+P("P12",
+  stat(0, "1924 & 1928", "the land under the lake set aside as a permanent drainage reservoir",
+       "Public Water Reserve Orders 90 and 114 (Reclamation chronology)"),
+  m("And in 1968, a", v(fresh(LAKEV), highlight=[REGR], places=[BRAWLEY, INDIO]), year=1968))
+P("P13",
+  m(0, v(fresh(BASINV), highlight=[REG],
+         arrows=[arrow((-115.5, 32.75), (-115.65, 33.15), "blue", "FARM RUNOFF"),
+                 arrow((-116.2, 33.7), (-116.05, 33.5), "blue")])))
+
+# ================================================================== 3. Heat, Salt and a Smell
+P("P14",
+  m(0, v(SOCALV, highlight=[REG], places=[LA, SD, IMPERIAL]),
+    step("The Imperial Valley gets", callouts=[call(-115.4, 32.5, "2.4 IN", "RAIN A YEAR, IMPERIAL", color="red")]),
+    step("against about fourteen in", callouts=[call(-115.4, 32.5, "2.4 IN", "RAIN A YEAR, IMPERIAL", color="red"),
+                                                call(-118.4, 33.5, "14.3 IN", "LOS ANGELES", color="blue")]),
+    step("and over the whole", callouts=[call(-115.4, 32.5, "89.8 °F", "AVERAGE DAILY HIGH, BRAWLEY", color="red"),
+                                         call(-118.4, 33.5, "74.8 °F", "LOS ANGELES", color="blue")])))
+P("P15",
+  photo(0, PH_SCSHORE, "Salt on the shore at Salton City, 2014"),
+  m("because the Salton Sea", v(fresh(BASINV), highlight=[REGR])))
+P("P16",
+  chart(0, "Salt in the water, grams per litre", "",
+        [["Ocean", 35], ["1974", 38], ["1995", 45], ["2015", 57], ["2025", 82]],
+        "Reclamation 2016; California Natural Resources Agency 2026 (82-90 g/L, Dec 2025)", highlight=4,
+        reveal=["and in December 2025"]))
+P("P17",
+  photo(0, PH_PEL1910, "Pelicans on the young lake, c. 1910", year=1910),
+  photo("But one species after", PH_TILAPIA, "Dried tilapia on the shore, 2015"))
+P("P18",
+  photo(0, PH_FISH, "Dead fish along the shore, 2015"),
+  stat("Two years later, in", "7.6 million", "fish dead in a single August, 1998", "Reclamation chronology"))
+P("P18b",
+  m(0, v(near(-118.5, 37.0, 12.0), highlight=[REGR], places=[LA, SD]),
+    step("so birds travelling the", arrows=[arrow((-121.5, 42.5), (-116.2, 33.6), "blue", "PACIFIC FLYWAY", 0.15)])),
+  photo("A refuge was set", PH_PELWHITE, "American white pelicans at the refuge, 2015"))
+P("P19",
+  m(0, v(SOCALV, highlight=[REG], places=[LA],
+         arrows=[arrow((-115.85, 33.35), (-118.1, 34.0), "red", "THE SMELL, SEPTEMBER 2012", 0.15)]), year=2012),
+  photo("Imagine selling a lakefront", PH_SCITY5, "Salton City, 2014"))
+
+# ================================================================== 4. The Riviera That Came and Went
+P("P20",
+  photo(0, PH_SEAPLANE, "The Navy sounds the lake for seaplanes, 1942", year=1942),
+  m("and the Navy flew", v(fresh(LAKEV), highlight=[REG], places=[pin("Navy seaplane base", -115.95, 33.16)])))
+P("P21",
+  m(0, v(WENV, highlight=[REGR], places=[WENDOVER],
+         routes=[{"from": [WENDOVER["lon"], WENDOVER["lat"]], "via": [], "to": [-115.83, 33.32], "mode": "air",
+                  "label": "B-29 practice runs, 1944-45", "color": "red", "seconds": 3.0}]), year=1944),
+  stat("On the sixth of", "August 6, 1945", "Tibbets and the Enola Gay drop the first atomic bomb", "US Air Force history"))
+P("P21b",
+  m(0, v(fresh(BASINV), highlight=[REGN], places=[NILAND, SLAB]), year=1942),
+  satm("When the camp was", v(SLABV, places=[SLAB, SALVM])),
+  photo("It is called Slab", PH_SALVATION, "Salvation Mountain at the gate of Slab City", from_map=[-115.4729, 33.2542]))
+P("P22",
+  m(0, v(fresh(LAKEV), highlight=[REG], places=[pin("State park", -115.92, 33.5)]), year=1955),
+  photo("and boaters, water-skiers and", PH_YC2018B, "North Shore, where the boats came in"))
+P("P22b",
+  photo(0, PH_SCITY1, "Salton City's west shore, 2014"))
+P("P23",
+  satm(0, v(SCV, places=[SALTONC]), year=1958),
+  stat("Newspaper ads in Los", "$1,990", "a lot in Salton City, ten percent down (ad, May 1958)", "Torrance Press, 19 May 1958"),
+  stat("and on the opening", "$4.25 million", "sold on the opening weekend, 1958", "company figures, via contemporary press"))
+P("P24",
+  photo(0, PH_YC2018, "The North Shore Beach and Yacht Club (1960), Albert Frey", year=1960),
+  m("and at the peak,", v(fresh(LAKEV), highlight=[REG] + SHORE,
+                          callouts=[call(-116.35, 33.2, "1.5 MILLION", "VISITORS A YEAR AT THE PEAK", color="gold")])))
+P("P25",
+  satm(0, v(SCV, places=[SALTONC])),
+  stat("By the 2010 census,", "81 %", "of Salton City's surveyed lots still empty, 2010", "US Census Bureau (via Wikipedia)"))
+P("P26",
+  m(0, v(SHOREV, highlight=[REGN, SCC], places=[SALTONC],
+         callouts=[call(-116.2, 33.25, "5,155", "SALTON CITY, 2020", color="red")])),
+  satm("The North Shore yacht", v(NSV, places=[NSHORE])))
+P("P26b",
+  m(0, v(COACHV, highlight=[REGN] + VALLEY[:3], places=[INDIO, COACH]),
+    step("Indio, at the top", callouts=[call(-116.45, 33.45, "89,137", "INDIO, 2020 (49,116 IN 2000)", color="gold")]),
+    step("and the city of", callouts=[call(-116.45, 33.45, "41,941", "COACHELLA, 2020 (22,724 IN 2000)", color="gold")])),
+  m("To the south, the", v(MEXV, highlight=[REGN] + VALLEY[3:], places=[IMPERIAL, MEXICALI]),
+    step("the little city of", callouts=[call(-115.95, 32.7, "20,263", "IMPERIAL, 2020 (7,560 IN 2000)", color="gold")]),
+    step("and across the border", callouts=[call(-115.95, 32.7, "1,049,792", "MEXICALI, 2020 (764,602 IN 2000)",
+                                                  color="gold")])))
+P("P26c",
+  m(0, v(fresh(LAKEV), highlight=[REGN, BOMC, NILC], places=[BOMBAY, NILAND]),
+    step("Bombay Beach lost more", callouts=[call(-115.45, 33.55, "231", "BOMBAY BEACH, 2020 (366 IN 2000)", color="red")]),
+    step("and Niland, the farm", callouts=[call(-115.45, 33.55, "756", "NILAND, 2020 (1,143 IN 2000)", color="red")])),
+  m("The valleys around the", v(fresh(WIDE), highlight=[REGR] + VALLEY + SHORE)))
+
+# ================================================================== 5. The Water Goes to the Coast
+P("P27",
+  photo(0, PH_LANDSAT, "The Imperial Valley from Landsat 8, April 2023"),
+  m("fed by the All-American", v(AACV, highlight=[REGN], places=[YUMA, CALEX],
+                                 routes=[line("aac", "All-American Canal", "blue", 3.0, on=AACV)])),
+  stat("Its irrigation district has", "3.1 million", "acre-feet of Colorado River water a year: the Imperial Irrigation District",
+       "QSA / IID"))
+P("P28",
+  m(0, v(SOCALV, highlight=[REG, IMPCO], places=[SD, LA]), year=2003),
+  m("and sell what they", v(SOCALV, highlight=[REG, IMPCO], places=[SD, LA],
+                            arrows=[arrow((-115.6, 32.85), (-117.05, 32.75), "blue", "WATER SOLD TO THE COAST", 0.25)])))
+P("P29",
+  chart(0, "The lake since 2003, feet (sea level = 0)", "",
+        [[str(y), round(LEVEL[y], 1)] for y in (2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2021, 2025)],
+        "USGS gauge 10254005", kind="line", highlight=0))
+P("P29b",
+  stat(0, "~1 ft a year", "how fast the lake has dropped since 2018 (half a foot before)", "USGS gauge 10254005"),
+  stat("and in July 2026", "-244 ft", "the lake surface, July 25, 2026", "USGS gauge 10254005"),
+  chart("In 2025, the state", "Water reaching the sea, thousand acre-feet", "",
+        [["2023", 987], ["2024", 906], ["2025", 890]], "California Natural Resources Agency, SSMP 2026", highlight=2))
+P("P30",
+  satm(0, {"view": fresh(FLATV), "compare": {"before": "2017-06-01/2017-08-15", "after": "2025-06-01/2025-08-15",
+                                              "label_before": "SUMMER 2017", "label_after": "SUMMER 2025", "seconds": 3.0}}),
+  photo("and when the desert", PH_DUST, "Bombay Beach, 2017"))
+P("P31",
+  m(0, v(fresh(LAKEV), highlight=[REGR] + SHORE + [NILC])),
+  stat("found that about one", "24 %", "of 722 children had asthma (about 8 % nationally)", "USC-led study, Environmental Research 2024"))
+P("P31b",
+  photo(0, PH_SCITY5, "Salton City, 2014"),
+  photo("So the families who", PH_BOMTRAIL, "Bombay Beach, 2015"))
+P("P32",
+  satm(0, v(SCHV, date="2025-04-01/2025-06-30")),
+  stat("at a cost of", "~$0.5 billion", "for about 9,500 acres of shallow ponds", "California Natural Resources Agency, 2026"),
+  m("But they protect a", v(fresh(LAKEV), highlight=[REG])))
+
+# ================================================================== Ending: The Heat Under the Lake
+P("P33",
+  m(0, v(fresh(BASINV), highlight=[REGN],
+         arrows=[arrow((-116.4, 33.9), (-115.75, 33.35), "red", "SAN ANDREAS FAULT", 0.05)])),
+  satm("Since 1982, power plants", v(GEOV)),
+  photo("have pumped it up", PH_GEO, "A geothermal power plant on the south shore"))
+P("P33b",
+  photo(0, PH_MUD, "A mud volcano near Niland", from_map=[-115.52, 33.24]),
+  m("In 2019, Caltrans closed", v(near(-115.52, 33.25, 0.35), highlight=[NILC], places=[NILAND]), year=2019))
+P("P34",
+  stat(0, "3.4 million t", "lithium in the brine under the lake (estimate)", "Lawrence Berkeley National Laboratory, 2023"),
+  stat("enough for more than", "375 million", "electric car batteries", "Lawrence Berkeley National Laboratory, 2023"))
+P("P35",
+  satm(0, v(fresh(GEOV))),
+  m("But the first big", v(fresh(AACV), highlight=[REGN], places=[YUMA],
+                           routes=[line("colorado", "Colorado River", "blue", 2.0, on=AACV)]), year=2026))
+P("P36",
+  m(0, v(fresh(RIVV), highlight=[REG], routes=[line("flood", "", "blue", 2.5, on=RIVV)])),
+  m("The people here live", v(fresh(WIDE), highlight=[REGN] + VALLEY, places=[MEXICALI, PALMS])))
+P("P36b",
+  satm(0, v(fresh(BOMV), places=[BOMBAY])),
+  photo("The town did not", PH_BOMSUN, "Bombay Beach"))
+P("P37",
+  m(0, v(fresh(LAKEV), highlight=[REGR] + SHORE)),
+  ask=("If lithium did bring", "Would you move to the Salton Sea, or stay away from the dust?"))

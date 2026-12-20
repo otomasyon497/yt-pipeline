@@ -1,0 +1,3300 @@
+{
+ "title": "Why Almost Nobody Lives at the Salton Sea",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "file:region.geojson@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "0hw0LnFYlWY",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/salton-sea/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2016-2025",
+  "Lake, places and counties: US Census Bureau; borders: Natural Earth; lake level: USGS gauge 10254005; heights: USGS 3DEP; city lights: NASA VIIRS"
+ ],
+ "thumbnail": {
+  "text": "THE SHORE WALKED AWAY"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "In 1976, a tropical storm put the whole town of Bombay Beach under water, on the shore of the Salton Sea, a lake bigger than Lake Tahoe. But today the lake is fifteen feet lower, and its shore is walking away from the town. Look south on the map: across the border, over a million live in Mexicali. Around this whole lake live about 10,000. So why does almost nobody live at the Salton Sea?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ]
+         },
+         {
+          "at": "on the shore of",
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ]
+         },
+         {
+          "at": "But today the lake",
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:place_bombay_beach.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.45,
+             33.55
+            ],
+            "value": "-15 FT",
+            "label": "SINCE 2003",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "Look south on the",
+          "view": {
+           "lon": -115.85,
+           "lat": 33.069,
+           "span": 3.474
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.1,
+             32.75
+            ],
+            "value": "1,049,792",
+            "label": "MEXICALI, 2020",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": "Around this whole lake",
+          "view": {
+           "lon": -115.85,
+           "lat": 33.083,
+           "span": 3.585
+          },
+          "highlight": [
+           "file:region.geojson@red",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red",
+           "file:place_niland.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.1,
+             32.75
+            ],
+            "value": "1,049,792",
+            "label": "MEXICALI, 2020",
+            "color": "gold"
+           },
+           {
+            "where": [
+             -116.45,
+             33.25
+            ],
+            "value": "~10,000",
+            "label": "AROUND THE LAKE",
+            "color": "red"
+           }
+          ]
+         }
+        ]
+       },
+       "year": 1976
+      }
+     ]
+    },
+    {
+     "text": "From space at night, the contrast is even sharper: Palm Springs and the Coachella Valley glow at the top of the lake, Mexicali and the Imperial Valley glow below it, and in between lies a long dark shape with only a few small lights along its edge.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.72,
+           "lat": 33.252,
+           "span": 2.808
+          },
+          "layer": "night",
+          "highlight": []
+         },
+         {
+          "at": "Palm Springs and the",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Palm Springs",
+            "lon": -116.5453,
+            "lat": 33.8303,
+            "kind": "city",
+            "label": "Palm Springs"
+           }
+          ],
+          "view": {
+           "lon": -115.938,
+           "lat": 33.386,
+           "span": 3.384
+          }
+         },
+         {
+          "at": "Mexicali and the Imperial",
+          "layer": "night",
+          "places": [
+           {
+            "name": "Palm Springs",
+            "lon": -116.5453,
+            "lat": 33.8303,
+            "kind": "city",
+            "label": "Palm Springs"
+           },
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ],
+          "view": {
+           "lon": -115.938,
+           "lat": 33.219,
+           "span": 4.653
+          }
+         },
+         {
+          "at": "and in between lies",
+          "layer": "night",
+          "highlight": [
+           "file:region.geojson@red"
+          ],
+          "view": {
+           "lon": -115.938,
+           "lat": 33.219,
+           "span": 4.653
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Today on Ink & Orbit, we will also find out why the crew that dropped the first atomic bomb practised over this lake, but the first reason is the one you can see from the beach itself.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Sounding in Salton Sea for seaplane landing site.jpg",
+       "year": 1942,
+       "on_screen_text": "Sounding the lake for a seaplane landing site, 1942"
+      },
+      {
+       "type": "photo",
+       "at": "but the first reason",
+       "photo": "File:Bombay Beach at Sunset - Flickr - RuggyBearLA.jpg",
+       "on_screen_text": "Bombay Beach at sunset"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Shore That Will Not Stay Put",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "This is Bombay Beach today, a grid of small streets on the eastern shore, home to about two hundred and thirty people at the last census, down from three hundred and sixty-six in 2000. Walk to the end of town, and the beach is not where the maps of the old days put it. Between the last houses and the water now lies a wide strip of cracked, salty ground.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ]
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.149
+          }
+         },
+         {
+          "at": 22,
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.238
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Walk to the end",
+       "photo": "File:Pillars of Salt (17896158130).jpg",
+       "on_screen_text": "Bombay Beach, 2015: what is left at the old waterline"
+      },
+      {
+       "type": "photo",
+       "at": "Between the last houses",
+       "photo": "File:Bombay boat (52606365075).jpg",
+       "on_screen_text": "The flats between Bombay Beach and the water"
+      }
+     ]
+    },
+    {
+     "text": "The other little towns along this shore tell the same story. Desert Shores and Salton Sea Beach, on the west side, have about sixteen hundred people between them, and Salton City, the biggest, has about five thousand. Add them all up, with North Shore and Bombay Beach, and the shore of the biggest lake in California holds roughly as many people as one small suburb.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Desert Shores",
+            "lon": -116.0378,
+            "lat": 33.4042,
+            "kind": "pin",
+            "label": "Desert Shores"
+           },
+           {
+            "name": "Salton Sea Beach",
+            "lon": -116.0,
+            "lat": 33.3758,
+            "kind": "pin",
+            "label": "Salton Sea Beach"
+           }
+          ]
+         },
+         {
+          "at": "Desert Shores and Salton",
+          "places": [
+           {
+            "name": "Desert Shores",
+            "lon": -116.0378,
+            "lat": 33.4042,
+            "kind": "pin",
+            "label": "Desert Shores"
+           },
+           {
+            "name": "Salton Sea Beach",
+            "lon": -116.0,
+            "lat": 33.3758,
+            "kind": "pin",
+            "label": "Salton Sea Beach"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.2,
+             33.25
+            ],
+            "value": "1,636",
+            "label": "DESERT SHORES + SALTON SEA BEACH",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          }
+         },
+         {
+          "at": "and Salton City, the",
+          "places": [
+           {
+            "name": "Desert Shores",
+            "lon": -116.0378,
+            "lat": 33.4042,
+            "kind": "pin",
+            "label": "Desert Shores"
+           },
+           {
+            "name": "Salton Sea Beach",
+            "lon": -116.0,
+            "lat": 33.3758,
+            "kind": "pin",
+            "label": "Salton Sea Beach"
+           },
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.2,
+             33.25
+            ],
+            "value": "5,155",
+            "label": "SALTON CITY, 2020",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          }
+         },
+         {
+          "at": "Add them all up,",
+          "places": [
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           },
+           {
+            "name": "North Shore",
+            "lon": -115.9256,
+            "lat": 33.5214,
+            "kind": "pin",
+            "label": "North Shore"
+           },
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.2,
+             33.25
+            ],
+            "value": "10,607",
+            "label": "ALL SHORE TOWNS, 2020",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Fifty years ago, the problem was the opposite. In September 1976, Tropical Storm Kathleen dumped heavy rain on the desert, and the sea rose into Bombay Beach and Salton City. A year later, Tropical Storm Doreen came through, and for several more years the farm drains and the rain kept the water climbing. Marinas, motels and beach clubs along the shore were flooded and left behind.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_salton_city.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           },
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1976
+      },
+      {
+       "type": "photo",
+       "at": "Marinas, motels and beach",
+       "photo": "File:Trailer Homes (18083895285).jpg",
+       "on_screen_text": "Bombay Beach, 2015: homes left after the floods"
+      }
+     ]
+    },
+    {
+     "text": "The sea kept rising, slowly, until the middle of the 1990s. The gauge near Westmorland, at the south end, recorded its highest level in April 1995, more than two hundred and twenty-six feet below sea level. Then the water turned around, and since 2003 it has dropped about fifteen feet, and it has fallen almost twice as fast since 2018 as it did before.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "Lake surface, feet (sea level = 0)",
+        "unit": "",
+        "data": [
+         [
+          "1995",
+          -227.1
+         ],
+         [
+          "2000",
+          -227.8
+         ],
+         [
+          "2003",
+          -228.4
+         ],
+         [
+          "2006",
+          -228.9
+         ],
+         [
+          "2009",
+          -230.8
+         ],
+         [
+          "2012",
+          -231.9
+         ],
+         [
+          "2015",
+          -234.1
+         ],
+         [
+          "2018",
+          -236.4
+         ],
+         [
+          "2021",
+          -238.6
+         ],
+         [
+          "2025",
+          -242.6
+         ]
+        ],
+        "source": "USGS gauge 10254005",
+        "highlight": 0
+       }
+      },
+      {
+       "type": "map",
+       "at": "and it has fallen",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.278,
+           "span": 1.889
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Westmorland",
+            "lon": -115.6214,
+            "lat": 33.0372,
+            "kind": "pin",
+            "label": "Westmorland"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "On a lake this flat and this shallow, fifteen feet is a long way. In some places, the shoreline has walked far out from the towns, and the state counts tens of thousands of acres of old lake bed now lying open to the wind.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.66,
+           "lat": 33.19,
+           "span": 0.3
+          },
+          "compare": {
+           "before": "2016-03-01/2016-05-15",
+           "after": "2025-03-01/2025-05-15",
+           "label_before": "SPRING 2016",
+           "label_after": "SPRING 2025",
+           "seconds": 3.0
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and the state counts",
+       "photo": "File:View of the Salton Sea showing salt incrustations (salt crust), Salton Sea Basin, Colorado Desert, east of Palm Springs, ca.1903-1904 (CHS-2305).jpg",
+       "on_screen_text": "Salt crust on the old lake bed (photo c. 1900s)"
+      }
+     ]
+    },
+    {
+     "text": "So the shore drowned these towns, and then it left them. A town can live beside a river that floods once in a while, or a coast that wears away slowly, but it is very hard to live beside a waterfront that moves this much, in both directions, within a single lifetime. And to understand why this water will not stay put, we have to ask where it comes from in the first place.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:FEMA - 43179 - Mud deposit at Bombay Beach in California.jpg",
+       "on_screen_text": "Mud left in Bombay Beach after a 2010 flood"
+      },
+      {
+       "type": "map",
+       "at": "A town can live",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And to understand why",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 33.23,
+           "span": 2.253
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "An Accident With a Job",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Look at the land around the lake on this relief map. The Salton Sea lies in a deep basin, far below sea level, and the Colorado River has filled it many times before, then left it to dry out again. The last big lake, which geologists call Lake Cahuilla, left a pale line of old shoreline that can still be seen on the mountains to the northwest.",
+     "shots": [
+      {
+       "type": "terrain3d",
+       "at": 0,
+       "terrain3d": {
+        "center": [
+         -115.9,
+         33.3
+        ],
+        "size_km": 120,
+        "exaggerate": 1.6,
+        "heading_deg": 330,
+        "orbit_deg": 20,
+        "tilt_deg": 45,
+        "title": "The Salton basin, below sea level"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The last big lake,",
+       "photo": "File:Old edge of the prehistoric Salton Sea, Salton Basin, Colorado Desert (CHS-2304).jpg",
+       "year": 1903,
+       "on_screen_text": "The old shoreline of Lake Cahuilla, c. 1903"
+      }
+     ]
+    },
+    {
+     "text": "In 1901, a private company, the California Development Company, dug the Alamo Canal to bring Colorado River water by gravity to the farms of the new Imperial Valley. By 1904 silt had blocked it, so engineers cut a temporary opening in the riverbank. In 1905 a series of floods tore that opening wide, and the whole river turned north into the basin.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.267,
+           "lat": 33.031,
+           "span": 3.76
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Yuma",
+            "lon": -114.6277,
+            "lat": 32.6927,
+            "kind": "pin",
+            "label": "Yuma"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.47,
+             32.9
+            ],
+            "via": [
+             [
+              -114.6,
+              32.75
+             ],
+             [
+              -114.72,
+              32.62
+             ]
+            ],
+            "to": [
+             -114.7529,
+             32.55
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1901
+      },
+      {
+       "type": "map",
+       "at": "In 1905 a series",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.346,
+           "lat": 33.031,
+           "span": 3.76
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Yuma",
+            "lon": -114.6277,
+            "lat": 32.6927,
+            "kind": "pin",
+            "label": "Yuma"
+           },
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -115.3,
+             32.55
+            ],
+            "via": [
+             [
+              -115.5,
+              32.75
+             ],
+             [
+              -115.55,
+              32.98
+             ]
+            ],
+            "to": [
+             -115.62,
+             33.18
+            ],
+            "mode": "line",
+            "label": "1905: the river turns north",
+            "color": "blue",
+            "seconds": 3.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1905
+      }
+     ]
+    },
+    {
+     "text": "For nearly two years, most of the Colorado poured into the desert, and the Southern Pacific Railroad had to move its tracks away from the rising water. In early 1907, the railroad finally closed the break, dumping train loads of rock into the gap, and the lake it left stood about a hundred and ninety-seven feet below sea level.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Canal congested with water from the Colorado River after five unsuccessful attempts at channeling the river, ca.1903 (CHS-4255).jpg",
+       "year": 1905,
+       "on_screen_text": "The break in the riverbank, c. 1905"
+      },
+      {
+       "type": "map",
+       "at": "In early 1907, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.45,
+             33.55
+            ],
+            "value": "-197 FT",
+            "label": "LAKE SURFACE, 1907",
+            "color": "blue"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1907
+      }
+     ]
+    },
+    {
+     "text": "The flood drowned more than empty desert. On the old basin floor stood a railroad station called Salton and a company that had been mining the white salt crust there for years, and both disappeared under the new lake. So did land of the Torres Martinez Desert Cahuilla people. In 1909, the government added twelve thousand acres to their reservation, nine thousand of them already under water, and it took until 2000 for Congress to pay the tribe for land that the farm drainage had kept drowned.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Salt Works on the Salton Sea, Colorado Desert, east of Palm Springs, ca.1903 (CHS-2306).jpg",
+       "on_screen_text": "The salt works on the basin floor, before the flood"
+      },
+      {
+       "type": "map",
+       "at": "So did land of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.332,
+           "span": 1.737
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Torres Martinez",
+            "lon": -116.03,
+            "lat": 33.56,
+            "kind": "pin",
+            "label": "Torres Martinez"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.35,
+             33.2
+            ],
+            "value": "9,000 ACRES",
+            "label": "OF 12,000 UNDER WATER, 1909",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1909
+      }
+     ]
+    },
+    {
+     "text": "Everyone expected it to dry up, like every lake in the basin before it, and at first it did shrink. But the farms around it kept growing, and the water they poured on their fields drained downhill, through the New and Alamo Rivers, into the only low place left: the new sea. The company that had caused the flood went bankrupt, and in 1911 the farmers voted to form their own irrigation district to take over its canals.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.713,
+           "lat": 33.154,
+           "span": 2.832
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Brawley",
+            "lon": -115.5303,
+            "lat": 32.9787,
+            "kind": "pin",
+            "label": "Brawley"
+           },
+           {
+            "name": "El Centro",
+            "lon": -115.5631,
+            "lat": 32.792,
+            "kind": "pin",
+            "label": "El Centro"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "drained downhill, through the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.713,
+           "lat": 33.145,
+           "span": 2.897
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Brawley",
+            "lon": -115.5303,
+            "lat": 32.9787,
+            "kind": "pin",
+            "label": "Brawley"
+           },
+           {
+            "name": "El Centro",
+            "lon": -115.5631,
+            "lat": 32.792,
+            "kind": "pin",
+            "label": "El Centro"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -115.5793,
+             32.7751
+            ],
+            "via": [
+             [
+              -115.6,
+              32.8
+             ],
+             [
+              -115.62,
+              32.98
+             ],
+             [
+              -115.66,
+              33.08
+             ]
+            ],
+            "to": [
+             -115.7,
+             33.11
+            ],
+            "mode": "line",
+            "label": "New River",
+            "color": "blue",
+            "seconds": 2.5
+           },
+           {
+            "from": [
+             -115.3675,
+             32.7751
+            ],
+            "via": [
+             [
+              -115.38,
+              32.81
+             ],
+             [
+              -115.52,
+              32.98
+             ],
+             [
+              -115.53,
+              33.12
+             ]
+            ],
+            "to": [
+             -115.5349,
+             33.1249
+            ],
+            "mode": "line",
+            "label": "Alamo River",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The company that had",
+       "photo": "File:Salton Sea Calipatria Fields Aerial (cropped).jpg",
+       "year": 1911,
+       "on_screen_text": "Imperial Valley fields at the south shore"
+      }
+     ]
+    },
+    {
+     "text": "One of those rivers begins in another country. The New River flows north out of Mexicali, and as early as 1961 the regional water board in California described it as polluted by raw sewage from that city. The cleanup has taken decades, and a share of the water that reaches the sea every year still comes across the border.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.722,
+           "lat": 33.069,
+           "span": 3.474
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           },
+           {
+            "name": "Calexico",
+            "lon": -115.4989,
+            "lat": 32.6789,
+            "kind": "pin",
+            "label": "Calexico"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -115.5298,
+             32.7158
+            ],
+            "via": [
+             [
+              -115.6,
+              32.8
+             ],
+             [
+              -115.62,
+              32.98
+             ],
+             [
+              -115.66,
+              33.08
+             ]
+            ],
+            "to": [
+             -115.6656,
+             33.0842
+            ],
+            "mode": "line",
+            "label": "New River",
+            "color": "red",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The cleanup has taken",
+       "photo": "File:20210129161949 IMG 0769 New River Brawley.jpg",
+       "on_screen_text": "The New River at Brawley, 2021"
+      }
+     ]
+    },
+    {
+     "text": "In 1924 and 1928, President Calvin Coolidge signed orders that set aside the land under the lake as a permanent drainage reservoir for the farms of the Imperial and Coachella Valleys. And in 1968, a California law said that the sea's primary use was to collect farm drainage. So by law, the biggest lake in California is a drain.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "1924 & 1928",
+        "label": "the land under the lake set aside as a permanent drainage reservoir",
+        "source": "Public Water Reserve Orders 90 and 114 (Reclamation chronology)"
+       }
+      },
+      {
+       "type": "map",
+       "at": "And in 1968, a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.873,
+           "lat": 33.344,
+           "span": 2.867
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Brawley",
+            "lon": -115.5303,
+            "lat": 32.9787,
+            "kind": "pin",
+            "label": "Brawley"
+           },
+           {
+            "name": "Indio",
+            "lon": -116.2156,
+            "lat": 33.7206,
+            "kind": "pin",
+            "label": "Indio"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1968
+      }
+     ]
+    },
+    {
+     "text": "That is why its shore moves. It barely rains here, so the level of the lake is not set by the weather. It is set by how much water the farms take from the river, and how much of it runs off their fields at the end.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 33.218,
+           "span": 3.666
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -115.5,
+             32.75
+            ],
+            "to": [
+             -115.65,
+             33.15
+            ],
+            "color": "blue",
+            "bend": 0.2,
+            "label": "FARM RUNOFF"
+           },
+           {
+            "from": [
+             -116.2,
+             33.7
+            ],
+            "to": [
+             -116.05,
+             33.5
+            ],
+            "color": "blue",
+            "bend": 0.2
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Heat, Salt and a Smell",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "This is what the sun does to that water. The Imperial Valley gets less than two and a half inches of rain in an average year, against about fourteen in Los Angeles, and over the whole year the daytime high here averages close to ninety degrees.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.907,
+           "lat": 33.375,
+           "span": 5.167
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           },
+           {
+            "name": "San Diego",
+            "lon": -117.1611,
+            "lat": 32.7157,
+            "kind": "city",
+            "label": "San Diego"
+           },
+           {
+            "name": "Imperial",
+            "lon": -115.5694,
+            "lat": 32.8476,
+            "kind": "pin",
+            "label": "Imperial"
+           }
+          ]
+         },
+         {
+          "at": "The Imperial Valley gets",
+          "callouts": [
+           {
+            "where": [
+             -115.4,
+             32.5
+            ],
+            "value": "2.4 IN",
+            "label": "RAIN A YEAR, IMPERIAL",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -116.907,
+           "lat": 33.375,
+           "span": 5.167
+          }
+         },
+         {
+          "at": "against about fourteen in",
+          "callouts": [
+           {
+            "where": [
+             -115.4,
+             32.5
+            ],
+            "value": "2.4 IN",
+            "label": "RAIN A YEAR, IMPERIAL",
+            "color": "red"
+           },
+           {
+            "where": [
+             -118.4,
+             33.5
+            ],
+            "value": "14.3 IN",
+            "label": "LOS ANGELES",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -116.907,
+           "lat": 33.375,
+           "span": 5.167
+          }
+         },
+         {
+          "at": "and over the whole",
+          "callouts": [
+           {
+            "where": [
+             -115.4,
+             32.5
+            ],
+            "value": "89.8 °F",
+            "label": "AVERAGE DAILY HIGH, BRAWLEY",
+            "color": "red"
+           },
+           {
+            "where": [
+             -118.4,
+             33.5
+            ],
+            "value": "74.8 °F",
+            "label": "LOS ANGELES",
+            "color": "blue"
+           }
+          ],
+          "view": {
+           "lon": -116.907,
+           "lat": 33.375,
+           "span": 5.167
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In that heat, the lake loses water off its surface every day, but the salt in it has nowhere to go. Every load of farm drainage brings more salt in, and none of it ever leaves, because the Salton Sea has no outlet at all.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Salton City shore (March 2014) 02.JPG",
+       "on_screen_text": "Salt on the shore at Salton City, 2014"
+      },
+      {
+       "type": "map",
+       "at": "because the Salton Sea",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 33.23,
+           "span": 2.253
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the 1970s, the lake was already about as salty as the ocean. By 2015 it was more than half again as salty, and in December 2025 state samples found it more than twice as salty as the ocean.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Salt in the water, grams per litre",
+        "unit": "",
+        "data": [
+         [
+          "Ocean",
+          35
+         ],
+         [
+          "1974",
+          38
+         ],
+         [
+          "1995",
+          45
+         ],
+         [
+          "2015",
+          57
+         ],
+         [
+          "2025",
+          82
+         ]
+        ],
+        "source": "Reclamation 2016; California Natural Resources Agency 2026 (82-90 g/L, Dec 2025)",
+        "highlight": 4,
+        "reveal": [
+         "and in December 2025"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the 1950s, the state stocked the lake with ocean fish, and for a while its fishing was very productive. But one species after another died out as the salt rose, until only tilapia were left.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Pelicans at the Salton Sea, California, ca.1910 (CHS-4316).jpg",
+       "year": 1910,
+       "on_screen_text": "Pelicans on the young lake, c. 1910"
+      },
+      {
+       "type": "photo",
+       "at": "But one species after",
+       "photo": "File:Dried Tilapia Skeletons (17895923428).jpg",
+       "on_screen_text": "Dried tilapia on the shore, 2015"
+      }
+     ]
+    },
+    {
+     "text": "Then came the die-offs. In 1992, an estimated hundred and fifty thousand eared grebes died here, and in 1996 avian botulism killed more than a thousand endangered brown pelicans. Two years later, in a single August, about seven point six million fish suffocated when an algae bloom used up the oxygen in the water.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Dead Fish and Piers (17897600129).jpg",
+       "on_screen_text": "Dead fish along the shore, 2015"
+      },
+      {
+       "type": "stat",
+       "at": "Two years later, in",
+       "stat": {
+        "value": "7.6 million",
+        "label": "fish dead in a single August, 1998",
+        "source": "Reclamation chronology"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Those deaths mattered far beyond this lake. California has lost ninety to ninety-five percent of its original wetlands, so birds travelling the Pacific Flyway, the great bird route down the western side of the continent, have few places left to rest. A refuge was set aside on the south shore in 1930, and the Fish and Wildlife Service says it once had the most diverse mix of bird species of any national wildlife refuge in the country.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -118.249,
+           "lat": 35.393,
+           "span": 21.218
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           },
+           {
+            "name": "San Diego",
+            "lon": -117.1611,
+            "lat": 32.7157,
+            "kind": "city",
+            "label": "San Diego"
+           }
+          ]
+         },
+         {
+          "at": "so birds travelling the",
+          "arrows": [
+           {
+            "from": [
+             -121.5,
+             42.5
+            ],
+            "to": [
+             -116.2,
+             33.6
+            ],
+            "color": "blue",
+            "bend": 0.15,
+            "label": "PACIFIC FLYWAY"
+           }
+          ],
+          "view": {
+           "lon": -118.249,
+           "lat": 38.026,
+           "span": 37.247
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "A refuge was set",
+       "photo": "File:Salton Sea Offers Wintering Area for American White Pelicans (23220460656).jpg",
+       "on_screen_text": "American white pelicans at the refuge, 2015"
+      }
+     ]
+    },
+    {
+     "text": "And on the tenth of September 2012, people across Los Angeles woke up to a smell of rotten eggs, more than a hundred and fifty miles from this lake. Air officials traced hydrogen sulfide rising from the sea after a storm stirred up its bottom, though they stopped short of calling it certain. Imagine selling a lakefront house after that.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.921,
+           "lat": 33.53,
+           "span": 3.988
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -115.85,
+             33.35
+            ],
+            "to": [
+             -118.1,
+             34.0
+            ],
+            "color": "red",
+            "bend": 0.15,
+            "label": "THE SMELL, SEPTEMBER 2012"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 2012
+      },
+      {
+       "type": "photo",
+       "at": "Imagine selling a lakefront",
+       "photo": "File:Salton City (March 2014) 05.JPG",
+       "on_screen_text": "Salton City, 2014"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Riviera That Came and Went",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "And yet, for a while, people did come here, and some of the first were sent by the government. During the Second World War, the lake was busy with fishermen, because German submarines made the open ocean dangerous, and the Navy flew its seaplanes from a base on the southwest shore.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Sounding in Salton Sea for seaplane landing site.jpg",
+       "year": 1942,
+       "on_screen_text": "The Navy sounds the lake for seaplanes, 1942"
+      },
+      {
+       "type": "map",
+       "at": "and the Navy flew",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Navy seaplane base",
+            "lon": -115.95,
+            "lat": 33.16,
+            "kind": "pin",
+            "label": "Navy seaplane base"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenant Colonel Paul Tibbets, flew all the way from Wendover, Utah, to drop dummy bombs into the Salton Sea. They were practising with a new weapon. On the sixth of August 1945, Tibbets and his crew, in the Enola Gay, dropped the first atomic bomb on Hiroshima.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.3,
+           "lat": 36.955,
+           "span": 30.841
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Wendover, Utah",
+            "lon": -114.0367,
+            "lat": 40.7369,
+            "kind": "pin",
+            "label": "Wendover, Utah"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.0367,
+             40.7369
+            ],
+            "via": [],
+            "to": [
+             -115.83,
+             33.32
+            ],
+            "mode": "air",
+            "label": "B-29 practice runs, 1944-45",
+            "color": "red",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1944
+      },
+      {
+       "type": "stat",
+       "at": "On the sixth of",
+       "stat": {
+        "value": "August 6, 1945",
+        "label": "Tibbets and the Enola Gay drop the first atomic bomb",
+        "source": "US Air Force history"
+       }
+      }
+     ]
+    },
+    {
+     "text": "The military left one strange town behind. East of the lake, near Niland, the Marines trained artillery crews at Camp Dunlap, which opened in 1942. When the camp was torn down, only its concrete floors were left in the desert, and people began to park their trailers on them: snowbirds in winter, drifters and artists all year round. It is called Slab City, and at its gate stands Salvation Mountain, a whole hillside painted in bright colours by a man named Leonard Knight, who began it in 1984.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 33.23,
+           "span": 2.253
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Niland",
+            "lon": -115.5186,
+            "lat": 33.24,
+            "kind": "pin",
+            "label": "Niland"
+           },
+           {
+            "name": "Slab City",
+            "lon": -115.4664,
+            "lat": 33.2592,
+            "kind": "pin",
+            "label": "Slab City"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1942
+      },
+      {
+       "type": "map",
+       "at": "When the camp was",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.47,
+           "lat": 33.258,
+           "span": 0.22
+          },
+          "places": [
+           {
+            "name": "Slab City",
+            "lon": -115.4664,
+            "lat": 33.2592,
+            "kind": "pin",
+            "label": "Slab City"
+           },
+           {
+            "name": "Salvation Mountain",
+            "lon": -115.4729,
+            "lat": 33.2542,
+            "kind": "pin",
+            "label": "Salvation Mountain"
+           }
+          ]
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -115.47,
+           "lat": 33.258,
+           "span": 0.136
+          }
+         },
+         {
+          "at": 47,
+          "view": {
+           "lon": -115.47,
+           "lat": 33.258,
+           "span": 0.218
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It is called Slab",
+       "photo": "File:Slab City Salvation Mountain.jpg",
+       "from_map": [
+        -115.4729,
+        33.2542
+       ],
+       "on_screen_text": "Salvation Mountain at the gate of Slab City"
+      }
+     ]
+    },
+    {
+     "text": "After the war, the lake became a playground. In 1955 the state opened Salton Sea State Park, which at the time was the largest state park in California, and boaters, water-skiers and anglers filled its beaches on weekends.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "State park",
+            "lon": -115.92,
+            "lat": 33.5,
+            "kind": "pin",
+            "label": "State park"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1955
+      },
+      {
+       "type": "photo",
+       "at": "and boaters, water-skiers and",
+       "photo": "File:2018 North Shore Beach and Yacht Club 03.jpg",
+       "on_screen_text": "North Shore, where the boats came in"
+      }
+     ]
+    },
+    {
+     "text": "Salton City's backers brought in politicians, Hollywood names and boat races to show it off, and for a few years the west shore looked like the next Palm Springs, only with a beach.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Salton City (March 2014) 01.JPG",
+       "on_screen_text": "Salton City's west shore, 2014"
+      }
+     ]
+    },
+    {
+     "text": "In 1958, the developer M. Penn Phillips laid out Salton City on the empty west shore, planned for about forty thousand people, with streets, water lines and a marina. Newspaper ads in Los Angeles sold the lots from under two thousand dollars, with ten percent down, and on the opening weekend the company reported four and a quarter million dollars in sales.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.97,
+           "lat": 33.3,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -115.97,
+           "lat": 33.3,
+           "span": 0.149
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       },
+       "year": 1958
+      },
+      {
+       "type": "stat",
+       "at": "Newspaper ads in Los",
+       "stat": {
+        "value": "$1,990",
+        "label": "a lot in Salton City, ten percent down (ad, May 1958)",
+        "source": "Torrance Press, 19 May 1958"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and on the opening",
+       "stat": {
+        "value": "$4.25 million",
+        "label": "sold on the opening weekend, 1958",
+        "source": "company figures, via contemporary press"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Two years later, the North Shore Beach and Yacht Club opened on the other side of the lake, a sleek building by the desert modernist Albert Frey, and at the peak, by some counts, more than a million and a half visitors came to the sea every year. The papers started calling it the Salton Riviera.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:2018 North Shore Beach and Yacht Club 01.jpg",
+       "year": 1960,
+       "on_screen_text": "The North Shore Beach and Yacht Club (1960), Albert Frey"
+      },
+      {
+       "type": "map",
+       "at": "and at the peak,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.35,
+             33.2
+            ],
+            "value": "1.5 MILLION",
+            "label": "VISITORS A YEAR AT THE PEAK",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "But most of the people who bought lots in Salton City never built a house on them. Many bought land as an investment, and then the storms of the 1970s flooded the marina and the shore, and the fish began to die. By the 2010 census, eighty-one percent of the surveyed lots were still empty.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.97,
+           "lat": 33.3,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -115.97,
+           "lat": 33.3,
+           "span": 0.149
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -115.97,
+           "lat": 33.3,
+           "span": 0.238
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "By the 2010 census,",
+       "stat": {
+        "value": "81 %",
+        "label": "of Salton City's surveyed lots still empty, 2010",
+        "source": "US Census Bureau (via Wikipedia)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Salton City has grown since then, to about five thousand people, but they came for cheap land and cheap houses, not for the water. The North Shore yacht club closed after floods in the early 1980s, and today it is a community centre, standing on a shore that the lake has left behind.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_salton_city.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -116.2,
+             33.25
+            ],
+            "value": "5,155",
+            "label": "SALTON CITY, 2020",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The North Shore yacht",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.925,
+           "lat": 33.52,
+           "span": 0.22
+          },
+          "places": [
+           {
+            "name": "North Shore",
+            "lon": -115.9256,
+            "lat": 33.5214,
+            "kind": "pin",
+            "label": "North Shore"
+           }
+          ]
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -115.925,
+           "lat": 33.52,
+           "span": 0.136
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Now look where the people went instead. Since 2000, Indio, at the top of the lake, has grown from about forty-nine thousand people to almost ninety thousand, and the city of Coachella has nearly doubled. To the south, the little city of Imperial has more than doubled, and across the border Mexicali has added almost three hundred thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.141,
+           "lat": 33.515,
+           "span": 3.181
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_indio.geojson@accent",
+           "file:place_coachella.geojson@accent",
+           "file:place_palm_springs.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Indio",
+            "lon": -116.2156,
+            "lat": 33.7206,
+            "kind": "pin",
+            "label": "Indio"
+           },
+           {
+            "name": "Coachella",
+            "lon": -116.1739,
+            "lat": 33.6803,
+            "kind": "pin",
+            "label": "Coachella"
+           }
+          ]
+         },
+         {
+          "at": "Indio, at the top",
+          "callouts": [
+           {
+            "where": [
+             -116.45,
+             33.45
+            ],
+            "value": "89,137",
+            "label": "INDIO, 2020 (49,116 IN 2000)",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -116.141,
+           "lat": 33.515,
+           "span": 3.181
+          }
+         },
+         {
+          "at": "and the city of",
+          "callouts": [
+           {
+            "where": [
+             -116.45,
+             33.45
+            ],
+            "value": "41,941",
+            "label": "COACHELLA, 2020 (22,724 IN 2000)",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -116.141,
+           "lat": 33.515,
+           "span": 3.181
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "To the south, the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.548,
+           "lat": 33.138,
+           "span": 3.752
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_el_centro.geojson@accent",
+           "file:place_brawley.geojson@accent",
+           "file:place_calexico.geojson@accent",
+           "file:place_imperial.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Imperial",
+            "lon": -115.5694,
+            "lat": 32.8476,
+            "kind": "pin",
+            "label": "Imperial"
+           },
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ]
+         },
+         {
+          "at": "the little city of",
+          "callouts": [
+           {
+            "where": [
+             -115.95,
+             32.7
+            ],
+            "value": "20,263",
+            "label": "IMPERIAL, 2020 (7,560 IN 2000)",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -115.548,
+           "lat": 33.138,
+           "span": 3.752
+          }
+         },
+         {
+          "at": "and across the border",
+          "callouts": [
+           {
+            "where": [
+             -115.95,
+             32.7
+            ],
+            "value": "1,049,792",
+            "label": "MEXICALI, 2020 (764,602 IN 2000)",
+            "color": "gold"
+           }
+          ],
+          "view": {
+           "lon": -115.548,
+           "lat": 33.138,
+           "span": 3.752
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Over the same twenty years, Bombay Beach lost more than a third of its people, and Niland, the farm town near the east shore, went from about eleven hundred to fewer than eight hundred. The valleys around the sea are filling up, while the shore of the sea itself is emptying out.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.786,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_niland.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           },
+           {
+            "name": "Niland",
+            "lon": -115.5186,
+            "lat": 33.24,
+            "kind": "pin",
+            "label": "Niland"
+           }
+          ]
+         },
+         {
+          "at": "Bombay Beach lost more",
+          "callouts": [
+           {
+            "where": [
+             -115.45,
+             33.55
+            ],
+            "value": "231",
+            "label": "BOMBAY BEACH, 2020 (366 IN 2000)",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -115.786,
+           "lat": 33.315,
+           "span": 1.607
+          }
+         },
+         {
+          "at": "and Niland, the farm",
+          "callouts": [
+           {
+            "where": [
+             -115.45,
+             33.55
+            ],
+            "value": "756",
+            "label": "NILAND, 2020 (1,143 IN 2000)",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -115.786,
+           "lat": 33.315,
+           "span": 1.607
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The valleys around the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.017,
+           "lat": 33.289,
+           "span": 4.904
+          },
+          "highlight": [
+           "file:region.geojson@red",
+           "file:place_indio.geojson@accent",
+           "file:place_coachella.geojson@accent",
+           "file:place_palm_springs.geojson@accent",
+           "file:place_el_centro.geojson@accent",
+           "file:place_brawley.geojson@accent",
+           "file:place_calexico.geojson@accent",
+           "file:place_imperial.geojson@accent",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Water Goes to the Coast",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Look at the farms south of the lake: the Imperial Valley, green rectangles in the desert, fed by the All-American Canal. Its irrigation district has the biggest single share of Colorado River water in California, three point one million acre-feet a year, and every drop of runoff that reaches the sea comes after those farms.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:The Imperial Valley as seen by Landsat 8, 26 April 2023.png",
+       "on_screen_text": "The Imperial Valley from Landsat 8, April 2023"
+      },
+      {
+       "type": "map",
+       "at": "fed by the All-American",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.267,
+           "lat": 33.061,
+           "span": 3.538
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Yuma",
+            "lon": -114.6277,
+            "lat": 32.6927,
+            "kind": "pin",
+            "label": "Yuma"
+           },
+           {
+            "name": "Calexico",
+            "lon": -115.4989,
+            "lat": 32.6789,
+            "kind": "pin",
+            "label": "Calexico"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.47,
+             32.88
+            ],
+            "via": [
+             [
+              -114.62,
+              32.73
+             ],
+             [
+              -114.8,
+              32.7
+             ],
+             [
+              -115.1,
+              32.7
+             ]
+            ],
+            "to": [
+             -115.4,
+             32.68
+            ],
+            "mode": "line",
+            "label": "All-American Canal",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Its irrigation district has",
+       "stat": {
+        "value": "3.1 million",
+        "label": "acre-feet of Colorado River water a year: the Imperial Irrigation District",
+        "source": "QSA / IID"
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 2003, after years of fighting, California signed a deal called the Quantification Settlement Agreement. The Imperial Valley's farms would use less water, by lining canals and leaving some fields dry, and sell what they saved to San Diego and other cities on the coast. Less water on the fields meant less water running off into the sea.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.353,
+           "lat": 33.326,
+           "span": 5.539
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:county_imperial.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "San Diego",
+            "lon": -117.1611,
+            "lat": 32.7157,
+            "kind": "city",
+            "label": "San Diego"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 2003
+      },
+      {
+       "type": "map",
+       "at": "and sell what they",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.076,
+           "lat": 33.437,
+           "span": 5.982
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:county_imperial.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "San Diego",
+            "lon": -117.1611,
+            "lat": 32.7157,
+            "kind": "city",
+            "label": "San Diego"
+           },
+           {
+            "name": "Los Angeles",
+            "lon": -118.2437,
+            "lat": 34.0522,
+            "kind": "city",
+            "label": "Los Angeles"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -115.6,
+             32.85
+            ],
+            "to": [
+             -117.05,
+             32.75
+            ],
+            "color": "blue",
+            "bend": 0.25,
+            "label": "WATER SOLD TO THE COAST"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "To soften the blow, the deal sent extra water to the lake for fifteen years. That mitigation water ended in the last days of 2017, and the gauge shows what happened next: the lake has been falling faster ever since.",
+     "shots": [
+      {
+       "type": "chart",
+       "at": 0,
+       "chart": {
+        "type": "line",
+        "title": "The lake since 2003, feet (sea level = 0)",
+        "unit": "",
+        "data": [
+         [
+          "2003",
+          -228.4
+         ],
+         [
+          "2005",
+          -228.5
+         ],
+         [
+          "2007",
+          -229.4
+         ],
+         [
+          "2009",
+          -230.8
+         ],
+         [
+          "2011",
+          -231.6
+         ],
+         [
+          "2013",
+          -232.2
+         ],
+         [
+          "2015",
+          -234.1
+         ],
+         [
+          "2017",
+          -235.5
+         ],
+         [
+          "2021",
+          -238.6
+         ],
+         [
+          "2025",
+          -242.6
+         ]
+        ],
+        "source": "USGS gauge 10254005",
+        "highlight": 0
+       }
+      }
+     ]
+    },
+    {
+     "text": "Before 2018, the lake was dropping about half a foot a year. Since then it has been closer to a foot a year, and in July 2026 the gauge read two hundred and forty-four feet below sea level. In 2025, the state counted about eight hundred and ninety thousand acre-feet of water reaching the sea, less than in either of the two years before.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "~1 ft a year",
+        "label": "how fast the lake has dropped since 2018 (half a foot before)",
+        "source": "USGS gauge 10254005"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "and in July 2026",
+       "stat": {
+        "value": "-244 ft",
+        "label": "the lake surface, July 25, 2026",
+        "source": "USGS gauge 10254005"
+       }
+      },
+      {
+       "type": "chart",
+       "at": "In 2025, the state",
+       "chart": {
+        "type": "bar",
+        "title": "Water reaching the sea, thousand acre-feet",
+        "unit": "",
+        "data": [
+         [
+          "2023",
+          987
+         ],
+         [
+          "2024",
+          906
+         ],
+         [
+          "2025",
+          890
+         ]
+        ],
+        "source": "California Natural Resources Agency, SSMP 2026",
+        "highlight": 2
+       }
+      }
+     ]
+    },
+    {
+     "text": "Every foot it drops uncovers more of the old lake bed, a crust of salt, silt and whatever the farm water carried in for a century. The state now counts more than twenty thousand acres of it lying open, and when the desert wind blows, that dust blows straight into the towns around the shore.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.66,
+           "lat": 33.19,
+           "span": 0.3
+          },
+          "compare": {
+           "before": "2017-06-01/2017-08-15",
+           "after": "2025-06-01/2025-08-15",
+           "label_before": "SUMMER 2017",
+           "label_after": "SUMMER 2025",
+           "seconds": 3.0
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and when the desert",
+       "photo": "File:Dust to dust (27896476409).jpg",
+       "on_screen_text": "Bombay Beach, 2017"
+      }
+     ]
+    },
+    {
+     "text": "A study led by the University of Southern California followed more than seven hundred children in this area and found that about one in four had asthma, around three times the national rate. Children living closest to the sea, with more hours of dust storms a year, wheezed more.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.786,
+           "lat": 33.329,
+           "span": 1.717
+          },
+          "highlight": [
+           "file:region.geojson@red",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red",
+           "file:place_niland.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "found that about one",
+       "stat": {
+        "value": "24 %",
+        "label": "of 722 children had asthma (about 8 % nationally)",
+        "source": "USC-led study, Environmental Research 2024"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Another study, led by the University of California, Irvine, and published in 2025, found that children living near the sea had weaker lungs after dust events. So the families who stay here do it with the windows shut, and very few new ones choose to come.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Salton City (March 2014) 05.JPG",
+       "on_screen_text": "Salton City, 2014"
+      },
+      {
+       "type": "photo",
+       "at": "So the families who",
+       "photo": "File:Trailer Homes (18083895285).jpg",
+       "on_screen_text": "Bombay Beach, 2015"
+      }
+     ]
+    },
+    {
+     "text": "The state's answer is a ring of new ponds at the south end, nine and a half thousand acres of shallow water to hold down the dust and give the birds a home, at a cost of nearly half a billion dollars. The first of them filled in March 2025. But they protect a part of the shore, not a whole lake.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.69,
+           "lat": 33.11,
+           "span": 0.26
+          },
+          "date": "2025-04-01/2025-06-30"
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -115.69,
+           "lat": 33.11,
+           "span": 0.161
+          },
+          "date": "2025-04-01/2025-06-30"
+         },
+         {
+          "at": 22,
+          "view": {
+           "lon": -115.69,
+           "lat": 33.11,
+           "span": 0.258
+          },
+          "date": "2025-04-01/2025-06-30"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "at a cost of",
+       "stat": {
+        "value": "~$0.5 billion",
+        "label": "for about 9,500 acres of shallow ponds",
+        "source": "California Natural Resources Agency, 2026"
+       }
+      },
+      {
+       "type": "map",
+       "at": "But they protect a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Heat Under the Lake",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "There is one more thing under this lake, and it might change the story. Here, at the south end, the San Andreas Fault runs out into the basin, the ground is pulling apart, and very hot, very salty water lies a mile or more below the surface. Since 1982, power plants on the south shore, about ten of them today, have pumped it up to make electricity.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.93,
+           "lat": 33.415,
+           "span": 3.703
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "arrows": [
+           {
+            "from": [
+             -116.4,
+             33.9
+            ],
+            "to": [
+             -115.75,
+             33.35
+            ],
+            "color": "red",
+            "bend": 0.05,
+            "label": "SAN ANDREAS FAULT"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Since 1982, power plants",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.6,
+           "lat": 33.17,
+           "span": 0.26
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "have pumped it up",
+       "photo": "File:J.M. Leathers Geothermal Plant.jpg",
+       "on_screen_text": "A geothermal power plant on the south shore"
+      }
+     ]
+    },
+    {
+     "text": "And the ground here is still on the move. Near Niland, a bubbling mud spring that people had known since the 1950s began to travel around 2016, creeping across the desert toward the main railroad line and State Route 111. In 2019, Caltrans closed the highway for about two weeks and spent eleven point seven million dollars on a detour, with channels beneath the road, so the mud could pass underneath.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Salton Sea mud volcano.jpg",
+       "from_map": [
+        -115.52,
+        33.24
+       ],
+       "on_screen_text": "A mud volcano near Niland"
+      },
+      {
+       "type": "map",
+       "at": "In 2019, Caltrans closed",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.52,
+           "lat": 33.25,
+           "span": 0.35
+          },
+          "highlight": [
+           "file:place_niland.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Niland",
+            "lon": -115.5186,
+            "lat": 33.24,
+            "kind": "pin",
+            "label": "Niland"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 2019
+      }
+     ]
+    },
+    {
+     "text": "That brine is full of lithium, the metal in electric car batteries. In 2023, a study led by the Lawrence Berkeley National Laboratory estimated that the deposits here could hold more than three point four million tons of it, enough for more than three hundred and seventy-five million batteries.",
+     "shots": [
+      {
+       "type": "stat",
+       "at": 0,
+       "stat": {
+        "value": "3.4 million t",
+        "label": "lithium in the brine under the lake (estimate)",
+        "source": "Lawrence Berkeley National Laboratory, 2023"
+       }
+      },
+      {
+       "type": "stat",
+       "at": "enough for more than",
+       "stat": {
+        "value": "375 million",
+        "label": "electric car batteries",
+        "source": "Lawrence Berkeley National Laboratory, 2023"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Companies are racing to pull it out, and with them come promises of jobs and new towns. But the first big project is stuck in court, because in August 2026 a state appeals court found that the county had not shown there is enough Colorado River water to run it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.6,
+           "lat": 33.17,
+           "span": 0.26
+          }
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -115.6,
+           "lat": 33.17,
+           "span": 0.161
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "But the first big",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.267,
+           "lat": 32.993,
+           "span": 4.054
+          },
+          "highlight": [
+           "file:region.geojson@neutral"
+          ],
+          "places": [
+           {
+            "name": "Yuma",
+            "lon": -114.6277,
+            "lat": 32.6927,
+            "kind": "pin",
+            "label": "Yuma"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -114.47,
+             32.9
+            ],
+            "via": [
+             [
+              -114.6,
+              32.75
+             ],
+             [
+              -114.72,
+              32.62
+             ]
+            ],
+            "to": [
+             -114.7891,
+             32.4732
+            ],
+            "mode": "line",
+            "label": "Colorado River",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 2026
+      }
+     ]
+    },
+    {
+     "text": "So it comes back to water again. A river made this lake by accident, farms have kept it alive with what they throw away, and a deal with the coast is now taking it back. The people here live where the water is decided, in the valleys and across the border, not where it ends up.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.442,
+           "lat": 33.031,
+           "span": 3.76
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "routes": [
+           {
+            "from": [
+             -115.3,
+             32.55
+            ],
+            "via": [
+             [
+              -115.5,
+              32.75
+             ],
+             [
+              -115.55,
+              32.98
+             ]
+            ],
+            "to": [
+             -115.62,
+             33.18
+            ],
+            "mode": "line",
+            "label": "",
+            "color": "blue",
+            "seconds": 2.5
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The people here live",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.017,
+           "lat": 33.27,
+           "span": 5.049
+          },
+          "highlight": [
+           "file:region.geojson@neutral",
+           "file:place_indio.geojson@accent",
+           "file:place_coachella.geojson@accent",
+           "file:place_palm_springs.geojson@accent",
+           "file:place_el_centro.geojson@accent",
+           "file:place_brawley.geojson@accent",
+           "file:place_calexico.geojson@accent",
+           "file:place_imperial.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           },
+           {
+            "name": "Palm Springs",
+            "lon": -116.5453,
+            "lat": 33.8303,
+            "kind": "city",
+            "label": "Palm Springs"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Back at Bombay Beach, the water that drowned the town in 1976 is now far out across the flats, and every year it is a little farther away. The town did not move. The lake did, and whether anyone ever moves to its shore again will be decided by water that never reaches it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.24
+          },
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ]
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.149
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The town did not",
+       "photo": "File:Bombay Beach at Sunset - Flickr - RuggyBearLA.jpg",
+       "on_screen_text": "Bombay Beach"
+      }
+     ]
+    },
+    {
+     "text": "If lithium did bring jobs and new homes to the shore of the Salton Sea, would you move there, or would you stay away from the dust? Tell us in the comments.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          },
+          "highlight": [
+           "file:region.geojson@red",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": "If lithium did bring",
+      "text": "Would you move to the Salton Sea, or stay away from the dust?"
+     }
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives at the Salton Sea",
+  "title_candidates": [
+   "Why Almost Nobody Lives at the Salton Sea",
+   "The Lake That Left Its Towns Behind",
+   "Why the Salton Sea Is Emptying Out"
+  ],
+  "description": "In 1976 a tropical storm put Bombay Beach under water. Today the Salton Sea, California's biggest lake, is fifteen feet lower, and only about 10,000 people live around it while a million live in Mexicali just to the south. Why? We follow the 1905 flood that made the lake by accident, the farm drainage that keeps it alive, the salt and the die-offs, the Salton Riviera of the 1950s (Salton City, the North Shore Yacht Club, Tibbets' B-29s, Slab City), the 2003 water deal with the coast, the dust from the old lake bed, and the lithium under the south shore.",
+  "tags": [
+   "Salton Sea",
+   "Bombay Beach",
+   "Salton City",
+   "Imperial Valley",
+   "Coachella Valley",
+   "Mexicali",
+   "Slab City",
+   "Salvation Mountain",
+   "North Shore Yacht Club",
+   "Colorado River",
+   "lithium",
+   "Lithium Valley",
+   "why nobody lives at the Salton Sea"
+  ],
+  "hashtags": [
+   "SaltonSea",
+   "California",
+   "Geography"
+  ],
+  "pinned_comment": "If lithium did bring jobs and new homes to the shore of the Salton Sea, would you move there, or would you stay away from the dust? Tell us below."
+ }
+}

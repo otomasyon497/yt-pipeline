@@ -301,7 +301,7 @@ P("P19",
 # ================================================================== 4. The Riviera That Came and Went
 P("P20",
   photo(0, PH_SEAPLANE, "The Navy sounds the lake for seaplanes, 1942"),
-  m("and the Navy flew", v(LK(), highlight=[REG], places=[pin("Navy seaplane base", -115.95, 33.16)])))
+  m("and the Navy flew", v(LK(), highlight=[REG], places=[pin("Navy seaplane base", -115.92, 33.18)])))
 P("P21",
   m(0, v(WENV, highlight=[REGR], places=[WENDOVER],
          routes=[{"from": [WENDOVER["lon"], WENDOVER["lat"]], "via": [], "to": [-115.83, 33.32], "mode": "air",

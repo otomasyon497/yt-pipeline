@@ -4,108 +4,108 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 
 | # | Where | Kind | Claim | Source | Status |
 |---|---|---|---|---|---|
-| 1 | c01p01 | narration | In 1976, a tropical storm put the whole town of Bombay Beach under water, on the shore of the Salton Sea, a lake bigger than Lake Tahoe. | | |
-| 2 | c01p01 | narration | Look south on the map: across the border, over a million live in Mexicali. | | |
-| 3 | c01p01 | narration | Around this whole lake live about 10,000. | | |
-| 4 | c01p03 | narration | Today on Ink & Orbit, we will also find out why the crew that dropped the first atomic bomb practised over this lake, but the first reason is the one you can see from the beach itself. | | |
-| 5 | c01p03 | on screen | Sounding the lake for a seaplane landing site, 1942 | | |
-| 6 | c02p01 | narration | This is Bombay Beach today, a grid of small streets on the eastern shore, home to about two hundred and thirty people at the last census, down from three hundred and sixty-six in 2000. | | |
-| 7 | c02p01 | on screen | Bombay Beach, 2017 | | |
-| 8 | c02p02 | narration | Desert Shores and Salton Sea Beach, on the west side, have about sixteen hundred people between them, and Salton City, the biggest, has about five thousand. | | |
-| 9 | c02p02 | narration | Add them all up, with North Shore and Bombay Beach, and the shore of the biggest lake in California holds roughly as many people as one small suburb. | | |
-| 10 | c02p03 | narration | In September 1976, Tropical Storm Kathleen dumped heavy rain on the desert, and the sea rose into Bombay Beach and Salton City. | | |
-| 11 | c02p03 | on screen | Bombay Beach, 2008 | | |
-| 12 | c02p04 | narration | The sea kept rising, slowly, until the middle of the 1990s. | | |
-| 13 | c02p04 | narration | The gauge near Westmorland, at the south end, recorded its highest level in April 1995, more than two hundred and twenty-six feet below sea level. | | |
-| 14 | c02p04 | narration | Then the water turned around, and since 2003 it has dropped about fifteen feet, and it has fallen almost twice as fast since 2018 as it did before. | | |
-| 15 | c02p04 | chart | Lake surface, feet (sea level = 0): 1995 -227.1, 2000 -227.8, 2003 -228.4, 2006 -228.9, 2009 -230.8, 2012 -231.9, 2015 -234.1, 2018 -236.4, 2021 -238.6, 2025 -242.6 | USGS gauge 10254005 | |
-| 16 | c02p05 | on screen | Salt crust on the old lake bed (photo c. 1900s) | | |
-| 17 | c02p06 | on screen | Mud in Bombay Beach after a storm, 2010 (FEMA) | | |
-| 18 | c03p01 | on screen | The old shoreline of Lake Cahuilla, c. 1903 | | |
-| 19 | c03p02 | narration | In 1901, a private company, the California Development Company, dug the Alamo Canal to bring Colorado River water by gravity to the farms of the new Imperial Valley. | | |
-| 20 | c03p02 | narration | By 1904 silt had blocked it, so engineers cut a temporary opening in the riverbank. | | |
-| 21 | c03p02 | narration | In 1905 a series of floods tore that opening wide, and the whole river turned north into the basin. | | |
-| 22 | c03p03 | narration | For nearly two years, most of the Colorado poured into the desert, and the Southern Pacific Railroad had to move its tracks away from the rising water. | | |
-| 23 | c03p03 | narration | In early 1907, the railroad finally closed the break, dumping train loads of rock into the gap, and the lake it left stood about a hundred and ninety-seven feet below sea level. | | |
-| 24 | c03p03 | on screen | The canal flooded by the Colorado River, c. 1905 | | |
-| 25 | c03p04 | narration | In 1909, the government added twelve thousand acres to their reservation, nine thousand of them already under water, and it took until 2000 for Congress to pay the tribe for land that the farm drainage had kept drowned. | | |
-| 26 | c03p05 | narration | The company that had caused the flood went bankrupt, and in 1911 the farmers voted to form their own irrigation district to take over its canals. | | |
-| 27 | c03p05 | on screen | The Imperial Valley and the Salton Sea from the air (1917-64) | | |
-| 28 | c03p06 | narration | One of those rivers begins in another country. | | |
-| 29 | c03p06 | narration | The New River flows north out of Mexicali, and as early as 1961 the regional water board in California described it as polluted by raw sewage from that city. | | |
-| 30 | c03p07 | narration | In 1924 and 1928, President Calvin Coolidge signed orders that set aside the land under the lake as a permanent drainage reservoir for the farms of the Imperial and Coachella Valleys. | | |
-| 31 | c03p07 | narration | And in 1968, a California law said that the sea's primary use was to collect farm drainage. | | |
-| 32 | c03p07 | stat card | 1924 & 1928: the land under the lake set aside as a permanent drainage reservoir | Public Water Reserve Orders 90 and 114 (Reclamation chronology) | |
-| 33 | c04p01 | narration | The Imperial Valley gets less than two and a half inches of rain in an average year, against about fourteen in Los Angeles, and over the whole year the daytime high here averages close to ninety degrees. | | |
-| 34 | c04p02 | narration | Every load of farm drainage brings more salt in, and none of it ever leaves, because the Salton Sea has no outlet at all. | | |
-| 35 | c04p03 | narration | In the 1970s, the lake was already about as salty as the ocean. | | |
-| 36 | c04p03 | narration | By 2015 it was more than half again as salty, and in December 2025 state samples found it more than twice as salty as the ocean. | | |
-| 37 | c04p03 | chart | Salt in the water, grams per litre: Ocean 35, 1974 38, 1995 45, 2015 57, 2025 82 | Reclamation 2016; California Natural Resources Agency 2026 (82-90 g/L, Dec 2025) | |
-| 38 | c04p04 | narration | In the 1950s, the state stocked the lake with ocean fish, and for a while its fishing was very productive. | | |
-| 39 | c04p04 | narration | But one species after another died out as the salt rose, until only tilapia were left. | | |
-| 40 | c04p04 | on screen | Pelicans on the young lake, c. 1910 | | |
-| 41 | c04p04 | stat card | Tilapia: the last fish still living in the lake | Reclamation chronology | |
-| 42 | c04p05 | narration | In 1992, an estimated hundred and fifty thousand eared grebes died here, and in 1996 avian botulism killed more than a thousand endangered brown pelicans. | | |
-| 43 | c04p05 | narration | Two years later, in a single August, about seven point six million fish suffocated when an algae bloom used up the oxygen in the water. | | |
-| 44 | c04p05 | stat card | 7.6 million: fish dead in a single August, 1998 | Reclamation chronology | |
-| 45 | c04p06 | narration | California has lost ninety to ninety-five percent of its original wetlands, so birds travelling the Pacific Flyway, the great bird route down the western side of the continent, have few places left to rest. | | |
-| 46 | c04p06 | narration | A refuge was set aside on the south shore in 1930, and the Fish and Wildlife Service says it once had the most diverse mix of bird species of any national wildlife refuge in the country. | | |
-| 47 | c04p06 | on screen | The wildlife refuge on the south shore, 2016 | | |
-| 48 | c04p07 | narration | And on the tenth of September 2012, people across Los Angeles woke up to a smell of rotten eggs, more than a hundred and fifty miles from this lake. | | |
-| 49 | c04p07 | on screen | The shore at Salton City, 2014 | | |
-| 50 | c05p01 | narration | During the Second World War, the lake was busy with fishermen, because German submarines made the open ocean dangerous, and the Navy flew its seaplanes from a base on the southwest shore. | | |
-| 51 | c05p01 | on screen | The Navy sounds the lake for seaplanes, 1942 | | |
-| 52 | c05p02 | narration | In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenant Colonel Paul Tibbets, flew all the way from Wendover, Utah, to drop dummy bombs into the Salton Sea. | | |
-| 53 | c05p02 | narration | On the sixth of August 1945, Tibbets and his crew, in the Enola Gay, dropped the first atomic bomb on Hiroshima. | | |
-| 54 | c05p02 | stat card | August 6, 1945: Tibbets and the Enola Gay drop the first atomic bomb | US Air Force history | |
-| 55 | c05p03 | narration | The military left one strange town behind. | | |
-| 56 | c05p03 | narration | East of the lake, near Niland, the Marines trained artillery crews at Camp Dunlap, which opened in 1942. | | |
-| 57 | c05p03 | narration | It is called Slab City, and at its gate stands Salvation Mountain, a whole hillside painted in bright colours by a man named Leonard Knight, who began it in 1984. | | |
-| 58 | c05p04 | narration | In 1955 the state opened Salton Sea State Park, which at the time was the largest state park in California, and boaters, water-skiers and anglers filled its beaches on weekends. | | |
-| 59 | c05p04 | on screen | North Shore, where the boats came in (2007) | | |
-| 60 | c05p06 | narration | In 1958, the developer M. | | |
-| 61 | c05p06 | narration | Penn Phillips laid out Salton City on the empty west shore, planned for about forty thousand people, with streets, water lines and a marina. | | |
-| 62 | c05p06 | narration | Newspaper ads in Los Angeles sold the lots from under two thousand dollars, with ten percent down, and on the opening weekend the company reported four and a quarter million dollars in sales. | | |
-| 63 | c05p06 | stat card | $1,990: a lot in Salton City, ten percent down (ad, May 1958) | Torrance Press, 19 May 1958 | |
-| 64 | c05p06 | stat card | $4.25 million: sold on the opening weekend, 1958 | company figures, via contemporary press | |
-| 65 | c05p07 | narration | Two years later, the North Shore Beach and Yacht Club opened on the other side of the lake, a sleek building by the desert modernist Albert Frey, and at the peak, by some counts, more than a million and a half visitors came to the sea every year. | | |
-| 66 | c05p07 | on screen | The North Shore Beach and Yacht Club (built 1960), 2007 | | |
-| 67 | c05p08 | narration | Many bought land as an investment, and then the storms of the 1970s flooded the marina and the shore, and the fish began to die. | | |
-| 68 | c05p08 | narration | By the 2010 census, eighty-one percent of the surveyed lots were still empty. | | |
-| 69 | c05p08 | stat card | 81 %: of Salton City's surveyed lots still empty, 2010 | US Census Bureau (via Wikipedia) | |
-| 70 | c05p09 | narration | Salton City has grown since then, to about five thousand people, but they came for cheap land and cheap houses, not for the water. | | |
-| 71 | c05p09 | narration | The North Shore yacht club closed after floods in the early 1980s, and today it is a community centre, standing on a shore that the lake has left behind. | | |
-| 72 | c05p10 | narration | Since 2000, Indio, at the top of the lake, has grown from about forty-nine thousand people to almost ninety thousand, and the city of Coachella has nearly doubled. | | |
-| 73 | c05p10 | narration | To the south, the little city of Imperial has more than doubled, and across the border Mexicali has added almost three hundred thousand people. | | |
-| 74 | c05p11 | narration | Over the same twenty years, Bombay Beach lost more than a third of its people, and Niland, the farm town near the east shore, went from about eleven hundred to fewer than eight hundred. | | |
-| 75 | c06p01 | narration | Its irrigation district has the biggest single share of Colorado River water in California, three point one million acre-feet a year, and every drop of runoff that reaches the sea comes after those farms. | | |
-| 76 | c06p01 | on screen | The Imperial Valley from Landsat 8, April 2023 | | |
-| 77 | c06p01 | stat card | 3.1 million: acre-feet of Colorado River water a year: the Imperial Irrigation District | QSA / IID | |
-| 78 | c06p02 | narration | In 2003, after years of fighting, California signed a deal called the Quantification Settlement Agreement. | | |
-| 79 | c06p03 | narration | That mitigation water ended in the last days of 2017, and the gauge shows what happened next: the lake has been falling faster ever since. | | |
-| 80 | c06p03 | chart | The lake since 2003, feet (sea level = 0): 2003 -228.4, 2005 -228.5, 2007 -229.4, 2009 -230.8, 2011 -231.6, 2013 -232.2, 2015 -234.1, 2017 -235.5, 2021 -238.6, 2025 -242.6 | USGS gauge 10254005 | |
-| 81 | c06p04 | narration | Before 2018, the lake was dropping about half a foot a year. | | |
-| 82 | c06p04 | narration | Since then it has been closer to a foot a year, and in July 2026 the gauge read two hundred and forty-four feet below sea level. | | |
-| 83 | c06p04 | narration | In 2025, the state counted about eight hundred and ninety thousand acre-feet of water reaching the sea, less than in either of the two years before. | | |
-| 84 | c06p04 | stat card | ~1 ft a year: how fast the lake has dropped since 2018 (half a foot before) | USGS gauge 10254005 | |
-| 85 | c06p04 | stat card | -244 ft: the lake surface, July 25, 2026 | USGS gauge 10254005 | |
-| 86 | c06p04 | chart | Water reaching the sea, thousand acre-feet: 2023 987, 2024 906, 2025 890 | California Natural Resources Agency, SSMP 2026 | |
-| 87 | c06p05 | narration | The state now counts more than twenty thousand acres of it lying open, and when the desert wind blows, that dust blows straight into the towns around the shore. | | |
-| 88 | c06p05 | on screen | Bombay Beach, 2017 | | |
-| 89 | c06p06 | narration | A study led by the University of Southern California followed more than seven hundred children in this area and found that about one in four had asthma, around three times the national rate. | | |
-| 90 | c06p06 | stat card | 24 %: of 722 children had asthma (about 8 % nationally) | USC-led study, Environmental Research 2024 | |
-| 91 | c06p07 | narration | Another study, led by the University of California, Irvine, and published in 2025, found that children living near the sea had weaker lungs after dust events. | | |
-| 92 | c06p07 | on screen | Near Salton City, 2014 | | |
-| 93 | c06p08 | narration | The state's answer is a ring of new ponds at the south end, nine and a half thousand acres of shallow water to hold down the dust and give the birds a home, at a cost of nearly half a billion dollars. | | |
-| 94 | c06p08 | narration | The first of them filled in March 2025. | | |
-| 95 | c06p08 | stat card | ~$0.5 billion: for about 9,500 acres of shallow ponds | California Natural Resources Agency, 2026 | |
-| 96 | c07p01 | narration | There is one more thing under this lake, and it might change the story. | | |
-| 97 | c07p01 | narration | Since 1982, power plants on the south shore, about ten of them today, have pumped it up to make electricity. | | |
-| 98 | c07p02 | narration | Near Niland, a bubbling mud spring that people had known since the 1950s began to travel around 2016, creeping across the desert toward the main railroad line and State Route 111. | | |
-| 99 | c07p02 | narration | In 2019, Caltrans closed the highway for about two weeks and spent eleven point seven million dollars on a detour, with channels beneath the road, so the mud could pass underneath. | | |
-| 100 | c07p03 | narration | In 2023, a study led by the Lawrence Berkeley National Laboratory estimated that the deposits here could hold more than three point four million tons of it, enough for more than three hundred and seventy-five million batteries. | | |
-| 101 | c07p03 | stat card | 3.4 million t: lithium in the brine under the lake (estimate) | Lawrence Berkeley National Laboratory, 2023 | |
-| 102 | c07p03 | stat card | 375 million: electric car batteries | Lawrence Berkeley National Laboratory, 2023 | |
-| 103 | c07p04 | narration | But the first big project is stuck in court, because in August 2026 a state appeals court found that the county had not shown there is enough Colorado River water to run it. | | |
-| 104 | c07p06 | narration | Back at Bombay Beach, the water that drowned the town in 1976 is now far out across the flats, and every year it is a little farther away. | | |
-| 105 | c07p06 | on screen | Bombay Beach, 2017 | | |
+| 1 | c01p01 | narration | In 1976, a tropical storm put the whole town of Bombay Beach under water, on the shore of the Salton Sea, a lake bigger than Lake Tahoe. | Wikipedia Salton Sea ref 33 (Kathleen 1976); area 318 sq mi (Pacific Institute) vs Tahoe 191 | verified |
+| 2 | c01p01 | narration | Look south on the map: across the border, over a million live in Mexicali. | INEGI 2020: Mexicali municipality 1,049,792 | verified |
+| 3 | c01p01 | narration | Around this whole lake live about 10,000. | US Census Bureau API (data/places.py), research.md: shore places 10,607 (2020) | own |
+| 4 | c01p03 | narration | Today on Ink & Orbit, we will also find out why the crew that dropped the first atomic bomb practised over this lake, but the first reason is the one you can see from the beach itself. | Reclamation, A Salton Sea Chronology (2016) 1944-45; Wikipedia Salton Sea Test Base | verified |
+| 5 | c01p03 | on screen | Sounding the lake for a seaplane landing site, 1942 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 6 | c02p01 | narration | This is Bombay Beach today, a grid of small streets on the eastern shore, home to about two hundred and thirty people at the last census, down from three hundred and sixty-six in 2000. | US Census Bureau API (data/places.py), research.md: 366 (2000) -> 231 (2020) | verified |
+| 7 | c02p01 | on screen | Bombay Beach, 2017 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 8 | c02p02 | narration | Desert Shores and Salton Sea Beach, on the west side, have about sixteen hundred people between them, and Salton City, the biggest, has about five thousand. | US Census Bureau API (data/places.py), research.md: 1,128 + 508; Salton City 5,155 | verified |
+| 9 | c02p02 | narration | Add them all up, with North Shore and Bombay Beach, and the shore of the biggest lake in California holds roughly as many people as one small suburb. | US Census Bureau API (data/places.py), research.md: sum 10,607 | own |
+| 10 | c02p03 | narration | In September 1976, Tropical Storm Kathleen dumped heavy rain on the desert, and the sea rose into Bombay Beach and Salton City. | Reclamation, A Salton Sea Chronology (2016) 1976/77; Wikipedia ref 33 | verified |
+| 11 | c02p03 | on screen | Bombay Beach, 2008 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 12 | c02p04 | narration | The sea kept rising, slowly, until the middle of the 1990s. | USGS gauge 10254005 (data/level.py -> data/level_out.txt): yearly means rise to 1995 | own |
+| 13 | c02p04 | narration | The gauge near Westmorland, at the south end, recorded its highest level in April 1995, more than two hundred and twenty-six feet below sea level. | USGS gauge 10254005 (data/level.py -> data/level_out.txt): max -226.6 ft on 1995-04-08 | own |
+| 14 | c02p04 | narration | Then the water turned around, and since 2003 it has dropped about fifteen feet, and it has fallen almost twice as fast since 2018 as it did before. | USGS gauge 10254005 (data/level.py -> data/level_out.txt): 2003 -228.45 -> 2026 -243.3; 0.5 vs 0.9 ft/yr | own |
+| 15 | c02p04 | chart | Lake surface, feet (sea level = 0): 1995 -227.1, 2000 -227.8, 2003 -228.4, 2006 -228.9, 2009 -230.8, 2012 -231.9, 2015 -234.1, 2018 -236.4, 2021 -238.6, 2025 -242.6 | USGS gauge 10254005 | own |
+| 16 | c02p05 | on screen | Salt crust on the old lake bed (photo c. 1900s) | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 17 | c02p06 | on screen | Mud in Bombay Beach after a storm, 2010 (FEMA) | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 18 | c03p01 | on screen | The old shoreline of Lake Cahuilla, c. 1903 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 19 | c03p02 | narration | In 1901, a private company, the California Development Company, dug the Alamo Canal to bring Colorado River water by gravity to the farms of the new Imperial Valley. | Reclamation, A Salton Sea Chronology (2016) 1901 | verified |
+| 20 | c03p02 | narration | By 1904 silt had blocked it, so engineers cut a temporary opening in the riverbank. | Reclamation, A Salton Sea Chronology (2016) 1904 | verified |
+| 21 | c03p02 | narration | In 1905 a series of floods tore that opening wide, and the whole river turned north into the basin. | Reclamation, A Salton Sea Chronology (2016) 1905 | verified |
+| 22 | c03p03 | narration | For nearly two years, most of the Colorado poured into the desert, and the Southern Pacific Railroad had to move its tracks away from the rising water. | Reclamation, A Salton Sea Chronology (2016) 1905-07 | verified |
+| 23 | c03p03 | narration | In early 1907, the railroad finally closed the break, dumping train loads of rock into the gap, and the lake it left stood about a hundred and ninety-seven feet below sea level. | Reclamation, A Salton Sea Chronology (2016) 1907 (-197 ft) | verified |
+| 24 | c03p03 | on screen | The canal flooded by the Colorado River, c. 1905 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 25 | c03p04 | narration | In 1909, the government added twelve thousand acres to their reservation, nine thousand of them already under water, and it took until 2000 for Congress to pay the tribe for land that the farm drainage had kept drowned. | Reclamation, A Salton Sea Chronology (2016) 1909; Torres-Martinez Settlement Act 2000 | verified |
+| 26 | c03p05 | narration | The company that had caused the flood went bankrupt, and in 1911 the farmers voted to form their own irrigation district to take over its canals. | Reclamation, A Salton Sea Chronology (2016) 1911 IID formed | verified |
+| 27 | c03p05 | on screen | The Imperial Valley and the Salton Sea from the air (1917-64) | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 28 | c03p06 | narration | One of those rivers begins in another country. | RWQCB 7 New River program | verified |
+| 29 | c03p06 | narration | The New River flows north out of Mexicali, and as early as 1961 the regional water board in California described it as polluted by raw sewage from that city. | RWQCB 7 New River program (1961 resolution) | verified |
+| 30 | c03p07 | narration | In 1924 and 1928, President Calvin Coolidge signed orders that set aside the land under the lake as a permanent drainage reservoir for the farms of the Imperial and Coachella Valleys. | Reclamation, A Salton Sea Chronology (2016) 1924/1928 Public Water Reserve Orders 90 and 114 | verified |
+| 31 | c03p07 | narration | And in 1968, a California law said that the sea's primary use was to collect farm drainage. | Reclamation, A Salton Sea Chronology (2016) 1968 AB 461 | verified |
+| 32 | c03p07 | stat card | 1924 & 1928: the land under the lake set aside as a permanent drainage reservoir | Public Water Reserve Orders 90 and 114 (Reclamation chronology) | verified |
+| 33 | c04p01 | narration | The Imperial Valley gets less than two and a half inches of rain in an average year, against about fourteen in Los Angeles, and over the whole year the daytime high here averages close to ninety degrees. | NOAA 1991-2020 normals (data/climate.py): Imperial 2.38 in, LA 14.25 in, Brawley 89.8 F | verified |
+| 34 | c04p02 | narration | Every load of farm drainage brings more salt in, and none of it ever leaves, because the Salton Sea has no outlet at all. | Reclamation, A Salton Sea Chronology (2016); SSMP 2026 (terminal lake) | verified |
+| 35 | c04p03 | narration | In the 1970s, the lake was already about as salty as the ocean. | Reclamation, A Salton Sea Chronology (2016) 1974 ~38 ppt vs ocean ~35 | verified |
+| 36 | c04p03 | narration | By 2015 it was more than half again as salty, and in December 2025 state samples found it more than twice as salty as the ocean. | Reclamation, A Salton Sea Chronology (2016) 2015 ~57 ppt; CNRA SSMP 2026 82,000-90,000 mg/L Dec 2025 | verified |
+| 37 | c04p03 | chart | Salt in the water, grams per litre: Ocean 35, 1974 38, 1995 45, 2015 57, 2025 82 | Reclamation 2016; California Natural Resources Agency 2026 (82-90 g/L, Dec 2025) | verified |
+| 38 | c04p04 | narration | In the 1950s, the state stocked the lake with ocean fish, and for a while its fishing was very productive. | Reclamation, A Salton Sea Chronology (2016) 1950-56; sargo 'very productive fishery' | verified |
+| 39 | c04p04 | narration | But one species after another died out as the salt rose, until only tilapia were left. | Reclamation, A Salton Sea Chronology (2016) (only tilapia survives) | verified |
+| 40 | c04p04 | on screen | Pelicans on the young lake, c. 1910 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 41 | c04p04 | stat card | Tilapia: the last fish still living in the lake | Reclamation chronology | verified |
+| 42 | c04p05 | narration | In 1992, an estimated hundred and fifty thousand eared grebes died here, and in 1996 avian botulism killed more than a thousand endangered brown pelicans. | Reclamation, A Salton Sea Chronology (2016) 1992, 1996 | verified |
+| 43 | c04p05 | narration | Two years later, in a single August, about seven point six million fish suffocated when an algae bloom used up the oxygen in the water. | Reclamation, A Salton Sea Chronology (2016) Aug 1998 | verified |
+| 44 | c04p05 | stat card | 7.6 million: fish dead in a single August, 1998 | Reclamation chronology | verified |
+| 45 | c04p06 | narration | California has lost ninety to ninety-five percent of its original wetlands, so birds travelling the Pacific Flyway, the great bird route down the western side of the continent, have few places left to rest. | USFWS Sonny Bono Salton Sea NWR pages | verified |
+| 46 | c04p06 | narration | A refuge was set aside on the south shore in 1930, and the Fish and Wildlife Service says it once had the most diverse mix of bird species of any national wildlife refuge in the country. | Reclamation, A Salton Sea Chronology (2016) 1930; USFWS species page | verified |
+| 47 | c04p06 | on screen | The wildlife refuge on the south shore, 2016 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 48 | c04p07 | narration | And on the tenth of September 2012, people across Los Angeles woke up to a smell of rotten eggs, more than a hundred and fifty miles from this lake. | CBS/AP, CS Monitor; South Coast AQMD (said as not certain in the script) | attributed |
+| 49 | c04p07 | on screen | The shore at Salton City, 2014 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 50 | c05p01 | narration | During the Second World War, the lake was busy with fishermen, because German submarines made the open ocean dangerous, and the Navy flew its seaplanes from a base on the southwest shore. | Reclamation, A Salton Sea Chronology (2016) 1941-45; Wikipedia NAAS Salton Sea (1942 seaplane base, west shore) | verified |
+| 51 | c05p01 | on screen | The Navy sounds the lake for seaplanes, 1942 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 52 | c05p02 | narration | In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenant Colonel Paul Tibbets, flew all the way from Wendover, Utah, to drop dummy bombs into the Salton Sea. | Reclamation, A Salton Sea Chronology (2016) 1944-45; Wikipedia Salton Sea Test Base, 509th/393rd at Wendover | verified |
+| 53 | c05p02 | narration | On the sixth of August 1945, Tibbets and his crew, in the Enola Gay, dropped the first atomic bomb on Hiroshima. | US Air Force history (Enola Gay, Hiroshima) | verified |
+| 54 | c05p02 | stat card | August 6, 1945: Tibbets and the Enola Gay drop the first atomic bomb | US Air Force history | verified |
+| 55 | c05p03 | narration | The military left one strange town behind. | framing sentence, no checkable fact | own |
+| 56 | c05p03 | narration | East of the lake, near Niland, the Marines trained artillery crews at Camp Dunlap, which opened in 1942. | Wikipedia Camp Dunlap (opened Oct 1942, artillery training) | verified |
+| 57 | c05p03 | narration | It is called Slab City, and at its gate stands Salvation Mountain, a whole hillside painted in bright colours by a man named Leonard Knight, who began it in 1984. | Wikipedia Slab City; Salvation Mountain (begun 1984) | verified |
+| 58 | c05p04 | narration | In 1955 the state opened Salton Sea State Park, which at the time was the largest state park in California, and boaters, water-skiers and anglers filled its beaches on weekends. | Reclamation, A Salton Sea Chronology (2016) 1955 (largest state park, 120,682 acres) | verified |
+| 59 | c05p04 | on screen | North Shore, where the boats came in (2007) | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 60 | c05p06 | narration | In 1958, the developer M. | Wikipedia M. Penn Phillips; Salton City | verified |
+| 61 | c05p06 | narration | Penn Phillips laid out Salton City on the empty west shore, planned for about forty thousand people, with streets, water lines and a marina. | Wikipedia Salton City (capable of supporting 40,000 residents) | verified |
+| 62 | c05p06 | narration | Newspaper ads in Los Angeles sold the lots from under two thousand dollars, with ten percent down, and on the opening weekend the company reported four and a quarter million dollars in sales. | Torrance Press 19 May 1958 ad ($1,990, 10 % down); opening weekend $4.25 M reported by the company | attributed |
+| 63 | c05p06 | stat card | $1,990: a lot in Salton City, ten percent down (ad, May 1958) | Torrance Press, 19 May 1958 | verified |
+| 64 | c05p06 | stat card | $4.25 million: sold on the opening weekend, 1958 | company figures, via contemporary press | attributed |
+| 65 | c05p07 | narration | Two years later, the North Shore Beach and Yacht Club opened on the other side of the lake, a sleek building by the desert modernist Albert Frey, and at the peak, by some counts, more than a million and a half visitors came to the sea every year. | Reclamation, A Salton Sea Chronology (2016) 1960; NRHP 2015 (Albert Frey); visitors: Wikipedia ref 30 ('by some counts') | attributed |
+| 66 | c05p07 | on screen | The North Shore Beach and Yacht Club (built 1960), 2007 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 67 | c05p08 | narration | Many bought land as an investment, and then the storms of the 1970s flooded the marina and the shore, and the fish began to die. | Wikipedia Salton City / M. Penn Phillips; Reclamation, A Salton Sea Chronology (2016) 1976-77 | verified |
+| 68 | c05p08 | narration | By the 2010 census, eighty-one percent of the surveyed lots were still empty. | 2010 census via Wikipedia Salton City | verified |
+| 69 | c05p08 | stat card | 81 %: of Salton City's surveyed lots still empty, 2010 | US Census Bureau (via Wikipedia) | verified |
+| 70 | c05p09 | narration | Salton City has grown since then, to about five thousand people, but they came for cheap land and cheap houses, not for the water. | US Census Bureau API (data/places.py), research.md: 978 / 3,763 / 5,155 | verified |
+| 71 | c05p09 | narration | The North Shore yacht club closed after floods in the early 1980s, and today it is a community centre, standing on a shore that the lake has left behind. | Wikipedia North Shore Beach and Yacht Club (closed early 1980s, reopened 2010 as community centre) | verified |
+| 72 | c05p10 | narration | Since 2000, Indio, at the top of the lake, has grown from about forty-nine thousand people to almost ninety thousand, and the city of Coachella has nearly doubled. | US Census Bureau API (data/places.py), research.md: Indio 49,116 -> 89,137; Coachella 22,724 -> 41,941 | verified |
+| 73 | c05p10 | narration | To the south, the little city of Imperial has more than doubled, and across the border Mexicali has added almost three hundred thousand people. | US Census Bureau API (data/places.py), research.md; INEGI Mexicali 764,602 -> 1,049,792 | verified |
+| 74 | c05p11 | narration | Over the same twenty years, Bombay Beach lost more than a third of its people, and Niland, the farm town near the east shore, went from about eleven hundred to fewer than eight hundred. | US Census Bureau API (data/places.py), research.md: Bombay Beach -37 %; Niland 1,143 -> 756 | verified |
+| 75 | c06p01 | narration | Its irrigation district has the biggest single share of Colorado River water in California, three point one million acre-feet a year, and every drop of runoff that reaches the sea comes after those farms. | QSA / IID (priority 3, 3.1 MAF) | verified |
+| 76 | c06p01 | on screen | The Imperial Valley from Landsat 8, April 2023 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 77 | c06p01 | stat card | 3.1 million: acre-feet of Colorado River water a year: the Imperial Irrigation District | QSA / IID | verified |
+| 78 | c06p02 | narration | In 2003, after years of fighting, California signed a deal called the Quantification Settlement Agreement. | Reclamation, A Salton Sea Chronology (2016) 2003 QSA | verified |
+| 79 | c06p03 | narration | That mitigation water ended in the last days of 2017, and the gauge shows what happened next: the lake has been falling faster ever since. | QSA mitigation water 15 years, ended 31 Dec 2017 (research.md) | verified |
+| 80 | c06p03 | chart | The lake since 2003, feet (sea level = 0): 2003 -228.4, 2005 -228.5, 2007 -229.4, 2009 -230.8, 2011 -231.6, 2013 -232.2, 2015 -234.1, 2017 -235.5, 2021 -238.6, 2025 -242.6 | USGS gauge 10254005 | own |
+| 81 | c06p04 | narration | Before 2018, the lake was dropping about half a foot a year. | USGS gauge 10254005 (data/level.py -> data/level_out.txt) | own |
+| 82 | c06p04 | narration | Since then it has been closer to a foot a year, and in July 2026 the gauge read two hundred and forty-four feet below sea level. | USGS gauge 10254005 (data/level.py -> data/level_out.txt): -244.0 on 2026-07-25 | own |
+| 83 | c06p04 | narration | In 2025, the state counted about eight hundred and ninety thousand acre-feet of water reaching the sea, less than in either of the two years before. | CNRA SSMP Annual Report 2026, Table 4 | verified |
+| 84 | c06p04 | stat card | ~1 ft a year: how fast the lake has dropped since 2018 (half a foot before) | USGS gauge 10254005 | own |
+| 85 | c06p04 | stat card | -244 ft: the lake surface, July 25, 2026 | USGS gauge 10254005 | own |
+| 86 | c06p04 | chart | Water reaching the sea, thousand acre-feet: 2023 987, 2024 906, 2025 890 | California Natural Resources Agency, SSMP 2026 | verified |
+| 87 | c06p05 | narration | The state now counts more than twenty thousand acres of it lying open, and when the desert wind blows, that dust blows straight into the towns around the shore. | State Water Board May 2026 (~24,490 acres net exposed); SSMP 2026 | verified |
+| 88 | c06p05 | on screen | Bombay Beach, 2017 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 89 | c06p06 | narration | A study led by the University of Southern California followed more than seven hundred children in this area and found that about one in four had asthma, around three times the national rate. | Environmental Research 2024 (722 children, 24 % vs ~8 %) | verified |
+| 90 | c06p06 | stat card | 24 %: of 722 children had asthma (about 8 % nationally) | USC-led study, Environmental Research 2024 | verified |
+| 91 | c06p07 | narration | Another study, led by the University of California, Irvine, and published in 2025, found that children living near the sea had weaker lungs after dust events. | UCI news 14 Oct 2025 (AJRCCM paper, Johnston) | verified |
+| 92 | c06p07 | on screen | Near Salton City, 2014 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |
+| 93 | c06p08 | narration | The state's answer is a ring of new ponds at the south end, nine and a half thousand acres of shallow water to hold down the dust and give the birds a home, at a cost of nearly half a billion dollars. | CNRA SSMP 2026 (SCH ~9,500 acres, ~$0.5 B, first ponds March 2025) | verified |
+| 94 | c06p08 | narration | The first of them filled in March 2025. | CNRA SSMP 2026 | verified |
+| 95 | c06p08 | stat card | ~$0.5 billion: for about 9,500 acres of shallow ponds | California Natural Resources Agency, 2026 | verified |
+| 96 | c07p01 | narration | There is one more thing under this lake, and it might change the story. | USGS PCMSC (San Andreas terminus); USGS NSHM report 124 | verified |
+| 97 | c07p01 | narration | Since 1982, power plants on the south shore, about ten of them today, have pumped it up to make electricity. | BHE Renewables (Unit 1 1982, ~10 plants); Wikipedia Salton Sea Geothermal Field | verified |
+| 98 | c07p02 | narration | Near Niland, a bubbling mud spring that people had known since the 1950s began to travel around 2016, creeping across the desert toward the main railroad line and State Route 111. | Wikipedia Niland Geyser (since 1953, moving since ~2016); Caltrans District 11 | verified |
+| 99 | c07p02 | narration | In 2019, Caltrans closed the highway for about two weeks and spent eleven point seven million dollars on a detour, with channels beneath the road, so the mud could pass underneath. | Caltrans SR-111 Niland Geyser Mitigation Project ($11.7 M, Sept-Oct 2019) | verified |
+| 100 | c07p03 | narration | In 2023, a study led by the Lawrence Berkeley National Laboratory estimated that the deposits here could hold more than three point four million tons of it, enough for more than three hundred and seventy-five million batteries. | LBNL/DOE Nov 2023 (>3,400 kt, >375 M batteries) | verified |
+| 101 | c07p03 | stat card | 3.4 million t: lithium in the brine under the lake (estimate) | Lawrence Berkeley National Laboratory, 2023 | verified |
+| 102 | c07p03 | stat card | 375 million: electric car batteries | Lawrence Berkeley National Laboratory, 2023 | verified |
+| 103 | c07p04 | narration | But the first big project is stuck in court, because in August 2026 a state appeals court found that the county had not shown there is enough Colorado River water to run it. | Cal. 4th District Court of Appeal, 11 Aug 2026 (Hell's Kitchen, water supply) | verified |
+| 104 | c07p06 | narration | Back at Bombay Beach, the water that drowned the town in 1976 is now far out across the flats, and every year it is a little farther away. | USGS gauge 10254005 (data/level.py -> data/level_out.txt); 1976 flood (Reclamation, A Salton Sea Chronology (2016)) | own |
+| 105 | c07p06 | on screen | Bombay Beach, 2017 | Wikimedia Commons file page (date, place and licence checked by episode_check) | verified |

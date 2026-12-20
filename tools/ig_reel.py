@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Instagram posts in their own look (user, 2026-12-21: "more curiosity, more striking, unlike our YouTube style").
 
-The channel narrator says one short line per scene (user, 2026-12-21; ~100 ElevenLabs credits a reel, cached
-per line, the text OK'd by the user first), big centred words on label boxes, fast cuts, the answer held back to the end.
+Music + effects only by default: the user kept the reels without narration (2026-12-20, the silent one got views and
+likes at once). With --voice the channel narrator says one line per scene (~100 credits a reel, cached), big centred words on label boxes, fast cuts, the answer held back to the end.
 Four formats, all built here on this PC (light: Pillow frames piped into Remotion's ffmpeg):
   mystery   question on a strange picture -> three clues -> "guess" countdown -> reveal -> end card (15-20 s)
   number    before/after satellite swipe + one big number (8-10 s)
@@ -33,6 +33,7 @@ import nasa_media  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools"))
 VOICE = json.loads((ROOT / "docs/voice-pace.json").read_text(encoding="utf-8"))
+SPEAK = "--voice" in sys.argv  # narration is opt-in
 
 # A full ffmpeg takes raw frames; Remotion's bundled build has no rawvideo demuxer, so it gets JPEG frames instead.
 FFMPEG_FULL = shutil.which("ffmpeg")
@@ -138,7 +139,7 @@ class Reel:
     def scene(self, seconds: float, draw, say: str | None = None) -> None:
         """draw(t 0..1, sec) -> frame. `say`: the narrator's line, the scene lasts until it ends. One still per scene
         is kept for the check sheet."""
-        if say:
+        if say and SPEAK:
             clip, sec = say_clip(say, self.cache)
             self.events.append((self.t + 0.12, "voice", 1.0, clip))
             seconds = max(seconds, sec + 0.45)
@@ -437,6 +438,9 @@ def make_zoom(t: dict, out: Path) -> float:
 
     steps = []  # [(seconds, [(text, style)]), ...] during the move, each as long as its narrator line
     for k, (sec, words) in enumerate(t["zoom_words"]):
+        if not SPEAK:
+            steps.append((sec, words))
+            continue
         clip, cs = say_clip(t["say"]["zoom"][k], r.cache)
         r.events.append((sum(x for x, _ in steps) + 0.12, "voice", 1.0, clip))
         steps.append((max(sec, cs + 0.4), words))
@@ -566,7 +570,7 @@ def main() -> None:
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
     t = TOPICS[slug](cache)
-    which = sys.argv[2:] or ["mystery", "number", "zoom", "carousel"]
+    which = [a for a in sys.argv[2:] if not a.startswith("--")] or ["mystery", "number", "zoom", "carousel"]
     if "mystery" in which:
         print(f"mystery: {make_mystery(t, out / 'reel_mystery.mp4'):.1f} s", flush=True)
     if "number" in which:

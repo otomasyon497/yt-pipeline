@@ -56,3 +56,6 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
   https://www.instagram.com/inkandorbitmaps/reel/DhLyLxPxTNT/
 - Scheduled (Instagram planner, 20:00 TR): number reel (narrated) 21 Dec, carousel 22 Dec, zoom reel (narrated) 23 Dec.
   FB share off, AI label off.
+- 2026-12-21: the user preferred the reels WITHOUT narration (the silent one got views and likes at once): narrated
+  mystery deleted, silent mystery live https://www.instagram.com/inkandorbitmaps/reel/DhL0Tsixtuq/ ; the narrated
+  number/zoom swapped in the planner for the silent ones (21 and 23 Dec 20:00 TR); carousel 22 Dec unchanged.

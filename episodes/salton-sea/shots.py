@@ -60,7 +60,7 @@ LAKEV = near(-115.83, 33.32, 0.95)       # the whole lake
 BOMV = near(-115.73, 33.35, 0.24)        # Bombay Beach and its flats
 SHOREV = near(-115.85, 33.38, 0.75)      # the shore towns
 GAUGEV = near(-115.75, 33.2, 0.6)        # south end, Westmorland
-FLATV = near(-115.66, 33.19, 0.3)        # south-east shore flats, 2016 vs 2025
+FLATV = near(-115.66, 33.19, 0.3)        # south-east shore flats, 2019 vs 2025
 BASINV = near(-115.9, 33.15, 2.2)        # the basin on the relief
 RIVV = near(-115.2, 32.9, 1.9)           # the 1905 break to the lake
 MEXV = near(-115.58, 32.9, 1.0)          # Mexicali, the New River, the lake's south end
@@ -221,8 +221,8 @@ P("P5",
         highlight=0),
   m("and it has fallen", v(GAUGEV, highlight=[REG], places=[WESTM])))
 P("P6",
-  satm(0, {"view": FLATV, "compare": {"before": "2017-04-01/2017-06-15", "after": "2025-04-01/2025-06-15",
-                                       "label_before": "SPRING 2017", "label_after": "SPRING 2025", "seconds": 3.0}}),
+  satm(0, {"view": FLATV, "compare": {"before": "2019-04-01/2019-06-15", "after": "2025-04-01/2025-06-15",
+                                       "label_before": "SPRING 2019", "label_after": "SPRING 2025", "seconds": 3.0}}),
   photo("and the state counts", PH_SALTCRUST, "Salt crust on the old lake bed (photo c. 1900s)"))
 P("P7",
   photo(0, PH_BOMMUD, "Mud in Bombay Beach after a storm, 2010 (FEMA)"),

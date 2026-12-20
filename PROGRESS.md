@@ -1933,3 +1933,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-21 TR: Salton render 1 (50669190225) FAILED in Prepare after 2 min: searoute 1.7.0 (new release) imports igraph
   at import time (ModuleNotFoundError). Fix: pipeline/requirements.txt searoute>=1.4,<1.7 (1.6.2 rendered Mojave).
   Render 2 started: run 50669688011, watcher in background.
+- 2026-12-21 TR: Salton render 2 (50669688011) FAILED: compare wipe had no Sentinel-2 image for spring 2016 -> wipes now
+  2017->2025 (P6) and 2018->2025 (P30). Render 3: run 50671072087 (watcher b71ifolaa).
+- 2026-12-21 TR: USER ASKED: turn the Instagram account open in Chrome into Ink & Orbit's (username, name, bio, link,
+  photo), delete the old videos, make a Reel from an earlier video and start posting. Account: an older fan page
+  of the user's (17 posts, ~2k followers; its old name stays out of this public repo). Website field is
+  mobile-only on the web -> user changes it in the app to https://www.youtube.com/@inkandorbitmaps. Avatar:
+  Videos/yt-pipeline/channel-art/profile_800.png (copy in scratchpad/insta). Reel: an earlier Short re-encoded < 10 MB.

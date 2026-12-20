@@ -1917,3 +1917,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   the user. Turkish translation for the user: Desktop "Salton Sea - Anlatım Metni (Türkçe).docx" (generator in scratchpad).
   Credits 68,097; full read ~6,787. OPEN: 0 film clips (default asks 2-5); voice needs the user's go.
   NEXT: user OK -> pronunciations.json (Cahuilla, Torres Martinez, Mexicali, Niland, Calexico, Tibbets) -> eleven full read.
+- 2026-12-21 TR: SALTON VOICE DONE (user: "Okudum, seslendirmeye geç"): 50/50 paragraphs, 175 wpm, narration 17:07,
+  credits 61,379 left. pronunciations.json committed. seams: 9 joins flagged (0:26, 0:43, 1:17, 4:44, 7:02, 9:21, 11:20,
+  13:12, 14:10) -> listening file build/eleven/salton-sea/salton-sea_full_listen.mp3 given to the user. NEXT: user's
+  listen OK (re-read only audible joins, --only cXXpYY), then the render (chart_check + episode_check already OK).

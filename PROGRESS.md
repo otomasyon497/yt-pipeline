@@ -1877,3 +1877,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   box 1 -> Texas 'Why the Texas Panhandle Is Emptying Out' (NRngddoDztk), box 2 'İzleyici için en iyisi', Abone ol; all
   17:39:13-17:48:07; saved, reopened, boxes sit on the neon frames. Community: quiz 31 Jan 2027 20:00 TR + card 1 Feb
   02:30 TR scheduled, both listed in Planlananlar. NEXT: pinned comment + A/B check after 31 Jan 23:00Z.
+- 2026-12-20 ~19:00 TR: 7 FEB TOPIC. Same-day demand check (13 candidates): Ozarks FAIL 2, E. Kentucky FAIL 1, Everglades,
+  N. Dakota, Labrador, Yukon, Scablands, Big Sur, Molokai FAIL; PASS Salton Sea 9 (all on topic), Baja California 4,
+  E. Washington 4 (mixed), Adirondacks 3 (weak). USER CHOSE SALTON SEA (slug salton-sea). Rival transcripts read
+  (5) -> competitors.md; research.md started (BoR chronology 2016, census, USGS gauge: lake ~15 ft lower than 2003,
+  NOAA normals). NEXT: gate 1 plan to the user.

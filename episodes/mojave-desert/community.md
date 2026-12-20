@@ -7,4 +7,4 @@
    Explanation: "14,973 people, on 204 square miles of land. Why did it stay so empty? Our new video, out tonight."
    Source: factcheck.md c08p01 (Mental Floss; Atlas Obscura: planned for ~400,000) and c08p02 (census 14,973; Gazetteer
    203.6 sq mi).
-2. Video card, 8 Feb 2027 02:30 TR (23:30 UTC 7 Feb): text = https://youtu.be/<id> + the video attached.
+2. Video card, 8 Feb 2027 02:30 TR (23:30 UTC 7 Feb): text = https://youtu.be/0hw0LnFYlWY + the video attached.

@@ -1856,3 +1856,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   frame_audit record + --approve "the user watched render 4 and approved upload after the listed fixes, 2026-12-20",
   upscale_4k.py, yt_upload.py mojave-desert --publish-at 2027-02-07T23:00:00Z (SYSTEM python), Studio A/B + end screen,
   community quiz + card scheduled in Chrome.
+- 2026-12-20 ~15:45 TR: Mojave RENDER 5 (run 50620753400) SUCCESS in 50 min (asset cache hit): 1068.3 s = 17:48, -14.0 LUFS.
+  Fetched (641 MB), release deleted, 0 artifacts. 13 frames at every fixed spot checked: all fixes in place. frame_audit
+  approved (--accept-flags, user approved upload). upscale_4k running (b2x9jwj4v). NEXT: yt_upload.py mojave-desert
+  --publish-at 2027-02-07T23:00:00Z (SYSTEM python), Studio A/B (package.py covers A/B/C) + end screen, community quiz +
+  card (community.md) in Chrome.

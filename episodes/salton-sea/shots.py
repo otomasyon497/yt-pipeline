@@ -306,7 +306,8 @@ P("P21",
   m(0, v(WENV, highlight=[REGR], places=[WENDOVER],
          routes=[{"from": [WENDOVER["lon"], WENDOVER["lat"]], "via": [], "to": [-115.83, 33.32], "mode": "air",
                   "label": "B-29 practice runs, 1944-45", "color": "red", "seconds": 3.0}]), year=1944),
-  stat("On the sixth of", "August 6, 1945", "Tibbets and the Enola Gay drop the first atomic bomb", "US Air Force history"))
+  stat("On the sixth of", "August 6, 1945", "Tibbets and the Enola Gay drop the first atomic bomb", "US Air Force history"),
+  m("The Navy kept dropping", v(LK(), highlight=[REG], places=[pin("Salton Sea Test Base", -115.92, 33.18)])))
 P("P21b",
   m(0, v(BS(), highlight=[REGN], places=[NILAND, SLAB])),
   satm("When the camp was", v(SLABV, places=[SLAB, SALVM])),

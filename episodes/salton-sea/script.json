@@ -1140,7 +1140,7 @@
      ]
     },
     {
-     "text": "One of those rivers begins in another country. The New River flows north out of Mexicali, and as early as 1961 the regional water board in California described it as polluted by raw sewage from that city. The cleanup has taken decades, and a share of the water that reaches the sea every year still comes across the border.",
+     "text": "One of those rivers begins in another country. The New River flows north out of Mexicali, and as early as 1961 the regional water board in California described it as polluted by raw sewage from that city. The cleanup has taken decades: in 2002 the state set limits for the bacteria in the river, and in 2021 it rated the river as improving, but not yet clean. And a share of the water that reaches the sea every year still comes across the border.",
      "shots": [
       {
        "type": "map",
@@ -1234,6 +1234,22 @@
            "lon": -115.5,
            "lat": 32.665,
            "span": 0.161
+          }
+         },
+         {
+          "at": 60,
+          "view": {
+           "lon": -115.5,
+           "lat": 32.665,
+           "span": 0.258
+          }
+         },
+         {
+          "at": 72,
+          "view": {
+           "lon": -115.5,
+           "lat": 32.665,
+           "span": 0.16
           }
          }
         ],
@@ -1718,7 +1734,7 @@
    "mood": "calm",
    "paragraphs": [
     {
-     "text": "And yet, for a while, people did come here, and some of the first were sent by the government. During the Second World War, the lake was busy with fishermen, because German submarines made the open ocean dangerous, and the Navy flew its seaplanes from a base on the southwest shore.",
+     "text": "And yet, for a while, people did come here, and some of the first were sent by the government. During the Second World War, the lake was busy with fishermen, because German submarines made the open ocean dangerous, and the Navy flew its seaplanes from a base on the southwest shore, eight miles south of where Salton City stands today, with barracks for more than six hundred men.",
      "shots": [
       {
        "type": "photo",
@@ -1757,7 +1773,7 @@
      ]
     },
     {
-     "text": "In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenant Colonel Paul Tibbets, flew all the way from Wendover, Utah, to drop dummy bombs into the Salton Sea. They were practising with a new weapon. On the sixth of August 1945, Tibbets and his crew, in the Enola Gay, dropped the first atomic bomb on Hiroshima.",
+     "text": "In 1944 and 1945, B-29 bombers of a secret squadron, commanded by Lieutenant Colonel Paul Tibbets, flew all the way from Wendover, Utah, to drop dummy bombs into the Salton Sea. They were practising with a new weapon. On the sixth of August 1945, Tibbets and his crew, in the Enola Gay, dropped the first atomic bomb on Hiroshima. The Navy kept dropping test bombs into the lake until 1961, and the old base on the west shore is still closed to everyone today, a hazardous area under the Bureau of Land Management.",
      "shots": [
       {
        "type": "map",
@@ -1812,6 +1828,34 @@
         "value": "August 6, 1945",
         "label": "Tibbets and the Enola Gay drop the first atomic bomb",
         "source": "US Air Force history"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The Navy kept dropping",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.86,
+           "lat": 33.357,
+           "span": 2.0
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ],
+          "places": [
+           {
+            "name": "Salton Sea Test Base",
+            "lon": -115.92,
+            "lat": 33.18,
+            "kind": "pin",
+            "label": "Salton Sea Test Base"
+           }
+          ]
+         }
+        ],
+        "cut": true
        }
       }
      ]
@@ -1925,9 +1969,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.86,
-           "lat": 33.357,
-           "span": 2.0
+           "lon": -115.78,
+           "lat": 33.28,
+           "span": 2.3
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -2046,9 +2090,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.78,
-           "lat": 33.28,
-           "span": 2.3
+           "lon": -115.92,
+           "lat": 33.272,
+           "span": 2.153
           },
           "highlight": [
            "file:region.geojson@blue",
@@ -2379,9 +2423,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.92,
-           "lat": 33.2,
-           "span": 2.15
+           "lon": -115.74,
+           "lat": 33.36,
+           "span": 1.95
           },
           "highlight": [
            "file:region.geojson@neutral",
@@ -2419,9 +2463,9 @@
            }
           ],
           "view": {
-           "lon": -115.92,
-           "lat": 33.2,
-           "span": 2.15
+           "lon": -115.74,
+           "lat": 33.36,
+           "span": 1.95
           }
          },
          {
@@ -2438,9 +2482,9 @@
            }
           ],
           "view": {
-           "lon": -115.92,
-           "lat": 33.2,
-           "span": 2.15
+           "lon": -115.74,
+           "lat": 33.36,
+           "span": 1.95
           }
          }
         ],
@@ -2823,9 +2867,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.74,
-           "lat": 33.36,
-           "span": 1.95
+           "lon": -115.88,
+           "lat": 33.3,
+           "span": 2.4
           },
           "highlight": [
            "file:region.geojson@red",
@@ -2853,7 +2897,7 @@
      ]
     },
     {
-     "text": "Another study, led by the University of California, Irvine, and published in 2025, found that children living near the sea had weaker lungs after dust events. So the families who stay here do it with the windows shut, and very few new ones choose to come.",
+     "text": "Another study, led by the University of California, Irvine, and published in 2025, found that children living near the sea had weaker lungs after dust events. Its researchers tested nearly five hundred children, all of them about ten years old, between 2019 and 2022, and the harm was greatest for those living closest to the shore. So the families who stay here do it with the windows shut, and very few new ones choose to come.",
      "shots": [
       {
        "type": "photo",
@@ -2924,9 +2968,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.88,
-           "lat": 33.3,
-           "span": 2.4
+           "lon": -115.81,
+           "lat": 33.4,
+           "span": 2.25
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -3292,9 +3336,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.81,
-           "lat": 33.4,
-           "span": 2.25
+           "lon": -115.83,
+           "lat": 33.32,
+           "span": 1.75
           },
           "highlight": [
            "file:region.geojson@red",

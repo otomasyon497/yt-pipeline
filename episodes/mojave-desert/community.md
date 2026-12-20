@@ -8,3 +8,7 @@
    Source: factcheck.md c08p01 (Mental Floss; Atlas Obscura: planned for ~400,000) and c08p02 (census 14,973; Gazetteer
    203.6 sq mi).
 2. Video card, 1 Feb 2027 02:30 TR (23:30 UTC 31 Jan): text = https://youtu.be/0hw0LnFYlWY + the video attached.
+
+Scheduled in Chrome 2026-12-20 (checked in Gönderiler -> Planlananlar): quiz "31 Oca 2027 20:00 (yerel saat)",
+answer C marked correct, explanation as above; card "1 Şub 2027 02:30 (yerel saat)" with the Mojave video attached.
+URLs: add once live.

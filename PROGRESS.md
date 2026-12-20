@@ -1872,3 +1872,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   0hw0LnFYlWY to publishAt 2027-01-31T23:00:00Z (1 Feb 02:00 TR). community.md: quiz 31 Jan 20:00 TR, card 1 Feb 02:30 TR.
   Memory next-five-topics fixed. 7 Feb slot now open (next episode: Ozarks demand re-check or E. Kentucky).
   Chrome steps still pending (extension not connected).
+- 2026-12-20 ~18:10 TR: MOJAVE CHROME STEPS DONE (0hw0LnFYlWY): A/B test 'Yalnızca küçük resim' A (90% LIVE ON 2.4% OF IT)
+  / B (WHY IS THIS HERE?) / C (BIGGER THAN PENNSYLVANIA) saved ('Uygun değil' until public). End screen imported from WV,
+  box 1 -> Texas 'Why the Texas Panhandle Is Emptying Out' (NRngddoDztk), box 2 'İzleyici için en iyisi', Abone ol; all
+  17:39:13-17:48:07; saved, reopened, boxes sit on the neon frames. Community: quiz 31 Jan 2027 20:00 TR + card 1 Feb
+  02:30 TR scheduled, both listed in Planlananlar. NEXT: pinned comment + A/B check after 31 Jan 23:00Z.

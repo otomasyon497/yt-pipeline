@@ -52,6 +52,26 @@
           ]
          },
          {
+          "at": "Bombay Beach under water",
+          "view": {
+           "lon": -115.73,
+           "lat": 33.35,
+           "span": 0.24
+          },
+          "highlight": [
+           "file:place_bombay_beach.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           }
+          ]
+         },
+         {
           "at": "on the shore of",
           "view": {
            "lon": -115.832,
@@ -181,8 +201,7 @@
           ]
          }
         ]
-       },
-       "year": 1976
+       }
       }
      ]
     },
@@ -298,9 +317,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.24
+           "lon": -115.725,
+           "lat": 33.345,
+           "span": 0.27
           },
           "places": [
            {
@@ -315,17 +334,17 @@
          {
           "at": 11,
           "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.149
+           "lon": -115.725,
+           "lat": 33.345,
+           "span": 0.167
           }
          },
          {
           "at": 22,
           "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.238
+           "lon": -115.725,
+           "lat": 33.345,
+           "span": 0.267
           }
          }
         ],
@@ -336,14 +355,16 @@
       {
        "type": "photo",
        "at": "Walk to the end",
-       "photo": "File:Pillars of Salt (17896158130).jpg",
-       "on_screen_text": "Bombay Beach, 2015: what is left at the old waterline"
-      },
-      {
-       "type": "photo",
-       "at": "Between the last houses",
-       "photo": "File:Bombay boat (52606365075).jpg",
-       "on_screen_text": "The flats between Bombay Beach and the water"
+       "photo": "File:Nature conquers (27896476969).jpg",
+       "now": {
+        "lon": -115.7294,
+        "lat": 33.3511,
+        "span": 0.05,
+        "at": "Between the last houses",
+        "then": "2017",
+        "label": "BOMBAY BEACH"
+       },
+       "on_screen_text": "Bombay Beach, 2017"
       }
      ]
     },
@@ -521,9 +542,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.83,
+           "lat": 33.32,
+           "span": 1.75
           },
           "highlight": [
            "file:region.geojson@blue",
@@ -555,8 +576,8 @@
       {
        "type": "photo",
        "at": "Marinas, motels and beach",
-       "photo": "File:Trailer Homes (18083895285).jpg",
-       "on_screen_text": "Bombay Beach, 2015: homes left after the floods"
+       "photo": "File:BombayBeach2008.jpg",
+       "on_screen_text": "Bombay Beach, 2008"
       }
      ]
     },
@@ -688,7 +709,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:FEMA - 43179 - Mud deposit at Bombay Beach in California.jpg",
-       "on_screen_text": "Mud left in Bombay Beach after a 2010 flood"
+       "on_screen_text": "Mud in Bombay Beach after a storm, 2010 (FEMA)"
       },
       {
        "type": "map",
@@ -697,9 +718,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.9,
+           "lat": 33.26,
+           "span": 1.9
           },
           "highlight": [
            "file:region.geojson@red"
@@ -716,9 +737,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.9,
-           "lat": 33.23,
-           "span": 2.253
+           "lon": -116.03,
+           "lat": 33.098,
+           "span": 3.016
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -728,7 +749,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": "A town can live",
+      "text": "Could you live by a shore that moves this much?"
+     }
     }
    ]
   },
@@ -759,7 +784,6 @@
        "type": "photo",
        "at": "The last big lake,",
        "photo": "File:Old edge of the prehistoric Salton Sea, Salton Basin, Colorado Desert (CHS-2304).jpg",
-       "year": 1903,
        "on_screen_text": "The old shoreline of Lake Cahuilla, c. 1903"
       }
      ]
@@ -819,8 +843,7 @@
          }
         ],
         "cut": true
-       },
-       "year": 1901
+       }
       },
       {
        "type": "map",
@@ -893,8 +916,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Canal congested with water from the Colorado River after five unsuccessful attempts at channeling the river, ca.1903 (CHS-4255).jpg",
-       "year": 1905,
-       "on_screen_text": "The break in the riverbank, c. 1905"
+       "on_screen_text": "The canal flooded by the Colorado River, c. 1905"
       },
       {
        "type": "map",
@@ -903,9 +925,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.76,
+           "lat": 33.38,
+           "span": 2.0
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -924,8 +946,7 @@
          }
         ],
         "cut": true
-       },
-       "year": 1907
+       }
       }
      ]
     },
@@ -945,9 +966,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.332,
-           "span": 1.737
+           "lon": -115.8,
+           "lat": 33.287,
+           "span": 2.077
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -975,8 +996,7 @@
          }
         ],
         "cut": true
-       },
-       "year": 1909
+       }
       }
      ]
     },
@@ -1114,9 +1134,8 @@
       {
        "type": "photo",
        "at": "The company that had",
-       "photo": "File:Salton Sea Calipatria Fields Aerial (cropped).jpg",
-       "year": 1911,
-       "on_screen_text": "Imperial Valley fields at the south shore"
+       "photo": "File:California - Imperial Valley & Salton - NARA - 23934393.jpg",
+       "on_screen_text": "The Imperial Valley and the Salton Sea from the air (1917-64)"
       }
      ]
     },
@@ -1189,10 +1208,38 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "The cleanup has taken",
-       "photo": "File:20210129161949 IMG 0769 New River Brawley.jpg",
-       "on_screen_text": "The New River at Brawley, 2021"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.5,
+           "lat": 32.665,
+           "span": 0.26
+          },
+          "places": [
+           {
+            "name": "Calexico",
+            "lon": -115.4989,
+            "lat": 32.6789,
+            "kind": "pin",
+            "label": "Calexico"
+           }
+          ]
+         },
+         {
+          "at": 48,
+          "view": {
+           "lon": -115.5,
+           "lat": 32.665,
+           "span": 0.161
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       }
      ]
     },
@@ -1215,7 +1262,7 @@
         "steps": [
          {
           "view": {
-           "lon": -115.873,
+           "lon": -115.925,
            "lat": 33.344,
            "span": 2.867
           },
@@ -1256,7 +1303,7 @@
         "steps": [
          {
           "view": {
-           "lon": -115.9,
+           "lon": -115.8,
            "lat": 33.218,
            "span": 3.666
           },
@@ -1431,8 +1478,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Salton City shore (March 2014) 02.JPG",
-       "on_screen_text": "Salt on the shore at Salton City, 2014"
+       "photo": "File:Salton Sea Alkali Flats.jpg",
+       "on_screen_text": "Alkali flats on the shore"
       },
       {
        "type": "map",
@@ -1441,9 +1488,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.9,
-           "lat": 33.23,
-           "span": 2.253
+           "lon": -115.85,
+           "lat": 33.26,
+           "span": 3.24
           },
           "highlight": [
            "file:region.geojson@red"
@@ -1503,14 +1550,16 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Pelicans at the Salton Sea, California, ca.1910 (CHS-4316).jpg",
-       "year": 1910,
        "on_screen_text": "Pelicans on the young lake, c. 1910"
       },
       {
-       "type": "photo",
+       "type": "stat",
        "at": "But one species after",
-       "photo": "File:Dried Tilapia Skeletons (17895923428).jpg",
-       "on_screen_text": "Dried tilapia on the shore, 2015"
+       "stat": {
+        "value": "Tilapia",
+        "label": "the last fish still living in the lake",
+        "source": "Reclamation chronology"
+       }
       }
      ]
     },
@@ -1520,8 +1569,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Dead Fish and Piers (17897600129).jpg",
-       "on_screen_text": "Dead fish along the shore, 2015"
+       "photo": "File:Brown Pelicans at Salton Sea, Chocolate Mountains in the background (52673285659).jpg",
+       "on_screen_text": "Brown pelicans at the Salton Sea"
       },
       {
        "type": "stat",
@@ -1598,8 +1647,8 @@
       {
        "type": "photo",
        "at": "A refuge was set",
-       "photo": "File:Salton Sea Offers Wintering Area for American White Pelicans (23220460656).jpg",
-       "on_screen_text": "American white pelicans at the refuge, 2015"
+       "photo": "File:Salton Sea National Wildlife Refuge (30845283284).jpg",
+       "on_screen_text": "The wildlife refuge on the south shore, 2016"
       }
      ]
     },
@@ -1653,10 +1702,14 @@
       {
        "type": "photo",
        "at": "Imagine selling a lakefront",
-       "photo": "File:Salton City (March 2014) 05.JPG",
-       "on_screen_text": "Salton City, 2014"
+       "photo": "File:Salton Sea pano 1 (14523087446).jpg",
+       "on_screen_text": "The shore at Salton City, 2014"
       }
-     ]
+     ],
+     "ask": {
+      "at": "Imagine selling a lakefront",
+      "text": "Would you buy a lakefront house here?"
+     }
     }
    ]
   },
@@ -1671,7 +1724,6 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Sounding in Salton Sea for seaplane landing site.jpg",
-       "year": 1942,
        "on_screen_text": "The Navy sounds the lake for seaplanes, 1942"
       },
       {
@@ -1681,9 +1733,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.7,
+           "lat": 33.3,
+           "span": 2.2
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -1774,9 +1826,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.9,
-           "lat": 33.23,
-           "span": 2.253
+           "lon": -115.69,
+           "lat": 33.164,
+           "span": 3.456
           },
           "highlight": [
            "file:region.geojson@neutral"
@@ -1800,8 +1852,7 @@
          }
         ],
         "cut": true
-       },
-       "year": 1942
+       }
       },
       {
        "type": "map",
@@ -1855,7 +1906,7 @@
       {
        "type": "photo",
        "at": "It is called Slab",
-       "photo": "File:Slab City Salvation Mountain.jpg",
+       "photo": "File:Salvation Mountain is an art installation covering a hill north of Calipatria, California, near Slab City and just several miles from the Salton Sea LCCN2013633406.tif",
        "from_map": [
         -115.4729,
         33.2542
@@ -1874,9 +1925,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.86,
+           "lat": 33.357,
+           "span": 2.0
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -1893,14 +1944,13 @@
          }
         ],
         "cut": true
-       },
-       "year": 1955
+       }
       },
       {
        "type": "photo",
        "at": "and boaters, water-skiers and",
-       "photo": "File:2018 North Shore Beach and Yacht Club 03.jpg",
-       "on_screen_text": "North Shore, where the boats came in"
+       "photo": "File:North Shore Yacht Club 1.jpg",
+       "on_screen_text": "North Shore, where the boats came in (2007)"
       }
      ]
     },
@@ -1910,8 +1960,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Salton City (March 2014) 01.JPG",
-       "on_screen_text": "Salton City's west shore, 2014"
+       "photo": "File:Shoreline - panoramio - kallahar.jpg",
+       "on_screen_text": "The shore at Salton City"
       }
      ]
     },
@@ -1950,8 +2000,7 @@
         ],
         "cut": true,
         "satellite": true
-       },
-       "year": 1958
+       }
       },
       {
        "type": "stat",
@@ -1979,9 +2028,16 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:2018 North Shore Beach and Yacht Club 01.jpg",
-       "year": 1960,
-       "on_screen_text": "The North Shore Beach and Yacht Club (1960), Albert Frey"
+       "photo": "File:North Shore Yacht Club.jpg",
+       "now": {
+        "lon": -115.932,
+        "lat": 33.516,
+        "span": 0.06,
+        "at": "opened on the other",
+        "then": "2007",
+        "label": "NORTH SHORE YACHT CLUB"
+       },
+       "on_screen_text": "The North Shore Beach and Yacht Club (built 1960), 2007"
       },
       {
        "type": "map",
@@ -1990,9 +2046,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.329,
-           "span": 1.717
+           "lon": -115.78,
+           "lat": 33.28,
+           "span": 2.3
           },
           "highlight": [
            "file:region.geojson@blue",
@@ -2030,9 +2086,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.97,
-           "lat": 33.3,
-           "span": 0.24
+           "lon": -115.95,
+           "lat": 33.31,
+           "span": 0.3
           },
           "places": [
            {
@@ -2047,17 +2103,17 @@
          {
           "at": 14,
           "view": {
-           "lon": -115.97,
-           "lat": 33.3,
-           "span": 0.149
+           "lon": -115.95,
+           "lat": 33.31,
+           "span": 0.186
           }
          },
          {
           "at": 28,
           "view": {
-           "lon": -115.97,
-           "lat": 33.3,
-           "span": 0.238
+           "lon": -115.95,
+           "lat": 33.31,
+           "span": 0.298
           }
          }
         ],
@@ -2323,9 +2379,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.786,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           },
           "highlight": [
            "file:region.geojson@neutral",
@@ -2363,9 +2419,9 @@
            }
           ],
           "view": {
-           "lon": -115.786,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           }
          },
          {
@@ -2382,9 +2438,9 @@
            }
           ],
           "view": {
-           "lon": -115.786,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           }
          }
         ],
@@ -2422,7 +2478,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": "The valleys around the",
+      "text": "Valley town or lakeshore: where would you live?"
+     }
     }
    ]
   },
@@ -2745,6 +2805,10 @@
        "type": "photo",
        "at": "and when the desert",
        "photo": "File:Dust to dust (27896476409).jpg",
+       "from_map": [
+        -115.7294,
+        33.3511
+       ],
        "on_screen_text": "Bombay Beach, 2017"
       }
      ]
@@ -2759,9 +2823,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.786,
-           "lat": 33.329,
-           "span": 1.717
+           "lon": -115.74,
+           "lat": 33.36,
+           "span": 1.95
           },
           "highlight": [
            "file:region.geojson@red",
@@ -2794,14 +2858,14 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Salton City (March 2014) 05.JPG",
-       "on_screen_text": "Salton City, 2014"
+       "photo": "File:Salton Sea ditch (14545246442).jpg",
+       "on_screen_text": "Near Salton City, 2014"
       },
       {
        "type": "photo",
        "at": "So the families who",
-       "photo": "File:Trailer Homes (18083895285).jpg",
-       "on_screen_text": "Bombay Beach, 2015"
+       "photo": "File:Bombay Beach at Sunset - Flickr - RuggyBearLA.jpg",
+       "on_screen_text": "Bombay Beach"
       }
      ]
     },
@@ -2860,9 +2924,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.88,
+           "lat": 33.3,
+           "span": 2.4
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -2890,9 +2954,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.93,
-           "lat": 33.415,
-           "span": 3.703
+           "lon": -115.804,
+           "lat": 33.412,
+           "span": 3.723
           },
           "highlight": [
            "file:region.geojson@neutral"
@@ -2918,26 +2982,13 @@
        }
       },
       {
-       "type": "map",
-       "at": "Since 1982, power plants",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -115.6,
-           "lat": 33.17,
-           "span": 0.26
-          }
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
-      },
-      {
        "type": "photo",
-       "at": "have pumped it up",
+       "at": "Since 1982, power plants",
        "photo": "File:J.M. Leathers Geothermal Plant.jpg",
+       "from_map": [
+        -115.6,
+        33.17
+       ],
        "on_screen_text": "A geothermal power plant on the south shore"
       }
      ]
@@ -2949,10 +3000,6 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Salton Sea mud volcano.jpg",
-       "from_map": [
-        -115.52,
-        33.24
-       ],
        "on_screen_text": "A mud volcano near Niland"
       },
       {
@@ -3019,17 +3066,17 @@
         "steps": [
          {
           "view": {
-           "lon": -115.6,
-           "lat": 33.17,
-           "span": 0.26
+           "lon": -115.58,
+           "lat": 33.19,
+           "span": 0.32
           }
          },
          {
           "at": 8,
           "view": {
-           "lon": -115.6,
-           "lat": 33.17,
-           "span": 0.161
+           "lon": -115.58,
+           "lat": 33.19,
+           "span": 0.198
           }
          }
         ],
@@ -3196,9 +3243,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.24
+           "lon": -115.735,
+           "lat": 33.355,
+           "span": 0.32
           },
           "places": [
            {
@@ -3213,9 +3260,9 @@
          {
           "at": 14,
           "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.149
+           "lon": -115.735,
+           "lat": 33.355,
+           "span": 0.198
           }
          }
         ],
@@ -3226,8 +3273,12 @@
       {
        "type": "photo",
        "at": "The town did not",
-       "photo": "File:Bombay Beach at Sunset - Flickr - RuggyBearLA.jpg",
-       "on_screen_text": "Bombay Beach"
+       "photo": "File:Nature conquers (27896476969).jpg",
+       "from_map": [
+        -115.7294,
+        33.3511
+       ],
+       "on_screen_text": "Bombay Beach, 2017"
       }
      ]
     },
@@ -3241,9 +3292,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.832,
-           "lat": 33.329,
-           "span": 1.717
+           "lon": -115.81,
+           "lat": 33.4,
+           "span": 2.25
           },
           "highlight": [
            "file:region.geojson@red",

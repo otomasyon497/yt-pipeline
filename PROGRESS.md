@@ -1906,3 +1906,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   credit), place_* for 6 shore CDPs + 7 valley cities, county_imperial/riverside. NEXT: copy helpers.py/build_script.py from
   mojave-desert (rename TITLE, pinned comment, description, tags, outro_region), write shots.py (visuals per paragraph),
   find photos (tools/find_media.py per chapter, Commons >1,400 px), then claim_log --force, chart_check, episode_check.
+- 2026-12-21 ~00:20 TR: Salton photo search done (tools/find_media.py, 14 topics) -> episodes/salton-sea/media/qN/
+  (candidates.md + sheet.jpg; index.txt lists the topics). helpers.py + build_script.py copied from mojave-desert (slug
+  replaced; TITLE, PINNED, description, tags, outro_region still Mojave's -> edit). NEXT: pick photos from the sheets,
+  write shots.py.

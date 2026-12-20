@@ -114,3 +114,30 @@ Main source: U.S. Bureau of Reclamation, "A Salton Sea Chronology (Prehistory-20
 - Bombay Beach berm date; Albert Frey and North Shore; Sandia page; geothermal 1982; Hell's Kitchen ruling; 1.5 M visitors.
 - Photos: Commons categories Salton Sea, Bombay Beach, Salton City, North Shore Yacht Club, Salton Sea Test Base,
   Niland mud pots; Reclamation 1905-06 flood photos (PD); NASA Earth Observatory images; NAIP of the Salton City grid.
+
+## Added 2026-12-20 evening (after the user's plan OK)
+- Salinity Dec 2025: TDS 82,000-90,000 mg/l at three sampling points (California Natural Resources Agency, "Annual Report
+  on the Salton Sea Program", 2026, Appendix A.3, p. 65). Ocean ~35,000 -> say "more than twice as salty as the ocean".
+- Inflow: stable after mitigation flows ended in 2017 through 2022; 2023 987 thousand acre-feet; 2024 906; 2025 890
+  (same report, p. 62, Table 4: "driven in large part from conservation").
+- Shoreline 2025 ~ -244.5 ft NAVD88; exposed acreage in 2025 about 20,000 acres SMALLER than projected in 2018 (higher inflows
+  than modelled) (same report, p. 66). -> do not dramatise "faster than expected".
+- Species Conservation Habitat: ~9,500 acres at full build-out, ~15 square miles, cost nearly half a billion dollars; first
+  ponds (over 2,000 acres, "a little over three square miles") filled in March 2025; construction to 2028; program goal 15,000
+  acres of habitat (same report, executive summary).
+- Area: Wikipedia infobox/lead "A 2023 report put the surface area at 318 square miles" (Pacific Institute 2023). Say
+  "about 320 square miles" only with that source; prefer our own measured shoreline maps.
+- Salton City (Wikipedia lead, ref 4): "capable of supporting 40,000 residents on 12,000 residential lots" vs M. Penn Phillips
+  article "25,000 residential lots" -> sources disagree: say "planned for about 40,000 people", no lot count.
+  2010 census: "81% of the surveyed lots in Salton City remain undeveloped, and 38% of the habitable residences ... unoccupied".
+  1970s: shoreline buildings incl. the marina abandoned because of the rising sea (Wikipedia, ref 9/13).
+- Visitors: Wikipedia "More than 1.5 million visitors visited annually at the peak" (ref 30); "more than Yosemite" only in
+  press -> attribute ("by some counts") or drop.
+- 1976 Kathleen "put Bombay Beach completely underwater" (Wikipedia ref 33). Berm date: not found -> say only "a dike now
+  rings what is left" if a photo shows it; else skip.
+- North Shore Beach and Yacht Club: Albert Frey design, opened ~1959-60 (BoR says 1960), closed after early-1980s flooding,
+  restored with a $3.35 M grant and reopened 1 May 2010 as museum/community centre; National Register 2015 (Wikipedia).
+- Geothermal: Salton Sea Unit 1 commercial operation 1982 (BHE Renewables); 10-11 plants, ~345 MW net / ~430 MW nameplate.
+- Hell's Kitchen: 4th District Court of Appeal, 11 Aug 2026: Imperial County's approval did not show enough Colorado River
+  water; remanded (California Courts newsroom; Courthouse News). Jan 2025 trial court had sided with the company. News: keep
+  to one line in the ending (news topics hold worst).

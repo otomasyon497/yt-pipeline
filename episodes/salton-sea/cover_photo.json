@@ -1,0 +1,70 @@
+{
+ "photo": "File:Nature conquers (27896476969).jpg",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "THE SHORE",
+   "color": "white"
+  },
+  {
+   "t": "WALKED AWAY",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 150,
+ "underline": true,
+ "place": "BOMBAY BEACH, CALIFORNIA",
+ "locator": null,
+ "variants": [
+  {
+   "photo": "File:Salvation Mountain is an art installation covering a hill north of Calipatria, California, near Slab City and just several miles from the Salton Sea LCCN2013633406.tif",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "text_size": 150,
+   "place": "SALVATION MOUNTAIN, NEAR NILAND",
+   "lines": [
+    {
+     "t": "WHO STAYS",
+     "color": "white"
+    },
+    {
+     "t": "OUT HERE?",
+     "color": "yellow"
+    }
+   ],
+   "locator": null
+  },
+  {
+   "relief": {
+    "lon": -116.25,
+    "lat": 33.15,
+    "span": 2.2,
+    "file": "episodes/salton-sea/geo/region.geojson"
+   },
+   "locator": null,
+   "text_size": 130,
+   "place": "SALTON SEA, CALIFORNIA",
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "LAKE TAHOE",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

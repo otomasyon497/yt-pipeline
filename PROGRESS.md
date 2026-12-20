@@ -1921,3 +1921,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   credits 61,379 left. pronunciations.json committed. seams: 9 joins flagged (0:26, 0:43, 1:17, 4:44, 7:02, 9:21, 11:20,
   13:12, 14:10) -> listening file build/eleven/salton-sea/salton-sea_full_listen.mp3 given to the user. NEXT: user's
   listen OK (re-read only audible joins, --only cXXpYY), then the render (chart_check + episode_check already OK).
+- 2026-12-21 TR: user: "Ses uygun, render'ı başlat" (9 flagged joins accepted by ear). SALTON RENDER started: run
+  50669190225 (gh workflow run render.yml -f slug=salton-sea), watcher in background. NEXT when done: fetch_episode.ps1
+  salton-sea -Delete (repo public), report length/LUFS to the user, user reviews the video; covers (package.py) + upload
+  only after the user's OK; slot 7 Feb 2027 23:00 UTC (Sunday); community quiz + card after upload.

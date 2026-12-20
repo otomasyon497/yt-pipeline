@@ -1940,3 +1940,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   of the user's (17 posts, ~2k followers; its old name stays out of this public repo). Website field is
   mobile-only on the web -> user changes it in the app to https://www.youtube.com/@inkandorbitmaps. Avatar:
   Videos/yt-pipeline/channel-art/profile_800.png (copy in scratchpad/insta). Reel: an earlier Short re-encoded < 10 MB.
+- 2026-12-21 TR: Salton render 3 (50671072087) FAILED: no usable Sentinel-2 for spring 2017 either. Windows tested
+  locally first (scratchpad try_s2.py): 2018-06 OK, 2019-05 OK, 2025-05 OK, 2025-06 OK -> spring wipe 2019->2025.
+  Render 4: run 50671986919 (watcher beqwsqs0b).
+- 2026-12-21 TR: Instagram done: @inkandorbitmaps, "Ink & Orbit | Maps", Dijital İçerik Üreticisi, logo, bio, link
+  (user changed it in the app) and old highlight (user removed it in the app); 17 old posts deleted; first Reel posted
+  (Louisiana island Short, reel DhLtha-xAy8). User feedback: IG content must be more curiosity-driven, more striking
+  and in a style different from YouTube -> style options asked next.

@@ -1959,3 +1959,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   reel_mystery.mp4 18.8 s, reel_number.mp4 9.2 s, reel_zoom.mp4 11.4 s, carousel_01..07.jpg (+ *_sheet.jpg,
   credits.txt). Silent. Fixed before showing: 1964 image labelled "1960", "once a fishing port", "once the 4th largest",
   ship-graveyard crop. NEXT: user picks what to post + music; post via Chrome (Gönderi flow) with caption + credits.
+
+- 2026-12-20 20:45 UTC: Instagram Aral Sea set: reels now narrated by the channel voice (tools/ig_reel.py `say` lines per scene,
+  cached per line, music ducks under the voice; ~100 credits a reel). Mystery reel live, number/carousel/zoom
+  scheduled 21-23 Dec 20:00 TR (episodes/aral-sea/instagram.md).

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Instagram posts in their own look (user, 2026-12-21: "more curiosity, more striking, unlike our YouTube style").
 
-No narration (no ElevenLabs credits), big centred words on label boxes, fast cuts, the answer held back to the end.
+The channel narrator says one short line per scene (user, 2026-12-21; ~100 ElevenLabs credits a reel, cached
+per line, the text OK'd by the user first), big centred words on label boxes, fast cuts, the answer held back to the end.
 Four formats, all built here on this PC (light: Pillow frames piped into Remotion's ffmpeg):
   mystery   question on a strange picture -> three clues -> "guess" countdown -> reveal -> end card (15-20 s)
   number    before/after satellite swipe + one big number (8-10 s)
@@ -29,6 +30,9 @@ import commons  # noqa: E402
 import geo  # noqa: E402
 import gibs  # noqa: E402
 import nasa_media  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tools"))
+VOICE = json.loads((ROOT / "docs/voice-pace.json").read_text(encoding="utf-8"))
 
 # A full ffmpeg takes raw frames; Remotion's bundled build has no rawvideo demuxer, so it gets JPEG frames instead.
 FFMPEG_FULL = shutil.which("ffmpeg")
@@ -116,7 +120,7 @@ class Reel:
     """Frames piped straight into ffmpeg (no PNG folder on the weak PC's disk)."""
 
     def __init__(self, out: Path, mood: str = "curious"):
-        self.out, self.mood = out, mood
+        self.out, self.mood, self.cache = out, mood, out.parent / "cache"
         self.t, self.events = 0.0, []  # running time; (second, effect, gain) for the sound pass
         self.raw = bool(FFMPEG_FULL)
         source = (["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}"] if self.raw
@@ -129,10 +133,15 @@ class Reel:
 
     def hit(self, kind: str, at: float | None = None, gain: float = 1.0) -> None:
         """A sound effect (pipeline/sfx.py) at `at` seconds, default: the start of the next scene."""
-        self.events.append((self.t if at is None else at, kind, gain))
+        self.events.append((self.t if at is None else at, kind, gain, None))
 
-    def scene(self, seconds: float, draw) -> None:
-        """draw(t 0..1, sec) -> frame. One still per scene is kept for the check sheet."""
+    def scene(self, seconds: float, draw, say: str | None = None) -> None:
+        """draw(t 0..1, sec) -> frame. `say`: the narrator's line, the scene lasts until it ends. One still per scene
+        is kept for the check sheet."""
+        if say:
+            clip, sec = say_clip(say, self.cache)
+            self.events.append((self.t + 0.12, "voice", 1.0, clip))
+            seconds = max(seconds, sec + 0.45)
         n = max(1, round(seconds * FPS))
         for i in range(n):
             im = draw(i / max(1, n - 1), i / FPS).convert("RGB")
@@ -169,8 +178,27 @@ def _audio(video: Path, dur: float, events: list, mood: str) -> None:
     music.build([(0.0, mood)], dur + 0.5, wav, seed=7)
     bed, sr = sf.read(wav, always_2d=True)
     assert sr == sfx.SR, (sr, sfx.SR)
-    track = bed[: int(dur * sr)].T * 0.55
-    for at, kind, gain in events:
+    n_all = int(dur * sr)
+    bed = bed[:n_all].T
+    if bed.shape[1] < n_all:
+        bed = np.pad(bed, ((0, 0), (0, n_all - bed.shape[1])))
+    duck, voice = np.full(n_all, 0.55), np.zeros(n_all)
+    for at, kind, gain, data in events:  # the narrator: music ducks ~9 dB under every line
+        if kind != "voice":
+            continue
+        i0 = int(at * sr)
+        m = min(len(data), n_all - i0)
+        if m > 0:
+            voice[i0:i0 + m] += data[:m] * gain
+            duck[max(0, i0 - int(0.15 * sr)):min(n_all, i0 + m + int(0.25 * sr))] = 0.2
+    k = int(0.12 * sr)  # smooth the duck ramps (moving average by cumulative sum)
+    c = np.cumsum(np.insert(duck, 0, 0.0))
+    sm = (c[k:] - c[:-k]) / k
+    duck = np.concatenate([np.full(k // 2, sm[0]), sm, np.full(n_all - len(sm) - k // 2, sm[-1])])
+    track = bed * duck + voice * (0.8 / max(1e-6, float(np.abs(voice).max())))
+    for at, kind, gain, _ in events:
+        if kind == "voice":
+            continue
         s = np.asarray(sfx.sound(kind), dtype=np.float64)
         s = np.vstack([s, s]) if s.ndim == 1 else (s if s.shape[0] == 2 else s.T)
         i0 = int(at * sr)
@@ -188,12 +216,17 @@ def _audio(video: Path, dur: float, events: list, mood: str) -> None:
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
                     "-movflags", "+faststart", str(tmp)], check=True)
     wav.unlink()
-    try:
-        tmp.replace(video)
-    except PermissionError:  # the old file is open in a player (Windows locks it)
-        alt = video.with_name(video.stem + "_sound.mp4")
-        tmp.replace(alt)
-        print(f"  {video.name} is open elsewhere: the version with sound is {alt.name}", flush=True)
+    import time
+    alt = video.with_name(video.stem + "_sound.mp4")
+    for k in range(40):  # Windows: a player, Explorer thumbnails or the virus scan can hold a fresh file a moment
+        try:
+            tmp.replace(video if k < 20 else alt)
+            if k >= 20:
+                print(f"  {video.name} is open elsewhere: the version with sound is {alt.name}", flush=True)
+            return
+        except PermissionError:
+            time.sleep(0.5)
+    raise PermissionError(f"{tmp} could not be moved into place: close the player showing it and run again")
 
 
 # ---------------------------------------------------------------------------------------------- pictures
@@ -204,6 +237,22 @@ def photo(key: str) -> Image.Image:
     if credit and credit not in CREDITS:
         CREDITS.append(credit)
     return Image.open(path).convert("RGB")
+
+
+def say_clip(text: str, cache: Path):
+    """The channel narrator (voice, model and speed from docs/voice-pace.json): one paid call per line, cached by
+    text, so a rebuild costs nothing. Returns (mono 48 kHz samples, seconds)."""
+    import hashlib
+    import numpy as np
+    import eleven_voice
+    key = hashlib.sha1(f"{VOICE['voice_id']}|{sorted(VOICE['settings'].items())}|{text}".encode()).hexdigest()[:16]
+    f = cache / f"voice_{key}.npy"
+    if not f.exists():
+        pcm, _, _ = eleven_voice.tts(text, VOICE["voice_id"], dict(VOICE["settings"]))
+        a = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768.0  # 24 kHz -> 48 kHz
+        np.save(f, np.interp(np.arange(0, len(a), 0.5), np.arange(len(a)), a).astype(np.float32))
+    a = np.load(f)
+    return a, len(a) / 48000
 
 
 def vbox(lon: float, lat: float, lat_span: float, aspect: float = W / H) -> tuple[float, float, float, float]:
@@ -270,10 +319,11 @@ def end_card(bg: Image.Image, line1: str) -> Image.Image:
 def make_mystery(t: dict, out: Path) -> float:
     r = Reel(out, "tension")
     first = t["hook_photo"]
-    r.scene(2.6, lambda u, s: _hook(first, t, u, s))
+    r.scene(2.6, lambda u, s: _hook(first, t, u, s), say=t["say"]["mystery"][0])
     for i, (img, words) in enumerate(t["clues"]):
         r.hit("whoosh")
-        r.scene(2.4, lambda u, s, img=img, words=words, i=i: _clue(img, words, i + 1, u, s))
+        r.scene(2.4, lambda u, s, img=img, words=words, i=i: _clue(img, words, i + 1, u, s),
+                say=t["say"]["mystery"][i + 1])
     dark = Image.blend(cover(t["clues"][-1][0], W, H).filter(ImageFilter.GaussianBlur(16)),
                        Image.new("RGB", (W, H), BLACK), 0.5)
 
@@ -287,7 +337,7 @@ def make_mystery(t: dict, out: Path) -> float:
     r.hit("whoosh")
     for k in range(3):
         r.hit("pop", r.t + 0.6 * k)
-    r.scene(1.8, guess)
+    r.scene(1.8, guess, say=t["say"]["mystery"][4])
     before, after = t["sat_before"], t["sat_after_lined"]
 
     def reveal(u, s):
@@ -300,10 +350,10 @@ def make_mystery(t: dict, out: Path) -> float:
             label(im, [(t["outline_note"], "plain")], 0.75, 60)
         return im
     r.hit("whoosh_long", r.t + 1.0)
-    r.scene(4.6, reveal)
+    r.scene(4.6, reveal, say=t["say"]["mystery"][5])
     card = end_card(cover(after, W, H), "WHY? THE FULL STORY")
     r.hit("sting")
-    r.scene(2.6, lambda u, s: card)
+    r.scene(2.6, lambda u, s: card, say=t["say"]["mystery"][6])
     return r.close()
 
 
@@ -330,7 +380,7 @@ def make_number(t: dict, out: Path) -> float:
         label(im, [(t["year_before"], "dark")], 0.86, 96)
         label(im, t["number_hook"], 0.15, 112, rise=min(1.0, s / 0.25))
         return im
-    r.scene(1.6, open_)
+    r.scene(1.6, open_, say=t["say"]["number"][0])
 
     def swipe(u, s):
         edge = int(H * ease(u))
@@ -343,7 +393,7 @@ def make_number(t: dict, out: Path) -> float:
         label(im, [(t["year_after"] if edge > H * 0.5 else t["year_before"], "dark")], 0.86, 96)
         return im
     r.hit("swoosh")
-    r.scene(2.2, swipe)
+    r.scene(2.2, swipe, say=t["say"]["number"][1])
 
     def count(u, s):
         im = shade(cover(lined, W, H, 1.03 + 0.03 * u))
@@ -353,10 +403,10 @@ def make_number(t: dict, out: Path) -> float:
         label(im, [(t["year_after"], "dark")], 0.86, 96)
         return im
     r.hit("pop", r.t + 1.4)
-    r.scene(3.2, count)
+    r.scene(3.2, count, say=t["say"]["number"][2])
     card = end_card(cover(after, W, H), "WHAT HAPPENED HERE?")
     r.hit("sting")
-    r.scene(2.2, lambda u, s: card)
+    r.scene(2.2, lambda u, s: card, say=t["say"]["number"][3])
     return r.close()
 
 
@@ -385,7 +435,11 @@ def make_zoom(t: dict, out: Path) -> float:
                 im = Image.blend(crop(*levels[k - 1]), im, max(0.0, a))
         return im
 
-    steps = t["zoom_words"]  # [(seconds, [(text, style)]), ...] during the move
+    steps = []  # [(seconds, [(text, style)]), ...] during the move, each as long as its narrator line
+    for k, (sec, words) in enumerate(t["zoom_words"]):
+        clip, cs = say_clip(t["say"]["zoom"][k], r.cache)
+        r.events.append((sum(x for x, _ in steps) + 0.12, "voice", 1.0, clip))
+        steps.append((max(sec, cs + 0.4), words))
 
     def move(u, s):
         wu = w0 * (w1 / w0) ** ease(u)
@@ -408,10 +462,10 @@ def make_zoom(t: dict, out: Path) -> float:
             label(im, t["zoom_last_words"], 0.80, 96, rise=min(1.0, (s - 1.6) / 0.25))
         return im
     r.hit("air")
-    r.scene(4.2, arrive)
+    r.scene(4.2, arrive, say=t["say"]["zoom"][2])
     card = end_card(cover(final, W, H), "HOW DID A SEA DISAPPEAR?")
     r.hit("sting")
-    r.scene(2.2, lambda u, s: card)
+    r.scene(2.2, lambda u, s: card, say=t["say"]["zoom"][3])
     return r.close()
 
 
@@ -479,6 +533,18 @@ def aral_sea(cache: Path) -> dict:
         "zoom_final_lined": lined,
         "zoom_line_words": [("THE RED LINE WAS", "plain"), ("THE SHORE IN 1960", "box")],
         "zoom_last_words": [("ABOUT 7% IS LEFT", "box")],
+        "say": {  # the user OK'd these lines (Turkish summary) on 2026-12-21
+            "mystery": ["Why is there a ship in the middle of a desert?", "Clue one: this town was a fishing port.",
+                        "Clue two: the water is now about a hundred kilometres away.",
+                        "Clue three: in 1960, this was the fourth largest lake on Earth.", "Can you guess the place?",
+                        "It's the Aral Sea. The red line shows where its shore was in 1960.",
+                        "How did a sea disappear? The full story is on Ink and Orbit."],
+            "number": ["This was once the fourth largest lake on Earth.", "Watch the same place twenty-six years later.",
+                       "Only about seven percent of the 1960 sea is left.",
+                       "What happened here? The full story is on Ink and Orbit."],
+            "zoom": ["Something is missing from this map.", "Right here, between Kazakhstan and Uzbekistan.",
+                     "This red line was the shore in 1960. About seven percent of that sea is left.",
+                     "How did a sea disappear? The full story is on Ink and Orbit."]},
         "slides": [
             (ship, [("THERE'S A SHIP", "plain"), ("IN THE DESERT", "box")], [("HERE'S WHY", "plain")]),
             (old, [("1964, FROM SPACE", "box")], [("IN 1960: THE 4TH LARGEST", "plain"), ("LAKE ON EARTH, 68,000 KM²", "plain")]),

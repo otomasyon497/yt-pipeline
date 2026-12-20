@@ -1963,3 +1963,10 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-20 20:45 UTC: Instagram Aral Sea set: reels now narrated by the channel voice (tools/ig_reel.py `say` lines per scene,
   cached per line, music ducks under the voice; ~100 credits a reel). Mystery reel live, number/carousel/zoom
   scheduled 21-23 Dec 20:00 TR (episodes/aral-sea/instagram.md).
+
+- 2026-12-20 23:10 UTC: Salton render 5 (run 50687059697) OK after widening three close views (render 4 stopped at the
+  map sharpness check); fetched + release deleted: %USERPROFILE%\Videos\yt-pipeline\salton-sea\salton-sea.mp4,
+  17:19.92, -14.1 LUFS. Waiting for the user's watch + upload OK (slot 2027-02-07T23:00Z).
+  NM (ZWFjF4tT0jM) public: pinned comment posted via the API and pinned in Studio. IG: first story live via Meta
+  Business Suite (user did the Instagram consent click); unfollow loop pauses while its tab is hidden (fixed).
+  User 2026-12-21: Claude manages Instagram + YouTube day to day from now on.

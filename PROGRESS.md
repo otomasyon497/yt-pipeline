@@ -1910,3 +1910,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   (candidates.md + sheet.jpg; index.txt lists the topics). helpers.py + build_script.py copied from mojave-desert (slug
   replaced; TITLE, PINNED, description, tags, outro_region still Mojave's -> edit). NEXT: pick photos from the sheets,
   write shots.py.
+- 2026-12-21 TR: SALTON visuals + checks DONE: shots.py (99 shots: 53 maps, 27 photos all PD/CC0/CC BY, 14 cards,
+  4 charts, 1 terrain3d, 2 then-and-now, 4 question cards), chart sheet clean, factcheck 108 claims filled (no FIX),
+  episode_check "OK, ready to render" (17.3 min est.). Narration now 2,938 words: 4 sourced sentences added after the
+  user's OK (Navy base size/location, tests to 1961 + BLM closed area, UCI study details, New River 2002/2021) - told
+  the user. Turkish translation for the user: Desktop "Salton Sea - Anlatım Metni (Türkçe).docx" (generator in scratchpad).
+  Credits 68,097; full read ~6,787. OPEN: 0 film clips (default asks 2-5); voice needs the user's go.
+  NEXT: user OK -> pronunciations.json (Cahuilla, Torres Martinez, Mexicali, Niland, Calexico, Tibbets) -> eleven full read.

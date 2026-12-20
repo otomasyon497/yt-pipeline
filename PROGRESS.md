@@ -1925,3 +1925,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   50669190225 (gh workflow run render.yml -f slug=salton-sea), watcher in background. NEXT when done: fetch_episode.ps1
   salton-sea -Delete (repo public), report length/LUFS to the user, user reviews the video; covers (package.py) + upload
   only after the user's OK; slot 7 Feb 2027 23:00 UTC (Sunday); community quiz + card after upload.
+- 2026-12-21 TR: Salton covers built (package.py): A "THE SHORE / WALKED AWAY" (Bombay Beach, Nature conquers CC BY 2.0),
+  B "WHO STAYS / OUT HERE?" (Salvation Mountain, Highsmith PD), C "BIGGER THAN / LAKE TAHOE" (relief, lake red); locator
+  boxes off (lake too small on a continent map). Sheet: %USERPROFILE%\Videos\yt-pipeline\salton-sea\package_sheet.jpg.
+  User asked about an Instagram account to push the channel: discussed only (Reels from map clips, carousels, story
+  link sticker; user opens the account; 4-6 week trial measured in YT Analytics External->Instagram). No action yet.

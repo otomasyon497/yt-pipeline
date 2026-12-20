@@ -1947,3 +1947,15 @@ comment. Audio of the long render was never checked. No further work planned unl
   (user changed it in the app) and old highlight (user removed it in the app); 17 old posts deleted; first Reel posted
   (Louisiana island Short, reel DhLtha-xAy8). User feedback: IG content must be more curiosity-driven, more striking
   and in a style different from YouTube -> style options asked next.
+- 2026-12-21 TR: Instagram first Reel DELETED (user: old Short style). USER CHOSE ALL 4 new IG styles to test:
+  (1) mystery + answer 15-25 s, (2) one big number + before/after swipe 8-12 s, (3) carousel 6-8 slides 1080x1350,
+  (4) zoom from space 10-15 s. All: no narration (no ElevenLabs), big centred text, music+sfx later (tests silent).
+  Topic for the tests: Aral Sea (video hrVgUCtEEKo). Plan: tools/ig_reel.py (PIL frames + Remotion's ffmpeg,
+  1080x1920), imagery from pipeline gibs.backdrop (MODIS 2000 vs 2025 summer, Blue Marble for the zoom),
+  sentinel.mosaic for close views, Commons photos already licence-checked in episodes/aral-sea/script.json; facts only
+  from episodes/aral-sea/factcheck.md. Show the user the 4 test files; post only after the user's OK.
+- 2026-12-21 TR: tools/ig_reel.py built (PIL frames -> system ffmpeg rawvideo; Remotion's ffmpeg has no rawvideo, so
+  it falls back to JPEG image2pipe). Aral Sea tests in %USERPROFILE%\Videos\yt-pipeline\instagram\aral-sea\:
+  reel_mystery.mp4 18.8 s, reel_number.mp4 9.2 s, reel_zoom.mp4 11.4 s, carousel_01..07.jpg (+ *_sheet.jpg,
+  credits.txt). Silent. Fixed before showing: 1964 image labelled "1960", "once a fishing port", "once the 4th largest",
+  ship-graveyard crop. NEXT: user picks what to post + music; post via Chrome (Gönderi flow) with caption + credits.

@@ -1838,3 +1838,21 @@ comment. Audio of the long render was never checked. No further work planned unl
   - "it" in "draw it" (c01p01) may be dropped.
   - Temporary inputs release deleted.
 - Waiting for the user to watch. No upload before their OK.
+- 2026-12-20 ~14:45 TR: USER watched Mojave render 4 and listed fixes, then: "bunları düzelt. sonrasında 4k yapıp
+  yükleyebilirsin" + apply yesterday's retention fixes = MOJAVE UPLOAD APPROVED after this correction round (slot
+  2027-02-07T23:00Z). Fixes (commit eac5e80): comparison regions dim their surroundings + dark halo under the white dashes
+  (light relief hid the Mojave outline: 1:20 2:48 5:44 7:20 8:06 11:40 16:50 17:05); a new map number on the spot of one
+  still up replaces it (0:30); no auto push-in on map shots with callouts + far-pushed callouts fade (1:36 14.3 IN);
+  P3 storms arrow reframed above the chapter tag (1:24, STORMV); Death Valley number off the Badwater name; "@tint:quiet"
+  areas without names (9:43 eight names hopping during the zoom -> unnamed, then the 3 parks named at "Some of it is";
+  P26/P37 unnamed); an area named like a pin in the same step loses its name (California City / Lake Havasu City twice);
+  P25 Twentynine Palms pin dropped. Zzyzx caption is right (the Commons file name misspells it "Zyzzyx"). Text: P1 removed
+  (rule 22; moving teasers before the question failed hook_check 8/11, P1 removal keeps 11/11), P2 voice c01p04 -> c01p03;
+  P16 + P32 open on map lines (rule 24), re-read once (credits 68,402 before). factcheck regenerated (0 empty, 0 FIX),
+  episode_check OK, chart_check clean, tsc clean, maps smoke test OK. 2,987 words, ~17.6 min.
+  RENDER 5 run 50620753400 started 11:44 UTC (watcher bxdgdlkim). Upload prep: cover_photo.json (A road "90% LIVE ON
+  2.4% OF IT" / B London Bridge "WHY IS THIS HERE?" / C relief "BIGGER THAN PENNSYLVANIA"), package.py covers made,
+  playlists.json +mojave-desert (2 lists), community.md quiz (California City 400,000 -> 14,973). NEXT: fetch -Delete,
+  frame_audit record + --approve "the user watched render 4 and approved upload after the listed fixes, 2026-12-20",
+  upscale_4k.py, yt_upload.py mojave-desert --publish-at 2027-02-07T23:00:00Z (SYSTEM python), Studio A/B + end screen,
+  community quiz + card scheduled in Chrome.

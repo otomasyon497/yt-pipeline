@@ -1,0 +1,70 @@
+{
+ "photo": "File:A very long and very brown road in the Mojave National Preserve in California LCCN2013631122.tif",
+ "focus": [
+  0.5,
+  0.55
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "90% LIVE ON",
+   "color": "white"
+  },
+  {
+   "t": "2.4% OF IT",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 150,
+ "underline": true,
+ "place": "MOJAVE DESERT",
+ "locator": {
+  "file": "episodes/mojave-desert/geo/region.geojson"
+ },
+ "variants": [
+  {
+   "photo": "File:London Bridge, Lake Havasu City - 2011 (Aerial Photo).jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "text_size": 150,
+   "place": "LAKE HAVASU CITY, ARIZONA",
+   "lines": [
+    {
+     "t": "WHY IS THIS",
+     "color": "white"
+    },
+    {
+     "t": "HERE?",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "relief": {
+    "lon": -116.0,
+    "lat": 35.8,
+    "span": 7.6,
+    "file": "episodes/mojave-desert/geo/region.geojson"
+   },
+   "locator": null,
+   "text_size": 130,
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "PENNSYLVANIA",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

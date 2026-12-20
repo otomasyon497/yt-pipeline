@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "Desert Shores", "credit": "US Census Bureau (public domain)"}, "geometry": {"type": "Polygon", "coordinates": [[[-116.0329, 33.397], [-116.0343, 33.3965], [-116.0354, 33.3968], [-116.0387, 33.3963], [-116.0435, 33.3942], [-116.0476, 33.4115], [-116.0328, 33.4116], [-116.0329, 33.397]]]}}]}

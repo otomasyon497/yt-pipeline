@@ -1902,3 +1902,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   episodes/mojave-desert (maps: lake region, shore towns, Imperial/Coachella valleys, Mexicali; NAIP Salton City grid;
   Landsat chain 1984->2025 for the shrink; VIIRS night lights; Commons photos), then claim_log --force + factcheck,
   chart_check, episode_check, hook_check, then credits + voice with the user's OK.
+- 2026-12-21 ~00:00 TR: Salton geo/make_regions.py written + run: region.geojson (lake 324.5 sq mi; source printed in its
+  credit), place_* for 6 shore CDPs + 7 valley cities, county_imperial/riverside. NEXT: copy helpers.py/build_script.py from
+  mojave-desert (rename TITLE, pinned comment, description, tags, outro_region), write shots.py (visuals per paragraph),
+  find photos (tools/find_media.py per chapter, Commons >1,400 px), then claim_log --force, chart_check, episode_check.

@@ -1930,3 +1930,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   boxes off (lake too small on a continent map). Sheet: %USERPROFILE%\Videos\yt-pipeline\salton-sea\package_sheet.jpg.
   User asked about an Instagram account to push the channel: discussed only (Reels from map clips, carousels, story
   link sticker; user opens the account; 4-6 week trial measured in YT Analytics External->Instagram). No action yet.
+- 2026-12-21 TR: Salton render 1 (50669190225) FAILED in Prepare after 2 min: searoute 1.7.0 (new release) imports igraph
+  at import time (ModuleNotFoundError). Fix: pipeline/requirements.txt searoute>=1.4,<1.7 (1.6.2 rendered Mojave).
+  Render 2 started: run 50669688011, watcher in background.

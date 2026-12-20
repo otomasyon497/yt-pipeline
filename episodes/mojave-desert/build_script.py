@@ -55,7 +55,9 @@ for para in flat:
         steps = (sh.get("map") or {}).get("steps", [])
         if sh["type"] != "map" or not steps or any(st.get("compare") for st in steps) or "view" not in steps[0]:
             continue
-        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows")):
+        # Numbers on the map stay with their place: a push-in carried the place out of view and left the number
+        # pinned to the frame's edge (render 4, 1:36 "14.3 IN").
+        if any(st.get(k) for st in steps for k in ("highlight", "routes", "arrows", "callouts")):
             continue
         marks = [start] + [word_at(para["text"], st["at"]) for st in steps[1:] if st.get("at") is not None] + [end]
         last = steps[-1].get("view") or steps[0]["view"]

@@ -1,241 +1,311 @@
 {
- "text": "In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City.",
- "text_hash": "45b5b068a54b0cd3",
+ "text": "The red shape on this map is one city, drawn on empty desert. In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres here, in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City.",
+ "text_hash": "bb538ab2a4bd8a3e",
  "words": [
   [
-   "In",
+   "The",
    0.0,
-   0.16
+   0.08
   ],
   [
-   "1958,",
-   0.24,
+   "red",
+   0.16,
+   0.4
+  ],
+  [
+   "shape",
+   0.48,
+   0.64
+  ],
+  [
+   "on",
+   0.72,
+   0.88
+  ],
+  [
+   "this",
+   1.0,
+   1.12
+  ],
+  [
+   "map",
+   1.2,
    1.44
   ],
   [
-   "a",
-   1.48,
-   1.52
+   "is",
+   1.52,
+   1.68
   ],
   [
-   "developer",
-   1.6,
-   2.08
+   "one",
+   1.76,
+   1.92
   ],
   [
-   "and",
-   2.16,
-   2.24
+   "city,",
+   2.0,
+   2.52
   ],
   [
-   "sociology",
-   2.32,
-   2.96
+   "drawn",
+   2.56,
+   2.88
   ],
   [
-   "professor",
-   3.04,
+   "on",
+   2.96,
+   3.12
+  ],
+  [
+   "empty",
+   3.2,
    3.52
   ],
   [
-   "named",
-   3.6,
-   3.84
+   "desert.",
+   3.64,
+   4.52
   ],
   [
-   "Nat",
-   4.0,
-   4.24
+   "In",
+   4.56,
+   4.64
   ],
   [
-   "Mendelsohn",
-   4.32,
-   4.88
-  ],
-  [
-   "bought",
-   5.04,
-   5.2
-  ],
-  [
-   "about",
-   5.36,
-   5.52
-  ],
-  [
-   "eighty",
-   5.6,
-   5.88
-  ],
-  [
-   "thousand",
-   6.0,
-   6.4
-  ],
-  [
-   "acres",
-   6.48,
-   6.88
-  ],
-  [
-   "in",
-   6.92,
-   6.96
-  ],
-  [
-   "the",
-   7.0,
-   7.04
-  ],
-  [
-   "western",
-   7.12,
-   7.44
-  ],
-  [
-   "Mojave.",
-   7.48,
-   8.24
-  ],
-  [
-   "He",
-   8.48,
-   8.64
-  ],
-  [
-   "drew",
-   8.693,
-   8.8
-  ],
-  [
-   "up",
-   8.88,
-   8.96
+   "1958,",
+   4.72,
+   5.8
   ],
   [
    "a",
-   9.0,
-   9.04
+   5.84,
+   5.92
   ],
   [
-   "city",
-   9.12,
-   9.36
-  ],
-  [
-   "with",
-   9.44,
-   9.52
-  ],
-  [
-   "a",
-   9.6,
-   9.68
-  ],
-  [
-   "central",
-   9.84,
-   10.0
-  ],
-  [
-   "park,",
-   10.08,
-   10.56
-  ],
-  [
-   "a",
-   10.64,
-   10.72
-  ],
-  [
-   "twenty-six-acre",
-   10.88,
-   11.6
-  ],
-  [
-   "lake",
-   11.68,
-   12.0
+   "developer",
+   6.2,
+   6.48
   ],
   [
    "and",
-   12.08,
-   12.24
+   6.56,
+   6.72
   ],
   [
-   "two",
-   12.32,
-   12.48
+   "sociology",
+   6.76,
+   7.44
   ],
   [
-   "golf",
-   12.56,
-   12.8
+   "professor",
+   7.56,
+   7.92
   ],
   [
-   "courses,",
-   12.88,
-   13.52
+   "named",
+   8.0,
+   8.32
   ],
   [
-   "planned",
-   13.6,
-   13.92
+   "Nat",
+   8.4,
+   8.64
   ],
   [
-   "for",
-   14.0,
-   14.08
+   "Mendelsohn",
+   8.72,
+   9.36
+  ],
+  [
+   "bought",
+   9.4,
+   9.52
   ],
   [
    "about",
-   14.24,
-   14.4
+   9.6,
+   9.92
   ],
   [
-   "four",
-   14.48,
-   14.64
-  ],
-  [
-   "hundred",
-   14.72,
-   14.88
+   "eighty",
+   10.0,
+   10.28
   ],
   [
    "thousand",
-   15.12,
-   15.44
+   10.32,
+   10.8
   ],
   [
-   "people.",
-   15.52,
-   16.16
+   "acres",
+   10.88,
+   11.2
+  ],
+  [
+   "here,",
+   11.36,
+   11.56
+  ],
+  [
+   "in",
+   11.6,
+   11.64
+  ],
+  [
+   "the",
+   11.68,
+   11.76
+  ],
+  [
+   "western",
+   11.92,
+   12.08
+  ],
+  [
+   "Mojave.",
+   12.16,
+   13.16
   ],
   [
    "He",
+   13.2,
+   13.28
+  ],
+  [
+   "drew",
+   13.36,
+   13.52
+  ],
+  [
+   "up",
+   13.56,
+   13.6
+  ],
+  [
+   "a",
+   13.68,
+   13.76
+  ],
+  [
+   "city",
+   13.84,
+   14.08
+  ],
+  [
+   "with",
+   14.16,
+   14.24
+  ],
+  [
+   "a",
+   14.28,
+   14.32
+  ],
+  [
+   "central",
+   14.4,
+   14.8
+  ],
+  [
+   "park,",
+   15.04,
+   15.333
+  ],
+  [
+   "a",
+   15.387,
+   15.44
+  ],
+  [
+   "twenty-six-acre",
+   15.6,
+   16.32
+  ],
+  [
+   "lake",
    16.4,
-   16.56
+   16.72
   ],
   [
-   "called",
-   16.68,
-   16.8
-  ],
-  [
-   "it",
-   16.88,
+   "and",
+   16.84,
    16.96
   ],
   [
+   "two",
+   17.08,
+   17.2
+  ],
+  [
+   "golf",
+   17.24,
+   17.44
+  ],
+  [
+   "courses,",
+   17.52,
+   18.213
+  ],
+  [
+   "planned",
+   18.267,
+   18.48
+  ],
+  [
+   "for",
+   18.56,
+   18.64
+  ],
+  [
+   "about",
+   18.72,
+   19.04
+  ],
+  [
+   "four",
+   19.16,
+   19.28
+  ],
+  [
+   "hundred",
+   19.32,
+   19.68
+  ],
+  [
+   "thousand",
+   19.76,
+   20.16
+  ],
+  [
+   "people.",
+   20.6,
+   21.093
+  ],
+  [
+   "He",
+   21.147,
+   21.2
+  ],
+  [
+   "called",
+   21.28,
+   21.44
+  ],
+  [
+   "it",
+   21.6,
+   21.76
+  ],
+  [
    "California",
-   17.2,
-   17.84
+   21.84,
+   22.48
   ],
   [
    "City.",
-   17.92,
-   18.4
+   22.56,
+   23.44
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -247,7 +317,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 18.4,
- "request_id": "3sWcgQZqxbKp1iw6tmzU",
- "made": 1797702779
+ "seconds": 23.36,
+ "request_id": "ocI7zb37T2wmSeECXhxh",
+ "made": 1797767021
 }

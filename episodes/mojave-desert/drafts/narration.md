@@ -10,8 +10,6 @@ P0: Between Los Angeles and Las Vegas lies a desert bigger than Pennsylvania, an
 
 P0b: From space at night you can see it for yourself: Las Vegas burns at the eastern end, and just over the mountains to the west the whole Los Angeles area glows, while in between lies mile after mile of dark, broken only by a few small dots along the highways. [VIIRS night lights, own map]
 
-P1: Out there, a city drawn up for four hundred thousand people has about fifteen thousand, and a whole town, with its café, its motel and its post office, was sold to one man for less than half a million dollars. And deep in the desert, the Army keeps whole villages where nobody really lives, built for soldiers to practice in. [California City; Amboy 2005; Fort Irwin]
-
 P2: Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason is the one you can see from the freeway, and it starts at the coast.
 
 ## 1. The Wall That Takes the Rain (curious)
@@ -56,7 +54,7 @@ P15: Roads like these can be built across a desert in a few years, but a city ne
 
 ## 4. The Water Goes Straight Through (tension)
 
-P16: In 1913, Los Angeles finished an aqueduct more than two hundred miles long. It carried water from the Owens Valley, east of the Sierra, down across the western Mojave by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley. [ASCE landmark; LADWP]
+P16: This blue line is the Los Angeles Aqueduct, and it runs more than two hundred miles, from the Owens Valley, east of the Sierra, down across the western Mojave. It was finished in 1913, and it carries the water by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley. [ASCE landmark; LADWP]
 
 P17: In 1939, water began running through a second one. The Colorado River Aqueduct starts at Lake Havasu, on the Arizona line, and runs two hundred and forty-two miles west to the coast. Since 1941, it has delivered water to the cities of Southern California. [USBR Parker Dam; MWD fact sheet]
 
@@ -104,7 +102,7 @@ P31: The Mojave turns out to be very good at storing things, and much worse at k
 
 ## 7. Two Cities on Empty Ground (tension)
 
-P32: In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City. [Mental Floss; Atlas Obscura]
+P32: The red shape on this map is one city, drawn on empty desert. In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres here, in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City. [Mental Floss; Atlas Obscura]
 
 P33: On a map, it's enormous: about two hundred and four square miles of land, the third-largest city in California, after only Los Angeles and San Diego. Its streets were scraped across the desert, and lots were sold to buyers all over the country. Most of those lots are still empty, and from above you can still see the streets running off into the sand. The lake in its central park is still there too. In 2020, California City had about fifteen thousand people. [Gazetteer 203.6 sq mi; census 14,973]
 

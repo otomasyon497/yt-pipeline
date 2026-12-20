@@ -242,29 +242,6 @@
      ]
     },
     {
-     "text": "Out there, a city drawn up for four hundred thousand people has about fifteen thousand, and a whole town, with its café, its motel and its post office, was sold to one man for less than half a million dollars. And deep in the desert, the Army keeps whole villages where nobody really lives, built for soldiers to practice in.",
-     "shots": [
-      {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:California city boulevard (28709921564).jpg",
-       "on_screen_text": "California City: a paved boulevard, and no houses"
-      },
-      {
-       "type": "photo",
-       "at": "and a whole town,",
-       "photo": "File:Amboy (15107043407).jpg",
-       "on_screen_text": "Amboy, on old Route 66"
-      },
-      {
-       "type": "photo",
-       "at": "the Army keeps whole",
-       "photo": "File:'Bulldog' brigade trains at NTC DVIDS418526.jpg",
-       "on_screen_text": "A mock town at the Army's National Training Center, Fort Irwin"
-      }
-     ]
-    },
-    {
      "text": "Today on Ink & Orbit, we will also find out how London Bridge ended up out here, but the first reason is the one you can see from the freeway, and it starts at the coast.",
      "shots": [
       {
@@ -310,13 +287,10 @@
         "steps": [
          {
           "view": {
-           "lon": -116.625,
-           "lat": 35.533,
-           "span": 15.418
+           "lon": -118.25,
+           "lat": 34.0,
+           "span": 5.4
           },
-          "highlight": [
-           "file:region.geojson@neutral"
-          ],
           "places": [
            {
             "name": "Los Angeles",
@@ -329,12 +303,12 @@
           "arrows": [
            {
             "from": [
-             -120.2,
-             33.6
+             -120.5,
+             33.85
             ],
             "to": [
-             -118.4,
-             34.2
+             -118.3,
+             34.25
             ],
             "color": "blue",
             "bend": 0.1,
@@ -369,7 +343,7 @@
         "steps": [
          {
           "view": {
-           "lon": -117.21,
+           "lon": -117.4,
            "lat": 35.13,
            "span": 8.596
           },
@@ -409,14 +383,6 @@
           ]
          },
          {
-          "at": 44,
-          "view": {
-           "lon": -117.17,
-           "lat": 35.292,
-           "span": 4.223
-          }
-         },
-         {
           "at": "Barstow gets less than",
           "callouts": [
            {
@@ -439,9 +405,9 @@
            }
           ],
           "view": {
-           "lon": -117.17,
-           "lat": 35.292,
-           "span": 4.223
+           "lon": -117.4,
+           "lat": 35.13,
+           "span": 8.596
           }
          },
          {
@@ -467,8 +433,8 @@
            },
            {
             "where": [
-             -116.4,
-             36.9
+             -118.05,
+             36.05
             ],
             "value": "2.2 IN",
             "label": "DEATH VALLEY",
@@ -476,9 +442,9 @@
            }
           ],
           "view": {
-           "lon": -117.17,
-           "lat": 35.292,
-           "span": 4.223
+           "lon": -117.4,
+           "lat": 35.13,
+           "span": 8.596
           }
          }
         ],
@@ -2575,7 +2541,7 @@
    "mood": "tension",
    "paragraphs": [
     {
-     "text": "In 1913, Los Angeles finished an aqueduct more than two hundred miles long. It carried water from the Owens Valley, east of the Sierra, down across the western Mojave by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley.",
+     "text": "This blue line is the Los Angeles Aqueduct, and it runs more than two hundred miles, from the Owens Valley, east of the Sierra, down across the western Mojave. It was finished in 1913, and it carries the water by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley.",
      "shots": [
       {
        "type": "map",
@@ -2825,7 +2791,7 @@
       },
       {
        "type": "photo",
-       "at": "It carried water from",
+       "at": "It was finished in",
        "photo": "File:FIRST AND SECOND AQUEDUCTS LOOKING EAST-NORTHEAST - Los Angeles Aqueduct, From Lee Vining Intake (Mammoth Lakes) to Van Norman Reservoir Complex (San Fernando Valley), Los Angeles, Los HAER CA-298-83.tif",
        "on_screen_text": "The first and second Los Angeles Aqueducts in the western Mojave"
       },
@@ -5024,14 +4990,14 @@
           },
           "highlight": [
            "file:region.geojson@neutral",
-           "file:park_deva.geojson@accent",
-           "file:park_jotr.geojson@accent",
-           "file:park_moja.geojson@accent",
-           "file:park_lake.geojson@accent",
-           "file:base_irwin.geojson@red",
-           "file:base_chinalake.geojson@red",
-           "file:base_edwards.geojson@red",
-           "file:base_twentynine.geojson@red"
+           "file:park_deva.geojson@accent:quiet",
+           "file:park_jotr.geojson@accent:quiet",
+           "file:park_moja.geojson@accent:quiet",
+           "file:park_lake.geojson@accent:quiet",
+           "file:base_irwin.geojson@red:quiet",
+           "file:base_chinalake.geojson@red:quiet",
+           "file:base_edwards.geojson@red:quiet",
+           "file:base_twentynine.geojson@red:quiet"
           ],
           "callouts": [
            {
@@ -5047,6 +5013,7 @@
          },
          {
           "at": "Some of it is",
+          "clear": true,
           "view": {
            "lon": -115.14,
            "lat": 35.871,
@@ -5244,15 +5211,6 @@
           "highlight": [
            "file:base_twentynine.geojson@red",
            "file:park_jotr.geojson@accent"
-          ],
-          "places": [
-           {
-            "name": "Twentynine Palms",
-            "lon": -116.0542,
-            "lat": 34.1356,
-            "kind": "pin",
-            "label": "Twentynine Palms"
-           }
           ]
          }
         ],
@@ -5385,14 +5343,14 @@
           },
           "highlight": [
            "file:region.geojson@neutral",
-           "file:park_deva.geojson@accent",
-           "file:park_jotr.geojson@accent",
-           "file:park_moja.geojson@accent",
-           "file:park_lake.geojson@accent",
-           "file:base_irwin.geojson@red",
-           "file:base_chinalake.geojson@red",
-           "file:base_edwards.geojson@red",
-           "file:base_twentynine.geojson@red"
+           "file:park_deva.geojson@accent:quiet",
+           "file:park_jotr.geojson@accent:quiet",
+           "file:park_moja.geojson@accent:quiet",
+           "file:park_lake.geojson@accent:quiet",
+           "file:base_irwin.geojson@red:quiet",
+           "file:base_chinalake.geojson@red:quiet",
+           "file:base_edwards.geojson@red:quiet",
+           "file:base_twentynine.geojson@red:quiet"
           ]
          }
         ],
@@ -5702,7 +5660,7 @@
    "mood": "tension",
    "paragraphs": [
     {
-     "text": "In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City.",
+     "text": "The red shape on this map is one city, drawn on empty desert. In 1958, a developer and sociology professor named Nat Mendelsohn bought about eighty thousand acres here, in the western Mojave. He drew up a city with a central park, a twenty-six-acre lake and two golf courses, planned for about four hundred thousand people. He called it California City.",
      "shots": [
       {
        "type": "map",
@@ -7098,14 +7056,14 @@
           },
           "highlight": [
            "file:region.geojson@neutral",
-           "file:park_deva.geojson@accent",
-           "file:park_jotr.geojson@accent",
-           "file:park_moja.geojson@accent",
-           "file:park_lake.geojson@accent",
-           "file:base_irwin.geojson@red",
-           "file:base_chinalake.geojson@red",
-           "file:base_edwards.geojson@red",
-           "file:base_twentynine.geojson@red"
+           "file:park_deva.geojson@accent:quiet",
+           "file:park_jotr.geojson@accent:quiet",
+           "file:park_moja.geojson@accent:quiet",
+           "file:park_lake.geojson@accent:quiet",
+           "file:base_irwin.geojson@red:quiet",
+           "file:base_chinalake.geojson@red:quiet",
+           "file:base_edwards.geojson@red:quiet",
+           "file:base_twentynine.geojson@red:quiet"
           ]
          }
         ],

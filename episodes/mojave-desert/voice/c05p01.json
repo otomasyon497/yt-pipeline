@@ -1,50 +1,70 @@
 {
- "text": "In 1913, Los Angeles finished an aqueduct more than two hundred miles long. It carried water from the Owens Valley, east of the Sierra, down across the western Mojave by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley.",
- "text_hash": "c53617cf22a6b8f8",
+ "text": "This blue line is the Los Angeles Aqueduct, and it runs more than two hundred miles, from the Owens Valley, east of the Sierra, down across the western Mojave. It was finished in 1913, and it carries the water by gravity alone. On the day it opened, about thirty thousand people came out to watch the water pour into the San Fernando Valley.",
+ "text_hash": "4ce79c2f586b7a0d",
  "words": [
   [
-   "In",
+   "This",
    0.0,
-   0.12
+   0.16
   ],
   [
-   "1913,",
-   0.16,
-   1.36
+   "blue",
+   0.32,
+   0.48
+  ],
+  [
+   "line",
+   0.56,
+   0.88
+  ],
+  [
+   "is",
+   0.92,
+   0.96
+  ],
+  [
+   "the",
+   1.04,
+   1.12
   ],
   [
    "Los",
-   1.44,
-   1.68
+   1.2,
+   1.44
   ],
   [
    "Angeles",
-   1.76,
-   2.16
+   1.52,
+   1.92
   ],
   [
-   "finished",
-   2.24,
-   2.48
+   "Aqueduct,",
+   2.0,
+   2.747
   ],
   [
-   "an",
-   2.56,
-   2.64
+   "and",
+   2.773,
+   2.8
   ],
   [
-   "aqueduct",
-   2.72,
-   3.2
+   "it",
+   2.88,
+   2.96
+  ],
+  [
+   "runs",
+   3.04,
+   3.28
   ],
   [
    "more",
-   3.28,
-   3.36
+   3.36,
+   3.44
   ],
   [
    "than",
-   3.44,
+   3.56,
    3.68
   ],
   [
@@ -54,218 +74,248 @@
   ],
   [
    "hundred",
-   4.16,
-   4.48
+   4.08,
+   4.4
   ],
   [
-   "miles",
-   4.72,
-   5.12
-  ],
-  [
-   "long.",
-   5.2,
-   5.8
-  ],
-  [
-   "It",
-   6.0,
-   6.16
-  ],
-  [
-   "carried",
-   6.24,
-   6.48
-  ],
-  [
-   "water",
-   6.56,
-   6.8
+   "miles,",
+   4.48,
+   5.08
   ],
   [
    "from",
-   6.88,
-   6.96
+   5.12,
+   5.2
   ],
   [
    "the",
-   7.0,
-   7.04
+   5.28,
+   5.36
   ],
   [
    "Owens",
-   7.2,
-   7.44
+   5.44,
+   5.68
   ],
   [
    "Valley,",
-   7.52,
-   8.0
+   5.76,
+   6.2
   ],
   [
    "east",
-   8.12,
-   8.24
+   6.24,
+   6.4
   ],
   [
    "of",
-   8.28,
-   8.32
+   6.48,
+   6.52
   ],
   [
    "the",
-   8.36,
-   8.4
+   6.56,
+   6.64
   ],
   [
    "Sierra,",
-   8.48,
-   9.12
+   6.72,
+   7.4
   ],
   [
    "down",
-   9.24,
-   9.36
+   7.44,
+   7.68
   ],
   [
    "across",
-   9.44,
-   9.76
+   7.76,
+   8.08
   ],
   [
    "the",
-   9.84,
-   9.92
+   8.16,
+   8.24
   ],
   [
    "western",
-   10.0,
-   10.32
+   8.32,
+   8.64
   ],
   [
-   "Mojave",
-   10.36,
-   10.88
+   "Mojave.",
+   8.68,
+   9.72
   ],
   [
-   "by",
-   10.96,
-   11.04
+   "It",
+   9.76,
+   9.84
   ],
   [
-   "gravity",
-   11.2,
-   11.68
+   "was",
+   9.92,
+   10.0
   ],
   [
-   "alone.",
-   11.76,
-   12.32
+   "finished",
+   10.08,
+   10.4
   ],
   [
-   "On",
-   12.8,
-   12.88
+   "in",
+   10.48,
+   10.56
   ],
   [
-   "the",
-   12.92,
-   12.96
+   "1913,",
+   10.64,
+   11.787
   ],
   [
-   "day",
-   13.04,
-   13.12
+   "and",
+   11.813,
+   11.84
   ],
   [
    "it",
-   13.2,
-   13.28
+   11.92,
+   12.0
   ],
   [
-   "opened,",
-   13.44,
-   13.76
-  ],
-  [
-   "about",
-   13.96,
-   14.16
-  ],
-  [
-   "thirty",
-   14.24,
-   14.48
-  ],
-  [
-   "thousand",
-   14.72,
-   15.04
-  ],
-  [
-   "people",
-   15.2,
-   15.52
-  ],
-  [
-   "came",
-   15.6,
-   15.76
-  ],
-  [
-   "out",
-   15.84,
-   15.92
-  ],
-  [
-   "to",
-   16.0,
-   16.08
-  ],
-  [
-   "watch",
-   16.2,
-   16.32
+   "carries",
+   12.08,
+   12.32
   ],
   [
    "the",
-   16.4,
-   16.48
+   12.4,
+   12.48
   ],
   [
    "water",
-   16.68,
-   16.88
+   12.64,
+   12.8
   ],
   [
-   "pour",
-   16.96,
-   17.28
+   "by",
+   12.88,
+   13.04
   ],
   [
-   "into",
-   17.36,
-   17.52
+   "gravity",
+   13.12,
+   13.52
+  ],
+  [
+   "alone.",
+   13.6,
+   14.52
+  ],
+  [
+   "On",
+   14.56,
+   14.64
   ],
   [
    "the",
-   17.6,
-   17.68
+   14.68,
+   14.72
+  ],
+  [
+   "day",
+   14.8,
+   14.88
+  ],
+  [
+   "it",
+   14.96,
+   15.04
+  ],
+  [
+   "opened,",
+   15.12,
+   15.56
+  ],
+  [
+   "about",
+   15.6,
+   15.92
+  ],
+  [
+   "thirty",
+   15.96,
+   16.32
+  ],
+  [
+   "thousand",
+   16.4,
+   16.8
+  ],
+  [
+   "people",
+   16.88,
+   17.2
+  ],
+  [
+   "came",
+   17.28,
+   17.44
+  ],
+  [
+   "out",
+   17.52,
+   17.6
+  ],
+  [
+   "to",
+   17.68,
+   17.76
+  ],
+  [
+   "watch",
+   17.92,
+   18.08
+  ],
+  [
+   "the",
+   18.16,
+   18.24
+  ],
+  [
+   "water",
+   18.44,
+   18.64
+  ],
+  [
+   "pour",
+   18.72,
+   18.96
+  ],
+  [
+   "into",
+   19.04,
+   19.2
+  ],
+  [
+   "the",
+   19.28,
+   19.36
   ],
   [
    "San",
-   17.76,
-   17.84
+   19.48,
+   19.6
   ],
   [
    "Fernando",
-   17.92,
-   18.32
+   19.68,
+   20.08
   ],
   [
    "Valley.",
-   18.4,
-   19.2
+   20.2,
+   21.12
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -277,7 +327,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 19.2,
- "request_id": "tBMG1Kx64T0DmyU3v5qC",
- "made": 1797702662
+ "seconds": 21.04,
+ "request_id": "8rBsqfUJrz0Jd1udkGZc",
+ "made": 1797767014
 }

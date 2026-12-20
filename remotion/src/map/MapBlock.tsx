@@ -352,7 +352,8 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 	elements.forEach((el, i) => {
 		const id = `${el.kind}${i}`;
 		if (el.kind === 'highlight') {
-			out.push({id, el, text: el.name, size: 29, spacing: 5, upper: true, italic: false, x: el.lx, y: el.ly, r: 0, priority: 0});
+			// An unnamed area ("...@red:quiet" in a script) is shown without a name: many areas at once (Mojave 9:43).
+			if (el.name) out.push({id, el, text: el.name, size: 29, spacing: 5, upper: true, italic: false, x: el.lx, y: el.ly, r: 0, priority: 0});
 		} else if (el.kind === 'place' && el.label && el.marker === 'label') {
 			// text-only callout (e.g. a ship name above it): uppercase, centred, placed first
 			out.push({id, el, text: el.label, size: 34, spacing: 6, upper: true, italic: false, x: el.x, y: el.y, r: 0, priority: 0});
@@ -922,7 +923,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		.map((el, i) => ({el, i}))
 		.filter((x): x is {el: HighlightEl; i: number} => x.el.kind === 'highlight' && visible[x.i] > 0);
 	// Spotlight: the land around a subject region dims, so the region reads without a heavy fill (2026-12-07 look).
-	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) ? SPOT : 0)));
+	// A comparison shape (white dashes) dims its surroundings too: alone on light relief its dashes vanished (Mojave
+	// render 4, 1:20 / 2:48 / 7:20 / 8:06 / 11:40 / 16:50: "the marked area does not show on the light map").
+	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0)));
 
 	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
 	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
@@ -1141,16 +1144,18 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				) : null}
 				{highlights.map(({el, i}) =>
 					isComparison(el) ? (
-						<path
-							key={`ho${i}`}
-							d={pathOf((decoded[i] as {rings: Ring[]}).rings, xf, offsets, true)}
-							fill="none"
-							stroke="#ffffff"
-							strokeWidth={3 * S}
-							strokeDasharray={`${14 * S} ${9 * S}`}
-							strokeLinejoin="round"
-							opacity={smooth(0, 14, frame - el.in) * visible[i]}
-						/>
+						// A dark halo under the white dashes, so the edge reads on bright desert relief as well as on dark land.
+						<g key={`ho${i}`} opacity={smooth(0, 14, frame - el.in) * visible[i]}>
+							<path d={pathOf((decoded[i] as {rings: Ring[]}).rings, xf, offsets, true)} fill="none" stroke="#000000" strokeOpacity={0.5} strokeWidth={6.5 * S} strokeLinejoin="round" />
+							<path
+								d={pathOf((decoded[i] as {rings: Ring[]}).rings, xf, offsets, true)}
+								fill="none"
+								stroke="#ffffff"
+								strokeWidth={3 * S}
+								strokeDasharray={`${14 * S} ${9 * S}`}
+								strokeLinejoin="round"
+							/>
+						</g>
 					) : (
 						<Outline
 							key={`ho${i}`}
@@ -1322,7 +1327,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				{data.elements.map((el, i) => {
 					if (el.kind !== 'callout' || visible[i] <= 0) return null;
 					const [cx, cy] = calloutXY(el, xf, data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40]);
-					return <Callout key={i} el={el} x={cx} y={cy} frame={frame} fade={visible[i] * (1 - inBand(...calloutBox(el, cx, cy)))} />;
+					// Pushed far from its place by the frame's edge (a zoom took the place out of view), a number fades out
+					// instead of sitting still while the map moves under it (Mojave render 4, 1:36 "14.3 IN").
+					const [ax, ay] = toScreen(xf, el.x, el.y);
+					const away = 1 - clamp01((Math.hypot(cx - ax, cy - ay) - 90 * S) / (110 * S));
+					return <Callout key={i} el={el} x={cx} y={cy} frame={frame} fade={visible[i] * away * (1 - inBand(...calloutBox(el, cx, cy)))} />;
 				})}
 			</svg>
 			{H < W && span > 0.1 && stopMi > 0 ? (

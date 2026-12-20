@@ -476,8 +476,12 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         # "Western Australia@red": a solid colour for that region (accent | alt | red | blue | neutral). The niche's
         # hits paint their subject in one strong colour over the satellite base (research 2026-11-13).
         name, _, tint = name.partition("@")
+        # "...@red:quiet": the area without its name (many areas at once crowd the map with names: Mojave 9:43).
+        tint, _, mode = tint.partition(":")
         if tint and tint not in ("accent", "alt", "red", "blue", "neutral"):
             raise ValueError(f"map highlight tint {tint!r}: use accent, alt, red, blue or neutral")
+        if mode and mode != "quiet":
+            raise ValueError(f"map highlight {name!r}: unknown mode {mode!r} (only :quiet)")
         area = resolve_area(name, plan.episode_dir)
         if area is None:
             raise ValueError(f"map highlight {name!r} is not a country, state/province, file:<name>.geojson or seafloor:<basin>:<m>")
@@ -485,6 +489,8 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             plan.credits.add(bathy.CREDIT)
         if name in FILE_CREDITS:
             plan.credits.add(FILE_CREDITS[name])
+        if mode == "quiet":
+            area = (*area[:3], "", area[4])
         highlights.append(area)
         if tint:
             tint_of[area[1]] = tint
@@ -622,6 +628,10 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     # Overlays, staggered so they land one after another.
     k = 0
     new_area = False
+    # A pin with the same name as an area in the step names it once: both names printed side by side
+    # (Mojave render 4: "CALIFORNIA CITY" twice at 14:30, "LAKE HAVASU CITY" twice at 15:24).
+    pin_names = {pl["label"].strip().lower() for pl in places if pl.get("label")}
+    highlights = [(a, b, c, "" if (d or "").strip().lower() in pin_names else d, e) for a, b, c, d, e in highlights]
     for code_kind, code, geom, label, pt in highlights:
         x, y = unit_pt(*pt)
         body = geo.main_body(geom) if code_kind == "country" else geom
@@ -661,6 +671,13 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             plan.events.append((start, "swoosh", SFX_GAIN["swoosh"] - 3))
     for j, c in enumerate(callouts):  # numbers on the map land one after another, after the step's marks
         start = appear + 6 + 6 * i + 9 * j
+        # A new number on the spot of one still up replaces it: both stayed and printed over each other
+        # (Mojave render 4, 0:30: "3,657,878" under "90 % ON 2.4 %").
+        near_ = plan.view["w"] * 0.05 if plan.view else 0.0
+        for e in plan.elements:
+            if (e.kind == "callout" and e.end > start and e.data != c
+                    and math.hypot(e.data["x"] - c["x"], e.data["y"] - c["y"]) < near_):
+                e.end = max(e.start + 1, start - 2)
         if plan.add(Element("callout", c, start, sub=sub, bounds=(c["x"], c["y"], c["x"], c["y"]))):
             plan.events.append((start, "pop", SFX_GAIN["pop"]))
     if step.choropleth:

@@ -19,6 +19,7 @@ SWV = near(-116.4, 35.4, 9.0)           # Los Angeles to Las Vegas, the whole de
 MOJV = near(-116.0, 35.8, 7.0)          # the ecoregion
 NIGHT = near(-116.6, 35.2, 8.5)         # night lights, LA to Vegas
 RAINV = near(-117.4, 35.2, 4.6)         # coast, the wall, Barstow, Death Valley
+STORMV = near(-118.5, 33.9, 5.0)        # storms off the Pacific: the coast high in frame, above the chapter tag (1:24)
 DVV = near(-116.9, 36.3, 1.3)           # Death Valley
 BADV = near(-116.83, 36.24, 0.12)       # Badwater basin floor
 MULEV = near(-117.4, 35.75, 2.8)        # Harmony to Mojave, the twenty-mule road
@@ -67,6 +68,8 @@ CALC = "file:city_california_city.geojson@red"
 HAVC = "file:city_lake_havasu_city.geojson@blue"
 STGC = "file:city_st_george.geojson@blue"
 VICC = "file:city_victorville.geojson@blue"
+# Every federal area at once, unnamed: eight names crowded the map and hopped about as the camera moved (9:43).
+FED_QUIET = [h + ":quiet" for h in (DEVA, JOTR, MOJA, LAKE, IRW, CHL, EDW, TWP)]
 
 
 def grey(h):
@@ -230,18 +233,13 @@ P("P0b",
     step("the whole Los Angeles", layer="night", places=[LV, LA]),
     step("while in between lies", layer="night", highlight=[REG])),
   photo("broken only by a", PH_ROAD, "A road through the Mojave National Preserve"))
-P("P1",
-  photo(0, PH_CALBLVD, "California City: a paved boulevard, and no houses"),
-  photo("and a whole town,", PH_ROYS, "Amboy, on old Route 66"),
-  photo("the Army keeps whole", PH_IRWIN, "A mock town at the Army's National Training Center, Fort Irwin"))
 P("P2",
   photo(0, PH_LBRAIR, "London Bridge, Lake Havasu City"),
   m("but the first reason", v(MOJV, highlight=[REGN])))
 
 # ================================================================== 1. The Wall That Takes the Rain
 P("P3",
-  m(0, v(RAINV, highlight=[REGN], places=[LA],
-         arrows=[arrow((-120.2, 33.6), (-118.4, 34.2), "blue", "PACIFIC STORMS", 0.1)])),
+  m(0, v(STORMV, places=[LA], arrows=[arrow((-120.5, 33.85), (-118.3, 34.25), "blue", "PACIFIC STORMS", 0.1)])),
   {"type": "terrain3d", "at": "the San Gabriels and", "terrain3d": {
       "center": [-117.9, 34.35], "size_km": 90, "exaggerate": 1.5, "heading_deg": 20, "orbit_deg": 20, "tilt_deg": 45,
       "title": "The San Gabriel Mountains: the wall"}},
@@ -251,7 +249,7 @@ P("P3",
                                              call(-116.6, 34.4, "3.8 IN", "BARSTOW", color="red")]),
     step("Death Valley gets a", callouts=[call(-118.6, 33.6, "14.3 IN", "RAIN A YEAR, LOS ANGELES", color="blue"),
                                           call(-116.6, 34.4, "3.8 IN", "BARSTOW", color="red"),
-                                          call(-116.4, 36.9, "2.2 IN", "DEATH VALLEY", color="red")])))
+                                          call(-118.05, 36.05, "2.2 IN", "DEATH VALLEY", color="red")])))
 P("P3b",
   m(0, v(DVV, places=[BADWATER])),
   photo("Water runs down into", PH_SODA, "A dry lakebed on the road to Zzyzx"))
@@ -328,7 +326,7 @@ P("P15",
 # ================================================================== 4. The Water Goes Straight Through
 P("P16",
   m(0, v(LAQV, places=[LONEPINE, SFV], routes=[line("laaqueduct", "Los Angeles Aqueduct, 1913", "blue", 3.0, on=LAQV)])),
-  photo("It carried water from", PH_LAAQ, "The first and second Los Angeles Aqueducts in the western Mojave"),
+  photo("It was finished in", PH_LAAQ, "The first and second Los Angeles Aqueducts in the western Mojave"),
   stat("On the day it", "30,000", "people watched the water arrive, November 5, 1913",
        "American Society of Civil Engineers; LADWP"))
 P("P17",
@@ -358,9 +356,9 @@ P("P21",
 
 # ================================================================== 5. The Desert Washington Kept
 P("P22",
-  m(0, v(MOJV, highlight=[REGN, DEVA, JOTR, MOJA, LAKE, IRW, CHL, EDW, TWP],
+  m(0, v(MOJV, highlight=[REGN, *FED_QUIET],
          callouts=[call(-116.0, 33.6, "83 %", "FEDERAL LAND, BY OUR COUNT", color="red")]),
-    step("Some of it is", view=MOJV, highlight=[REGN, DEVA, JOTR, MOJA])),
+    step("Some of it is", clear=True, view=MOJV, highlight=[REGN, DEVA, JOTR, MOJA])),
   photo("and created the Mojave", PH_JOSHUA, "Joshua Tree National Park"))
 P("P23",
   photo(0, "Baby Mojave Desert tortoise (54154775592).jpg", "A young Mojave desert tortoise"))
@@ -375,14 +373,14 @@ P("P24",
 P("P25",
   m(0, v(CHLV, highlight=[CHL], places=[RIDGE, TRONA])),
   photo("It has been a", PH_CHLAKE, "A missile test at China Lake, 1979", year=1979),
-  m("And east of Joshua", v(TWPV, highlight=[TWP, JOTR], places=[TWENTYNINE])))
+  m("And east of Joshua", v(TWPV, highlight=[TWP, JOTR])))
 P("P25b",
   m(0, v(MOJV, highlight=[REGN])),
   photo("let Americans claim up", PH_WONDER, "A small-tract cabin, Wonder Valley, 2022", from_map=[-115.9, 34.16]),
   satm("East of Twentynine Palms,", v(WONV, places=[WONDER])),
   m("Thousands have since been", v(TWPV, places=[TWENTYNINE, WONDER])))
 P("P26",
-  m(0, v(MOJV, highlight=[REGN, DEVA, JOTR, MOJA, LAKE, IRW, CHL, EDW, TWP])),
+  m(0, v(MOJV, highlight=[REGN, *FED_QUIET])),
   ask=("If you could open", "Open the Mojave for new towns, or keep it as it is?"))
 
 # ================================================================== 6. What the Emptiness Is For
@@ -447,7 +445,7 @@ P("P37",
   photo("The railroad and the", PH_ROYS66, "Route 66 at Amboy"),
   m("The rivers that do", v(SWV, highlight=[REGN], routes=[line("laaqueduct", "", "blue", 2.0, on=SWV),
                                                             line("cra", "", "blue", 2.0, on=SWV)])),
-  m("And most of the", v(MOJV, highlight=[REGN, DEVA, JOTR, MOJA, LAKE, IRW, CHL, EDW, TWP])))
+  m("And most of the", v(MOJV, highlight=[REGN, *FED_QUIET])))
 P("P38",
   m(0, v(MOJV, highlight=[REGN, CELLS], places=[LV, HAVASU, STGEORGE, VICTOR])),
   photo("Everywhere else, the desert", PH_BADSALT, "Salt on the floor of Death Valley"),

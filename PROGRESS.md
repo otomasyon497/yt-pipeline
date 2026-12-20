@@ -1861,3 +1861,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   approved (--accept-flags, user approved upload). upscale_4k running (b2x9jwj4v). NEXT: yt_upload.py mojave-desert
   --publish-at 2027-02-07T23:00:00Z (SYSTEM python), Studio A/B (package.py covers A/B/C) + end screen, community quiz +
   card (community.md) in Chrome.
+- 2026-12-20 ~16:10 TR: MOJAVE UPLOADED: 0hw0LnFYlWY, private, publishAt 2027-02-07T23:00:00Z (8 Feb 02:00 TR), 4K
+  (3,272 MB), captions en, cover A set, both "Why Almost Nobody Lives Here" playlists; video_ids + card link committed
+  (8285582). Covers for Test & Compare copied to build/studio/mojave-desert/cover_A/B/C.jpg. Chrome extension NOT
+  CONNECTED (2 tries): waiting for the user to open Chrome. NEXT in Chrome: Studio A/B (thumbnail only, A/B/C), end screen
+  (import from WV iwClMflNnOw, box 1 = NRngddoDztk, 17:39 -> end), community quiz 7 Feb 20:00 TR + card 8 Feb 02:30 TR
+  (episodes/mojave-desert/community.md).

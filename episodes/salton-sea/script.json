@@ -682,9 +682,9 @@
            "span": 0.3
           },
           "compare": {
-           "before": "2016-03-01/2016-05-15",
-           "after": "2025-03-01/2025-05-15",
-           "label_before": "SPRING 2016",
+           "before": "2017-04-01/2017-06-15",
+           "after": "2025-04-01/2025-06-15",
+           "label_before": "SPRING 2017",
            "label_after": "SPRING 2025",
            "seconds": 3.0
           }
@@ -2833,9 +2833,9 @@
            "span": 0.3
           },
           "compare": {
-           "before": "2017-06-01/2017-08-15",
+           "before": "2018-06-01/2018-08-15",
            "after": "2025-06-01/2025-08-15",
-           "label_before": "SUMMER 2017",
+           "label_before": "SUMMER 2018",
            "label_after": "SUMMER 2025",
            "seconds": 3.0
           }

@@ -221,8 +221,8 @@ P("P5",
         highlight=0),
   m("and it has fallen", v(GAUGEV, highlight=[REG], places=[WESTM])))
 P("P6",
-  satm(0, {"view": FLATV, "compare": {"before": "2016-03-01/2016-05-15", "after": "2025-03-01/2025-05-15",
-                                       "label_before": "SPRING 2016", "label_after": "SPRING 2025", "seconds": 3.0}}),
+  satm(0, {"view": FLATV, "compare": {"before": "2017-04-01/2017-06-15", "after": "2025-04-01/2025-06-15",
+                                       "label_before": "SPRING 2017", "label_after": "SPRING 2025", "seconds": 3.0}}),
   photo("and the state counts", PH_SALTCRUST, "Salt crust on the old lake bed (photo c. 1900s)"))
 P("P7",
   photo(0, PH_BOMMUD, "Mud in Bombay Beach after a storm, 2010 (FEMA)"),
@@ -369,8 +369,8 @@ P("P29b",
   chart("In 2025, the state", "Water reaching the sea, thousand acre-feet", "",
         [["2023", 987], ["2024", 906], ["2025", 890]], "California Natural Resources Agency, SSMP 2026", highlight=2))
 P("P30",
-  satm(0, {"view": fresh(FLATV), "compare": {"before": "2017-06-01/2017-08-15", "after": "2025-06-01/2025-08-15",
-                                              "label_before": "SUMMER 2017", "label_after": "SUMMER 2025", "seconds": 3.0}}),
+  satm(0, {"view": fresh(FLATV), "compare": {"before": "2018-06-01/2018-08-15", "after": "2025-06-01/2025-08-15",
+                                              "label_before": "SUMMER 2018", "label_after": "SUMMER 2025", "seconds": 3.0}}),
   photo("and when the desert", PH_DUST, "Bombay Beach, 2017", from_map=[-115.7294, 33.3511]))
 P("P31",
   m(0, v(LK(), highlight=[REGR] + SHORE + [NILC])),

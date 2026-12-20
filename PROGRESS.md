@@ -1867,3 +1867,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   CONNECTED (2 tries): waiting for the user to open Chrome. NEXT in Chrome: Studio A/B (thumbnail only, A/B/C), end screen
   (import from WV iwClMflNnOw, box 1 = NRngddoDztk, 17:39 -> end), community quiz 7 Feb 20:00 TR + card 8 Feb 02:30 TR
   (episodes/mojave-desert/community.md).
+- 2026-12-20 ~16:20 TR: USER: "31 ocağa planlanmış videoyu neden atladın" -> my error: Mojave was moved to 31 Jan on
+  2026-12-19 (user chose "Mojave'yi öne al"), but I scheduled it 7 Feb from the stale memory description. RESCHEDULED
+  0hw0LnFYlWY to publishAt 2027-01-31T23:00:00Z (1 Feb 02:00 TR). community.md: quiz 31 Jan 20:00 TR, card 1 Feb 02:30 TR.
+  Memory next-five-topics fixed. 7 Feb slot now open (next episode: Ozarks demand re-check or E. Kentucky).
+  Chrome steps still pending (extension not connected).

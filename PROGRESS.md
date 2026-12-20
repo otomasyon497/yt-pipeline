@@ -1882,3 +1882,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   E. Washington 4 (mixed), Adirondacks 3 (weak). USER CHOSE SALTON SEA (slug salton-sea). Rival transcripts read
   (5) -> competitors.md; research.md started (BoR chronology 2016, census, USGS gauge: lake ~15 ft lower than 2003,
   NOAA normals). NEXT: gate 1 plan to the user.
+- 2026-12-20 ~21:00 TR: SALTON SEA gate 1 OK (user: "Uygun, devam et") for the 7-part plan: hook -> the shore that will not
+  stay put (Bombay Beach 1976 flood vs -15 ft since 2003) -> accident 1905 + drain by law (Coolidge 1924, AB 461 1968) ->
+  heat, salt, smell (die-offs, 2012 odour) -> the Riviera (state park 1955, Salton City 1958, North Shore 1960, storms
+  1976-77) -> water to San Diego (QSA 2003, mitigation end 2017, dust, asthma 24 %) -> ending lithium (LBNL 3,400 kt) as an
+  open question. ~2,950 words. Openings in drafts/openings.md; USER PICKED B (Bombay Beach drowned in 1976, now the shore
+  walks away; hook_check 11/11). Branded line + one loop = the atomic-bomb dummies (Tibbets, BoR). NEXT: write
+  drafts/narration.md (hook-guide 22-26), claim_log, then the text OK.

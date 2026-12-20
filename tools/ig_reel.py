@@ -7,7 +7,7 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
   number    before/after satellite swipe + one big number (8-10 s)
   zoom      from far out down to the place, the old shoreline drawn on (10-12 s)
   carousel  7 slides, 1080x1350, question first, answer last
-Tests are silent; music is added once the user picks the formats.
+Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
     python tools/ig_reel.py aral-sea     ->  %USERPROFILE%/Videos/yt-pipeline/instagram/aral-sea/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
@@ -115,8 +115,9 @@ def flash(im: Image.Image, sec: float, length: float = 0.12) -> Image.Image:
 class Reel:
     """Frames piped straight into ffmpeg (no PNG folder on the weak PC's disk)."""
 
-    def __init__(self, out: Path):
-        self.out = out
+    def __init__(self, out: Path, mood: str = "curious"):
+        self.out, self.mood = out, mood
+        self.t, self.events = 0.0, []  # running time; (second, effect, gain) for the sound pass
         self.raw = bool(FFMPEG_FULL)
         source = (["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}"] if self.raw
                   else ["-f", "image2pipe", "-c:v", "mjpeg"])
@@ -125,6 +126,10 @@ class Reel:
                                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
         self.frames = 0
         self.stills: list[Image.Image] = []
+
+    def hit(self, kind: str, at: float | None = None, gain: float = 1.0) -> None:
+        """A sound effect (pipeline/sfx.py) at `at` seconds, default: the start of the next scene."""
+        self.events.append((self.t if at is None else at, kind, gain))
 
     def scene(self, seconds: float, draw) -> None:
         """draw(t 0..1, sec) -> frame. One still per scene is kept for the check sheet."""
@@ -138,6 +143,7 @@ class Reel:
             else:
                 im.save(self.p.stdin, "JPEG", quality=95)
             self.frames += 1
+        self.t += n / FPS
 
     def close(self) -> float:
         self.p.stdin.close()
@@ -148,7 +154,46 @@ class Reel:
         for i, s in enumerate(self.stills):
             sheet.paste(s, (216 * i, 0))
         sheet.save(self.out.with_name(self.out.stem + "_sheet.jpg"), quality=85)
+        _audio(self.out, self.frames / FPS, self.events, self.mood)
         return self.frames / FPS
+
+
+def _audio(video: Path, dur: float, events: list, mood: str) -> None:
+    """Our own procedural music bed (no samples: no licence, nothing for Content ID) plus the pipeline's
+    synthetic effects, muxed into the reel (user, 2026-12-21: own music + effects)."""
+    import numpy as np
+    import soundfile as sf
+    import music
+    import sfx
+    wav = video.with_suffix(".music.wav")
+    music.build([(0.0, mood)], dur + 0.5, wav, seed=7)
+    bed, sr = sf.read(wav, always_2d=True)
+    assert sr == sfx.SR, (sr, sfx.SR)
+    track = bed[: int(dur * sr)].T * 0.55
+    for at, kind, gain in events:
+        s = np.asarray(sfx.sound(kind), dtype=np.float64)
+        s = np.vstack([s, s]) if s.ndim == 1 else (s if s.shape[0] == 2 else s.T)
+        i0 = int(at * sr)
+        n = min(s.shape[1], track.shape[1] - i0)
+        if n > 0:
+            track[:, i0:i0 + n] += s[:, :n] * 0.8 * gain
+    fade = int(0.8 * sr)
+    track[:, -fade:] *= np.linspace(1.0, 0.0, fade)
+    peak = float(np.abs(track).max())
+    if peak > 0.93:
+        track *= 0.93 / peak
+    sf.write(wav, track.T.astype(np.float32), sr, subtype="PCM_16")
+    tmp = video.with_suffix(".tmp.mp4")
+    subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-i", str(wav),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                    "-movflags", "+faststart", str(tmp)], check=True)
+    wav.unlink()
+    try:
+        tmp.replace(video)
+    except PermissionError:  # the old file is open in a player (Windows locks it)
+        alt = video.with_name(video.stem + "_sound.mp4")
+        tmp.replace(alt)
+        print(f"  {video.name} is open elsewhere: the version with sound is {alt.name}", flush=True)
 
 
 # ---------------------------------------------------------------------------------------------- pictures
@@ -223,10 +268,11 @@ def end_card(bg: Image.Image, line1: str) -> Image.Image:
 # ---------------------------------------------------------------------------------------------- formats
 
 def make_mystery(t: dict, out: Path) -> float:
-    r = Reel(out)
+    r = Reel(out, "tension")
     first = t["hook_photo"]
     r.scene(2.6, lambda u, s: _hook(first, t, u, s))
     for i, (img, words) in enumerate(t["clues"]):
+        r.hit("whoosh")
         r.scene(2.4, lambda u, s, img=img, words=words, i=i: _clue(img, words, i + 1, u, s))
     dark = Image.blend(cover(t["clues"][-1][0], W, H).filter(ImageFilter.GaussianBlur(16)),
                        Image.new("RGB", (W, H), BLACK), 0.5)
@@ -238,6 +284,9 @@ def make_mystery(t: dict, out: Path) -> float:
         label(im, [(str(n), "plain")], 0.55, 330)
         label(im, [("WRITE IT IN THE COMMENTS", "dark")], 0.76, 58)
         return im
+    r.hit("whoosh")
+    for k in range(3):
+        r.hit("pop", r.t + 0.6 * k)
     r.scene(1.8, guess)
     before, after = t["sat_before"], t["sat_after_lined"]
 
@@ -250,8 +299,10 @@ def make_mystery(t: dict, out: Path) -> float:
         if k >= 1.0:
             label(im, [(t["outline_note"], "plain")], 0.75, 60)
         return im
+    r.hit("whoosh_long", r.t + 1.0)
     r.scene(4.6, reveal)
     card = end_card(cover(after, W, H), "WHY? THE FULL STORY")
+    r.hit("sting")
     r.scene(2.6, lambda u, s: card)
     return r.close()
 
@@ -291,6 +342,7 @@ def make_number(t: dict, out: Path) -> float:
         d.rectangle((0, edge - 5, W, edge + 5), fill=YELLOW)
         label(im, [(t["year_after"] if edge > H * 0.5 else t["year_before"], "dark")], 0.86, 96)
         return im
+    r.hit("swoosh")
     r.scene(2.2, swipe)
 
     def count(u, s):
@@ -300,8 +352,10 @@ def make_number(t: dict, out: Path) -> float:
         label(im, t["number_caption"], 0.62, 84)
         label(im, [(t["year_after"], "dark")], 0.86, 96)
         return im
+    r.hit("pop", r.t + 1.4)
     r.scene(3.2, count)
     card = end_card(cover(after, W, H), "WHAT HAPPENED HERE?")
+    r.hit("sting")
     r.scene(2.2, lambda u, s: card)
     return r.close()
 
@@ -342,6 +396,7 @@ def make_zoom(t: dict, out: Path) -> float:
                 label(im, words, 0.15, 104, rise=min(1.0, (s - acc) / 0.25))
             acc += sec
         return im
+    r.hit("whoosh_long")
     r.scene(sum(sec for sec, _ in steps), move)
     final, lined = levels[-1][0], t["zoom_final_lined"]
 
@@ -352,8 +407,10 @@ def make_zoom(t: dict, out: Path) -> float:
         if s > 1.6:
             label(im, t["zoom_last_words"], 0.80, 96, rise=min(1.0, (s - 1.6) / 0.25))
         return im
+    r.hit("air")
     r.scene(4.2, arrive)
     card = end_card(cover(final, W, H), "HOW DID A SEA DISAPPEAR?")
+    r.hit("sting")
     r.scene(2.2, lambda u, s: card)
     return r.close()
 

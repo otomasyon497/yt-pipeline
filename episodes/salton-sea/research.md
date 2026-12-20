@@ -141,3 +141,19 @@ Main source: U.S. Bureau of Reclamation, "A Salton Sea Chronology (Prehistory-20
 - Hell's Kitchen: 4th District Court of Appeal, 11 Aug 2026: Imperial County's approval did not show enough Colorado River
   water; remanded (California Courts newsroom; Courthouse News). Jan 2025 trial court had sided with the company. News: keep
   to one line in the ending (news topics hold worst).
+
+## Round 2 for length (2026-12-20 night)
+- Slab City: Camp Robert H. Dunlap (Marines, artillery), opened Oct 1942, ~250,000 acres; buildings removed, concrete slabs
+  left; disbanded 1961 per one source (NOT 1956); Salvation Mountain by Leonard Knight begun 1984, collapsed 1989, named a
+  Congressional National Folk-Art Treasure 2002 (Wikipedia "Slab City", "Camp Dunlap"; DesertUSA).
+- New River: flows north from Mexicali; Regional Water Quality Control Board 7 resolution 1961 "polluted by raw sewage
+  discharges from the City of Mexicali"; 1979 resolution 79-34 "gross pollution"; pathogen TMDL 2002; 2021 "conditions
+  improving" (waterboards.ca.gov/rwqcb7 New River program). Inflow from Mexico = a column in SSMP 2026 Table 4.
+- Birds: USFWS refuge page: 90-95 % of California's original wetlands gone -> Salton Sea a key stop on the Pacific Flyway;
+  FWS species page: "most diverse array of bird species of any national wildlife refuge"; >124,000 shorebirds of 25+
+  species. Refuge set aside 1930, 35,000 acres (BoR). "400 species" unverified -> do not use.
+- Niland Geyser ("W9"): moving mud pot, known since 1953, moving since ~2016 toward the Union Pacific line and SR-111;
+  Caltrans "SR-111 Niland Geyser Mitigation Project": temporary road + underground works, $11.7 million, ~two-week closure
+  Sept-Oct 2019, reopened 10-11 Oct 2019 (dot.ca.gov District 11). Steel wall: not in these sources -> skip.
+- Geothermal: BHE Renewables lists 10 plants in its Imperial Valley project (Wikipedia: 11) -> "about ten".
+- IID formed 1911 to take over the bankrupt California Development Company (BoR).

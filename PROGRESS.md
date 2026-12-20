@@ -1889,3 +1889,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   open question. ~2,950 words. Openings in drafts/openings.md; USER PICKED B (Bombay Beach drowned in 1976, now the shore
   walks away; hook_check 11/11). Branded line + one loop = the atomic-bomb dummies (Tibbets, BoR). NEXT: write
   drafts/narration.md (hook-guide 22-26), claim_log, then the text OK.
+- 2026-12-20 ~22:30 TR: SALTON narration draft 2 = 2,845 words, 50 paragraphs (draft 1 was 2,054: research round 2 added
+  sourced material, no filler: other shore towns, drowned Salton station + Torres Martinez land, IID 1911, New River from
+  Mexicali, Pacific Flyway refuge, Slab City/Camp Dunlap, where the people went (census 2000-2020), UCI 2025 lungs, gauge
+  rates + 2025 inflow, Niland mud spring (Caltrans $11.7 M), Bombay Beach bookend). Open [CHECK]s inside the brackets
+  (salt works drowned, 'best fishing' wording, speedboats, San Andreas wording, playa acres). NEXT: user's text OK
+  (Turkish summary), then shots.py/build_script.py, claim_log + factcheck, episode_check, voice.

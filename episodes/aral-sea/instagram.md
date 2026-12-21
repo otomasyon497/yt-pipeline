@@ -81,3 +81,7 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
   comments, saves, shares, profile visits or follows. Silent one after ~6 h: 125 views, 111 accounts, 0 interactions.
   Same reach per hour (~20 views/h) with or without the voice; neither got a single interaction. Next data point:
   the narrated number reel tonight 20:00 TR.
+- 2026-12-22 00:50 TR: the carousel (22 Dec) and narrated zoom reel (23 Dec) were no longer in Business Suite
+  (Planlananlar and Taslaklar empty; cause unknown). Re-scheduled after the NM week: carousel 26 Dec, zoom reel 27 Dec,
+  20:00 TR, captions as above + the follow line. Insights 22 Dec 00:40 TR: number reel 485 reach, 604 views, 2 likes;
+  narrated mystery 136 reach, 164 views.

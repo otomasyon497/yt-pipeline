@@ -107,3 +107,8 @@ Satellite: NASA Blue Marble and MODIS via NASA GIBS.
 - 2026-12-21 13:36 UTC: built (15 lines voiced, credits 60,756 before): mystery 33.2 s, number 16.1 s, zoom 17.3 s,
   carousel 7 slides, story 16.3 s + link card; sheets checked. Mystery re-encoded to 6.3 MB for Chrome's 10.4 MB upload
   limit. Files: %USERPROFILE%\Videos\yt-pipeline\instagram\new-mexico-empty\. Scheduling waits for Chrome (closed).
+- 2026-12-21 21:40 UTC (22 Dec 00:40 TR): moved one day earlier to run with the NM video's week (user 2026-12-22:
+  YouTube and Instagram together, docs/social-plan.md) and SCHEDULED in Business Suite, 20:00 TR: mystery 22 Dec,
+  carousel 23, number 24, zoom 25 (checked in Planlananlar). Captions as above plus 'Follow us for a new map
+  mystery/story every week.' Story posted now: story video + link card, link sticker 'WATCH THE FULL STORY' ->
+  https://youtu.be/ZWFjF4tT0jM .

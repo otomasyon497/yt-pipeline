@@ -1,0 +1,43 @@
+# YouTube + Instagram together (user, 2026-12-22)
+
+The user: "youtube videolarla insta paylaşımları beraber olsun ... gönderi, hikaye, reels ... her şeyi izleyiciyi
+videoya bağlayan, takipçi kazandıran şekilde". So every week has ONE subject: the YouTube video of that week. Every
+Instagram post, story and reel is about it and points to it; YouTube's own posts already do the same.
+
+## The week (times in Turkey; the video goes public Sunday 23:00 UTC = Monday 02:00)
+| Day | YouTube | Instagram feed, 20:00 (= noon New York) | Instagram story |
+|---|---|---|---|
+| Sun | release-day quiz 20:00 (community-post skill) | last piece of the previous video | "new video tonight" teaser |
+| Mon | video card 02:30 | MAP MYSTERY #N reel (the new video's place) | the video's link card |
+| Tue | | carousel (swipe: the video's best facts) | link card |
+| Wed | community post 20:00 (poll / map quiz) | | link card |
+| Thu | | number reel (by day / at night) | link card |
+| Fri | community post 20:00 | | link card |
+| Sat | | zoom reel (from space to the story's place) | link card |
+
+- Stories: link sticker (photos only) to `https://youtu.be/<id>` of the week's video; a story with a link to a video that
+  is not public yet shows nothing, so the new video's link starts Monday.
+- Every caption: the curiosity line first, then "Full story on YouTube: Ink & Orbit (link in bio)" and "Follow us for a
+  new map story every week." (follow line added 2026-12-22). No answer in a mystery caption.
+- Every fact comes from the episode's factcheck.md (verified/attributed/own rows). Reels are narrated (Ink & Orbit
+  Narrator, ~370 credits a series); the lines go to the user in Turkish first.
+- Comments: answer within a day on both platforms.
+
+## Calendar
+| Instagram week | YouTube video (public) | Instagram series |
+|---|---|---|
+| 22-25 Dec | New Mexico (20 Dec) | mystery 22, carousel 23, number 24, zoom 25 (SCHEDULED 2026-12-22) |
+| 26-27 Dec | Aral Sea (older video) | carousel 26, zoom 27 (re-scheduled: the 22/23 Dec slots had vanished from the planner) |
+| 28 Dec-3 Jan | Upper Peninsula (fHSIFTVqUKg, 28 Dec 02:00) | MAP MYSTERY #3: lines drafted 2026-12-22, wait for the user's OK |
+| 4-10 Jan | West Virginia (iwClMflNnOw) | #4 |
+| 11-17 Jan | Northern California (MJtPXWn3bDU) | #5 |
+| 18-24 Jan | Northern Pennsylvania (MIuwAvRDUgc) | #6 |
+| 25-31 Jan | Far West Texas (NNiyQ-spd5Q) | #7 |
+| 1-7 Feb | Mojave (0hw0LnFYlWY) | #8 |
+| 8-14 Feb | Salton Sea (after the user's OK and upload) | #9 |
+| 15 Feb- | Eastern Montana | #10 |
+
+## Open proposals (need the user's yes)
+- YouTube Shorts from the narrated reels, each linked to its long video (the release plan of 2026-11-12 dropped Shorts;
+  earlier Shorts pulled a Turkish audience): a two-week test.
+- Instagram bio link = the week's video; Instagram added to the YouTube channel links (account settings).

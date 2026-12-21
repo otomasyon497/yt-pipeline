@@ -1999,3 +1999,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   Valley / Utah's West Desert / 'tell us another one in the comments' (the winner = the video after 14 Feb).
   NEXT: Chrome (closed since ~12:00 UTC): restart the unfollow loop v2 (seed ig_unf_total 21), schedule the NM posts,
   edit the 25 Dec vote, daily story; Montana: episode-plan step 1 (rivals' transcripts, sources, word estimate).
+- 2026-12-21 22:00 UTC: Chrome back. USER 2026-12-22: (1) YouTube + Instagram together, every post/story/reel leads to
+  the week's video and wins followers -> docs/social-plan.md (weekly table + calendar to Montana); (2) unfollow
+  faster, finish soon (the people WE follow) -> loop v2 now 1 a minute, at most 200 per 24 h, running in the IG tab
+  (following 764 -> 731 before it started: someone is unfollowing by hand too); (3) Salton: the user will watch it.
+  Done: new 25 Dec poll (San Luis Valley / Utah's West Desert / comments) scheduled; the old one still there (delete
+  needs the user's yes). IG scheduled 22-27 Dec 20:00 TR (NM mystery, carousel, number, zoom; Aral carousel, zoom:
+  the old Aral 22/23 Dec slots had vanished). NM story live with the link sticker. Next: UP Instagram series
+  (MAP MYSTERY #3) lines for the user's OK, then voice + build + schedule 28 Dec-2 Jan.

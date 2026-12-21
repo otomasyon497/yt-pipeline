@@ -1980,3 +1980,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   cached lines, 0 credits) + a link card photo (live YouTube cover, arrow down to the sticker). Business Suite link
   stickers work on photos only. Aral story live: link sticker "WATCH ON YOUTUBE" -> youtu.be/hrVgUCtEEKo.
   Unfollow loop running (17 done today).
+- 2026-12-21 11:45 UTC: daily checks. NM (ZWFjF4tT0jM) Test & Compare runs since publish (Studio: "Test ediliyor");
+  NM community quiz + video card went out on time (URLs in community.md); NM 5 views in the first 12.7 h. IG narrated
+  mystery reel ~8 h: 163 views, 0 interactions (silent one ~6 h: 125 views, 0): voice made no reach difference yet.
+  Unfollow loop: 21 done since the start, ~1,460 left; it only advances while its Instagram tab is in front
+  (it waited 09:21-11:37 UTC in the background).

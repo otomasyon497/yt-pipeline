@@ -77,3 +77,7 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
   the narrated ones (number 16.3 s on 21 Dec, zoom 17.4 s on 23 Dec, both 20:00 TR); carousel 22 Dec unchanged.
   Captions as above, FB share off, AI label off. No new credits (cached lines). tools/ig_reel.py narrates by default
   again (--silent = music + effects only).
+- 2026-12-21 11:40 UTC: narrated mystery (DhMiLbqxEFz) after ~8 h: 163 views, 137 accounts (92 % non-followers), 0 likes,
+  comments, saves, shares, profile visits or follows. Silent one after ~6 h: 125 views, 111 accounts, 0 interactions.
+  Same reach per hour (~20 views/h) with or without the voice; neither got a single interaction. Next data point:
+  the narrated number reel tonight 20:00 TR.

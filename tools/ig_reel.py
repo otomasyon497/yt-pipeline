@@ -17,8 +17,8 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
             çıkartma -> Bağlantı)
 Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
-    python tools/ig_reel.py aral-sea [mystery number zoom carousel story] [--silent]
-                                         ->  %USERPROFILE%/Videos/yt-pipeline/instagram/aral-sea/
+    python tools/ig_reel.py <topic: aral-sea | new-mexico-empty> [mystery number zoom carousel story] [--silent]
+                                         ->  %USERPROFILE%/Videos/yt-pipeline/instagram/<topic>/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
 pictures are the episode's own (licences checked there); credits.txt collects the credit lines for the caption.
 """
@@ -283,14 +283,16 @@ def raster(layer: str, box, px: int, cache: Path, when: str | None = None) -> Im
     img = Image.alpha_composite(bg, img).convert("RGB")
     sx, sy = img.width / (r["x1"] - r["x0"]), img.height / (r["y1"] - r["y0"])
     crop = ((box[0] - r["x0"]) * sx, (box[1] - r["y0"]) * sy, (box[2] - r["x0"]) * sx, (box[3] - r["y0"]) * sy)
-    credit = gibs.MODIS_CREDIT if layer == "modis" else "Map imagery: NASA Blue Marble, via NASA GIBS"
+    credit = {"modis": gibs.MODIS_CREDIT, "night": "Night lights: NASA Black Marble (VIIRS), via NASA GIBS"}.get(
+        layer, "Map imagery: NASA Blue Marble, via NASA GIBS")
     if credit not in CREDITS:
         CREDITS.append(credit)
     return img.resize((px, round(px * (box[3] - box[1]) / (box[2] - box[0]))), Image.BICUBIC, box=crop)
 
 
-def outline(img: Image.Image, box, geojson: Path, color=RED, width: int = 7) -> Image.Image:
-    """Draw a GeoJSON outline (an old shoreline) onto a picture of `box`."""
+def outline(img: Image.Image, box, geojson: Path, color=RED, width: int = 7, skip_inner: bool = False) -> Image.Image:
+    """Draw a GeoJSON outline (an old shoreline, a county) onto a picture of `box`. skip_inner leaves out the features
+    geo/make_regions.py marks role 'inner' (the inside lines of a region)."""
     im = img.copy()
     d = ImageDraw.Draw(im)
     g = json.loads(geojson.read_text(encoding="utf-8"))
@@ -302,13 +304,52 @@ def outline(img: Image.Image, box, geojson: Path, color=RED, width: int = 7) -> 
         elif geom["type"] == "MultiPolygon":
             for poly in geom["coordinates"]:
                 yield from poly
+        elif geom["type"] == "LineString":
+            yield geom["coordinates"]
+        elif geom["type"] == "MultiLineString":
+            yield from geom["coordinates"]
 
     feats = g["features"] if g.get("type") == "FeatureCollection" else [g]
     for f in feats:
-        for ring in rings(f.get("geometry", f)):
+        if skip_inner and (f.get("properties") or {}).get("role") == "inner":
+            continue
+        geom = f.get("geometry", f)
+        closed = geom["type"] in ("Polygon", "MultiPolygon")
+        for ring in rings(geom):
             pts = [((geo.mx(lon) - box[0]) * sx, (geo.my(lat) - box[1]) * sy) for lon, lat in ring]
-            d.line(pts + pts[:1], fill=color, width=width, joint="curve")
+            d.line(pts + pts[:1] if closed else pts, fill=color, width=width, joint="curve")
     return im
+
+
+def at(img: Image.Image, box, lon: float, lat: float) -> tuple[float, float]:
+    """Pixel position of (lon, lat) on a picture of `box`."""
+    return ((geo.mx(lon) - box[0]) * img.width / (box[2] - box[0]),
+            (geo.my(lat) - box[1]) * img.height / (box[3] - box[1]))
+
+
+def tag(im: Image.Image, x: float, y: float, text: str, size: int = 64, style: str = "dark") -> None:
+    """A small label centred on pixel (x, y): 'dark' white on black, 'box' black on yellow (a place name on a map)."""
+    d = ImageDraw.Draw(im)
+    x0, y0, x1, y1 = d.textbbox((0, 0), text, font=font(size))
+    px, py = int(size * 0.28), int(size * 0.18)
+    bw, bh = x1 - x0 + 2 * px, y1 - y0 + 2 * py
+    bx, by = int(x - bw / 2), int(y - bh / 2)
+    d.rounded_rectangle((bx, by, bx + bw, by + bh), radius=int(size * 0.12), fill=YELLOW if style == "box" else BLACK)
+    d.text((bx + px, by + py - y0), text, font=font(size), fill=BLACK if style == "box" else WHITE)
+
+
+def ring(img: Image.Image, box, lon: float, lat: float, km: float, color=YELLOW, width: int = 7,
+         dot: int = 0) -> tuple[float, float, float]:
+    """A circle of `km` radius round (lon, lat), plus a red dot of `dot` px at the centre. Returns (x, y, radius px)."""
+    d = ImageDraw.Draw(img)
+    x, y = at(img, box, lon, lat)
+    dl = km / 111.32
+    r = (geo.my(lat - dl) - geo.my(lat + dl)) / 2 * img.height / (box[3] - box[1])
+    d.ellipse((x - r, y - r, x + r, y + r), outline=color, width=width)
+    if dot:
+        d.ellipse((x - dot - 4, y - dot - 4, x + dot + 4, y + dot + 4), fill=WHITE)
+        d.ellipse((x - dot, y - dot, x + dot, y + dot), fill=RED)
+    return x, y, r
 
 
 def end_card(bg: Image.Image, line1: str) -> Image.Image:
@@ -347,14 +388,16 @@ def make_mystery(t: dict, out: Path) -> float:
     for k in range(3):
         r.hit("pop", r.t + 0.6 * k)
     r.scene(1.8, guess, say=t["say"]["mystery"][4])
-    before, after = t["sat_before"], t["sat_after_lined"]
+    # the reveal: by default the then-and-now pair; a topic without one gives its own pictures and bottom labels
+    before, after = t.get("reveal_before", t["sat_before"]), t.get("reveal_after", t["sat_after_lined"])
+    y_before, y_after = t.get("reveal_labels", (t["year_before"], t["year_after"]))
 
     def reveal(u, s):
         k = ease((s - 1.2) / 1.6)
         im = Image.blend(cover(before, W, H, 1.0 + 0.04 * u), cover(after, W, H, 1.0 + 0.04 * u), k)
         im = shade(flash(im, s))
         label(im, [(t["answer"], "box")], 0.14, 128, rise=min(1.0, s / 0.3))
-        label(im, [(t["year_before"] if k < 0.5 else t["year_after"], "dark")], 0.86, 92)
+        label(im, [(y_before if k < 0.5 else y_after, "dark")], 0.86, 92)
         if k >= 1.0:
             label(im, [(t["outline_note"], "plain")], 0.75, 60)
         return im
@@ -369,7 +412,7 @@ def make_mystery(t: dict, out: Path) -> float:
 def _hook(img: Image.Image, t: dict, u: float, s: float) -> Image.Image:
     im = shade(cover(img, W, H, 1.0 + 0.10 * u, *t.get("hook_focus", (0.5, 0.5))))
     label(im, [(t["series"], "dark")], 0.10, 56)
-    label(im, t["question"], 0.47, 124, rise=min(1.0, s / 0.25))
+    label(im, t["question"], t.get("hook_y", 0.47), 124, rise=min(1.0, s / 0.25))  # a map hook keeps its middle free
     return im
 
 
@@ -404,16 +447,19 @@ def make_number(t: dict, out: Path) -> float:
     r.hit("swoosh")
     r.scene(2.2, swipe, say=t["say"]["number"][1])
 
-    def count(u, s):
+    def count(u, s):  # a share counted down from 100 %, or a fixed figure ("2 IN 3") that pops in
         im = shade(cover(lined, W, H, 1.03 + 0.03 * u))
-        v = round(100 + (t["number_to"] - 100) * ease(s / 1.4))
-        label(im, [(f"{v}%", "plain")], 0.42, 300)
+        if t.get("number_text"):
+            label(im, [(t["number_text"], "plain")], 0.42, 300, rise=min(1.0, s / 0.3))
+        else:
+            v = round(100 + (t["number_to"] - 100) * ease(s / 1.4))
+            label(im, [(f"{v}%", "plain")], 0.42, 300)
         label(im, t["number_caption"], 0.62, 84)
-        label(im, [(t["year_after"], "dark")], 0.86, 96)
+        label(im, [(t.get("number_bottom", t["year_after"]), "dark")], 0.86, 96 if "number_bottom" not in t else 56)
         return im
-    r.hit("pop", r.t + 1.4)
+    r.hit("pop", r.t + (0.05 if t.get("number_text") else 1.4))
     r.scene(3.2, count, say=t["say"]["number"][2])
-    card = end_card(cover(after, W, H), "WHAT HAPPENED HERE?")
+    card = end_card(cover(after, W, H), t.get("number_card", "WHAT HAPPENED HERE?"))
     r.hit("sting")
     r.scene(2.2, lambda u, s: card, say=t["say"]["number"][3])
     return r.close()
@@ -475,7 +521,7 @@ def make_zoom(t: dict, out: Path) -> float:
         return im
     r.hit("air")
     r.scene(4.2, arrive, say=t["say"]["zoom"][2])
-    card = end_card(cover(final, W, H), "HOW DID A SEA DISAPPEAR?")
+    card = end_card(cover(final, W, H), t.get("zoom_card", "HOW DID A SEA DISAPPEAR?"))
     r.hit("sting")
     r.scene(2.2, lambda u, s: card, say=t["say"]["zoom"][3])
     return r.close()
@@ -724,8 +770,10 @@ def make_story(t: dict, out: Path) -> float:
     def count(u, s):
         im = shade(cover(lined, W, H, 1.04 + 0.03 * u))
         sticker(im, st["legend"], 0.215, 50, RED, WHITE)
-        v = round(100 + (st["to"] - 100) * ease(s / 1.4))
-        big_number(im, f"{v}%", 0.40, 330, [YELLOW, ORANGE, PINK])
+        if st.get("number"):  # a fixed figure ("2 IN 3") slapped on like the stickers
+            big_number(im, st["number"], 0.40, round(330 * min(1.0, 0.6 + 0.4 * _pop(s / 0.35))), [YELLOW, ORANGE, PINK])
+        else:
+            big_number(im, f"{round(100 + (st['to'] - 100) * ease(s / 1.4))}%", 0.40, 330, [YELLOW, ORANGE, PINK])
         if s > 1.4:
             sticker(im, st["caption"][0], 0.545, 84, PURPLE, WHITE, -2, _pop((s - 1.4) / 0.3))
             sticker(im, st["caption"][1], 0.62, 100, YELLOW, BLACK, 3, _pop((s - 1.6) / 0.3))
@@ -867,7 +915,108 @@ def aral_sea(cache: Path) -> dict:
     }
 
 
-TOPICS = {"aral-sea": aral_sea}
+def new_mexico(cache: Path) -> dict:
+    """Facts: episodes/new-mexico-empty/factcheck-draft.md OK rows with their fixes applied: P0 (5th largest state;
+    Catron County has more LAND than Hawaii, about 3,800 people), P2 (about two in three live in the nine Rio Grande
+    counties), P4/P55 (Trinity 1945, ranch families about a dozen miles away, nobody warned them), P39 (almost 62 years
+    to statehood), P67 (Hermits Peak fire 2022: a planned burn, the largest in state history). Pictures and map layers
+    are the episode's own (geo/ from Census and Natural Earth)."""
+    g = ROOT / "episodes/new-mexico-empty/geo"
+    clear = "2025-06-14"  # a cloud-free MODIS day over southern New Mexico (checked by eye)
+    state = vbox(-106.03, 34.17, 10.2)  # the whole state, by day and by night
+    day = outline(raster("day", state, 1400, cache), state, g / "nm.geojson", WHITE, 6, skip_inner=True)
+    night = outline(raster("night", state, 1400, cache), state, g / "nm.geojson", WHITE, 6, skip_inner=True)
+    river = outline(night, state, g / "river9.geojson", YELLOW, 8, skip_inner=True)
+    catron = outline(day, state, g / "county_catron.geojson", RED, 9)
+    hb = vbox(-106.80, 33.85, 8.6)  # the hook: Catron County and Hawaii's islands at the same scale beside it
+    hook = raster("day", hb, 1400, cache)
+    hook = outline(hook, hb, g / "county_catron.geojson", RED, 9)
+    hook = outline(hook, hb, g / "hawaii_by_catron.geojson", YELLOW, 7)
+    tag(hook, *at(hook, hb, -108.38, 35.12), "THIS COUNTY", 60)
+    tag(hook, *at(hook, hb, -106.06, 35.12), "HAWAII, SAME SCALE", 52)
+    trinity = (-106.4754, 33.6773)  # Trinity Site, ground zero
+    near = vbox(*trinity, 2.0)
+    near_img = raster("modis", near, 1400, cache, clear)
+    ringed = near_img.copy()
+    x, y, rad = ring(ringed, near, *trinity, 19.31, YELLOW, 8, dot=16)  # 12 miles
+    tag(ringed, x, y + 70, "TRINITY SITE", 56)
+    tag(ringed, x, y - rad - 50, "12 MILES", 52, "box")
+    far, mid, mid2 = vbox(*trinity, 66), vbox(*trinity, 20), vbox(*trinity, 6.0)
+    plain = photo("File:Jornada del Muerto Plain - Flickr - aspidoscelis (3).jpg")
+    gorge = photo("File:Rio Grande Gorge and Sangre de Cristos.jpg")
+    device = photo("File:Trinity device readied.jpg")
+    taft = photo("File:TAFT, WILLIAM HOWARD. SIGNING NEW MEXICO STATEHOOD BILL LCCN2016861538.jpg")
+    fire = photo("File:The Hermit’s Peak - Calf Canyon Fire, as pictured from Angel Fire, NM.jpg")
+    return {
+        "series": "MAP MYSTERY #2",
+        "hook_photo": hook, "hook_y": 0.78,
+        "question": [("MORE LAND THAN HAWAII", "plain"), ("ABOUT 3,800 PEOPLE", "plain"), ("WHERE IS IT?", "box")],
+        "clues": [(plain, ["AMERICA'S 5TH", "LARGEST STATE"]),
+                  (gorge, ["ABOUT 2 IN 3 PEOPLE", "LIVE IN THE COUNTIES", "ALONG ONE RIVER"]),
+                  (device, ["THE FIRST ATOMIC BOMB", "WENT OFF IN", "ITS DESERT"])],
+        "answer": "CATRON COUNTY",
+        "reveal_before": day, "reveal_after": catron,
+        "reveal_labels": ("NEW MEXICO, USA", "NEW MEXICO, USA"),
+        "outline_note": "ABOUT 3,800 PEOPLE LIVE HERE",
+        "sat_before": day, "sat_after": night, "sat_after_lined": river,
+        "year_before": "BY DAY", "year_after": "BY NIGHT",
+        "number_hook": [("AMERICA'S 5TH", "plain"), ("LARGEST STATE", "box")],
+        "number_text": "2 IN 3",
+        "number_caption": [("LIVE IN THE COUNTIES", "plain"), ("ALONG ONE RIVER", "box")],
+        "number_bottom": "YELLOW: THE RIO GRANDE COUNTIES",
+        "number_card": "WHY IS THE REST EMPTY?",
+        "center": trinity,
+        "zoom_levels": [(raster("day", far, 1400, cache), far), (raster("day", mid, 1400, cache), mid),
+                        (raster("modis", mid2, 1400, cache, clear), mid2), (near_img, near)],
+        "zoom_words": [(2.4, [("FROM SPACE IT", "plain"), ("LOOKS EMPTY", "box")]),
+                       (2.6, [("1945: THE FIRST", "plain"), ("ATOMIC BOMB", "box")])],
+        "zoom_final_lined": ringed,
+        "zoom_line_words": [("RANCH FAMILIES LIVED", "plain"), ("ABOUT 12 MILES AWAY", "box")],
+        "zoom_last_words": [("NOBODY WARNED THEM", "box")],
+        "zoom_card": "WHAT HAPPENED TO THEM?",
+        "say": {  # the user OK'd these lines (Turkish version) on 2026-12-21
+            "mystery": ["This county has more land than the whole state of Hawaii. "
+                        "Only about thirty-eight hundred people live in it.",
+                        "Clue one: it's in America's fifth-largest state.",
+                        "Clue two: about two in three people there live in the counties along one river.",
+                        "Clue three: the first atomic bomb went off in that state's desert.",
+                        "Can you guess the place?",
+                        "It's Catron County, New Mexico.",
+                        "Why is New Mexico so empty? The full story is on Ink and Orbit."],
+            "number": ["New Mexico is America's fifth-largest state.", "Now watch it at night.",
+                       "About two in three people live in the counties along one river, the Rio Grande.",
+                       "Why is the rest so empty? The full story is on Ink and Orbit."],
+            "zoom": ["From space, this desert looks empty.",
+                     "But in 1945, the first atomic bomb went off right here.",
+                     "Ranch families lived about a dozen miles away. Nobody warned them.",
+                     "What happened to them next? The full story is on Ink and Orbit."]},
+        "slides": [
+            (plain, [("AMERICA'S 5TH", "plain"), ("LARGEST STATE", "box")], [("SO WHERE IS EVERYONE?", "plain")]),
+            (river, [("BY NIGHT", "box")], [("ABOUT 2 IN 3 LIVE IN THE", "plain"), ("COUNTIES ALONG ONE RIVER", "plain")]),
+            (hook, [("CATRON COUNTY", "box")], [("MORE LAND THAN HAWAII", "plain"), ("ABOUT 3,800 PEOPLE", "box")]),
+            (device, [("1945: THE FIRST", "plain"), ("ATOMIC BOMB", "box")],
+             [("RANCH FAMILIES ABOUT", "plain"), ("12 MILES AWAY WERE", "plain"), ("NOT WARNED", "box")]),
+            (taft, [("FROM 1850 TO 1912", "box")], [("ALMOST 62 YEARS", "plain"), ("TO BECOME A STATE", "box")]),
+            (fire, [("2022", "box")], [("THE BIGGEST FIRE IN", "plain"), ("STATE HISTORY BEGAN AS", "plain"),
+                                       ("A PLANNED BURN", "box")]),
+            (gorge, [("WHY IS IT SO EMPTY?", "box")], [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]),
+        ],
+        "story": {  # link sticker -> the episode on YouTube
+            "video_id": "ZWFjF4tT0jM",
+            "link": "https://youtu.be/ZWFjF4tT0jM",
+            "title": ["WHY ALMOST NOBODY LIVES", "IN NEW MEXICO"],  # its YouTube title
+            "next": "THE LINK IS IN THE NEXT STORY",
+            "badge": "FULL VIDEO ON YOUTUBE",
+            "open": ["AMERICA'S 5TH", "LARGEST STATE"],
+            "later": "NOW AT NIGHT...",
+            "legend": "YELLOW = THE RIO GRANDE COUNTIES",
+            "number": "2 IN 3",
+            "caption": ["LIVE IN THE COUNTIES", "ALONG ONE RIVER"],
+            "cta": ["WHY IS THE REST EMPTY?", "WATCH THE FULL STORY"]},
+    }
+
+
+TOPICS = {"aral-sea": aral_sea, "new-mexico-empty": new_mexico}
 
 
 def main() -> None:

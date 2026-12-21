@@ -1,4 +1,4 @@
-# Instagram: New Mexico series (DRAFT, waiting for the user's text OK)
+# Instagram: New Mexico series (text OK'd by the user 2026-12-21: "onaylıyorum, seslendir ve planla")
 
 Second IG series after the Aral Sea (Aral ends 23 Dec). Same formats as tools/ig_reel.py aral-sea; narrated by the
 channel voice (Ink & Orbit Narrator, cached per line). Every fact from factcheck-draft.md OK rows, with its fixes
@@ -39,16 +39,71 @@ every day (story format, reuses the number reel's lines: 0 extra credits). Cost:
 
 ### Carousel (7 slides, no voice)
 1. Jornada del Muerto plain: "AMERICA'S 5TH LARGEST STATE" / "SO WHERE IS EVERYONE?"
-2. Night lights: "2 IN 3 PEOPLE LIVE" / "ALONG ONE RIVER" (P2)
-3. Catron County vs Hawaii at true size: "MORE LAND THAN HAWAII" / "ABOUT 3,800 PEOPLE" (P0)
-4. Trinity device: "1945: THE FIRST ATOMIC BOMB" / "RANCHERS A DOZEN MILES AWAY" / "WERE NOT WARNED" (P55)
-5. Taft signs the statehood bill: "1850 -> 1912" / "ALMOST 62 YEARS TO BECOME A STATE" / "LONGEST IN THE LOWER 48" (P39 fix)
-6. Hermits Peak fire: "2022: THE BIGGEST FIRE" / "IN STATE HISTORY" / "IT BEGAN AS A PLANNED BURN" (P67)
+2. Night lights, Rio Grande counties in yellow: "BY NIGHT" / "ABOUT 2 IN 3 LIVE IN THE COUNTIES ALONG ONE RIVER" (P2)
+3. Catron County and Hawaii's islands at the same scale: "CATRON COUNTY" / "MORE LAND THAN HAWAII" / "ABOUT 3,800 PEOPLE" (P0)
+4. Trinity device: "1945: THE FIRST ATOMIC BOMB" / "RANCH FAMILIES ABOUT 12 MILES AWAY WERE NOT WARNED" (P55)
+5. Taft signs the statehood bill: "FROM 1850 TO 1912" / "ALMOST 62 YEARS TO BECOME A STATE" (P39 fix)
+6. Hermits Peak fire: "2022" / "THE BIGGEST FIRE IN STATE HISTORY BEGAN AS A PLANNED BURN" (P67)
 7. Rio Grande Gorge: "WHY IS IT SO EMPTY?" / "THE FULL STORY:" / "INK & ORBIT ON YOUTUBE"
 
 ### Story (daily, link sticker -> https://youtu.be/ZWFjF4tT0jM)
 Video frame from the number reel's lines + the link card with the live YouTube cover ("WHY ALMOST NOBODY LIVES" / "IN NEW
 MEXICO"). No new lines.
 
+## Captions (no answer in the mystery caption or its hashtags)
+
+### Mystery reel, 24 Dec 20:00 TR (reel_mystery.mp4)
+This county has more land than the whole state of Hawaii, but only about 3,800 people live in it. Where is it? 🤔
+
+Three clues, then the answer. Did you guess it before the end? Write your guess in the comments.
+
+Full story on YouTube: Ink & Orbit (link in bio)
+
+Photos: Patrick Alexander (CC0), David Herrera (CC BY 2.0), US government (public domain). Maps: NASA Blue Marble and MODIS via NASA GIBS; outlines: US Census Bureau, Natural Earth.
+
+#Geography #Maps #GuessThePlace #MapMystery #Travel
+
+### Number reel, 25 Dec 20:00 TR (reel_number.mp4)
+New Mexico is America's 5th largest state, yet about two in three of its people live in the counties along one river:
+the Rio Grande.
+
+The same state by day and by night, seen by NASA satellites. Yellow: the nine Rio Grande counties.
+
+Why is the rest so empty? Full story on YouTube: Ink & Orbit (link in bio)
+
+Maps: NASA Blue Marble and Black Marble via NASA GIBS; outlines: US Census Bureau.
+
+#NewMexico #Geography #Maps #RioGrande #USA
+
+### Carousel, 26 Dec 20:00 TR (carousel_01..07.jpg)
+America's 5th largest state. So where is everyone? Swipe →
+
+Two in three New Mexicans live in the counties along the Rio Grande. Catron County has more land than Hawaii and about
+3,800 people. The first atomic bomb went off in the state's desert in 1945, and New Mexico waited almost 62 years to
+become a state.
+
+Full story on YouTube: Ink & Orbit (link in bio)
+
+Photos: Patrick Alexander (CC0), David Herrera (CC BY 2.0), Highlightwiki (CC BY 4.0), Harris & Ewing and US government (public domain). Maps: NASA Blue Marble and Black Marble via NASA GIBS; outlines: US Census Bureau, Natural Earth.
+
+#NewMexico #Geography #Maps #History #USA
+
+### Zoom reel, 27 Dec 20:00 TR (reel_zoom.mp4)
+From space, this desert looks empty. 🛰️
+
+In 1945 the first atomic bomb went off at the Trinity Site in New Mexico. Ranch families lived about a dozen miles
+away, and nobody warned them.
+
+What happened to them next? Full story on YouTube: Ink & Orbit (link in bio)
+
+Satellite: NASA Blue Marble and MODIS via NASA GIBS.
+
+#NewMexico #History #Geography #Maps #TrinitySite
+
 ## Log
-- 2026-12-21: draft written; Turkish version shown to the user for the text OK. No credits spent.
+- 2026-12-21: draft written; Turkish version shown to the user, who OK'd it the same day ("onaylıyorum, seslendir ve
+  planla"). tools/ig_reel.py new-mexico-empty added (generic options: reveal pictures, fixed number, card lines, map
+  tags and a distance ring).
+- 2026-12-21 13:36 UTC: built (15 lines voiced, credits 60,756 before): mystery 33.2 s, number 16.1 s, zoom 17.3 s,
+  carousel 7 slides, story 16.3 s + link card; sheets checked. Mystery re-encoded to 6.3 MB for Chrome's 10.4 MB upload
+  limit. Files: %USERPROFILE%\Videos\yt-pipeline\instagram\new-mexico-empty\. Scheduling waits for Chrome (closed).

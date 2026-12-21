@@ -1991,3 +1991,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   cron (25ea7085) only checks it. Chrome was closed meanwhile (loop stopped at 21): restart v2 when Chrome is back.
   IG New Mexico series drafted (episodes/new-mexico-empty/instagram.md): mystery 24 Dec, number 25, carousel 26,
   zoom 27 Dec 20:00 TR; ~300 credits; waiting for the user's text OK.
+- 2026-12-21 21:10 UTC: IG New Mexico series BUILT after the user's text OK (15 lines voiced, ~300 credits): mystery,
+  number, zoom, carousel, story (tools/ig_reel.py new-mexico-empty; files + captions in
+  episodes/new-mexico-empty/instagram.md). To schedule in Business Suite when Chrome is back: 24/25/26/27 Dec 20:00 TR.
+  USER DECISIONS: 14 Feb 2027 long video = EASTERN MONTANA (docs/topic-candidates-2026-12-21.md: nothing passed
+  cleanly; Montana had the strongest signal, 508k at 154x). The 25 Dec community vote: swap the options to San Luis
+  Valley / Utah's West Desert / 'tell us another one in the comments' (the winner = the video after 14 Feb).
+  NEXT: Chrome (closed since ~12:00 UTC): restart the unfollow loop v2 (seed ig_unf_total 21), schedule the NM posts,
+  edit the 25 Dec vote, daily story; Montana: episode-plan step 1 (rivals' transcripts, sources, word estimate).

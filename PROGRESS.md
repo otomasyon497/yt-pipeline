@@ -1985,3 +1985,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   mystery reel ~8 h: 163 views, 0 interactions (silent one ~6 h: 125 views, 0): voice made no reach difference yet.
   Unfollow loop: 21 done since the start, ~1,460 left; it only advances while its Instagram tab is in front
   (it waited 09:21-11:37 UTC in the background).
+- 2026-12-21 ~12:10 UTC: user asked if Business Suite or an API could unfollow faster: no (neither Business Suite nor
+  Meta's API can unfollow; Instagram's ~150/day limit sets the pace, ~10 days for ~1,460). Unfollow loop v2 (local file,
+  outside the repo): goes on by itself for days, 1 every 2 min, max 150 per 24 h, counts in localStorage; the daily
+  cron (25ea7085) only checks it. Chrome was closed meanwhile (loop stopped at 21): restart v2 when Chrome is back.
+  IG New Mexico series drafted (episodes/new-mexico-empty/instagram.md): mystery 24 Dec, number 25, carousel 26,
+  zoom 27 Dec 20:00 TR; ~300 credits; waiting for the user's text OK.

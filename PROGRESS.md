@@ -1970,3 +1970,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   NM (ZWFjF4tT0jM) public: pinned comment posted via the API and pinned in Studio. IG: first story live via Meta
   Business Suite (user did the Instagram consent click); unfollow loop pauses while its tab is hidden (fixed).
   User 2026-12-21: Claude manages Instagram + YouTube day to day from now on.
+
+- 2026-12-21 03:45 UTC: IG reels narrated again, for good (user: the silent ones were scrolled past; silent mystery
+  had 125 views and 0 interactions in 6 h). Narrated mystery live (reel DhMiLbqxEFz), narrated number 21 Dec and
+  zoom 23 Dec 20:00 TR in the planner, carousel 22 Dec unchanged; tools/ig_reel.py narrates by default (--silent).
+  Unfollow loop running (15 done today).

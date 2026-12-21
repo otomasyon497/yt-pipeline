@@ -4,7 +4,7 @@ Test of the four IG formats on one topic (user, 2026-12-21: spread over 4 days, 
 Files: %USERPROFILE%\Videos\yt-pipeline\instagram\aral-sea\ (tools/ig_reel.py aral-sea). Facts: factcheck.md rows
 6, 7, 12, 14-15, 21, 23/25. No answer in the mystery caption or hashtags.
 
-## 1. Mystery reel, posted at once 2026-12-20 20:45 UTC (user: 'post one now') (reel_mystery.mp4)
+## 1. Mystery reel, narrated, live since 2026-12-21 03:41 UTC (first posted 2026-12-20 20:45 UTC) (reel_mystery.mp4)
 Why is there a ship in the middle of a desert? 🤔
 
 Three clues, then the answer. Did you guess it before the end? Write your guess in the comments.
@@ -59,3 +59,10 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
 - 2026-12-21: the user preferred the reels WITHOUT narration (the silent one got views and likes at once): narrated
   mystery deleted, silent mystery live https://www.instagram.com/inkandorbitmaps/reel/DhL0Tsixtuq/ ; the narrated
   number/zoom swapped in the planner for the silent ones (21 and 23 Dec 20:00 TR); carousel 22 Dec unchanged.
+- 2026-12-21 03:40 UTC: the user switched back to narrated reels for good ("sesli daha iyi olur, bu izlenmeden direk
+  geçiliyor"). Insights of the silent mystery reel after ~6 h: 125 views, 111 accounts (96 % non-followers), 0 likes,
+  comments, saves, shares, profile visits or follows. It was deleted; the narrated mystery (29.7 s) is live:
+  https://www.instagram.com/inkandorbitmaps/reel/DhMiLbqxEFz/ . In the planner the silent number/zoom were replaced by
+  the narrated ones (number 16.3 s on 21 Dec, zoom 17.4 s on 23 Dec, both 20:00 TR); carousel 22 Dec unchanged.
+  Captions as above, FB share off, AI label off. No new credits (cached lines). tools/ig_reel.py narrates by default
+  again (--silent = music + effects only).

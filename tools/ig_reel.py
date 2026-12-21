@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Instagram posts in their own look (user, 2026-12-21: "more curiosity, more striking, unlike our YouTube style").
 
-Music + effects only by default: the user kept the reels without narration (2026-12-20, the silent one got views and
-likes at once). With --voice the channel narrator says one line per scene (~100 credits a reel, cached), big centred words on label boxes, fast cuts, the answer held back to the end.
+Narrated by default: the channel narrator says one line per scene (~100 credits a reel, cached) and the music ducks
+under it. The user, 2026-12-21: the silent reels were scrolled past without being watched (silent mystery reel: 125
+views, 0 likes, saves, shares or follows in 6 h). --silent leaves music + effects only. Big centred words on label
+boxes, fast cuts, the answer held back to the end.
 Four formats, all built here on this PC (light: Pillow frames piped into Remotion's ffmpeg):
   mystery   question on a strange picture -> three clues -> "guess" countdown -> reveal -> end card (15-20 s)
   number    before/after satellite swipe + one big number (8-10 s)
@@ -10,7 +12,8 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
   carousel  7 slides, 1080x1350, question first, answer last
 Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
-    python tools/ig_reel.py aral-sea     ->  %USERPROFILE%/Videos/yt-pipeline/instagram/aral-sea/
+    python tools/ig_reel.py aral-sea [mystery number zoom carousel] [--silent]
+                                         ->  %USERPROFILE%/Videos/yt-pipeline/instagram/aral-sea/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
 pictures are the episode's own (licences checked there); credits.txt collects the credit lines for the caption.
 """
@@ -33,7 +36,7 @@ import nasa_media  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools"))
 VOICE = json.loads((ROOT / "docs/voice-pace.json").read_text(encoding="utf-8"))
-SPEAK = "--voice" in sys.argv  # narration is opt-in
+SPEAK = "--silent" not in sys.argv  # narrated unless --silent (user, 2026-12-21)
 
 # A full ffmpeg takes raw frames; Remotion's bundled build has no rawvideo demuxer, so it gets JPEG frames instead.
 FFMPEG_FULL = shutil.which("ffmpeg")

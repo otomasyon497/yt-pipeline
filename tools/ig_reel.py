@@ -10,9 +10,14 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
   number    before/after satellite swipe + one big number (8-10 s)
   zoom      from far out down to the place, the old shoreline drawn on (10-12 s)
   carousel  7 slides, 1080x1350, question first, answer last
+  story     two frames in louder colours (user, 2026-12-21: "more eye-catching, colourful", every story links to
+            our YouTube video): 1) a narrated 9:16 video (flowing neon frame, tilted sticker words, gradient counter,
+            "the link is in the next story"); 2) a photo with the episode's YouTube cover as a video card and an
+            arrow down to the LINK STICKER (Business Suite puts link stickers on photos only: Düzenle -> Daha fazla
+            çıkartma -> Bağlantı)
 Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
-    python tools/ig_reel.py aral-sea [mystery number zoom carousel] [--silent]
+    python tools/ig_reel.py aral-sea [mystery number zoom carousel story] [--silent]
                                          ->  %USERPROFILE%/Videos/yt-pipeline/instagram/aral-sea/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
 pictures are the episode's own (licences checked there); credits.txt collects the credit lines for the caption.
@@ -499,6 +504,292 @@ def make_carousel(t: dict, out_dir: Path) -> list[Path]:
     return paths
 
 
+# ---------------------------------------------------------------------------------------------- story
+
+PINK, CYAN, ORANGE, PURPLE = (255, 46, 136), (0, 224, 255), (255, 140, 0), (124, 58, 237)
+LINK_AT = 0.79  # where the link sticker goes (set by hand in Business Suite); no words on this band
+_RING: dict = {}
+_LOGO: list = []
+
+
+def _grad(w: int, h: int, colors: list, phase: float = 0.0, vertical: bool = False,
+          cycle: bool = False) -> Image.Image:
+    """A linear gradient through `colors`; cycle=True wraps back to the first colour and `phase` makes it flow."""
+    import numpy as np
+    n = h if vertical else w
+    t = np.arange(n) / max(1, n - 1)
+    cs = np.array(list(colors) + ([colors[0]] if cycle else []), dtype=np.float32)
+    pos = (((t + phase) % 1.0) if cycle else t) * (len(cs) - 1)
+    i = np.minimum(pos.astype(int), len(cs) - 2)
+    f = (pos - i)[:, None]
+    line = (cs[i] * (1 - f) + cs[i + 1] * f).astype(np.uint8)
+    arr = np.repeat(line[:, None, :], w, 1) if vertical else np.repeat(line[None, :, :], h, 0)
+    return Image.fromarray(np.ascontiguousarray(arr), "RGB")
+
+
+def _pop(t: float) -> float:
+    """0 -> 1 with a small overshoot: a sticker slapped on."""
+    t = min(max(t, 0.0), 1.0)
+    return 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2
+
+
+def vivid(img: Image.Image) -> Image.Image:
+    from PIL import ImageEnhance
+    return ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(1.35)).enhance(1.08)
+
+
+def sticker(im: Image.Image, text: str, cy: float, size: int, fill, ink=BLACK, angle: float = 0.0,
+            pop: float = 1.0, cx: float = 0.5, play: bool = False) -> None:
+    """Words on a tilted label with a white edge and a drop shadow, like a sticker. `fill`: a colour, or a list of
+    colours for a gradient; `pop` scales it (slap-on animation); `play` puts a red play button before the words."""
+    if pop <= 0.02:
+        return
+    d = ImageDraw.Draw(im)
+    while True:
+        x0, y0, x1, y1 = d.textbbox((0, 0), text, font=font(size))
+        ih = y1 - y0
+        lead = int(ih * 1.42) + int(size * 0.28) if play else 0
+        if x1 - x0 + lead + int(size * 0.6) <= W - 180 or size <= 40:
+            break
+        size -= 4
+    px, py, r, m = int(size * 0.30), int(size * 0.20), int(size * 0.22), 26
+    bw, bh = x1 - x0 + lead + 2 * px, y1 - y0 + 2 * py
+    tile = Image.new("RGBA", (bw + 2 * m, bh + 2 * m), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    td.rounded_rectangle((m + 10, m + 12, m + bw + 10, m + bh + 12), radius=r, fill=(0, 0, 0, 150))
+    if isinstance(fill, list):
+        mask = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, bh - 1), radius=r, fill=255)
+        tile.paste(_grad(bw, bh, fill), (m, m), mask)
+    else:
+        td.rounded_rectangle((m, m, m + bw, m + bh), radius=r, fill=fill)
+    td.rounded_rectangle((m, m, m + bw, m + bh), radius=r, outline=WHITE, width=6)
+    if play:
+        iw, ix, iy = int(ih * 1.42), m + px, m + py
+        td.rounded_rectangle((ix - 4, iy - 4, ix + iw + 4, iy + ih + 4), radius=int(ih * 0.32), fill=WHITE)
+        td.rounded_rectangle((ix, iy, ix + iw, iy + ih), radius=int(ih * 0.28), fill=(255, 0, 0))
+        td.polygon([(ix + iw * 0.40, iy + ih * 0.26), (ix + iw * 0.40, iy + ih * 0.74),
+                    (ix + iw * 0.68, iy + ih * 0.5)], fill=WHITE)
+    td.text((m + px + lead, m + py - y0), text, font=font(size), fill=ink)
+    if angle:
+        tile = tile.rotate(angle, resample=Image.BICUBIC, expand=True)
+    if abs(pop - 1.0) > 0.01:
+        tile = tile.resize((max(1, round(tile.width * pop)), max(1, round(tile.height * pop))), Image.BICUBIC)
+    im.paste(tile, (round(cx * W - tile.width / 2), round(cy * im.height - tile.height / 2)), tile)
+
+
+def neon(im: Image.Image, phase: float) -> Image.Image:
+    """A glowing frame round the story in flowing cyan, pink and yellow (the channel's neon, louder)."""
+    import numpy as np
+    if not _RING:
+        core = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(core).rounded_rectangle((18, 18, W - 19, H - 19), radius=60, outline=255, width=12)
+        glow = core.filter(ImageFilter.GaussianBlur(14))
+        g = np.maximum(np.asarray(core, np.float32), np.asarray(glow, np.float32) * 2.2).clip(0, 255) / 255
+        ys, xs = np.nonzero(g > 0.03)
+        _RING.update(ys=ys, xs=xs, a=g[ys, xs][:, None],
+                     ang=(np.arctan2(ys - H / 2, (xs - W / 2) * H / W) / (2 * np.pi)) % 1.0)
+    cs = np.array([CYAN, PINK, YELLOW, CYAN], dtype=np.float32)
+    pos = ((_RING["ang"] + phase) % 1.0) * 3
+    i = np.minimum(pos.astype(int), 2)
+    f = (pos - i)[:, None]
+    rgb = cs[i] * (1 - f) + cs[i + 1] * f
+    arr = np.array(im)
+    ys, xs, a = _RING["ys"], _RING["xs"], _RING["a"]
+    arr[ys, xs] = (arr[ys, xs] * (1 - a) + rgb * a).astype(np.uint8)
+    return Image.fromarray(arr)
+
+
+def arrow(im: Image.Image, cx: float, cy: float, s: float, size: int = 170, right: bool = False) -> None:
+    """A fat gradient arrow that bounces: down at the link sticker, or right ('tap for the next story')."""
+    import math
+    w, h, m = size, int(size * 1.15), 12
+    shape = Image.new("L", (w + 2 * m, h + 2 * m), 0)
+    d = ImageDraw.Draw(shape)
+    sw = int(w * 0.38)
+    d.rectangle((m + (w - sw) // 2, m, m + (w + sw) // 2, m + int(h * 0.52)), fill=255)
+    d.polygon([(m, m + int(h * 0.46)), (m + w, m + int(h * 0.46)), (m + w // 2, m + h)], fill=255)
+    fill = _grad(w + 2 * m, h + 2 * m, [YELLOW, ORANGE, PINK], vertical=True)
+    if right:  # PIL turns counter-clockwise: down -> right
+        shape, fill = shape.rotate(90, expand=True), fill.rotate(90, expand=True)
+    edge = shape.filter(ImageFilter.MaxFilter(11))
+    hop = 24 * abs(math.sin(s * math.pi * 1.6))
+    x = round(cx * W - shape.width / 2 + (hop if right else 0))
+    y = round(cy * H - shape.height / 2 + (0 if right else hop))
+    im.paste((14, 14, 14), (x, y, x + shape.width, y + shape.height), edge)
+    im.paste(fill, (x, y), shape)
+
+
+def yt_thumb(video_id: str, cache: Path) -> Image.Image:
+    """The episode's live YouTube cover (our own picture), as viewers see it after any A/B test."""
+    import urllib.request
+    f = cache / f"yt_{video_id}.jpg"
+    if not f.exists():
+        for name in ("maxresdefault", "hqdefault"):
+            try:
+                req = urllib.request.Request(f"https://i.ytimg.com/vi/{video_id}/{name}.jpg",
+                                             headers={"User-Agent": "Mozilla/5.0"})
+                f.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+                break
+            except OSError:
+                continue
+    return Image.open(f).convert("RGB")
+
+
+def sparkles(im: Image.Image, pts: list, s: float) -> None:
+    """Twinkling four-point stars: [(x, y, radius px, colour, offset)], x/y as fractions of the frame."""
+    import math
+    d = ImageDraw.Draw(im)
+    for x, y, r, c, o in pts:
+        rr = r * (0.35 + 0.65 * abs(math.sin((s * 1.4 + o) * math.pi)))
+        star = []
+        for j in range(8):
+            a = j * math.pi / 4 - math.pi / 2
+            q = rr if j % 2 == 0 else rr * 0.26
+            star.append((x * W + q * math.cos(a), y * H + q * math.sin(a)))
+        d.polygon(star, fill=c, outline=BLACK)
+
+
+def big_number(im: Image.Image, text: str, cy: float, size: int, colors: list) -> None:
+    """A huge number with a gradient fill, a heavy black edge and a drop shadow."""
+    d = ImageDraw.Draw(im)
+    c = (W // 2, round(cy * H))
+    d.text((c[0] + 12, c[1] + 16), text, font=font(size), fill=BLACK, anchor="mm", stroke_width=18,
+           stroke_fill=BLACK)
+    d.text(c, text, font=font(size), fill=BLACK, anchor="mm", stroke_width=18, stroke_fill=BLACK)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).text(c, text, font=font(size), fill=255, anchor="mm")
+    b = mask.getbbox()
+    if b:
+        im.paste(_grad(b[2] - b[0], b[3] - b[1], colors, vertical=True), b[:2], mask.crop(b))
+
+
+def logo_ring(im: Image.Image, cy: float, size: int, phase: float) -> None:
+    """The channel logo in a flowing gradient ring."""
+    if not _LOGO:
+        _LOGO.append(Image.open(LOGO).convert("RGB").resize((size, size), Image.LANCZOS))
+    o = size + 36
+    ring = _grad(o, o, [CYAN, PINK, YELLOW], phase=phase, cycle=True)
+    m1 = Image.new("L", (o, o), 0)
+    ImageDraw.Draw(m1).ellipse((0, 0, o - 1, o - 1), fill=255)
+    x, y = (W - o) // 2, round(cy * H - o / 2)
+    im.paste(ring, (x, y), m1)
+    m2 = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(m2).ellipse((0, 0, size - 1, size - 1), fill=255)
+    im.paste(_LOGO[0], (x + 18, y + 18), m2)
+
+
+def make_story(t: dict, out: Path) -> float:
+    """Story 1 of 2: before -> swipe -> counter -> closing card that sends the viewer on to story 2 (the link card:
+    Business Suite puts link stickers on photos only, not on videos). The narrator lines are the number reel's
+    (already OK'd and cached: no new credits)."""
+    st = t["story"]
+    lines = t["say"][st.get("say", "number")]
+    r = Reel(out)
+    before, after, lined = (vivid(t[k]) for k in ("sat_before", "sat_after", "sat_after_lined"))
+    glints = [(0.88, 0.235, 34, YELLOW, 0.0), (0.10, 0.47, 30, CYAN, 0.4), (0.90, 0.50, 26, PINK, 0.8),
+              (0.13, 0.62, 36, YELLOW, 0.2)]  # clear of the words in every scene
+
+    def top(im: Image.Image, s: float) -> Image.Image:  # every scene: the YouTube badge and the flowing frame
+        sticker(im, st["badge"], 0.135, 54, [PINK, ORANGE], WHITE, -2, play=True)
+        return neon(im, 0.22 * (r.t + s))
+
+    def open_(u, s):
+        im = shade(cover(before, W, H, 1.0 + 0.04 * u))
+        sticker(im, t["year_before"], 0.215, 58, CYAN, BLACK, 0, _pop((s - 0.5) / 0.3))
+        sticker(im, st["open"][0], 0.31, 100, PURPLE, WHITE, -3, _pop(s / 0.35))
+        sticker(im, st["open"][1], 0.395, 116, YELLOW, BLACK, 2, _pop((s - 0.25) / 0.35))
+        sparkles(im, glints[:2], s)
+        return top(im, s)
+    r.hit("pop", r.t + 0.05)
+    r.hit("pop", r.t + 0.3)
+    r.scene(2.4, open_, say=lines[0])
+
+    def swipe(u, s):
+        k = ease(s / 1.6)
+        edge = int(H * k)
+        im = cover(before, W, H, 1.04)
+        im.paste(cover(after, W, H, 1.04).crop((0, 0, W, edge)), (0, 0))
+        im = shade(im)
+        if 0 < edge < H:
+            im.paste(_grad(W, 16, [CYAN, PINK, YELLOW], phase=s, cycle=True), (0, max(0, edge - 8)))
+        late = k > 0.5
+        sticker(im, t["year_after"] if late else t["year_before"], 0.215, 58, PINK if late else CYAN,
+                WHITE if late else BLACK)
+        sticker(im, st["later"], 0.31, 110, CYAN, BLACK, -2, _pop(s / 0.35))
+        return top(im, s)
+    r.hit("swoosh")
+    r.scene(2.4, swipe, say=lines[1])
+
+    def count(u, s):
+        im = shade(cover(lined, W, H, 1.04 + 0.03 * u))
+        sticker(im, st["legend"], 0.215, 50, RED, WHITE)
+        v = round(100 + (st["to"] - 100) * ease(s / 1.4))
+        big_number(im, f"{v}%", 0.40, 330, [YELLOW, ORANGE, PINK])
+        if s > 1.4:
+            sticker(im, st["caption"][0], 0.545, 84, PURPLE, WHITE, -2, _pop((s - 1.4) / 0.3))
+            sticker(im, st["caption"][1], 0.62, 100, YELLOW, BLACK, 3, _pop((s - 1.6) / 0.3))
+            sparkles(im, glints, s)
+        return top(im, s)
+    r.hit("pop", r.t + 1.4)
+    r.hit("pop", r.t + 1.6)
+    r.scene(3.2, count, say=lines[2])
+
+    tint = Image.blend(cover(after, W, H).filter(ImageFilter.GaussianBlur(18)),
+                       _grad(W, H, [PURPLE, PINK], vertical=True), 0.55)
+
+    def card(u, s):
+        im = tint.copy()
+        logo_ring(im, 0.255, 250, 0.3 * (r.t + s))
+        sticker(im, st["cta"][0], 0.405, 100, YELLOW, BLACK, -3, _pop(s / 0.35))
+        sticker(im, st["cta"][1], 0.49, 92, CYAN, BLACK, 2, _pop((s - 0.3) / 0.35))
+        sticker(im, st["next"], 0.61, 70, [PINK, PURPLE], WHITE, -2, _pop((s - 0.9) / 0.35))
+        if s > 1.2:
+            arrow(im, 0.5, 0.715, s, 150, right=True)
+        sparkles(im, [(0.15, 0.21, 34, YELLOW, 0.0), (0.85, 0.30, 30, CYAN, 0.4), (0.14, 0.70, 30, PINK, 0.8),
+                      (0.86, 0.80, 36, YELLOW, 0.2)], s)
+        return top(im, s)
+    r.hit("sting")
+    r.hit("pop", r.t + 0.9)
+    r.scene(5.0, card, say=lines[3])
+    return r.close()
+
+
+def make_story_link(t: dict, out: Path, cache: Path) -> Path:
+    """Story 2 of 2, a photo so it can carry the link sticker: the episode's live YouTube cover as a video card,
+    its title, and an arrow down to LINK_AT, where the sticker goes (Düzenle -> Daha fazla çıkartma -> Bağlantı)."""
+    st = t["story"]
+    im = Image.blend(cover(vivid(t["sat_after"]), W, H).filter(ImageFilter.GaussianBlur(18)),
+                     _grad(W, H, [PURPLE, PINK], vertical=True), 0.55)
+    sticker(im, st["badge"], 0.135, 54, [PINK, ORANGE], WHITE, -2, play=True)
+    sticker(im, st["cta"][1], 0.235, 92, YELLOW, BLACK, -3)
+    tw = 900
+    thumb = cover(yt_thumb(st["video_id"], cache), tw, round(tw * 9 / 16))
+    card = Image.new("RGBA", (tw + 60, thumb.height + 60), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((22, 26, tw + 50, thumb.height + 54), radius=34, fill=(0, 0, 0, 150))
+    cd.rounded_rectangle((12, 12, tw + 47, thumb.height + 47), radius=34, fill=WHITE)
+    mask = Image.new("L", thumb.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, thumb.height - 1), radius=24, fill=255)
+    card.paste(thumb, (30, 30), mask)
+    pw, ph = 150, 106  # a red play button over the cover
+    px, py = 30 + (tw - pw) // 2, 30 + (thumb.height - ph) // 2
+    cd.rounded_rectangle((px - 6, py - 6, px + pw + 6, py + ph + 6), radius=34, fill=WHITE)
+    cd.rounded_rectangle((px, py, px + pw, py + ph), radius=30, fill=(255, 0, 0))
+    cd.polygon([(px + pw * 0.40, py + ph * 0.27), (px + pw * 0.40, py + ph * 0.73), (px + pw * 0.68, py + ph * 0.5)],
+               fill=WHITE)
+    card = card.rotate(2, resample=Image.BICUBIC, expand=True)
+    im.paste(card, ((W - card.width) // 2, round(0.43 * H - card.height / 2)), card)
+    sticker(im, st["title"][0], 0.585, 78, CYAN, BLACK, 2)
+    sticker(im, st["title"][1], 0.645, 78, CYAN, BLACK, -1)
+    arrow(im, 0.5, LINK_AT - 0.085, 0.0, 120)
+    sparkles(im, [(0.09, 0.185, 36, YELLOW, 0.5), (0.91, 0.19, 30, CYAN, 0.5), (0.10, 0.70, 30, PINK, 0.5),
+                  (0.90, 0.72, 36, YELLOW, 0.5)], 0.0)
+    im = neon(im, 0.1)
+    im.save(out, quality=93)
+    return out
+
+
 # ---------------------------------------------------------------------------------------------- topics
 
 def aral_sea(cache: Path) -> dict:
@@ -561,6 +852,18 @@ def aral_sea(cache: Path) -> dict:
             (graves, [("MUYNAK TODAY", "box")], [("THE WATER IS ABOUT", "plain"), ("100 KM AWAY", "plain")]),
             (north, [("BUT IN THE NORTH...", "box")], [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]),
         ],
+        "story": {  # link sticker -> the episode on YouTube
+            "video_id": "hrVgUCtEEKo",
+            "link": "https://youtu.be/hrVgUCtEEKo",
+            "title": ["WHY THIS GIANT SEA", "COMPLETELY DISAPPEARED"],  # its YouTube title
+            "next": "THE LINK IS IN THE NEXT STORY",
+            "badge": "FULL VIDEO ON YOUTUBE",
+            "open": ["ONCE THE 4TH LARGEST", "LAKE ON EARTH"],
+            "later": "26 YEARS LATER...",
+            "legend": "RED LINE = THE 1960 SHORE",
+            "to": 7,
+            "caption": ["OF THE 1960 SEA", "IS LEFT"],
+            "cta": ["WHAT HAPPENED HERE?", "WATCH THE FULL STORY"]},
     }
 
 
@@ -573,7 +876,7 @@ def main() -> None:
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
     t = TOPICS[slug](cache)
-    which = [a for a in sys.argv[2:] if not a.startswith("--")] or ["mystery", "number", "zoom", "carousel"]
+    which = [a for a in sys.argv[2:] if not a.startswith("--")] or ["mystery", "number", "zoom", "carousel", "story"]
     if "mystery" in which:
         print(f"mystery: {make_mystery(t, out / 'reel_mystery.mp4'):.1f} s", flush=True)
     if "number" in which:
@@ -582,6 +885,10 @@ def main() -> None:
         print(f"zoom: {make_zoom(t, out / 'reel_zoom.mp4'):.1f} s", flush=True)
     if "carousel" in which:
         print(f"carousel: {len(make_carousel(t, out))} slides", flush=True)
+    if "story" in which:
+        print(f"story 1: {make_story(t, out / 'story.mp4'):.1f} s", flush=True)
+        print(f"story 2: {make_story_link(t, out / 'story_link.jpg', cache).name} "
+              f"(link sticker: {t['story']['link']})", flush=True)
     (out / "credits.txt").write_text("\n".join(CREDITS) + "\n", encoding="utf-8")
     print("credits:", len(CREDITS), "->", out)
 

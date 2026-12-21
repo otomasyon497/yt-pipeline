@@ -1975,3 +1975,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   had 125 views and 0 interactions in 6 h). Narrated mystery live (reel DhMiLbqxEFz), narrated number 21 Dec and
   zoom 23 Dec 20:00 TR in the planner, carousel 22 Dec unchanged; tools/ig_reel.py narrates by default (--silent).
   Unfollow loop running (15 done today).
+- 2026-12-21 09:20 UTC: IG story with a YouTube link (user: link every story to our video, louder colours). New
+  `tools/ig_reel.py <topic> story` format: a narrated colourful video (neon frame, sticker words, gradient counter;
+  cached lines, 0 credits) + a link card photo (live YouTube cover, arrow down to the sticker). Business Suite link
+  stickers work on photos only. Aral story live: link sticker "WATCH ON YOUTUBE" -> youtu.be/hrVgUCtEEKo.
+  Unfollow loop running (17 done today).

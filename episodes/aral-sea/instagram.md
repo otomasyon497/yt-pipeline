@@ -48,6 +48,17 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
 
 #AralSea #Geography #Maps #CentralAsia #Kazakhstan
 
+## Stories (Business Suite story composer)
+- 2026-12-20 22:15 UTC: story_01.jpg, a still from the mystery reel: "MAP MYSTERY #1 / WHY IS THERE A SHIP IN THE
+  DESERT? / NEW REEL".
+- 2026-12-21 09:20 UTC (12:20 TR), two frames, `tools/ig_reel.py aral-sea story` (user: every story links to our
+  YouTube video, louder colours):
+  1. story.mp4, 16.8 s, narrated with the number reel's lines (already OK'd, cached: no credits): 2000 -> 2026 swipe,
+     100 % -> 7 % counter on the 1960 shore, "THE LINK IS IN THE NEXT STORY".
+  2. story_link.jpg: the episode's live YouTube cover as a video card + link sticker "WATCH ON YOUTUBE" ->
+     https://youtu.be/hrVgUCtEEKo ("Why This Giant Sea Completely Disappeared") and a 🔥 sticker beside the arrow.
+  Business Suite gives link stickers to photos only (video: trim and crop only), hence the second frame.
+
 ## Log
 - 2026-12-20 20:45 UTC: the three reels rebuilt WITH the channel narrator (user: 'videolarda konuşma yok'): one short line per scene,
   the user OK'd the lines; 312 credits, 60,756 left. Mystery 29.7 s, number 16.2 s, zoom 17.3 s (re-encoded under

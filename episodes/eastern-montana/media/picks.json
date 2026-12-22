@@ -31,7 +31,8 @@
  },
  "little_wolf": {
   "file": "File:Little Coyote and Morning Star.jpg",
-  "row": "mt3/littlewolf#1"
+  "row": "mt3/littlewolf#1",
+  "restore": true
  },
  "robinson": {
   "file": "File:Fort Robinson cavalry barracks.jpg",
@@ -45,7 +46,8 @@
    0.45,
    0.49,
    0.88
-  ]
+  ],
+  "restore": true
  },
  "ranch_old": {
   "file": "File:A frontier ranch, eastern Montana LCCN2012649611.jpg",
@@ -59,7 +61,8 @@
  },
  "school2": {
   "file": "File:Thornwood School Montana.jpg",
-  "row": "mt3/oneroom#2"
+  "row": "mt3/oneroom#2",
+  "wide": 0.3
  },
  "graffiti": {
   "file": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
@@ -70,7 +73,9 @@
    0.98,
    0.97
   ],
-  "unfade": true
+  "restore": true,
+  "unfade": true,
+  "wide": 0.5
  },
  "elevator": {
   "file": "File:A grain elevator in Plentywood, Montana. The tallest structure in town..jpg",
@@ -85,43 +90,55 @@
    0.98,
    0.97
   ],
-  "unfade": true
+  "restore": true,
+  "unfade": true,
+  "wide": 0.5
  },
  "last2": {
   "file": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg",
-  "row": "mt3/abandoned#2"
+  "row": "mt3/abandoned#2",
+  "wide": 0.55
  },
  "abandoned3": {
   "file": "File:Abandoned Farmstead (13106277905).jpg",
-  "row": "mt3/abandoned#1"
+  "row": "mt3/abandoned#1",
+  "wide": 0.45
  },
  "cattle_grass": {
   "file": "File:Livestock nr 134 (27098376919).jpg",
-  "row": "mt3/cattle#30"
+  "row": "mt3/cattle#30",
+  "wide": 0.4
  },
  "ranch": {
   "file": "File:Cattle.jpg",
-  "row": "mt3/cattle#23"
+  "row": "mt3/cattle#23",
+  "wide": 0.3
  },
  "terry_street": {
   "file": "File:Badlands.Seen.From.Logan.Ave.JPG",
-  "row": "mt/terry2#1"
+  "row": "mt/terry2#1",
+  "wide": 0.35
  },
  "withered": {
   "file": "File:Corn withered by the heat and chewed by grasshoppers, 8b28062.jpg",
-  "row": "mt/terry2#2"
+  "row": "mt/terry2#2",
+  "wide": 0.3
  },
  "snow_sunset": {
   "file": "File:Snow.Sunset.JPG",
-  "row": "mt/terry2#7"
+  "row": "mt/terry2#7",
+  "wide": 0.5
  },
  "snow_terry": {
   "file": "File:Typical.Snowday.Terry.JPG",
-  "row": "mt/terry2#11"
+  "row": "mt/terry2#11",
+  "wide": 0.35
  },
  "wolf1941": {
   "file": "File:Street in Wolf Point Montana (1941).jpg",
-  "row": "mt2/wolf#6"
+  "row": "mt2/wolf#6",
+  "restore": true,
+  "wide": 0.45
  },
  "slide_before": {
   "file": "File:Aerial Fort Peck Dam before slide B.jpg",
@@ -139,7 +156,8 @@
  },
  "dam_air": {
   "file": "File:USACE Fort Peck Dam.jpg",
-  "row": "mt/fpeck#17"
+  "row": "mt/fpeck#17",
+  "wide": 0.3
  },
  "site1936": {
   "file": "File:Montana - Glasgow - NARA - 23941941.jpg",
@@ -149,7 +167,8 @@
    0.12,
    0.9,
    0.9
-  ]
+  ],
+  "wide": 0.7
  },
  "camps1936": {
   "file": "File:Montana - Glasgow - NARA - 23941939.jpg",
@@ -158,8 +177,9 @@
    0.1,
    0.1,
    0.9,
-   0.88
-  ]
+   0.86
+  ],
+  "wide": 0.6
  },
  "site1936b": {
   "file": "File:Montana - Glasgow - NARA - 23941937.jpg",
@@ -169,7 +189,8 @@
    0.12,
    0.9,
    0.9
-  ]
+  ],
+  "wide": 0.7
  },
  "glasgow1936": {
   "file": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
@@ -187,23 +208,28 @@
  },
  "fp_bison": {
   "file": "File:Yellowstone bison released at Ft. Peck Indian Reservation (4) (48595275311).jpg",
-  "row": "mt2/fpres#27"
+  "row": "mt2/fpres#27",
+  "wide": 0.6
  },
  "bison_family": {
   "file": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
-  "row": "=#Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg"
+  "row": "=#Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
+  "wide": 0.55
  },
  "bison_b": {
   "file": "File:American Bison with Rainbow (48804798767).jpg",
-  "row": "mt/ampr#5"
+  "row": "mt/ampr#5",
+  "wide": 0.75
  },
  "grass": {
   "file": "File:Dry Arm (8589588537).jpg",
-  "row": "=#Dry Arm (8589588537).jpg"
+  "row": "=#Dry Arm (8589588537).jpg",
+  "wide": 0.35
  },
  "storm_photo": {
   "file": "File:Cabin Coulee Thunderstorm (48433188642).jpg",
-  "row": "=#Cabin Coulee Thunderstorm (48433188642).jpg"
+  "row": "=#Cabin Coulee Thunderstorm (48433188642).jpg",
+  "wide": 0.3
  },
  "skulls": {
   "file": "File:Bison skull pile-restored.jpg",
@@ -215,11 +241,19 @@
  },
  "b52_a": {
   "file": "File:B-52C K3139 (7251366848).jpg",
-  "row": "mt3/b52c#3"
+  "row": "mt3/b52c#3",
+  "crop": [
+   0.035,
+   0.035,
+   0.97,
+   0.955
+  ],
+  "wide": 0.25
  },
  "b52_b": {
   "file": "File:B-52C(061026-F-1234S-019).jpg",
-  "row": "mt3/b52c#4"
+  "row": "mt3/b52c#4",
+  "wide": 0.5
  },
  "crow_delegation": {
   "file": "File:Crow delegation - NARA - 523622.jpg",
@@ -233,11 +267,13 @@
  },
  "terry_empty": {
   "file": "File:Terry.From.WSA.JPG",
-  "row": "mt/terry2#9"
+  "row": "mt/terry2#9",
+  "wide": 0.3
  },
  "last": {
   "file": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg",
-  "row": "mt/crow2#24"
+  "row": "mt/crow2#24",
+  "wide": 0.95
  },
  "crow_map1921": {
   "file": "File:Crow Indian Reservation, 1921 - DPLA - cc66bc50571059e4e30bfe253bc86542.jpg",
@@ -252,15 +288,19 @@
    0.98,
    0.97
   ],
-  "unfade": true
+  "restore": true,
+  "unfade": true,
+  "wide": 0.4
  },
  "nc_horses": {
   "file": "File:Animals (20210716-APHIS-LSC-1163).jpg",
-  "row": "mt/ncheyenne#5"
+  "row": "mt/ncheyenne#5",
+  "wide": 0.55
  },
  "nc_hills": {
   "file": "File:Farmers and Ranchers (20210716-APHIS-LSC-0878).jpg",
-  "row": "mt/ncheyenne#18"
+  "row": "mt/ncheyenne#18",
+  "wide": 0.5
  },
  "cameron_ranch": {
   "file": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
@@ -284,7 +324,8 @@
  },
  "cattle_b": {
   "file": "File:Livestock29.tif (24009756917).jpg",
-  "row": "mt3/cattle#38"
+  "row": "mt3/cattle#38",
+  "wide": 0.1
  },
  "cattle_row": {
   "file": "File:Livestock nr 127 (38159748194).jpg",
@@ -292,23 +333,29 @@
  },
  "cattle_blm": {
   "file": "File:Livestock nr 131 (37988326885).jpg",
-  "row": "mt3/cattle#29"
+  "row": "mt3/cattle#29",
+  "wide": 0.55
  },
  "bison_c": {
   "file": "File:American Bison (24858288149).jpg",
-  "row": "mt/ampr#7"
+  "row": "mt/ampr#7",
+  "restore": true
  },
  "bison_d": {
   "file": "File:American Bison (24595316054).jpg",
-  "row": "mt/ampr#12"
+  "row": "mt/ampr#12",
+  "restore": true,
+  "wide": 0.4
  },
  "cmr_land": {
   "file": "File:Cabin Coulee overlook at Charles M Russell NWR.jpg",
-  "row": "mt4/cmr#17"
+  "row": "mt4/cmr#17",
+  "wide": 0.4
  },
  "courthouse": {
   "file": "File:Richland county courthouse.jpg",
-  "row": "mt4/courthouses#3"
+  "row": "mt4/courthouses#3",
+  "wide": 0.55
  },
  "smalltown": {
   "file": "File:Main Street Wibaux MT.jpg",
@@ -326,15 +373,18 @@
  },
  "trex_skull": {
   "file": "File:Tyrannosaurus Rex Skull (cast).jpg",
-  "row": "=#Tyrannosaurus Rex Skull (cast).jpg"
+  "row": "=#Tyrannosaurus Rex Skull (cast).jpg",
+  "wide": 0.55
  },
  "trex_full": {
   "file": "File:Carnegie Tyrannosaurus.jpg",
-  "row": "=#Carnegie Tyrannosaurus.jpg"
+  "row": "=#Carnegie Tyrannosaurus.jpg",
+  "wide": 0.6
  },
  "brown": {
   "file": "File:Hell Creek on Charles M Russell NWR.jpg",
-  "row": "=#Hell Creek on Charles M Russell NWR.jpg"
+  "row": "=#Hell Creek on Charles M Russell NWR.jpg",
+  "wide": 0.6
  },
  "bankrun": {
   "file": "File:Bank of the United States failure NYWTS.jpg",
@@ -342,7 +392,8 @@
  },
  "foodposter": {
   "file": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
-  "row": "mt4/foodposters#27"
+  "row": "mt4/foodposters#27",
+  "restore": true
  },
  "shearing": {
   "file": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
@@ -352,7 +403,8 @@
    0.03,
    0.985,
    0.8
-  ]
+  ],
+  "restore": true
  },
  "milw_train": {
   "file": "File:The Olympian in Montana 1925.JPG",
@@ -361,7 +413,8 @@
  },
  "school1": {
   "file": "File:Broadview Montana school.jpg",
-  "row": "mt4/schoolsmt#20"
+  "row": "mt4/schoolsmt#20",
+  "wide": 0.4
  },
  "habs_house": {
   "file": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
@@ -371,7 +424,8 @@
    0.045,
    0.945,
    0.96
-  ]
+  ],
+  "wide": 0.5
  },
  "habs_barn": {
   "file": "File:FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
@@ -381,7 +435,8 @@
    0.045,
    0.945,
    0.96
-  ]
+  ],
+  "wide": 0.55
  },
  "habs_site": {
   "file": "File:GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif",
@@ -391,7 +446,8 @@
    0.045,
    0.945,
    0.96
-  ]
+  ],
+  "wide": 0.6
  },
  "abandoned2": {
   "file": "File:GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-3.tif",
@@ -401,7 +457,8 @@
    0.045,
    0.945,
    0.96
-  ]
+  ],
+  "wide": 0.35
  },
  "crow_village": {
   "file": "File:A Tipi Village on the Top of a Hill on the Crow Reservation, Montana (235a30b59eed4f9aba72c66e6dddb80e).tif",
@@ -445,7 +502,8 @@
  },
  "crow_today": {
   "file": "File:Crow Nation members at the Opening Ceremony for the Tomb of the Unknown Soldier Centennial Commemoration at Arlington National Cemetery on November 9, 2021 - 8.jpg",
-  "row": "mt3/crowp#35"
+  "row": "mt3/crowp#35",
+  "wide": 0.15
  },
  "spillway": {
   "file": "File:Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
@@ -460,15 +518,18 @@
    0.045,
    0.945,
    0.96
-  ]
+  ],
+  "wide": 0.4
  },
  "barren": {
   "file": "File:Barren wheatfield, Malta, Montana, July 2021.jpg",
-  "row": "mt4/malta#3"
+  "row": "mt4/malta#3",
+  "wide": 0.55
  },
  "road": {
   "file": "File:American Indian (37950306285).jpg",
-  "row": "mt5/roads#2"
+  "row": "mt5/roads#2",
+  "wide": 0.25
  },
  "leaving": {
   "file": "File:Vernon Evans and family of Lemmon, South Dakota, near Missoula, Montana, 8b28037.jpg",
@@ -482,11 +543,13 @@
  },
  "plane": {
   "file": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
-  "row": "mt5/capeair2#1"
+  "row": "mt5/capeair2#1",
+  "restore": true
  },
  "interior": {
   "file": "File:2025-02-10 Department of the Interior Udall building sign Washington DC 11-41-24 1.jpg",
-  "row": "mt5/interior#1"
+  "row": "mt5/interior#1",
+  "wide": 0.15
  },
  "harvest_old": {
   "file": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14783075645).jpg",
@@ -506,15 +569,16 @@
    0.015,
    0.985,
    0.985
-  ]
+  ],
+  "restore": true
  },
  "poster": {
   "file": "File:Burlington Route Shoshone Reservation homestead lands advertisement, Wallaces' Farmer, July 1906.jpg",
   "row": "mt4/homesteading#2",
   "crop": [
-   0.03,
+   0.0,
    0.01,
-   0.97,
+   1.0,
    0.5
   ]
  },
@@ -535,7 +599,8 @@
  },
  "wibaux_train": {
   "file": "File:Montana Centennial Train - 51303409879.jpg",
-  "row": "mt4/wibaux#12"
+  "row": "mt4/wibaux#12",
+  "wide": 0.3
  },
  "negative1": {
   "file": "File:Cameron Alec Flower Montana 1898.jpg",
@@ -548,5 +613,15 @@
   "row": "mt/cameron2#1",
   "restore": true,
   "negative": true
+ },
+ "homesteaders": {
+  "file": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
+  "row": "mt3/agri#2",
+  "crop": [
+   0.5,
+   0.2,
+   0.872,
+   0.8
+  ]
  }
 }

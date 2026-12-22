@@ -539,6 +539,9 @@ class Shot(BaseModel):
     photo_unfade: bool = False
     # photo: shown as the glass negative it was printed from (commons.negative), for a story about a photographer's plates.
     photo_negative: bool = False
+    # photo: fill the screen. A 4:3 or square picture (or a panorama) is otherwise shown framed; this keeps the band of it around this
+    # height (0 = top, 1 = bottom; a panorama: 0 = left, 1 = right). For today's landscapes and streets; old prints stay framed.
+    photo_wide: Optional[float] = Field(None, ge=0, le=1)
     board: Optional[Board] = None
     # film: a Commons video "File:....webm", "nasa:<nasa_id>", "nps:<video id>" (National Park Service nature film) or
     # "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from `film_start` seconds in, as long as

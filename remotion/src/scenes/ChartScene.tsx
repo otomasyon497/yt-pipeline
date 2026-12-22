@@ -271,7 +271,7 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 								x={cx(i)}
 								y={base - yOf(v) > 90 ? base - 24 : yOf(v) - 18}
 								fontFamily={display}
-								fontSize={Math.min(68, pitch * 0.42) * (isNamed ? 1 + 0.3 * named : 1)}
+								fontSize={Math.min(68, pitch * 0.42) * (isNamed ? 1 + 0.16 * named : 1)}
 								fill={base - yOf(v) > 90 ? colors.bg : colors.text}
 								textAnchor="middle"
 								opacity={clamp01((p - 0.7) / 0.3)}

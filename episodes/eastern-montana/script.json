@@ -32,7 +32,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:American Indian (37950306285).jpg"
+       "photo": "File:American Indian (37950306285).jpg",
+       "photo_wide": 0.25
       },
       {
        "type": "map",
@@ -491,6 +492,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Dry Arm (8589588537).jpg",
+       "photo_wide": 0.35,
        "on_screen_text": "The prairie in Garfield County"
       },
       {
@@ -625,6 +627,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Cabin Coulee Thunderstorm (48433188642).jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "A thunderstorm over Garfield County"
       },
       {
@@ -752,9 +755,9 @@
        "photo": "File:Burlington Route Shoshone Reservation homestead lands advertisement, Wallaces' Farmer, July 1906.jpg",
        "on_screen_text": "A railroad's advertisement for free land in Wyoming, 1906",
        "photo_crop": [
-        0.03,
+        0.0,
         0.01,
-        0.97,
+        1.0,
         0.5
        ]
       },
@@ -1241,6 +1244,7 @@
        "type": "photo",
        "at": "each with its own",
        "photo": "File:Richland county courthouse.jpg",
+       "photo_wide": 0.55,
        "from_map": [
         -104.1563,
         47.7167
@@ -1336,6 +1340,7 @@
        "type": "photo",
        "at": "Few people listened, because",
        "photo": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14779926641).jpg",
+       "photo_restore": true,
        "on_screen_text": "Montana farmers, from a state booklet of 1919",
        "photo_crop": [
         0.015,
@@ -1354,7 +1359,8 @@
       {
        "type": "photo",
        "at": "The government told farmers",
-       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg"
+       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
+       "photo_restore": true
       },
       {
        "type": "film",
@@ -1410,6 +1416,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
+       "photo_wide": 0.5,
        "on_screen_text": "An empty homestead near Colstrip, Montana",
        "photo_crop": [
         0.035,
@@ -1466,6 +1473,7 @@
        "type": "photo",
        "at": "The same acre that",
        "photo": "File:Corn withered by the heat and chewed by grasshoppers, 8b28062.jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "A field near Terry in the next great drought, July 1936"
       },
       {
@@ -1510,6 +1518,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Barren wheatfield, Malta, Montana, July 2021.jpg",
+       "photo_wide": 0.55,
        "on_screen_text": "A failed wheat field near Malta, Montana, July 2021"
       },
       {
@@ -1538,6 +1547,7 @@
        "type": "photo",
        "at": "and half of Montana's",
        "photo": "File:GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-3.tif",
+       "photo_wide": 0.35,
        "photo_crop": [
         0.035,
         0.045,
@@ -1716,6 +1726,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Badlands.Seen.From.Logan.Ave.JPG",
+       "photo_wide": 0.35,
        "on_screen_text": "Terry, Montana, 2009"
       },
       {
@@ -1727,7 +1738,8 @@
       {
        "type": "photo",
        "at": "By then, most of",
-       "photo": "File:Terry.From.WSA.JPG"
+       "photo": "File:Terry.From.WSA.JPG",
+       "photo_wide": 0.3
       },
       {
        "type": "map",
@@ -1865,6 +1877,7 @@
        "type": "photo",
        "at": "Would you stay and",
        "photo": "File:FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
+       "photo_wide": 0.55,
        "photo_crop": [
         0.035,
         0.045,
@@ -1977,6 +1990,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:USACE Fort Peck Dam.jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "Fort Peck Dam from the air"
       },
       {
@@ -2044,6 +2058,7 @@
        "type": "photo",
        "at": "By the summer of",
        "photo": "File:Montana - Glasgow - NARA - 23941941.jpg",
+       "photo_wide": 0.7,
        "year": 1936,
        "on_screen_text": "The dam site from the air, February 1936",
        "photo_crop": [
@@ -2101,12 +2116,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Montana - Glasgow - NARA - 23941939.jpg",
+       "photo_wide": 0.6,
        "on_screen_text": "The workers' camps beside the dam, February 1936",
        "photo_crop": [
         0.1,
         0.1,
         0.9,
-        0.88
+        0.86
        ]
       },
       {
@@ -2219,6 +2235,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Montana - Glasgow - NARA - 23941937.jpg",
+       "photo_wide": 0.7,
        "now": {
         "lon": -106.47,
         "lat": 48.03,
@@ -2243,7 +2260,14 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:B-52C K3139 (7251366848).jpg"
+       "photo": "File:B-52C K3139 (7251366848).jpg",
+       "photo_wide": 0.25,
+       "photo_crop": [
+        0.035,
+        0.035,
+        0.97,
+        0.955
+       ]
       },
       {
        "type": "map",
@@ -2274,7 +2298,8 @@
       {
        "type": "photo",
        "at": "first for fighter jets",
-       "photo": "File:B-52C(061026-F-1234S-019).jpg"
+       "photo": "File:B-52C(061026-F-1234S-019).jpg",
+       "photo_wide": 0.5
       },
       {
        "type": "map",
@@ -2646,6 +2671,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Street in Wolf Point Montana (1941).jpg",
+       "photo_restore": true,
+       "photo_wide": 0.45,
        "on_screen_text": "Wolf Point, Montana, 1941"
       },
       {
@@ -2735,6 +2762,7 @@
        "type": "photo",
        "at": "and out here a",
        "photo": "File:Cattle.jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "Cattle near Miles City, Montana"
       },
       {
@@ -2868,6 +2896,7 @@
        "type": "photo",
        "at": "The grass is so",
        "photo": "File:Livestock nr 134 (27098376919).jpg",
+       "photo_wide": 0.4,
        "on_screen_text": "Pasture near Plevna, Montana, 2013"
       },
       {
@@ -3084,7 +3113,8 @@
       {
        "type": "photo",
        "at": "Its most famous resident",
-       "photo": "File:Tyrannosaurus Rex Skull (cast).jpg"
+       "photo": "File:Tyrannosaurus Rex Skull (cast).jpg",
+       "photo_wide": 0.55
       },
       {
        "type": "map",
@@ -3140,6 +3170,7 @@
        "type": "photo",
        "at": "Jordan, a fossil hunter",
        "photo": "File:Hell Creek on Charles M Russell NWR.jpg",
+       "photo_wide": 0.6,
        "from_map": [
         -106.93,
         47.6
@@ -3149,7 +3180,8 @@
       {
        "type": "photo",
        "at": "Tyrannosaurus rex its name",
-       "photo": "File:Carnegie Tyrannosaurus.jpg"
+       "photo": "File:Carnegie Tyrannosaurus.jpg",
+       "photo_wide": 0.6
       }
      ]
     },
@@ -3307,6 +3339,7 @@
        "type": "photo",
        "at": "and the same trains",
        "photo": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
+       "photo_restore": true,
        "on_screen_text": "Sheep shearers at Isabel, South Dakota, 1911",
        "photo_crop": [
         0.015,
@@ -3319,6 +3352,7 @@
        "type": "photo",
        "at": "Ingomar called itself the",
        "photo": "File:Thousands of sheep on one of the large ranches of Montana, by H.C. White Co..jpg",
+       "photo_restore": true,
        "on_screen_text": "Sheep on a Montana ranch, around 1900",
        "photo_crop": [
         0.085,
@@ -3600,7 +3634,8 @@
       {
        "type": "photo",
        "at": "One of them is",
-       "photo": "File:Broadview Montana school.jpg"
+       "photo": "File:Broadview Montana school.jpg",
+       "photo_wide": 0.4
       }
      ]
     }
@@ -3789,7 +3824,9 @@
        "type": "photo",
        "at": 0,
        "photo": "File:RANCH ROAD NEAR COLSTRIP - NARA - 549235.jpg",
+       "photo_restore": true,
        "photo_unfade": true,
+       "photo_wide": 0.5,
        "on_screen_text": "A ranch road near Colstrip, 1973",
        "photo_crop": [
         0.02,
@@ -3909,6 +3946,7 @@
        "type": "photo",
        "at": "and some of those",
        "photo": "File:Thornwood School Montana.jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "Thornwood, an old one-room school in eastern Montana"
       },
       {
@@ -3962,6 +4000,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Typical.Snowday.Terry.JPG",
+       "photo_wide": 0.35,
        "on_screen_text": "Winter in Terry, 2009"
       },
       {
@@ -3976,7 +4015,8 @@
       {
        "type": "photo",
        "at": "If something goes wrong",
-       "photo": "File:Snow.Sunset.JPG"
+       "photo": "File:Snow.Sunset.JPG",
+       "photo_wide": 0.5
       },
       {
        "type": "map",
@@ -4190,6 +4230,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
+       "photo_restore": true,
        "on_screen_text": "A Cessna 402 of Cape Air, the airline of these flights"
       },
       {
@@ -4382,6 +4423,7 @@
        "type": "photo",
        "at": "that has been buying",
        "photo": "File:Cabin Coulee overlook at Charles M Russell NWR.jpg",
+       "photo_wide": 0.4,
        "on_screen_text": "Hills above Fort Peck Lake"
       },
       {
@@ -4491,7 +4533,8 @@
       {
        "type": "photo",
        "at": "and the plan is",
-       "photo": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg"
+       "photo": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
+       "photo_wide": 0.55
       }
      ]
     },
@@ -4525,12 +4568,14 @@
        "type": "photo",
        "at": 0,
        "photo": "File:2025-02-10 Department of the Interior Udall building sign Washington DC 11-41-24 1.jpg",
+       "photo_wide": 0.15,
        "on_screen_text": "The US Department of the Interior, Washington"
       },
       {
        "type": "photo",
        "at": "In May 2026, the",
-       "photo": "File:American Bison with Rainbow (48804798767).jpg"
+       "photo": "File:American Bison with Rainbow (48804798767).jpg",
+       "photo_wide": 0.75
       },
       {
        "type": "map",
@@ -4595,12 +4640,14 @@
       {
        "type": "photo",
        "at": "And in December, a",
-       "photo": "File:Livestock nr 131 (37988326885).jpg"
+       "photo": "File:Livestock nr 131 (37988326885).jpg",
+       "photo_wide": 0.55
       },
       {
        "type": "photo",
        "at": "American Prairie answers that",
-       "photo": "File:American Bison (24858288149).jpg"
+       "photo": "File:American Bison (24858288149).jpg",
+       "photo_restore": true
       }
      ]
     },
@@ -4611,12 +4658,15 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Livestock29.tif (24009756917).jpg",
+       "photo_wide": 0.1,
        "on_screen_text": "Branding near Circle, Montana, 1977"
       },
       {
        "type": "photo",
        "at": "or the bison that",
-       "photo": "File:American Bison (24595316054).jpg"
+       "photo": "File:American Bison (24595316054).jpg",
+       "photo_restore": true,
+       "photo_wide": 0.4
       }
      ],
      "ask": {
@@ -5279,6 +5329,7 @@
        "type": "photo",
        "at": "Today the tribe has",
        "photo": "File:Crow Nation members at the Opening Ceremony for the Tomb of the Unknown Soldier Centennial Commemoration at Arlington National Cemetery on November 9, 2021 - 8.jpg",
+       "photo_wide": 0.15,
        "on_screen_text": "Members of the Crow Nation at Arlington National Cemetery, 2021"
       },
       {
@@ -5320,6 +5371,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Animals (20210716-APHIS-LSC-1163).jpg",
+       "photo_wide": 0.55,
        "on_screen_text": "Horses on the Northern Cheyenne Reservation, 2021"
       },
       {
@@ -5457,6 +5509,7 @@
        "type": "photo",
        "at": "led by Little Wolf",
        "photo": "File:Little Coyote and Morning Star.jpg",
+       "photo_restore": true,
        "on_screen_text": "Little Wolf and Morning Star, 1873"
       },
       {
@@ -5533,7 +5586,9 @@
        "type": "photo",
        "at": 0,
        "photo": "File:PEABODY COAL COMPANY STRIP MINE, SOUTH OF COLSTRIP - NARA - 549124.jpg",
+       "photo_restore": true,
        "photo_unfade": true,
+       "photo_wide": 0.4,
        "year": 1973,
        "on_screen_text": "Coal mining near Colstrip, June 1973",
        "photo_crop": [
@@ -5588,7 +5643,9 @@
        "type": "photo",
        "at": "In March 1973, the",
        "photo": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
+       "photo_restore": true,
        "photo_unfade": true,
+       "photo_wide": 0.5,
        "on_screen_text": "A protest against strip mining on an old schoolhouse nearby, 1973",
        "photo_crop": [
         0.02,
@@ -5610,6 +5667,7 @@
        "type": "photo",
        "at": "No coal was ever",
        "photo": "File:Farmers and Ranchers (20210716-APHIS-LSC-0878).jpg",
+       "photo_wide": 0.5,
        "on_screen_text": "The hills of the Northern Cheyenne Reservation, 2021"
       },
       {
@@ -5656,7 +5714,8 @@
       {
        "type": "photo",
        "at": "In the Depression, many",
-       "photo": "File:Abandoned Farmstead (13106277905).jpg"
+       "photo": "File:Abandoned Farmstead (13106277905).jpg",
+       "photo_wide": 0.45
       },
       {
        "type": "map",
@@ -5690,6 +5749,7 @@
        "type": "photo",
        "at": "On that part of",
        "photo": "File:Yellowstone bison released at Ft. Peck Indian Reservation (4) (48595275311).jpg",
+       "photo_wide": 0.6,
        "from_map": [
         -105.64,
         48.09
@@ -5826,10 +5886,10 @@
           "photo": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
           "label": "The homesteaders",
           "photo_crop": [
-           0.01,
-           0.02,
-           0.99,
-           0.98
+           0.5,
+           0.2,
+           0.872,
+           0.8
           ]
          },
          {
@@ -5929,6 +5989,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif",
+       "photo_wide": 0.6,
        "photo_crop": [
         0.035,
         0.045,
@@ -6519,6 +6580,7 @@
        "type": "photo",
        "at": "and the banks, the",
        "photo": "File:Montana Centennial Train - 51303409879.jpg",
+       "photo_wide": 0.3,
        "on_screen_text": "An old rail car in Wibaux, today a museum"
       }
      ]
@@ -6572,12 +6634,14 @@
       {
        "type": "photo",
        "at": "It is easy to",
-       "photo": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg"
+       "photo": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg",
+       "photo_wide": 0.95
       },
       {
        "type": "photo",
        "at": "Eighty-two thousand people came",
-       "photo": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg"
+       "photo": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg",
+       "photo_wide": 0.55
       }
      ]
     }

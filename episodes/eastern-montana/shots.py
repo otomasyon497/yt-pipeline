@@ -26,7 +26,8 @@ def ph(at, key, text=None, **kw):
         MISSING.append(key)
         return photo(at, "File:MISSING " + key, text, **kw)
     return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}),
-                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_negative": True} if q.get("negative") else {}), **kw)
+                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_negative": True} if q.get("negative") else {}),
+                 **({"photo_wide": q["wide"]} if "wide" in q else {}), **kw)
 
 
 def board(at, *panels, leave=None):
@@ -526,7 +527,7 @@ P("P43",
   m(0, v(near(-107.5, 46.9, 10.0), highlight=[f("county_roosevelt", "neutral"), f("county_big_horn", "neutral")]),
     step("Roosevelt and Big Horn", highlight=[f("county_roosevelt", "red"), f("county_big_horn", "red")],
          callouts=[call(-110.4, 48.2, "22.8 %", "ROOSEVELT, POVERTY RATE 2024", "red"), call(-110.6, 45.4, "22.2 %", "BIG HORN, POVERTY RATE 2024", "red")])),
-  board("But the homesteaders, the", ("plow_photo", "The homesteaders"), ("dam_workers", "The dam builders", "dam builders and the"),
+  board("But the homesteaders, the", ("homesteaders", "The homesteaders"), ("dam_workers", "The dam builders", "dam builders and the"),
         ("bomber_crew", "The bomber crews", "bomber crews all came"), leave="they went home. The"),
   m("The Crow, the Cheyenne,", v(near(-106.4, 46.95, 8.6), highlight=[f("res_crow", "accent")], places=[place("CR", -107.75, 45.42, "Crow", "label")]),
     step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.45, 45.72, "Cheyenne", "label")]),

@@ -1,0 +1,70 @@
+{
+ "photo": "File:Thornwood School Montana.jpg",
+ "focus": [
+  0.42,
+  0.55
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "82,000 CAME",
+   "color": "white"
+  },
+  {
+   "t": "70,000 LEFT",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.05
+ ],
+ "text_size": 150,
+ "underline": true,
+ "place": "EASTERN MONTANA",
+ "locator": null,
+ "variants": [
+  {
+   "photo": "File:American Indian (37950306285).jpg",
+   "focus": [
+    0.45,
+    0.5
+   ],
+   "zoom": 1.0,
+   "text_size": 150,
+   "place": "MONTANA, USA",
+   "lines": [
+    {
+     "t": "THE MIDDLE",
+     "color": "white"
+    },
+    {
+     "t": "OF NOWHERE",
+     "color": "yellow"
+    }
+   ],
+   "locator": null
+  },
+  {
+   "relief": {
+    "lon": -107.6,
+    "lat": 47.0,
+    "span": 13.0,
+    "file": "episodes/eastern-montana/geo/region.geojson"
+   },
+   "locator": null,
+   "text_size": 130,
+   "place": "EASTERN MONTANA",
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "ENGLAND",
+     "color": "yellow"
+    }
+   ]
+  }
+ ]
+}

@@ -78,7 +78,7 @@ for e in entries:
                         out_jpg = OUT / "tmp.jpg"
                         fit = commons.prepare(path, out_jpg, OUT / "tmp_bg.jpg", ref, strict=False, upscale=bool(script.get("photo_upscale")),
                                               crop=sh.get("photo_crop"), restore=bool(sh.get("photo_restore")), faded=bool(sh.get("photo_unfade")),
-                                              plate=bool(sh.get("photo_negative")))
+                                              plate=bool(sh.get("photo_negative")), wide=sh.get("photo_wide"))
                         img = Image.open(out_jpg).convert("RGB")
                         img.load()
                         big = Image.open(path)

@@ -1,6 +1,6 @@
 """media/picks.json of eastern-montana: which Commons file stands behind each picture key of shots.py.
 
-Rows: key | folder of build/media with the finder's list | number there (or "=" and the full title) | crop l,t,r,b (optional) | restore and/or unfade (optional)
+Rows: key | folder of build/media with the finder's list | number there (or "=" and the full title) | crop l,t,r,b (optional) | restore, unfade, negative, wide=0.4 (optional)
 Run again after the finder has listed more: python episodes/eastern-montana/media/make_picks.py
 """
 import json
@@ -41,7 +41,8 @@ for ln in ROWS:
     if len(c) > 3 and c[3]:
         q["crop"] = [float(x) for x in c[3].split(",")]
     for word in (c[4].split() if len(c) > 4 else []):  # restore (soft scan) and/or unfade (pink slide)
-        q[word] = True
+        name, _, value = word.partition("=")  # wide=0.4: fill the screen with the band around that height
+        q[name] = float(value) if value else True
     out[key] = q
 (HERE / "picks.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(out), "pictures")

@@ -205,6 +205,13 @@ def unfade(img: Image.Image, strength: float = 0.85) -> Image.Image:
     return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("uint8"))
 
 
+def grey_and_dim(img: Image.Image) -> bool:
+    """A black-and-white scan without any light tone (its brightest parts are mid-grey): it needs its levels stretched."""
+    import numpy as np
+    a = np.asarray(img.convert("RGB").resize((200, 150)), dtype=np.float32)
+    return float(np.mean(a.max(axis=2) - a.min(axis=2))) < 8 and float(np.percentile(a.mean(axis=2), 99)) < 200
+
+
 def negative(img: Image.Image) -> Image.Image:
     """A photo as the glass plate it was printed from: light and dark turned round, cool glass tones, the plate's dark rim."""
     grey = ImageOps.autocontrast(img.convert("L"), cutoff=0.5)
@@ -217,14 +224,14 @@ def negative(img: Image.Image) -> Image.Image:
 
 
 def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
-            restore: bool = False, faded: bool = False, plate: bool = False) -> Image.Image:
+            restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None) -> Image.Image:
     """The source photo cleaned for the screen: cropped, enlarged or rebuilt, its colours repaired, its quality checked.
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
     crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
     restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked.
-    faded: Shot.photo_unfade. plate: Shot.photo_negative."""
+    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide."""
     img = Image.open(src).convert("RGB")
     if restore:
         import photo_enhance
@@ -242,8 +249,16 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
         if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
             raise ValueError(f"photo_crop {crop}: needs 0 <= left < right <= 1 and 0 <= top < bottom <= 1")
         img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
+    if wide is not None and img.width / img.height < 1.6:
+        h = round(img.width / 1.62)
+        img = img.crop((0, round((img.height - h) * wide), img.width, round((img.height - h) * wide) + h))
+    elif wide is not None and img.width / img.height > 1.95:
+        w = round(img.height * 1.78)
+        img = img.crop((round((img.width - w) * wide), 0, round((img.width - w) * wide) + w, img.height))
     if faded:  # Shot.photo_unfade
         img = unfade(img)
+    elif grey_and_dim(img):  # old aerial scans whose snow came out mid-grey (Fort Peck, February 1936)
+        img = ImageOps.autocontrast(img, cutoff=0.4)
     try:
         q = check_quality(img, ref or src.name)
     except ValueError as e:

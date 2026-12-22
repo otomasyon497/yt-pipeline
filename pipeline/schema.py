@@ -29,10 +29,11 @@ class ChartSecond(BaseModel):
 
 
 class Chart(BaseModel):
-    type: Literal["bar", "line"] = "bar"
+    # columns (2026-12-22): a record of years against its normal value `ref`: blue above it, warm below it. Up to 140 years.
+    type: Literal["bar", "line", "columns"] = "bar"
     title: Optional[str] = None
     unit: str = ""
-    data: list[tuple[str, float]] = Field(min_length=1, max_length=10)
+    data: list[tuple[str, float]] = Field(min_length=1, max_length=140)
     source: Optional[str] = None  # shown at the bottom, e.g. "World Bank; our calculation"
     ref: Optional[tuple[float, str]] = None  # reference line: (value, label), e.g. (500, "absolute scarcity")
     highlight: Optional[int] = None  # bar / point index drawn in the accent colour (bars: default the first)
@@ -41,6 +42,22 @@ class Chart(BaseModel):
     # With `second`: one anchor, where the second line starts to draw.
     reveal: list[Union[int, str]] = Field(default_factory=list)
     second: Optional[ChartSecond] = None
+    sides: Optional[tuple[str, str]] = None  # columns: what above / below the normal means, e.g. ("wetter", "drier")
+    focus: Optional[tuple[str, str]] = None  # columns: first and last year of the run that keeps its colours, the rest greys
+
+    @model_validator(mode="after")
+    def _columns(self):
+        labels = [k for k, _ in self.data]
+        if self.type != "columns":
+            if len(self.data) > 10:
+                raise ValueError(f"chart: {len(self.data)} items; a bar or line chart takes 10, a record of years is 'columns'")
+            if self.sides or self.focus:
+                raise ValueError("chart: 'sides' and 'focus' are only for columns")
+        elif self.ref is None or min(v for _, v in self.data) < 0:
+            raise ValueError("chart columns: need 'ref' (the normal value) and values from zero up")
+        elif self.focus and not (set(self.focus) <= set(labels) and labels.index(self.focus[0]) < labels.index(self.focus[1])):
+            raise ValueError(f"chart columns: focus {self.focus} must be two labels of the data, in order")
+        return self
 
     @model_validator(mode="after")
     def _reveal(self):
@@ -291,7 +308,8 @@ class MapStep(BaseModel):
     true_size: Optional[TrueSize] = None
     callouts: list[Callout] = Field(default_factory=list)  # numbers / words written on the map
     measures: list[Measure] = Field(default_factory=list)  # measuring lines with their length
-    layer: Optional[Literal["day", "night"]] = None  # night = VIIRS city lights
+    # night = VIIRS city lights; rain = normal yearly rain and snow in seven classes with a legend (rain.py; the 48 states)
+    layer: Optional[Literal["day", "night", "rain"]] = None
     # "YYYY-MM-DD": imagery of that day (events; on views wider than 2 degrees a MODIS image of that day, so the
     # backdrop shows today's coast instead of Blue Marble's 2004 one); "YYYY-MM-DD/YYYY-MM-DD": clearest in window
     date: Optional[str] = None

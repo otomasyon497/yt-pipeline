@@ -212,6 +212,100 @@ const Bars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	);
 };
 
+// A record of years as standing columns against its normal value: blue above it, warm below it (the rain map's two
+// colours). Few years: every column has its number and its year. A long record: only round years, and the run that the
+// story is about (focus) keeps its colours while the rest goes grey.
+const WARM = '#d98846';
+const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
+	const n = chart.data.length;
+	const [normal, normalLabel] = chart.ref ?? [0, ''];
+	const [x0, x1, base] = [200, 1720, 800];
+	const max = Math.max(...chart.data.map(([, v]) => v), normal, 1e-9);
+	const yOf = (v: number) => base - (v / max) * (n > 12 ? 390 : 430);
+	const pitch = (x1 - x0) / n;
+	const w = n > 12 ? Math.max(pitch - 3, 2) : pitch * 0.62;
+	const few = n <= 12;
+	const reveal = chart.reveal ?? [];
+	const n0 = n - reveal.length;
+	const t0 = (i: number) => (i < n0 ? 26 + i * (few ? 6 : 60 / n) : reveal[i - n0]);
+	const labels = chart.data.map(([k]) => k);
+	const [f0, f1] = chart.focus ? [labels.indexOf(chart.focus[0]), labels.indexOf(chart.focus[1])] : [0, n - 1];
+	const grey = chart.focus ? clamp01((frame - t0(n - 1) - 14) / 18) : 0; // the rest steps back once the record is drawn
+	const dec = decimalsOf(chart);
+	const cx = (i: number) => x0 + (i + 0.5) * pitch;
+	const line = easeOut((frame - 8) / 26);
+	return (
+		<>
+			{chart.sides ? (
+				<g opacity={clamp01((frame - 14) / 12)}>
+					{chart.sides.map((s, k) => {
+						const x = 150 + (k ? 60 + bodyWidth(chart.sides![0], 32) + 40 : 0);
+						return (
+							<g key={s}>
+								<rect x={x} y={222} width={28} height={28} rx={5} fill={k ? WARM : BLUE} />
+								<text x={x + 42} y={247} fontFamily={body} fontWeight={600} fontSize={32} fill={colors.text}>
+									{s}
+								</text>
+							</g>
+						);
+					})}
+				</g>
+			) : null}
+			{chart.unit.trim() ? (
+				<text x={x1} y={247} fontFamily={body} fontWeight={600} fontSize={30} fill={colors.muted} textAnchor="end" opacity={clamp01((frame - 12) / 12)}>
+					{chart.unit.trim()}
+				</text>
+			) : null}
+			{chart.data.map(([label, v], i) => {
+				const p = easeOut((frame - t0(i)) / 22);
+				const y = yOf(v * p);
+				const inRun = i >= f0 && i <= f1;
+				return (
+					<g key={`${label}${i}`}>
+						<rect x={cx(i) - w / 2} y={y} width={w} height={Math.max(base - y, 0)} rx={few ? 5 : 1.5} fill={v >= normal ? BLUE : WARM} opacity={inRun ? 1 : 1 - 0.68 * grey} />
+						{/* The numbers stand in one row at the foot of the columns: above them they would cross the normal line. */}
+						{few ? (
+							<text
+								x={cx(i)}
+								y={base - yOf(v) > 90 ? base - 24 : yOf(v) - 18}
+								fontFamily={display}
+								fontSize={Math.min(68, pitch * 0.42)}
+								fill={base - yOf(v) > 90 ? colors.bg : colors.text}
+								textAnchor="middle"
+								opacity={clamp01((p - 0.7) / 0.3)}
+							>
+								{num(v, dec)}
+							</text>
+						) : null}
+						{few || Number(label) % 20 === 0 ? (
+							<text x={cx(i)} y={base + 48} fontFamily={body} fontWeight={600} fontSize={few ? 36 : 30} fill={few ? colors.text : colors.muted} textAnchor="middle" opacity={clamp01((frame - (few ? t0(i) : 14)) / 10)}>
+								{label}
+							</text>
+						) : null}
+					</g>
+				);
+			})}
+			<line x1={x0 - 20} y1={base} x2={x1 + 20} y2={base} stroke={colors.line} strokeWidth={3} />
+			<line x1={x0 - 20} y1={yOf(normal)} x2={x0 - 20 + (x1 - x0 + 40) * line} y2={yOf(normal)} stroke={colors.text} strokeWidth={3} strokeDasharray="12 9" />
+			<text x={x1 + 26} y={yOf(normal) - 14} fontFamily={body} fontWeight={700} fontSize={30} fill={colors.text} opacity={clamp01((frame - 24) / 12)}>
+				{normalLabel.split(' ').map((t, k) => (
+					<tspan key={k} x={x1 + 30} dy={k ? 34 : 0}>
+						{t}
+					</tspan>
+				))}
+			</text>
+			{chart.focus && !few ? (
+				<g opacity={grey}>
+					<path d={`M${cx(f0) - w / 2},${yOf(max) - 24} v-14 H${cx(f1) + w / 2} v14`} fill="none" stroke={colors.text} strokeWidth={3} />
+					<text x={(cx(f0) + cx(f1)) / 2} y={yOf(max) - 56} fontFamily={display} fontSize={60} fill={colors.text} textAnchor="middle">
+						{`${chart.focus[0]}-${chart.focus[1]}`}
+					</text>
+				</g>
+			) : null}
+		</>
+	);
+};
+
 const Line: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
 	const n = chart.data.length;
 	// Year labels (1929, 1977, 1995 ...) sit on a true time axis, so 48 years do not look as short as 5.
@@ -367,7 +461,7 @@ export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
 				<Title text={chart.title} p={easeOut((frame - 4) / 18)} />
 				<rect x={150} y={190} width={220 * easeOut((frame - 8) / 24)} height={6} fill={colors.accent} />
-				{chart.second ? <TwoLines chart={chart} frame={frame} /> : chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
+				{chart.second ? <TwoLines chart={chart} frame={frame} /> : chart.type === 'columns' ? <Columns chart={chart} frame={frame} /> : chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
 			</svg>
 			</CardDrift>
 		</AbsoluteFill>

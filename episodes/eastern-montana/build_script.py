@@ -184,7 +184,7 @@ script = {
         "title_candidates": [TITLE, "Where Did Everyone in Eastern Montana Go?", "The Middle of Nowhere Used to Be Crowded"],
         "description": "The Washington Post went looking for the middle of nowhere and found Glasgow, in eastern Montana. A hundred years ago whole "
                        "trains of families came here for free land. Today a region bigger than England has fewer people than one football "
-                       "stadium has seats. We follow the wet years of 1909 to 1917 that fooled everyone, the drought of 1919, the Fort Peck "
+                       "stadium has seats. We follow the run of wet years before 1917 that fooled everyone, the drought of 1919, the Fort Peck "
                        "Dam and the B-52 base near Glasgow, the ranches that swallowed thirty homesteads each, the towns that lost their train, "
                        "their school and their hospital, the fight over American Prairie's bison, and the Crow, Northern Cheyenne, Assiniboine "
                        "and Sioux, whose counties are the ones that kept their people.",

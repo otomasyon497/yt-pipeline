@@ -1,6 +1,7 @@
 pydantic>=2.6
 requests>=2.31
 numpy
+scipy
 soundfile
 Pillow>=10
 kokoro>=0.9.4

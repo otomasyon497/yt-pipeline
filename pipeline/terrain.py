@@ -56,8 +56,9 @@ def shade(z: np.ndarray, box, exaggerate: float) -> np.ndarray:
     return np.clip(d, 0.0, 1.0) / lz
 
 
-def image(box, px_width: int, out: Path, mask=None) -> dict | None:
-    """mask(box, (w, h)) -> L image: land 255 (maps.land_mask); water left transparent."""
+def image(box, px_width: int, out: Path, mask=None, paint=None, layer: str = "hypso") -> dict | None:
+    """mask(box, (w, h)) -> L image: land 255 (maps.land_mask); water left transparent.
+    paint(z, box) -> RGB: other colours over the same relief (rain.py), NaN = transparent; default: by height."""
     x0, y0, x1, y1 = max(0.0, box[0]), max(0.0, box[1]), min(1.0, box[2]), min(1.0, box[3])
     if x1 - x0 <= 1e-9 or y1 - y0 <= 1e-9:
         return None
@@ -72,7 +73,9 @@ def image(box, px_width: int, out: Path, mask=None) -> dict | None:
     lat_mid = math.atan(math.sinh(math.pi * (1 - (y0 + y1))))
     ground = (x1 - x0) * dem.EARTH / W * math.cos(lat_mid)
     light = shade(z, (x0, y0, x1, y1), exaggeration(ground))
-    rgb = colour(z) * (0.45 + 0.55 * light)[..., None]
+    rgb = colour(z) if paint is None else paint(z, (x0, y0, x1, y1))
+    ok &= np.isfinite(rgb[..., 0])
+    rgb = np.nan_to_num(rgb) * (0.45 + 0.55 * light)[..., None]
     a = np.where(ok, 255.0, 0.0)
     if mask is not None:
         a = a * np.asarray(mask((x0, y0, x1, y1), (W, H)), dtype=np.float32) / 255.0
@@ -82,4 +85,4 @@ def image(box, px_width: int, out: Path, mask=None) -> dict | None:
     img = gibs._feather(img)  # soft edges into the wider picture under it
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "WEBP", quality=86, method=4)
-    return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": "hypso", "px": W}
+    return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": layer, "px": W}

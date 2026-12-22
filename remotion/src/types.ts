@@ -47,7 +47,7 @@ export type StatSpec = {value: string; label: string; note?: string | null; sour
 export type Word = {text: string; start: number; end: number; p: number};
 
 export type ChartSpec = {
-	type: 'bar' | 'line';
+	type: 'bar' | 'line' | 'columns';
 	title: string | null;
 	unit: string;
 	data: [string, number][];
@@ -58,6 +58,9 @@ export type ChartSpec = {
 	reveal?: number[];
 	// A second line over the same years, on its own scale; reveal[0] is the frame it starts to draw.
 	second?: {unit: string; data: [string, number][]; highlight?: number | null} | null;
+	// Columns: what above / below the reference means, and the run of years that keeps its colours.
+	sides?: [string, string] | null;
+	focus?: [string, string] | null;
 };
 
 // Number inside an on-screen label that counts up ("About $9.6 billion"), decided by pipeline/timeline.py.

@@ -231,4 +231,13 @@ full-screen charts first, then photos that only fill time.
 6. **Real nature film** `"film": "nps:<video id>"` (`python pipeline/nps_media.py yell bison` lists a park's films), NASA or Commons: short, 3-6 s, only
    where the words are about that animal, that weather or that land. The film's place is not claimed to be ours unless it is.
 
+Two data pictures (2026-12-22, first used in Eastern Montana):
+
+- **Rain map** `{"at": ..., "view": {...}, "layer": "rain"}`: a normal year's rain and snow over the relief (NOAA 1991-2020, the 48 states), warm = dry, blue = wet,
+  with its own legend at the lower left. Best 12-25 degrees wide, so that a wet and a dry side are both in the picture. Numbers for the
+  narration: `rain.at(lon, lat)` in pipeline/rain.py.
+- **Record of years** `{"type": "columns", "data": [["1909", 14.1], ...], "ref": [13.6, "normal 13.6"], "sides": ["wetter than normal", "drier"]}`: standing
+  columns against the normal, blue above it and warm below it. Up to 12 years with their numbers (`reveal` works as in bars), or up to 140 years
+  with `focus` = the run the story is about.
+
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.

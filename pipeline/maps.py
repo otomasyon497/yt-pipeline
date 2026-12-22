@@ -28,6 +28,7 @@ import gibs
 import landsat
 import naip
 import sentinel
+import rain
 import terrain
 import topo
 import worldcover
@@ -923,12 +924,12 @@ def land_mask(box, size, lakes: bool = True) -> Image.Image:
     return img.filter(ImageFilter.GaussianBlur(1.2))
 
 
-def _night_cams(plan: Plan) -> list[dict]:
-    """Keyframes on screen while the night layer is (becoming) visible."""
+def _layer_cams(plan: Plan, name: str) -> list[dict]:
+    """Keyframes on screen while a picture layer (night, rain) is (becoming) visible."""
     out = []
     changes = sorted(plan.layers, key=lambda l: l["f"])
     for k, l in enumerate(changes):
-        if l["layer"] != "night":
+        if l["layer"] != name:
             continue
         end = changes[k + 1]["f"] if k + 1 < len(changes) else 10 ** 9
         out += [c for c in _active_cams(plan, l["f"] - 24, end, 1) if c not in out]
@@ -1225,7 +1226,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 if any((view_box(c)[2] > 1.0) if side > 0 else (view_box(c)[0] < 0.0) for c in plan.cams):
                     rasters.append({**world, "x0": world["x0"] + side, "x1": world["x1"] + side})
         done: list[dict] = []
-        for c in (plan.cams + flight_views(plan.cams) if layer != "night" else _night_cams(plan)):
+        for c in (plan.cams + flight_views(plan.cams) if layer != "night" else _layer_cams(plan, "night")):
             if c["w"] > 0.45:  # the world image is sharp enough for continent-sized views
                 continue
             bx = view_box(c, 1.6)
@@ -1344,6 +1345,9 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 (out_dir / r["src"]).unlink(missing_ok=True)
     if terrain_on and pictures:
         _terrain(plan, block_id, out_dir, rasters)
+    rain_on = any(l["layer"] == "rain" for l in plan.layers)
+    if rain_on and pictures:
+        _relief(plan, _layer_cams(plan, "rain"), rain, block_id, out_dir, rasters)
     plan.credits.add(gibs.CREDIT)  # the Sentinel-2 line is added once by run.py, with the years of every block
 
     globe = None
@@ -1366,6 +1370,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                      HEIGHT - LABEL_INSET.get("bottom", safe_bottom - 40)],
         "cams": plan.cams, "globe": globe, "layers": plan.layers, "rasters": rasters, "lods": lods,
         "reliefOpacity": RELIEF_ON_SATELLITE if relief_on_satellite else None,
+        "rain": rain.legend() if rain_on else None,
         "elements": out_elements,
     }
     out = out_dir / f"{block_id}.json"
@@ -1378,8 +1383,14 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
 
 def _terrain(plan: Plan, block_id: str, out_dir: Path, rasters: list[dict]) -> None:
     """Height-coloured relief (terrain.py) around every stop and every view a zoom passes, up to TERRAIN_MAX_SPAN."""
+    _relief(plan, plan.cams + flight_views(plan.cams), terrain, block_id, out_dir, rasters)
+
+
+def _relief(plan: Plan, cams: list[dict], source, block_id: str, out_dir: Path, rasters: list[dict]) -> None:
+    """Shaded relief pictures of these views in the colours of a module (terrain: heights, rain: yearly rain)."""
+    name = source.__name__
     done: list[dict] = []
-    for c in plan.cams + flight_views(plan.cams):
+    for c in cams:
         if c["w"] * 360 > TERRAIN_MAX_SPAN:
             continue
         bx = view_box(c, 1.6)
@@ -1388,16 +1399,16 @@ def _terrain(plan: Plan, block_id: str, out_dir: Path, rasters: list[dict]) -> N
                and d["px"] / (d["x1"] - d["x0"]) >= need * 0.75 for d in done):
             continue
         try:
-            r = terrain.image(bx, round(need * (bx[2] - bx[0])), out_dir / f"{block_id}_{len(rasters) + 1}_hypso.webp",
-                              mask=land_mask)  # seas and lakes stay the satellite picture (3DEP colours them as land)
+            r = source.image(bx, round(need * (bx[2] - bx[0])), out_dir / f"{block_id}_{len(rasters) + 1}_{name}.webp",
+                             mask=land_mask)  # seas and lakes stay the satellite picture (3DEP colours them as land)
         except Exception as exc:  # decoration: the satellite picture stays
-            plan.warnings.append(f"terrain image failed ({type(exc).__name__}: {exc}); satellite for this view")
+            plan.warnings.append(f"{name} image failed ({type(exc).__name__}: {exc}); satellite for this view")
             continue
         if r:
             rasters.append(r)
             done.append(r)
     if done:
-        plan.credits.add(terrain.CREDIT)
+        plan.credits.add(source.CREDIT)
 
 
 def _s2_problems(r: dict, c: dict, out_dir: Path) -> str:

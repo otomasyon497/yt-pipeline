@@ -674,7 +674,7 @@ def storyboard(slug: str) -> None:
 
 MAPCHECK_SPAN = 1.0  # degrees: satellite stops narrower than this must show real detail (tools/map_sharpness.py)
 NATIVE_M = {"naip": 0.6, "s2": 10.0, "ls": 30.0, "wc": 60.0, "modis": 250.0}  # metres per pixel of each close-up source (file suffix)
-MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "hypso": 3, "relief": 4, "night": 5}  # as remotion/src/map/MapBlock.tsx
+MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "hypso": 3, "rain": 3.5, "relief": 4, "night": 5}  # as remotion/src/map/MapBlock.tsx
 
 
 def names(slug: str) -> None:

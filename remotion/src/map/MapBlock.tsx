@@ -39,7 +39,7 @@ const smooth = (a: number, b: number, t: number) => {
 };
 const FADE = 8;
 // Drawing order of the raster layers (bottom to top), as in the layer loop of MapBlock.
-const LAYER_ORDER: Record<string, number> = {day: 0, modis: 1, s2: 2, hypso: 3, relief: 4, night: 5};
+const LAYER_ORDER: Record<string, number> = {day: 0, modis: 1, s2: 2, hypso: 3, rain: 3.5, relief: 4, night: 5};
 // script.map_terrain (pipeline/terrain.py): the height-coloured relief is the picture up to HYPSO_FULL degrees wide and
 // fades back to the satellite picture by HYPSO_MAX (maps.TERRAIN_FULL_SPAN / TERRAIN_MAX_SPAN).
 const HYPSO_FULL = 22;
@@ -892,14 +892,17 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	// Level of detail: the finest one that covers the view at this zoom.
 	const lod = lods[lodIndex(lods, cam)];
 
-	// Night lights crossfade.
-	let night = 0;
-	for (const ch of [...data.layers].sort((a, b) => a.f - b.f)) {
-		if (frame < ch.f) break;
-		const target = ch.layer === 'night' ? 1 : 0;
-		const t = clamp01((frame - ch.f) / 18);
-		night = night + (target - night) * t;
-	}
+	// Night lights and the rain map fade in and out.
+	const level = (name: 'night' | 'rain') => {
+		let v = 0;
+		for (const ch of [...data.layers].sort((a, b) => a.f - b.f)) {
+			if (frame < ch.f) break;
+			v += ((ch.layer === name ? 1 : 0) - v) * clamp01((frame - ch.f) / 18);
+		}
+		return v;
+	};
+	const night = level('night');
+	const rain = level('rain');
 
 	// Globe intro hides the flat map until it hands over.
 	const globe = data.globe;
@@ -1121,12 +1124,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					<path d={pathOf(lod.landR, xf, offsets, true)} fill={style.land} />
 				</svg>
 			) : null}
-			{(['day', 'modis', 's2', 'hypso', 'relief', 'night'] as const).map((layer) => {
+			{(['day', 'modis', 's2', 'hypso', 'rain', 'relief', 'night'] as const).map((layer) => {
 				// One opacity per layer (not per image): overlapping images must not add up while fading.
 				// modis = one dated MODIS day over Blue Marble on wide views (a present-day coast instead of 2004's).
 				// s2 = Sentinel-2 10 m imagery over the Blue Marble 'day' layer on close views (s2Fade above).
 				const layerOpacity =
-					layer === 'night' ? night : layer === 's2' ? s2Fade : layer === 'hypso' ? hypsoFade : layer === 'day' || layer === 'modis' ? 1 : data.reliefOpacity ?? style.reliefOpacity;
+					layer === 'night' ? night : layer === 'rain' ? rain : layer === 's2' ? s2Fade : layer === 'hypso' ? hypsoFade : layer === 'day' || layer === 'modis' ? 1 : data.reliefOpacity ?? style.reliefOpacity;
 				const imgs = rasters.filter((r) => r.layer === layer);
 				if (!imgs.length) return null;
 				return (
@@ -1140,7 +1143,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 									style={{
 										...placeStyle(r, xf),
 										opacity: !onScreen ? 0 : layer === 's2' ? s2Op(r) : 1,
-										filter: rasterFilterOf(layer === 'relief' || layer === 'hypso' || style.rasterFilter === 'none' ? '' : style.rasterFilter, (layer === 'day' || layer === 'modis') && s2Fade < 1 ? stretchBlur(r, xf, cam.w, layer) : 0),
+										filter: rasterFilterOf(layer === 'relief' || layer === 'hypso' || layer === 'rain' || style.rasterFilter === 'none' ? '' : style.rasterFilter, (layer === 'day' || layer === 'modis') && s2Fade < 1 ? stretchBlur(r, xf, cam.w, layer) : 0),
 									}}
 								/>
 							);
@@ -1475,6 +1478,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				</svg>
 			) : null}
 			{data.elements.map((el, i) => (el.kind === 'living' && visible[i] > 0 ? <LivingPanel key={i} el={el} frame={frame} fade={visible[i]} /> : null))}
+			{data.rain && rain > 0 ? <RainLegend spec={data.rain} style={style} fade={rain} bottom={data.safeBottom} /> : null}
 			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i]} bottom={data.safeBottom} /> : null))}
 			<AbsoluteFill
 				style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,${style.vignette}) 100%)`, pointerEvents: 'none'}}
@@ -1830,6 +1834,29 @@ const Choropleth: React.FC<{el: ChoroplethEl; items: {t: number | null; rings: R
 		})}
 	</g>
 );
+
+// The classes of the rain map: one swatch each, the inches written on the edges between them.
+const RainLegend: React.FC<{spec: NonNullable<MapBlockData['rain']>; style: MapStyle; fade: number; bottom: number}> = ({spec, style, fade, bottom}) => {
+	const w = 74;
+	return (
+		<div style={{position: 'absolute', left: 70, bottom: bottom + 10, opacity: fade, backgroundColor: style.panel, padding: '18px 26px 16px', borderRadius: 10, fontFamily: body, color: style.label}}>
+			<div style={{fontWeight: 700, fontSize: 30}}>{spec.title}</div>
+			<div style={{display: 'flex', gap: 2, margin: '14px 0 6px'}}>
+				{spec.colors.map((c, i) => (
+					<div key={c} style={{width: w, height: 24, backgroundColor: c, borderRadius: i === 0 ? '4px 0 0 4px' : i === spec.colors.length - 1 ? '0 4px 4px 0' : 0}} />
+				))}
+			</div>
+			<div style={{position: 'relative', height: 30, fontWeight: 600, fontSize: 24}}>
+				{spec.edges.map((e, i) => (
+					<span key={e} style={{position: 'absolute', left: (i + 1) * (w + 2) - 1, transform: 'translateX(-50%)'}}>
+						{e}
+					</span>
+				))}
+				<span style={{position: 'absolute', right: 0, fontWeight: 500, fontSize: 20, bottom: 0}}>{spec.unit}</span>
+			</div>
+		</div>
+	);
+};
 
 const Legend: React.FC<{el: ChoroplethEl; style: MapStyle; fade: number; bottom: number}> = ({el, style, fade, bottom}) => {
 	const [a, b, c] = style.choropleth;

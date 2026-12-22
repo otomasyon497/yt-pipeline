@@ -75,7 +75,7 @@ export type MeasureEl = Base & {kind: 'measure'; from: [number, number]; to: [nu
 export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | LivingEl | TrueSizeEl | CompareEl | ContextEl | CalloutEl | MeasureEl;
 
 // hypso: height-coloured shaded relief (pipeline/terrain.py, script.map_terrain), the picture of views up to ~16 degrees
-export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'hypso' | 'night' | 'relief'; px: number};
+export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'hypso' | 'rain' | 'night' | 'relief'; px: number};
 
 export type Lod = {
 	lod: string;
@@ -110,7 +110,8 @@ export type MapBlockData = {
 	labelBox?: [number, number, number, number]; // screen px map labels stay inside
 	cams: CamKey[];
 	globe: GlobeSpec | null;
-	layers: {f: number; layer: 'day' | 'night'}[];
+	layers: {f: number; layer: 'day' | 'night' | 'rain'}[];
+	rain?: {title: string; unit: string; colors: string[]; edges: number[]} | null; // legend of the rain layer
 	rasters: Raster[];
 	reliefOpacity?: number | null; // script.map_relief: relief over satellite imagery (overrides the style's)
 	lods: Lod[];

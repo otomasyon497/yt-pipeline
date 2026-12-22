@@ -9,8 +9,8 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 3 | c02p01 | narration | Glasgow gets about thirteen inches of rain and snow in a normal year, while a corn field in the middle of Iowa gets more than thirty-six. | M14: NOAA normals 1991-2020, Glasgow 13.44, Des Moines 36.55 | verified |
 | 4 | c02p02 | narration | By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where there was not enough food. | M10: Fort Peck Tribes' own history page (buffalo gone by 1881; hunger) | verified |
 | 5 | c02p02 | narration | At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death. | M10: Fort Peck Tribes: over 300 Assiniboines by 1883/84 | verified |
-| 6 | c02p03 | narration | From 1909 to 1917, one wet year followed another, and dry places that were used to eight inches of rain suddenly got fifteen. | M3: Montana Historical Society, Stories of the Land, ch. 13, p. 9 (7-9 inches, then 15, even 18) | verified |
-| 7 | c02p03 | narration | In that first wet year, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. | M5, Montana Historical Society, Stories of the Land, ch. 13: Enlarged Homestead Act of February 1909, 320 acres | verified |
+| 6 | c02p03 | narration | Between 1909 and 1916, six years out of eight were wetter than normal, and in the best of them, more than seventeen inches fell on land that usually gets thirteen and a half. | M21: NOAA nClimDiv, Montana divisions 6 and 7 (data/climdiv.py) | own |
+| 7 | c02p03 | narration | In the first of those wet years, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. | M5: Enlarged Homestead Act of February 1909, 320 acres; 1909 was above normal (M21) | verified |
 | 8 | c02p04 | narration | One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. | M3: Montana Historical Society, Stories of the Land, ch. 13, p. 10 | verified |
 | 9 | c02p04 | narration | In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. | M3, M15: Montana Historical Society, Stories of the Land, ch. 13, p. 10: 25 million acres = 39,063 sq mi; the six states' land 38,660 | verified |
 | 10 | c02p04 | narration | In the good years, an acre gave them about twenty-five bushels. | M3: Montana Historical Society, Stories of the Land, ch. 13, p. 14 | verified |
@@ -19,11 +19,11 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 13 | c02p05 | narration | In 1913, more than a million acres of the Fort Peck Reservation were opened to homesteaders from outside. | M10: Fort Peck Tribes: about 1,348,408 acres opened in 1913 | verified |
 | 14 | c02p05 | narration | Remember that land, because we will come back to it. | text line, nothing to check | verified |
 | 15 | c02p06 | narration | Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. | M15: Montana Historical Society, Stories of the Land, ch. 13, p. 8 (Montana Agricultural College) | verified |
-| 16 | c02p06 | narration | Few people listened, because for eight years the gamble had paid. | M3: wet cycle 1909-1917 | verified |
+| 16 | c02p06 | narration | Few people listened, because in most years the gamble had paid. | M3, M21: six of eight years above normal | own |
 | 17 | c02p06 | narration | Then, in the spring of 1917, America entered the First World War. | general knowledge: 6 April 1917 | verified |
 | 18 | c02p06 | narration | The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. | M17: Montana Historical Society, Stories of the Land, ch. 13, pp. 14-17 | verified |
-| 19 | c03p01 | narration | The drought began in the north in 1917, and by the fall of 1918 it had all of eastern Montana in its grip. | M19: Montana Historical Society, Stories of the Land, ch. 13, p. 14; Graetz, University of Montana | verified |
-| 20 | c03p01 | narration | Then came 1919. | text line, nothing to check | verified |
+| 19 | c03p01 | narration | In 1917, eastern Montana got only about sixty percent of its normal spring and summer rain. | M21: NOAA nClimDiv, Montana divisions 6 and 7 (data/climdiv.py): 61 % | own |
+| 20 | c03p01 | narration | The next year was close to normal, and then came 1919, when the rain failed again. | M21: NOAA nClimDiv, Montana divisions 6 and 7 (data/climdiv.py): 101 %, then 59 % | own |
 | 21 | c03p01 | narration | The same acre that had given twenty-five bushels of grain now gave, on average, two point four. | M3: Montana Historical Society, Stories of the Land, ch. 13, p. 14 (2.4 bushels on average in 1919) | verified |
 | 22 | c03p02 | narration | One homesteader, William Alexander, wrote in his diary that people were "just walking around to save funeral expenses." | M17: Montana Historical Society, Stories of the Land, ch. 13: William Alexander's diary | verified |
 | 23 | c03p03 | narration | The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. | M3: Montana Historical Society, Stories of the Land, ch. 13, p. 15; Graetz | verified |
@@ -34,7 +34,7 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 28 | c03p05 | narration | In 1978, an editor from New York came to Terry to look for pictures of pioneer women, and she was shown those boxes. | M13: Donna Lucey, 1978 | verified |
 | 29 | c03p05 | narration | The county around Terry had almost four thousand people in 1930. | M2: Prairie County 3,941 in 1930 | verified |
 | 30 | c03p05 | narration | Today it has eleven hundred, and half of them are older than fifty-seven. | M12: 1,112 people (2025), median age 57.8 (ACS 2020-24) | verified |
-| 31 | c03p06 | narration | So put yourself on one of those farms in the fall of 1919, with three dry years behind you and a loan at the bank. | M3: dry from 1917 | verified |
+| 31 | c03p06 | narration | So put yourself on one of those farms in the fall of 1919, with two failed summers behind you and a loan at the bank. | M21: the summers of 1917 and 1919 | own |
 | 32 | c03p06 | narration | Would you stay and plant one more time, or would you take the train home? | question to the viewer | verified |
 | 33 | c03p07 | narration | Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, "We're leaving dry Montana, and we're leaving her for good." And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying. | M17: Montana Historical Society, Stories of the Land, ch. 13: 70,000 of the 82,000 left before 1925; the rhyme | verified |
 | 34 | c04p01 | narration | The long line across this picture is Fort Peck Dam, and the water behind it is a lake a hundred and thirty-four miles long. | M4: lake 134 miles (Corps of Engineers) | verified |
@@ -69,7 +69,7 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 63 | c05p06 | narration | When the farms are gone, and then the bank, and then the train, a small town has two big things left to lose. | text line, nothing to check | verified |
 | 64 | c05p06 | narration | One of them is its school, and the other is its hospital. | text line, nothing to check | verified |
 | 65 | c06p01 | narration | Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. | M6: Washington Post, 20 Feb 2018, about 4.5 hours | verified |
-| 66 | c06p01 | narration | There is no city of seventy-five thousand people inside that shape. | M6: metropolitan areas above 75,000 | verified |
+| 66 | c06p01 | narration | There is no American city of seventy-five thousand people inside that shape. | M6: Washington Post; M21: Great Falls 271 and Billings 277 road miles; Regina, Canada, 231 | verified |
 | 67 | c06p01 | narration | That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties. | M6: the Post, named in the text | attributed |
 | 68 | c06p02 | narration | In 1936, the high school in Jordan built a dormitory, because so many ranches were too far away for a daily trip, and the students came in and stayed for the week. | M16: Van West, montanahistoriclandscape.com | attributed |
 | 69 | c06p02 | narration | Today, all of Garfield County has a hundred and eighty-five pupils, in seven public schools, and some of those schools are still a single room. | M7: NCES 2023, 185 pupils, seven schools; one-room schools (M16) | verified |
@@ -107,9 +107,8 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 101 | c08p07 | narration | Then, in 1920, the tribe sponsored a law of its own. | M17: Montana OPI, Montana Indians: Their History and Location, 2015, p. 18: Act of 4 June 1920 | verified |
 | 102 | c08p08 | narration | Roosevelt and Big Horn have two of the three highest poverty rates of any county in Montana. | Census SAIPE 2024: Glacier 25.9, Roosevelt 22.8, Big Horn 22.2 % | verified |
 | 103 | c09p01 | narration | Because the crowd was the accident. | the video's conclusion from M2-M5 | own |
-| 104 | c09p01 | narration | Eight wet years filled a country that only ever had enough water for grass. | M3, M14 | verified |
-| 105 | c09p01 | narration | When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out. | M5, M7, M8 | own |
-| 106 | c09p02 | narration | Eighty-two thousand people came and tried. | M3 | verified |
+| 104 | c09p01 | narration | When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out. | M5, M7, M8 | own |
+| 105 | c09p02 | narration | Eighty-two thousand people came and tried. | M3 | verified |
 
 ## Every other sentence (no number, date or name of a source in it)
 
@@ -178,6 +177,7 @@ A fact without a number is a claim too: give it a source. Questions, bridges and
 | s59 | c08p08 | sentence | But the homesteaders, the dam builders and the bomber crews all came for a chance, and when the chance was gone, they went home. | no claim (question, bridge or picture of speech) | no claim |
 | s60 | c08p08 | sentence | The Crow, the Cheyenne, the Assiniboine and the Sioux were already home. | M10 | verified |
 | s61 | c09p01 | sentence | So why does almost nobody live in eastern Montana? | no claim (question, bridge or picture of speech) | no claim |
-| s62 | c09p02 | sentence | In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. | M20: evelyncameron.org; Wikipedia | verified |
-| s63 | c09p02 | sentence | So the next time you see America at night from space, look for the dark space at the top of the plains. | no claim (question, bridge or picture of speech) | no claim |
-| s64 | c09p02 | sentence | It is easy to think that nobody ever wanted to live there. | no claim (question, bridge or picture of speech) | no claim |
+| s62 | c09p01 | sentence | A few wet years filled a country that only ever had enough water for grass. | M3, M21 | own |
+| s63 | c09p02 | sentence | In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. | M20: evelyncameron.org; Wikipedia | verified |
+| s64 | c09p02 | sentence | So the next time you see America at night from space, look for the dark space at the top of the plains. | no claim (question, bridge or picture of speech) | no claim |
+| s65 | c09p02 | sentence | It is easy to think that nobody ever wanted to live there. | no claim (question, bridge or picture of speech) | no claim |

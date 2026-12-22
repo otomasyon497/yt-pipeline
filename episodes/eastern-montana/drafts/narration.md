@@ -18,18 +18,18 @@ P3: This is a map of the rain. The clouds that come in from the Pacific climb th
 
 P4: Thirteen inches is enough for grass, and for a very long time this was a country of grass, with buffalo on it, and with the Crow, the Cheyenne, the Assiniboine and the Sioux, who lived from them. By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where there was not enough food. At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death. [M10 fortpecktribes.org]
 
-P5: And then the sky began to lie. From 1909 to 1917, one wet year followed another, and dry places that were used to eight inches of rain suddenly got fifteen. In that first wet year, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products. [M3 S1 p9; M15 S1 p6-7: Enlarged Homestead Act 1909]
+P5: And then the sky began to lie. Between 1909 and 1916, six years out of eight were wetter than normal, and in the best of them, more than seventeen inches fell on land that usually gets thirteen and a half. In the first of those wet years, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products. [M3 S1 p9; M15 S1 p6-7: Enlarged Homestead Act 1909]
 
 P6: It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels. Half a square mile of land could be yours if you lived on it and worked it. Would you have stepped off that train? [M3 S1 p10, p14; M15]
 [ASK card: "Free land in Montana: would you step off the train?"]
 
 P7: The plains filled up so fast that the map had to be drawn again. Of these eighteen counties, fourteen were created between 1913 and 1920, each with its own courthouse, its own sheriff and its own big plans. The rush did not stop at the reservations either. In 1913, more than a million acres of the Fort Peck Reservation were opened to homesteaders from outside. Remember that land, because we will come back to it. [county check in research.md; M10 1,348,408 acres]
 
-P8: Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because for eight years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end. [M15; M3 S1 p14: "Food will win the war"; banks encouraged farmers to borrow]
+P8: Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because in most years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end. [M15; M3 S1 p14: "Food will win the war"; banks encouraged farmers to borrow]
 
 ## 2. Nineteen Nineteen (tension)
 
-P9: This is what a homestead looks like when nobody comes back for it. The drought began in the north in 1917, and by the fall of 1918 it had all of eastern Montana in its grip. Then came 1919. The same acre that had given twenty-five bushels of grain now gave, on average, two point four. [M3 S2, S1 p14]
+P9: This is what a homestead looks like when nobody comes back for it. In 1917, eastern Montana got only about sixty percent of its normal spring and summer rain. The next year was close to normal, and then came 1919, when the rain failed again. The same acre that had given twenty-five bushels of grain now gave, on average, two point four. [M3 S2, S1 p14]
 
 P9b: Hot winds tore the seed out of the ground and piled up the soil until it covered whole fences. Prairie fires burned the houses and the barns. One homesteader, William Alexander, wrote in his diary that people were "just walking around to save funeral expenses." [S1 p15-16 and figure 13.13, a buried fence near Dagmar]
 
@@ -39,7 +39,7 @@ P11: We know the faces of those people, because one of their neighbors had a cam
 
 P12: In 1978, an editor from New York came to Terry to look for pictures of pioneer women, and she was shown those boxes. By then, most of the crowd in the pictures was long gone. The county around Terry had almost four thousand people in 1930. Today it has eleven hundred, and half of them are older than fifty-seven. [M13; M2 Prairie County 3,941 (1930) -> 1,112 (2025); M12 median age 57.8]
 
-P13: So put yourself on one of those farms in the fall of 1919, with three dry years behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home? [ASK]
+P13: So put yourself on one of those farms in the fall of 1919, with two failed summers behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home? [ASK]
 [ASK card: "Plant one more time, or take the train home?"]
 
 P14: Most people left. Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, "We're leaving dry Montana, and we're leaving her for good." And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying. [S1 p17: "Of the 82,000 immigrants ... 70,000 left before 1925"; S1 p16 rhyme]
@@ -78,7 +78,7 @@ P28: When the farms are gone, and then the bank, and then the train, a small tow
 
 ## 5. Four and a Half Hours (tension)
 
-P29: Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. There is no city of seventy-five thousand people inside that shape. That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties. [M6]
+P29: Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. There is no American city of seventy-five thousand people inside that shape. That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties. [M6]
 
 P30: For the children out here, that distance meant a bed in town. In 1936, the high school in Jordan built a dormitory, because so many ranches were too far away for a daily trip, and the students came in and stayed for the week. Today, all of Garfield County has a hundred and eighty-five pupils, in seven public schools, and some of those schools are still a single room. Across the eighteen counties, forty-two schools have fewer than twenty pupils each. [M16 Carroll Van West; M7 NCES 2023]
 
@@ -122,6 +122,6 @@ P43: Life on the reservations is not easy. Roosevelt and Big Horn have two of th
 
 ## Close (calm)
 
-P44: So why does almost nobody live in eastern Montana? Because the crowd was the accident. Eight wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.
+P44: So why does almost nobody live in eastern Montana? Because the crowd was the accident. A few wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.
 
 P45: In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried. [M13 Prairie County Museum gallery; M3]

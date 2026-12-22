@@ -1,6 +1,6 @@
 {
- "text": "Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because for eight years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end.",
- "text_hash": "ec8d64df47e4c25d",
+ "text": "Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because in most years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end.",
+ "text_hash": "fea3d25ae51c4590",
  "words": [
   [
    "Researchers",
@@ -20,11 +20,11 @@
   [
    "state's",
    0.88,
-   1.2
+   1.28
   ],
   [
    "farm",
-   1.28,
+   1.4,
    1.52
   ],
   [
@@ -40,31 +40,31 @@
   [
    "warned",
    2.32,
-   2.6
+   2.56
   ],
   [
    "against",
-   2.64,
+   2.76,
    2.96
   ],
   [
    "the",
-   3.0,
-   3.04
+   3.04,
+   3.12
   ],
   [
    "kind",
-   3.12,
-   3.28
+   3.24,
+   3.36
   ],
   [
    "of",
-   3.36,
-   3.44
+   3.44,
+   3.52
   ],
   [
    "dry",
-   3.52,
+   3.68,
    3.84
   ],
   [
@@ -95,7 +95,7 @@
   [
    "selling.",
    5.48,
-   5.96
+   6.16
   ],
   [
    "Few",
@@ -109,72 +109,72 @@
   ],
   [
    "listened,",
-   6.8,
+   6.84,
    7.36
   ],
   [
    "because",
-   7.44,
-   7.68
+   7.56,
+   7.76
   ],
   [
-   "for",
-   7.8,
-   7.92
+   "in",
+   7.84,
+   8.0
   ],
   [
-   "eight",
-   8.04,
-   8.16
+   "most",
+   8.12,
+   8.24
   ],
   [
    "years",
    8.32,
-   8.72
+   8.64
   ],
   [
    "the",
-   8.88,
-   8.96
+   8.8,
+   8.88
   ],
   [
    "gamble",
-   9.04,
-   9.36
+   8.96,
+   9.28
   ],
   [
    "had",
-   9.44,
-   9.52
+   9.36,
+   9.44
   ],
   [
    "paid.",
-   9.6,
-   10.24
+   9.64,
+   10.16
   ],
   [
    "Then,",
-   10.56,
-   11.04
+   10.48,
+   10.96
   ],
   [
    "in",
-   11.08,
-   11.12
+   11.0,
+   11.04
   ],
   [
    "the",
-   11.2,
-   11.28
+   11.12,
+   11.2
   ],
   [
    "spring",
-   11.44,
-   11.6
+   11.28,
+   11.52
   ],
   [
    "of",
-   11.64,
+   11.6,
    11.68
   ],
   [
@@ -194,122 +194,122 @@
   ],
   [
    "the",
-   14.16,
-   14.24
+   14.12,
+   14.16
   ],
   [
    "First",
    14.32,
-   14.64
+   14.56
   ],
   [
    "World",
    14.72,
-   14.96
+   14.88
   ],
   [
    "War.",
    15.04,
-   15.56
+   15.84
   ],
   [
    "The",
-   15.84,
-   15.92
+   15.92,
+   16.0
   ],
   [
    "government",
-   16.12,
-   16.32
+   16.2,
+   16.4
   ],
   [
    "told",
-   16.36,
-   16.56
+   16.44,
+   16.64
   ],
   [
    "farmers",
-   16.64,
-   17.04
+   16.72,
+   17.12
   ],
   [
    "that",
-   17.12,
-   17.2
+   17.2,
+   17.28
   ],
   [
    "food",
-   17.36,
-   17.68
+   17.44,
+   17.76
   ],
   [
    "would",
-   17.76,
+   17.84,
    17.92
   ],
   [
    "win",
    18.0,
-   18.08
+   18.16
   ],
   [
    "it,",
-   18.16,
-   18.48
-  ],
-  [
-   "and",
-   18.52,
+   18.24,
    18.56
   ],
   [
+   "and",
+   18.6,
+   18.64
+  ],
+  [
    "the",
-   18.64,
-   18.68
+   18.72,
+   18.8
   ],
   [
    "banks",
-   18.72,
-   19.12
+   19.0,
+   19.2
   ],
   [
    "lent",
-   19.173,
-   19.28
+   19.28,
+   19.44
   ],
   [
    "them",
-   19.4,
-   19.52
+   19.52,
+   19.6
   ],
   [
    "money",
-   19.64,
-   19.76
+   19.72,
+   19.84
   ],
   [
    "for",
-   19.84,
-   20.0
+   19.92,
+   20.08
   ],
   [
    "more",
-   20.12,
+   20.16,
    20.24
   ],
   [
    "land,",
    20.32,
-   20.8
+   20.88
   ],
   [
    "bigger",
-   20.88,
-   21.12
+   20.92,
+   21.2
   ],
   [
    "plows",
-   21.2,
+   21.28,
    21.68
   ],
   [
@@ -325,127 +325,127 @@
   [
    "tractors.",
    22.16,
-   22.72
+   23.0
   ],
   [
    "What",
-   23.2,
-   23.36
-  ],
-  [
-   "the",
-   23.4,
+   23.28,
    23.44
   ],
   [
+   "the",
+   23.48,
+   23.52
+  ],
+  [
    "new",
-   23.52,
-   23.6
+   23.6,
+   23.68
   ],
   [
    "farmers",
-   23.68,
-   24.08
-  ],
-  [
-   "took",
-   24.16,
+   23.76,
    24.24
   ],
   [
-   "for",
+   "took",
    24.32,
    24.4
   ],
   [
-   "the",
+   "for",
    24.44,
    24.48
   ],
   [
-   "climate",
+   "the",
    24.56,
-   25.04
+   24.64
+  ],
+  [
+   "climate",
+   24.72,
+   25.2
   ],
   [
    "was",
-   25.2,
-   25.36
+   25.28,
+   25.52
   ],
   [
    "only",
-   25.44,
-   25.68
-  ],
-  [
-   "a",
-   25.76,
+   25.6,
    25.84
   ],
   [
-   "run",
+   "a",
    25.92,
    26.0
   ],
   [
-   "of",
+   "run",
    26.08,
    26.16
   ],
   [
-   "wet",
+   "of",
    26.24,
-   26.4
+   26.32
+  ],
+  [
+   "wet",
+   26.4,
+   26.56
   ],
   [
    "years,",
-   26.48,
-   27.2
-  ],
-  [
-   "and",
-   27.28,
+   26.64,
    27.36
   ],
   [
+   "and",
+   27.44,
+   27.52
+  ],
+  [
    "that",
-   27.48,
-   27.6
+   27.64,
+   27.76
   ],
   [
    "same",
-   27.72,
-   27.84
+   27.88,
+   28.0
   ],
   [
    "summer",
-   27.92,
-   28.24
+   28.08,
+   28.64
   ],
   [
    "it",
-   28.56,
-   28.72
+   28.72,
+   28.8
   ],
   [
    "came",
-   28.8,
+   28.92,
    29.04
   ],
   [
    "to",
-   29.08,
-   29.12
+   29.12,
+   29.2
   ],
   [
    "an",
-   29.2,
+   29.24,
    29.28
   ],
   [
    "end.",
-   29.4,
-   29.68
+   29.36,
+   30.08
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -457,7 +457,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 29.68,
- "request_id": "gIVNxVhQEbtevb1Hi0fq",
- "made": 1797944510
+ "seconds": 30.08,
+ "request_id": "Rr2ZTOHQF5dc95rOyRah",
+ "made": 1797948662
 }

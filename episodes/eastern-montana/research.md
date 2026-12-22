@@ -247,7 +247,7 @@ Source: NOAA nClimDiv monthly rain, Montana divisions 6 (north-east) and 7 (sout
   summers of eastern Montana: 1917 and 1919 failed, 1918 was normal (the north-center had 58 %).
 - Glasgow to Regina, Saskatchewan (226,404 people in 2021): 231 road miles, closer than Great Falls (271) or Billings (277). The Post counted American
   metropolitan areas only: say "no American city".
-TEXT FIX (six paragraphs, about 970 credits, needs the user's OK; read within 2 h of 16:08 TR so that the stitching still works):
+TEXT FIX (six paragraphs; approved by the user in a dialog on 2026-12-22, re-read at 17:12 TR):
   P5 "Between 1909 and 1916, six years out of eight were wetter than normal, and in the best of them, more than seventeen inches fell on land that usually
      gets thirteen and a half. In the first of those wet years, Congress ..."
   P8 "Few people listened, because in most years the gamble had paid."

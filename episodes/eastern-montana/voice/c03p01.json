@@ -1,6 +1,6 @@
 {
- "text": "This is what a homestead looks like when nobody comes back for it. The drought began in the north in 1917, and by the fall of 1918 it had all of eastern Montana in its grip. Then came 1919. The same acre that had given twenty-five bushels of grain now gave, on average, two point four.",
- "text_hash": "215d8fd871d7eab5",
+ "text": "This is what a homestead looks like when nobody comes back for it. In 1917, eastern Montana got only about sixty percent of its normal spring and summer rain. The next year was close to normal, and then came 1919, when the rain failed again. The same acre that had given twenty-five bushels of grain now gave, on average, two point four.",
+ "text_hash": "9381c285c0519734",
  "words": [
   [
    "This",
@@ -19,8 +19,8 @@
   ],
   [
    "a",
-   0.613,
-   0.667
+   0.6,
+   0.64
   ],
   [
    "homestead",
@@ -39,248 +39,278 @@
   ],
   [
    "when",
-   1.84,
+   1.88,
    2.0
   ],
   [
    "nobody",
-   2.16,
+   2.08,
    2.48
   ],
   [
    "comes",
-   2.56,
-   2.8
+   2.6,
+   2.72
   ],
   [
    "back",
-   2.88,
+   2.8,
    3.04
   ],
   [
    "for",
    3.12,
-   3.28
+   3.2
   ],
   [
    "it.",
-   3.36,
-   3.72
+   3.28,
+   3.84
   ],
   [
-   "The",
-   4.0,
-   4.08
-  ],
-  [
-   "drought",
-   4.12,
-   4.4
-  ],
-  [
-   "began",
-   4.507,
-   4.72
-  ],
-  [
-   "in",
-   4.76,
-   4.8
-  ],
-  [
-   "the",
-   4.88,
-   4.96
-  ],
-  [
-   "north",
-   5.04,
-   5.36
-  ],
-  [
-   "in",
-   5.44,
-   5.52
+   "In",
+   3.92,
+   4.0
   ],
   [
    "1917,",
-   5.6,
-   6.88
-  ],
-  [
-   "and",
-   6.96,
-   7.12
-  ],
-  [
-   "by",
-   7.2,
-   7.28
-  ],
-  [
-   "the",
-   7.36,
-   7.44
-  ],
-  [
-   "fall",
-   7.56,
-   7.68
-  ],
-  [
-   "of",
-   7.72,
-   7.76
-  ],
-  [
-   "1918",
-   7.84,
-   8.16
-  ],
-  [
-   "it",
-   8.32,
-   8.56
-  ],
-  [
-   "had",
-   9.04,
-   9.44
-  ],
-  [
-   "all",
-   9.52,
-   9.68
-  ],
-  [
-   "of",
-   9.76,
-   9.92
+   4.04,
+   5.28
   ],
   [
    "eastern",
-   10.04,
-   10.24
+   5.4,
+   5.6
   ],
   [
    "Montana",
-   10.32,
-   10.88
+   5.68,
+   6.16
   ],
   [
-   "in",
-   10.92,
-   10.96
+   "got",
+   6.24,
+   6.4
+  ],
+  [
+   "only",
+   6.48,
+   6.64
+  ],
+  [
+   "about",
+   6.72,
+   7.04
+  ],
+  [
+   "sixty",
+   7.2,
+   7.52
+  ],
+  [
+   "percent",
+   7.6,
+   8.0
+  ],
+  [
+   "of",
+   8.08,
+   8.16
   ],
   [
    "its",
+   8.24,
+   8.32
+  ],
+  [
+   "normal",
+   8.4,
+   8.64
+  ],
+  [
+   "spring",
+   8.8,
+   9.12
+  ],
+  [
+   "and",
+   9.16,
+   9.2
+  ],
+  [
+   "summer",
+   9.36,
+   9.52
+  ],
+  [
+   "rain.",
+   9.6,
+   10.4
+  ],
+  [
+   "The",
+   10.44,
+   10.48
+  ],
+  [
+   "next",
+   10.6,
+   10.72
+  ],
+  [
+   "year",
+   10.8,
+   10.96
+  ],
+  [
+   "was",
    11.08,
    11.2
   ],
   [
-   "grip.",
-   11.24,
-   12.08
+   "close",
+   11.36,
+   11.52
   ],
   [
-   "Then",
-   12.28,
-   12.48
+   "to",
+   11.6,
+   11.64
+  ],
+  [
+   "normal,",
+   11.68,
+   12.24
+  ],
+  [
+   "and",
+   12.32,
+   12.4
+  ],
+  [
+   "then",
+   12.48,
+   12.72
   ],
   [
    "came",
-   12.56,
-   12.8
-  ],
-  [
-   "1919.",
    12.88,
-   14.24
+   13.12
   ],
   [
-   "The",
-   14.36,
+   "1919,",
+   13.2,
    14.48
   ],
   [
-   "same",
+   "when",
+   14.52,
+   14.56
+  ],
+  [
+   "the",
    14.64,
-   14.8
+   14.68
   ],
   [
-   "acre",
-   14.88,
-   15.12
+   "rain",
+   14.72,
+   15.04
   ],
   [
-   "that",
-   15.16,
-   15.2
+   "failed",
+   15.2,
+   15.44
   ],
   [
-   "had",
-   15.28,
-   15.36
-  ],
-  [
-   "given",
-   15.52,
-   15.68
-  ],
-  [
-   "twenty-five",
-   15.88,
+   "again.",
+   15.6,
    16.32
   ],
   [
+   "The",
+   16.56,
+   16.72
+  ],
+  [
+   "same",
+   16.8,
+   17.04
+  ],
+  [
+   "acre",
+   17.12,
+   17.36
+  ],
+  [
+   "that",
+   17.44,
+   17.52
+  ],
+  [
+   "had",
+   17.56,
+   17.6
+  ],
+  [
+   "given",
+   17.68,
+   17.92
+  ],
+  [
+   "twenty-five",
+   18.0,
+   18.64
+  ],
+  [
    "bushels",
-   16.4,
-   16.64
+   18.72,
+   19.04
   ],
   [
    "of",
-   16.72,
-   16.8
+   19.12,
+   19.2
   ],
   [
    "grain",
-   16.88,
-   17.44
+   19.28,
+   19.6
   ],
   [
    "now",
-   17.52,
-   17.76
+   19.84,
+   20.0
   ],
   [
    "gave,",
-   17.8,
-   18.293
+   20.08,
+   20.56
   ],
   [
    "on",
-   18.347,
-   18.4
+   20.64,
+   20.72
   ],
   [
    "average,",
-   18.48,
-   19.16
+   20.96,
+   21.44
   ],
   [
    "two",
-   19.2,
-   19.28
+   21.52,
+   21.6
   ],
   [
    "point",
-   19.44,
-   19.76
+   21.68,
+   22.0
   ],
   [
    "four.",
-   19.92,
-   20.56
+   22.16,
+   22.64
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -292,7 +322,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 20.56,
- "request_id": "PQR1lCfJhzG2m3hfkYR3",
- "made": 1797944519
+ "seconds": 22.56,
+ "request_id": "00IxuQNJ89e6xTyzhFZK",
+ "made": 1797948669
 }

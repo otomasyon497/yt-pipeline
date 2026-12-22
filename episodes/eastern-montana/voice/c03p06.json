@@ -1,11 +1,11 @@
 {
- "text": "So put yourself on one of those farms in the fall of 1919, with three dry years behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home?",
- "text_hash": "9e2ae7514c57dd10",
+ "text": "So put yourself on one of those farms in the fall of 1919, with two failed summers behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home?",
+ "text_hash": "d49cb0b1292e3ccf",
  "words": [
   [
    "So",
    0.0,
-   0.16
+   0.24
   ],
   [
    "put",
@@ -55,41 +55,41 @@
   [
    "fall",
    2.24,
-   2.48
+   2.4
   ],
   [
    "of",
-   2.52,
+   2.48,
    2.56
   ],
   [
    "1919,",
    2.64,
-   3.92
+   3.84
   ],
   [
    "with",
-   4.04,
-   4.16
+   3.96,
+   4.08
   ],
   [
-   "three",
-   4.28,
-   4.4
+   "two",
+   4.16,
+   4.24
   ],
   [
-   "dry",
-   4.48,
+   "failed",
+   4.4,
    4.72
   ],
   [
-   "years",
+   "summers",
    4.8,
    5.04
   ],
   [
    "behind",
-   5.16,
+   5.12,
    5.44
   ],
   [
@@ -125,7 +125,7 @@
   [
    "bank.",
    6.72,
-   7.16
+   7.36
   ],
   [
    "Would",
@@ -135,72 +135,72 @@
   [
    "you",
    7.6,
-   7.76
+   7.68
   ],
   [
    "stay",
-   7.84,
-   8.08
+   7.76,
+   8.0
   ],
   [
    "and",
-   8.16,
-   8.24
+   8.08,
+   8.16
   ],
   [
    "plant",
-   8.32,
+   8.24,
    8.56
   ],
   [
    "one",
-   8.72,
-   8.88
+   8.64,
+   8.72
   ],
   [
    "more",
-   8.96,
-   9.12
+   8.84,
+   8.96
   ],
   [
    "time,",
-   9.28,
-   9.76
+   9.12,
+   9.6
   ],
   [
    "or",
-   9.88,
-   10.0
+   9.68,
+   9.84
   ],
   [
    "would",
-   10.08,
-   10.16
+   9.92,
+   10.08
   ],
   [
    "you",
-   10.24,
-   10.32
+   10.12,
+   10.16
   ],
   [
    "take",
-   10.4,
-   10.48
+   10.24,
+   10.4
   ],
   [
    "the",
-   10.56,
-   10.64
+   10.44,
+   10.48
   ],
   [
    "train",
-   10.76,
-   10.88
+   10.6,
+   10.72
   ],
   [
    "home?",
-   10.96,
-   11.44
+   10.8,
+   11.36
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -212,7 +212,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 11.44,
- "request_id": "C42I42qjXnJRnHeLVvPX",
- "made": 1797944561
+ "seconds": 11.28,
+ "request_id": "AbMLUsO8MdCTCuvN8V66",
+ "made": 1797948674
 }

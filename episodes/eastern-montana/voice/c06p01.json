@@ -1,6 +1,6 @@
 {
- "text": "Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. There is no city of seventy-five thousand people inside that shape. That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties.",
- "text_hash": "8ec6095d8559eca3",
+ "text": "Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. There is no American city of seventy-five thousand people inside that shape. That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties.",
+ "text_hash": "b2b0db8d5cdbd4bc",
  "words": [
   [
    "Put",
@@ -39,22 +39,22 @@
   ],
   [
    "everything",
-   2.08,
+   2.24,
    2.48
   ],
   [
    "you",
-   2.56,
-   2.64
+   2.52,
+   2.56
   ],
   [
    "can",
-   2.72,
+   2.64,
    2.8
   ],
   [
    "reach",
-   2.88,
+   2.96,
    3.12
   ],
   [
@@ -95,216 +95,221 @@
   [
    "driving.",
    4.48,
-   5.36
+   5.28
   ],
   [
    "There",
-   5.44,
-   5.52
+   5.36,
+   5.44
   ],
   [
    "is",
-   5.64,
+   5.6,
    5.76
   ],
   [
    "no",
-   5.84,
-   6.08
+   5.88,
+   6.0
+  ],
+  [
+   "American",
+   6.24,
+   6.48
   ],
   [
    "city",
-   6.16,
-   6.4
+   6.56,
+   6.8
   ],
   [
    "of",
-   6.52,
-   6.64
+   6.92,
+   7.04
   ],
   [
    "seventy-five",
-   6.72,
-   7.2
+   7.12,
+   7.6
   ],
   [
    "thousand",
-   7.44,
-   7.84
-  ],
-  [
-   "people",
-   8.04,
+   7.84,
    8.24
   ],
   [
+   "people",
+   8.4,
+   8.56
+  ],
+  [
    "inside",
-   8.48,
-   8.72
+   8.64,
+   9.04
   ],
   [
    "that",
-   8.84,
-   8.96
+   9.16,
+   9.28
   ],
   [
    "shape.",
-   9.36,
-   9.84
+   9.64,
+   10.08
   ],
   [
    "That",
-   10.0,
-   10.16
-  ],
-  [
-   "is",
-   10.24,
+   10.2,
    10.32
   ],
   [
-   "how",
+   "is",
    10.4,
    10.48
   ],
   [
+   "how",
+   10.52,
+   10.56
+  ],
+  [
    "the",
-   10.56,
-   10.64
+   10.64,
+   10.8
   ],
   [
    "Washington",
-   10.88,
-   11.12
+   11.04,
+   11.28
   ],
   [
    "Post",
-   11.2,
-   11.52
+   11.36,
+   11.68
   ],
   [
    "found",
-   11.6,
-   11.76
-  ],
-  [
-   "the",
-   11.84,
+   11.76,
    11.92
   ],
   [
+   "the",
+   12.04,
+   12.16
+  ],
+  [
    "middle",
-   12.0,
-   12.24
+   12.28,
+   12.4
   ],
   [
    "of",
-   12.36,
-   12.48
+   12.52,
+   12.64
   ],
   [
    "nowhere",
-   12.6,
-   12.96
-  ],
-  [
-   "in",
-   13.04,
+   12.76,
    13.12
   ],
   [
+   "in",
+   13.2,
+   13.28
+  ],
+  [
    "2018,",
-   13.24,
-   14.267
+   13.36,
+   14.44
   ],
   [
    "and",
-   14.293,
-   14.32
+   14.48,
+   14.52
   ],
   [
    "the",
-   14.4,
-   14.48
+   14.56,
+   14.64
   ],
   [
    "next",
-   14.6,
-   14.72
-  ],
-  [
-   "two",
-   14.8,
+   14.76,
    14.88
   ],
   [
+   "two",
+   14.96,
+   15.04
+  ],
+  [
    "towns",
-   15.0,
-   15.16
+   15.16,
+   15.36
   ],
   [
    "on",
-   15.2,
-   15.28
-  ],
-  [
-   "its",
-   15.36,
+   15.4,
    15.44
   ],
   [
+   "its",
+   15.52,
+   15.6
+  ],
+  [
    "list,",
-   15.6,
-   16.0
+   15.68,
+   16.16
   ],
   [
    "SKOH-bee",
-   16.08,
-   16.64
-  ],
-  [
-   "and",
-   16.72,
+   16.24,
    16.8
   ],
   [
+   "and",
+   16.88,
+   16.96
+  ],
+  [
    "Wolf",
-   16.92,
-   17.04
+   17.04,
+   17.2
   ],
   [
    "Point,",
-   17.12,
-   17.6
+   17.28,
+   17.813
   ],
   [
    "are",
-   17.68,
-   17.76
+   17.867,
+   17.92
   ],
   [
    "in",
-   17.8,
-   17.84
+   18.0,
+   18.08
   ],
   [
    "these",
-   17.92,
-   18.16
+   18.16,
+   18.4
   ],
   [
    "same",
-   18.36,
-   18.56
+   18.48,
+   18.8
   ],
   [
    "eighteen",
-   18.68,
-   19.04
+   18.92,
+   19.28
   ],
   [
    "counties.",
-   19.12,
+   19.4,
    20.08
   ]
  ],
@@ -317,7 +322,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 20.08,
- "request_id": "Z552uM40gcirdpUeRl99",
- "made": 1797944671
+ "seconds": 20.0,
+ "request_id": "jFY8wbzSHY05nh5Sg5Zk",
+ "made": 1797948681
 }

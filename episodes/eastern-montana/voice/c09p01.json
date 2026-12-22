@@ -1,6 +1,6 @@
 {
- "text": "So why does almost nobody live in eastern Montana? Because the crowd was the accident. Eight wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.",
- "text_hash": "e7f348e1a9518555",
+ "text": "So why does almost nobody live in eastern Montana? Because the crowd was the accident. A few wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.",
+ "text_hash": "d63ef15f11f4ff58",
  "words": [
   [
    "So",
@@ -44,233 +44,238 @@
   ],
   [
    "Montana?",
-   2.64,
-   3.32
+   2.56,
+   3.28
   ],
   [
    "Because",
-   3.6,
-   3.84
+   3.52,
+   3.76
   ],
   [
    "the",
-   3.92,
-   4.0
+   3.84,
+   3.92
   ],
   [
    "crowd",
-   4.2,
-   4.56
+   4.0,
+   4.48
   ],
   [
    "was",
-   4.64,
-   4.8
+   4.56,
+   4.72
   ],
   [
    "the",
-   4.88,
-   4.96
+   4.76,
+   4.8
   ],
   [
    "accident.",
-   5.04,
-   6.08
+   4.96,
+   5.72
   ],
   [
-   "Eight",
-   6.24,
-   6.4
+   "A",
+   5.92,
+   6.0
+  ],
+  [
+   "few",
+   6.08,
+   6.24
   ],
   [
    "wet",
-   6.56,
-   6.72
+   6.32,
+   6.56
   ],
   [
    "years",
-   6.88,
-   7.2
+   6.64,
+   6.96
   ],
   [
    "filled",
-   7.28,
-   7.44
+   7.08,
+   7.2
   ],
   [
    "a",
-   7.48,
-   7.52
+   7.24,
+   7.28
   ],
   [
    "country",
-   7.6,
-   8.0
+   7.36,
+   7.68
   ],
   [
    "that",
-   8.12,
-   8.24
+   7.76,
+   8.0
   ],
   [
    "only",
-   8.32,
-   8.56
+   8.08,
+   8.24
   ],
   [
    "ever",
-   8.68,
-   8.8
+   8.32,
+   8.48
   ],
   [
    "had",
-   8.88,
-   8.96
+   8.56,
+   8.64
   ],
   [
    "enough",
+   8.72,
+   8.96
+  ],
+  [
+   "water",
    9.04,
    9.28
   ],
   [
-   "water",
-   9.44,
-   9.6
-  ],
-  [
    "for",
-   9.68,
-   9.76
+   9.36,
+   9.44
   ],
   [
    "grass.",
-   10.2,
-   10.693
+   9.52,
+   10.2
   ],
   [
    "When",
-   10.747,
-   10.8
+   10.4,
+   10.48
   ],
   [
    "the",
-   10.84,
-   10.88
+   10.52,
+   10.56
   ],
   [
    "rain",
-   10.96,
-   11.12
+   10.64,
+   10.8
   ],
   [
    "went",
-   11.2,
-   11.36
+   10.88,
+   10.96
   ],
   [
    "back",
-   11.44,
-   11.52
+   11.04,
+   11.2
   ],
   [
    "to",
-   11.6,
-   11.68
+   11.24,
+   11.28
   ],
   [
    "normal,",
-   12.0,
-   12.36
+   11.36,
+   12.0
   ],
   [
    "thirty",
-   12.4,
-   12.72
+   12.08,
+   12.32
   ],
   [
    "farms",
-   12.76,
-   13.2
+   12.4,
+   12.88
   ],
   [
    "slowly",
-   13.28,
-   13.76
+   12.96,
+   13.44
   ],
   [
    "became",
-   13.84,
-   14.24
+   13.52,
+   13.84
   ],
   [
    "one,",
-   14.32,
-   14.907
+   13.92,
+   14.4
   ],
   [
    "and",
-   14.933,
-   14.96
+   14.44,
+   14.48
   ],
   [
    "the",
-   15.04,
-   15.12
+   14.56,
+   14.64
   ],
   [
    "banks,",
-   15.4,
-   15.733
+   14.72,
+   15.28
   ],
   [
    "the",
-   15.787,
-   15.84
+   15.32,
+   15.36
   ],
   [
    "trains",
-   15.92,
-   16.32
+   15.44,
+   15.92
   ],
   [
    "and",
-   16.4,
-   16.48
+   16.0,
+   16.08
   ],
   [
    "the",
-   16.52,
-   16.56
+   16.12,
+   16.16
   ],
   [
    "hospital",
-   16.8,
-   17.04
+   16.4,
+   16.64
   ],
   [
    "beds",
-   17.12,
-   17.6
+   16.72,
+   17.12
   ],
   [
    "followed",
-   17.72,
-   17.92
+   17.24,
+   17.44
   ],
   [
    "the",
-   17.96,
-   18.0
+   17.493,
+   17.547
   ],
   [
    "people",
-   18.16,
-   18.32
+   17.6,
+   17.84
   ],
   [
    "out.",
-   18.4,
-   19.04
+   17.96,
+   18.4
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -282,7 +287,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 19.04,
- "request_id": "ip654yofwCWV8rQZFlqA",
- "made": 1797944802
+ "seconds": 18.32,
+ "request_id": "Ni0m8BHQealyemLyJE0y",
+ "made": 1797948688
 }

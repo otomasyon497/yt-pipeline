@@ -2209,4 +2209,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   NEXT: stage-2 shots by hand (shots.py), then names + chart_check + episode_check, stills, one render. The bison case is LIVE: check again before publishing.
   The user asked twice whether pictures and narration fit: answer given (text -> voice -> pictures on their words -> one render); show it in the result.
   GitHub failure mail of 15:51 = first silent test (Kokoro + new torch), fixed (a25b7a6); second run 51062286462 is rendering.
+- 2026-12-22 17:15 TR: the silent test of the six picture kinds is on the PC (Videos/yt-pipeline/picture-kinds-test/picture-kinds-test.mp4, 1:23, no still
+  stretch, all six move well); release and artifacts deleted; the user has the path. Eastern Montana: six paragraphs corrected against NOAA's rain record and
+  the road to Regina (research.md M21), user OK in a dialog, re-read (52,711 credits before it, about 970 used). Shot plan: drafts/shot-plan.md.
+  NEXT: data and geometry a-k of the shot plan, then shots.py stage 2.
 

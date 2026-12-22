@@ -85,3 +85,11 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - Hanne and Maurice Strong gave land to religious groups: nine land grants through the Manitou Foundation (a Carmelite monastery, Buddhist communities, a Japanese new religion); today 18 centres in the local
   alliance, "more than two dozen" in all: startribune.com/crestone-colorado-s-spiritual-crossroads/79139502 ; tricycle.org/magazine/buddhism-baca-grande/ ; en.wikipedia.org/wiki/Crestone,_Colorado
 - The same Maurice Strong headed the company that wanted to sell the water (S3): the two stories meet on one ranch.
+
+### S9. What lives there because of the water
+- Alligators: warm water comes up out of the ground near Mosca. The Young family bought 80 acres in 1977 to farm tilapia, brought in 100 young alligators in 1987 to eat the dead fish, opened to visitors in
+  1990. 17 miles north of Alamosa, in the valley where it was -50 F. en.wikipedia.org/wiki/Colorado_Gators_Reptile_Park ; roadtrippers.com/magazine/colorado-gators-reptile-park/ ; coloradosun.com/2021/12/22/...
+  OPEN: temperature of the water (87 F is often given: needs a source).
+- Sandhill cranes: 18,000 to 21,000 greater and 5,000 to 6,000 lesser cranes in spring, most in the first week of March (U.S. Fish and Wildlife Service, fws.gov/refuge/monte_vista).
+- Lettuce took off in the 1950s with vacuum-packed shipping (kunc.org/environment/2019-10-04/...). Three of the valley's counties were among the ten poorest of the state in 2011 (state report, spl.cde.state.co.us).
+

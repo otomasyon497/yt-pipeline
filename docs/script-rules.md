@@ -17,7 +17,8 @@ See docs/hook-guide.md (2026-11-28, updated 2026-12-19): sentence one is a perso
 - At most 3-4 numbers in the first minute; a number about a place is written on the map, not on a stat card.
 - Lines that point at the map: in the hook and at each chapter opening.
 - Photo board: every photo gets a short "place, year" caption; when one sentence lists several things, show them as
-  one 2x2 grid instead of four cuts. Details: docs/hook-guide.md rules 14-18.
+  one board (`{"type": "board", "board": {"panels": [{"photo", "label"}, {"photo", "label", "at": "word"}], "leave": "word"}}`, two or three prints,
+  each on its own word; on `leave` the pictures go out and their frames stay empty) instead of quick cuts. Details: docs/hook-guide.md rules 14-18.
 
 ## Body
 - Re-hook at every chapter turn: an open question the chapter answers, said in our voice (no stock phrases such as
@@ -239,5 +240,17 @@ Two data pictures (2026-12-22, first used in Eastern Montana):
 - **Record of years** `{"type": "columns", "data": [["1909", 14.1], ...], "ref": [13.6, "normal 13.6"], "sides": ["wetter than normal", "drier"]}`: standing
   columns against the normal, blue above it and warm below it. Up to 12 years with their numbers (`reveal` works as in bars), or up to 140 years
   with `focus` = the run the story is about.
+  `"stress": {"labels": ["1912", "1915"], "at": "in the best of"}`: the columns the voice names keep their colour from that word on, the others
+  step back, so the chart moves with the sentence.
+
+How a photo sits on the screen (2026-12-22):
+
+- Order of work (user, 2026-12-22): text, locked -> voice, recorded -> every picture chosen for its sentence and cut on its word -> one render. Once
+  `voice/` exists, `tools/episode_check.py` measures every shot on the recording itself: a photo with a title needs 3.0 s, a plain one 2.4 s.
+- `photo_wide` (0-1): today's landscapes, streets and animals fill the screen, keeping the band around that height. Old prints, portraits,
+  posters, maps and paintings stay framed: that difference tells the viewer what is archive material.
+- `photo_restore` for a soft scan, `photo_unfade` for a pink 1970s slide, `photo_negative` for a photographer's glass plates.
+- Before the render: `e:<slug>` in tools/photo_probe.txt and the "Data tools / photo_probe" workflow shows every photo as the render will (about 15
+  minutes; a photo it calls REFUSED would stop the render).
 
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.

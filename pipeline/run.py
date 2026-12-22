@@ -333,7 +333,10 @@ def prepare(slug: str, names_only: bool = False) -> None:
         wavs, durs, tts_words = [], [], []
         for ci, pi, para in flat:
             wav = work / "audio" / f"c{ci + 1:02d}p{pi + 1:02d}.wav"
-            if voice.startswith("eleven:"):  # stored narration only; the API is never called from a render
+            if script.test_clip:
+                used = []
+                dur, words, phonemes = tts.guessed(para.text, wav)
+            elif voice.startswith("eleven:"):  # stored narration only; the API is never called from a render
                 used = []
                 dur, words, phonemes = tts.prerecorded(slug, wav.stem, para.text, wav, script.voice_tempo)
             else:

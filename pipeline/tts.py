@@ -39,6 +39,18 @@ def _parts(result):
     return phonemes, audio, None
 
 
+GUESS_WPS = 2.9  # words per second: our narrator's measured pace
+
+
+def guessed(text: str, out_wav: Path) -> tuple[float, list, str]:
+    """A silent test clip's narration: only its timing, at our narrator's pace. No voice model: Kokoro's libraries broke on the
+    runner with a new torch (2026-12-22), and a clip nobody hears does not need them."""
+    words = text.split()
+    seconds = len(words) / GUESS_WPS + 0.3
+    sf.write(out_wav, np.zeros(int(TTS_SAMPLE_RATE * seconds), np.float32), TTS_SAMPLE_RATE)
+    return seconds, [[w, 0.1 + k / GUESS_WPS, 0.1 + (k + 0.9) / GUESS_WPS] for k, w in enumerate(words)], ""
+
+
 def synth(text: str, voice: str, out_wav: Path, speed: float = TTS_SPEED) -> tuple[float, list | None, str]:
     """Synthesise `text` to `out_wav` (24 kHz mono). Returns (seconds, [[word, start, end], ...] or None, phonemes)."""
     key = digest(voice, speed, text)

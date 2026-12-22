@@ -1,6 +1,7 @@
 """Find real, reusable pictures of a subject: public domain, CC0 or CC BY only.
 
     python tools/find_media.py "Great Salt Lake flood 1986" [--kind image|video|all] [--max 12] [--out build/media/x]
+    python tools/find_media.py "Fort Peck Dam" --category [--deep] [--min-width 1400]   # a Commons category, file by file
 
 Searches Wikimedia Commons (licence metadata checked), the NASA Image and Video Library (NASA's own media are public
 domain; items naming another owner are dropped), the Internet Archive (public-domain mark, CC0 or CC BY licence URLs,
@@ -38,13 +39,43 @@ def _json(url, **params):
     raise RuntimeError(f"no answer: {error.get('info', error) if isinstance(error, dict) else error}")
 
 
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+INFO = dict(action="query", prop="imageinfo", iiprop="url|extmetadata|size|mediatype", iiurlwidth=320, format="json")
+
+
 def commons(q, kind, n):
     ft = {"image": " filetype:bitmap", "video": " filetype:video", "all": ""}[kind]
-    d = _json("https://commons.wikimedia.org/w/api.php", action="query", generator="search", gsrnamespace=6,
-              gsrlimit=n * 3, gsrsearch=q + ft, prop="imageinfo", iiprop="url|extmetadata|size|mediatype",
-              iiurlwidth=320, format="json")
+    d = _json(COMMONS, generator="search", gsrnamespace=6, gsrlimit=n * 3, gsrsearch=q + ft, **INFO)
+    return _files(sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)))[:n]
+
+
+def category(name, kind, n, deep=False, min_width=0):
+    """Every reusable file of one Commons category (deep: of its direct subcategories too). The list works when the search
+    is overloaded, and it finds pictures whose title does not say what they show."""
+    names = [name]
+    if deep:
+        d = _json(COMMONS, action="query", list="categorymembers", cmtype="subcat", cmtitle=f"Category:{name}", cmlimit=50, format="json")
+        names += [m["title"][9:] for m in d["query"]["categorymembers"]]
+    pages, seen = [], set()
+    for c in names:
+        more = {}
+        while True:
+            d = _json(COMMONS, generator="categorymembers", gcmtype="file", gcmtitle=f"Category:{c}", gcmlimit=50, **INFO, **more)
+            for p in d.get("query", {}).get("pages", {}).values():
+                if p["title"] not in seen:
+                    seen.add(p["title"])
+                    pages.append(p)
+            if "continue" not in d or len(pages) >= n * 4:
+                break
+            more = d["continue"]
+    out = [i for i in _files(pages) if (kind == "all" or i["kind"] == kind) and int(i["size"].split("x")[0] or 0) >= min_width]
+    print(f"  {len(names)} categories, {len(pages)} files, {len(out)} reusable")
+    return out[:n]
+
+
+def _files(pages):
     out = []
-    for p in sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)):
+    for p in pages:
         ii = p.get("imageinfo", [{}])[0]
         m = ii.get("extmetadata", {})
         short = _clean(m.get("LicenseShortName", {}).get("value", ""))
@@ -53,8 +84,8 @@ def commons(q, kind, n):
         out.append({"source": "Commons", "kind": "video" if ii.get("mediatype") == "VIDEO" else "image",
                     "title": p["title"][5:], "licence": short, "date": _clean(m.get("DateTimeOriginal", {}).get("value", ""))[:20],
                     "ref": p["title"], "url": ii.get("descriptionurl", ""), "thumb": ii.get("thumburl"),
-                    "size": f"{ii.get('width')}x{ii.get('height')}"})
-    return out[:n]
+                    "size": f"{ii.get('width') or 0}x{ii.get('height') or 0}"})
+    return out
 
 
 def nasa(q, kind, n):
@@ -143,11 +174,17 @@ def main():
     ap.add_argument("--kind", choices=["image", "video", "all"], default="all")
     ap.add_argument("--max", type=int, default=10, help="per source")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--category", action="store_true", help="the query is the name of a Commons category")
+    ap.add_argument("--deep", action="store_true", help="with --category: its direct subcategories too")
+    ap.add_argument("--min-width", type=int, default=0, help="with --category: smaller pictures are left out")
     a = ap.parse_args()
     out = Path(a.out or Path("build/media") / re.sub(r"[^a-z0-9]+", "-", a.query.lower()).strip("-"))
     out.mkdir(parents=True, exist_ok=True)
     items = []
-    for name, fn in (("Commons", commons), ("NASA", nasa), ("Internet Archive", archive), ("Library of Congress", loc)):
+    sources = (("Commons", commons), ("NASA", nasa), ("Internet Archive", archive), ("Library of Congress", loc))
+    if a.category:
+        sources = (("Commons category", lambda q, kind, n: category(q, kind, n, a.deep, a.min_width)),)
+    for name, fn in sources:
         try:
             got = fn(a.query, a.kind, a.max)
         except Exception as exc:  # one source down should not stop the others

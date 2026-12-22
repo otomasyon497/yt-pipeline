@@ -12,6 +12,10 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   No decision found by 22 Dec 2026 ("later this year"); an appeal to the Colorado Supreme Court is expected.
   coyotegulch.blog/2026/07/27/... (Alamosa Citizen reposts), insideclimatenews.org/news/04102026/san-luis-valley-water-trial/
 - The plan: pump only as much as the river brings in (five-year running average).
+- The aquifer: 1.3 million acre-feet lost since 1976 (Inside Climate News, October 2026); September 2026 measurement: 1.425 million below 1976 (freshplaza.com/article/9885261/, check the year).
+  By 2031 it must be back to within 200,000 to 400,000 acre-feet of 1976, or the state engineer closes wells.
+- What the water grows: potatoes, second only to Idaho for fresh ones (krdo.com 20 April 2023); nearly all of Colorado's potatoes (cpr.org 25 September 2017). They need about 20 inches of water,
+  the growing season brings 2 to 3 inches (same search, source page to be read).
 
 ### S3. The city that wanted the water
 - Renewable Water Resources: 22,000 acre-feet a year from 25 new wells in the confined aquifer, a 400 million dollar pipeline to Douglas County; the commissioners declined in 2022;
@@ -21,7 +25,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   Bumper stickers "STOP AWDI"; in a local vote 92 percent agreed to pay for the fight; trial in water court in October 1991, the company lost, and the higher court upheld it.
   Then Gary Boyce (Stockman's Water) bought the ranch, about 100,000 acres, in 1995. Later the land became the Baca National Wildlife Refuge.
   hcn.org/issues/issue-12/rural-area-beats-back-water-diversion-plan/ ; hcn.org/issues/issue-141/a-water-baron-takes-on-the-establishment/ ; colorado.edu/center/gwc (paper) ; fws.gov/refuge/baca/about-us
-  OPEN: the step from the ranch to the refuge and the Great Sand Dunes National Park (2004), year and acres, from the National Park Service. So the water was asked for three times: AWDI, Stockman's Water, RWR.
+  THE TURN: the ranch the water companies wanted became a national park: Congress passed the act on 22 November 2000, the purchase of the Baca Ranch (about 97,000 acres) was finished on
+  10 September 2004, and three days later the Great Sand Dunes were a national park (National Park Service: nps.gov/grsa/learn/historyculture/baca-ranch.htm and
+  .../national-monument-and-national-park-status.htm). The dunes: tallest in North America, about 750 ft. So the water was asked for three times: AWDI, Stockman's Water, RWR.
 
 ### S4. The five-acre lots
 - Malcolm Forbes (the magazine) bought the Trinchera Ranch in 1969 (one page says 1967) and cut a part into lots in 1971: Sangre de Cristo Ranches, about 7,700 to 8,000 lots
@@ -30,6 +36,7 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - In the 1970s big farm tracts of Costilla County were cut into five-acre plots and sold through newspaper and magazine ads; 3 residents per square mile; almost a mile of official road for every
   two people, and hundreds of miles of unofficial ones; plots of people who stop paying taxes go to the county and are sold again, online; wells often fail; shelters that break the building code.
   rmpbs.org/news/rocky-mountain-pbs/cheap-land-more-subdivisions-more-problems ; pbs.org/video/colorado-voices-cheap-land-part-1-2cpfjc
+- (gis.colorado.gov, the state's public parcel map, does not answer from this PC: 22 Dec, one try.)
 - OPEN: number of lots (no official figure found yet; assessor's parcel file = count it ourselves), whether the Federal Trade Commission acted (one extended search found nothing: do not say it without a source), lots in the whole county, how many are lived on.
 
 ### S5. The land grant and the ranch (LIVE STORY)

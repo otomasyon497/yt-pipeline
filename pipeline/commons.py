@@ -192,8 +192,21 @@ def check_quality(img: Image.Image, ref: str) -> dict:
     return q
 
 
+def unfade(img: Image.Image, strength: float = 0.85) -> Image.Image:
+    """A colour slide faded to pink or red, with its colours evened out: each channel gets its full range back (0.5th to 99.5th
+    percentile) and a gamma that brings its middle tone to the common one; `strength` keeps a little of the old slide's warmth."""
+    import numpy as np
+    a = np.asarray(img.convert("RGB"), dtype=np.float32) / 255
+    lo, hi = np.percentile(a, 0.5, axis=(0, 1)), np.percentile(a, 99.5, axis=(0, 1))
+    b = np.clip((a - lo) / np.maximum(hi - lo, 0.05), 0, 1) * 0.92 + 0.04
+    mid = np.median(b, axis=(0, 1))
+    gamma = np.clip(np.log(mid.mean()) / np.log(np.clip(mid, 0.06, 0.94)), 0.6, 1.7)
+    out = a * (1 - strength) + b ** gamma * strength
+    return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("uint8"))
+
+
 def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool = True, upscale: bool = False,
-            crop: tuple[float, float, float, float] | None = None, restore: bool = False) -> str:
+            crop: tuple[float, float, float, float] | None = None, restore: bool = False, faded: bool = False) -> str:
     """Write the photo (fit inside the frame, with headroom for a slow push-in) and a blurred, darkened
     full-frame background from the same picture. Returns "cover" for near-16:9 pictures, else "contain".
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
@@ -218,6 +231,8 @@ def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool
         if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
             raise ValueError(f"photo_crop {crop}: needs 0 <= left < right <= 1 and 0 <= top < bottom <= 1")
         img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
+    if faded:  # Shot.photo_unfade
+        img = unfade(img)
     try:
         q = check_quality(img, ref or src.name)
     except ValueError as e:

@@ -69,7 +69,8 @@
    0.03,
    0.98,
    0.97
-  ]
+  ],
+  "unfade": true
  },
  "elevator": {
   "file": "File:A grain elevator in Plentywood, Montana. The tallest structure in town..jpg",
@@ -83,7 +84,8 @@
    0.03,
    0.98,
    0.97
-  ]
+  ],
+  "unfade": true
  },
  "last2": {
   "file": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg",
@@ -249,7 +251,8 @@
    0.03,
    0.98,
    0.97
-  ]
+  ],
+  "unfade": true
  },
  "nc_horses": {
   "file": "File:Animals (20210716-APHIS-LSC-1163).jpg",

@@ -500,6 +500,9 @@ class Shot(BaseModel):
     # photo: a soft old scan that has no sharper copy (a large file whose detail is really that of a ~900 px picture):
     # shrunk to that size and rebuilt 4x with Real-ESRGAN, as small archive photos are. Only for photos the story needs.
     photo_restore: bool = False
+    # photo: a colour slide that has faded to pink or red (the EPA's DOCUMERICA pictures of the 1970s): every colour channel is
+    # stretched and evened out again (commons.unfade). Not for black-and-white or sepia prints: their tone is their own.
+    photo_unfade: bool = False
     # film: a Commons video "File:....webm", "nasa:<nasa_id>", "nps:<video id>" (National Park Service nature film) or
     # "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from `film_start` seconds in, as long as
     # the shot lasts. A 4:3 film is shown whole in a frame; wide film fills the screen.

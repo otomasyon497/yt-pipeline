@@ -25,7 +25,8 @@ def ph(at, key, text=None, **kw):
     if not q:
         MISSING.append(key)
         return photo(at, "File:MISSING " + key, text, **kw)
-    return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}), **kw)
+    return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}),
+                 **({"photo_unfade": True} if q.get("unfade") else {}), **kw)
 
 
 def film(at, name, start, year=None, **kw):

@@ -5,9 +5,12 @@ Reads tools/photo_probe.txt, one entry per line:
   s:search words       the first 40 hits of a Commons file search
   f:File title         one file
   r:File title         one file, also rebuilt like Shot.photo_restore (Real-ESRGAN) at several sizes
+  e:episode-slug       every photo shot of the episode's script.json, cropped, rebuilt and checked exactly as the render does
+                       (a picture that the render would refuse says REFUSED); its number on the sheet = its line in the report
 Writes out/report.txt (detail ratio, size, licence, title; OK = passes commons.check_quality) and out/sheet_NN.jpg,
 contact sheets of the files that pass, numbered as in the report.
 """
+import json
 import sys
 import time
 from pathlib import Path
@@ -58,6 +61,35 @@ entries = [ln.strip() for ln in (ROOT / "tools" / "photo_probe.txt").read_text(e
 report, passing, n = [], [], 0
 for e in entries:
     kind, _, arg = e.partition(":")
+    if kind == "e":
+        script = json.loads((ROOT / "episodes" / arg / "script.json").read_text(encoding="utf-8"))
+        report.append(f"== {e}")
+        for ci, ch in enumerate(script["chapters"], 1):
+            for pi, para in enumerate(ch["paragraphs"], 1):
+                for si, sh in enumerate(para["shots"], 1):
+                    if sh.get("type") != "photo":
+                        continue
+                    n += 1
+                    ref = sh["photo"]
+                    where = f"c{ci:02d}p{pi:02d}s{si:02d}"
+                    try:
+                        path, _ = commons.fetch(ref)
+                        out_jpg = OUT / "tmp.jpg"
+                        fit = commons.prepare(path, out_jpg, OUT / "tmp_bg.jpg", ref, strict=False, upscale=bool(script.get("photo_upscale")),
+                                              crop=sh.get("photo_crop"), restore=bool(sh.get("photo_restore")), faded=bool(sh.get("photo_unfade")))
+                        img = Image.open(out_jpg).convert("RGB")
+                        img.load()
+                        big = Image.open(path)
+                        q = commons.quality(img)
+                        ok = q["detail"] >= commons.MIN_DETAIL
+                        report.append(f"{n:4d} {'OK  ' if ok else 'REFUSED'} {q['detail']:.2f} {where} {fit:7} source {big.width}x{big.height} -> {img.width}x{img.height} {ref[:90]}")
+                        passing.append((n, img))
+                    except Exception as exc:  # noqa: BLE001
+                        report.append(f"{n:4d} REFUSED {where} {ref[:90]}: {str(exc)[:200]}")
+                    time.sleep(0.3)
+        for f in ("tmp.jpg", "tmp_bg.jpg"):
+            (OUT / f).unlink(missing_ok=True)
+        continue
     if kind == "c":
         j = get({"action": "query", "list": "categorymembers", "cmtitle": f"Category:{arg}", "cmtype": "file",
                  "cmlimit": 500})

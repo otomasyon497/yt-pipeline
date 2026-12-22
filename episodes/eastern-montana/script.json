@@ -672,11 +672,6 @@
        }
       },
       {
-       "type": "photo",
-       "at": "more than seventeen inches",
-       "photo": "File:MISSING wheat_old"
-      },
-      {
        "type": "map",
        "at": "In the first of",
        "map": {
@@ -734,6 +729,7 @@
        "type": "photo",
        "at": "The railroads had empty",
        "photo": "File:Burlington Route Shoshone Reservation homestead lands advertisement, Wallaces' Farmer, July 1906.jpg",
+       "on_screen_text": "A railroad's advertisement for free land in Wyoming, 1906",
        "photo_crop": [
         0.03,
         0.01,
@@ -1142,6 +1138,7 @@
        "type": "photo",
        "at": "They built shacks from",
        "photo": "File:Homesteader's Shack.jpg",
+       "on_screen_text": "A homesteader's shack near Billings, Montana, old postcard",
        "photo_crop": [
         0.01,
         0.09,
@@ -1153,6 +1150,7 @@
        "type": "photo",
        "at": "In the good years,",
        "photo": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14783075645).jpg",
+       "on_screen_text": "A Montana harvest, from a state booklet of 1919",
        "photo_crop": [
         0.015,
         0.015,
@@ -1163,7 +1161,9 @@
       {
        "type": "photo",
        "at": "Half a square mile",
-       "photo": "File:MISSING train_old"
+       "photo": "File:Oriental Limited 1907.jpg",
+       "photo_restore": true,
+       "on_screen_text": "The Oriental Limited of the Great Northern Railway, 1907"
       }
      ],
      "ask": {
@@ -1220,7 +1220,11 @@
        "type": "photo",
        "at": "each with its own",
        "photo": "File:Richland county courthouse.jpg",
-       "from_map": true
+       "from_map": [
+        -104.1563,
+        47.7167
+       ],
+       "on_screen_text": "The courthouse of Richland County, created in 1914"
       },
       {
        "type": "map",
@@ -1311,6 +1315,7 @@
        "type": "photo",
        "at": "Few people listened, because",
        "photo": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14779926641).jpg",
+       "on_screen_text": "Montana farmers, from a state booklet of 1919",
        "photo_crop": [
         0.015,
         0.015,
@@ -1319,11 +1324,11 @@
        ]
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "Then, in the spring",
-       "photo": "File:MISSING ww1poster",
-       "year": 1917,
-       "on_screen_text": "US government poster, 1917"
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 695,
+       "film_year": 1936
       },
       {
        "type": "photo",
@@ -1335,7 +1340,7 @@
        "type": "film",
        "at": "and the banks lent",
        "film": "archive:plow_that_broke_the_plains",
-       "film_start": 742,
+       "film_start": 722,
        "film_year": 1936
       },
       {
@@ -1488,14 +1493,15 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING bank_old"
+       "photo": "File:Barren wheatfield, Malta, Montana, July 2021.jpg",
+       "on_screen_text": "A failed wheat field near Malta, Montana, July 2021"
       },
       {
        "type": "stat",
        "at": "two hundred and fourteen",
        "stat": {
         "value": "214 banks",
-        "label": "closed for good in Montana",
+        "label": "closed for good in Montana, 1919 to 1925",
         "source": null
        }
       },
@@ -1503,7 +1509,7 @@
        "type": "photo",
        "at": "Back then, the government",
        "photo": "File:Bank of the United States failure NYWTS.jpg",
-       "on_screen_text": "People waiting outside a closed bank, New York, 1930s"
+       "on_screen_text": "Outside the failed Bank of United States, New York, 1931"
       },
       {
        "type": "film",
@@ -1673,13 +1679,13 @@
       {
        "type": "photo",
        "at": "When she died in",
-       "photo": "File:MISSING glassplate",
-       "on_screen_text": "Old glass negatives"
+       "photo": "repo:episodes/eastern-montana/media/negative1.jpg",
+       "on_screen_text": "A Cameron photo, shown as a negative"
       },
       {
        "type": "photo",
        "at": "ended up in a",
-       "photo": "File:MISSING cameron_horse"
+       "photo": "repo:episodes/eastern-montana/media/negative2.jpg"
       }
      ]
     },
@@ -1864,7 +1870,7 @@
        "type": "photo",
        "at": "and they even had",
        "photo": "File:Vernon Evans and family of Lemmon, South Dakota, near Missoula, Montana, 8b28037.jpg",
-       "on_screen_text": "\"We're leaving dry Montana, and we're leaving her for good.\"",
+       "on_screen_text": "A family from the dry plains on a Montana road, July 1936",
        "photo_crop": [
         0.02,
         0.44,
@@ -2068,14 +2074,15 @@
       {
        "type": "photo",
        "at": "That November, a photograph",
-       "photo": "File:Fort Peck Spillway Operations - US Army Corps of Engineers Omaha District - 2011-06-04.jpg",
-       "on_screen_text": "The spillway of Fort Peck Dam"
+       "photo": "File:Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
+       "photo_restore": true,
+       "on_screen_text": "The spillway of Fort Peck Dam, under construction"
       },
       {
        "type": "film",
        "at": "so for a short",
        "film": "archive:UncleSamTheGreatestBuilderCirca1937",
-       "film_start": 60,
+       "film_start": 146.5,
        "film_year": 1937
       }
      ]
@@ -2408,9 +2415,29 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "He named the place",
-       "photo": "File:MISSING stmarie_ground"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.4985,
+           "lat": 48.4035,
+           "span": 0.0155
+          }
+         },
+         {
+          "at": 58,
+          "view": {
+           "lon": -106.4985,
+           "lat": 48.4035,
+           "span": 0.0155
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       },
       {
        "type": "map",
@@ -2639,7 +2666,8 @@
       {
        "type": "photo",
        "at": "and out here a",
-       "photo": "File:Cattle.jpg"
+       "photo": "File:Cattle.jpg",
+       "on_screen_text": "Cattle near Miles City, Montana"
       },
       {
        "type": "map",
@@ -2771,7 +2799,8 @@
       {
        "type": "photo",
        "at": "The grass is so",
-       "photo": "File:Livestock nr 134 (27098376919).jpg"
+       "photo": "File:Livestock nr 134 (27098376919).jpg",
+       "on_screen_text": "Pasture near Plevna, Montana, 2013"
       },
       {
        "type": "map",
@@ -3046,7 +3075,8 @@
        "from_map": [
         -106.93,
         47.6
-       ]
+       ],
+       "on_screen_text": "The badlands at Hell Creek"
       },
       {
        "type": "photo",
@@ -3203,12 +3233,14 @@
        "type": "photo",
        "at": "The town had no",
        "photo": "File:The Olympian in Montana 1925.JPG",
-       "photo_restore": true
+       "photo_restore": true,
+       "on_screen_text": "A Milwaukee Road train in the mountains of Montana, 1925"
       },
       {
        "type": "photo",
        "at": "and the same trains",
        "photo": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
+       "on_screen_text": "Sheep shearers at Isabel, South Dakota, 1911",
        "photo_crop": [
         0.015,
         0.03,
@@ -3220,6 +3252,7 @@
        "type": "photo",
        "at": "Ingomar called itself the",
        "photo": "File:Thousands of sheep on one of the large ranches of Montana, by H.C. White Co..jpg",
+       "on_screen_text": "Sheep on a Montana ranch, around 1900",
        "photo_crop": [
         0.085,
         0.45,
@@ -3473,13 +3506,30 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "is a saloon now,",
-       "photo": "File:MISSING ingomar_bank",
-       "from_map": [
-        -107.3742,
-        46.5758
-       ]
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.3742,
+           "lat": 46.5772,
+           "span": 0.03
+          },
+          "places": [
+           {
+            "name": "Ingomar",
+            "lon": -107.3742,
+            "lat": 46.5758,
+            "kind": "label",
+            "label": "Ingomar"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       }
      ]
     },
@@ -3494,7 +3544,8 @@
       {
        "type": "photo",
        "at": "a small town has",
-       "photo": "File:Main Street Wibaux MT.jpg"
+       "photo": "File:Main Street Wibaux MT.jpg",
+       "on_screen_text": "Main Street in Wibaux, Montana, 2010"
       },
       {
        "type": "photo",
@@ -3682,8 +3733,15 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING jordan_town",
-       "on_screen_text": "Jordan, Montana, 2009"
+       "photo": "File:RANCH ROAD NEAR COLSTRIP - NARA - 549235.jpg",
+       "photo_unfade": true,
+       "on_screen_text": "A ranch road near Colstrip, 1973",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.97
+       ]
       },
       {
        "type": "map",
@@ -3737,10 +3795,7 @@
        "type": "photo",
        "at": "Today, all of Garfield",
        "photo": "File:Thornwood School Montana.jpg",
-       "from_map": [
-        -106.9099,
-        47.3211
-       ]
+       "on_screen_text": "An old one-room school in Montana"
       },
       {
        "type": "map",
@@ -4020,7 +4075,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg"
+       "photo": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
+       "on_screen_text": "A Cessna 402 of Cape Air, the airline of these flights"
       },
       {
        "type": "map",
@@ -4212,7 +4268,7 @@
        "type": "photo",
        "at": "that has been buying",
        "photo": "File:Cabin Coulee overlook at Charles M Russell NWR.jpg",
-       "on_screen_text": "The Missouri Breaks beside American Prairie"
+       "on_screen_text": "Hills above Fort Peck Lake"
       },
       {
        "type": "map",
@@ -4333,6 +4389,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Horses and Cattle Beside a River in Big Dry, Northern Montana (113bccc95bfa4edba5b0d7c334918b64).tif",
+       "on_screen_text": "A round-up on the Big Dry, 1886 (photo: L. A. Huffman)",
        "photo_crop": [
         0.145,
         0.09,
@@ -4440,7 +4497,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Livestock29.tif (24009756917).jpg"
+       "photo": "File:Livestock29.tif (24009756917).jpg",
+       "on_screen_text": "Branding near Circle, Montana, 1977"
       },
       {
        "type": "photo",
@@ -4460,6 +4518,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Two Moons, a Cheyenne Chief, in Wearing Feathered Headdress and Wrapped in a Blanket at Fort Keogh (29ba7247eccd485a8af56f0a37798599).tif",
+       "on_screen_text": "Two Moons, a Northern Cheyenne chief, 1878 (photo: L. A. Huffman)",
        "photo_crop": [
         0.03,
         0.03,
@@ -5090,11 +5149,24 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING crow_1930s"
+       "photo": "File:A Beautiful Summer Day,' a Man and Two Children in Fancy Traditional Dress Mounted on Horses (a4863ecfd22d4a79bd0d79385589f4d6).tif",
+       "on_screen_text": "Crow riders on their reservation, about 1898",
+       "photo_crop": [
+        0.128,
+        0.165,
+        0.695,
+        0.8
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Today the tribe has",
+       "photo": "File:Crow Nation members at the Opening Ceremony for the Tomb of the Unknown Soldier Centennial Commemoration at Arlington National Cemetery on November 9, 2021 - 8.jpg",
+       "on_screen_text": "Members of the Crow Nation at Arlington National Cemetery, 2021"
       },
       {
        "type": "map",
-       "at": "Today the tribe has",
+       "at": "and most of them live",
        "map": {
         "steps": [
          {
@@ -5112,10 +5184,9 @@
              -109.05,
              45.85
             ],
-            "value": "11,000",
+            "value": "7,900",
             "color": "gold",
-            "label": "MEMBERS OF THE CROW TRIBE",
-            "count_from": 1674
+            "label": "OF 11,000 MEMBERS LIVE HERE"
            }
           ]
          }
@@ -5345,6 +5416,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:PEABODY COAL COMPANY STRIP MINE, SOUTH OF COLSTRIP - NARA - 549124.jpg",
+       "photo_unfade": true,
        "year": 1973,
        "on_screen_text": "Coal mining near Colstrip, June 1973",
        "photo_crop": [
@@ -5399,6 +5471,7 @@
        "type": "photo",
        "at": "In March 1973, the",
        "photo": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
+       "photo_unfade": true,
        "on_screen_text": "A protest against strip mining on an old schoolhouse nearby, 1973",
        "photo_crop": [
         0.02,
@@ -5521,6 +5594,7 @@
        "type": "photo",
        "at": "three senators wrote bills",
        "photo": "File:Crow delegation - NARA - 523622.jpg",
+       "on_screen_text": "Crow leaders in Washington, late 1800s",
        "photo_crop": [
         0.012,
         0.02,
@@ -5638,14 +5712,22 @@
        ]
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "the dam builders and",
-       "photo": "File:MISSING dam_workers"
+       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
+       "film_start": 152,
+       "film_year": 1937
       },
       {
        "type": "photo",
        "at": "and when the chance",
-       "photo": "File:MISSING empty_road"
+       "photo": "File:REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif",
+       "photo_crop": [
+        0.035,
+        0.045,
+        0.945,
+        0.96
+       ]
       },
       {
        "type": "map",
@@ -6319,12 +6401,8 @@
       {
        "type": "photo",
        "at": "and the banks, the",
-       "photo": "File:MISSING bank2"
-      },
-      {
-       "type": "photo",
-       "at": "the trains and the",
-       "photo": "File:Wolf Point Montana Depot.jpg"
+       "photo": "File:Montana Centennial Train - 51303409879.jpg",
+       "on_screen_text": "An old rail car in Wibaux, today a museum"
       }
      ]
     },

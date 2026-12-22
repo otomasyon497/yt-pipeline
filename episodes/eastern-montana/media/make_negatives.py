@@ -14,20 +14,20 @@ UA = {"User-Agent": "yt-pipeline/1.0 (educational map videos)"}
 HERE = Path(__file__).parent
 
 
-def grey(title):
+def grey(title, width):  # a rendition just under the original's width: Wikimedia limits originals harder
     for wait in (0, 15, 40):
         time.sleep(wait)
         j = requests.get("https://commons.wikimedia.org/w/api.php", params={"action": "query", "titles": "File:" + title, "prop": "imageinfo",
-                         "iiprop": "url", "format": "json"}, headers=UA, timeout=40).json()
-        r = requests.get(next(iter(j["query"]["pages"].values()))["imageinfo"][0]["url"], headers=UA, timeout=60)
+                         "iiprop": "url", "iiurlwidth": width, "format": "json"}, headers=UA, timeout=40).json()
+        r = requests.get(next(iter(j["query"]["pages"].values()))["imageinfo"][0]["thumburl"], headers=UA, timeout=60)
         if r.ok and r.headers["content-type"].startswith("image"):
             return Image.open(io.BytesIO(r.content)).convert("L")
         print(title, r.status_code, r.headers.get("retry-after"))
     raise SystemExit("no picture")
 
 
-for name, title, year, trim in [("negative1", "1912photoEvelynCameronRanchLonetreeMT.jpg", 1912, 0), ("negative2", "Cameron Alec Flower Montana 1898.jpg", 1898, 5)]:
-    im = grey(title)
+for name, title, year, trim, width in [("negative1", "1912photoEvelynCameronRanchLonetreeMT.jpg", 1912, 0, 960), ("negative2", "Cameron Alec Flower Montana 1898.jpg", 1898, 5, 600)]:
+    im = grey(title, width)
     im = ImageOps.autocontrast(im.crop((trim, trim, im.width - trim, im.height - trim)), cutoff=0.5)
     im = im.resize((1600, round(1600 * im.height / im.width)), Image.LANCZOS)
     out = ImageOps.colorize(ImageOps.invert(im), black="#07090c", mid="#6f7f88", white="#e9f1f2", midpoint=128)

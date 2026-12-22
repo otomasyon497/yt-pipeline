@@ -1,24 +1,2 @@
-# Northern Pennsylvania, 2026-12-18: second photo search (gaps after the first run)
-c:Austin Dam
-s:Austin Dam Memorial Park ruins
-s:John A. Mather oil photograph
-s:oil creek derricks 1860s Pennsylvania
-s:Bradford oil field McKean County
-s:Pithole 1865 photograph
-s:Joseph Trimble Rothrock
-s:Mira Lloyd Dock
-s:State Correctional Institution Forest Marienville
-s:Marcellus shale drilling rig Pennsylvania
-s:natural gas well pad Pennsylvania
-s:Williamsport lumber mill 1890s
-c:Susquehanna Boom
-s:hemlock bark peeling Pennsylvania lumber
-s:Pennsylvania Lumber Museum
-s:Cook Forest old growth
-s:Coudersport Pennsylvania
-s:Wellsboro Pennsylvania
-s:Roosevelt Highway US 6 Pennsylvania
-s:Civilian Conservation Corps film
-s:Kinzua Dam construction
-s:Seneca Nation Kinzua protest
-s:cutover land Pennsylvania 1900s stumps
+# Eastern Montana, 2026-12-22: every picked photo as the render will show it
+e:eastern-montana

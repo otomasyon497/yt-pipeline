@@ -337,6 +337,8 @@ def card_sfx(timeline: dict) -> list[tuple[float, str, float]]:
                 events.append((t + 0.45, "ticks", 0.0))
         elif s["visual"] == "chart" and s["chart"]:  # each item revealed with the narration grows with a soft pop
             events += [(t + f / FPS + 0.1, "pop", -6.0) for f in s["chart"]["reveal"]]
+        elif s["visual"] == "board" and s.get("board"):  # every picture lands with a soft pop on its word
+            events += [(t + p["from"] / FPS + 0.05, "pop", -7.0) for p in s["board"]["panels"]]
         for text in s["texts"]:
             if text.get("kind") == "question":
                 events.append(((s["startFrame"] + text["from"]) / FPS, "pop", -1.0))

@@ -66,17 +66,19 @@ for e in entries:
         report.append(f"== {e}")
         for ci, ch in enumerate(script["chapters"], 1):
             for pi, para in enumerate(ch["paragraphs"], 1):
-                for si, sh in enumerate(para["shots"], 1):
-                    if sh.get("type") != "photo":
-                        continue
+                pics = [(f"s{si:02d}", sh) for si, sh in enumerate(para["shots"], 1) if sh.get("type") == "photo"]
+                pics += [(f"s{si:02d}b{bi}", b) for si, sh in enumerate(para["shots"], 1) if sh.get("board")
+                         for bi, b in enumerate(sh["board"]["panels"], 1)]
+                for si, sh in pics:
                     n += 1
                     ref = sh["photo"]
-                    where = f"c{ci:02d}p{pi:02d}s{si:02d}"
+                    where = f"c{ci:02d}p{pi:02d}{si}"
                     try:
                         path, _ = commons.fetch(ref)
                         out_jpg = OUT / "tmp.jpg"
                         fit = commons.prepare(path, out_jpg, OUT / "tmp_bg.jpg", ref, strict=False, upscale=bool(script.get("photo_upscale")),
-                                              crop=sh.get("photo_crop"), restore=bool(sh.get("photo_restore")), faded=bool(sh.get("photo_unfade")))
+                                              crop=sh.get("photo_crop"), restore=bool(sh.get("photo_restore")), faded=bool(sh.get("photo_unfade")),
+                                              plate=bool(sh.get("photo_negative")))
                         img = Image.open(out_jpg).convert("RGB")
                         img.load()
                         big = Image.open(path)

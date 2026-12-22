@@ -1,2 +1,8 @@
-# Eastern Montana, 2026-12-22: every picked photo as the render will show it
-e:eastern-montana
+# Eastern Montana, 2026-12-22: people for three spoken groups (dam builders, bomber crews) and pioneer women
+s:B-52 bomber crew running alert 1960
+s:Strategic Air Command B-52 crew members
+s:Fort Peck Dam construction workers 1936
+s:dam construction workers 1930s Public Works Administration
+s:Chrisman sisters Nebraska sod house
+s:woman homesteader claim shack 1910
+s:homesteader family Montana 1910s

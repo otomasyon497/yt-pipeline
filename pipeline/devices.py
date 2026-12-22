@@ -157,7 +157,11 @@ def problems(lay: dict, script) -> list[str]:
     gaps("photo born from the map", born, BORN_GAP, "spread through the video")
     gaps("then-and-now", nows, NOW_GAP, "spread through the video")
     count("photos born from the map", len(born), BORN_RANGE, "from_map")
-    count("then-and-now photos", len(nows), NOW_RANGE, "now")
+    # An old map or picture that wipes to today's view on a map shot (MapStep.compare) is a then-and-now for the viewer too.
+    wipes = [s["id"] for s in lay["shots"] if s["src"] is not None and s["src"].map is not None
+             for st in s["src"].map.steps if st.compare is not None and st.compare.before.startswith("topo:")]
+    if len(nows) > NOW_RANGE[1] or len(nows) + len(wipes) < NOW_RANGE[0]:
+        count("then-and-now photos", len(nows), NOW_RANGE, "now")
     for tb, b in born:
         for tn, n in nows:
             if abs(tb - tn) < CROSS_GAP:

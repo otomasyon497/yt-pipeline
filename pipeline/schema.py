@@ -8,7 +8,7 @@ from typing import Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film",
-                   "profile", "terrain3d"]
+                   "profile", "terrain3d", "board"]
 Mood = Literal["calm", "curious", "tension"]
 
 
@@ -487,6 +487,30 @@ class Made(BaseModel):
         return self
 
 
+class BoardPanel(BaseModel):
+    """One picture of a board, with the name of who or what it shows."""
+    photo: str  # as Shot.photo
+    photo_crop: Optional[tuple[float, float, float, float]] = None  # then cut to the panel (about 3:4) around its middle
+    photo_restore: bool = False
+    photo_unfade: bool = False
+    photo_negative: bool = False
+    label: str = Field(max_length=22)
+    at: Optional[Union[int, str]] = None  # the word it appears on (the first panel comes with the shot)
+
+
+class Board(BaseModel):
+    """Two or three pictures side by side, each appearing when it is named (one sentence that lists several things: no four
+    quick cuts). `leave`: the word on which the pictures go out one after the other and only their empty frames stay."""
+    panels: list[BoardPanel] = Field(min_length=2, max_length=3)
+    leave: Optional[Union[int, str]] = None
+
+    @model_validator(mode="after")
+    def _anchors(self):
+        if self.panels[0].at is not None or any(p.at is None for p in self.panels[1:]):
+            raise ValueError("board: the first panel comes with the shot (no 'at'), every other panel needs its word")
+        return self
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -503,6 +527,9 @@ class Shot(BaseModel):
     # photo: a colour slide that has faded to pink or red (the EPA's DOCUMERICA pictures of the 1970s): every colour channel is
     # stretched and evened out again (commons.unfade). Not for black-and-white or sepia prints: their tone is their own.
     photo_unfade: bool = False
+    # photo: shown as the glass negative it was printed from (commons.negative), for a story about a photographer's plates.
+    photo_negative: bool = False
+    board: Optional[Board] = None
     # film: a Commons video "File:....webm", "nasa:<nasa_id>", "nps:<video id>" (National Park Service nature film) or
     # "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from `film_start` seconds in, as long as
     # the shot lasts. A 4:3 film is shown whole in a frame; wide film fills the screen.
@@ -547,6 +574,7 @@ class Shot(BaseModel):
             "film": self.film or self.made,
             "profile": self.profile,
             "terrain3d": self.terrain3d,
+            "board": self.board,
         }[self.type]
         if not need:
             raise ValueError(f"shot type '{self.type}' is missing its required field")
@@ -612,6 +640,14 @@ class Paragraph(BaseModel):
                     idx = self._find(at, idxs[-1] + 1 if idxs else start + 1)
                     if not start < idx < end:
                         raise ValueError(f"chart reveal anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
+                    idxs.append(idx)
+                out.append(idxs)
+                continue
+            if shot.board is not None:  # the panels after the first, then the word they leave on
+                for at in [p.at for p in shot.board.panels[1:]] + ([shot.board.leave] if shot.board.leave is not None else []):
+                    idx = self._find(at, idxs[-1] + 1 if idxs else start + 1)
+                    if not start < idx < end:
+                        raise ValueError(f"board anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
                     idxs.append(idx)
                 out.append(idxs)
                 continue

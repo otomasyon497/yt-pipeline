@@ -205,15 +205,26 @@ def unfade(img: Image.Image, strength: float = 0.85) -> Image.Image:
     return Image.fromarray((np.clip(out, 0, 1) * 255).round().astype("uint8"))
 
 
-def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool = True, upscale: bool = False,
-            crop: tuple[float, float, float, float] | None = None, restore: bool = False, faded: bool = False) -> str:
-    """Write the photo (fit inside the frame, with headroom for a slow push-in) and a blurred, darkened
-    full-frame background from the same picture. Returns "cover" for near-16:9 pictures, else "contain".
+def negative(img: Image.Image) -> Image.Image:
+    """A photo as the glass plate it was printed from: light and dark turned round, cool glass tones, the plate's dark rim."""
+    grey = ImageOps.autocontrast(img.convert("L"), cutoff=0.5)
+    out = ImageOps.colorize(ImageOps.invert(grey), black="#07090c", mid="#6f7f88", white="#e9f1f2", midpoint=128)
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(out)
+    for k in range(max(round(out.width / 115), 4)):
+        d.rectangle((k, k, out.width - 1 - k, out.height - 1 - k), outline=(12 + k, 15 + k, 19 + k))
+    return out
+
+
+def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
+            restore: bool = False, faded: bool = False, plate: bool = False) -> Image.Image:
+    """The source photo cleaned for the screen: cropped, enlarged or rebuilt, its colours repaired, its quality checked.
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
     crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
-    restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked."""
+    restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked.
+    faded: Shot.photo_unfade. plate: Shot.photo_negative."""
     img = Image.open(src).convert("RGB")
     if restore:
         import photo_enhance
@@ -243,6 +254,20 @@ def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", strict: bool
     if q["contrast"] < HAZY:
         img = ImageOps.autocontrast(img, cutoff=0.5)
         print(f"  photo {ref or src.name}: hazy (spread {q['contrast']:.0f}), levels stretched")
+    return negative(img) if plate else img
+
+
+def panel(src: Path, out: Path, size: tuple[int, int], **kw) -> None:
+    """One picture of a board (Shot.board): cleaned like any photo, then cut to the panel around its middle."""
+    img = ImageOps.fit(picture(src, **kw), (round(size[0] * 1.15), round(size[1] * 1.15)), Image.LANCZOS)
+    img.save(out, "JPEG", quality=90)
+
+
+def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", **kw) -> str:
+    """Write the photo (fit inside the frame, with headroom for a slow push-in) and a blurred, darkened
+    full-frame background from the same picture. Returns "cover" for near-16:9 pictures, else "contain".
+    `kw`: see picture()."""
+    img = picture(src, ref, **kw)
     ratio = img.width / img.height
     mode = "cover" if 1.55 <= ratio <= 2.0 and img.width >= 1400 else "contain"
     main = img.copy()

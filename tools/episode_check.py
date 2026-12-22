@@ -5,8 +5,8 @@ documentary devices (pipeline/devices.py: caps and spacing of from_map, now, yea
     python tools/episode_check.py neom-the-line          # a script.json
     python tools/episode_check.py --words 1650           # an outline's word budget -> estimated minutes
 
-Timings are estimated from the word count (no TTS on the PC): every word takes SEC_PER_WORD, plus the pipeline's own
-pauses. Calibrated on neom-the-line (estimate within a few seconds of the rendered 10:10). prepare on GitHub Actions
+Once the episode's voice is recorded (episodes/<slug>/voice), its own word times are used (recorded_timings). Before that, timings
+are estimated from the word count: every word takes SEC_PER_WORD, plus the pipeline's own pauses. Calibrated on neom-the-line (estimate within a few seconds of the rendered 10:10). prepare on GitHub Actions
 repeats the length and wipe checks on the real narration and stops the render when they fail.
 Exit code 1 when anything must change before rendering.
 """
@@ -66,7 +66,33 @@ def fake_timings(script):
     return durations, words
 
 
-def holds(script) -> list[str]:
+def recorded_timings(script, slug: str):
+    """The real seconds of the recorded voice, as the render uses them (the estimate missed cuts by up to 2.5 s in Eastern
+    Montana, 2026-12-22). None while a paragraph has no recording, or was read from another text."""
+    import tempfile
+    vdir = ROOT / "episodes" / slug / "voice"
+    if not vdir.exists():
+        return None
+    try:
+        import captions
+        import tts
+        durations, words = [], []
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = Path(tmp) / "p.wav"
+            for ci, ch in enumerate(script.chapters, 1):
+                durations.append([])
+                words.append([])
+                for pi, p in enumerate(ch.paragraphs, 1):
+                    dur, read, _ = tts.prerecorded(slug, f"c{ci:02d}p{pi:02d}", p.text, wav, script.voice_tempo)
+                    durations[-1].append(dur)
+                    words[-1].append(captions.word_timings(wav, p.text, read)[0])
+        return durations, words
+    except (RuntimeError, ImportError) as exc:
+        print(f"  note: timings estimated, not the recorded voice's ({exc})")
+        return None
+
+
+def holds(script, durations, words) -> list[str]:
     out = []
     for ci, ch in enumerate(script.chapters, 1):
         for pi, p in enumerate(ch.paragraphs, 1):
@@ -77,8 +103,9 @@ def holds(script) -> list[str]:
             if p.ask_index() is not None:
                 marks.add(p.ask_index())
             m = sorted(marks) + [n]
+            at = [w["s"] for w in words[ci - 1][pi - 1]] + [durations[ci - 1][pi - 1]]
             for a, b in zip(m, m[1:]):
-                sec = (b - a) * SEC_PER_WORD
+                sec = at[b] - at[a]
                 if sec > HOLD_LIMIT:
                     out.append(f"c{ci:02d}p{pi:02d} words {a}-{b}: {sec:.1f}s on one picture")
     return out
@@ -87,7 +114,9 @@ def holds(script) -> list[str]:
 def _picture_keys(shot) -> list[tuple]:
     """What a shot puts on screen, as comparable keys: the photo file, or each map step's camera."""
     if shot.type == "photo" and shot.photo:
-        return [("photo", shot.photo)]
+        return [("photo", shot.photo + (" (negative)" if shot.photo_negative else ""))]
+    if shot.type == "board" and shot.board:
+        return [("photo", p.photo) for p in shot.board.panels]
     if shot.type == "film" and shot.film:  # the same few seconds of the same film
         return [("photo", f"{shot.film} at {shot.film_start // 4 * 4:.0f} s")]
     if shot.type == "map" and shot.map:
@@ -373,8 +402,8 @@ def photos(script) -> list[str]:
     out, seen = [], set()
     for ch in script.chapters:
         for p in ch.paragraphs:
-            for s in p.shots:
-                if s.type != "photo" or (s.photo, s.photo_crop) in seen:
+            for s in [x for shot in p.shots for x in (shot.board.panels if shot.board else [shot] if shot.type == "photo" else [])]:
+                if (s.photo, s.photo_crop) in seen:
                     continue
                 seen.add((s.photo, s.photo_crop))
                 # prepare crops AFTER the upscale and checks the cut-out (Texas render 7, 2026-12-10: a 1000x405
@@ -496,7 +525,7 @@ def main():
     # reads played faster (New Mexico 2026-12-11: 1.08)
     problems = []
     n_words = sum(len(words_of(p.text)) for ch in script.chapters for p in ch.paragraphs)
-    durations, words = fake_timings(script)
+    durations, words = recorded_timings(script, a.slug) or fake_timings(script)
     lay = tl.layout(script, durations, words)
     minutes = lay["total_frames"] / FPS / 60
     print(f"{a.slug}: {n_words} words, {len(script.chapters)} chapters -> about {minutes:.1f} min")
@@ -510,7 +539,7 @@ def main():
             print("  legacy episode, not enforced: " + w)
     else:
         problems += wipes
-    notes = holds(script)
+    notes = holds(script, durations, words)
     problems += [h for h in notes if ": chart held" in h]  # the user saw a frozen picture (Salton Sea 2:22)
     notes = [h for h in notes if ": chart held" not in h]
     rep = repeats(lay)

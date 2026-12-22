@@ -39,6 +39,7 @@ import locator
 LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inset
 LOCATOR_MIN_RUN = 36  # frames: a shorter close stretch gets no inset (it would only blink)
 LOCATOR_GAP = 24  # frames: close stretches nearer than this share one inset
+BOARD_PANEL = {2: (820, 680), 3: (540, 680)}  # px of one picture on a board of two or three (remotion BoardScene)
 import maps
 import media
 import music
@@ -455,7 +456,8 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 try:
                     photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
                                                          strict=not script.legacy_length, upscale=script.photo_upscale,
-                                                         crop=src.photo_crop, restore=src.photo_restore, faded=src.photo_unfade)
+                                                         crop=src.photo_crop, restore=src.photo_restore, faded=src.photo_unfade,
+                                                         plate=src.photo_negative)
                 except ValueError as exc:  # collect every refused photo, so one run lists them all
                     photo_errors.append(f"{u['id']}: {exc}")
                     continue
@@ -485,6 +487,22 @@ def prepare(slug: str, names_only: bool = False) -> None:
                         extra.setdefault(u["id"], {})["now"] = spec
                     else:
                         photo_errors.append(f"{u['id']}: {why}")
+            elif src.type == "board":  # two or three pictures side by side, each on its word (steps: the later panels, then `leave`)
+                size, panels = BOARD_PANEL[len(src.board.panels)], []
+                steps = [round(x * FPS) - u["startFrame"] for x in u["subs"][0]["steps"]]
+                for k, p in enumerate(src.board.panels):
+                    name = f"{u['id']}_p{k + 1}.jpg"
+                    try:
+                        path, credit = (nasa_media.fetch if p.photo.lower().startswith("nasa:") else commons.fetch)(p.photo)
+                        commons.panel(path, PUBLIC_MEDIA / name, size, ref=p.photo, upscale=script.photo_upscale, crop=p.photo_crop,
+                                      restore=p.photo_restore, faded=p.photo_unfade, plate=p.photo_negative)
+                    except ValueError as exc:
+                        photo_errors.append(f"{u['id']} panel {k + 1}: {exc}")
+                        continue
+                    photo_credits.append(f"{credit} (cropped)")
+                    panels.append({"src": name, "label": p.label, "from": steps[k - 1] if k else 0})
+                extra.setdefault(u["id"], {})["board"] = {"panels": panels, "size": list(size),
+                                                          "leave": steps[-1] if src.board.leave is not None else None}
             elif src.made:  # a film shot made from satellite pictures (years from space, a storm)
                 clip = PUBLIC_MEDIA / f"{u['id']}.mp4"
                 media_files[u["id"]] = clip.name

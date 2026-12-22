@@ -1,4 +1,6 @@
-export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile' | 'terrain3d';
+export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile' | 'terrain3d' | 'board';
+// Two or three pictures side by side, each from its own shot frame; from `leave` on they go out and their frames stay empty.
+export type BoardSpec = {panels: {src: string; label: string; from: number}[]; size: [number, number]; leave: number | null};
 // 3D terrain (pipeline/run.py terrain3d_spec): 16-bit height PNG + texture in public/media, metres and camera.
 export type Terrain3DSpec = {
 	heights: string;
@@ -98,6 +100,7 @@ export type ShotData = {
 	document?: DocSpec | null;
 	profile?: ProfileSpec | null;
 	terrain3d?: Terrain3DSpec | null;
+	board?: BoardSpec | null;
 	quote: string | null;
 	author: string | null;
 	kenBurns: KenBurns;

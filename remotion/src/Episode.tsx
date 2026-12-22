@@ -17,6 +17,7 @@ import {ChapterCard} from './scenes/ChapterCard';
 import {ChartScene} from './scenes/ChartScene';
 import {DocumentScene} from './scenes/DocumentScene';
 import {ImageScene} from './scenes/ImageScene';
+import {BoardScene} from './scenes/BoardScene';
 import {PhotoScene, PrintFade} from './scenes/PhotoScene';
 import {ProfileScene} from './scenes/ProfileScene';
 import {Terrain3DScene} from './scenes/Terrain3DScene';
@@ -54,6 +55,8 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 			return <ProfileScene spec={shot.profile!} />;
 		case 'terrain3d':
 			return <Terrain3DScene spec={shot.terrain3d!} />;
+		case 'board':
+			return <BoardScene board={shot.board!} durationFrames={shot.durationFrames} />;
 	}
 };
 

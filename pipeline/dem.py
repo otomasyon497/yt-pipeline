@@ -33,6 +33,9 @@ M_PER_DEG = 111_320.0
 HEADERS = {"User-Agent": "yt-pipeline terrain tools"}
 
 
+_down_until = 0.0  # 3DEP failed twice on a view: until then every view takes the AWS terrain tiles
+
+
 def grid_size(bbox, res: float) -> tuple[int, int]:
     w, s, e, n = bbox
     return int(round((e - w) / res)), int(round((n - s) / res))
@@ -163,8 +166,10 @@ def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
     # of 23 views, which then fell back to satellite).
     # A hung service must not eat the job (2026-12-14: 148 min of preparation against the 150-min limit): two tries of at
     # most 90 s, then the same heights from the AWS terrain tiles.
+    # Down for one view = down for the next: straight to AWS for 15 min instead of 3 min of waiting a view (2026-12-22).
+    global _down_until
     z = None
-    for attempt in range(2):
+    for attempt in range(2 if time.time() >= _down_until else 0):
         try:
             r = requests.get(URL, params=params, headers=HEADERS, timeout=(15, 90))
             r.raise_for_status()
@@ -177,6 +182,7 @@ def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
                 time.sleep(5)
             else:
                 print(f"  3DEP slow or down ({type(exc).__name__}): heights from the AWS terrain tiles", flush=True)
+                _down_until = time.time() + 900
     if z is None:
         z = _terrarium(bbox_m, W, H)
     if z.shape != (H, W):

@@ -35,6 +35,7 @@ CREDIT = ("Satellite base map: ESA WorldCover Sentinel-2 composite 2021, (c) ESA
           "modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, licensed under CC BY 4.0 "
           "(creativecommons.org/licenses/by/4.0); reprojected and colour-graded.")
 VERSION = "wc1"
+DEEP_WATER = (17, 50, 64)  # even_water: open water of the aerial close-ups, near the blue of our relief maps
 
 
 def _tile_url(ilat: int, ilon: int) -> str:
@@ -49,12 +50,13 @@ def _missing(exc: Exception) -> bool:
     return "404" in text or "does not exist" in text or "No such file" in text
 
 
-def _read_tile(ilat: int, ilon: int, level: int, rows: tuple[int, int], cols: tuple[int, int]) -> np.ndarray | None:
+def _read_tile(ilat: int, ilon: int, level: int, rows: tuple[int, int], cols: tuple[int, int],
+               bands: tuple[int, int, int] = (1, 2, 3)) -> np.ndarray | None:
     """uint16 (h, w, 3) red/green/blue reflectance x 10000 of one tile at `level` (rows/cols in that level's pixels,
-    0 = no data), or None where the tile does not exist."""
+    0 = no data), or None where the tile does not exist. `bands`: 4 is near infrared (water)."""
     whole = level >= WHOLE_TILE_LEVEL
     n = TILE_PX // level
-    store = TILE_DIR / f"{level}_{ilat}_{ilon}.npy"
+    store = TILE_DIR / (f"{level}_{ilat}_{ilon}.npy" if bands == (1, 2, 3) else f"{level}_{ilat}_{ilon}_b{''.join(map(str, bands))}.npy")
     if whole:
         if store.with_suffix(".none").exists():
             return None
@@ -73,7 +75,7 @@ def _read_tile(ilat: int, ilon: int, level: int, rows: tuple[int, int], cols: tu
             with rasterio.Env(**GDAL_ENV):
                 with rasterio.open(url, **kw) as src:
                     win = Window(cols_r[0], rows_r[0], cols_r[1] - cols_r[0], rows_r[1] - rows_r[0])
-                    data = np.moveaxis(src.read((1, 2, 3), window=win, boundless=False), 0, -1)
+                    data = np.moveaxis(src.read(bands, window=win, boundless=False), 0, -1)
             break
         except rasterio.errors.RasterioIOError as exc:
             if _missing(exc):
@@ -122,10 +124,11 @@ def _tone(refl: np.ndarray) -> np.ndarray:
     return np.clip(0.5 + (out - 0.5) * CONTRAST, 0, 1)
 
 
-def render(unit_box, width: int, finest: int = 2) -> tuple[np.ndarray, np.ndarray] | None:
+def render(unit_box, width: int, finest: int = 2, bands: tuple[int, int, int] = (1, 2, 3),
+           raw: bool = False) -> tuple[np.ndarray, np.ndarray] | None:
     """(display RGB float 0..1 (h, w, 3), data share 0..1 (h, w)) of the composite over a unit-Mercator box, `width`
     pixels wide (Web Mercator, square pixels), or None where there is no land tile at all. `finest` caps the level
-    read (2 = 20 m: views closer than that carry their own Sentinel-2 or aerial image)."""
+    read (2 = 20 m: views closer than that carry their own Sentinel-2 or aerial image). `raw`: reflectance, no tone."""
     from geo import unmerc
 
     x0, y0, x1, y1 = unit_box
@@ -162,7 +165,7 @@ def render(unit_box, width: int, finest: int = 2) -> tuple[np.ndarray, np.ndarra
 
     def fetch(job):
         ilat, ilon, rows, cols, _ = job
-        a = _read_tile(ilat, ilon, level, rows, cols)
+        a = _read_tile(ilat, ilon, level, rows, cols, bands)
         return job, (None if a is None else _block_mean(a, k))
 
     got = 0
@@ -193,7 +196,7 @@ def render(unit_box, width: int, finest: int = 2) -> tuple[np.ndarray, np.ndarra
     out = rows_i[:, u0] * (1 - fu) + rows_i[:, u0 + 1] * fu
     share = out[..., 3]
     refl = out[..., :3] / np.maximum(share, 1e-6)[..., None] / 10000.0
-    return _tone(refl), share
+    return (refl if raw else _tone(refl)), share
 
 
 def _finish(disp: np.ndarray, share: np.ndarray) -> Image.Image:
@@ -232,6 +235,43 @@ def mosaic(unit_box, px_width: int, out: Path, layer: str, feather=None, mask=No
     img.save(out, "WEBP", quality=86, method=4)
     print(f"  worldcover: {width}x{img.height} px, {(x1 - x0) * 360:.2f} degrees wide, {time.time() - t:.1f} s")
     return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": layer, "px": width, "source": "worldcover"}
+
+
+def even_water(img: Image.Image, unit_box) -> Image.Image:
+    """An aerial mosaic (RGBA) with its open water in one colour: the photographs' own at the shore, deep blue-green
+    further out. NAIP is flown at different angles and hours, so a lake came out as a patchwork of green, black and
+    glaring strips (Salton Sea 1:00 and 11:07, 2026-12-22). Water = near infrared darker than green in the composite;
+    the shore keeps its photograph."""
+    x0, x1 = unit_box[0], unit_box[2]
+    small = min(960, img.width)
+    got = render(unit_box, small, finest=1, bands=(2, 4, 4), raw=True)
+    if got is None:
+        return img
+    refl, share = got
+    g, n = refl[..., 0], refl[..., 1]
+    water = ((g - n) / (g + n + 1e-6) > 0.12) & (share > 0.5)
+    if water.mean() < 0.02:
+        return img
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - (unit_box[1] + unit_box[3])))))
+    mpp = (x1 - x0) * 40075016.686 * math.cos(math.radians(lat)) / small
+    r = min(12.0, max(1.5, 45.0 / mpp))  # the photograph's own shore: ~45 m of water stay as they are
+    full = Image.fromarray((water * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+    core = full.filter(ImageFilter.MinFilter(2 * int(round(r)) + 1))
+    m = core.filter(ImageFilter.GaussianBlur(r * 0.8))
+    out = img.convert("RGBA")
+    photo = np.asarray(out.convert("RGB").resize((small, water.shape[0]), Image.BILINEAR), dtype=np.float32)
+    band = (np.asarray(full) > 127) & (np.asarray(core) < 128)  # the strip of water along the shore
+    shore = np.median(photo[band if band.sum() > 200 else water], axis=0)
+    far = np.asarray(core.filter(ImageFilter.GaussianBlur(small / 26)), dtype=np.float32) / 255
+    t = np.clip((far - 0.45) / 0.5, 0, 1)
+    t = (t * t * (3 - 2 * t))[..., None]
+    deep = np.asarray(DEEP_WATER, np.float32)
+    shallow = shore * 0.35 + deep * 0.65  # near the open water's colour: a pale rim glowed along the shore
+    calm = Image.fromarray(np.clip(shallow * (1 - t) + deep * t, 0, 255).astype(np.uint8))
+    a = out.getchannel("A")
+    out = Image.composite(calm.resize(img.size, Image.BICUBIC), out.convert("RGB"), m.resize(img.size, Image.BICUBIC))
+    out.putalpha(a)
+    return out
 
 
 def match(img: Image.Image, unit_box, strength: float = 0.6) -> Image.Image:

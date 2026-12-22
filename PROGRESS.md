@@ -2014,3 +2014,53 @@ comment. Audio of the long render was never checked. No further work planned unl
   NEXT (user restarts Claude Code for a model switch): schedule UP zoom 2 Jan 20:00 + UP story 28 Dec 18:00 TR
   (episodes/upper-peninsula/instagram.md log); read window.__unf in the IG tab (hiddenOk > 0 = hidden mode works);
   re-create the daily unfollow check (the cron was session-only); Montana gate-1 prep; Salton waits for the user's watch.
+- 2026-12-22 ~07:30 TR: USER WATCHED SALTON render 5 and gave 5 notes (fix them, then re-render): (1) 0:02 opening picture
+  unreadable, (2) 1:34-2:00 the picture freezes, (3) 2:22 chart stays too long / feels frozen, (4) 15:00-15:01 the sound
+  drops, (5) 15:43 map unclear. CAUSES FOUND: (1)+(5) relief map on 0.24-0.35 deg close-ups (flat green blur: close views of
+  a map_terrain block get no satellite/NAIP image); (2) camera hold drift stops after 16 s (camera.ts HOLD_DRIFT_SEC +
+  maps.py camera_at) and P3b+P4 merged into one 42-s block; freezedetect: 1:40-2:00, 2:11-2:26, plus stat/chart cards that
+  stand still 4-8 s (3:50 5:44 6:52 7:11 7:31 9:05 12:26 13:06 13:15 14:05 15:48); (3) line chart drawn in 5 s, then 15 s
+  still; (4) music library tracks open with 9-30 s of near silence (7 of 9), so the bed vanishes at every chapter start
+  (also 0:00-0:17, 3:12, 8:29) + the narrator's "and it might" 8 dB low (c07p01 1.9-3.0 s). FIX PLAN: shared code first
+  (music.build_library skips quiet intros and levels beds; map hold keeps moving; stat/chart cards drift; episode_check
+  refuses relief close-ups under 0.5 deg and long still holds), then shots.py P0, P4, P5, P33b; voice fixed by local gain
+  (no credits). Tracks are local in music/library, so the mix can be tested on the PC.
+  DECISIONS (2026-12-22): opening 0:00-0:04.5 = photo BombayBeach2008.jpg full screen (wrecked trailer in the salt, caption
+  "Bombay Beach, 2008"), then the lake map from "on the shore of" (no 0.24-deg relief view any more). 2:00 photo changes to
+  "File:Salton Sea Yacht Club Ruins - panoramio.jpg" (CC BY 3.0, unused so far; "Marinas, motels and beach clubs").
+  P4 (1:38-2:00) = storm map: NHC HURDAT2 best tracks (public domain): KATHLEEN 1976 lon/lat -112.3,21.0 -113.3,23.0
+  -114.0,25.0 -114.8,27.5 -115.5,30.0 -115.9,31.3 -116.0,32.5 (goes over the lake), DOREEN 1977 -110.8,23.6 -112.0,25.0
+  -113.2,26.4 -114.5,27.7 -115.8,28.8 -116.6,29.9 -117.0,30.7 -117.8,31.4 -118.3,32.2; then back to the two flooded towns.
+  P5 = gauge map with "-226.6 FT, APRIL 1995" first, chart only from "Then the water turned around", points revealed on the
+  words. P33b 15:36 = NAIP satellite view of the mud spring (Niland Geyser W9: 33.28499 N, 115.57692 W; Wikipedia) with the
+  railroad and SR 111 named. Test sheets in the session scratchpad f/ (naip.jpg, ph.jpg).
+- 2026-12-22 ~08:00 TR: USER unfollowed everyone on Instagram by hand: the unfollow loop + its daily check are OVER (never
+  restart; before following anyone set localStorage ig_unf_times to 200 fresh timestamps so an old loop tab stays idle).
+  NEW REQUEST: find and follow only relevant OFFICIAL pages (verified: NASA, NASA Earth, USGS, NOAA, NPS, Interior, Library
+  of Congress, National Archives, Smithsonian, Census, ESA, Copernicus, NatGeo, state tourism of our videos, parks...),
+  ~20-25, human pace. DO IT while the Salton render runs.
+  SALTON shared code DONE (tsc clean): music.py (_body, level, equal-power), camera.ts holdDrift + maps.py hold_drift,
+  components/CardDrift.tsx in StatScene + ChartScene. LEFT: episode_check rules (relief close-ups, still charts), shots.py
+  P0/P4/P5/P33b (+ P29 reveals), c07p01 voice gain, build, checks, local stills, commit + push, render.
+- 2026-12-22 ~09:30 TR SALTON FIXES WRITTEN (not rendered yet). Shared: music beds levelled (_body/_ride, first bed quick start),
+  voice_join.ride lifts swallowed words (measured: "and it might" -8.0 -> -4.8 dB), camera never stops (holdDrift), CardDrift on
+  stat/chart cards, worldcover.even_water (NAIP water was a patchwork of strips at 1:00 + 11:07), now_view uses NAIP on close US
+  views, maps.py: no doubled names (plan.pins) and a repainted area replaces the old one, schema span > 0.012, episode_check:
+  relief_close_ups + CHART_LONG_SEC. Episode (shots.py): P0 photo opening, P4 storm map + towns + drains + 2009 club photo, P5
+  gauge map then chart from its turn with reveals, P12/P27/P31/P34 long number cards split, P29 reveals, P33b aerial mud spring.
+  NEXT: build_script (venv python), episode_check, factcheck rows for new on-screen facts, local stills of changed spots
+  (mini episode), commit + push, full render, then the Instagram official pages.
+- 2026-12-22 ~10:15 TR INSTAGRAM (user's request in chat: follow only relevant official pages): following was 0. Opened and verified
+  (blue badge, or official website link for the last two) 28 pages: nasa nasaearth usgs noaa noaasatellites nationalparkservice
+  usinterior mypubliclands u.s.forestservice usfws librarycongress usnatarchives smithsonian uscensusbureau europeanspaceagency
+  natgeo visitcalifornia puremichigan visitmontana visitpa wvtourism deathvalleynps mojavenps joshuatreenps bigbendnps
+  isleroyalenps copernicus_eu newmexicotrue. NOT official, skipped: googleearth (a person), traveltexas (2.6k, unsure).
+  Following them one by one, ~30 s apart, through Chrome (check "Takiptesin" on the profile = done).
+- SALTON local test: episodes/salton-fix (temporary, delete before commit), prepare log = scratchpad prep.log.
+  IG follow state ~10:25 TR: 24 of 28 followed; left: mojavenps joshuatreenps bigbendnps isleroyalenps. dem.py: 3DEP circuit
+  breaker added (down for one view = AWS tiles for 15 min). Local test prepare running (task bc8n5aqfs, log scratchpad prep.log).
+- 2026-12-22 ~10:30 TR INSTAGRAM DONE: 28 official pages followed (profile shows "28 takip", 2.063 followers). Tab closed.
+- 2026-12-22 ~11:00 TR SALTON fixes (user's 5 notes) committed: readable opening (Bombay Beach photo, then the lake), camera never stops,
+  charts only while spoken, music without quiet starts + swallowed words lifted, closer labelled maps instead of blur, even lake water.
+  Checks: episode_check OK (with photos), chart sheet looked at, bed re-measured (median 0.1 dB). Next: stills of the changed spots on
+  Actions + full render, fetch -Delete, sound at 15:00 + freezedetect, then the user watches. NOT approved for upload yet.

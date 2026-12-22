@@ -1,3 +1,4 @@
+import {CardDrift} from '../components/CardDrift';
 import {Graticule} from '../components/Graticule';
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
@@ -362,11 +363,13 @@ export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 20%, rgba(245,166,35,0.07), transparent 60%)'}} />
 			<Graticule />
+			<CardDrift>
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
 				<Title text={chart.title} p={easeOut((frame - 4) / 18)} />
 				<rect x={150} y={190} width={220 * easeOut((frame - 8) / 24)} height={6} fill={colors.accent} />
 				{chart.second ? <TwoLines chart={chart} frame={frame} /> : chart.type === 'line' ? <Line chart={chart} frame={frame} /> : <Bars chart={chart} frame={frame} />}
 			</svg>
+			</CardDrift>
 		</AbsoluteFill>
 	);
 };

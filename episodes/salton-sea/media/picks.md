@@ -280,3 +280,4 @@ File:Wind turbines in the imperial valley, california.jpg | 2823x1852 | CC BY 4.
 File:Young Oklahoma mother, age 18, penniless, stranded in Imperial Valley, Callifornia - NARA - 195849.tif | 2000x1962 | Public domain
 File:Young penniless Oklahoma mother stranded in Imperial Valley, California, 8b31803.jpg | 4112x4091 | Public domain
 File:Young penniless Oklahoma mother stranded in Imperial Valley, California, 8b31803.tif | 4889x5132 | Public domain
+File:Tesla electric car recharging in Los Angeles, August 2020.jpg | 3768x1907 | CC BY 2.0

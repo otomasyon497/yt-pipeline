@@ -197,11 +197,23 @@ def born_from_map(prev: dict, u: dict, src, block: Path, photo: Path, fit: str) 
 
 
 def now_view(uid: str, now) -> tuple[dict | None, str | None]:
-    """Today's Sentinel-2 view of a then-and-now photo's spot (16:9 around lon/lat, `span` degrees wide)."""
+    """Today's satellite view of a then-and-now photo's spot (16:9 around lon/lat, `span` degrees wide): the aerial
+    photograph on close US views (Sentinel-2's 10 m pixels were a blur at 0.05 degrees: Bombay Beach, 2026-12-22)."""
+    import naip
     cx, cy = maps.unit_pt(now.lon, now.lat)
     w = now.span / 360.0
     h = w * HEIGHT / WIDTH
-    r = sentinel.mosaic((cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
+    box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    if now.span < maps.NAIP_MAX_SPAN and maps._season_or_recent(now.date):
+        try:
+            r = naip.mosaic(box, 2048, PUBLIC_MEDIA / f"{uid}_now.webp")
+        except Exception as exc:  # Sentinel-2 below instead
+            print(f"  now view {uid}: NAIP failed ({type(exc).__name__}: {exc}); Sentinel-2 instead")
+            r = None
+        if r:
+            maps._match_file(r, PUBLIC_MEDIA)
+            return {"src": r["src"], "year": str(max(r["years"])), "credit": naip.CREDIT}, None
+    r = sentinel.mosaic(box, 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
     if r is None:
         return None, f"no clear Sentinel-2 view for 'now' at {now.lon}, {now.lat}"
     years = sorted({d[:4] for d in r.get("dates", [])})
@@ -457,6 +469,8 @@ def prepare(slug: str) -> None:
                 if src.now is not None:  # then and now: today's satellite view of the same spot
                     spec, why = now_view(u["id"], src.now)
                     if spec:
+                        if spec.get("credit"):
+                            extra_credits.add(spec.pop("credit"))
                         extra.setdefault(u["id"], {})["now"] = spec
                     else:
                         photo_errors.append(f"{u['id']}: {why}")

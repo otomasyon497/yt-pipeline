@@ -32,6 +32,8 @@ REPEAT_GAP = 60.0  # seconds before the same photo or map view may come back
 PHOTO_MAX_USES = 2  # times one photo may appear in an episode (3 until 2026-11-14: the user found repeats boring)
 VIEW_MAX_USES = 2  # times one map view may appear in an episode (4 until 2026-11-14)
 STAT_MIN_SEC = 2.5  # a stat card shorter than this is a flash: the label never becomes readable
+CHART_LONG_SEC = 9.0  # a chart whose items do not come with the narration (reveal) stands still after ~5 s (Salton Sea 2:22)
+RELIEF_MIN_SPAN = 0.5  # degrees: a closer relief map (map_terrain) has nothing to show but a flat green blur
 STAT_LONG_SEC = 9.0  # a stat card held longer than this is a note: a still number card that long drags (Texas 5b)
 # A photo shot shorter than this flashes past: its on-screen title waits for the transition and TEXT_DELAY and then
 # needs ~0.9 s to be read, so it never appeared (Texas render 5b: rotunda 2.0 s, feedlot 1.6 s, wind farm 2.0 s).
@@ -132,6 +134,9 @@ def repeats(lay: dict) -> list[str]:
         if s["src"].type == "stat" and end - s["start"] > STAT_LONG_SEC:
             out.append(f"NOTE {s['id']}: stat card held {end - s['start']:.1f}s (over {STAT_LONG_SEC:.0f}s: cut to a "
                        f"picture of what the number is about)")
+        if s["src"].type == "chart" and not s["src"].chart.reveal and end - s["start"] > CHART_LONG_SEC:
+            out.append(f"{s['id']}: chart held {end - s['start']:.1f}s with everything drawn in the first seconds (max "
+                       f"{CHART_LONG_SEC:.0f}s): give it 'reveal' anchors up to the end of the sentence, or start it later")
         if s["src"].type == "photo" and end - s["start"] < PHOTO_MIN_SEC:
             out.append(f"{s['id']}: photo on screen {end - s['start']:.1f}s (min {PHOTO_MIN_SEC}s: shorter, it flashes "
                        f"past and its title never appears; move the next shot's anchor later or drop the photo)")
@@ -341,6 +346,24 @@ def photos(script) -> list[str]:
     return out
 
 
+def relief_close_ups(script) -> list[str]:
+    """Relief maps closer than RELIEF_MIN_SPAN: the blurred green blobs that opened Salton Sea and stood at 15:43 (user,
+    2026-12-22). Such a view belongs to a satellite block ("satellite": true: aerial photographs, 10 m imagery)."""
+    if not script.map_terrain:
+        return []
+    out = []
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for si, s in enumerate(p.shots, 1):
+                if s.type != "map" or not s.map or s.map.satellite:
+                    continue
+                for st in s.map.steps:
+                    if st.view and not st.compare and st.layer != "night" and st.view.span < RELIEF_MIN_SPAN:
+                        out.append(f"c{ci:02d}p{pi:02d}s{si:02d}: relief map only {st.view.span:g} degrees wide (min "
+                                   f"{RELIEF_MIN_SPAN:g}): a flat blur; make the shot \"satellite\": true or widen it")
+    return out
+
+
 def close_views(script) -> list[str]:
     """Close satellite map steps (push-ins included) that would show Sentinel-2, or Landsat before 2016, stretched past
     S2_STRETCH_MAX. maps.py gives an undated or season-window US view narrower than NAIP_MAX_SPAN NAIP's ~1 m
@@ -425,6 +448,8 @@ def main():
     else:
         problems += wipes
     notes = holds(script)
+    problems += [h for h in notes if ": chart held" in h]  # the user saw a frozen picture (Salton Sea 2:22)
+    notes = [h for h in notes if ": chart held" not in h]
     rep = repeats(lay)
     notes += [r[5:] for r in rep if r.startswith("NOTE ")]
     problems += [r for r in rep if not r.startswith("NOTE ")]
@@ -444,6 +469,7 @@ def main():
         print("  note (review, not an error): " + n)
     problems += compares(script)
     problems += route_ends(script)
+    problems += relief_close_ups(script)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)

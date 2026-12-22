@@ -9,6 +9,7 @@ joins (that silence + PARA_PAUSE 0.38 s) ran 0.38-1.30 s and sounded like separa
   - holds the closing silence to TAIL_MIN-TAIL_MAX, so a join is 0.62-0.78 s: a little longer than a full stop,
     as a paragraph break is in a single take, with some natural variation;
   - matches the speech level to TARGET_DB (within +-MAX_GAIN_DB);
+  - lifts words the narrator swallowed (ride: up to RIDE_MAX dB, speech only), as an engineer rides the fader;
   - fades the very edges so no join can click.
 Word timings move by the lead-in change (returned as `shift`).
 """
@@ -21,6 +22,11 @@ TAIL_MIN, TAIL_MAX = 0.24, 0.40
 TARGET_DB = -20.0   # speech RMS (active windows) of the channel voice, dBFS
 MAX_GAIN_DB = 1.5
 FADE = 0.008
+# "and it might" at 15:00 of Salton Sea was read 8 dB under its own paragraph and dropped out over the music (user,
+# 2026-12-22). Words more than RIDE_FROM dB under the paragraph's level come up by RIDE_SLOPE of the rest; louder ones,
+# pauses and breaths (RIDE_OFF dB down and lower) stay as they are.
+RIDE_FROM, RIDE_SLOPE, RIDE_MAX, RIDE_OFF = 3.5, 0.8, 6.0, 20.0
+RIDE_WIN = 0.30     # s, about a word
 
 
 def _levels(x: np.ndarray, rate: int) -> np.ndarray:
@@ -45,6 +51,25 @@ def _drop_end_burst(x: np.ndarray, rate: int) -> np.ndarray:
     return x
 
 
+def ride(x: np.ndarray, rate: int, level: float) -> np.ndarray:
+    """Float speech with its quiet words lifted towards `level` (dB, active speech of the paragraph)."""
+    w = int(rate * WIN)
+    n = len(x) // w
+    if n < 50:
+        return x
+    p = (x[: n * w].reshape(n, w) ** 2).mean(1)
+    voiced = (10 * np.log10(p + 1e-12) > ACTIVE_DB).astype(np.float32)
+    k = np.hanning(int(RIDE_WIN / WIN) + 2)[1:-1]
+    seen = np.convolve(voiced, k, "same")
+    short = 10 * np.log10(np.convolve(p * voiced, k, "same") / np.maximum(seen, 1e-6) + 1e-12)  # level of the word here
+    deficit = level - short
+    gain = np.clip((deficit - RIDE_FROM) * RIDE_SLOPE, 0.0, RIDE_MAX)
+    gain *= np.clip((RIDE_OFF - deficit) / 6.0, 0.0, 1.0) * (seen > 0.15 * k.sum())
+    s = np.hanning(17)[1:-1]
+    gain = np.convolve(np.pad(gain, 7, mode="edge"), s / s.sum(), "valid")  # 150 ms: no step inside a word
+    return x * 10 ** (np.interp(np.arange(len(x)) / w, np.arange(n) + 0.5, gain) / 20).astype(np.float32)
+
+
 def shape(audio: np.ndarray, rate: int) -> tuple[np.ndarray, float]:
     """int16 paragraph audio -> (shaped int16 audio, shift in seconds to add to every word time)."""
     x = _drop_end_burst(audio.astype(np.float32) / 32768, rate)
@@ -66,6 +91,7 @@ def shape(audio: np.ndarray, rate: int) -> tuple[np.ndarray, float]:
     level = 10 * np.log10(np.mean(10 ** (speech[speech > ACTIVE_DB] / 10)))
     gain = float(np.clip(TARGET_DB - level, -MAX_GAIN_DB, MAX_GAIN_DB))
     y *= 10 ** (gain / 20)
+    y = np.clip(ride(y, rate, level + gain), -0.98, 0.98)
     f = min(int(rate * FADE), len(y) // 2)
     if f:
         ramp = np.linspace(0.0, 1.0, f, dtype=np.float32)

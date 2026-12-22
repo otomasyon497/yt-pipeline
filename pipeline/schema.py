@@ -205,7 +205,9 @@ class Measure(BaseModel):
 class View(BaseModel):
     lon: float
     lat: float
-    span: float = Field(gt=0.03, le=360)  # degrees of longitude across the frame (Sentinel-2 holds up to ~0.05)
+    # degrees of longitude across the frame. Sentinel-2 holds up to ~0.12; closer only NAIP (US, satellite blocks, ~0.6-1 m:
+    # 0.016 is its own pixel size). episode_check.close_views refuses the rest.
+    span: float = Field(gt=0.012, le=360)
 
 
 class Compare(BaseModel):

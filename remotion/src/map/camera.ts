@@ -31,6 +31,10 @@ export const flight = (a: View, b: View, rho: number) => {
 
 // Camera over the whole block: eased flights between keyframes, then a slow push-in while holding.
 export const HOLD_DRIFT_SEC = 16;
+// Seconds' worth of push-in after `held` s: 16 s in, then eased back out over 16 s, in again, and so on. It used to stop
+// at 16 s and the map froze (Salton Sea 1:34-2:00, user 2026-12-22). pipeline/maps.py hold_drift() mirrors this.
+export const holdDrift = (held: number) =>
+	held <= HOLD_DRIFT_SEC ? held : (HOLD_DRIFT_SEC * (1 + Math.cos((Math.PI * (held - HOLD_DRIFT_SEC)) / HOLD_DRIFT_SEC))) / 2;
 export const makeCamera = (keys: CamKey[], rho: number, drift: number, fps: number) => {
 	const sorted = [...keys].sort((p, q) => p.start - q.start);
 	const flights: ((t: number) => View)[] = [];
@@ -41,7 +45,7 @@ export const makeCamera = (keys: CamKey[], rho: number, drift: number, fps: numb
 		const held = Math.max(0, f - key.start - key.frames) / fps;
 		// the push-in runs up to 16 s (was 9: the 15-s closing map stood still for its last 6 s, user 2026-12-12);
 		// pipeline/maps.py camera_at() mirrors this
-		return {x: v.x, y: v.y, w: v.w * Math.exp(-drift * Math.min(held, HOLD_DRIFT_SEC))};
+		return {x: v.x, y: v.y, w: v.w * Math.exp(-drift * holdDrift(held))};
 	};
 	sorted.forEach((key, k) => {
 		const from = k === 0 ? {x: key.x, y: key.y, w: key.w} : segment(k - 1, key.start);

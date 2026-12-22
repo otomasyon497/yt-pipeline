@@ -52,12 +52,24 @@ PH_GEO = pick("J.M. Leathers")
 PH_MUD = pick("Salton Sea mud volcano.jpg")
 PH_DUST = pick("Dust to dust")
 PH_LANDSAT = pick("The Imperial Valley as seen by Landsat 8")
+PH_CLUB2009 = pick("Salton Sea Yacht Club Ruins")  # 33.5196, -115.9379 = the North Shore yacht club, before its repair
+PH_AIR2016 = pick("Salton Sea from Air in 2016 02")
+PH_VENT = pick("Carbon dioxide vent at Salton Sea")
+PH_EV = pick("Tesla electric car recharging in Los Angeles")
 
 # ------------------------------------------------------------------ views
 WIDE = near(-115.85, 33.2, 2.5)          # Palm Springs to Mexicali, the lake in the middle
 NIGHT = near(-115.85, 33.2, 2.6)
 LAKEV = near(-115.83, 33.32, 0.95)       # the whole lake
-BOMV = near(-115.73, 33.35, 0.24)        # Bombay Beach and its flats
+STORMV = near(-114.9, 30.2, 19.5)        # Baja California to the lake: Kathleen's way in, 1976
+STORML = near(-114.9, 30.6, 15.2)        # ...the part its line is drawn in
+TOWNV = near(-115.9, 33.29, 1.78)       # the lake and its two flooded towns
+DRAINV = near(-115.72, 33.02, 2.1)      # the lake and the two rivers that bring it farm water
+RISEV = near(-115.76, 33.24, 1.95)
+DRAINL = near(-115.6, 32.92, 1.45)      # ...the part of the two rivers that is drawn
+MUDW = near(-115.555, 33.262, 0.2)       # Niland and the mud spring, from the air
+MUDV = near(-115.5778, 33.2846, 0.016)   # the mud spring, the railroad and State Route 111
+MUDL = near(-115.5778, 33.2846, 0.0125)  # ...the part of it the two lines are drawn in (ends well inside the frame)
 SHOREV = near(-115.85, 33.38, 0.75)      # the shore towns
 GAUGEV = near(-115.75, 33.2, 0.6)        # south end, Westmorland
 FLATV = near(-115.66, 33.19, 0.3)        # south-east shore flats, 2019 vs 2025
@@ -115,6 +127,10 @@ YUMA = pin("Yuma", -114.6277, 32.6927)
 WENDOVER = pin("Wendover, Utah", -114.0367, 40.7369)
 SLAB = pin("Slab City", -115.4664, 33.2592)
 SALVM = pin("Salvation Mountain", -115.4729, 33.2542)
+GAUGE = pin("Westmorland gauge", -115.6731, 33.1538)  # USGS 10254005 (NWIS site file)
+MUDSP = pin("Mud spring", -115.57692, 33.28499)  # Niland Geyser, its place before it moved (Lynch & Hudnut 2008, W9)
+VALI = place("Imperial Valley", -115.5, 32.93, "Imperial Valley", "label")
+VALC = place("Coachella Valley", -116.27, 33.72, "Coachella Valley", "label")
 
 
 def call(lon, lat, value, label=None, **kw):
@@ -137,6 +153,11 @@ LINES = {
     "new": [[-115.5, 32.6], [-115.5, 32.68], [-115.6, 32.8], [-115.62, 32.98], [-115.66, 33.08], [-115.7, 33.11]],
     "alamo": [[-115.33, 32.67], [-115.38, 32.81], [-115.52, 32.98], [-115.53, 33.12], [-115.6, 33.19]],
     "aac": [[-114.47, 32.88], [-114.62, 32.73], [-114.8, 32.7], [-115.1, 32.7], [-115.4, 32.68]],
+    # Kathleen, Sept 9-11, 1976: NHC best track (HURDAT2, public domain), as far as the lake
+    "kathleen": [[-113.3, 23.0], [-114.0, 25.0], [-114.8, 27.5], [-115.5, 30.0], [-115.9, 31.3], [-116.0, 32.5], [-116.03, 33.3]],
+    # US Census TIGER/Line (public domain) beside the mud spring near Niland
+    "rail": [[-115.59476, 33.30518], [-115.5939, 33.30412], [-115.59164, 33.30129], [-115.59134, 33.30092], [-115.59049, 33.29985], [-115.5893, 33.2984], [-115.58572, 33.29404], [-115.58452, 33.29259], [-115.58341, 33.29121], [-115.58008, 33.28707], [-115.57928, 33.28608], [-115.57896, 33.28569], [-115.57871, 33.28539], [-115.57274, 33.27799], [-115.57157, 33.27657], [-115.56809, 33.27232], [-115.5672, 33.27123], [-115.56693, 33.2709], [-115.5657, 33.26935], [-115.56444, 33.26778], [-115.56272, 33.26602], [-115.56158, 33.26512], [-115.56138, 33.26496], [-115.55993, 33.26404], [-115.5598, 33.26396], [-115.55943, 33.26378], [-115.55872, 33.26371]],
+    "sr111": [[-115.59677, 33.30727], [-115.59675, 33.30724], [-115.5967, 33.30718], [-115.59668, 33.30715], [-115.59643, 33.30684], [-115.59567, 33.30591], [-115.59542, 33.3056], [-115.59449, 33.30445], [-115.59186, 33.30119], [-115.59171, 33.301], [-115.59079, 33.29985], [-115.59045, 33.29944], [-115.58961, 33.2984], [-115.58608, 33.29404], [-115.58542, 33.29323], [-115.5849, 33.29259], [-115.58031, 33.28689], [-115.57952, 33.28592], [-115.5793, 33.28565], [-115.57909, 33.28539], [-115.57898, 33.28525], [-115.57377, 33.27882], [-115.57305, 33.27793], [-115.5696, 33.27366], [-115.56738, 33.2709], [-115.5671, 33.27054], [-115.56614, 33.26936], [-115.56496, 33.2679], [-115.56414, 33.26701], [-115.56351, 33.26637], [-115.56296, 33.26589], [-115.56218, 33.26527], [-115.56203, 33.26516], [-115.56171, 33.26491], [-115.56082, 33.26431], [-115.56041, 33.26406], [-115.56033, 33.26401], [-115.56012, 33.26389], [-115.56005, 33.26385], [-115.56, 33.26382], [-115.55995, 33.26379], [-115.55987, 33.26375], [-115.55983, 33.26372], [-115.55956, 33.26358], [-115.55922, 33.26341], [-115.55764, 33.26268], [-115.55687, 33.26234]],
     "colorado": [[-114.47, 32.9], [-114.6, 32.75], [-114.72, 32.62], [-114.8, 32.45], [-114.85, 32.3]],
 }
 
@@ -179,14 +200,15 @@ def BS():
 
 # ================================================================== Hook
 P("P0",
-  m(0, v(BOMV, places=[BOMBAY]),
-    step("Bombay Beach under water", view=BOMV, highlight=[BOMC], places=[BOMBAY]),
-    step("on the shore of", view=LAKEV, highlight=[REG], places=[BOMBAY]),
-    step("But today the lake", view=LAKEV, highlight=[REG, BOMC], places=[BOMBAY],
-         callouts=[call(-115.45, 33.55, "-15 FT", "SINCE 2003", color="red")]),
-    step("Look south on the", view=WIDE, highlight=[REG], places=[MEXICALI],
+  # 2026-12-22, user: a 0.24-degree relief close-up opened the video as a green blur. Now the town itself, then the lake.
+  photo(0, PH_BOMTRAIL, "Bombay Beach, 2008", crop=(0.06, 0.0, 0.87, 1.0)),
+  m("Bombay Beach under water", v(LAKEV, highlight=[REG], places=[BOMBAY]),
+    step("But today the lake", view=LAKEV, places=[BOMBAY],
+         callouts=[call(-116.13, 33.24, "-15 FT", "LAKE LEVEL SINCE 2003", color="red")])),
+  m("Look south on the", v(near(-115.85, 33.13, 3.7), highlight=[REG], places=[MEXICALI]),
+    step("over a million live", places=[MEXICALI],
          callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold")]),
-    step("Around this whole lake", view=WIDE, highlight=[REGR] + SHORE + [NILC], places=[MEXICALI],
+    step("Around this whole lake", highlight=[REGR] + SHORE + [NILC], places=[MEXICALI],
          callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold"),
                    call(-116.45, 33.25, "~10,000", "AROUND THE LAKE", color="red")]), cut=False))
 P("P1",
@@ -213,13 +235,25 @@ P("P3b",
     step("Add them all up,", places=[SALTONC, NSHORE, BOMBAY],
          callouts=[call(-116.2, 33.25, "10,607", "ALL SHORE TOWNS, 2020", color="red")])))
 P("P4",
-  m(0, v(LK(), highlight=[REG, BOMC, SCC], places=[BOMBAY, SALTONC]), year=1976),
-  photo("Marinas, motels and beach", PH_BOMTRAIL, "Bombay Beach, 2008"))
+  m(0, v(STORMV, highlight=[REG]),
+    step("In September 1976, Tropical", view=STORMV,
+         routes=[line("kathleen", "Tropical Storm Kathleen, September 1976", "red", 4.0, on=STORML)])),
+  m("on the desert, and", v(TOWNV, highlight=[REG]),
+    step("Bombay Beach and Salton", view=TOWNV, highlight=[BOMC, SCC], places=[BOMBAY, SALTONC]),
+    step("A year later, Tropical", view=TOWNV, places=[BOMBAY, SALTONC],
+         callouts=[call(-115.3, 33.42, "DOREEN", "TROPICAL STORM, AUGUST 1977", color="blue")]),
+    step("the farm drains and", view=DRAINV, routes=[line("new", "New River", "blue", 2.0, on=DRAINL),
+                                                     line("alamo", "Alamo River", "blue", 2.0, on=DRAINL)]), cut=False),
+  photo("Marinas, motels and beach", PH_CLUB2009, "North Shore Yacht Club, c. 2009", crop=(0.0, 0.0, 0.593, 1.0)))
 P("P5",
-  chart(0, "Lake surface, feet (sea level = 0)", "",
-        [[str(y), round(LEVEL[y], 1)] for y in LEVEL_YEARS], "USGS gauge 10254005", kind="line",
-        highlight=0),
-  m("and it has fallen", v(GAUGEV, highlight=[REG], places=[WESTM])))
+  m(0, v(RISEV, highlight=[REG]),
+    step("The gauge near Westmorland,", view=GAUGEV, places=[GAUGE]),
+    step("recorded its highest level", view=GAUGEV, places=[GAUGE],
+         callouts=[call(-115.55, 33.235, "-226.6 FT", "THIS GAUGE'S HIGHEST, APRIL 1995", color="gold")])),
+  chart("Then the water turned", "Lake surface, yearly average, feet (sea level = 0)", "",
+        [[str(y), round(LEVEL[y], 1)] for y in LEVEL_YEARS], "USGS gauge 10254005", kind="line", highlight=0,
+        reveal=["turned around, and", "since 2003 it", "has dropped about", "fifteen feet, and", "and it has fallen",
+                "almost twice as", "fast since 2018", "2018 as it", "as it did"]))
 P("P6",
   satm(0, {"view": FLATV, "compare": {"before": "2019-04-01/2019-06-15", "after": "2025-04-01/2025-06-15",
                                        "label_before": "SPRING 2019", "label_after": "SPRING 2025", "seconds": 3.0}}),
@@ -260,7 +294,9 @@ P("P11b",
 P("P12",
   stat(0, "1924 & 1928", "the land under the lake set aside as a permanent drainage reservoir",
        "Public Water Reserve Orders 90 and 114 (Reclamation chronology)"),
-  m("And in 1968, a", v(LK(), highlight=[REGR], places=[BRAWLEY, INDIO]), year=1968))
+  m("set aside the land", v(near(-115.86, 33.28, 1.6), highlight=[REGR]),
+    step("for the farms of", places=[VALI, VALC])),
+  m("And in 1968, a", v(LK(), highlight=[REGR], places=[VALI, VALC]), year=1968, cut=False))
 P("P13",
   m(0, v(BS(), highlight=[REG],
          arrows=[arrow((-115.5, 32.75), (-115.65, 33.15), "blue", "FARM RUNOFF"),
@@ -352,29 +388,35 @@ P("P26c",
 P("P27",
   photo(0, PH_LANDSAT, "The Imperial Valley from Landsat 8, April 2023"),
   m("fed by the All-American", v(AACV, highlight=[REGN], places=[YUMA, CALEX],
-                                 routes=[line("aac", "All-American Canal", "blue", 3.0, on=AACV)])),
-  stat("Its irrigation district has", "3.1 million", "acre-feet of Colorado River water a year: the Imperial Irrigation District",
-       "QSA / IID"))
+                                 routes=[line("aac", "All-American Canal", "blue", 3.0, on=AACV)]),
+    step("Its irrigation district has", highlight=[IMPCO])),
+  stat("of Colorado River water", "3.1 million", "acre-feet of Colorado River water a year: the Imperial Irrigation District",
+       "QSA / IID"),
+  photo("and every drop of", PH_AIR2016, "Farm fields around the Salton Sea, 2016", crop=(0.19, 0.39, 1.0, 0.997)))
 P("P28",
   m(0, v(SOCALV, highlight=[REG, IMPCO], places=[SD, LA]), year=2003),
   m("and sell what they", v(SOCALV, highlight=[REG, IMPCO], places=[SD, LA],
                             arrows=[arrow((-115.6, 32.85), (-117.05, 32.75), "blue", "WATER SOLD TO THE COAST", 0.25)])))
 P("P29",
-  chart(0, "The lake since 2003, feet (sea level = 0)", "",
+  chart(0, "Since 2003, yearly average, feet (sea level = 0)", "",
         [[str(y), round(LEVEL[y], 1)] for y in (2003, 2005, 2007, 2009, 2011, 2013, 2015, 2017, 2021, 2025)],
-        "USGS gauge 10254005", kind="line", highlight=0))
+        "USGS gauge 10254005", kind="line", highlight=0,
+        reveal=["extra water to", "for fifteen years.", "That mitigation water", "ended in the", "last days of", "and the gauge",
+                "what happened next:", "has been falling", "faster ever since."]))
 P("P29b",
   stat(0, "~1 ft a year", "how fast the lake has dropped since 2018 (half a foot before)", "USGS gauge 10254005"),
   stat("and in July 2026", "-244 ft", "the lake surface, July 25, 2026", "USGS gauge 10254005"),
   chart("In 2025, the state", "Water reaching the sea, thousand acre-feet", "",
-        [["2023", 987], ["2024", 906], ["2025", 890]], "California Natural Resources Agency, SSMP 2026", highlight=2))
+        [["2023", 987], ["2024", 906], ["2025", 890]], "California Natural Resources Agency, SSMP 2026", highlight=2,
+        reveal=["eight hundred and ninety"]))
 P("P30",
   satm(0, {"view": fresh(FLATV), "compare": {"before": "2018-06-01/2018-08-15", "after": "2025-06-01/2025-08-15",
                                               "label_before": "SUMMER 2018", "label_after": "SUMMER 2025", "seconds": 3.0}}),
   photo("and when the desert", PH_DUST, "Bombay Beach, 2017", from_map=[-115.7294, 33.3511]))
 P("P31",
   m(0, v(LK(), highlight=[REGR] + SHORE + [NILC])),
-  stat("found that about one", "24 %", "of 722 children had asthma (about 8 % nationally)", "USC-led study, Environmental Research 2024"))
+  stat("found that about one", "24 %", "of 722 children had asthma (about 8 % nationally)", "USC-led study, Environmental Research 2024"),
+  m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE, places=[BOMBAY, SALTONC, NSHORE, DSHORES])))
 P("P31b",
   photo(0, PH_DITCH, "Near Salton City, 2014"),
   photo("So the families who", PH_BOMSUN, "Bombay Beach"))
@@ -390,9 +432,19 @@ P("P33",
   photo("Since 1982, power plants", PH_GEO, "A geothermal power plant on the south shore", from_map=[-115.6, 33.17]))
 P("P33b",
   photo(0, PH_MUD, "A mud volcano near Niland"),
-  m("In 2019, Caltrans closed", v(near(-115.52, 33.25, 0.35), highlight=[NILC], places=[NILAND]), year=2019))
+  satm("that people had known", v(MUDW, places=[NILAND, MUDSP]),
+       step("began to travel around", view=MUDV, places=[MUDSP]),
+       step("creeping across the desert", view=MUDV, places=[MUDSP],
+            arrows=[arrow((-115.57683, 33.28493), (-115.57785, 33.28448), "red", "MOVING SINCE ABOUT 2016", 0.0)]),
+       step("the main railroad line", view=MUDV, routes=[line("rail", "Union Pacific Railroad", "accent", 1.2, on=MUDL)]),
+       step("and State Route 111.", view=MUDV, routes=[line("sr111", "Highway 111", "red", 1.2, on=MUDL)]),
+       step("closed the highway for", view=MUDV, callouts=[call(-115.5828, 33.2826, "CLOSED", "FOR TWO WEEKS, 2019", color="red")]),
+       step("eleven point seven million", view=MUDV, callouts=[call(-115.5725, 33.2872, "$11.7M", "DETOUR AND CHANNELS", color="gold")]),
+       text="Aerial photo, 2022"))
 P("P34",
-  stat(0, "3.4 million t", "lithium in the brine under the lake (estimate)", "Lawrence Berkeley National Laboratory, 2023"),
+  photo(0, PH_EV, "An electric car charging in Los Angeles, 2020"),
+  photo("In 2023, a study", PH_VENT, "Gas from below bubbles up by the Salton Sea (USGS, 2004)"),
+  stat("estimated that the deposits", "3.4 million t", "lithium in the brine under the lake (estimate)", "Lawrence Berkeley National Laboratory, 2023"),
   stat("enough for more than", "375 million", "electric car batteries", "Lawrence Berkeley National Laboratory, 2023"))
 P("P35",
   satm(0, v(near(-115.58, 33.19, 0.32))),

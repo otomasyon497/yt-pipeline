@@ -31,48 +31,23 @@
      "text": "In 1976, a tropical storm put the whole town of Bombay Beach under water, on the shore of the Salton Sea, a lake bigger than Lake Tahoe. But today the lake is fifteen feet lower, and its shore is walking away from the town. Look south on the map: across the border, over a million live in Mexicali. Around this whole lake live about 10,000. So why does almost nobody live at the Salton Sea?",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:BombayBeach2008.jpg",
+       "on_screen_text": "Bombay Beach, 2008",
+       "photo_crop": [
+        0.06,
+        0.0,
+        0.87,
+        1.0
+       ]
+      },
+      {
+       "type": "map",
+       "at": "Bombay Beach under water",
        "map": {
         "steps": [
          {
-          "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.24
-          },
-          "places": [
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           }
-          ]
-         },
-         {
-          "at": "Bombay Beach under water",
-          "view": {
-           "lon": -115.73,
-           "lat": 33.35,
-           "span": 0.24
-          },
-          "highlight": [
-           "file:place_bombay_beach.geojson@red"
-          ],
-          "places": [
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           }
-          ]
-         },
-         {
-          "at": "on the shore of",
           "view": {
            "lon": -115.832,
            "lat": 33.315,
@@ -94,14 +69,10 @@
          {
           "at": "But today the lake",
           "view": {
-           "lon": -115.832,
-           "lat": 33.315,
-           "span": 1.607
+           "lon": -115.83,
+           "lat": 33.32,
+           "span": 0.95
           },
-          "highlight": [
-           "file:region.geojson@blue",
-           "file:place_bombay_beach.geojson@red"
-          ],
           "places": [
            {
             "name": "Bombay Beach",
@@ -114,25 +85,45 @@
           "callouts": [
            {
             "where": [
-             -115.45,
-             33.55
+             -116.13,
+             33.24
             ],
             "value": "-15 FT",
-            "label": "SINCE 2003",
+            "label": "LAKE LEVEL SINCE 2003",
             "color": "red"
            }
           ]
-         },
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Look south on the",
+       "map": {
+        "steps": [
          {
-          "at": "Look south on the",
           "view": {
-           "lon": -115.85,
-           "lat": 33.069,
-           "span": 3.474
+           "lon": -115.665,
+           "lat": 33.204,
+           "span": 3.996
           },
           "highlight": [
            "file:region.geojson@blue"
           ],
+          "places": [
+           {
+            "name": "Mexicali",
+            "lon": -115.4545,
+            "lat": 32.6245,
+            "kind": "city",
+            "label": "Mexicali"
+           }
+          ]
+         },
+         {
+          "at": "over a million live",
           "places": [
            {
             "name": "Mexicali",
@@ -152,15 +143,15 @@
             "label": "MEXICALI, 2020",
             "color": "gold"
            }
-          ]
+          ],
+          "view": {
+           "lon": -115.665,
+           "lat": 33.204,
+           "span": 3.996
+          }
          },
          {
           "at": "Around this whole lake",
-          "view": {
-           "lon": -115.85,
-           "lat": 33.083,
-           "span": 3.585
-          },
           "highlight": [
            "file:region.geojson@red",
            "file:place_salton_city.geojson@red",
@@ -198,7 +189,12 @@
             "label": "AROUND THE LAKE",
             "color": "red"
            }
-          ]
+          ],
+          "view": {
+           "lon": -115.665,
+           "lat": 33.204,
+           "span": 3.996
+          }
          }
         ]
        }
@@ -542,12 +538,79 @@
         "steps": [
          {
           "view": {
-           "lon": -115.83,
-           "lat": 33.32,
-           "span": 1.75
+           "lon": -114.9,
+           "lat": 30.898,
+           "span": 19.726
           },
           "highlight": [
-           "file:region.geojson@blue",
+           "file:region.geojson@blue"
+          ]
+         },
+         {
+          "at": "In September 1976, Tropical",
+          "view": {
+           "lon": -114.9,
+           "lat": 30.508,
+           "span": 20.884
+          },
+          "routes": [
+           {
+            "from": [
+             -114.8644,
+             27.7299
+            ],
+            "via": [
+             [
+              -115.5,
+              30.0
+             ],
+             [
+              -115.9,
+              31.3
+             ],
+             [
+              -116.0,
+              32.5
+             ]
+            ],
+            "to": [
+             -116.03,
+             33.3
+            ],
+            "mode": "line",
+            "label": "Tropical Storm Kathleen, September 1976",
+            "color": "red",
+            "seconds": 4.0
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "on the desert, and",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.9,
+           "lat": 33.29,
+           "span": 1.78
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ]
+         },
+         {
+          "at": "Bombay Beach and Salton",
+          "view": {
+           "lon": -115.9,
+           "lat": 33.29,
+           "span": 1.78
+          },
+          "highlight": [
            "file:place_bombay_beach.geojson@red",
            "file:place_salton_city.geojson@red"
           ],
@@ -567,17 +630,126 @@
             "label": "Salton City"
            }
           ]
+         },
+         {
+          "at": "A year later, Tropical",
+          "view": {
+           "lon": -115.9,
+           "lat": 33.29,
+           "span": 1.78
+          },
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           },
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.3,
+             33.42
+            ],
+            "value": "DOREEN",
+            "label": "TROPICAL STORM, AUGUST 1977",
+            "color": "blue"
+           }
+          ]
+         },
+         {
+          "at": "the farm drains and",
+          "view": {
+           "lon": -115.72,
+           "lat": 32.931,
+           "span": 2.172
+          },
+          "routes": [
+           {
+            "from": [
+             -115.5,
+             32.653
+            ],
+            "via": [
+             [
+              -115.5,
+              32.68
+             ],
+             [
+              -115.6,
+              32.8
+             ],
+             [
+              -115.62,
+              32.98
+             ],
+             [
+              -115.66,
+              33.08
+             ]
+            ],
+            "to": [
+             -115.7,
+             33.11
+            ],
+            "mode": "line",
+            "label": "New River",
+            "color": "blue",
+            "seconds": 2.0
+           },
+           {
+            "from": [
+             -115.33,
+             32.67
+            ],
+            "via": [
+             [
+              -115.38,
+              32.81
+             ],
+             [
+              -115.52,
+              32.98
+             ],
+             [
+              -115.53,
+              33.12
+             ]
+            ],
+            "to": [
+             -115.597,
+             33.187
+            ],
+            "mode": "line",
+            "label": "Alamo River",
+            "color": "blue",
+            "seconds": 2.0
+           }
+          ]
          }
-        ],
-        "cut": true
-       },
-       "year": 1976
+        ]
+       }
       },
       {
        "type": "photo",
        "at": "Marinas, motels and beach",
-       "photo": "File:BombayBeach2008.jpg",
-       "on_screen_text": "Bombay Beach, 2008"
+       "photo": "File:Salton Sea Yacht Club Ruins - panoramio.jpg",
+       "on_screen_text": "North Shore Yacht Club, c. 2009",
+       "photo_crop": [
+        0.0,
+        0.0,
+        0.593,
+        1.0
+       ]
       }
      ]
     },
@@ -585,11 +757,75 @@
      "text": "The sea kept rising, slowly, until the middle of the 1990s. The gauge near Westmorland, at the south end, recorded its highest level in April 1995, more than two hundred and twenty-six feet below sea level. Then the water turned around, and since 2003 it has dropped about fifteen feet, and it has fallen almost twice as fast since 2018 as it did before.",
      "shots": [
       {
-       "type": "chart",
+       "type": "map",
        "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.76,
+           "lat": 33.24,
+           "span": 1.95
+          },
+          "highlight": [
+           "file:region.geojson@blue"
+          ]
+         },
+         {
+          "at": "The gauge near Westmorland,",
+          "view": {
+           "lon": -115.75,
+           "lat": 33.2,
+           "span": 0.6
+          },
+          "places": [
+           {
+            "name": "Westmorland gauge",
+            "lon": -115.6731,
+            "lat": 33.1538,
+            "kind": "pin",
+            "label": "Westmorland gauge"
+           }
+          ]
+         },
+         {
+          "at": "recorded its highest level",
+          "view": {
+           "lon": -115.75,
+           "lat": 33.2,
+           "span": 0.6
+          },
+          "places": [
+           {
+            "name": "Westmorland gauge",
+            "lon": -115.6731,
+            "lat": 33.1538,
+            "kind": "pin",
+            "label": "Westmorland gauge"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.55,
+             33.235
+            ],
+            "value": "-226.6 FT",
+            "label": "THIS GAUGE'S HIGHEST, APRIL 1995",
+            "color": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "chart",
+       "at": "Then the water turned",
        "chart": {
         "type": "line",
-        "title": "Lake surface, feet (sea level = 0)",
+        "title": "Lake surface, yearly average, feet (sea level = 0)",
         "unit": "",
         "data": [
          [
@@ -634,35 +870,18 @@
          ]
         ],
         "source": "USGS gauge 10254005",
-        "highlight": 0
-       }
-      },
-      {
-       "type": "map",
-       "at": "and it has fallen",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -115.832,
-           "lat": 33.278,
-           "span": 1.889
-          },
-          "highlight": [
-           "file:region.geojson@blue"
-          ],
-          "places": [
-           {
-            "name": "Westmorland",
-            "lon": -115.6214,
-            "lat": 33.0372,
-            "kind": "pin",
-            "label": "Westmorland"
-           }
-          ]
-         }
-        ],
-        "cut": true
+        "highlight": 0,
+        "reveal": [
+         "turned around, and",
+         "since 2003 it",
+         "has dropped about",
+         "fifteen feet, and",
+         "and it has fallen",
+         "almost twice as",
+         "fast since 2018",
+         "2018 as it",
+         "as it did"
+        ]
        }
       }
      ]
@@ -718,9 +937,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.9,
-           "lat": 33.26,
-           "span": 1.9
+           "lon": -115.83,
+           "lat": 33.32,
+           "span": 1.75
           },
           "highlight": [
            "file:region.geojson@red"
@@ -925,9 +1144,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.76,
-           "lat": 33.38,
-           "span": 2.0
+           "lon": -115.9,
+           "lat": 33.26,
+           "span": 1.9
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -966,9 +1185,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.8,
-           "lat": 33.287,
-           "span": 2.077
+           "lon": -115.76,
+           "lat": 33.38,
+           "span": 2.0
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -1273,37 +1492,79 @@
       },
       {
        "type": "map",
+       "at": "set aside the land",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.86,
+           "lat": 33.315,
+           "span": 1.607
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         },
+         {
+          "at": "for the farms of",
+          "places": [
+           {
+            "name": "Imperial Valley",
+            "lon": -115.5,
+            "lat": 32.93,
+            "kind": "label",
+            "label": "Imperial Valley"
+           },
+           {
+            "name": "Coachella Valley",
+            "lon": -116.27,
+            "lat": 33.72,
+            "kind": "label",
+            "label": "Coachella Valley"
+           }
+          ],
+          "view": {
+           "lon": -115.885,
+           "lat": 33.319,
+           "span": 3.052
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
        "at": "And in 1968, a",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -115.925,
-           "lat": 33.344,
-           "span": 2.867
+           "lon": -115.825,
+           "lat": 33.319,
+           "span": 3.052
           },
           "highlight": [
            "file:region.geojson@red"
           ],
           "places": [
            {
-            "name": "Brawley",
-            "lon": -115.5303,
-            "lat": 32.9787,
-            "kind": "pin",
-            "label": "Brawley"
+            "name": "Imperial Valley",
+            "lon": -115.5,
+            "lat": 32.93,
+            "kind": "label",
+            "label": "Imperial Valley"
            },
            {
-            "name": "Indio",
-            "lon": -116.2156,
-            "lat": 33.7206,
-            "kind": "pin",
-            "label": "Indio"
+            "name": "Coachella Valley",
+            "lon": -116.27,
+            "lat": 33.72,
+            "kind": "label",
+            "label": "Coachella Valley"
            }
           ]
          }
-        ],
-        "cut": true
+        ]
        },
        "year": 1968
       }
@@ -1749,9 +2010,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.7,
-           "lat": 33.3,
-           "span": 2.2
+           "lon": -115.95,
+           "lat": 33.34,
+           "span": 1.85
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -1837,9 +2098,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.86,
-           "lat": 33.357,
-           "span": 2.0
+           "lon": -115.7,
+           "lat": 33.3,
+           "span": 2.2
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -1969,9 +2230,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.78,
-           "lat": 33.28,
-           "span": 2.3
+           "lon": -115.86,
+           "lat": 33.357,
+           "span": 2.0
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -2090,9 +2351,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.92,
-           "lat": 33.272,
-           "span": 2.153
+           "lon": -115.78,
+           "lat": 33.28,
+           "span": 2.3
           },
           "highlight": [
            "file:region.geojson@blue",
@@ -2423,9 +2684,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.74,
-           "lat": 33.36,
-           "span": 1.95
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           },
           "highlight": [
            "file:region.geojson@neutral",
@@ -2463,9 +2724,9 @@
            }
           ],
           "view": {
-           "lon": -115.74,
-           "lat": 33.36,
-           "span": 1.95
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           }
          },
          {
@@ -2482,9 +2743,9 @@
            }
           ],
           "view": {
-           "lon": -115.74,
-           "lat": 33.36,
-           "span": 1.95
+           "lon": -115.92,
+           "lat": 33.2,
+           "span": 2.15
           }
          }
         ],
@@ -2603,6 +2864,17 @@
             "seconds": 3.0
            }
           ]
+         },
+         {
+          "at": "Its irrigation district has",
+          "highlight": [
+           "file:county_imperial.geojson@neutral"
+          ],
+          "view": {
+           "lon": -115.267,
+           "lat": 33.061,
+           "span": 3.538
+          }
          }
         ],
         "cut": true
@@ -2610,12 +2882,24 @@
       },
       {
        "type": "stat",
-       "at": "Its irrigation district has",
+       "at": "of Colorado River water",
        "stat": {
         "value": "3.1 million",
         "label": "acre-feet of Colorado River water a year: the Imperial Irrigation District",
         "source": "QSA / IID"
        }
+      },
+      {
+       "type": "photo",
+       "at": "and every drop of",
+       "photo": "File:Salton Sea from Air in 2016 02.JPG",
+       "on_screen_text": "Farm fields around the Salton Sea, 2016",
+       "photo_crop": [
+        0.19,
+        0.39,
+        1.0,
+        0.997
+       ]
       }
      ]
     },
@@ -2720,7 +3004,7 @@
        "at": 0,
        "chart": {
         "type": "line",
-        "title": "The lake since 2003, feet (sea level = 0)",
+        "title": "Since 2003, yearly average, feet (sea level = 0)",
         "unit": "",
         "data": [
          [
@@ -2765,7 +3049,18 @@
          ]
         ],
         "source": "USGS gauge 10254005",
-        "highlight": 0
+        "highlight": 0,
+        "reveal": [
+         "extra water to",
+         "for fifteen years.",
+         "That mitigation water",
+         "ended in the",
+         "last days of",
+         "and the gauge",
+         "what happened next:",
+         "has been falling",
+         "faster ever since."
+        ]
        }
       }
      ]
@@ -2813,7 +3108,10 @@
          ]
         ],
         "source": "California Natural Resources Agency, SSMP 2026",
-        "highlight": 2
+        "highlight": 2,
+        "reveal": [
+         "eight hundred and ninety"
+        ]
        }
       }
      ]
@@ -2867,9 +3165,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.88,
-           "lat": 33.3,
-           "span": 2.4
+           "lon": -115.74,
+           "lat": 33.36,
+           "span": 1.95
           },
           "highlight": [
            "file:region.geojson@red",
@@ -2892,6 +3190,60 @@
         "value": "24 %",
         "label": "of 722 children had asthma (about 8 % nationally)",
         "source": "USC-led study, Environmental Research 2024"
+       }
+      },
+      {
+       "type": "map",
+       "at": "Children living closest to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -115.832,
+           "lat": 33.329,
+           "span": 1.717
+          },
+          "highlight": [
+           "file:region.geojson@blue",
+           "file:place_salton_city.geojson@red",
+           "file:place_bombay_beach.geojson@red",
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red",
+           "file:place_north_shore.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Bombay Beach",
+            "lon": -115.7294,
+            "lat": 33.3511,
+            "kind": "pin",
+            "label": "Bombay Beach"
+           },
+           {
+            "name": "Salton City",
+            "lon": -115.9561,
+            "lat": 33.2986,
+            "kind": "pin",
+            "label": "Salton City"
+           },
+           {
+            "name": "North Shore",
+            "lon": -115.9256,
+            "lat": 33.5214,
+            "kind": "pin",
+            "label": "North Shore"
+           },
+           {
+            "name": "Desert Shores",
+            "lon": -116.0378,
+            "lat": 33.4042,
+            "kind": "pin",
+            "label": "Desert Shores"
+           }
+          ]
+         }
+        ],
+        "cut": true
        }
       }
      ]
@@ -2968,9 +3320,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.81,
-           "lat": 33.4,
-           "span": 2.25
+           "lon": -115.88,
+           "lat": 33.3,
+           "span": 2.4
           },
           "highlight": [
            "file:region.geojson@blue"
@@ -3048,18 +3400,15 @@
       },
       {
        "type": "map",
-       "at": "In 2019, Caltrans closed",
+       "at": "that people had known",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -115.52,
-           "lat": 33.25,
-           "span": 0.35
+           "lon": -115.555,
+           "lat": 33.262,
+           "span": 0.2
           },
-          "highlight": [
-           "file:place_niland.geojson@red"
-          ],
           "places": [
            {
             "name": "Niland",
@@ -3067,13 +3416,192 @@
             "lat": 33.24,
             "kind": "pin",
             "label": "Niland"
+           },
+           {
+            "name": "Mud spring",
+            "lon": -115.57692,
+            "lat": 33.28499,
+            "kind": "pin",
+            "label": "Mud spring"
+           }
+          ]
+         },
+         {
+          "at": "began to travel around",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "places": [
+           {
+            "name": "Mud spring",
+            "lon": -115.57692,
+            "lat": 33.28499,
+            "kind": "pin",
+            "label": "Mud spring"
+           }
+          ]
+         },
+         {
+          "at": "creeping across the desert",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "places": [
+           {
+            "name": "Mud spring",
+            "lon": -115.57692,
+            "lat": 33.28499,
+            "kind": "pin",
+            "label": "Mud spring"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -115.57683,
+             33.28493
+            ],
+            "to": [
+             -115.57785,
+             33.28448
+            ],
+            "color": "red",
+            "bend": 0.0,
+            "label": "MOVING SINCE ABOUT 2016"
+           }
+          ]
+         },
+         {
+          "at": "the main railroad line",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "routes": [
+           {
+            "from": [
+             -115.5799,
+             33.2869
+            ],
+            "via": [
+             [
+              -115.5793,
+              33.2861
+             ],
+             [
+              -115.579,
+              33.2857
+             ],
+             [
+              -115.5787,
+              33.2854
+             ]
+            ],
+            "to": [
+             -115.5762,
+             33.2823
+            ],
+            "mode": "line",
+            "label": "Union Pacific Railroad",
+            "color": "accent",
+            "seconds": 1.2
+           }
+          ]
+         },
+         {
+          "at": "and State Route 111.",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "routes": [
+           {
+            "from": [
+             -115.5803,
+             33.2869
+            ],
+            "via": [
+             [
+              -115.5803,
+              33.2869
+             ],
+             [
+              -115.5795,
+              33.2859
+             ],
+             [
+              -115.5793,
+              33.2856
+             ],
+             [
+              -115.5791,
+              33.2854
+             ],
+             [
+              -115.579,
+              33.2852
+             ]
+            ],
+            "to": [
+             -115.5766,
+             33.2823
+            ],
+            "mode": "line",
+            "label": "Highway 111",
+            "color": "red",
+            "seconds": 1.2
+           }
+          ]
+         },
+         {
+          "at": "closed the highway for",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "callouts": [
+           {
+            "where": [
+             -115.5828,
+             33.2826
+            ],
+            "value": "CLOSED",
+            "label": "FOR TWO WEEKS, 2019",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "eleven point seven million",
+          "view": {
+           "lon": -115.5778,
+           "lat": 33.2846,
+           "span": 0.016
+          },
+          "callouts": [
+           {
+            "where": [
+             -115.5725,
+             33.2872
+            ],
+            "value": "$11.7M",
+            "label": "DETOUR AND CHANNELS",
+            "color": "gold"
            }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "year": 2019
+       "on_screen_text": "Aerial photo, 2022"
       }
      ]
     },
@@ -3081,8 +3609,20 @@
      "text": "That brine is full of lithium, the metal in electric car batteries. In 2023, a study led by the Lawrence Berkeley National Laboratory estimated that the deposits here could hold more than three point four million tons of it, enough for more than three hundred and seventy-five million batteries.",
      "shots": [
       {
-       "type": "stat",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Tesla electric car recharging in Los Angeles, August 2020.jpg",
+       "on_screen_text": "An electric car charging in Los Angeles, 2020"
+      },
+      {
+       "type": "photo",
+       "at": "In 2023, a study",
+       "photo": "File:Carbon dioxide vent at Salton Sea.jpg",
+       "on_screen_text": "Gas from below bubbles up by the Salton Sea (USGS, 2004)"
+      },
+      {
+       "type": "stat",
+       "at": "estimated that the deposits",
        "stat": {
         "value": "3.4 million t",
         "label": "lithium in the brine under the lake (estimate)",
@@ -3336,9 +3876,9 @@
         "steps": [
          {
           "view": {
-           "lon": -115.83,
-           "lat": 33.32,
-           "span": 1.75
+           "lon": -115.81,
+           "lat": 33.4,
+           "span": 2.25
           },
           "highlight": [
            "file:region.geojson@red",

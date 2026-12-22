@@ -135,9 +135,9 @@ def prefit_views():
 
 def hold_views():
     """A step that only adds marks keeps the camera where it is. Without its own view the pipeline fitted the camera to the
-    new marks alone, and the map jumped out wide and back (storyboard 2026-12-14). P0 keeps the approved test clip's camera."""
+    new marks alone, and the map jumped out wide and back (storyboard 2026-12-14)."""
     n = 0
-    for para in flat[1:]:
+    for para in flat:
         for sh in para["shots"]:
             cur = None
             for st in (sh.get("map") or {}).get("steps", []):

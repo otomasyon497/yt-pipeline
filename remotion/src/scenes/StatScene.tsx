@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, display, easeOut, formatNumber} from '../theme';
 import type {StatSpec} from '../types';
+import {CardDrift} from '../components/CardDrift';
 import {Graticule} from '../components/Graticule';
 
 // One big number on its own screen: the figure counts up, an accent bar draws under it, then the label and the note
@@ -19,6 +20,7 @@ export const StatScene: React.FC<{stat: StatSpec}> = ({stat}) => {
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 25% 30%, rgba(245,166,35,0.10), transparent 60%)'}} />
 			<Graticule />
+			<CardDrift>
 			<AbsoluteFill style={{justifyContent: 'center', padding: '0 150px 140px'}}>
 				<div
 					style={{
@@ -43,6 +45,7 @@ export const StatScene: React.FC<{stat: StatSpec}> = ({stat}) => {
 					</div>
 				) : null}
 			</AbsoluteFill>
+			</CardDrift>
 		</AbsoluteFill>
 	);
 };

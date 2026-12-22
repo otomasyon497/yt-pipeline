@@ -138,6 +138,11 @@ def _ease(t: float) -> float:
     return 4 * t * t * t if t < 0.5 else 1 - (-2 * t + 2) ** 3 / 2
 
 
+def hold_drift(held: float) -> float:
+    """Seconds' worth of push-in after `held` seconds of hold: in for 16 s, eased back out, in again (camera.ts holdDrift)."""
+    return held if held <= 16 else 8 * (1 + math.cos(math.pi * (held - 16) / 16))
+
+
 def camera_at(cams: list[dict], f: float) -> dict:
     """The block camera at frame f, as the renderer moves it (camera.ts makeCamera: eased flights, slow push-in)."""
     keys = sorted(cams, key=lambda c: c["start"])
@@ -151,7 +156,7 @@ def camera_at(cams: list[dict], f: float) -> dict:
         v = paths[k](_ease(t)) if t < 1 else {"x": key["x"], "y": key["y"], "w": key["w"]}
         held = max(0.0, fr - key["start"] - key["frames"]) / FPS
         # push-in up to 16 s (camera.ts HOLD_DRIFT_SEC; was 9: the closing map stood still, user 2026-12-12)
-        return {"x": v["x"], "y": v["y"], "w": v["w"] * math.exp(-MAP_DRIFT * min(held, 16))}
+        return {"x": v["x"], "y": v["y"], "w": v["w"] * math.exp(-MAP_DRIFT * hold_drift(held))}
 
     for k, key in enumerate(keys):
         start = {"x": key["x"], "y": key["y"], "w": key["w"]} if k == 0 else segment(k - 1, key["start"])
@@ -384,6 +389,7 @@ class Plan:
     credits: set = field(default_factory=set)
     warnings: list = field(default_factory=list)
     episode_dir: Path | None = None
+    pins: set = field(default_factory=set)  # names of every place marked in the shot being built (its areas go unnamed)
 
     @property
     def view(self):
@@ -630,11 +636,16 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     new_area = False
     # A pin with the same name as an area in the step names it once: both names printed side by side
     # (Mojave render 4: "CALIFORNIA CITY" twice at 14:30, "LAKE HAVASU CITY" twice at 15:24).
-    pin_names = {pl["label"].strip().lower() for pl in places if pl.get("label")}
+    # The same across the steps of a shot: the area came first, its pin some words later, and both names stood there
+    # (Salton Sea 1:22-1:38: "SALTON CITY" and "NORTH SHORE" twice). plan.pins = every pin of the shot (build_block).
+    pin_names = {pl["label"].strip().lower() for pl in places if pl.get("label")} | plan.pins
     highlights = [(a, b, c, "" if (d or "").strip().lower() in pin_names else d, e) for a, b, c, d, e in highlights]
     for code_kind, code, geom, label, pt in highlights:
         x, y = unit_pt(*pt)
         body = geo.main_body(geom) if code_kind == "country" else geom
+        for e in plan.elements:  # painted again in another colour: the new one replaces it (0:26: "SALTON SEA" twice)
+            if e.kind == "highlight" and e.data["id"] == code and e.data["tint"] != tint_of.get(code) and e.end > appear + 3 * k:
+                e.end = max(e.start + 1, appear + 3 * k + 8)
         if plan.add(Element("highlight", {"id": code, "name": label, "lx": x, "ly": y, "dim": step.dim, "tint": tint_of.get(code)},
                             appear + 3 * k, geom=geom, sub=sub, bounds=_bounds_of([("geom", body)]), inner=FILE_INNER.get(code))):
             new_area = True
@@ -1042,7 +1053,10 @@ def _composites(plan: Plan, frames: int, block_id: str, out_dir: Path, rasters: 
 def _match_file(r: dict, out_dir: Path) -> None:
     """worldcover.match on a saved close-up (Sentinel-2 or NAIP) in place."""
     path = out_dir / r["src"]
-    img = worldcover.match(Image.open(path).convert("RGBA"), (r["x0"], r["y0"], r["x1"], r["y1"]), WC_MATCH)
+    box = (r["x0"], r["y0"], r["x1"], r["y1"])
+    img = worldcover.match(Image.open(path).convert("RGBA"), box, WC_MATCH)
+    if r.get("source") == "naip":
+        img = worldcover.even_water(img, box)
     img.save(path, "WEBP", quality=88, method=4)
 
 
@@ -1059,6 +1073,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         if si > 0 and not spec.keep:
             plan.clear(sub["startFrame"], grace=round(MIN_VISIBLE * FPS))
         sub_end = sub["startFrame"] + sub["frames"]
+        plan.pins = {(p.name if p.label is None else p.label).strip().lower() for s in spec.steps for p in s.places} - {""}
         for j, (step, f) in enumerate(zip(spec.steps, sub["steps"])):
             nxt = sub["steps"][j + 1] if j + 1 < len(sub["steps"]) else None
             if step.compare and step.compare.until is not None:  # 'before' holds through the steps up to that one

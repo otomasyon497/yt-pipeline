@@ -2167,3 +2167,7 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 14:55 TR: Instagram stories SCHEDULED for every day 23 Dec - 2 Jan, 18:00 TR (calendar checked). Logs in the episodes' instagram.md,
   rule in docs/social-plan.md. Next series: West Virginia (#4, 3-9 Jan), lines to the user in Turkish before any voice.
   NOW: Eastern Montana research gaps -> script (gate 1 passed 2026-12-22).
+- 2026-12-22 ~15:15 TR: Eastern Montana: research gaps closed (research.md M8-M16), script plan + narration draft 1 written (episodes/eastern-montana/drafts/).
+  ~16:00 TR: narration draft 1 complete (3,010 words, ~17 min), checked line by line against research.md (M1-M19), openings.md (A 11/11, B 11/11,
+  C 10/11), competitors.md, ozet-tr.md (Turkish summary). WAITING: the user picks an opening + one reaction sentence, OKs the text. THEN pictures
+  (Evelyn Cameron, Fort Peck FSA/Corps, NAIP), storyboard, voice (~7,600 credits). The bison case (P35) is LIVE: re-check before voice and publishing.

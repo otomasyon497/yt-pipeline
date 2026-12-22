@@ -118,6 +118,118 @@ Hospitals: CMS Hospital General Information (data.cms.gov, dataset xubh-q36u), r
   Information Hub, ruralhealthinfo.org/topics/rural-emergency-hospitals). Safe wording: "In January 2026 the only hospital in Garfield
   County, a county larger than Delaware and Rhode Island together, stopped keeping patients overnight as inpatients."
 
+## Gaps closed for the script (read 2026-12-22)
+
+### M8. The railroad that left (sources: Montana State Rail Plan of 1979-80, archive.org/details/montanarailpland4800mont; MDT rail records;
+american-rails.com/mt.html; Harlowton National Register nomination 88001024)
+- The Milwaukee Road ran 1,048 route miles in Montana (state rail plan, just before the end). Bankrupt in December 1977.
+- March 1980: everything west of Miles City embargoed and then abandoned (last day of service 15 March 1980, american-rails.com/1980s).
+- american-rails.com: the main line given up in Montana was about 669 miles, Terry (milepost 1080) to the Idaho border (milepost 1749). Miles
+  City lies about 39 miles west of Terry, so WEST OF MILES CITY about 630 miles. Safe words: "more than six hundred miles of main line in
+  Montana alone".
+
+### M9. The bison fight, state of 21 Dec 2026 (LIVE STORY: check again in the week of the voice AND before publishing)
+- 8 May 2026: BLM revokes American Prairie's permits. 4 Aug 2026: American Prairie sues in federal court in Great Falls (americanprairie.org).
+- Early September 2026: Chief Judge Brian Morris grants a PARTIAL preliminary injunction: the bison may stay on the three allotments where
+  they graze (Telegraph Creek, Box Elder, Whiterock) while the case goes on (krtv.com, wildlife.org, wlj.net 9/2026). More than 900 bison.
+- 21 Dec 2026 (montanafreepress.org/2026/12/21/new-federal-grazing-rule-...): BLM's final grazing rule covers 146 million acres; permits only
+  for "production-oriented" livestock (meat, milk, fiber). American Prairie: "just over 600,000 acres". The same day the state Land Board
+  denied an American Prairie grazing proposal on state land.
+- Both sides in their own words: ranchers' signs "Save The Cowboy, Stop The American Prairie Reserve"; American Prairie says its bison are
+  sold for meat and supplied to tribes. The video takes no side.
+
+### M10. The people who did not leave (sources: Montana Office of Public Instruction, "Montana Indians: Their History and Location", 2015;
+tribalnations.mt.gov; fortpecktribes.org tribal history; bia.gov press releases; High Country News 2003; Earthjustice)
+- Fort Peck (Assiniboine and Sioux): "By 1881, all the buffalo were gone from the region. By 1883/84, over 300 Assiniboines died of starvation
+  at the Wolf Point sub-agency" (the tribes' own page). Act of 30 May 1908: 320 acres of grazing land to each eligible member, the rest
+  "surplus"; in 1913 about 1,348,408 acres opened to non-Indian homesteaders. The reservation today: 2,093,318 acres, of them about 926,000
+  Indian owned (44 %). About 11,800 enrolled, about 6,000 on or near the reservation.
+- Northern Cheyenne: exiled to Indian Territory (Oklahoma) in 1877; in September 1878 a band led by Morning Star (Dull Knife) and Little Wolf
+  set out for home; reservation by executive order of 26 November 1884, enlarged 19 March 1900 (the white settlers inside were bought out).
+  Coal: by the early 1970s leases and permits covered more than half of the reservation (HCN); 5 March 1973 the tribal council voted 11 to 0
+  to ask the Interior Secretary to cancel them all; no coal was ever mined from them (BIA release on the Peabody lease). Today about 444,000 acres,
+  99 % owned by the tribe and its members (tribalnations.mt.gov). About 11,300 enrolled, about 5,000 on the reservation.
+- Crow (Apsaalooke): largest reservation in Montana, about 2.2 million acres; about 11,000 members, 7,900 on the reservation; the state page says
+  85 % speak Crow as their first language (an older figure: attribute it or leave it out).
+
+### M11. The dam, from the builders themselves (Corps of Engineers)
+- Construction 1933; river closed 24 June 1937; regulated storage from 1940 (nwo.usace.army.mil fact sheet 487625).
+- 10,546 workers at the peak in 1936 (nwo.usace.army.mil fact sheet 562344, "Historical Vignette"; the division's sheet prints 10,564: use
+  "more than ten thousand").
+- 22 September 1938, about 1:15 pm: the upstream face slid; 34 men carried along/injured, 8 died, six were never found and are still in the dam
+  (damfailures.org case study; nwd.usace.army.mil fact sheet 4550140: "killed eight workers").
+
+### M12. Who left and who stayed (computed 2026-12-22; script: scratchpad mt_num.py. Sources: Census counts 1900-1990 (Forstall, via NBER),
+Census Vintage 2025 estimates, ACS 2020-24 tables B01002, B25001/2, B02001)
+- The three counties of the 18 where more than a third of the people are Native American (Big Horn: Crow and Northern Cheyenne; Rosebud:
+  Northern Cheyenne; Roosevelt: Fort Peck): 26,562 people in 1930 -> 31,247 in 2025 = +18 %.
+- The other fifteen: 95,591 -> 60,455 = -37 %. THE COUNTERPOINT OF THE VIDEO: eastern Montana emptied out, except where people refused to leave.
+  (1930 is the base because the county lines are settled by then. Rosebud also has the Colstrip coal town: say "the three counties with
+  the reservations", never "the reservations grew by 18 %".)
+- Median age: Prairie 57.8, Carter 56.9, Daniels 53.4, McCone 53.2, Garfield 43.3; the youngest are Roosevelt 30.9 and Big Horn 31.9. US 38.9.
+- Garfield County: 41 % of the housing units are vacant (includes seasonal homes and ranch houses).
+- More people today than in 1930: Big Horn 8,543 -> 12,752, Custer 11,242 -> 12,034, Richland 9,633 -> 11,377, Rosebud 7,347 -> 8,253 (4 of 18).
+### M13. The woman who photographed it (Encyclopedia of the Great Plains egp.art.011; American Heritage "Photographing Montana 1894-1928";
+Montana Women's History; Wikipedia Evelyn Cameron)
+- Evelyn Cameron, English, came to Terry (Prairie County), photographed ranchers and homesteaders 1894-1928. Her glass negatives (about 1,800)
+  and diaries lay in a friend's basement in Terry until 1978, when the New York editor Donna Lucey came looking for pictures of pioneer women.
+  Pictures by Cameron (died 1928) are public domain by age: look on Commons.
+
+### M14. Rain today (NOAA 1991-2020 normals, ncei.noaa.gov): Glasgow 13.44 in a year, Jordan 13.45, Miles City 12.88; Des Moines, Iowa 36.55.
+### M15. How the land was sold (S1 = mhs.mt.gov chapter 13, pages 5-9): the railroads published posters, brochures and ads "portraying Montana as
+green, fertile"; James J. Hill (Great Northern, much of the Northern Pacific) sent trains with Montana crops around the country and paid prizes
+for the best crops and animals, then advertised the winners as "average Montana products". Researchers at Montana Agricultural College warned
+against the dry-farming method; the boosters dismissed them. 25 million acres = more than MD, VT, NH, MA, DE and RI together. Shacks of planks,
+newspaper or straw between the boards against the wind. 1917: "Food will win the war", the government urged them to buy more land.
+### M16. Two places to show (read 2026-12-22)
+- Ingomar, Rosebud County (historical markers, hmdb.org 189089): founded 1908 on the Milwaukee Road; "no source of water", the railroad brought
+  22,000-gallon tank cars each week; "Sheep Shearing Capital of North America", two million pounds of wool a year in the 1910s; about 2,500
+  homestead filings a year in the area 1911-1917. The old bank is now the Jersey Lilly saloon (National Register). Rails gone since 1980.
+- St. Marie, 15 miles north of Glasgow (distinctlymontana.com/st-marie; ktvh.com; census): housing of Glasgow Air Force Base (opened 1957 for B-52
+  bombers; closed for good in 1976). At the peak more than 7,000 people. In the 1980s a retired officer bought 1,225 empty homes from the
+  government for $520,000 for a retirement town; it never filled. 2012: a group calling itself sovereign citizens filed tax liens on 483
+  units. 489 people at the 2020 census.
+- Garfield County High School dormitory, Jordan, 1936 (Carroll Van West, montanahistoriclandscape.com 2015/01/31): "kids came and stayed the week in
+  town". One-room schools still operate in the county.
+- Own geometry: Fort Reno, Oklahoma to Lame Deer about 830 miles in a straight line; Garfield's average ranch 9,770 acres = 0.67 of
+  Manhattan; 238 farms x 9,770 acres / 69,989 cattle = 33 acres an animal.
+
+### M17. The drought years, more from S1 (mhs.mt.gov chapter 13, pages 14-17)
+- "Of the 82,000 immigrants who came to Montana to homestead, 70,000 left before 1925." (S2's estimate for the 1920s is 60,000: say "about seventy
+  thousand were gone before 1925".) Rhyme of the leavers: "We're leaving dry Montana / And we're leaving her for good!"
+- William Alexander, homesteader, diary: "People are just walking around to save funeral expenses." Buried fence near Dagmar (figure 13.13).
+- 1917: "Food will win the war"; banks encouraged loans for land, tractors, plows. No insurance for bank deposits: life savings lost.
+- "Some people bought their neighbors' farms at foreclosure sales and expanded their holdings" (backs chapter 4).
+- Crow (OPI 2015 p18): bills of Senators Dixon 1910, Myers 1915, Walsh 1919 to open the rest of the reservation failed; the Act of 4 June 1920,
+  "sponsored by the tribe itself", divided the remainder among the enrolled members.
+- Northern Cheyenne band of September 1878: 297 people (Wikipedia "Northern Cheyenne Exodus"; find a primary source in the fact-check).
+
+### M18. Last checks before the draft (2026-12-22)
+- Region 52,980 sq mi of land (36.4 % of 145,550) = bigger than England (130,279 km2 = 50,301 sq mi, ONS). 91,702 people = fewer than the seats
+  of Michigan Stadium (107,601).
+- Counties with more people than in 1930: ONLY Big Horn, Custer (Miles City), Richland (Bakken edge), Rosebud (Northern Cheyenne + Colstrip
+  coal). Roosevelt 10,672 -> 10,242. The map in chapter 7 shows FOUR green counties: the text must say so.
+- Crow: census of 1930 1,674 (Swanton, quoted at accessgenealogy.com); 1,625 "by the early 1930s", 10,000 enrolled by 1998 (Encyclopedia of
+  the Great Plains, plainshumanities.unl.edu egp.na.024); about 11,000 members, 7,900 on the reservation (OPI 2015).
+- Northern Cheyenne 1878: "some 300" (history.nebraska.gov/the-cheyenne-breakout), "approximately one-third of the nine hundred northerners";
+  "Nearly half of Dull Knife's followers were killed in an attempted escape from Fort Robinson, Nebraska, in January 1879"; Little Wolf's band
+  surrendered in Montana (okhistory.org, CH029).
+- Glasgow flights (kltz.com, May 2026): Cape Air gets $2.86 million a year (Essential Air Service) for Glasgow; 1,156 riders January-March 2026
+  (1,195 in 2025), Montana DOT = 13 a day. Flights go to Billings (missoulacurrent.com). DOT's own report answers 403 to scripts.
+- Ranchers' average age 57-61 in the 18 counties against 58.1 in the US (NASS 2022): NOT a difference, do not use.
+
+### M19. Glasgow Air Force Base, second sources (2026-12-22)
+- weather.gov/ggw/history: construction began 18 July 1955; runways extended for B-52 bombers in 1960; deactivated 1968. fortwiki.com: open again
+  1971-1976. Activated 1957 (Carroll Van West; 1958 in the weather service's list): say "in the 1950s".
+- Carroll Van West (montanahistoriclandscape.com, tag st-marie-montana): "its population was once 50% of the entire county"; about 300 people
+  living there in his last visit; numerous homes well maintained, abandonment everywhere.
+- S1 p14: "By the fall of 1918, it gripped all of eastern and central Montana. Farmers who had believed that 15 to 18 inches of rain per year was
+  normal now suffered under 10 inches."
+
+### Demand, measured again 2026-12-22
+"EMPTY Montana" (Off Map States): 510,954 views at 154x, 147 days, still growing. "Why Almost Nobody Lives In Northern Idaho" (GeoLex)
+457,600 at 6.9x. No other on-topic outlier: one strong signal, as on 2026-12-21.
+
 ## Leads to verify (research questions, not facts yet)
 1. The homestead boom and bust: the Enlarged Homestead Act (1909), the rush of the 1910s, the drought years after
    about 1917 and how many left; which eastern counties had more people around 1920 than today (historical census).

@@ -31,6 +31,8 @@ for ln in ROWS:
     was = old.get(key, {})
     if folder == "=":
         file = "File:" + n.removeprefix("File:")
+    elif folder == "repo":  # made here from a public-domain picture (its .json says from which)
+        file = f"repo:episodes/{HERE.parent.name}/media/{n}"
     elif was.get("row") == f"{folder}#{n}":
         file = was["file"]
     else:

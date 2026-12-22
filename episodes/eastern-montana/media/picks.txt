@@ -37,7 +37,6 @@ prairie_fire | mt3/fires | 1
 b52_a | mt3/b52c | 3
 b52_b | mt3/b52c | 4
 crow_delegation | mt3/crowp | 20 | 0.012,0.02,0.985,0.975
-depot_empty | mt2/wolf | 29
 terry_empty | mt/terry2 | 9
 last | mt/crow2 | 24
 crow_map1921 | mt/crow2 | 3
@@ -74,7 +73,7 @@ bodmer | mt4/assin | 4 | 0.16,0.19,0.835,0.765
 huffman_camp | mt3/huffman | 6 | 0.03,0.03,0.955,0.915
 crow_1906 | mt3/crowp | 24 | 0.01,0.02,0.98,0.90
 crow_today | mt3/crowp | 35
-spillway | mt4/fortpeckt | 9
+spillway | mt4/fortpeckt | 5 | | restore
 windmill | = | REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif | 0.035,0.045,0.945,0.96
 barren | mt4/malta | 3
 # round 5 (18:20 TR)
@@ -85,3 +84,8 @@ interior | mt5/interior | 1
 harvest_old | = | Agricultural Montana - "the land of opportunity" - where brains and brawn pay big dividends (1919) (14783075645).jpg | 0.015,0.015,0.985,0.985
 threshing | = | Agricultural Montana - "the land of opportunity" - where brains and brawn pay big dividends (1919) (14779926641).jpg | 0.015,0.015,0.985,0.985
 poster | mt4/homesteading | 2 | 0.03,0.01,0.97,0.50
+train_old | mt5/oriental | 7 | | restore
+crow_1898 | mt/crow2 | 9 | 0.128,0.165,0.695,0.80
+wibaux_train | mt4/wibaux | 12
+negative1 | repo | negative1.jpg
+negative2 | repo | negative2.jpg

@@ -229,10 +229,6 @@
    0.975
   ]
  },
- "depot_empty": {
-  "file": "File:Wolf Point Montana Depot.jpg",
-  "row": "mt2/wolf#29"
- },
  "terry_empty": {
   "file": "File:Terry.From.WSA.JPG",
   "row": "mt/terry2#9"
@@ -449,8 +445,9 @@
   "row": "mt3/crowp#35"
  },
  "spillway": {
-  "file": "File:Fort Peck Spillway Operations - US Army Corps of Engineers Omaha District - 2011-06-04.jpg",
-  "row": "mt4/fortpeckt#9"
+  "file": "File:Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
+  "row": "mt4/fortpeckt#5",
+  "restore": true
  },
  "windmill": {
   "file": "File:REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif",
@@ -517,5 +514,32 @@
    0.97,
    0.5
   ]
+ },
+ "train_old": {
+  "file": "File:Oriental Limited 1907.jpg",
+  "row": "mt5/oriental#7",
+  "restore": true
+ },
+ "crow_1898": {
+  "file": "File:A Beautiful Summer Day,' a Man and Two Children in Fancy Traditional Dress Mounted on Horses (a4863ecfd22d4a79bd0d79385589f4d6).tif",
+  "row": "mt/crow2#9",
+  "crop": [
+   0.128,
+   0.165,
+   0.695,
+   0.8
+  ]
+ },
+ "wibaux_train": {
+  "file": "File:Montana Centennial Train - 51303409879.jpg",
+  "row": "mt4/wibaux#12"
+ },
+ "negative1": {
+  "file": "repo:episodes/eastern-montana/media/negative1.jpg",
+  "row": "repo#negative1.jpg"
+ },
+ "negative2": {
+  "file": "repo:episodes/eastern-montana/media/negative2.jpg",
+  "row": "repo#negative2.jpg"
  }
 }

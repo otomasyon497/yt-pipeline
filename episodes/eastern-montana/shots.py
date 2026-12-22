@@ -32,6 +32,7 @@ def film(at, name, start, year=None, **kw):
     return {"type": "film", "at": at, "film": name, "film_start": start, **({"film_year": year} if year else {}), **kw}
 
 
+UNCLE = "archive:UncleSamTheGreatestBuilderCirca1937"  # US Works Progress Administration, 1937: Fort Peck from 138 to 214 s
 PLOW = "archive:plow_that_broke_the_plains"  # The Plow That Broke the Plains, US Resettlement Administration, 1936
 
 
@@ -169,12 +170,11 @@ P("P5",
   ph(0, "storm_photo", "A thunderstorm over Garfield County"),
   columns("Between 1909 and 1916,", "Eight years of rain", "inches a year, eastern Montana",
           [[str(y), round(INCHES[y], 1)] for y in range(1909, 1917)], (13.6, "normal 13.6")),
-  ph("more than seventeen inches", "wheat_old", None),
   satm("In the first of", v(near(-105.6173, 48.8601, 0.030), highlight=[f("acres160", "accent")],
                             callouts=[call(-105.6285, 48.8568, "160 ACRES", "A HOMESTEAD BEFORE 1909", "gold")]),
        step("to three hundred and", view=near(-105.6173, 48.8601, 0.030), clear=True, highlight=[f("acres320", "accent")],
             callouts=[call(-105.6285, 48.8568, "320 ACRES", "AFTER 1909", "gold")])),
-  ph("The railroads had empty", "poster", None),
+  ph("The railroads had empty", "poster", "A railroad's advertisement for free land in Wyoming, 1906"),
   film("They gave prizes for", PLOW, 468, 1936))
 P("P6",
   m(0, v(near(-105.9, 48.1, 10.4), places=[HAVRE]),
@@ -187,25 +187,25 @@ P("P6",
     step("New Hampshire, Maryland, Delaware", highlight=["New Hampshire@accent"]),
     step("Maryland, Delaware and Rhode", highlight=["Maryland@accent"]),
     step("Delaware and Rhode Island", highlight=["Delaware@accent", "Rhode Island@accent"])),
-  ph("They built shacks from", "shack2", None),
-  ph("In the good years,", "harvest_old", None),
-  ph("Half a square mile", "train_old", None),
+  ph("They built shacks from", "shack2", "A homesteader's shack near Billings, Montana, old postcard"),
+  ph("In the good years,", "harvest_old", "A Montana harvest, from a state booklet of 1919"),
+  ph("Half a square mile", "train_old", "The Oriental Limited of the Great Northern Railway, 1907"),
   ask=("Would you have stepped", "Free land in Montana: would you step off the train?"))
 P("P7",
   m(0, v(near(-106.4, 47.05, 8.8), highlight=[f("counties18", "neutral")]),
     step("fourteen were created between", highlight=[f("counties18", "neutral"), f("new14", "accent")],
          callouts=[call(-110.1, 47.2, "14 NEW", "COUNTIES, 1913 TO 1920", "gold")])),
-  ph("each with its own", "courthouse", None, from_map=True),
+  ph("each with its own", "courthouse", "The courthouse of Richland County, created in 1914", from_map=[-104.1563, 47.7167]),
   m("The rush did not", v(near(-106.6, 48.15, 5.6), places=[WOLF]),
     step("In 1913, more than", highlight=[f("res_fort_peck", "accent")], places=[WOLF],
          callouts=[call(-107.9, 47.5, "1,348,408", "ACRES OPENED IN 1913", "gold")]),
     step("Remember that land, because", view=near(-105.6, 48.4, 3.6), highlight=[f("res_fort_peck", "accent")]), year=1913))
 P("P8",
   ph(0, "plow_photo", "Breaking the first sod of a homestead, Sun River, Montana, 1908"),
-  ph("Few people listened, because", "threshing", None),
-  ph("Then, in the spring", "ww1poster", "US government poster, 1917", year=1917),
+  ph("Few people listened, because", "threshing", "Montana farmers, from a state booklet of 1919"),
+  film("Then, in the spring", PLOW, 695, 1936),
   ph("The government told farmers", "foodposter", "US Food Administration poster, 1917"),
-  film("and the banks lent", PLOW, 742, 1936),
+  film("and the banks lent", PLOW, 722, 1936),
   m("What the new farmers", v(near(-107.0, 47.0, 10.0), layer="rain", highlight=[f("region", "blue")]),
     step("and that same summer", layer="rain", highlight=[f("region", "red")])))
 
@@ -221,9 +221,9 @@ P("P9b",
   ph("Prairie fires burned the", "prairie_fire", "Prairie on Fire, painted by Charles Deas, 1847"),
   quote("One homesteader, William Alexander,", "People are just walking around to save funeral expenses.", "William Alexander, homesteader, in his diary"))
 P("P10",
-  ph(0, "bank_old", None),
-  stat("two hundred and fourteen", "214 banks", "closed for good in Montana", None),
-  ph("Back then, the government", "bankrun", "People waiting outside a closed bank, New York, 1930s"),
+  ph(0, "barren", "A failed wheat field near Malta, Montana, July 2021"),
+  stat("two hundred and fourteen", "214 banks", "closed for good in Montana, 1919 to 1925", None),
+  ph("Back then, the government", "bankrun", "Outside the failed Bank of United States, New York, 1931"),
   film("Eleven thousand farms were", PLOW, 1379, 1936),
   ph("and half of Montana's", "abandoned2", None),
   m("When the census counted", v(near(-106.5, 45.7, 21.5), highlight=["North Dakota@blue:quiet", "South Dakota@blue:quiet", "Wyoming@blue:quiet", "Idaho@blue:quiet"],
@@ -236,8 +236,8 @@ P("P11",
   m("Evelyn Cameron was an", v(near(-105.6, 46.9, 4.6), places=[TERRY]),
     step("on the Yellowstone River,", view=near(-105.35, 46.82, 1.4), places=[TERRY])),
   ph("and for more than", "cameron_flower", "Photo: Evelyn Cameron, 1898", from_map=[-105.3125, 46.7931]),
-  ph("When she died in", "glassplate", "Old glass negatives"),
-  ph("ended up in a", "cameron_horse", None))
+  ph("When she died in", "negative1", "A Cameron photo, shown as a negative"),
+  ph("ended up in a", "negative2", None))
 P("P12",
   ph(0, "terry_street", "Terry, Montana, 2009"),
   ph("By then, most of", "terry_empty", None),
@@ -253,7 +253,7 @@ P("P13",
   ask=("Would you stay and", "Plant one more time, or take the train home?"))
 P("P14",
   bars(0, "Homesteaders in Montana", [["Came for free land", 82000], ["Gone before 1925", 70000]], ["about seventy thousand were"], highlight=1),
-  ph("and they even had", "leaving", "\"We're leaving dry Montana, and we're leaving her for good.\""),
+  ph("and they even had", "leaving", "A family from the dry plains on a Montana road, July 1936"),
   m("And yet, twice more,", v(near(-106.4, 47.6, 6.6), highlight=[f("region", "neutral")]),
     step("and both times, somebody", highlight=[f("region", "neutral")], places=[FTPECK, STMARIE])))
 
@@ -271,8 +271,8 @@ P("P15",
                                     call(-109.0, 47.75, "11,181", "PEOPLE IN VALLEY COUNTY, 1930", "white")])))
 P("P16",
   ph(0, "camps1936", "The workers' camps beside the dam, February 1936"),
-  ph("That November, a photograph", "spillway", "The spillway of Fort Peck Dam"),
-  film("so for a short", "archive:UncleSamTheGreatestBuilderCirca1937", 60, 1937))
+  ph("That November, a photograph", "spillway", "The spillway of Fort Peck Dam, under construction"),
+  film("so for a short", UNCLE, 146.5, 1937))
 P("P17",
   ph(0, "slide_before", "Fort Peck Dam before the slide, June 1938", year=1938),
   ph("the face of the", "slide_after", "The dam after the slide, September 1938"),
@@ -296,7 +296,7 @@ P("P20",
        step("bought twelve hundred and", callouts=[call(-106.503, 48.3995, "1,225 HOMES", "BOUGHT FROM THE GOVERNMENT", "gold")]),
        step("for five hundred and", callouts=[call(-106.503, 48.3995, "$520,000", "FOR ALL OF THEM", "gold")]),
        step("which is less than", callouts=[call(-106.503, 48.3995, "$424", "A HOUSE", "gold")])),
-  ph("He named the place", "stmarie_ground", None),
+  satm("He named the place", v(near(-106.4985, 48.4035, 0.0155))),
   satm("In ten years, he", v(near(-106.507, 48.4085, 0.018), callouts=[call(-106.507, 48.4053, "UNDER 1 IN 4", "SOLD IN TEN YEARS", "red")])))
 P("P21",
   satm(0, v(near(-106.4985, 48.4035, 0.022)),
@@ -314,7 +314,7 @@ P("P23",
   satm(0, v(near(-73.965, 40.765, 0.32), highlight=[f("ranch_manhattan", "red")]),
        step("It covers nine thousand", highlight=[f("ranch_manhattan", "red")],
             callouts=[call(-73.90, 40.70, "9,770 ACRES", "ONE AVERAGE RANCH, SAME SCALE", "red")])),
-  ph("and out here a", "ranch", None),
+  ph("and out here a", "ranch", "Cattle near Miles City, Montana"),
   m("In the whole county,", v(near(-107.0, 47.25, 3.5), highlight=[f("county_garfield", "red")], places=[JORDAN],
                               callouts=[call(-107.55, 47.05, "238", "FARMS AND RANCHES", "gold")])))
 P("P24",
@@ -324,7 +324,7 @@ P("P24",
   satm("The land that was", v(HOMES, highlight=[f("homesteads30", "accent")]),
        step("now supports one.", clear=True, highlight=[f("ranch_garfield", "red")],
             callouts=[call(-106.7095, 47.1420, "1 FAMILY", "WHERE THIRTY WERE", "red")])),
-  ph("The grass is so", "cattle_grass", None),
+  ph("The grass is so", "cattle_grass", "Pasture near Plevna, Montana, 2013"),
   satm("so the only way", v(near(-106.7130, 47.1400, 0.18), highlight=[f("grow1", "red")]),
        step("your neighbor's place when", highlight=[f("grow2", "red")]),
        step("and then the next", highlight=[f("grow3", "red")]),
@@ -343,24 +343,24 @@ P("P25",
   ph("Its most famous resident", "trex_skull", None),
   m("In 1902, in the", v(near(-106.95, 47.45, 1.9), places=[JORDAN]),
     step("in the badlands north", places=[JORDAN, place("Hell Creek", -106.93, 47.60, "Hell Creek", "site")]), year=1902),
-  ph("a fossil hunter named", "brown", None, from_map=[-106.93, 47.60]),
+  ph("a fossil hunter named", "brown", "The badlands at Hell Creek", from_map=[-106.93, 47.60]),
   ph("skeleton that gave Tyrannosaurus", "trex_full", "The first Tyrannosaurus rex, today in Pittsburgh"))
 P("P26",
   m(0, v(near(-106.7, 46.75, 5.6), highlight=[f("region", "neutral")], places=[MILES]),
     step("and nothing shows it", view=ING, places=[INGOMAR])),
   m("It stood on the", v(near(-109.9, 46.6, 14.6), places=[INGOMAR], routes=[way(LINES["milwaukee"], "Milwaukee Road", "accent", 3.2)])),
-  ph("The town had no", "milw_train", None),
-  ph("and the same trains", "shearing", None),
-  ph("Ingomar called itself the", "sheep", None))
+  ph("The town had no", "milw_train", "A Milwaukee Road train in the mountains of Montana, 1925"),
+  ph("and the same trains", "shearing", "Sheep shearers at Isabel, South Dakota, 1911"),
+  ph("Ingomar called itself the", "sheep", "Sheep on a Montana ranch, around 1900"))
 P("P27",
   m(0, v(near(-110.2, 46.5, 13.8), places=[INGOMAR, MILES], routes=[way(LINES["milwaukee"], "Milwaukee Road", "accent", 1.6)]),
     step("and in March 1980", clear=True, places=[MILES], routes=[way(LINES["milwaukee"][1:], "No trains since March 1980", "red", 3.2)]),
     step("More than six hundred", places=[MILES], callouts=[call(-109.6, 45.3, "OVER 600 MILES", "OF MAIN LINE GIVEN UP IN MONTANA", "red")]), year=1980),
   m("In Ingomar, the old", v(near(-107.3, 46.62, 1.6), places=[INGOMAR])),
-  ph("is a saloon now,", "ingomar_bank", None, from_map=[-107.3742, 46.5758]))
+  satm("is a saloon now,", v(near(-107.3742, 46.5772, 0.030), places=[place("Ingomar", -107.3742, 46.5758, "Ingomar", "label")])))
 P("P28",
   ph(0, "elevator", None),
-  ph("a small town has", "smalltown", None),
+  ph("a small town has", "smalltown", "Main Street in Wibaux, Montana, 2010"),
   ph("One of them is", "school1", None))
 
 # ================================================================== 5. Four and a Half Hours
@@ -374,10 +374,10 @@ P("P29",
   m("and the next two", v(near(-105.6, 48.4, 3.9), places=[GLASGOW]),
     step("Scobey and Wolf Point,", places=[GLASGOW, SCOBEY, WOLF])))
 P("P30",
-  ph(0, "jordan_town", "Jordan, Montana, 2009"),
+  ph(0, "road1973", "A ranch road near Colstrip, 1973"),
   m("In 1936, the high", v(near(-107.0, 47.3, 3.3), highlight=[f("county_garfield", "neutral")], places=[JORDAN]),
     step("because so many ranches", view=near(-107.0, 47.3, 2.7), highlight=[f("county_garfield", "neutral")], places=[JORDAN])),
-  ph("Today, all of Garfield", "school2", None, from_map=[-106.9099, 47.3211]),
+  ph("Today, all of Garfield", "school2", "An old one-room school in Montana"),
   m("Across the eighteen counties,", v(near(-106.9, 47.0, 9.8), highlight=[f("counties18", "neutral")]),
     step("forty-two schools have fewer", highlight=[f("counties18", "neutral"), f("schools42", "accent")],
          callouts=[call(-110.8, 47.2, "42 SCHOOLS", "UNDER 20 PUPILS EACH", "gold")])))
@@ -394,7 +394,7 @@ P("P31",
     step("sixty-six miles down the", places=[JORDAN, CIRCLE], routes=[way(LINES["circle"], "66 miles", "red", 1.8)])),
   ask=("Could you live with", "66 miles to a hospital bed: could you live there?"))
 P("P31b",
-  ph(0, "plane", None),
+  ph(0, "plane", "A Cessna 402 of Cape Air, the airline of these flights"),
   m("The federal government pays", v(near(-107.6, 47.0, 6.4), places=[GLASGOW, BILLINGS]),
     step("Glasgow to Billings, under", places=[GLASGOW, BILLINGS], routes=[way([(-106.6367, 48.1970), (-108.5007, 45.7833)], "", "accent", 2.0, "air")],
          callouts=[call(-109.3, 47.3, "$2.86 MILLION", "FEDERAL MONEY A YEAR", "gold")])),
@@ -409,7 +409,7 @@ AMP = place("American Prairie", -107.95, 47.83, "American Prairie", "site")
 P("P33",
   m(0, v(near(-107.6, 47.85, 5.0), places=[AMP]),
     step("American Prairie, a private", view=near(-107.8, 47.85, 3.4), places=[AMP])),
-  ph("that has been buying", "cmr_land", "The Missouri Breaks beside American Prairie"),
+  ph("that has been buying", "cmr_land", "Hills above Fort Peck Lake"),
   m("It holds about six", v(near(-108.1, 47.95, 4.6), places=[AMP],
                             callouts=[call(-109.6, 47.35, "603,657", "ACRES, OWNED AND LEASED", "gold")]),
     step("and it wants to", places=[AMP], callouts=[call(-109.6, 47.35, "3.2 MILLION", "ACRES IS THE GOAL", "gold")]),
@@ -418,7 +418,7 @@ P("P33",
                    call(-107.55, 48.75, "YELLOWSTONE", "2.2 MILLION ACRES, SAME SCALE", "blue")])),
   ph("and the plan is", "bison_family", "Bison on the wildlife refuge beside American Prairie, 2011"))
 P("P34",
-  ph(0, "rancher", None),
+  ph(0, "rancher", "A round-up on the Big Dry, 1886 (photo: L. A. Huffman)"),
   quote("Along the roads you", "Save the Cowboy. Stop the American Prairie Reserve.", "Signs along the roads of eastern Montana"))
 P("P35",
   ph(0, "interior", "The US Department of the Interior, Washington"),
@@ -428,11 +428,11 @@ P("P35",
   ph("And in December, a", "cattle_blm", None),
   ph("American Prairie answers that", "bison_c", None))
 P("P36",
-  ph(0, "cattle_b", None),
+  ph(0, "cattle_b", "Branding near Circle, Montana, 1977"),
   ph("or the bison that", "bison_d", None),
   ask=("So who should have", "The cattle, or the bison?"))
 P("P37",
-  ph(0, "huffman_camp", None),
+  ph(0, "huffman_camp", "Two Moons, a Northern Cheyenne chief, 1878 (photo: L. A. Huffman)"),
   m("And when you look", v(near(-106.4, 47.05, 8.4), highlight=[f("counties18", "neutral")]),
     step("the map does something", highlight=[f("counties18", "neutral"), f("three", "accent")])))
 
@@ -461,9 +461,10 @@ P("P38b",
     step("The other fifteen have", highlight=[f("three", "alt"), f("other15", "red")],
          callouts=[call(-111.2, 47.6, "+18 %", "THREE COUNTIES, SINCE 1930", "teal"), call(-111.2, 46.3, "-37 %", "THE OTHER FIFTEEN", "red")])))
 P("P39",
-  ph(0, "crow_1930s", None),
-  m("Today the tribe has", v(near(-107.95, 45.55, 3.4), highlight=[f("res_crow", "accent")],
-                             callouts=[call(-109.05, 45.85, "11,000", "MEMBERS OF THE CROW TRIBE", "gold", count_from=1674)])))
+  ph(0, "crow_1898", "Crow riders on their reservation, about 1898"),
+  ph("Today the tribe has", "crow_today", "Members of the Crow Nation at Arlington National Cemetery, 2021"),
+  m("and most of them live", v(near(-107.95, 45.55, 3.4), highlight=[f("res_crow", "accent")],
+                             callouts=[call(-109.05, 45.85, "7,900", "OF 11,000 MEMBERS LIVE HERE", "gold")])))
 DARL, OGAL, ROBI, KEOGH = (-98.01, 35.54), (-101.72, 41.13), (-103.47, 42.67), (-105.89, 46.38)
 OKV = near(-101.2, 39.4, 20.5)
 P("P40",
@@ -496,7 +497,7 @@ P("P42",
   ph("On that part of", "fp_bison", "Bison come back to the Fort Peck Reservation, 2019", from_map=[-105.64, 48.09]))
 P("P42b",
   ph(0, "crow_map1921", "The Crow Reservation, map of 1921"),
-  ph("three senators wrote bills", "crow_delegation", None),
+  ph("three senators wrote bills", "crow_delegation", "Crow leaders in Washington, late 1800s"),
   m("Then, in 1920, the", v(near(-107.6, 45.55, 3.3), highlight=[f("res_crow", "accent")]),
     step("so there was nothing", view=near(-107.6, 45.55, 2.7), highlight=[f("res_crow", "accent")],
          callouts=[call(-107.75, 45.5, "NOTHING LEFT", "FOR OUTSIDE HOMESTEADERS", "gold")])))
@@ -505,8 +506,8 @@ P("P43",
     step("Roosevelt and Big Horn", highlight=[f("county_roosevelt", "red"), f("county_big_horn", "red")],
          callouts=[call(-110.4, 48.2, "22.8 %", "ROOSEVELT, POVERTY RATE 2024", "red"), call(-110.6, 45.4, "22.2 %", "BIG HORN, POVERTY RATE 2024", "red")])),
   ph("But the homesteaders, the", "homestead1910", None),
-  ph("the dam builders and", "dam_workers", None),
-  ph("and when the chance", "empty_road", None),
+  film("the dam builders and", UNCLE, 152, 1937),
+  ph("and when the chance", "windmill", None),
   m("The Crow, the Cheyenne,", v(near(-106.4, 46.95, 8.6), highlight=[f("res_crow", "accent")], places=[place("CR", -107.75, 45.42, "Crow", "label")]),
     step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.45, 45.72, "Cheyenne", "label")]),
     step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 48.45, "Assiniboine and Sioux", "label")])))
@@ -517,8 +518,7 @@ P("P44",
   columns("A few wet years", "131 years of rain", "inches a year, eastern Montana", [[str(y), INCHES[y]] for y in RAIN["years"]], (13.6, "normal"), focus=("1909", "1916")),
   satm("thirty farms slowly became", v(near(-106.7060, 47.1440, 0.15), highlight=[f("homesteads30", "neutral")]),
        step("slowly became one, and", clear=True, highlight=[f("ranch_garfield", "red")])),
-  ph("and the banks, the", "bank2", None),
-  ph("the trains and the", "depot_empty", None))
+  ph("and the banks, the", "wibaux_train", "An old rail car in Wibaux, today a museum"))
 P("P45",
   ph(0, "cameron_flower", "Photo: Evelyn Cameron, 1898"),
   ph("faces that look sure", "cameron_ranch", "Photo: Evelyn Cameron, 1912"),

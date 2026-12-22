@@ -59,8 +59,11 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - "Thousands upon thousands of subdivided lots sit, still mostly vacant" (Rocky Mountain PBS). No county-wide figure in the county's own plans (searched 22 Dec).
 - NUMBER OF LOTS: "some 40,000 subdivided lots" in Costilla County (High Country News, "Chaos comes to Costilla County", hcn.org/issues/104/3250, 1997); "something like 45,000 5-acre lots, most of them in
   Costilla County", cut by speculators in the 1970s (Colorado Sun, 30 October 2022, on Ted Conover's book). Against 3,679 people (2025): more than ten lots for every person. Say "about forty thousand".
-- Forbes advertised in magazines like The New Yorker (same sources, search 22 Dec). The Federal Trade Commission found that developers had falsely said the lots were worth as much as land in mountain
-  resorts and were fit for homes (a 1979 Washington Post report quoted by the Colorado sources). OPEN: which companies, year, refunds: name nobody in this sentence until it is settled.
+- Forbes advertised in magazines like The New Yorker (High Country News, 1997, hcn.org/issues/issue-104/chaos-comes-to-costilla-county/).
+- THE VERDICT: the Federal Trade Commission wrote "The lots are of little or no value to purchasers as investments or homesites" (quoted there from a Denver report of September 1979). Developers had falsely
+  compared them with mountain resorts. 7,600 buyers in six Colorado developments, most in Costilla County, got 70 percent of their money back from San Luis Valley Ranches, Rio Grande Ranches and Top of the
+  World (same page). Twelve companies had to refund 14 million dollars (Denver Public Library catalogue, digital.denverlibrary.org/nodes/view/1582018; also Park County). FORBES IS NOT ON THAT LIST: never
+  put the name next to the verdict.
 - No water comes with the land: people haul it in tanks from public or private springs and wells; the county checks the septic system first (Ben Doon, county administrator, rmpbs.org).
 
 ### S5. The land grant and the ranch (LIVE STORY)
@@ -83,7 +86,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 | Alamosa | 5,148 | 10,484 | 11,422 | 14,966 | 16,688 |
 - Peaks by county: Costilla 7,533 and Conejos 11,648 in 1940, Saguache 6,250 in 1930 (Ed Quillen, coloradocentralmagazine.com/?p=3404, agrees with the census); the valley fell through the 1950s and
   1960s to its low in 1970 (Colorado Water Conservation Board document, dnrweblink.state.co.us/CWCB/0/doc/102424/). WHY it fell: farm machines after 1940 is the general case
-  (pmc.ncbi.nlm.nih.gov/articles/PMC2831362); OPEN: a source about the valley itself (NPS history "Land of Contrast", chapters 12 and 13).
+  (pmc.ncbi.nlm.nih.gov/articles/PMC2831362); THE VALLEY'S OWN REASON: after the war and into the 1960s people left because
+  they lost the land they had shared; Costilla County had the highest out-migration in the state (Harvard Review of Latin America, revista.drclas.harvard.edu/costilla-county-colorado). Census: 6,067 in 1950,
+  4,219 in 1960 (the fence), 3,091 in 1970: a loss of 27 percent in the ten years after the mountain was closed.
 - THE POINT: 46,625 people in 2025 against 49,217 in 1940. Colorado in the same years: 1,123,296 -> 6,012,561, 5.4 times as many (same Census files).
 - Land area of the six counties: 8,194 square miles (Census gazetteer; Saguache 3,169, Conejos 1,287, Costilla 1,228, Rio Grande 912, Mineral 876, Alamosa 723).
   New Jersey: 7,355 square miles and 9,548,215 people in 2025. So: more land than New Jersey, and 1 person for every 205 there.

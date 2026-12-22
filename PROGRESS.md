@@ -2218,11 +2218,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   key"). NEXT: finish the picks, build_script.py, names, chart_check, episode_check, local stills, ONE render, report to the user.
 - 2026-12-22 17:55 TR: Eastern Montana: every picture key filled (88), captions written, build_script.py gives 189 shots. NEXT: negatives, photo probe on a
   runner (the PC is rate-limited by Wikimedia), names, chart_check, episode_check, local stills, ONE render.
-- 2026-12-22 18:16 TR: Eastern Montana: all cuts checked on the recorded voice's seconds (episode_check now reads voice/), new shared devices: `board` (2-3 prints
+- 2026-12-22 18:12 TR: Eastern Montana: all cuts checked on the recorded voice's seconds (episode_check now reads voice/), new shared devices: `board` (2-3 prints
   on their words, `leave` empties the frames), `photo_negative`, chart `stress`; photos without a title may last 2.4 s. Photo probe run 51089031197: 74 OK,
   12 soft -> `restore` in picks.txt. Search run 51091334078 (dam workers, bomber crew, Chrisman sisters) fills the last keys: dam_workers, bomber_crew, chrisman.
   NEXT: those three, modern photos cropped to 16:9 (79 of 89 are framed), episode_check, stills on GitHub (render.yml `stills`), ONE render.
-- 2026-12-22 18:24 TR: Eastern Montana: 89 picks measured and seen; modern landscapes fill the screen (`photo_wide`, picks.txt "wide=0.4"), old prints stay
+- 2026-12-22 18:15 TR: Eastern Montana: 89 picks measured and seen; modern landscapes fill the screen (`photo_wide`, picks.txt "wide=0.4"), old prints stay
   framed, soft ones `restore`; cover_photo.json written (82,000 CAME / 70,000 LEFT; THE MIDDLE OF NOWHERE; relief BIGGER THAN ENGLAND). Keys still
   open: dam_workers, bomber_crew, chrisman (search run 51091334078). THEN: build_script, episode_check, `gh workflow run render.yml -f slug=eastern-montana
   -f stills=<seconds>`, look, ONE render.

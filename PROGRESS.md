@@ -2216,4 +2216,5 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 17:33 TR: Eastern Montana stage 2 under way: new shared devices "rain" map layer and "columns" chart (docs/script-rules.md), all map shapes made
   (geo/make_extra.py), shots.py written for every paragraph on the narrator's words, pictures being picked (media/picks.txt, drafts/pictures.md "Working list by
   key"). NEXT: finish the picks, build_script.py, names, chart_check, episode_check, local stills, ONE render, report to the user.
-
+- 2026-12-22 17:55 TR: Eastern Montana: every picture key filled (88), captions written, build_script.py gives 189 shots. NEXT: negatives, photo probe on a
+  runner (the PC is rate-limited by Wikimedia), names, chart_check, episode_check, local stills, ONE render.

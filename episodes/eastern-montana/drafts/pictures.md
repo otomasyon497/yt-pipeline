@@ -64,17 +64,13 @@ United States, Sheep in Montana, Cattle in Montana, Ranches in Montana, Agricult
 buildings in Montana, County courthouses in Montana, Grain elevators in Montana, U.S. Route 2 in Montana, Montana Highway 200, Bank runs, Bison skulls, Prairie fires,
 Cape Air, Boeing B-52C Stratofortress, United States Food Administration posters, Milwaukee Road electric locomotives, Lame Deer/Poplar/Colstrip/Hysham/Malta, Montana.
 
-## Working list by key (2026-12-22 17:33 TR). shots.py asks for pictures by key; media/picks.txt says which file; media/make_picks.py writes picks.json
-Lists of the finder: build/media/<folder>/candidates.md + sheet.jpg (mt/, mt2/, mt3/). Look at picks on one sheet with scratchpad picksheet.py.
-Still to choose, and where to look:
-- abandoned2, habs_house, habs_barn, habs_site: the HABS "Doc Taylor Place" files (titles above); abandoned2 = a second HABS view
-- bank_old, bank2: a small-town bank of eastern Montana (NRHP); ingomar_bank: Ingomar deep list with --min-width 500; bankrun: "Bank runs in the United States"
-- bison_c, bison_d: mt/ampr (American Bison 2016 series); cmr_land: Charles M. Russell National Wildlife Refuge; cattle_b, cattle_blm: mt3/cattle 2-6, 25, 31
-- bodmer: categories Assiniboine / Karl Bodmer --deep; brown: Barnum Brown with --min-width 500; trex_skull, trex_full (Carnegie Museum CM 9380)
-- cameron_ranch, cameron_flower, cameron_horse: mt/cameron2; glassplate: Glass plate negatives; crow_village, crow_map1921, crow_1930s: mt/crow2
-- coal1973: mt/colstrip; courthouse: County courthouses in Montana --deep; jordan_town: mt/jordan; school1, smalltown, empty_road: Garfield / Rosebud / Phillips lists
-- foodposter, ww1poster: United States Food Administration posters; interior: the Interior Department building; plane: Cape Air --deep
-- poster, train_old, milw_train: railroad poster and trains (mt2/gn, Milwaukee Road electric locomotives); shearing: mt3/shearing; nc_hills, nc_horses: APHIS titles above
-- shack2 (a board shack inside or outside), harvest_old, threshing, wheat_old (old wheat harvest), road (FIRST PICTURE OF THE VIDEO: an empty road or a lone house under a big sky,
-  sharp and bright), leaving (people on the way out), dam_workers (or the 1937 film), spillway, huffman_camp (mt3/huffman), stmarie_ground (else one more aerial)
-Then: build_script.py, names, chart_check, episode_check, local stills, ONE render. The federal grazing rule of 21 Dec 2026 could be a document shot in P35.
+## State of the pictures (2026-12-22 17:55 TR)
+shots.py asks for pictures by key; media/picks.txt says which Commons file (or repo: picture) and which crop; media/make_picks.py writes
+picks.json; build_script.py runs through with every key filled (88 pictures). The PC got HTTP 429 from Wikimedia at 17:50 after ~100 listings:
+measure the picks on a runner (tools/photo_probe.txt, workflow photo probe) or wait an hour; no more parallel requests to Commons.
+- negative1/2.jpg: run media/make_negatives.py once Commons answers again (two Cameron photos shown as glass negatives, P11).
+- First picture of the video: the prairie track "American Indian (37950306285).jpg" (Blaine County, Montana, 2012; 3398x1248, wide: check its cut).
+- Old films on the PC for looking up seconds: scratchpad proto/films (plow.mp4, uncle.mp4). PLOW 695 = "Wilson proclaims war" headline, 722 = tractors,
+  468 = wheat harvest, 912 = land posters, 1273 = buried farm, 1379 = cars leaving. UNCLE 138-214 = Fort Peck (146.5 tunnels, 152 workers, 200 steel piles).
+- Not used but good: mt/terry2 28 (Terry Badlands panorama), mt4/malta 1 (farmer in the 2021 drought), "Abandoned (8037159026).jpg" (Montana barn, CC BY),
+  mt3/huffman 1 and 3 (trail herd 1887, dead buffalo 1879), mt2/havre 12 (view of Havre), mt3/cattle 10 and 25 (cattle near Stacey and Plevna).

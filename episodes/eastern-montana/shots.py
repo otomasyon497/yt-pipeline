@@ -529,7 +529,7 @@ P("P43",
     step("Roosevelt and Big Horn", highlight=[f("county_roosevelt", "red"), f("county_big_horn", "red")],
          callouts=[call(-110.4, 48.2, "22.8 %", "ROOSEVELT, POVERTY RATE 2024", "red"), call(-110.6, 45.4, "22.2 %", "BIG HORN, POVERTY RATE 2024", "red")])),
   board("But the homesteaders, the", ("homesteaders", "Homesteaders, 1908"), ("dam_workers", "Fort Peck Dam, 1930s", "dam builders and the"),
-        ("bomber_crew", "A B-52 crew, 1966", "bomber crews all came"), leave="they went home. The"),
+        ("bomber_crew", "B-52 crew, about 1966", "bomber crews all came"), leave="they went home. The"),
   m("The Crow, the Cheyenne,", v(near(-106.4, 46.95, 8.6), highlight=[f("res_crow", "accent")], places=[place("CR", -107.75, 45.42, "Crow", "label")]),
     step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.45, 45.72, "Cheyenne", "label")]),
     step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 48.45, "Assiniboine and Sioux", "label")])))

@@ -21,7 +21,7 @@
  ],
  "text_size": 150,
  "underline": true,
- "place": "EASTERN MONTANA",
+ "place": "MONTANA, USA",
  "locator": null,
  "variants": [
   {
@@ -47,7 +47,7 @@
   },
   {
    "relief": {
-    "lon": -107.6,
+    "lon": -108.6,
     "lat": 47.0,
     "span": 13.0,
     "file": "episodes/eastern-montana/geo/region.geojson"

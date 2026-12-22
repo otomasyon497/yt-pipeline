@@ -129,6 +129,9 @@ american-rails.com/mt.html; Harlowton National Register nomination 88001024)
   Montana alone".
 
 ### M9. The bison fight, state of 21 Dec 2026 (LIVE STORY: check again in the week of the voice AND before publishing)
+- Checked again 2026-12-22 21:25 TR: no new court event, P35 stands as voiced. Injunction of September 2026 (Judge Morris, press release datelined Great Falls:
+  earthjustice.org/press/2026/court-decision-prevents-trump-admin-from-removing-more-than-900-bison-from-federal-land); it covers the allotments the herd grazes now.
+  Final grazing rule in December: montanafreepress.org/2026/12/21/new-federal-grazing-rule-targets-bison-on-american-prairie-and-beyond. NEXT CHECK: before publishing.
 - 8 May 2026: BLM revokes American Prairie's permits. 4 Aug 2026: American Prairie sues in federal court in Great Falls (americanprairie.org).
 - Early September 2026: Chief Judge Brian Morris grants a PARTIAL preliminary injunction: the bison may stay on the three allotments where
   they graze (Telegraph Creek, Box Elder, Whiterock) while the case goes on (krtv.com, wildlife.org, wlj.net 9/2026). More than 900 bison.

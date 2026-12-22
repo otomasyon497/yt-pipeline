@@ -2243,3 +2243,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   sheep print cut with the shepherd's head, film piece with the men at the tunnel, reservation names beside their areas. names: 0, episode_check: OK.
   Second test set: run 51132834141 (33 frames) -> build/stills3. NEXT: look at them, then ONE render (`gh workflow run render.yml -f slug=eastern-montana`),
   fetch with tools/fetch_episode.ps1 eastern-montana -Delete, report to the user; then ask for the 21 Feb topic (docs/topic-candidates-2026-12-22.md).
+- 2026-12-22 21:26 TR: while run 51132834141 (33 test frames) is drawn: bison court case checked again (no change, research.md M9), rival grid made for the Montana covers
+  (cover A looked at beside "why nobody lives in eastern montana": it stands apart; B and C still to be looked at before the upload). The user is asked for the 21 Feb topic.

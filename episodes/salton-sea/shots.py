@@ -68,8 +68,9 @@ DRAINV = near(-115.72, 33.02, 2.1)      # the lake and the two rivers that bring
 RISEV = near(-115.76, 33.24, 1.95)
 DRAINL = near(-115.6, 32.92, 1.45)      # ...the part of the two rivers that is drawn
 MUDW = near(-115.555, 33.262, 0.2)       # Niland and the mud spring, from the air
-MUDV = near(-115.5778, 33.2846, 0.016)   # the mud spring, the railroad and State Route 111
-MUDL = near(-115.5778, 33.2846, 0.0125)  # ...the part of it the two lines are drawn in (ends well inside the frame)
+MUDV = near(-115.5776, 33.2846, 0.0128)  # the mud spring, the railroad and State Route 111 (aerial, 2016 and 2024)
+MUDL = near(-115.5776, 33.2846, 0.0092)  # ...the part of it the two lines are drawn in (ends well inside the frame)
+DESHV = near(-116.0365, 33.4042, 0.045)  # Desert Shores: its dry marina canals and the houses beside them (aerial, 2024)
 SHOREV = near(-115.85, 33.38, 0.75)      # the shore towns
 GAUGEV = near(-115.75, 33.2, 0.6)        # south end, Westmorland
 FLATV = near(-115.66, 33.19, 0.3)        # south-east shore flats, 2019 vs 2025
@@ -129,6 +130,9 @@ SLAB = pin("Slab City", -115.4664, 33.2592)
 SALVM = pin("Salvation Mountain", -115.4729, 33.2542)
 GAUGE = pin("Westmorland gauge", -115.6731, 33.1538)  # USGS 10254005 (NWIS site file)
 MUDSP = pin("Mud spring", -115.57692, 33.28499)  # Niland Geyser, its place before it moved (Lynch & Hudnut 2008, W9)
+MUD16_AT, MUD24_AT = (-115.57693, 33.28494), (-115.57801, 33.28435)  # centre of the mud pool, aerial photos (393 ft apart)
+MUD16 = pin("Mud spring, 2016", *MUD16_AT)
+MUD24 = pin("2024", *MUD24_AT)
 VALI = place("Imperial Valley", -115.5, 32.93, "Imperial Valley", "label")
 VALC = place("Coachella Valley", -116.27, 33.72, "Coachella Valley", "label")
 
@@ -156,8 +160,9 @@ LINES = {
     # Kathleen, Sept 9-11, 1976: NHC best track (HURDAT2, public domain), as far as the lake
     "kathleen": [[-113.3, 23.0], [-114.0, 25.0], [-114.8, 27.5], [-115.5, 30.0], [-115.9, 31.3], [-116.0, 32.5], [-116.03, 33.3]],
     # US Census TIGER/Line (public domain) beside the mud spring near Niland
-    "rail": [[-115.59476, 33.30518], [-115.5939, 33.30412], [-115.59164, 33.30129], [-115.59134, 33.30092], [-115.59049, 33.29985], [-115.5893, 33.2984], [-115.58572, 33.29404], [-115.58452, 33.29259], [-115.58341, 33.29121], [-115.58008, 33.28707], [-115.57928, 33.28608], [-115.57896, 33.28569], [-115.57871, 33.28539], [-115.57274, 33.27799], [-115.57157, 33.27657], [-115.56809, 33.27232], [-115.5672, 33.27123], [-115.56693, 33.2709], [-115.5657, 33.26935], [-115.56444, 33.26778], [-115.56272, 33.26602], [-115.56158, 33.26512], [-115.56138, 33.26496], [-115.55993, 33.26404], [-115.5598, 33.26396], [-115.55943, 33.26378], [-115.55872, 33.26371]],
-    "sr111": [[-115.59677, 33.30727], [-115.59675, 33.30724], [-115.5967, 33.30718], [-115.59668, 33.30715], [-115.59643, 33.30684], [-115.59567, 33.30591], [-115.59542, 33.3056], [-115.59449, 33.30445], [-115.59186, 33.30119], [-115.59171, 33.301], [-115.59079, 33.29985], [-115.59045, 33.29944], [-115.58961, 33.2984], [-115.58608, 33.29404], [-115.58542, 33.29323], [-115.5849, 33.29259], [-115.58031, 33.28689], [-115.57952, 33.28592], [-115.5793, 33.28565], [-115.57909, 33.28539], [-115.57898, 33.28525], [-115.57377, 33.27882], [-115.57305, 33.27793], [-115.5696, 33.27366], [-115.56738, 33.2709], [-115.5671, 33.27054], [-115.56614, 33.26936], [-115.56496, 33.2679], [-115.56414, 33.26701], [-115.56351, 33.26637], [-115.56296, 33.26589], [-115.56218, 33.26527], [-115.56203, 33.26516], [-115.56171, 33.26491], [-115.56082, 33.26431], [-115.56041, 33.26406], [-115.56033, 33.26401], [-115.56012, 33.26389], [-115.56005, 33.26385], [-115.56, 33.26382], [-115.55995, 33.26379], [-115.55987, 33.26375], [-115.55983, 33.26372], [-115.55956, 33.26358], [-115.55922, 33.26341], [-115.55764, 33.26268], [-115.55687, 33.26234]],
+    # Traced on the 2024 aerial photo (the Census lines run 40 m beside the tracks, and the highway was moved in 2020).
+    "rail": [[-115.58009, 33.28754], [-115.57967, 33.28699], [-115.57923, 33.28645], [-115.57875, 33.28591], [-115.57827, 33.28536], [-115.57773, 33.28482], [-115.57755, 33.2846], [-115.57719, 33.2842], [-115.57677, 33.28373], [-115.57638, 33.28318], [-115.57604, 33.28264], [-115.57572, 33.2821], [-115.57541, 33.28168]],
+    "sr111": [[-115.58079, 33.28754], [-115.5804, 33.28699], [-115.58006, 33.28645], [-115.57978, 33.28591], [-115.57947, 33.28536], [-115.57908, 33.28482], [-115.5789, 33.2846], [-115.57866, 33.28427], [-115.57823, 33.28373], [-115.57779, 33.28318], [-115.5774, 33.28264], [-115.57699, 33.2821], [-115.57658, 33.28166]],
     "colorado": [[-114.47, 32.9], [-114.6, 32.75], [-114.72, 32.62], [-114.8, 32.45], [-114.85, 32.3]],
 }
 
@@ -419,6 +424,8 @@ P("P31",
   m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE, places=[BOMBAY, SALTONC, NSHORE, DSHORES])))
 P("P31b",
   photo(0, PH_DITCH, "Near Salton City, 2014"),
+  stat("Its researchers tested nearly", "Nearly 500", "children tested, all about ten years old, 2019 to 2022", "UC Irvine news, 14 Oct 2025"),
+  satm("and the harm was", v(DESHV, date="2024-01-01/2024-12-31", places=[DSHORES]), text="Desert Shores, aerial photo, 2024"),
   photo("So the families who", PH_BOMSUN, "Bombay Beach"))
 P("P32",
   satm(0, v(SCHV, date="2025-04-01/2025-06-30")),
@@ -431,16 +438,18 @@ P("P33",
          arrows=[arrow((-116.4, 33.9), (-115.75, 33.35), "red", "SAN ANDREAS FAULT", 0.05)])),
   photo("Since 1982, power plants", PH_GEO, "A geothermal power plant on the south shore", from_map=[-115.6, 33.17]))
 P("P33b",
-  photo(0, PH_MUD, "A mud volcano near Niland"),
-  satm("that people had known", v(MUDW, places=[NILAND, MUDSP]),
-       step("began to travel around", view=MUDV, places=[MUDSP]),
-       step("creeping across the desert", view=MUDV, places=[MUDSP],
-            arrows=[arrow((-115.57683, 33.28493), (-115.57785, 33.28448), "red", "MOVING SINCE ABOUT 2016", 0.0)]),
+  satm(0, v(MUDW, places=[NILAND, MUDSP])),
+  photo("a bubbling mud spring", PH_MUD, "A mud volcano near Niland"),
+  # The same spot in two aerial photos: the pool crossed under the railroad between 2016 and 2024 (both measured on the photos).
+  satm("began to travel around", {"view": MUDV, "places": [MUD16], "compare": {
+           "before": "2016-01-01/2016-12-31", "after": "2024-01-01/2024-12-31", "source": "naip",
+           "label_before": "2016", "label_after": "2024", "seconds": 2.2}},
+       step("creeping across the desert", view=MUDV, places=[MUD24], arrows=[arrow(MUD16_AT, MUD24_AT, "red", None, 0.0)]),
        step("the main railroad line", view=MUDV, routes=[line("rail", "Union Pacific Railroad", "accent", 1.2, on=MUDL)]),
-       step("and State Route 111.", view=MUDV, routes=[line("sr111", "Highway 111", "red", 1.2, on=MUDL)]),
-       step("closed the highway for", view=MUDV, callouts=[call(-115.5828, 33.2826, "CLOSED", "FOR TWO WEEKS, 2019", color="red")]),
-       step("eleven point seven million", view=MUDV, callouts=[call(-115.5725, 33.2872, "$11.7M", "DETOUR AND CHANNELS", color="gold")]),
-       text="Aerial photo, 2022"))
+       step("and State Route 111.", view=MUDV, routes=[line("sr111", "Highway 111", "red", 1.2, on=MUDL)],
+            callouts=[call(-115.5748, 33.2845, "~400 FT", "MOVED, 2016 TO 2024", color="red")]),
+       step("closed the highway for", view=MUDV, callouts=[call(-115.5801, 33.2835, "CLOSED", "FOR TWO WEEKS, 2019", color="red")]),
+       step("eleven point seven million", view=MUDV, callouts=[call(-115.5740, 33.2826, "$11.7M", "DETOUR AND CHANNELS", color="gold")])))
 P("P34",
   photo(0, PH_EV, "An electric car charging in Los Angeles, 2020"),
   photo("In 2023, a study", PH_VENT, "Gas from below bubbles up by the Salton Sea (USGS, 2004)"),

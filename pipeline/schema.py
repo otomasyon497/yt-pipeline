@@ -217,7 +217,9 @@ class Compare(BaseModel):
     # sentinel-2: 10 m, from 2016, close views (up to ~2 degrees). modis: NASA MODIS Terra, 250 m, any day since
     # 2000, wide views (a whole bay or coast); give one hand-checked cloud-free day per side.
     # landsat: 30 m, 1982 on (Landsat 4-9), one clear day per side: for wipes back to the 1980s and 1990s.
-    source: Literal["sentinel-2", "modis", "landsat"] = "sentinel-2"
+    # naip: aerial photographs, about 1 m, US only, one flight year per side ("2016-01-01/2016-12-31"; California 2012,
+    # 2014, 2016, 2018, 2020, 2022, 2024): a street, a pond, a road that moved (Salton Sea, the Niland mud spring).
+    source: Literal["sentinel-2", "modis", "landsat", "naip"] = "sentinel-2"
     label_before: Optional[str] = None  # default: month and year of the scenes used, e.g. "MARCH 2020"
     label_after: Optional[str] = None
     hold: Optional[float] = Field(None, ge=0, le=12)  # seconds on 'before'; None = until the shot's next map step
@@ -234,6 +236,8 @@ class Compare(BaseModel):
                 raise ValueError(f"compare date {d!r}: use YYYY-MM-DD or YYYY-MM-DD/YYYY-MM-DD (modis: one day)")
             for part in parts:
                 date.fromisoformat(part)
+            if self.source == "naip" and not (len(parts) == 2 and parts[0][4:] == "-01-01" and parts[1][4:] == "-12-31"):
+                raise ValueError(f"compare date {d!r}: aerial photos (naip) take whole flight years, 2016-01-01/2016-12-31")
         return self
 
 

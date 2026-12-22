@@ -2064,3 +2064,15 @@ comment. Audio of the long render was never checked. No further work planned unl
   charts only while spoken, music without quiet starts + swallowed words lifted, closer labelled maps instead of blur, even lake water.
   Checks: episode_check OK (with photos), chart sheet looked at, bed re-measured (median 0.1 dB). Next: stills of the changed spots on
   Actions + full render, fetch -Delete, sound at 15:00 + freezedetect, then the user watches. NOT approved for upload yet.
+- 2026-12-22 07:33 local: pushed 6e45bc1; full render run 50972882344 and stills run 50972929403 (56 frames of the changed spots) started
+  in parallel. If a still shows a defect: cancel 50972882344 (`gh run cancel`), fix, push, render again. Delete the stills artifact after download.
+- 2026-12-22 07:50 local: full render 50972882344 CANCELLED on purpose (script changes); stills run 50972929403 still going. New finds:
+  USGS NAIP service down -> naip.py archive() (Microsoft Planetary Computer, same photos, by year) + assets/naip store; mud spring shot
+  (P33b) rebuilt as aerial 2016 vs 2024: the pool crossed under the railroad (2016 centre -115.57693,33.28494; 2024 centre
+  -115.57801,33.28435; ~393 ft apart). TIGER railroad line is 40 m off there: trace lines from the photo. P31b: 22-s photo split
+  (photo, "nearly 500" card, aerial of Desert Shores 33.4042,-116.0378, span 0.045).
+- 2026-12-22 08:05 local: done locally, NOT committed yet: naip.py archive/year windows/store + tools/naip_store.py, compare source "naip",
+  worldcover.even_water leaves calm water alone (edge p99 < 3), MapBlock.tsx label look-ahead (names plan for lines that come later in
+  the same view), NATIVE_M naip 0.6 m, shots P31b (3 pictures) and P33b (2016 vs 2024), factcheck rows to 120. Test episode
+  salton-fix = c06p07 + c07p02 (delete before commit). Next: look at its stills, naip_store.py, episode_check, commit, push,
+  cancel stills run 50972929403 (old code, stuck on the dead USGS service), start new stills run + full render.

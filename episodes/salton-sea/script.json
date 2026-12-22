@@ -3258,6 +3258,43 @@
        "on_screen_text": "Near Salton City, 2014"
       },
       {
+       "type": "stat",
+       "at": "Its researchers tested nearly",
+       "stat": {
+        "value": "Nearly 500",
+        "label": "children tested, all about ten years old, 2019 to 2022",
+        "source": "UC Irvine news, 14 Oct 2025"
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the harm was",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -116.0365,
+           "lat": 33.4042,
+           "span": 0.045
+          },
+          "date": "2024-01-01/2024-12-31",
+          "places": [
+           {
+            "name": "Desert Shores",
+            "lon": -116.0378,
+            "lat": 33.4042,
+            "kind": "pin",
+            "label": "Desert Shores"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       },
+       "on_screen_text": "Desert Shores, aerial photo, 2024"
+      },
+      {
        "type": "photo",
        "at": "So the families who",
        "photo": "File:Bombay Beach at Sunset - Flickr - RuggyBearLA.jpg",
@@ -3393,14 +3430,8 @@
      "text": "And the ground here is still on the move. Near Niland, a bubbling mud spring that people had known since the 1950s began to travel around 2016, creeping across the desert toward the main railroad line and State Route 111. In 2019, Caltrans closed the highway for about two weeks and spent eleven point seven million dollars on a detour, with channels beneath the road, so the mud could pass underneath.",
      "shots": [
       {
-       "type": "photo",
-       "at": 0,
-       "photo": "File:Salton Sea mud volcano.jpg",
-       "on_screen_text": "A mud volcano near Niland"
-      },
-      {
        "type": "map",
-       "at": "that people had known",
+       "at": 0,
        "map": {
         "steps": [
          {
@@ -3425,86 +3456,124 @@
             "label": "Mud spring"
            }
           ]
-         },
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "a bubbling mud spring",
+       "photo": "File:Salton Sea mud volcano.jpg",
+       "on_screen_text": "A mud volcano near Niland"
+      },
+      {
+       "type": "map",
+       "at": "began to travel around",
+       "map": {
+        "steps": [
          {
-          "at": "began to travel around",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "places": [
            {
-            "name": "Mud spring",
-            "lon": -115.57692,
-            "lat": 33.28499,
+            "name": "Mud spring, 2016",
+            "lon": -115.57693,
+            "lat": 33.28494,
             "kind": "pin",
-            "label": "Mud spring"
+            "label": "Mud spring, 2016"
            }
-          ]
+          ],
+          "compare": {
+           "before": "2016-01-01/2016-12-31",
+           "after": "2024-01-01/2024-12-31",
+           "source": "naip",
+           "label_before": "2016",
+           "label_after": "2024",
+           "seconds": 2.2
+          }
          },
          {
           "at": "creeping across the desert",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "places": [
            {
-            "name": "Mud spring",
-            "lon": -115.57692,
-            "lat": 33.28499,
+            "name": "2024",
+            "lon": -115.57801,
+            "lat": 33.28435,
             "kind": "pin",
-            "label": "Mud spring"
+            "label": "2024"
            }
           ],
           "arrows": [
            {
             "from": [
-             -115.57683,
-             33.28493
+             -115.57693,
+             33.28494
             ],
             "to": [
-             -115.57785,
-             33.28448
+             -115.57801,
+             33.28435
             ],
             "color": "red",
-            "bend": 0.0,
-            "label": "MOVING SINCE ABOUT 2016"
+            "bend": 0.0
            }
           ]
          },
          {
           "at": "the main railroad line",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "routes": [
            {
             "from": [
-             -115.5799,
-             33.2869
+             -115.5791,
+             33.2863
             ],
             "via": [
              [
-              -115.5793,
-              33.2861
-             ],
-             [
-              -115.579,
-              33.2857
-             ],
-             [
               -115.5787,
+              33.2859
+             ],
+             [
+              -115.5783,
               33.2854
+             ],
+             [
+              -115.5777,
+              33.2848
+             ],
+             [
+              -115.5776,
+              33.2846
+             ],
+             [
+              -115.5772,
+              33.2842
+             ],
+             [
+              -115.5768,
+              33.2837
+             ],
+             [
+              -115.5764,
+              33.2832
              ]
             ],
             "to": [
              -115.5762,
-             33.2823
+             33.2829
             ],
             "mode": "line",
             "label": "Union Pacific Railroad",
@@ -3516,61 +3585,80 @@
          {
           "at": "and State Route 111.",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "routes": [
            {
             "from": [
-             -115.5803,
-             33.2869
+             -115.58,
+             33.2863
             ],
             "via": [
              [
-              -115.5803,
-              33.2869
-             ],
-             [
-              -115.5795,
+              -115.5798,
               33.2859
              ],
              [
-              -115.5793,
-              33.2856
-             ],
-             [
-              -115.5791,
+              -115.5795,
               33.2854
              ],
              [
-              -115.579,
-              33.2852
+              -115.5791,
+              33.2848
+             ],
+             [
+              -115.5789,
+              33.2846
+             ],
+             [
+              -115.5787,
+              33.2843
+             ],
+             [
+              -115.5782,
+              33.2837
+             ],
+             [
+              -115.5778,
+              33.2832
              ]
             ],
             "to": [
-             -115.5766,
-             33.2823
+             -115.5776,
+             33.2829
             ],
             "mode": "line",
             "label": "Highway 111",
             "color": "red",
             "seconds": 1.2
            }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -115.5748,
+             33.2845
+            ],
+            "value": "~400 FT",
+            "label": "MOVED, 2016 TO 2024",
+            "color": "red"
+           }
           ]
          },
          {
           "at": "closed the highway for",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "callouts": [
            {
             "where": [
-             -115.5828,
-             33.2826
+             -115.5801,
+             33.2835
             ],
             "value": "CLOSED",
             "label": "FOR TWO WEEKS, 2019",
@@ -3581,15 +3669,15 @@
          {
           "at": "eleven point seven million",
           "view": {
-           "lon": -115.5778,
+           "lon": -115.5776,
            "lat": 33.2846,
-           "span": 0.016
+           "span": 0.0128
           },
           "callouts": [
            {
             "where": [
-             -115.5725,
-             33.2872
+             -115.574,
+             33.2826
             ],
             "value": "$11.7M",
             "label": "DETOUR AND CHANNELS",
@@ -3600,8 +3688,7 @@
         ],
         "cut": true,
         "satellite": true
-       },
-       "on_screen_text": "Aerial photo, 2022"
+       }
       }
      ]
     },

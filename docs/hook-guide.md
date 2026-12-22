@@ -115,4 +115,9 @@ These rules replace rule 3 (three teasers) and the list form of rules 5 and 16 w
     - Run `python tools/retention_map.py` (system python, read-only token). Next run 2027-01-19.
     - First question to answer: does the one-map hook (WV, NC, PA, FWT) hold 0:15 / 0:30 as well as New Mexico's cut hook? If not, go back to cuts every 2-4 s.
 
+27. **The first picture is understood in one second, and nothing stands still** (user, 2026-12-22, Salton Sea render).
+    - Second 0 is a clear photo of the subject, or a map whose subject is recognised at once. Never a bare relief close-up: under 0.5 degrees it is only a blur (episode_check refuses it).
+    - Maps, stat cards and charts keep moving slowly. A chart starts on its own words and shows its points while they are spoken.
+    - Look at the still of second 2 before every render (render.yml, `stills` input).
+
 Checked by tools/hook_check.py (NO LIST) and tools/episode_check.py (flow_rules: roadmap list, reason one, chapter openings, first change).

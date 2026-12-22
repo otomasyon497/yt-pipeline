@@ -1232,7 +1232,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 continue
             if c["start"] >= 0 and span < NAIP_MAX_SPAN and _season_or_recent(day):
                 try:
-                    r = naip.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_naip.webp", gibs._feather)
+                    r = naip.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_naip.webp",
+                                    gibs._feather, window=day)
                 except Exception as exc:  # Sentinel-2 below instead
                     r = None
                     plan.warnings.append(f"NAIP image failed ({type(exc).__name__}: {exc}); Sentinel-2 for this view")
@@ -1406,6 +1407,10 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
                         plan.credits.add(gibs.MODIS_CREDIT)
                 elif source == "landsat":  # 30 m, back to 1982: one day per side
                     r = landsat.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather)
+                elif source == "naip":  # aerial photographs, about 1 m: one flight year per side
+                    r = naip.mosaic(bx, round(1.5 * WIDTH), out, gibs._feather, window=item[side])
+                    if r:
+                        plan.credits.add(naip.CREDIT)
                 else:
                     r = sentinel.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather, None)
                     if r:

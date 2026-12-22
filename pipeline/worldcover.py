@@ -260,6 +260,14 @@ def even_water(img: Image.Image, unit_box) -> Image.Image:
     m = core.filter(ImageFilter.GaussianBlur(r * 0.8))
     out = img.convert("RGBA")
     photo = np.asarray(out.convert("RGB").resize((small, water.shape[0]), Image.BILINEAR), dtype=np.float32)
+    # Seams of a patchwork show as edges out on the water (99th percentile 5-7 grey levels a pixel in ten Salton Sea views);
+    # one flight's water has none (1-2: Desert Shores) and stays as photographed, or its shallows turned into smudges.
+    calm_w = Image.fromarray(photo.astype(np.uint8)).resize((720, max(1, round(720 * photo.shape[0] / small))), Image.BILINEAR)
+    lum = np.asarray(calm_w.filter(ImageFilter.GaussianBlur(4)), dtype=np.float32).mean(-1)
+    inner = np.asarray(core.resize(calm_w.size, Image.NEAREST)) > 127
+    edge = np.maximum(np.abs(np.diff(lum, axis=1))[:-1], np.abs(np.diff(lum, axis=0))[:, :-1])[inner[:-1, :-1]]
+    if edge.size and np.percentile(edge, 99) < 3.0:
+        return img
     band = (np.asarray(full) > 127) & (np.asarray(core) < 128)  # the strip of water along the shore
     shore = np.median(photo[band if band.sum() > 200 else water], axis=0)
     far = np.asarray(core.filter(ImageFilter.GaussianBlur(small / 26)), dtype=np.float32) / 255

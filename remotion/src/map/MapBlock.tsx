@@ -682,6 +682,29 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				arrowPts.set(i, pts);
 				lines.push({id: `arrowline${i}`, pts});
 			});
+			// What arrives later in this same view (lines, numbers, pins): a name takes a spot that stays free when they
+			// come, instead of hopping away (Salton Sea 15:33, 2026-12-22: the railroad's name jumped as the road was drawn).
+			const moves = (k: {x: number; y: number; w: number}) => Math.abs(k.w / cam.w - 1) > 0.1 || Math.hypot(k.x - cam.x, k.y - cam.y) > 0.06 * cam.w;
+			const nextMove = Math.min(Infinity, ...data.cams.filter((k) => k.start >= f && moves(k)).map((k) => k.start));
+			const boxLine = (b: number[]): number[] => [b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3], b[0], b[1], b[2], b[3]];
+			data.elements.forEach((el, i) => {
+				if (el.in <= f || el.in >= nextMove) return;
+				if (el.kind === 'route') {
+					const line = (decoded[i] as {line: Float64Array}).line;
+					const pts: number[] = [];
+					for (let j = 0; j < line.length; j += 2) pts.push(...toScreen(xf, line[j], line[j + 1]));
+					lines.push({id: `line${i}`, pts});
+				} else if (el.kind === 'arrow') {
+					const pts = arcPts(el, xf);
+					if (pts) lines.push({id: `arrowline${i}`, pts});
+				} else if (el.kind === 'measure') {
+					lines.push({id: `measure${i}`, pts: [...toScreen(xf, el.from[0], el.from[1]), ...toScreen(xf, el.to[0], el.to[1])]});
+				} else if (el.kind === 'callout') {
+					lines.push({id: `callout${i}`, pts: boxLine(calloutBox(el, ...calloutXY(el, xf, box)))});
+				} else if (el.kind === 'place' && el.marker === 'pin') {
+					lines.push({id: `pin${i}`, pts: boxLine(pinBox(el, ...toScreen(xf, el.x, el.y)))});
+				}
+			});
 			const crossed = (cx: number, cy: number, w: number, h: number) => {
 				const b: [number, number, number, number] = [cx - w / 2 - 8, cy - h / 2 - 8, cx + w / 2 + 8, cy + h / 2 + 8];
 				return lines.some((ln) => lineHitsBox(ln.pts, b));

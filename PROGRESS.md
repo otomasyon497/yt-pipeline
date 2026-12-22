@@ -2177,7 +2177,7 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 14:54 TR: today's THREE stories SCHEDULED (18:00 riddle, 18:02 channel trailer, 18:04 channel link; calendar checked after a reload).
   NEW REQUEST from the user (14:44 TR): study what the 28 Instagram pages we follow post, check whether we can put quality pictures, videos and
   graphics like theirs into our long videos, and bring proposals ("oneriler sun bana ona gore gelistirelim"). IN PROGRESS: docs/ig-pages-study.md.
-- 2026-12-22 ~15:35 TR: PAGES STUDY DONE: all 28 followed pages opened, findings + six tested picture kinds in docs/ig-pages-study.md; sample reel for the
+- 2026-12-22 ~15:12 TR: PAGES STUDY DONE: all 28 followed pages opened, findings + six tested picture kinds in docs/ig-pages-study.md; sample reel for the
   user (50 s, silent, Turkish labels): %USERPROFILE%\Videos\yt-pipeline\ornekler\yeni-gorsel-fikirleri.mp4 (old film, 1914 map -> today, 40 years of
   Landsat, storm loop, living map, real nature film). WAITING for the user's choice; then build the chosen kinds into the shared pipeline and use them
   first in Eastern Montana's stage-2 shots. Test scripts: build/ig_study/ (git-ignored).

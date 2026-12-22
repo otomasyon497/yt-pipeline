@@ -16,6 +16,11 @@ All 28 pages were opened in Chrome (Reels tab, last 15-24 reels each, view count
 | Map + year + small chart moving together | burnt areas across the EU 77 K, Jakarta's growth 1975-2025 24 K (Copernicus) |
 | Static charts and people talking to the camera | 200-2,300 (Census Bureau), 2.5-12 K (National Archives) |
 
+Accounts differ in size, so the fair measure is a post against the median of its own account's last 15-20 reels: Lake Superior waves x8.7
+(Interior), storm loop x7.1 and turning Earth x11.1 (NOAA Satellites), 1910 film x4.8 (Library of Congress), burnt-areas map x4.6 (Copernicus),
+Zion river camera x4.0 (NPS), 40 years of Landsat x2.3 (NASA Earth), Jakarta map x1.4, old topographic maps x0.7 (USGS: below its own middle).
+Instagram views are a hint, not proof, for 17-minute videos: check Eastern Montana's retention curve at these shots.
+
 ## Our side
 Film shots in the latest episodes: Upper Peninsula 0, Mojave 0, Salton Sea 0, Far West Texas 0, N. Pennsylvania 0, New Mexico 3, West Virginia 5,
 N. California 11. Maps 43-75 and still photos 31-69 an episode. So: almost nothing on our screen really moves by itself.

@@ -239,6 +239,22 @@ newspaper or straw between the boards against the wind. 1917: "Food will win the
 - Bison case, checked again 22 Dec 2026: partial injunction of September stands (Telegraph Creek, Box Elder, Whiterock), no ruling in December; the new
   federal rule is of 21 December (montanafreepress.org); Ninth Circuit argument expected in May 2027 (krtv.com). "Still in court" holds for 14 Feb.
 
+### M21. The rain record against the textbook (2026-12-22, 16:20; found while making the rain chart, AFTER the first voice read)
+Source: NOAA nClimDiv monthly rain, Montana divisions 6 (north-east) and 7 (south-east), their average (climdiv-pcpndv-v1.0.0-20261207; data/climdiv.py).
+- Mean year 1895-2025: 13.63 inches. 1909 14.1, 1910 11.4, 1911 14.6, 1912 17.3, 1913 13.0, 1914 13.9, 1915 17.3, 1916 15.3, 1917 9.1, 1918 13.3, 1919 9.5,
+  1920 13.2. So "one wet year followed another" (S1) is too strong: SIX OF EIGHT years 1909-1916 were above normal, 1910 and 1913 were dry.
+- April-August rain against normal: 1917 61 %, 1918 101 %, 1919 59 %. So "three dry years" (S1, S2: drought everywhere by fall 1918) does not hold for the
+  summers of eastern Montana: 1917 and 1919 failed, 1918 was normal (the north-center had 58 %).
+- Glasgow to Regina, Saskatchewan (226,404 people in 2021): 231 road miles, closer than Great Falls (271) or Billings (277). The Post counted American
+  metropolitan areas only: say "no American city".
+TEXT FIX (six paragraphs, about 970 credits, needs the user's OK; read within 2 h of 16:08 TR so that the stitching still works):
+  P5 "Between 1909 and 1916, six years out of eight were wetter than normal, and in the best of them, more than seventeen inches fell on land that usually
+     gets thirteen and a half. In the first of those wet years, Congress ..."
+  P8 "Few people listened, because in most years the gamble had paid."
+  P9 "In 1917, eastern Montana got only about sixty percent of its normal spring and summer rain. The next year was close to normal, and then came 1919, when
+     the rain failed again. The same acre ..."
+  P13 "with two failed summers behind you"   P29 "There is no American city of"   P44 "A few wet years filled a country"
+
 ### Demand, measured again 2026-12-22
 "EMPTY Montana" (Off Map States): 510,954 views at 154x, 147 days, still growing. "Why Almost Nobody Lives In Northern Idaho" (GeoLex)
 457,600 at 6.9x. No other on-topic outlier: one strong signal, as on 2026-12-21.

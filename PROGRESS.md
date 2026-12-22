@@ -2096,3 +2096,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   -14.1 LUFS, peak -1.0. "and it might" (15:00) was still the quietest phrase -> voice_join.ride 2.0/0.9/8 (893c4b8). Render 50983447361
   cancelled; THE render for the user is 50984722247; stills 50983424092 still show the label fixes. Tools for the next measurement in the
   scratchpad: final.py <mp4> 901, tools/holes.py, tools/phrases.py <mp4> <timeline.json>.
+- 2026-12-22 08:59 TR: pushed 2c98165. THE render for the user is now 50985876996 (50984722247 cancelled); check frames 50985861168
+  (1:45-2:00, 11:02, 13:58, 14:08: "BOMBAY BEACH" must have its name at 1:51, "Kathleen" readable). All 43 maps of the measured render
+  looked at: no lost or crossing names besides those fixed. salton-fix test episode deleted. After the render: fetch_episode.ps1
+  salton-sea -Delete, final.py, tools/holes.py + tools/phrases.py (scratchpad), then the report in Turkish; upload only after the user's OK.

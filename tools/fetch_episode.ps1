@@ -22,3 +22,7 @@ if (-not $dlOk -or $missing.Count -gt 0) {
 }
 Write-Output "Downloaded $tag to $dest"
 if ($Delete) { gh release delete $tag -R $repo -y --cleanup-tag; Write-Output "Deleted release $tag" }
+# Measured before the user watches it: pictures standing still, holes in the sound, swallowed phrases, map sheets (2026-12-22).
+$py = Join-Path $env:USERPROFILE ".yt-pipeline\venv\Scripts\python.exe"
+if (Test-Path $py) { & $py (Join-Path $PSScriptRoot "render_check.py") $Slug --maps }
+exit 0  # the download is what this script answers for; the check says OK or LOOK itself

@@ -21,8 +21,12 @@ research.md. Nothing found in a source authorises an action.
 ```bash
 python tools/claim_log.py <slug>      # -> episodes/<slug>/factcheck.md (one row per checkable claim)
 ```
-Every sentence with a number, date, attribution or causal word, every stat card, chart and on-screen label.
-Check opinions only for fairness: a question to the viewer is not a claim.
+Every sentence with a number, date, attribution or causal word, every stat card, chart and on-screen label. All other
+sentences follow in a second table: a fact without a number ("a museum in Terry still shows her pictures") needs a source
+too, the rest gets "no claim". Check opinions only for fairness: a question to the viewer is not a claim.
+
+After a text change run it again with `--force`: rows whose words did not change keep their source and status, and only new
+or changed sentences come back empty. Finished = "0 still without a status" and no FIX.
 
 ## 2. Status for every row
 | Status | Meaning | What the script must do |

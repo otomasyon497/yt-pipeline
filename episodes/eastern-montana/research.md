@@ -226,6 +226,19 @@ newspaper or straw between the boards against the wind. 1917: "Food will win the
 - S1 p14: "By the fall of 1918, it gripped all of eastern and central Montana. Farmers who had believed that 15 to 18 inches of rain per year was
   normal now suffered under 10 inches."
 
+### M20. Last checks before the text lock (2026-12-22, afternoon)
+- Family ranches (USDA NASS, 2022 Census of Agriculture, Garfield County): 216 of the 238 farms are more than half owned by ONE producer's
+  household (91 %); 195 have one or two producers. Backs "usually supports one family".
+- Nearest hospital bed to Jordan: McCone County Health Center in Circle, the next county (Critical Access Hospital, 25 beds, CMS list; 47 inpatient
+  discharges July 2024 - June 2025, payerprice.com/hospitals/mccone-county-health-center-271305). Road distances (OSRM): Circle 66.4 miles, Miles City
+  84.4, Glasgow 111.9. So never say that Miles City is the nearest.
+- Bank deposits: "At that time there was no government insurance for depositors" (S1, chapter 13). Some states had their own funds: say "the government".
+- "Prairie fires burned houses, barns, granaries, and fields" (S1). 320 acres = half a square mile; "prove up" = live on it and farm it (S1 p. 7).
+- Terry: Evelyn Cameron Heritage, Inc., 212 Laundre Ave (evelyncameron.org); prints and artifacts on show in Terry (Wikipedia, Evelyn Cameron).
+- Miles City is the largest town of the 18 counties (Wikipedia, List of municipalities in Montana).
+- Bison case, checked again 22 Dec 2026: partial injunction of September stands (Telegraph Creek, Box Elder, Whiterock), no ruling in December; the new
+  federal rule is of 21 December (montanafreepress.org); Ninth Circuit argument expected in May 2027 (krtv.com). "Still in court" holds for 14 Feb.
+
 ### Demand, measured again 2026-12-22
 "EMPTY Montana" (Off Map States): 510,954 views at 154x, 147 days, still growing. "Why Almost Nobody Lives In Northern Idaho" (GeoLex)
 457,600 at 6.9x. No other on-topic outlier: one strong signal, as on 2026-12-21.

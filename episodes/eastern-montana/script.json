@@ -177,7 +177,7 @@
      ]
     },
     {
-     "text": "It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels.",
+     "text": "It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels. Half a square mile of land could be yours if you lived on it and worked it. Would you have stepped off that train?",
      "shots": [
       {
        "type": "map",
@@ -198,7 +198,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Free land in Montana: would you step off the train?"
+     }
     },
     {
      "text": "The plains filled up so fast that the map had to be drawn again. Of these eighteen counties, fourteen were created between 1913 and 1920, each with its own courthouse, its own sheriff and its own big plans. The rush did not stop at the reservations either. In 1913, more than a million acres of the Fort Peck Reservation were opened to homesteaders from outside. Remember that land, because we will come back to it.",
@@ -303,7 +307,7 @@
      ]
     },
     {
-     "text": "The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Nobody insured the money in a bank back then, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before.",
+     "text": "The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Back then, the government did not insure the money in a bank, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before.",
      "shots": [
       {
        "type": "map",
@@ -396,7 +400,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Plant one more time, or take the train home?"
+     }
     },
     {
      "text": "Most people left. Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, \"We're leaving dry Montana, and we're leaving her for good.\" And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying.",
@@ -825,7 +833,7 @@
      ]
     },
     {
-     "text": "Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the road to Miles City is eighty-four miles.",
+     "text": "Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the nearest hospital bed is now in the next county, sixty-six miles down the road. Could you live with that?",
      "shots": [
       {
        "type": "map",
@@ -846,7 +854,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": 0,
+      "text": "66 miles to a hospital bed: could you live there?"
+     }
     },
     {
      "text": "There is one fast way out. The federal government pays an airline nearly three million dollars a year to keep small planes flying from Glasgow to Billings, under a program for towns that could otherwise lose their flights. In the first three months of 2026, about thirteen people a day were on board.",
@@ -996,7 +1008,11 @@
         "cut": true
        }
       }
-     ]
+     ],
+     "ask": {
+      "at": 0,
+      "text": "The cattle, or the bison?"
+     }
     },
     {
      "text": "Both sides of this fight are talking about land that had people on it long before either of them. And when you look at those people, the map does something strange.",
@@ -1251,7 +1267,7 @@
      ]
     },
     {
-     "text": "In Terry, you can still see Evelyn Cameron's pictures on the wall of the town museum, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried.",
+     "text": "In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried.",
      "shots": [
       {
        "type": "map",

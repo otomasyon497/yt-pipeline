@@ -20,7 +20,8 @@ P4: Thirteen inches is enough for grass, and for a very long time this was a cou
 
 P5: And then the sky began to lie. From 1909 to 1917, one wet year followed another, and dry places that were used to eight inches of rain suddenly got fifteen. In that first wet year, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products. [M3 S1 p9; M15 S1 p6-7: Enlarged Homestead Act 1909]
 
-P6: It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels. [M3 S1 p10, p14; M15]
+P6: It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels. Half a square mile of land could be yours if you lived on it and worked it. Would you have stepped off that train? [M3 S1 p10, p14; M15]
+[ASK card: "Free land in Montana: would you step off the train?"]
 
 P7: The plains filled up so fast that the map had to be drawn again. Of these eighteen counties, fourteen were created between 1913 and 1920, each with its own courthouse, its own sheriff and its own big plans. The rush did not stop at the reservations either. In 1913, more than a million acres of the Fort Peck Reservation were opened to homesteaders from outside. Remember that land, because we will come back to it. [county check in research.md; M10 1,348,408 acres]
 
@@ -32,13 +33,14 @@ P9: This is what a homestead looks like when nobody comes back for it. The droug
 
 P9b: Hot winds tore the seed out of the ground and piled up the soil until it covered whole fences. Prairie fires burned the houses and the barns. One homesteader, William Alexander, wrote in his diary that people were "just walking around to save funeral expenses." [S1 p15-16 and figure 13.13, a buried fence near Dagmar]
 
-P10: The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Nobody insured the money in a bank back then, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before. [M3 S1 p15-16, S2: 1919-1925]
+P10: The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Back then, the government did not insure the money in a bank, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before. [M3 S1 p15-16, S2: 1919-1925]
 
 P11: We know the faces of those people, because one of their neighbors had a camera. Evelyn Cameron was an Englishwoman who lived near Terry, on the Yellowstone River, and for more than thirty years she photographed the ranchers, the homesteaders and their children. When she died in 1928, her glass negatives, about eighteen hundred of them, ended up in a friend's basement, and they stayed there for fifty years. [M13]
 
 P12: In 1978, an editor from New York came to Terry to look for pictures of pioneer women, and she was shown those boxes. By then, most of the crowd in the pictures was long gone. The county around Terry had almost four thousand people in 1930. Today it has eleven hundred, and half of them are older than fifty-seven. [M13; M2 Prairie County 3,941 (1930) -> 1,112 (2025); M12 median age 57.8]
 
 P13: So put yourself on one of those farms in the fall of 1919, with three dry years behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home? [ASK]
+[ASK card: "Plant one more time, or take the train home?"]
 
 P14: Most people left. Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, "We're leaving dry Montana, and we're leaving her for good." And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying. [S1 p17: "Of the 82,000 immigrants ... 70,000 left before 1925"; S1 p16 rhyme]
 
@@ -80,7 +82,8 @@ P29: Put a pin in Glasgow, and draw everything you can reach in four and a half 
 
 P30: For the children out here, that distance meant a bed in town. In 1936, the high school in Jordan built a dormitory, because so many ranches were too far away for a daily trip, and the students came in and stayed for the week. Today, all of Garfield County has a hundred and eighty-five pupils, in seven public schools, and some of those schools are still a single room. Across the eighteen counties, forty-two schools have fewer than twenty pupils each. [M16 Carroll Van West; M7 NCES 2023]
 
-P31: Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the road to Miles City is eighty-four miles. [M6 -58 F; M7 CMS + Sheps Center; OSRM 84 miles]
+P31: Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the nearest hospital bed is now in the next county, sixty-six miles down the road. Could you live with that? [M6 -58 F; M7 CMS + Sheps Center; M20: Jordan to Circle 66 miles]
+[ASK card: "66 miles to a hospital bed: could you live there?"]
 
 P31b: There is one fast way out. The federal government pays an airline nearly three million dollars a year to keep small planes flying from Glasgow to Billings, under a program for towns that could otherwise lose their flights. In the first three months of 2026, about thirteen people a day were on board. [M18: KLTZ Glasgow, May 2026: subsidy $2.86 million; Montana DOT 1,156 riders Jan-Mar 2026 = 12.8 a day]
 
@@ -95,6 +98,7 @@ P34: To many of the ranchers next door, that sounds like the end of everything t
 P35: The fight has gone all the way to Washington. In May 2026, the federal government cancelled the group's permits to graze bison on public land. In September, a judge in Great Falls let the animals stay where they were grazing while the case goes on. And in December, a new federal rule said that such permits are for animals raised for meat, milk or fiber. American Prairie answers that its bison are sold for meat too, and the case is still in court. [M9: LIVE, check before the voice and before publishing]
 
 P36: So who should have this grass, the cattle that keep the last ranch families here, or the bison that were here before them? Tell us in the comments. [ASK]
+[ASK card: "The cattle, or the bison?"]
 
 P37: Both sides of this fight are talking about land that had people on it long before either of them. And when you look at those people, the map does something strange.
 
@@ -120,4 +124,4 @@ P43: Life on the reservations is not easy. Roosevelt and Big Horn have two of th
 
 P44: So why does almost nobody live in eastern Montana? Because the crowd was the accident. Eight wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.
 
-P45: In Terry, you can still see Evelyn Cameron's pictures on the wall of the town museum, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried. [M13 Prairie County Museum gallery; M3]
+P45: In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried. [M13 Prairie County Museum gallery; M3]

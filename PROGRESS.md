@@ -2245,3 +2245,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   fetch with tools/fetch_episode.ps1 eastern-montana -Delete, report to the user; then ask for the 21 Feb topic (docs/topic-candidates-2026-12-22.md).
 - 2026-12-22 21:26 TR: while run 51132834141 (33 test frames) is drawn: bison court case checked again (no change, research.md M9), rival grid made for the Montana covers
   (cover A looked at beside "why nobody lives in eastern montana": it stands apart; B and C still to be looked at before the upload). The user is asked for the 21 Feb topic.
+- 2026-12-22 21:39 TR: 21 Feb topic CHOSEN by the user: San Luis Valley, Colorado. Research started: episodes/san-luis-valley/research.md (S1-S7, open points marked OPEN), county
+  populations in geo/. NEXT there: Colorado Sun articles (429 today), number of lots, then outline + plan in Turkish for the user (episode-plan skill). Montana: run 51132834141
+  is at its last steps; look at build/stills3, then the ONE render.

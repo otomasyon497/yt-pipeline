@@ -1,5 +1,7 @@
 # Eastern Montana: three openings (2026-12-22, hook_check scores with the two paragraphs that follow; the user picks one)
 
+THE USER PICKED A on 2026-12-22 (no reaction sentence added).
+
 A (11/11) - the middle of nowhere (in narration.md now):
 The Washington Post once went looking for the middle of nowhere, and the map led it to Glasgow, a small town in eastern Montana, in a region bigger than England. But a hundred years ago, this was a place people ran to, and whole trains full of families came here for free land. So why does almost nobody live in eastern Montana?
 

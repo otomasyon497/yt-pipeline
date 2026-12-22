@@ -1,0 +1,1310 @@
+{
+ "title": "Why Almost Nobody Lives in Eastern Montana",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "file:region.geojson@red",
+ "outro_sec": 12.0,
+ "end_screen_related": "ZWFjF4tT0jM",
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/eastern-montana/research.md and factcheck.md",
+  "Counties, reservations and people: US Census Bureau; borders and rivers: Natural Earth; rain: NOAA normals 1991-2020; farms: USDA census of agriculture 2022; heights: USGS 3DEP; city lights: NASA VIIRS"
+ ],
+ "thumbnail": {
+  "text": "THE CROWD LEFT"
+ },
+ "chapters": [
+  {
+   "title": "Hook",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "The Washington Post once went looking for the middle of nowhere, and the map led it to Glasgow, a small town in eastern Montana, in a region bigger than England. But a hundred years ago, this was a place people ran to, and whole trains full of families came here for free land. So why does almost nobody live in eastern Montana?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.465,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Look at the right side of this map. Everyone who lives in this whole region would fit into a single football stadium, with empty seats left over. It has fewer people today than it had in 1920, while the rest of Montana has more than doubled.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.449,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Today on Ink & Orbit, we will also meet the people who refused to leave. But the first reason is something you can only see on a map of the sky.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.489,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Rain That Lied",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "This is a map of the rain. The clouds that come in from the Pacific climb the Rocky Mountains, drop most of their water there, and arrive out here almost empty. Glasgow gets about thirteen inches of rain and snow in a normal year, while a corn field in the middle of Iowa gets more than thirty-six.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.395,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Thirteen inches is enough for grass, and for a very long time this was a country of grass, with buffalo on it, and with the Crow, the Cheyenne, the Assiniboine and the Sioux, who lived from them. By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where the rations of food were never enough. At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.516,
+           "lat": 47.379,
+           "span": 20.49
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And then the sky began to lie. From 1909 to 1917, one wet year followed another, and dry places that were used to eight inches of rain suddenly got fifteen. In that first wet year, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.251,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "It worked. One spring evening, two hundred and fifty families stepped off a single train in the town of Havre. In ten years, more than eighty-two thousand homesteaders claimed land in Montana, all together an area bigger than Massachusetts, Vermont, New Hampshire, Maryland, Delaware and Rhode Island put together. They built shacks from rough boards, pushed newspaper and straw into the gaps to keep out the wind, and planted wheat. In the good years, an acre gave them about twenty-five bushels.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.471,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The plains filled up so fast that the map had to be drawn again. Of these eighteen counties, fourteen were created between 1913 and 1920, each with its own courthouse, its own sheriff and its own big plans. The rush did not stop at the reservations either. In 1913, more than a million acres of the Fort Peck Reservation were opened to homesteaders from outside. Remember that land, because we will come back to it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.414,
+           "lat": 46.621,
+           "span": 22.008
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because for eight years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.458,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nineteen Nineteen",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "This is what a homestead looks like when nobody comes back for it. The drought began in the north in 1917, and by the fall of 1918 it had all of eastern Montana in its grip. Then came 1919. The same acre that had given twenty-five bushels of grain now gave, on average, two point four.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.419,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Hot winds tore the seed out of the ground and piled up the soil until it covered whole fences. Prairie fires burned the houses and the barns. One homesteader, William Alexander, wrote in his diary that people were \"just walking around to save funeral expenses.\"",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.52,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Nobody insured the money in a bank back then, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.361,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "We know the faces of those people, because one of their neighbors had a camera. Evelyn Cameron was an Englishwoman who lived near Terry, on the Yellowstone River, and for more than thirty years she photographed the ranchers, the homesteaders and their children. When she died in 1928, her glass negatives, about eighteen hundred of them, ended up in a friend's basement, and they stayed there for fifty years.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.896,
+           "lat": 46.241,
+           "span": 23.525
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1978, an editor from New York came to Terry to look for pictures of pioneer women, and she was shown those boxes. By then, most of the crowd in the pictures was long gone. The county around Terry had almost four thousand people in 1930. Today it has eleven hundred, and half of them are older than fifty-seven.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.218,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So put yourself on one of those farms in the fall of 1919, with three dry years behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.499,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Most people left. Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, \"We're leaving dry Montana, and we're leaving her for good.\" And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.459,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two Cities That Came and Went",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "The long line across this picture is Fort Peck Dam, and the water behind it is a lake a hundred and thirty-four miles long. In 1933, in the worst years of the Depression, the government decided to stop the Missouri River here. By the summer of 1936, more than ten thousand people were working on the dam, in a county that had counted only eleven thousand people in total six years earlier.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.422,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Shanty towns grew up all around it, with names like Wheeler, New Deal and Delano Heights. That November, a photograph of the dam was on the very first cover of LIFE magazine, so for a short time the whole country was looking at this empty corner of the plains.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.389,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Then, on the twenty-second of September 1938, a little after one in the afternoon, the face of the dam began to move. A huge piece of it slid into the lake while a hundred and eighty men were working in the area. Eight of them died, and six were never found. They are still inside the dam.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.552,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The dam was repaired, and in 1940 it went to work. The jobs were over, the shanty towns emptied, and the crowd moved on.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.327,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The second time, it was the Air Force. In the 1950s, it built a base north of Glasgow, first for fighter jets and then for B-52 bombers, because from here the way to the Soviet Union runs over Canada and the top of the world. At its peak, more than seven thousand people lived out there, about half of everyone in the county.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.034,
+           "lat": 47.759,
+           "span": 21.249
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The base closed in 1968, opened again for a few years, and in 1976 it closed for good. Later, a retired officer bought twelve hundred and twenty-five empty homes from the government for five hundred and twenty thousand dollars, which is less than five hundred dollars a house. He named the place St. Marie, after his daughter, and tried to sell it as a quiet town for retired soldiers. In ten years, he sold fewer than a quarter of them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.185,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 2012, two men linked to the sovereign citizen movement tried to take over nearly five hundred of the houses by paying the taxes that were owed on them. At the last census, St. Marie had four hundred and eighty-nine people, and from the air you can still see row after row of empty houses.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.528,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So people do come to eastern Montana, as long as somebody sends them a paycheck. The harder question is how many of them can live from the land itself, and to answer that, we have to measure a ranch.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.423,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Thirty Homesteads, One Family",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "This is the size of one average ranch in Garfield County, laid over New York City. It covers nine thousand seven hundred and seventy acres, about two thirds of Manhattan, and out here a ranch like that usually supports one family. In the whole county, there are only two hundred and thirty-eight of them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.4,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "A homestead was three hundred and twenty acres. Divide one number by the other, and you have the answer to most of this video. The land that was handed out to thirty families now supports one. The grass is so thin that there are about thirty-three acres of land for every animal, so the only way to stay was to buy your neighbor's place when your neighbor gave up, and then the next one, and the one after that.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.358,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Garfield County has more land than Delaware and Rhode Island put together. It has about seventy thousand cattle, and eleven hundred and forty-eight people, so that is sixty-one cattle for every person. Its most famous resident died sixty-six million years ago. In 1902, in the badlands north of Jordan, a fossil hunter named Barnum Brown dug up the skeleton that gave Tyrannosaurus rex its name.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.585,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Every time a ranch grew, the nearest town lost a family, and nothing shows it better than Ingomar. It stood on the Milwaukee Road, one of the great railroads to the Pacific. The town had no water of its own, so the railroad brought it in tank cars every week, and the same trains carried away up to two million pounds of wool a year. Ingomar called itself the sheep-shearing capital of North America.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.291,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1977, the Milwaukee Road went bankrupt, and in March 1980 the trains west of Miles City stopped. More than six hundred miles of main line were given up in Montana alone. In Ingomar, the old bank is a saloon now, and the tracks that once brought its water are gone.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.137,
+           "lat": 47.0,
+           "span": 22.766
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "When the farms are gone, and then the bank, and then the train, a small town has two big things left to lose. One of them is its school, and the other is its hospital.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.15,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Four and a Half Hours",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "Put a pin in Glasgow, and draw everything you can reach in four and a half hours of driving. There is no city of seventy-five thousand people inside that shape. That is how the Washington Post found the middle of nowhere in 2018, and the next two towns on its list, Scobey and Wolf Point, are in these same eighteen counties.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.557,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "For the children out here, that distance meant a bed in town. In 1936, the high school in Jordan built a dormitory, because so many ranches were too far away for a daily trip, and the students came in and stayed for the week. Today, all of Garfield County has a hundred and eighty-five pupils, in seven public schools, and some of those schools are still a single room. Across the eighteen counties, forty-two schools have fewer than twenty pupils each.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.451,
+           "lat": 47.379,
+           "span": 20.49
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the road to Miles City is eighty-four miles.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.349,
+           "lat": 46.621,
+           "span": 22.008
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "There is one fast way out. The federal government pays an airline nearly three million dollars a year to keep small planes flying from Glasgow to Billings, under a program for towns that could otherwise lose their flights. In the first three months of 2026, about thirteen people a day were on board.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.378,
+           "lat": 47.379,
+           "span": 20.49
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "You could look at all this and see a country that is dying. But there are people who look at the same empty map, and see exactly what they have been looking for.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.62,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who Wants It Empty",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "North of the big lake lies the land of American Prairie, a private conservation group that has been buying ranches here for more than twenty years. It holds about six hundred thousand acres now, some of it owned and most of it leased, and it wants to connect more than three million. That is larger than Yellowstone, and the plan is to fill it with bison again.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.254,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "To many of the ranchers next door, that sounds like the end of everything their families held on to. Along the roads you can read their answer on big signs that say, Save the Cowboy, Stop the American Prairie Reserve.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.54,
+           "lat": 47.379,
+           "span": 20.49
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The fight has gone all the way to Washington. In May 2026, the federal government cancelled the group's permits to graze bison on public land. In September, a judge in Great Falls let the animals stay where they were grazing while the case goes on. And in December, a new federal rule said that such permits are for animals raised for meat, milk or fiber. American Prairie answers that its bison are sold for meat too, and the case is still in court.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.115,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So who should have this grass, the cattle that keep the last ranch families here, or the bison that were here before them? Tell us in the comments.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.588,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Both sides of this fight are talking about land that had people on it long before either of them. And when you look at those people, the map does something strange.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.831,
+           "lat": 46.241,
+           "span": 23.525
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The People Who Stayed",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "Color every county by what has happened since 1930, red for fewer people and green for more, and eastern Montana turns almost completely red. Only four of the eighteen are green, and two of those are easy to explain. Custer County has Miles City, the biggest town out here, and Richland County has oil, on the edge of the Bakken field.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.969,
+           "lat": 47.759,
+           "span": 21.249
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The other two are Big Horn and Rosebud, at the bottom of the map. Rosebud has a coal town, but what the two share is much older than coal. Between them, they hold the Northern Cheyenne Reservation and most of the Crow Reservation. Add Roosevelt County, where most of the people of the Fort Peck Reservation live, and these three together have eighteen percent more people than in 1930. The other fifteen have lost more than a third.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.294,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In the early 1930s, there were fewer than seventeen hundred Crow people left. Today the tribe has about eleven thousand members, and most of them live on the reservation.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.655,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The Northern Cheyenne can show you why. In 1877, the Army sent them to what is now Oklahoma, more than eight hundred miles from home. In September 1878, about three hundred men, women and children, led by Little Wolf and Morning Star, set out to go back, with soldiers behind them. Morning Star's group was caught in Nebraska, and nearly half of them were killed when they tried to escape in the middle of winter. Little Wolf's group made it to Montana, and in 1884, their people were given a reservation here, in the hills by the Tongue River.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.217,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Almost ninety years later, energy companies came for the coal under those hills, and by the early 1970s their leases and permits covered more than half of the reservation. In March 1973, the tribal council voted eleven to zero to ask the government to cancel every one of them. No coal was ever mined from those leases, and today, about ninety-nine percent of that land belongs to the tribe and its members.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.523,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the land at Fort Peck, the million acres that were opened to homesteaders in 1913? In the Depression, many of those farms failed, and the government bought them back. In 1975, Congress returned much of that land to the tribes. On that part of the map, the land rush ran backwards.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.079,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The Crow saw it coming. In 1910, 1915 and 1919, three senators wrote bills to open the rest of the Crow Reservation to settlers, and all three of them failed. Then, in 1920, the tribe sponsored a law of its own. It divided the remaining land among the members of the tribe, so there was nothing left over to hand out.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.671,
+           "lat": 47.379,
+           "span": 20.49
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Life on the reservations is not easy. Roosevelt and Big Horn have two of the three highest poverty rates of any county in Montana. But the homesteaders, the dam builders and the bomber crews all came for a chance, and when the chance was gone, they went home. The Crow, the Cheyenne, the Assiniboine and the Sioux were already home.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.072,
+           "lat": 47.0,
+           "span": 22.766
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Close",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So why does almost nobody live in eastern Montana? Because the crowd was the accident. Eight wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.728,
+           "lat": 47.0,
+           "span": 19.731
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In Terry, you can still see Evelyn Cameron's pictures on the wall of the town museum, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.26,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in Eastern Montana",
+  "title_candidates": [
+   "Why Almost Nobody Lives in Eastern Montana",
+   "Where Did Everyone in Eastern Montana Go?",
+   "The Middle of Nowhere Used to Be Crowded"
+  ],
+  "description": "The Washington Post went looking for the middle of nowhere and found Glasgow, in eastern Montana. A hundred years ago whole trains of families came here for free land. Today a region bigger than England has fewer people than one football stadium has seats. We follow the wet years of 1909 to 1917 that fooled everyone, the drought of 1919, the Fort Peck Dam and the B-52 base near Glasgow, the ranches that swallowed thirty homesteads each, the towns that lost their train, their school and their hospital, the fight over American Prairie's bison, and the Crow, Northern Cheyenne, Assiniboine and Sioux, whose counties are the ones that kept their people.",
+  "tags": [
+   "Eastern Montana",
+   "Glasgow Montana",
+   "Jordan Montana",
+   "Garfield County",
+   "Fort Peck Dam",
+   "St. Marie Montana",
+   "homestead boom",
+   "Milwaukee Road",
+   "American Prairie",
+   "Northern Cheyenne",
+   "Crow Reservation",
+   "Miles City",
+   "why nobody lives in Montana"
+  ],
+  "hashtags": [
+   "Montana",
+   "Geography",
+   "Maps"
+  ],
+  "pinned_comment": "So who should have this grass, the cattle that keep the last ranch families in eastern Montana, or the bison that were here before them? Tell us below."
+ }
+}

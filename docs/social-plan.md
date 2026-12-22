@@ -45,3 +45,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 - NO YouTube Shorts: YouTube stays long videos + community posts ("Hayır, sadece uzun video").
 - Profile links stay as they are: the Instagram bio link and the YouTube channel links are not changed ("Hayır, dokunma").
 - The Upper Peninsula series lines are OK'd (voice + build + schedule 28 Dec-2 Jan).
+
+**Channel trailer story (user, 2026-12-22: "professional", a related video, a link to the YouTube channel, no 15-second limit):** a three-part set a few
+minutes apart: riddle card with a link sticker, `python tools/ig_channel.py <public long videos>` (38 s, narrated from cached lines), channel_link.jpg with
+the sticker VISIT OUR CHANNEL (a longer text touches the frame). First run 22 Dec 2026, 18:00-18:04 TR. Repeat about once a month with a new number.

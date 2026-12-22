@@ -2167,7 +2167,17 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 14:55 TR: Instagram stories SCHEDULED for every day 23 Dec - 2 Jan, 18:00 TR (calendar checked). Logs in the episodes' instagram.md,
   rule in docs/social-plan.md. Next series: West Virginia (#4, 3-9 Jan), lines to the user in Turkish before any voice.
   NOW: Eastern Montana research gaps -> script (gate 1 passed 2026-12-22).
-- 2026-12-22 ~15:15 TR: Eastern Montana: research gaps closed (research.md M8-M16), script plan + narration draft 1 written (episodes/eastern-montana/drafts/).
-  ~16:00 TR: narration draft 1 complete (3,010 words, ~17 min), checked line by line against research.md (M1-M19), openings.md (A 11/11, B 11/11,
-  C 10/11), competitors.md, ozet-tr.md (Turkish summary). WAITING: the user picks an opening + one reaction sentence, OKs the text. THEN pictures
+- 2026-12-22 ~14:10 TR: Eastern Montana: research gaps closed (research.md M8-M16), script plan + narration draft 1 written (episodes/eastern-montana/drafts/).
+  ~14:15 TR: narration draft 1 complete (3,010 words, ~17 min), checked line by line against research.md (M1-M19), openings.md (A 11/11, B 11/11,
+  C 10/11), competitors.md, ozet-tr.md (Turkish summary). The USER PICKED opening A (the middle of nowhere), no reaction sentence. NEXT: build_script/helpers from salton-sea, claim_log fact-check, text OK for the voice, pictures
   (Evelyn Cameron, Fort Peck FSA/Corps, NAIP), storyboard, voice (~7,600 credits). The bison case (P35) is LIVE: re-check before voice and publishing.
+- 2026-12-22 14:40 TR: the user asked for a story today and then for a professional one that leads to the YouTube channel (no 15-second limit):
+  tools/ig_channel.py = the channel trailer (38 s: desert -> atomic bomb -> Aral Sea -> wall of our free-licence covers -> logo) + channel_link.jpg;
+  22 Dec riddle card added to ig_reel.py (daily_2026-12-22.jpg, sticker SEE THE ANSWER). The user said yes at 14:45.
+- 2026-12-22 14:54 TR: today's THREE stories SCHEDULED (18:00 riddle, 18:02 channel trailer, 18:04 channel link; calendar checked after a reload).
+  NEW REQUEST from the user (14:44 TR): study what the 28 Instagram pages we follow post, check whether we can put quality pictures, videos and
+  graphics like theirs into our long videos, and bring proposals ("oneriler sun bana ona gore gelistirelim"). IN PROGRESS: docs/ig-pages-study.md.
+- 2026-12-22 ~15:35 TR: PAGES STUDY DONE: all 28 followed pages opened, findings + six tested picture kinds in docs/ig-pages-study.md; sample reel for the
+  user (50 s, silent, Turkish labels): %USERPROFILE%\Videos\yt-pipeline\ornekler\yeni-gorsel-fikirleri.mp4 (old film, 1914 map -> today, 40 years of
+  Landsat, storm loop, living map, real nature film). WAITING for the user's choice; then build the chosen kinds into the shared pipeline and use them
+  first in Eastern Montana's stage-2 shots. Test scripts: build/ig_study/ (git-ignored).

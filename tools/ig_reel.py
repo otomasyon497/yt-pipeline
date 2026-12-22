@@ -129,7 +129,7 @@ def flash(im: Image.Image, sec: float, length: float = 0.12) -> Image.Image:
 class Reel:
     """Frames piped straight into ffmpeg (no PNG folder on the weak PC's disk)."""
 
-    def __init__(self, out: Path, mood: str = "curious"):
+    def __init__(self, out: Path, mood: str | list = "curious"):
         self.out, self.mood, self.cache = out, mood, out.parent / "cache"
         self.t, self.events = 0.0, []  # running time; (second, effect, gain) for the sound pass
         self.raw = bool(FFMPEG_FULL)
@@ -177,7 +177,7 @@ class Reel:
         return self.frames / FPS
 
 
-def _audio(video: Path, dur: float, events: list, mood: str) -> None:
+def _audio(video: Path, dur: float, events: list, mood: str | list) -> None:
     """Our own procedural music bed (no samples: no licence, nothing for Content ID) plus the pipeline's
     synthetic effects, muxed into the reel (user, 2026-12-21: own music + effects)."""
     import numpy as np
@@ -185,7 +185,8 @@ def _audio(video: Path, dur: float, events: list, mood: str) -> None:
     import music
     import sfx
     wav = video.with_suffix(".music.wav")
-    music.build([(0.0, mood)], dur + 0.5, wav, seed=7)
+    music.build(mood if isinstance(mood, list) else [(0.0, mood)], dur + 4.0, wav, seed=7)  # list: [(second, mood), ...];
+    # 4 s longer than the film: the bed's own ending fell inside it and the last two seconds went flat
     bed, sr = sf.read(wav, always_2d=True)
     assert sr == sfx.SR, (sr, sfx.SR)
     n_all = int(dur * sr)
@@ -221,9 +222,17 @@ def _audio(video: Path, dur: float, events: list, mood: str) -> None:
     if peak > 0.93:
         track *= 0.93 / peak
     sf.write(wav, track.T.astype(np.float32), sr, subtype="PCM_16")
+    # Instagram plays at about -14 LUFS: scaling to the loudest hit left the narrator at -18.8 (channel trailer, 2026-12-22), so
+    # the whole mix is raised to -14 and a limiter holds only the hits
+    m = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    loud = [float(x.split()[1]) for x in m.splitlines() if x.strip().startswith("I:")]
+    gain = min(9.0, max(-6.0, -14.0 - loud[-1])) if loud else 0.0
     tmp = video.with_suffix(".tmp.mp4")
     subprocess.run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-i", str(wav),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", f"volume={gain:.2f}dB,alimiter=limit=0.82:attack=3:release=80:level=false", "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest",
                     "-movflags", "+faststart", str(tmp)], check=True)
     wav.unlink()
     import time
@@ -979,6 +988,11 @@ def new_mexico(cache: Path) -> dict:
     tag(hook, *at(hook, hb, -108.38, 35.12), "THIS COUNTY", 60)
     tag(hook, *at(hook, hb, -106.06, 35.12), "HAWAII, SAME SCALE", 52)
     wb = vbox(-106.75, 34.05, 2.75, 16 / 9)  # the same pair as a wide card for the daily story
+    rb = vbox(-106.03, 34.17, 6.7, 16 / 9)  # the 22 Dec riddle: the whole state's shape in the card's wide picture
+    riddle = fill(raster("night", rb, 1600, cache), rb, g / "nm.geojson", PINK, 70)
+    riddle = fill(riddle, rb, g / "river9.geojson", YELLOW, 80)
+    riddle = outline(outline(riddle, rb, g / "river9.geojson", YELLOW, 7, skip_inner=True), rb, g / "nm.geojson", WHITE, 12,
+                     skip_inner=True)
     wide = raster("day", wb, 1600, cache)
     wide = fill(fill(wide, wb, g / "county_catron.geojson", RED, 150), wb, g / "hawaii_by_catron.geojson", YELLOW, 130)
     wide = outline(wide, wb, g / "county_catron.geojson", RED, 9)
@@ -1065,6 +1079,9 @@ def new_mexico(cache: Path) -> dict:
             "caption": ["LIVE IN THE COUNTIES", "ALONG ONE RIVER"],
             "cta": ["WHY IS THE REST EMPTY?", "WATCH THE FULL STORY"]},
         "daily": [  # P39 (almost 62 years), P0 (more LAND than Hawaii, about 3,800 people), P10 (90 miles without water)
+            # 22 Dec 18:00: two hours before the mystery reel (its clue two; the state's name stays hidden, the link has the answer)
+            {"day": "2026-12-22", "pic": riddle, "head": "CAN YOU NAME THIS STATE?", "lines": ["2 IN 3 PEOPLE LIVE IN THE", "COUNTIES ON ONE RIVER"],
+             "link": "https://youtu.be/ZWFjF4tT0jM", "sticker": "SEE THE ANSWER", "tint": (PURPLE, CYAN)},
             {"day": "2026-12-23", "pic": taft, "head": "ALMOST 62 YEARS", "lines": ["NEW MEXICO'S LONG WAIT", "TO BECOME A STATE"],
              "link": "https://youtu.be/ZWFjF4tT0jM", "tint": (PURPLE, PINK), "at": (0.5, 0.35)},
             {"day": "2026-12-24", "pic": wide, "head": "MORE LAND THAN HAWAII", "lines": ["ONLY ABOUT 3,800 PEOPLE", "LIVE IN THIS COUNTY"],

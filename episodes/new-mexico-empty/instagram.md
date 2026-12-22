@@ -112,6 +112,9 @@ Satellite: NASA Blue Marble and MODIS via NASA GIBS.
   carousel 23, number 24, zoom 25 (checked in Planlananlar). Captions as above plus 'Follow us for a new map
   mystery/story every week.' Story posted now: story video + link card, link sticker 'WATCH THE FULL STORY' ->
   https://youtu.be/ZWFjF4tT0jM .
-- 2026-12-22 14:55 TR: daily link stories SCHEDULED 18:00 TR (Business Suite calendar checked): 23 Dec "ALMOST 62 YEARS", 24 Dec "MORE LAND
+- 2026-12-22 ~13:55 TR: daily link stories SCHEDULED 18:00 TR (Business Suite calendar checked): 23 Dec "ALMOST 62 YEARS", 24 Dec "MORE LAND
   THAN HAWAII", 25 Dec "JOURNEY OF THE DEAD MAN"; sticker WATCH THE FULL STORY -> https://youtu.be/ZWFjF4tT0jM. Cards: `tools/ig_reel.py
   new-mexico-empty daily`.
+- 2026-12-22 14:54 TR: THREE stories SCHEDULED for today (user's OK in chat, calendar checked): 18:00 riddle "CAN YOU NAME THIS STATE?"
+  (daily_2026-12-22.jpg, sticker SEE THE ANSWER -> https://youtu.be/ZWFjF4tT0jM), 18:02 the 38-second channel trailer (tools/ig_channel.py 39),
+  18:04 channel_link.jpg (sticker VISIT OUR CHANNEL -> https://www.youtube.com/@inkandorbitmaps). The mystery reel follows at 20:00.

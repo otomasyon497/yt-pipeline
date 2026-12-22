@@ -40,4 +40,10 @@ topo:MT_Nashua_472866_1914_62500 over the dam (-106.405, 48.0325, 0.17). Living 
 | P40 | Northern Cheyenne Reservation (Tongue River Reservation) 1899 map (1470 px) | |
 | P42b | Crow Indian Reservation, 1921 - DPLA (6497 px) | the reservation's map one year after the tribe's own law of 1920 |
 | P45 | Eastern Montana shadows - Flickr - lorenkerns.jpg (3872 px, CC BY) | closing landscape |
-Still missing: homestead shack and family of the 1910s, railroad poster, Barnum Brown at Hell Creek, Ingomar, a road sign of the ranchers, a one-room school.
+| **P9** | GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip (HABS, 5000 px); also FRONT (WEST) AND NORTH SIDE OF HOUSE, FRONT (EAST) AND SOUTH SIDE OF BARN, GENERAL VIEW OF SITE LOOKING SOUTHEAST | a real abandoned homestead in Rosebud County, inside the region: exactly the sentence. Crop the film border |
+| P13-P14 | Abandoned Farmstead (13106277905).jpg (2304x3072, 2011) | look where it was taken before using it |
+| P38b, P41 | A TRAINLOAD OF COAL FROM THE WESTERN ENERGY MINE NEAR COLSTRIP ... (3000 px); PEABODY COAL COMPANY STRIP MINE, SOUTH OF COLSTRIP - NARA - 549124 / 549126 / 549168 (EPA Documerica, June 1973) | the coal of the very year of the vote; faded slides: warm them back a little |
+| P41 | GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549159 / 549160 (June 1973) | near the Crow and Cheyenne lands, not on them: do not say whose wall it is |
+| P42-P43 | Yellowstone bison released at Ft. Peck Indian Reservation (4) / (5) / (7), First Yellowstone bison out of the trailer ... (NPS, 19 Aug 2019, 7,000-8,600 px) | bison come back to the tribes: a strong picture for "the land rush ran backwards" |
+Still missing: a homestead family of the 1910s, a railroad poster, Barnum Brown at Hell Creek, Ingomar, a road sign of the ranchers, a one-room school (try the Commons
+search again when it answers; Library of Congress pictures are often on Commons).

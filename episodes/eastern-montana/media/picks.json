@@ -94,12 +94,12 @@
   "row": "mt3/abandoned#1"
  },
  "cattle_grass": {
-  "file": "File:American Indian (37950124055).jpg",
-  "row": "mt3/cattle#16"
+  "file": "File:Livestock nr 134 (27098376919).jpg",
+  "row": "mt3/cattle#30"
  },
  "ranch": {
-  "file": "File:20220524-FPAC-PJK-0134 TONED.jpg",
-  "row": "mt3/cattle#7"
+  "file": "File:Cattle.jpg",
+  "row": "mt3/cattle#23"
  },
  "terry_street": {
   "file": "File:Badlands.Seen.From.Logan.Ave.JPG",
@@ -221,7 +221,13 @@
  },
  "crow_delegation": {
   "file": "File:Crow delegation - NARA - 523622.jpg",
-  "row": "mt3/crowp#20"
+  "row": "mt3/crowp#20",
+  "crop": [
+   0.012,
+   0.02,
+   0.985,
+   0.975
+  ]
  },
  "depot_empty": {
   "file": "File:Wolf Point Montana Depot.jpg",
@@ -266,5 +272,250 @@
   "file": "File:Cameron Alec Flower Montana 1898.jpg",
   "row": "mt/cameron2#2",
   "restore": true
+ },
+ "rancher": {
+  "file": "File:Horses and Cattle Beside a River in Big Dry, Northern Montana (113bccc95bfa4edba5b0d7c334918b64).tif",
+  "row": "mt3/huffman#4",
+  "crop": [
+   0.145,
+   0.09,
+   0.85,
+   0.86
+  ]
+ },
+ "cattle_b": {
+  "file": "File:Livestock29.tif (24009756917).jpg",
+  "row": "mt3/cattle#38"
+ },
+ "cattle_row": {
+  "file": "File:Livestock nr 127 (38159748194).jpg",
+  "row": "mt3/cattle#25"
+ },
+ "cattle_blm": {
+  "file": "File:Livestock nr 131 (37988326885).jpg",
+  "row": "mt3/cattle#29"
+ },
+ "bison_c": {
+  "file": "File:American Bison (24858288149).jpg",
+  "row": "mt/ampr#7"
+ },
+ "bison_d": {
+  "file": "File:American Bison (24595316054).jpg",
+  "row": "mt/ampr#12"
+ },
+ "cmr_land": {
+  "file": "File:Cabin Coulee overlook at Charles M Russell NWR.jpg",
+  "row": "mt4/cmr#17"
+ },
+ "courthouse": {
+  "file": "File:Richland county courthouse.jpg",
+  "row": "mt4/courthouses#3"
+ },
+ "smalltown": {
+  "file": "File:Main Street Wibaux MT.jpg",
+  "row": "mt4/wibaux#11"
+ },
+ "shack2": {
+  "file": "File:Homesteader's Shack.jpg",
+  "row": "=#Homesteader's Shack.jpg",
+  "crop": [
+   0.01,
+   0.09,
+   0.99,
+   0.985
+  ]
+ },
+ "trex_skull": {
+  "file": "File:Tyrannosaurus Rex Skull (cast).jpg",
+  "row": "=#Tyrannosaurus Rex Skull (cast).jpg"
+ },
+ "trex_full": {
+  "file": "File:Carnegie Tyrannosaurus.jpg",
+  "row": "=#Carnegie Tyrannosaurus.jpg"
+ },
+ "brown": {
+  "file": "File:Hell Creek on Charles M Russell NWR.jpg",
+  "row": "=#Hell Creek on Charles M Russell NWR.jpg"
+ },
+ "bankrun": {
+  "file": "File:Bank of the United States failure NYWTS.jpg",
+  "row": "=#Bank of the United States failure NYWTS.jpg"
+ },
+ "foodposter": {
+  "file": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
+  "row": "mt4/foodposters#27"
+ },
+ "shearing": {
+  "file": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
+  "row": "mt3/shearing#2",
+  "crop": [
+   0.015,
+   0.03,
+   0.985,
+   0.8
+  ]
+ },
+ "milw_train": {
+  "file": "File:The Olympian in Montana 1925.JPG",
+  "row": "mt4/milwel#14",
+  "restore": true
+ },
+ "school1": {
+  "file": "File:Broadview Montana school.jpg",
+  "row": "mt4/schoolsmt#20"
+ },
+ "habs_house": {
+  "file": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
+  "row": "=#FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.945,
+   0.96
+  ]
+ },
+ "habs_barn": {
+  "file": "File:FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
+  "row": "=#FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.945,
+   0.96
+  ]
+ },
+ "habs_site": {
+  "file": "File:GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif",
+  "row": "=#GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.945,
+   0.96
+  ]
+ },
+ "abandoned2": {
+  "file": "File:GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-3.tif",
+  "row": "=#GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-3.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.945,
+   0.96
+  ]
+ },
+ "crow_village": {
+  "file": "File:A Tipi Village on the Top of a Hill on the Crow Reservation, Montana (235a30b59eed4f9aba72c66e6dddb80e).tif",
+  "row": "=#A Tipi Village on the Top of a Hill on the Crow Reservation, Montana (235a30b59eed4f9aba72c66e6dddb80e).tif",
+  "crop": [
+   0.128,
+   0.155,
+   0.69,
+   0.805
+  ]
+ },
+ "bodmer": {
+  "file": "File:A skin lodige of the Assiniboin chief 0016v.jpg",
+  "row": "mt4/assin#4",
+  "crop": [
+   0.16,
+   0.19,
+   0.835,
+   0.765
+  ]
+ },
+ "huffman_camp": {
+  "file": "File:Two Moons, a Cheyenne Chief, in Wearing Feathered Headdress and Wrapped in a Blanket at Fort Keogh (29ba7247eccd485a8af56f0a37798599).tif",
+  "row": "mt3/huffman#6",
+  "crop": [
+   0.03,
+   0.03,
+   0.955,
+   0.915
+  ]
+ },
+ "crow_1906": {
+  "file": "File:Crow Indian maskers LCCN92508505.tif",
+  "row": "mt3/crowp#24",
+  "crop": [
+   0.01,
+   0.02,
+   0.98,
+   0.9
+  ]
+ },
+ "crow_today": {
+  "file": "File:Crow Nation members at the Opening Ceremony for the Tomb of the Unknown Soldier Centennial Commemoration at Arlington National Cemetery on November 9, 2021 - 8.jpg",
+  "row": "mt3/crowp#35"
+ },
+ "spillway": {
+  "file": "File:Fort Peck Spillway Operations - US Army Corps of Engineers Omaha District - 2011-06-04.jpg",
+  "row": "mt4/fortpeckt#9"
+ },
+ "windmill": {
+  "file": "File:REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif",
+  "row": "=#REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.945,
+   0.96
+  ]
+ },
+ "barren": {
+  "file": "File:Barren wheatfield, Malta, Montana, July 2021.jpg",
+  "row": "mt4/malta#3"
+ },
+ "road": {
+  "file": "File:American Indian (37950306285).jpg",
+  "row": "mt5/roads#2"
+ },
+ "leaving": {
+  "file": "File:Vernon Evans and family of Lemmon, South Dakota, near Missoula, Montana, 8b28037.jpg",
+  "row": "mt5/m1936#7",
+  "crop": [
+   0.02,
+   0.44,
+   0.98,
+   0.95
+  ]
+ },
+ "plane": {
+  "file": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
+  "row": "mt5/capeair2#1"
+ },
+ "interior": {
+  "file": "File:2025-02-10 Department of the Interior Udall building sign Washington DC 11-41-24 1.jpg",
+  "row": "mt5/interior#1"
+ },
+ "harvest_old": {
+  "file": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14783075645).jpg",
+  "row": "=#Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14783075645).jpg",
+  "crop": [
+   0.015,
+   0.015,
+   0.985,
+   0.985
+  ]
+ },
+ "threshing": {
+  "file": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14779926641).jpg",
+  "row": "=#Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14779926641).jpg",
+  "crop": [
+   0.015,
+   0.015,
+   0.985,
+   0.985
+  ]
+ },
+ "poster": {
+  "file": "File:Burlington Route Shoshone Reservation homestead lands advertisement, Wallaces' Farmer, July 1906.jpg",
+  "row": "mt4/homesteading#2",
+  "crop": [
+   0.03,
+   0.01,
+   0.97,
+   0.5
+  ]
  }
 }

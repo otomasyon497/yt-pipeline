@@ -30,18 +30,115 @@
      "text": "The Washington Post once went looking for the middle of nowhere, and the map led it to Glasgow, a small town in eastern Montana, in a region bigger than England. But a hundred years ago, this was a place people ran to, and whole trains full of families came here for free land. So why does almost nobody live in eastern Montana?",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:American Indian (37950306285).jpg"
+      },
+      {
+       "type": "map",
+       "at": "and the map led",
        "map": {
         "steps": [
          {
+          "view": {
+           "lon": -103.45,
+           "lat": 46.62,
+           "span": 22.68
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ]
+         },
+         {
+          "at": "a small town in",
+          "view": {
+           "lon": -106.4,
+           "lat": 47.244,
+           "span": 8.998
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ]
+         },
+         {
+          "at": "in a region bigger",
+          "view": {
+           "lon": -106.587,
+           "lat": 47.356,
+           "span": 27.857
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ],
+          "highlight": [
+           "file:england_over.geojson@blue:quiet",
+           "file:region.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.7,
+             46.6
+            ],
+            "value": "ENGLAND",
+            "color": "blue",
+            "label": "LAID OVER THE REGION, SAME SCALE"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "film",
+       "at": "But a hundred years",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 912,
+       "film_year": 1936
+      },
+      {
+       "type": "map",
+       "at": "So why does almost",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -108.28,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red:quiet"
+          ]
+         },
+         {
+          "at": "live in eastern Montana?",
           "view": {
            "lon": -106.465,
            "lat": 47.0,
            "span": 18.972
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@red:quiet"
           ]
          }
         ],
@@ -60,13 +157,135 @@
         "steps": [
          {
           "view": {
-           "lon": -106.449,
+           "lon": -108.34,
            "lat": 47.0,
            "span": 18.972
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@red:quiet"
           ]
+         },
+         {
+          "at": "Everyone who lives in",
+          "highlight": [
+           "file:region.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             47.1
+            ],
+            "value": "91,702",
+            "color": "red",
+            "label": "PEOPLE, 2025"
+           }
+          ],
+          "view": {
+           "lon": -108.34,
+           "lat": 47.0,
+           "span": 18.972
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "into a single football",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.7487,
+           "lat": 42.2658,
+           "span": 0.019
+          }
+         },
+         {
+          "at": "with empty seats left",
+          "view": {
+           "lon": -83.7487,
+           "lat": 42.2658,
+           "span": 0.0135
+          },
+          "callouts": [
+           {
+            "where": [
+             -83.7487,
+             42.264
+            ],
+            "value": "107,601 SEATS",
+            "color": "gold",
+            "label": "MICHIGAN STADIUM"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "It has fewer people",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -108.19,
+           "lat": 47.0,
+           "span": 18.972
+          },
+          "highlight": [
+           "file:region.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             47.1
+            ],
+            "value": "91,702",
+            "color": "red",
+            "label": "121,265 IN 1920",
+            "count_from": 121265
+           }
+          ]
+         },
+         {
+          "at": "while the rest of",
+          "highlight": [
+           "file:region.geojson@red:quiet",
+           "file:rest.geojson@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             47.1
+            ],
+            "value": "91,702",
+            "color": "red",
+            "label": "121,265 IN 1920"
+           },
+           {
+            "where": [
+             -111.6,
+             46.7
+            ],
+            "value": "1,052,992",
+            "color": "blue",
+            "label": "427,624 IN 1920",
+            "count_from": 427624
+           }
+          ],
+          "view": {
+           "lon": -110.044,
+           "lat": 46.69,
+           "span": 21.863
+          }
          }
         ],
         "cut": true
@@ -78,22 +297,30 @@
      "text": "Today on Ink & Orbit, we will also meet the people who refused to leave. But the first reason is something you can only see on a map of the sky.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.489,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
+       "photo": "File:A Tipi Village on the Top of a Hill on the Crow Reservation, Montana (235a30b59eed4f9aba72c66e6dddb80e).tif",
+       "on_screen_text": "A camp of the Crow people, about 1898",
+       "photo_crop": [
+        0.128,
+        0.155,
+        0.69,
+        0.805
+       ]
+      },
+      {
+       "type": "film",
+       "at": "But the first reason",
+       "made": {
+        "kind": "storm",
+        "view": {
+         "lon": -106.5,
+         "lat": 46.6,
+         "span": 25
+        },
+        "start": "2026-11-17T15:00",
+        "hours": 7,
+        "outline": "file:region.geojson"
        }
       }
      ]
@@ -114,13 +341,135 @@
         "steps": [
          {
           "view": {
-           "lon": -106.395,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -110.6,
+           "lat": 46.38,
+           "span": 25.92
           },
+          "layer": "rain"
+         },
+         {
+          "at": "The clouds that come",
+          "layer": "rain",
+          "arrows": [
+           {
+            "from": [
+             -123.2,
+             46.2
+            ],
+            "to": [
+             -115.4,
+             47.3
+            ],
+            "color": "blue",
+            "bend": 0.12,
+            "label": "WET AIR FROM THE PACIFIC"
+           }
+          ],
+          "view": {
+           "lon": -115.1,
+           "lat": 45.861,
+           "span": 21.735
+          }
+         },
+         {
+          "at": "and arrive out here",
+          "layer": "rain",
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@neutral:quiet"
+          ],
+          "view": {
+           "lon": -111.743,
+           "lat": 46.579,
+           "span": 22.877
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Glasgow gets about thirteen",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -102.696,
+           "lat": 46.069,
+           "span": 27.569
+          },
+          "layer": "rain",
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.9,
+             47.35
+            ],
+            "value": "13 IN",
+            "color": "white",
+            "label": "GLASGOW, A YEAR"
+           }
           ]
+         },
+         {
+          "at": "while a corn field",
+          "layer": "rain",
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "Iowa",
+            "lon": -93.6091,
+            "lat": 41.9,
+            "kind": "pin",
+            "label": "Iowa"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.9,
+             47.35
+            ],
+            "value": "13 IN",
+            "color": "white",
+            "label": "GLASGOW, A YEAR"
+           },
+           {
+            "where": [
+             -93.6,
+             40.9
+            ],
+            "value": "36 IN",
+            "color": "white",
+            "label": "CENTRAL IOWA, A YEAR"
+           }
+          ],
+          "view": {
+           "lon": -101.25,
+           "lat": 45.502,
+           "span": 32.73
+          }
          }
         ],
         "cut": true
@@ -132,19 +481,129 @@
      "text": "Thirteen inches is enough for grass, and for a very long time this was a country of grass, with buffalo on it, and with the Crow, the Cheyenne, the Assiniboine and the Sioux, who lived from them. By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where there was not enough food. At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Dry Arm (8589588537).jpg",
+       "on_screen_text": "The prairie in Garfield County"
+      },
+      {
+       "type": "film",
+       "at": "with buffalo on it,",
+       "film": "nps:25C528B1-0A72-453B-B608-4C8423A3E3DE",
+       "film_start": 3.0
+      },
+      {
+       "type": "photo",
+       "at": "the Assiniboine and the",
+       "photo": "File:A skin lodige of the Assiniboin chief 0016v.jpg",
+       "on_screen_text": "Assiniboine on the upper Missouri, painted by Karl Bodmer in the 1830s",
+       "photo_crop": [
+        0.16,
+        0.19,
+        0.835,
+        0.765
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "By the early 1880s",
+       "photo": "File:Bison skull pile-restored.jpg",
+       "on_screen_text": "Buffalo skulls at a factory in Michigan, 1892"
+      },
+      {
+       "type": "map",
+       "at": "and the tribes had",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.516,
-           "lat": 47.379,
-           "span": 20.49
+           "lon": -106.573,
+           "lat": 46.816,
+           "span": 17.169
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_fort_peck.geojson@accent:quiet",
+           "file:res_crow.geojson@accent:quiet",
+           "file:res_northern_cheyenne.geojson@accent:quiet"
           ]
+         },
+         {
+          "at": "where there was not",
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.0
+            ],
+            "value": "RESERVATIONS",
+            "color": "gold",
+            "label": "FORT PECK, CROW, NORTHERN CHEYENNE"
+           }
+          ],
+          "view": {
+           "lon": -106.573,
+           "lat": 46.816,
+           "span": 17.169
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "At Wolf Point, by",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.53,
+           "lat": 48.318,
+           "span": 3.672
+          },
+          "highlight": [
+           "file:res_fort_peck.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
+          ]
+         },
+         {
+          "at": "more than three hundred",
+          "highlight": [
+           "file:res_fort_peck.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.75,
+             47.75
+            ],
+            "value": "OVER 300",
+            "color": "red",
+            "label": "STARVED TO DEATH BY 1884"
+           }
+          ],
+          "view": {
+           "lon": -105.53,
+           "lat": 48.318,
+           "span": 3.672
+          }
          }
         ],
         "cut": true
@@ -156,23 +615,138 @@
      "text": "And then the sky began to lie. Between 1909 and 1916, six years out of eight were wetter than normal, and in the best of them, more than seventeen inches fell on land that usually gets thirteen and a half. In the first of those wet years, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Cabin Coulee Thunderstorm (48433188642).jpg",
+       "on_screen_text": "A thunderstorm over Garfield County"
+      },
+      {
+       "type": "chart",
+       "at": "Between 1909 and 1916,",
+       "chart": {
+        "type": "columns",
+        "title": "Eight years of rain",
+        "unit": "inches a year, eastern Montana",
+        "data": [
+         [
+          "1909",
+          14.1
+         ],
+         [
+          "1910",
+          11.4
+         ],
+         [
+          "1911",
+          14.6
+         ],
+         [
+          "1912",
+          17.3
+         ],
+         [
+          "1913",
+          13.0
+         ],
+         [
+          "1914",
+          13.9
+         ],
+         [
+          "1915",
+          17.3
+         ],
+         [
+          "1916",
+          15.3
+         ]
+        ],
+        "ref": [
+         13.6,
+         "normal 13.6"
+        ],
+        "sides": [
+         "wetter than normal",
+         "drier"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "more than seventeen inches",
+       "photo": "File:MISSING wheat_old"
+      },
+      {
+       "type": "map",
+       "at": "In the first of",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.251,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.62,
+           "lat": 48.858,
+           "span": 0.046
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:acres160.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.6285,
+             48.8568
+            ],
+            "value": "160 ACRES",
+            "color": "gold",
+            "label": "A HOMESTEAD BEFORE 1909"
+           }
+          ]
+         },
+         {
+          "at": "to three hundred and",
+          "view": {
+           "lon": -105.62,
+           "lat": 48.86,
+           "span": 0.071
+          },
+          "clear": true,
+          "highlight": [
+           "file:acres320.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.6285,
+             48.8568
+            ],
+            "value": "320 ACRES",
+            "color": "gold",
+            "label": "AFTER 1909"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "The railroads had empty",
+       "photo": "File:Burlington Route Shoshone Reservation homestead lands advertisement, Wallaces' Farmer, July 1906.jpg",
+       "photo_crop": [
+        0.03,
+        0.01,
+        0.97,
+        0.5
+       ]
+      },
+      {
+       "type": "film",
+       "at": "They gave prizes for",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 468,
+       "film_year": 1936
       }
      ]
     },
@@ -186,21 +760,414 @@
         "steps": [
          {
           "view": {
-           "lon": -106.471,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.38,
+           "lat": 48.308,
+           "span": 11.232
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Havre",
+            "lon": -109.6841,
+            "lat": 48.55,
+            "kind": "pin",
+            "label": "Havre"
+           }
           ]
+         },
+         {
+          "at": "One spring evening, two",
+          "places": [
+           {
+            "name": "Havre",
+            "lon": -109.6841,
+            "lat": 48.55,
+            "kind": "pin",
+            "label": "Havre"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -101.2953,
+             48.2374
+            ],
+            "via": [
+             [
+              -101.359,
+              48.2185
+             ],
+             [
+              -101.4466,
+              48.2505
+             ],
+             [
+              -101.5421,
+              48.2526
+             ],
+             [
+              -101.8913,
+              48.3487
+             ],
+             [
+              -102.5563,
+              48.3136
+             ],
+             [
+              -102.7038,
+              48.3429
+             ],
+             [
+              -102.7789,
+              48.3847
+             ],
+             [
+              -102.9868,
+              48.3993
+             ],
+             [
+              -103.0823,
+              48.3874
+             ],
+             [
+              -103.2443,
+              48.2952
+             ],
+             [
+              -103.4138,
+              48.2835
+             ],
+             [
+              -103.4873,
+              48.2371
+             ],
+             [
+              -103.4995,
+              48.2072
+             ],
+             [
+              -103.5829,
+              48.1447
+             ],
+             [
+              -103.691,
+              48.1318
+             ],
+             [
+              -103.7434,
+              48.0949
+             ],
+             [
+              -103.8475,
+              48.0656
+             ],
+             [
+              -103.927,
+              48.0127
+             ],
+             [
+              -103.9906,
+              47.999
+             ],
+             [
+              -104.0554,
+              48.0065
+             ],
+             [
+              -104.1876,
+              48.0796
+             ],
+             [
+              -104.1716,
+              48.1187
+             ],
+             [
+              -104.2578,
+              48.1588
+             ],
+             [
+              -104.3383,
+              48.1401
+             ],
+             [
+              -104.4677,
+              48.1513
+             ],
+             [
+              -104.5741,
+              48.1316
+             ],
+             [
+              -104.6172,
+              48.1467
+             ],
+             [
+              -104.7856,
+              48.1386
+             ],
+             [
+              -104.8619,
+              48.158
+             ],
+             [
+              -105.03,
+              48.1078
+             ],
+             [
+              -105.1945,
+              48.1068
+             ],
+             [
+              -105.3333,
+              48.1347
+             ],
+             [
+              -105.9639,
+              48.0473
+             ],
+             [
+              -106.218,
+              48.0782
+             ],
+             [
+              -106.3087,
+              48.1279
+             ],
+             [
+              -106.3931,
+              48.1363
+             ],
+             [
+              -106.4542,
+              48.1608
+             ],
+             [
+              -106.5872,
+              48.1625
+             ],
+             [
+              -106.7409,
+              48.2397
+             ],
+             [
+              -106.8449,
+              48.3234
+             ],
+             [
+              -106.939,
+              48.3688
+             ],
+             [
+              -107.2607,
+              48.4234
+             ],
+             [
+              -107.4006,
+              48.4738
+             ],
+             [
+              -107.4612,
+              48.469
+             ],
+             [
+              -107.5568,
+              48.4033
+             ],
+             [
+              -107.6645,
+              48.3795
+             ],
+             [
+              -107.8143,
+              48.3597
+             ],
+             [
+              -108.0205,
+              48.3646
+             ],
+             [
+              -108.2947,
+              48.4081
+             ],
+             [
+              -108.3423,
+              48.4361
+             ],
+             [
+              -109.0516,
+              48.5855
+             ],
+             [
+              -109.3725,
+              48.5946
+             ],
+             [
+              -109.4664,
+              48.565
+             ]
+            ],
+            "to": [
+             -109.7587,
+             48.5564
+            ],
+            "mode": "line",
+            "label": "Great Northern Railway",
+            "color": "accent",
+            "seconds": 3.4
+           }
+          ],
+          "view": {
+           "lon": -105.527,
+           "lat": 48.08,
+           "span": 11.355
+          }
+         },
+         {
+          "at": "train in the town",
+          "places": [
+           {
+            "name": "Havre",
+            "lon": -109.6841,
+            "lat": 48.55,
+            "kind": "pin",
+            "label": "Havre"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.7
+            ],
+            "value": "250 FAMILIES",
+            "color": "gold",
+            "label": "OFF ONE TRAIN, ONE EVENING"
+           }
+          ],
+          "view": {
+           "lon": -105.527,
+           "lat": 48.08,
+           "span": 11.355
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "In ten years, more",
+       "photo": "File:Hancock homestead. Settler from Benson, Minn.jpg",
+       "year": 1910,
+       "on_screen_text": "A homestead at Sun River, Montana, 1910",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.96
+       ]
+      },
+      {
+       "type": "map",
+       "at": "all together an area",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -73.01,
+           "lat": 41.636,
+           "span": 12.744
+          }
+         },
+         {
+          "at": "bigger than Massachusetts, Vermont,",
+          "highlight": [
+           "Massachusetts@accent"
+          ],
+          "view": {
+           "lon": -73.01,
+           "lat": 41.636,
+           "span": 12.744
+          }
+         },
+         {
+          "at": "Vermont, New Hampshire, Maryland,",
+          "highlight": [
+           "Vermont@accent"
+          ],
+          "view": {
+           "lon": -73.6,
+           "lat": 42.709,
+           "span": 20.295
+          }
+         },
+         {
+          "at": "New Hampshire, Maryland, Delaware",
+          "highlight": [
+           "New Hampshire@accent"
+          ],
+          "view": {
+           "lon": -73.6,
+           "lat": 42.709,
+           "span": 20.295
+          }
+         },
+         {
+          "at": "Maryland, Delaware and Rhode",
+          "highlight": [
+           "Maryland@accent"
+          ],
+          "view": {
+           "lon": -42.6,
+           "lat": 25.691,
+           "span": 146.071
+          }
+         },
+         {
+          "at": "Delaware and Rhode Island",
+          "highlight": [
+           "Delaware@accent",
+           "Rhode Island@accent"
+          ],
+          "view": {
+           "lon": -42.6,
+           "lat": 25.691,
+           "span": 146.071
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "They built shacks from",
+       "photo": "File:Homesteader's Shack.jpg",
+       "photo_crop": [
+        0.01,
+        0.09,
+        0.99,
+        0.985
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "In the good years,",
+       "photo": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14783075645).jpg",
+       "photo_crop": [
+        0.015,
+        0.015,
+        0.985,
+        0.985
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Half a square mile",
+       "photo": "File:MISSING train_old"
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "Would you have stepped",
       "text": "Free land in Montana: would you step off the train?"
      }
     },
@@ -214,17 +1181,114 @@
         "steps": [
          {
           "view": {
-           "lon": -107.414,
-           "lat": 46.621,
-           "span": 22.008
+           "lon": -106.465,
+           "lat": 47.001,
+           "span": 18.974
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:counties18.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "fourteen were created between",
+          "highlight": [
+           "file:counties18.geojson@neutral:quiet",
+           "file:new14.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.1,
+             47.2
+            ],
+            "value": "14 NEW",
+            "color": "gold",
+            "label": "COUNTIES, 1913 TO 1920"
+           }
+          ],
+          "view": {
+           "lon": -106.465,
+           "lat": 47.001,
+           "span": 18.974
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "each with its own",
+       "photo": "File:Richland county courthouse.jpg",
+       "from_map": true
+      },
+      {
+       "type": "map",
+       "at": "The rush did not",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.32,
+           "lat": 48.262,
+           "span": 6.048
+          },
+          "places": [
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
+          ]
+         },
+         {
+          "at": "In 1913, more than",
+          "highlight": [
+           "file:res_fort_peck.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.9,
+             47.5
+            ],
+            "value": "1,348,408",
+            "color": "gold",
+            "label": "ACRES OPENED IN 1913"
+           }
+          ],
+          "view": {
+           "lon": -106.32,
+           "lat": 48.262,
+           "span": 6.048
+          }
+         },
+         {
+          "at": "Remember that land, because",
+          "view": {
+           "lon": -105.6,
+           "lat": 48.4,
+           "span": 3.6
+          },
+          "highlight": [
+           "file:res_fort_peck.geojson@accent:quiet"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "year": 1913
       }
      ]
     },
@@ -232,19 +1296,75 @@
      "text": "Researchers at the state's farm college had warned against the kind of dry farming that the railroads were selling. Few people listened, because in most years the gamble had paid. Then, in the spring of 1917, America entered the First World War. The government told farmers that food would win it, and the banks lent them money for more land, bigger plows and new tractors. What the new farmers took for the climate was only a run of wet years, and that same summer it came to an end.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
+       "on_screen_text": "Breaking the first sod of a homestead, Sun River, Montana, 1908",
+       "photo_crop": [
+        0.01,
+        0.02,
+        0.99,
+        0.98
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Few people listened, because",
+       "photo": "File:Agricultural Montana - \"the land of opportunity\" - where brains and brawn pay big dividends (1919) (14779926641).jpg",
+       "photo_crop": [
+        0.015,
+        0.015,
+        0.985,
+        0.985
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Then, in the spring",
+       "photo": "File:MISSING ww1poster",
+       "year": 1917,
+       "on_screen_text": "US government poster, 1917"
+      },
+      {
+       "type": "photo",
+       "at": "The government told farmers",
+       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
+       "on_screen_text": "US Food Administration poster, 1917"
+      },
+      {
+       "type": "film",
+       "at": "and the banks lent",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 742,
+       "film_year": 1936
+      },
+      {
+       "type": "map",
+       "at": "What the new farmers",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.458,
+           "lon": -106.52,
            "lat": 47.0,
            "span": 18.972
           },
+          "layer": "rain",
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@blue:quiet"
           ]
+         },
+         {
+          "at": "and that same summer",
+          "layer": "rain",
+          "highlight": [
+           "file:region.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -106.52,
+           "lat": 47.0,
+           "span": 18.972
+          }
          }
         ],
         "cut": true
@@ -262,22 +1382,78 @@
      "text": "This is what a homestead looks like when nobody comes back for it. In 1917, eastern Montana got only about sixty percent of its normal spring and summer rain. The next year was close to normal, and then came 1919, when the rain failed again. The same acre that had given twenty-five bushels of grain now gave, on average, two point four.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.419,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
+       "photo": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
+       "from_map": [
+        -106.66,
+        45.93
+       ],
+       "on_screen_text": "An empty homestead near Colstrip, Montana",
+       "photo_crop": [
+        0.035,
+        0.045,
+        0.945,
+        0.96
+       ]
+      },
+      {
+       "type": "chart",
+       "at": "In 1917, eastern Montana",
+       "chart": {
+        "type": "columns",
+        "title": "Spring and summer rain",
+        "unit": "% of normal, April to August",
+        "data": [
+         [
+          "1915",
+          136
+         ],
+         [
+          "1916",
+          111
+         ],
+         [
+          "1917",
+          61
+         ],
+         [
+          "1918",
+          101
+         ],
+         [
+          "1919",
+          59
+         ]
         ],
-        "cut": true
+        "ref": [
+         100,
+         "normal"
+        ],
+        "sides": [
+         "wetter than normal",
+         "drier"
+        ],
+        "reveal": [
+         "got only about",
+         "The next year was",
+         "1919, when the rain"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The same acre that",
+       "photo": "File:Corn withered by the heat and chewed by grasshoppers, 8b28062.jpg",
+       "on_screen_text": "A field near Terry in the next great drought, July 1936"
+      },
+      {
+       "type": "stat",
+       "at": "now gave, on average,",
+       "stat": {
+        "value": "2.4 bushels",
+        "label": "of wheat from an acre in 1919. In the good years it was 25.",
+        "source": null
        }
       }
      ]
@@ -286,23 +1462,23 @@
      "text": "Hot winds tore the seed out of the ground and piled up the soil until it covered whole fences. Prairie fires burned the houses and the barns. One homesteader, William Alexander, wrote in his diary that people were \"just walking around to save funeral expenses.\"",
      "shots": [
       {
-       "type": "map",
+       "type": "film",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.52,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 1273,
+       "film_year": 1936
+      },
+      {
+       "type": "photo",
+       "at": "Prairie fires burned the",
+       "photo": "File:Charles Deas - Prairie on Fire - Google Art Project.jpg",
+       "on_screen_text": "Prairie on Fire, painted by Charles Deas, 1847"
+      },
+      {
+       "type": "quote",
+       "at": "One homesteader, William Alexander,",
+       "quote": "People are just walking around to save funeral expenses.",
+       "author": "William Alexander, homesteader, in his diary"
       }
      ]
     },
@@ -310,19 +1486,120 @@
      "text": "The banks had lent money on wheat that never grew, and over the next few years, two hundred and fourteen of them closed for good. Back then, the government did not insure the money in a bank, so families lost their savings along with their farms. Eleven thousand farms were left empty, about one in every five in the state, and half of Montana's farmers lost their land. When the census counted everyone again in 1930, Montana was the only state in the country with fewer people than ten years before.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:MISSING bank_old"
+      },
+      {
+       "type": "stat",
+       "at": "two hundred and fourteen",
+       "stat": {
+        "value": "214 banks",
+        "label": "closed for good in Montana",
+        "source": null
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Back then, the government",
+       "photo": "File:Bank of the United States failure NYWTS.jpg",
+       "on_screen_text": "People waiting outside a closed bank, New York, 1930s"
+      },
+      {
+       "type": "film",
+       "at": "Eleven thousand farms were",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 1379,
+       "film_year": 1936
+      },
+      {
+       "type": "photo",
+       "at": "and half of Montana's",
+       "photo": "File:GENERAL VIEW OF HOUSE AND BARN, VIEW TO SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-3.tif",
+       "photo_crop": [
+        0.035,
+        0.045,
+        0.945,
+        0.96
+       ]
+      },
+      {
+       "type": "map",
+       "at": "When the census counted",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.361,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.834,
+           "lat": 45.069,
+           "span": 36.573
           },
           "highlight": [
-           "file:region.geojson@red"
+           "North Dakota@blue:quiet",
+           "South Dakota@blue:quiet",
+           "Wyoming@blue:quiet",
+           "Idaho@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -100.4,
+             47.4
+            ],
+            "value": "+5 %",
+            "color": "blue",
+            "label": "NORTH DAKOTA"
+           },
+           {
+            "where": [
+             -100.3,
+             44.4
+            ],
+            "value": "+9 %",
+            "color": "blue",
+            "label": "SOUTH DAKOTA"
+           },
+           {
+            "where": [
+             -107.5,
+             43.0
+            ],
+            "value": "+16 %",
+            "color": "blue",
+            "label": "WYOMING"
+           },
+           {
+            "where": [
+             -114.6,
+             43.6
+            ],
+            "value": "+3 %",
+            "color": "blue",
+            "label": "IDAHO"
+           }
           ]
+         },
+         {
+          "at": "Montana was the only",
+          "highlight": [
+           "Montana@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.0
+            ],
+            "value": "-2 %",
+            "color": "red",
+            "label": "MONTANA, 1920 TO 1930"
+           }
+          ],
+          "view": {
+           "lon": -45.258,
+           "lat": 44.728,
+           "span": 184.861
+          }
          }
         ],
         "cut": true
@@ -334,23 +1611,75 @@
      "text": "We know the faces of those people, because one of their neighbors had a camera. Evelyn Cameron was an Englishwoman who lived near Terry, on the Yellowstone River, and for more than thirty years she photographed the ranchers, the homesteaders and their children. When she died in 1928, her glass negatives, about eighteen hundred of them, ended up in a friend's basement, and they stayed there for fifty years.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+       "photo_restore": true,
+       "on_screen_text": "A ranch near Terry, 1912 (photo: Evelyn Cameron)"
+      },
+      {
+       "type": "map",
+       "at": "Evelyn Cameron was an",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.896,
-           "lat": 46.241,
-           "span": 23.525
+           "lon": -105.37,
+           "lat": 46.992,
+           "span": 4.968
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Terry",
+            "lon": -105.3125,
+            "lat": 46.7931,
+            "kind": "pin",
+            "label": "Terry"
+           }
+          ]
+         },
+         {
+          "at": "on the Yellowstone River,",
+          "view": {
+           "lon": -105.35,
+           "lat": 46.82,
+           "span": 1.4
+          },
+          "places": [
+           {
+            "name": "Terry",
+            "lon": -105.3125,
+            "lat": 46.7931,
+            "kind": "pin",
+            "label": "Terry"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "and for more than",
+       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
+       "photo_restore": true,
+       "from_map": [
+        -105.3125,
+        46.7931
+       ],
+       "on_screen_text": "Photo: Evelyn Cameron, 1898"
+      },
+      {
+       "type": "photo",
+       "at": "When she died in",
+       "photo": "File:MISSING glassplate",
+       "on_screen_text": "Old glass negatives"
+      },
+      {
+       "type": "photo",
+       "at": "ended up in a",
+       "photo": "File:MISSING cameron_horse"
       }
      ]
     },
@@ -358,19 +1687,113 @@
      "text": "In 1978, an editor from New York came to Terry to look for pictures of pioneer women, and she was shown those boxes. By then, most of the crowd in the pictures was long gone. The county around Terry had almost four thousand people in 1930. Today it has eleven hundred, and half of them are older than fifty-seven.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Badlands.Seen.From.Logan.Ave.JPG",
+       "on_screen_text": "Terry, Montana, 2009"
+      },
+      {
+       "type": "photo",
+       "at": "By then, most of",
+       "photo": "File:Terry.From.WSA.JPG"
+      },
+      {
+       "type": "map",
+       "at": "The county around Terry",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.218,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.68,
+           "lat": 46.938,
+           "span": 4.752
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_prairie.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Terry",
+            "lon": -105.3125,
+            "lat": 46.7931,
+            "kind": "pin",
+            "label": "Terry"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.3,
+             46.85
+            ],
+            "value": "3,941",
+            "color": "white",
+            "label": "PRAIRIE COUNTY, 1930"
+           }
           ]
+         },
+         {
+          "at": "Today it has eleven",
+          "highlight": [
+           "file:county_prairie.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Terry",
+            "lon": -105.3125,
+            "lat": 46.7931,
+            "kind": "pin",
+            "label": "Terry"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.3,
+             46.85
+            ],
+            "value": "1,112",
+            "color": "red",
+            "label": "PRAIRIE COUNTY, 2025",
+            "count_from": 3941
+           }
+          ],
+          "view": {
+           "lon": -105.68,
+           "lat": 46.938,
+           "span": 4.752
+          }
+         },
+         {
+          "at": "and half of them",
+          "highlight": [
+           "file:county_prairie.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Terry",
+            "lon": -105.3125,
+            "lat": 46.7931,
+            "kind": "pin",
+            "label": "Terry"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.3,
+             46.85
+            ],
+            "value": "57.8",
+            "color": "gold",
+            "label": "MEDIAN AGE"
+           }
+          ],
+          "view": {
+           "lon": -105.68,
+           "lat": 46.938,
+           "span": 4.752
+          }
          }
         ],
         "cut": true
@@ -382,27 +1805,32 @@
      "text": "So put yourself on one of those farms in the fall of 1919, with two failed summers behind you and a loan at the bank. Would you stay and plant one more time, or would you take the train home?",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.499,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Thoeny, Montana July 1919.jpg",
+       "year": 1919,
+       "on_screen_text": "Thoeny, a new town in eastern Montana, July 1919",
+       "photo_crop": [
+        0.01,
+        0.02,
+        0.99,
+        0.98
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Would you stay and",
+       "photo": "File:FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
+       "photo_crop": [
+        0.035,
+        0.045,
+        0.945,
+        0.96
+       ]
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "Would you stay and",
       "text": "Plant one more time, or take the train home?"
      }
     },
@@ -410,19 +1838,81 @@
      "text": "Most people left. Of the eighty-two thousand who came to Montana for free land, about seventy thousand were gone before 1925, and they even had a rhyme for it, \"We're leaving dry Montana, and we're leaving her for good.\" And yet, twice more, a crowd came back to this corner of the state, and both times, somebody else was paying.",
      "shots": [
       {
-       "type": "map",
+       "type": "chart",
        "at": 0,
+       "chart": {
+        "type": "bar",
+        "title": "Homesteaders in Montana",
+        "unit": "",
+        "data": [
+         [
+          "Came for free land",
+          82000
+         ],
+         [
+          "Gone before 1925",
+          70000
+         ]
+        ],
+        "highlight": 1,
+        "reveal": [
+         "about seventy thousand were"
+        ]
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and they even had",
+       "photo": "File:Vernon Evans and family of Lemmon, South Dakota, near Missoula, Montana, 8b28037.jpg",
+       "on_screen_text": "\"We're leaving dry Montana, and we're leaving her for good.\"",
+       "photo_crop": [
+        0.02,
+        0.44,
+        0.98,
+        0.95
+       ]
+      },
+      {
+       "type": "map",
+       "at": "And yet, twice more,",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.459,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.516,
+           "lat": 47.379,
+           "span": 20.49
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "and both times, somebody",
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Fort Peck Dam",
+            "lon": -106.405,
+            "lat": 48.005,
+            "kind": "pin",
+            "label": "Fort Peck Dam"
+           },
+           {
+            "name": "St. Marie",
+            "lon": -106.4985,
+            "lat": 48.4053,
+            "kind": "pin",
+            "label": "St. Marie"
+           }
+          ],
+          "view": {
+           "lon": -105.516,
+           "lat": 47.379,
+           "span": 20.49
+          }
          }
         ],
         "cut": true
@@ -440,18 +1930,118 @@
      "text": "The long line across this picture is Fort Peck Dam, and the water behind it is a lake a hundred and thirty-four miles long. In 1933, in the worst years of the Depression, the government decided to stop the Missouri River here. By the summer of 1936, more than ten thousand people were working on the dam, in a county that had counted only eleven thousand people in total six years earlier.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:USACE Fort Peck Dam.jpg",
+       "on_screen_text": "Fort Peck Dam from the air"
+      },
+      {
+       "type": "map",
+       "at": "and the water behind",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.422,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.105,
+           "lat": 47.838,
+           "span": 3.132
+          },
+          "callouts": [
+           {
+            "where": [
+             -107.2,
+             47.35
+            ],
+            "value": "134 MILES",
+            "color": "blue",
+            "label": "LENGTH OF FORT PECK LAKE"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "In 1933, in the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.405,
+           "lat": 48.0325,
+           "span": 0.17
+          },
+          "compare": {
+           "before": "topo:MT_Nashua_472866_1914_62500",
+           "after": "2021-01-01/2021-12-31",
+           "source": "naip",
+           "label_after": "2021",
+           "until": "decided to stop the",
+           "seconds": 3.2
+          }
+         },
+         {
+          "at": "decided to stop the",
+          "view": {
+           "lon": -106.405,
+           "lat": 48.0325,
+           "span": 0.17
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "By the summer of",
+       "photo": "File:Montana - Glasgow - NARA - 23941941.jpg",
+       "year": 1936,
+       "on_screen_text": "The dam site from the air, February 1936",
+       "photo_crop": [
+        0.1,
+        0.12,
+        0.9,
+        0.9
+       ]
+      },
+      {
+       "type": "map",
+       "at": "in a county that",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.002,
+           "lat": 48.324,
+           "span": 6.499
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_valley.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.0,
+             48.7
+            ],
+            "value": "10,546",
+            "color": "gold",
+            "label": "WORKERS ON THE DAM, JULY 1936"
+           },
+           {
+            "where": [
+             -109.0,
+             47.75
+            ],
+            "value": "11,181",
+            "color": "white",
+            "label": "PEOPLE IN VALLEY COUNTY, 1930"
+           }
           ]
          }
         ],
@@ -464,23 +2054,29 @@
      "text": "Shanty towns grew up all around it, with names like Wheeler, New Deal and Delano Heights. That November, a photograph of the dam was on the very first cover of LIFE magazine, so for a short time the whole country was looking at this empty corner of the plains.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.389,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Montana - Glasgow - NARA - 23941939.jpg",
+       "on_screen_text": "The workers' camps beside the dam, February 1936",
+       "photo_crop": [
+        0.1,
+        0.1,
+        0.9,
+        0.88
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "That November, a photograph",
+       "photo": "File:Fort Peck Spillway Operations - US Army Corps of Engineers Omaha District - 2011-06-04.jpg",
+       "on_screen_text": "The spillway of Fort Peck Dam"
+      },
+      {
+       "type": "film",
+       "at": "so for a short",
+       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
+       "film_start": 60,
+       "film_year": 1937
       }
      ]
     },
@@ -488,22 +2084,69 @@
      "text": "Then, on the twenty-second of September 1938, a little after one in the afternoon, the face of the dam began to move. A huge piece of it slid into the lake while more than a hundred men were working in the area. Eight of them died, and six were never found. They are still inside the dam.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Aerial Fort Peck Dam before slide B.jpg",
+       "year": 1938,
+       "on_screen_text": "Fort Peck Dam before the slide, June 1938"
+      },
+      {
+       "type": "photo",
+       "at": "the face of the",
+       "photo": "File:Aerial Fort Peck Dam after slide B.jpg",
+       "on_screen_text": "The dam after the slide, September 1938",
+       "photo_crop": [
+        0.03,
+        0.03,
+        0.96,
+        0.95
+       ]
+      },
+      {
+       "type": "map",
+       "at": "Eight of them died,",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.552,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.395,
+           "lat": 48.012,
+           "span": 0.1
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "callouts": [
+           {
+            "where": [
+             -106.395,
+             48.03
+            ],
+            "value": "8 DIED",
+            "color": "red",
+            "label": "22 SEPTEMBER 1938"
+           }
           ]
+         },
+         {
+          "at": "and six were never",
+          "callouts": [
+           {
+            "where": [
+             -106.395,
+             48.03
+            ],
+            "value": "6 NEVER FOUND",
+            "color": "red",
+            "label": "STILL INSIDE THE DAM"
+           }
+          ],
+          "view": {
+           "lon": -106.395,
+           "lat": 48.012,
+           "span": 0.1
+          }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -512,23 +2155,24 @@
      "text": "The dam was repaired, and in 1940 it went to work. The jobs were over, the shanty towns emptied, and the crowd moved on.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.327,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Montana - Glasgow - NARA - 23941937.jpg",
+       "now": {
+        "lon": -106.47,
+        "lat": 48.03,
+        "span": 0.08,
+        "at": "The jobs were over,",
+        "then": "1936",
+        "label": "THE CAMPS"
+       },
+       "on_screen_text": "The camps in February 1936",
+       "photo_crop": [
+        0.1,
+        0.12,
+        0.9,
+        0.9
+       ]
       }
      ]
     },
@@ -536,22 +2180,108 @@
      "text": "The second time, it was the Air Force. In the 1950s, it built a base north of Glasgow, first for fighter jets and then for B-52 bombers, because from here the way to the Soviet Union runs over Canada and the top of the world. At its peak, more than seven thousand people lived out there, about half of everyone in the county.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:B-52C K3139 (7251366848).jpg",
+       "on_screen_text": "A B-52 bomber of the US Air Force"
+      },
+      {
+       "type": "map",
+       "at": "In the 1950s, it",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -107.034,
-           "lat": 47.759,
-           "span": 21.249
+           "lon": -106.527,
+           "lat": 48.418,
+           "span": 0.075
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "The air base",
+            "lon": -106.5278,
+            "lat": 48.4211,
+            "kind": "site",
+            "label": "The air base"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "first for fighter jets",
+       "photo": "File:B-52C(061026-F-1234S-019).jpg"
+      },
+      {
+       "type": "map",
+       "at": "because from here the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.0,
+           "lat": 53.631,
+           "span": 56.68
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -106.6,
+             48.6
+            ],
+            "to": [
+             -104.5,
+             58.6
+            ],
+            "color": "red",
+            "bend": 0.12,
+            "label": "TO THE SOVIET UNION"
+           }
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "At its peak, more",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.512,
+           "lat": 48.412,
+           "span": 0.11
+          },
+          "callouts": [
+           {
+            "where": [
+             -106.512,
+             48.392
+            ],
+            "value": "OVER 7,000",
+            "color": "gold",
+            "label": "PEOPLE AT THE PEAK"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -566,16 +2296,148 @@
         "steps": [
          {
           "view": {
-           "lon": -106.185,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.531,
+           "lat": 48.424,
+           "span": 0.055
+          }
+         },
+         {
+          "at": "opened again for a",
+          "view": {
+           "lon": -106.531,
+           "lat": 48.418,
+           "span": 0.042
+          }
+         },
+         {
+          "at": "and in 1976 it",
+          "view": {
+           "lon": -106.531,
+           "lat": 48.418,
+           "span": 0.042
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "callouts": [
+           {
+            "where": [
+             -106.531,
+             48.4105
+            ],
+            "value": "1976",
+            "color": "red",
+            "label": "CLOSED FOR GOOD"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Later, a retired officer",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.503,
+           "lat": 48.4055,
+           "span": 0.034
+          }
+         },
+         {
+          "at": "bought twelve hundred and",
+          "callouts": [
+           {
+            "where": [
+             -106.503,
+             48.3995
+            ],
+            "value": "1,225 HOMES",
+            "color": "gold",
+            "label": "BOUGHT FROM THE GOVERNMENT"
+           }
+          ],
+          "view": {
+           "lon": -106.503,
+           "lat": 48.4055,
+           "span": 0.034
+          }
+         },
+         {
+          "at": "for five hundred and",
+          "callouts": [
+           {
+            "where": [
+             -106.503,
+             48.3995
+            ],
+            "value": "$520,000",
+            "color": "gold",
+            "label": "FOR ALL OF THEM"
+           }
+          ],
+          "view": {
+           "lon": -106.503,
+           "lat": 48.4055,
+           "span": 0.034
+          }
+         },
+         {
+          "at": "which is less than",
+          "callouts": [
+           {
+            "where": [
+             -106.503,
+             48.3995
+            ],
+            "value": "$424",
+            "color": "gold",
+            "label": "A HOUSE"
+           }
+          ],
+          "view": {
+           "lon": -106.503,
+           "lat": 48.4055,
+           "span": 0.034
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He named the place",
+       "photo": "File:MISSING stmarie_ground"
+      },
+      {
+       "type": "map",
+       "at": "In ten years, he",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.507,
+           "lat": 48.4085,
+           "span": 0.018
+          },
+          "callouts": [
+           {
+            "where": [
+             -106.507,
+             48.4053
+            ],
+            "value": "UNDER 1 IN 4",
+            "color": "red",
+            "label": "SOLD IN TEN YEARS"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -590,16 +2452,94 @@
         "steps": [
          {
           "view": {
-           "lon": -106.528,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.4985,
+           "lat": 48.4035,
+           "span": 0.022
+          }
+         },
+         {
+          "at": "nearly five hundred of",
+          "callouts": [
+           {
+            "where": [
+             -106.4985,
+             48.3997
+            ],
+            "value": "NEARLY 500",
+            "color": "red",
+            "label": "HOUSES CLAIMED IN 2012"
+           }
+          ],
+          "view": {
+           "lon": -106.4985,
+           "lat": 48.4035,
+           "span": 0.022
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "At the last census,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.35,
+           "lat": 48.41,
+           "span": 3.24
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "St. Marie",
+            "lon": -106.4985,
+            "lat": 48.4053,
+            "kind": "pin",
+            "label": "St. Marie"
+           },
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.75,
+             48.75
+            ],
+            "value": "489",
+            "color": "red",
+            "label": "PEOPLE IN ST. MARIE, 2020",
+            "count_from": 7000
+           }
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and from the air",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.5035,
+           "lat": 48.403,
+           "span": 0.0128
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -608,18 +2548,35 @@
      "text": "So people do come to eastern Montana, as long as somebody sends them a paycheck. The harder question is how many of them can live from the land itself, and to answer that, we have to measure a ranch.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Street in Wolf Point Montana (1941).jpg",
+       "on_screen_text": "Wolf Point, Montana, 1941"
+      },
+      {
+       "type": "map",
+       "at": "The harder question is",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.423,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.516,
+           "lat": 47.38,
+           "span": 20.492
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:counties18.geojson@neutral:quiet"
+          ]
+         },
+         {
+          "at": "and to answer that,",
+          "view": {
+           "lon": -107.027,
+           "lat": 47.408,
+           "span": 5.427
+          },
+          "highlight": [
+           "file:county_garfield.geojson@accent:quiet"
           ]
          }
         ],
@@ -644,12 +2601,79 @@
         "steps": [
          {
           "view": {
-           "lon": -106.4,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -73.965,
+           "lat": 40.765,
+           "span": 0.32
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:ranch_manhattan.geojson@red:quiet"
+          ]
+         },
+         {
+          "at": "It covers nine thousand",
+          "highlight": [
+           "file:ranch_manhattan.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -73.9,
+             40.7
+            ],
+            "value": "9,770 ACRES",
+            "color": "red",
+            "label": "ONE AVERAGE RANCH, SAME SCALE"
+           }
+          ],
+          "view": {
+           "lon": -73.965,
+           "lat": 40.765,
+           "span": 0.32
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and out here a",
+       "photo": "File:Cattle.jpg"
+      },
+      {
+       "type": "map",
+       "at": "In the whole county,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.756,
+           "lat": 47.517,
+           "span": 5.861
+          },
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.55,
+             47.05
+            ],
+            "value": "238",
+            "color": "gold",
+            "label": "FARMS AND RANCHES"
+           }
           ]
          }
         ],
@@ -668,16 +2692,138 @@
         "steps": [
          {
           "view": {
-           "lon": -106.358,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.7095,
+           "lat": 47.142,
+           "span": 0.1
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:grow1.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.7095,
+             47.123
+            ],
+            "value": "320 ACRES",
+            "color": "gold",
+            "label": "ONE HOMESTEAD"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "Divide one number by",
+       "stat": {
+        "value": "9,770 ÷ 320 = 30",
+        "label": "homesteads inside one average ranch",
+        "source": null
+       }
+      },
+      {
+       "type": "map",
+       "at": "The land that was",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.7095,
+           "lat": 47.142,
+           "span": 0.2
+          },
+          "highlight": [
+           "file:homesteads30.geojson@accent:quiet"
+          ]
+         },
+         {
+          "at": "now supports one.",
+          "clear": true,
+          "highlight": [
+           "file:ranch_garfield.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.7095,
+             47.142
+            ],
+            "value": "1 FAMILY",
+            "color": "red",
+            "label": "WHERE THIRTY WERE"
+           }
+          ],
+          "view": {
+           "lon": -106.7095,
+           "lat": 47.142,
+           "span": 0.2
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The grass is so",
+       "photo": "File:Livestock nr 134 (27098376919).jpg"
+      },
+      {
+       "type": "map",
+       "at": "so the only way",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.713,
+           "lat": 47.14,
+           "span": 0.18
+          },
+          "highlight": [
+           "file:grow1.geojson@red:quiet"
+          ]
+         },
+         {
+          "at": "your neighbor's place when",
+          "highlight": [
+           "file:grow2.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -106.713,
+           "lat": 47.14,
+           "span": 0.18
+          }
+         },
+         {
+          "at": "and then the next",
+          "highlight": [
+           "file:grow3.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -106.713,
+           "lat": 47.142,
+           "span": 0.206
+          }
+         },
+         {
+          "at": "and the one after",
+          "highlight": [
+           "file:grow4.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -106.713,
+           "lat": 47.142,
+           "span": 0.206
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -692,17 +2838,221 @@
         "steps": [
          {
           "view": {
-           "lon": -106.585,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.298,
+           "lat": 47.299,
+           "span": 6.295
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_garfield.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "than Delaware and Rhode",
+          "highlight": [
+           "file:county_garfield.geojson@neutral:quiet",
+           "file:delaware_over.geojson@blue:quiet",
+           "file:rhode_island_over.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.65,
+             46.72
+            ],
+            "value": "DELAWARE",
+            "color": "blue",
+            "label": "SAME SCALE"
+           },
+           {
+            "where": [
+             -106.35,
+             46.72
+            ],
+            "value": "RHODE ISLAND",
+            "color": "gold",
+            "label": "SAME SCALE"
+           }
+          ],
+          "view": {
+           "lon": -107.027,
+           "lat": 47.366,
+           "span": 6.506
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "It has about seventy",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.258,
+           "lat": 47.408,
+           "span": 5.427
+          },
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.0,
+             47.75
+            ],
+            "value": "~70,000",
+            "color": "gold",
+            "label": "CATTLE"
+           }
+          ]
+         },
+         {
+          "at": "and eleven hundred and",
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.0,
+             47.75
+            ],
+            "value": "~70,000",
+            "color": "gold",
+            "label": "CATTLE"
+           },
+           {
+            "where": [
+             -109.0,
+             47.2
+            ],
+            "value": "1,148",
+            "color": "white",
+            "label": "PEOPLE"
+           }
+          ],
+          "view": {
+           "lon": -107.258,
+           "lat": 47.408,
+           "span": 5.427
+          }
+         },
+         {
+          "at": "so that is sixty-one",
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.0,
+             47.75
+            ],
+            "value": "~70,000",
+            "color": "gold",
+            "label": "CATTLE"
+           },
+           {
+            "where": [
+             -109.0,
+             47.2
+            ],
+            "value": "1,148",
+            "color": "white",
+            "label": "PEOPLE"
+           },
+           {
+            "where": [
+             -109.0,
+             46.65
+            ],
+            "value": "61",
+            "color": "red",
+            "label": "CATTLE FOR EVERY PERSON"
+           }
+          ],
+          "view": {
+           "lon": -107.258,
+           "lat": 47.408,
+           "span": 5.427
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Its most famous resident",
+       "photo": "File:Tyrannosaurus Rex Skull (cast).jpg"
+      },
+      {
+       "type": "map",
+       "at": "In 1902, in the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.95,
+           "lat": 47.45,
+           "span": 1.9
+          },
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ]
+         },
+         {
+          "at": "in the badlands north",
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           },
+           {
+            "name": "Hell Creek",
+            "lon": -106.93,
+            "lat": 47.6,
+            "kind": "site",
+            "label": "Hell Creek"
+           }
+          ],
+          "view": {
+           "lon": -106.95,
+           "lat": 47.45,
+           "span": 1.9
+          }
+         }
+        ],
+        "cut": true
+       },
+       "year": 1902
+      },
+      {
+       "type": "photo",
+       "at": "a fossil hunter named",
+       "photo": "File:Hell Creek on Charles M Russell NWR.jpg",
+       "from_map": [
+        -106.93,
+        47.6
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "skeleton that gave Tyrannosaurus",
+       "photo": "File:Carnegie Tyrannosaurus.jpg",
+       "on_screen_text": "The first Tyrannosaurus rex, today in Pittsburgh"
       }
      ]
     },
@@ -716,17 +3066,166 @@
         "steps": [
          {
           "view": {
-           "lon": -106.291,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.414,
+           "lat": 46.621,
+           "span": 22.008
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Miles City",
+            "lon": -105.8406,
+            "lat": 46.4083,
+            "kind": "pin",
+            "label": "Miles City"
+           }
+          ]
+         },
+         {
+          "at": "and nothing shows it",
+          "view": {
+           "lon": -107.2,
+           "lat": 46.6,
+           "span": 3.0
+          },
+          "places": [
+           {
+            "name": "Ingomar",
+            "lon": -107.3742,
+            "lat": 46.5758,
+            "kind": "pin",
+            "label": "Ingomar"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "It stood on the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -109.17,
+           "lat": 46.892,
+           "span": 15.768
+          },
+          "places": [
+           {
+            "name": "Ingomar",
+            "lon": -107.3742,
+            "lat": 46.5758,
+            "kind": "pin",
+            "label": "Ingomar"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.3125,
+             46.7931
+            ],
+            "via": [
+             [
+              -105.8406,
+              46.4083
+             ],
+             [
+              -106.6778,
+              46.2664
+             ],
+             [
+              -107.0028,
+              46.3939
+             ],
+             [
+              -107.3742,
+              46.5758
+             ],
+             [
+              -107.5508,
+              46.6186
+             ],
+             [
+              -107.87,
+              46.5967
+             ],
+             [
+              -108.5418,
+              46.4453
+             ],
+             [
+              -109.8343,
+              46.4355
+             ],
+             [
+              -111.5522,
+              45.8924
+             ],
+             [
+              -112.5348,
+              46.0038
+             ],
+             [
+              -112.73,
+              46.3958
+             ],
+             [
+              -113.994,
+              46.8721
+             ],
+             [
+              -115.1007,
+              47.2991
+             ]
+            ],
+            "to": [
+             -115.64,
+             47.397
+            ],
+            "mode": "line",
+            "label": "Milwaukee Road",
+            "color": "accent",
+            "seconds": 3.2
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The town had no",
+       "photo": "File:The Olympian in Montana 1925.JPG",
+       "photo_restore": true
+      },
+      {
+       "type": "photo",
+       "at": "and the same trains",
+       "photo": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
+       "photo_crop": [
+        0.015,
+        0.03,
+        0.985,
+        0.8
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "Ingomar called itself the",
+       "photo": "File:Thousands of sheep on one of the large ranches of Montana, by H.C. White Co..jpg",
+       "photo_crop": [
+        0.085,
+        0.45,
+        0.49,
+        0.88
+       ]
       }
      ]
     },
@@ -740,17 +3239,247 @@
         "steps": [
          {
           "view": {
-           "lon": -105.137,
-           "lat": 47.0,
-           "span": 22.766
+           "lon": -109.51,
+           "lat": 46.776,
+           "span": 14.904
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Ingomar",
+            "lon": -107.3742,
+            "lat": 46.5758,
+            "kind": "pin",
+            "label": "Ingomar"
+           },
+           {
+            "name": "Miles City",
+            "lon": -105.8406,
+            "lat": 46.4083,
+            "kind": "pin",
+            "label": "Miles City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.3125,
+             46.7931
+            ],
+            "via": [
+             [
+              -105.8406,
+              46.4083
+             ],
+             [
+              -106.6778,
+              46.2664
+             ],
+             [
+              -107.0028,
+              46.3939
+             ],
+             [
+              -107.3742,
+              46.5758
+             ],
+             [
+              -107.5508,
+              46.6186
+             ],
+             [
+              -107.87,
+              46.5967
+             ],
+             [
+              -108.5418,
+              46.4453
+             ],
+             [
+              -109.8343,
+              46.4355
+             ],
+             [
+              -111.5522,
+              45.8924
+             ],
+             [
+              -112.5348,
+              46.0038
+             ],
+             [
+              -112.73,
+              46.3958
+             ],
+             [
+              -113.994,
+              46.8721
+             ],
+             [
+              -115.1007,
+              47.2991
+             ]
+            ],
+            "to": [
+             -115.64,
+             47.397
+            ],
+            "mode": "line",
+            "label": "Milwaukee Road",
+            "color": "accent",
+            "seconds": 1.6
+           }
+          ]
+         },
+         {
+          "at": "and in March 1980",
+          "clear": true,
+          "places": [
+           {
+            "name": "Miles City",
+            "lon": -105.8406,
+            "lat": 46.4083,
+            "kind": "pin",
+            "label": "Miles City"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -105.8406,
+             46.4083
+            ],
+            "via": [
+             [
+              -106.6778,
+              46.2664
+             ],
+             [
+              -107.0028,
+              46.3939
+             ],
+             [
+              -107.3742,
+              46.5758
+             ],
+             [
+              -107.5508,
+              46.6186
+             ],
+             [
+              -107.87,
+              46.5967
+             ],
+             [
+              -108.5418,
+              46.4453
+             ],
+             [
+              -109.8343,
+              46.4355
+             ],
+             [
+              -111.5522,
+              45.8924
+             ],
+             [
+              -112.5348,
+              46.0038
+             ],
+             [
+              -112.73,
+              46.3958
+             ],
+             [
+              -113.994,
+              46.8721
+             ],
+             [
+              -115.1007,
+              47.2991
+             ]
+            ],
+            "to": [
+             -115.64,
+             47.397
+            ],
+            "mode": "line",
+            "label": "No trains since March 1980",
+            "color": "red",
+            "seconds": 3.2
+           }
+          ],
+          "view": {
+           "lon": -109.51,
+           "lat": 46.776,
+           "span": 14.904
+          }
+         },
+         {
+          "at": "More than six hundred",
+          "places": [
+           {
+            "name": "Miles City",
+            "lon": -105.8406,
+            "lat": 46.4083,
+            "kind": "pin",
+            "label": "Miles City"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             45.3
+            ],
+            "value": "OVER 600 MILES",
+            "color": "red",
+            "label": "OF MAIN LINE GIVEN UP IN MONTANA"
+           }
+          ],
+          "view": {
+           "lon": -109.51,
+           "lat": 46.776,
+           "span": 14.904
+          }
+         }
+        ],
+        "cut": true
+       },
+       "year": 1980
+      },
+      {
+       "type": "map",
+       "at": "In Ingomar, the old",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.3,
+           "lat": 46.62,
+           "span": 1.6
+          },
+          "places": [
+           {
+            "name": "Ingomar",
+            "lon": -107.3742,
+            "lat": 46.5758,
+            "kind": "pin",
+            "label": "Ingomar"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "is a saloon now,",
+       "photo": "File:MISSING ingomar_bank",
+       "from_map": [
+        -107.3742,
+        46.5758
+       ]
       }
      ]
     },
@@ -758,23 +3487,19 @@
      "text": "When the farms are gone, and then the bank, and then the train, a small town has two big things left to lose. One of them is its school, and the other is its hospital.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.15,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:A grain elevator in Plentywood, Montana. The tallest structure in town..jpg"
+      },
+      {
+       "type": "photo",
+       "at": "a small town has",
+       "photo": "File:Main Street Wibaux MT.jpg"
+      },
+      {
+       "type": "photo",
+       "at": "One of them is",
+       "photo": "File:Broadview Montana school.jpg"
       }
      ]
     }
@@ -794,13 +3519,156 @@
         "steps": [
          {
           "view": {
-           "lon": -106.557,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.525,
+           "lat": 48.25,
+           "span": 18.9
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
           ]
+         },
+         {
+          "at": "and draw everything you",
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ],
+          "highlight": [
+           "file:drive45.geojson@accent:quiet"
+          ],
+          "view": {
+           "lon": -106.712,
+           "lat": 48.691,
+           "span": 27.601
+          }
+         },
+         {
+          "at": "There is no American",
+          "highlight": [
+           "file:drive45.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "Great Falls",
+            "lon": -111.3008,
+            "lat": 47.5053,
+            "kind": "city",
+            "label": "Great Falls"
+           },
+           {
+            "name": "Billings",
+            "lon": -108.5007,
+            "lat": 45.7833,
+            "kind": "city",
+            "label": "Billings"
+           },
+           {
+            "name": "Bismarck",
+            "lon": -100.7837,
+            "lat": 46.8083,
+            "kind": "city",
+            "label": "Bismarck"
+           }
+          ],
+          "view": {
+           "lon": -106.712,
+           "lat": 48.691,
+           "span": 27.601
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "That is how the",
+       "photo": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
+       "now": {
+        "lon": -106.6367,
+        "lat": 48.197,
+        "span": 0.05,
+        "at": "middle of nowhere in",
+        "then": "1936",
+        "label": "GLASGOW"
+       },
+       "on_screen_text": "Glasgow from the air, February 1936",
+       "photo_crop": [
+        0.0,
+        0.03,
+        1.0,
+        0.93
+       ]
+      },
+      {
+       "type": "map",
+       "at": "and the next two",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.405,
+           "lat": 48.478,
+           "span": 4.212
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           }
+          ]
+         },
+         {
+          "at": "Scobey and Wolf Point,",
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "Scobey",
+            "lon": -105.4208,
+            "lat": 48.7925,
+            "kind": "pin",
+            "label": "Scobey"
+           },
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
+          ],
+          "view": {
+           "lon": -105.405,
+           "lat": 48.478,
+           "span": 4.212
+          }
          }
         ],
         "cut": true
@@ -812,19 +3680,105 @@
      "text": "For the children out here, that distance meant a bed in town. In 1936, the high school in Jordan built a dormitory, because so many ranches were too far away for a daily trip, and the students came in and stayed for the week. Today, all of Garfield County has a hundred and eighty-five pupils, in seven public schools, and some of those schools are still a single room. Across the eighteen counties, forty-two schools have fewer than twenty pupils each.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:MISSING jordan_town",
+       "on_screen_text": "Jordan, Montana, 2009"
+      },
+      {
+       "type": "map",
+       "at": "In 1936, the high",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.451,
-           "lat": 47.379,
-           "span": 20.49
+           "lon": -106.864,
+           "lat": 47.191,
+           "span": 6.729
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_garfield.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
           ]
+         },
+         {
+          "at": "because so many ranches",
+          "view": {
+           "lon": -107.19,
+           "lat": 47.625,
+           "span": 6.078
+          },
+          "highlight": [
+           "file:county_garfield.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Today, all of Garfield",
+       "photo": "File:Thornwood School Montana.jpg",
+       "from_map": [
+        -106.9099,
+        47.3211
+       ]
+      },
+      {
+       "type": "map",
+       "at": "Across the eighteen counties,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.414,
+           "lat": 46.622,
+           "span": 22.01
+          },
+          "highlight": [
+           "file:counties18.geojson@neutral:quiet"
+          ]
+         },
+         {
+          "at": "forty-two schools have fewer",
+          "highlight": [
+           "file:counties18.geojson@neutral:quiet",
+           "file:schools42.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.8,
+             47.2
+            ],
+            "value": "42 SCHOOLS",
+            "color": "gold",
+            "label": "UNDER 20 PUPILS EACH"
+           }
+          ],
+          "view": {
+           "lon": -107.414,
+           "lat": 46.622,
+           "span": 22.01
+          }
          }
         ],
         "cut": true
@@ -836,19 +3790,219 @@
      "text": "Winter makes every one of those miles longer, and in Jordan the temperature has fallen to fifty-eight degrees below zero. If something goes wrong on a night like that, you need a doctor who is close. Three of these eighteen counties have no hospital at all. And in January 2026, the only hospital in Garfield County changed its license. The emergency room is still open, but the hospital no longer admits patients for a longer stay, and the nearest hospital bed is now in the next county, sixty-six miles down the road. Could you live with that?",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Typical.Snowday.Terry.JPG",
+       "on_screen_text": "Winter in Terry, 2009"
+      },
+      {
+       "type": "stat",
+       "at": "and in Jordan the",
+       "stat": {
+        "value": "-58 °F",
+        "label": "the coldest ever measured in Jordan",
+        "source": null
+       }
+      },
+      {
+       "type": "photo",
+       "at": "If something goes wrong",
+       "photo": "File:Snow.Sunset.JPG"
+      },
+      {
+       "type": "map",
+       "at": "Three of these eighteen",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -107.349,
-           "lat": 46.621,
-           "span": 22.008
+           "lon": -106.53,
+           "lat": 47.001,
+           "span": 18.974
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:counties18.geojson@neutral:quiet",
+           "file:nohosp.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.8,
+             46.6
+            ],
+            "value": "3 COUNTIES",
+            "color": "red",
+            "label": "WITHOUT A HOSPITAL"
+           }
           ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "And in January 2026,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.911,
+           "lat": 47.32,
+           "span": 0.03
+          },
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ]
+         },
+         {
+          "at": "The emergency room is",
+          "view": {
+           "lon": -106.911,
+           "lat": 47.32,
+           "span": 0.022
+          },
+          "callouts": [
+           {
+            "where": [
+             -106.911,
+             47.3155
+            ],
+            "value": "ER ONLY",
+            "color": "red",
+            "label": "SINCE JANUARY 2026"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and the nearest hospital",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.25,
+           "lat": 47.4,
+           "span": 2.5
+          },
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ]
+         },
+         {
+          "at": "sixty-six miles down the",
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           },
+           {
+            "name": "Circle",
+            "lon": -105.5922,
+            "lat": 47.4167,
+            "kind": "pin",
+            "label": "Circle"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -106.91,
+             47.3209
+            ],
+            "via": [
+             [
+              -106.9068,
+              47.3257
+             ],
+             [
+              -106.8438,
+              47.334
+             ],
+             [
+              -106.7771,
+              47.3296
+             ],
+             [
+              -106.6737,
+              47.3371
+             ],
+             [
+              -106.6107,
+              47.3285
+             ],
+             [
+              -106.5731,
+              47.3452
+             ],
+             [
+              -106.4956,
+              47.3502
+             ],
+             [
+              -106.3036,
+              47.3354
+             ],
+             [
+              -106.2777,
+              47.3269
+             ],
+             [
+              -106.0514,
+              47.3254
+             ],
+             [
+              -105.8595,
+              47.3113
+             ],
+             [
+              -105.743,
+              47.3114
+             ],
+             [
+              -105.7127,
+              47.3234
+             ],
+             [
+              -105.5983,
+              47.4025
+             ]
+            ],
+            "to": [
+             -105.5925,
+             47.4167
+            ],
+            "mode": "line",
+            "label": "66 miles",
+            "color": "red",
+            "seconds": 1.8
+           }
+          ],
+          "view": {
+           "lon": -106.25,
+           "lat": 47.4,
+           "span": 2.5
+          }
          }
         ],
         "cut": true
@@ -856,7 +4010,7 @@
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "Could you live with",
       "text": "66 miles to a hospital bed: could you live there?"
      }
     },
@@ -864,22 +4018,101 @@
      "text": "There is one fast way out. The federal government pays an airline nearly three million dollars a year to keep small planes flying from Glasgow to Billings, under a program for towns that could otherwise lose their flights. In the first three months of 2026, about thirteen people a day were on board.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg"
+      },
+      {
+       "type": "map",
+       "at": "The federal government pays",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.378,
-           "lat": 47.379,
-           "span": 20.49
+           "lon": -107.6,
+           "lat": 46.983,
+           "span": 11.424
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "Billings",
+            "lon": -108.5007,
+            "lat": 45.7833,
+            "kind": "pin",
+            "label": "Billings"
+           }
           ]
+         },
+         {
+          "at": "Glasgow to Billings, under",
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "Billings",
+            "lon": -108.5007,
+            "lat": 45.7833,
+            "kind": "pin",
+            "label": "Billings"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -106.6367,
+             48.197
+            ],
+            "via": [],
+            "to": [
+             -108.5007,
+             45.7833
+            ],
+            "mode": "air",
+            "label": "",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.3,
+             47.3
+            ],
+            "value": "$2.86 MILLION",
+            "color": "gold",
+            "label": "FEDERAL MONEY A YEAR"
+           }
+          ],
+          "view": {
+           "lon": -107.6,
+           "lat": 46.983,
+           "span": 11.424
+          }
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "stat",
+       "at": "In the first three",
+       "stat": {
+        "value": "13 people",
+        "label": "a day on the Glasgow flights, January to March 2026",
+        "source": null
        }
       }
      ]
@@ -894,17 +4127,33 @@
         "steps": [
          {
           "view": {
-           "lon": -106.62,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -103.95,
+           "lat": 45.72,
+           "span": 22.68
           },
+          "layer": "night"
+         },
+         {
+          "at": "country that is dying.",
+          "layer": "night",
           "highlight": [
-           "file:region.geojson@red"
-          ]
+           "file:region.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -105.0,
+           "lat": 46.328,
+           "span": 25.195
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "film",
+       "at": "But there are people",
+       "film": "nps:25C528B1-0A72-453B-B608-4C8423A3E3DE",
+       "film_start": 14.0
       }
      ]
     }
@@ -924,17 +4173,156 @@
         "steps": [
          {
           "view": {
-           "lon": -106.254,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.35,
+           "lat": 47.95,
+           "span": 5.4
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
+          ]
+         },
+         {
+          "at": "American Prairie, a private",
+          "view": {
+           "lon": -107.8,
+           "lat": 47.85,
+           "span": 3.4
+          },
+          "places": [
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "that has been buying",
+       "photo": "File:Cabin Coulee overlook at Charles M Russell NWR.jpg",
+       "on_screen_text": "The Missouri Breaks beside American Prairie"
+      },
+      {
+       "type": "map",
+       "at": "It holds about six",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.87,
+           "lat": 48.042,
+           "span": 4.968
+          },
+          "places": [
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.35
+            ],
+            "value": "603,657",
+            "color": "gold",
+            "label": "ACRES, OWNED AND LEASED"
+           }
+          ]
+         },
+         {
+          "at": "and it wants to",
+          "places": [
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.35
+            ],
+            "value": "3.2 MILLION",
+            "color": "gold",
+            "label": "ACRES IS THE GOAL"
+           }
+          ],
+          "view": {
+           "lon": -107.87,
+           "lat": 48.042,
+           "span": 4.968
+          }
+         },
+         {
+          "at": "That is larger than",
+          "places": [
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
+          ],
+          "highlight": [
+           "file:yellowstone_over.geojson@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             47.35
+            ],
+            "value": "3.2 MILLION",
+            "color": "gold",
+            "label": "ACRES IS THE GOAL"
+           },
+           {
+            "where": [
+             -107.55,
+             48.75
+            ],
+            "value": "YELLOWSTONE",
+            "color": "blue",
+            "label": "2.2 MILLION ACRES, SAME SCALE"
+           }
+          ],
+          "view": {
+           "lon": -107.898,
+           "lat": 48.175,
+           "span": 5.61
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and the plan is",
+       "photo": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
+       "on_screen_text": "Bison on the wildlife refuge beside American Prairie, 2011"
       }
      ]
     },
@@ -942,23 +4330,21 @@
      "text": "To many of the ranchers next door, that sounds like the end of everything their families held on to. Along the roads you can read their answer on big signs that say, Save the Cowboy, Stop the American Prairie Reserve.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.54,
-           "lat": 47.379,
-           "span": 20.49
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Horses and Cattle Beside a River in Big Dry, Northern Montana (113bccc95bfa4edba5b0d7c334918b64).tif",
+       "photo_crop": [
+        0.145,
+        0.09,
+        0.85,
+        0.86
+       ]
+      },
+      {
+       "type": "quote",
+       "at": "Along the roads you",
+       "quote": "Save the Cowboy. Stop the American Prairie Reserve.",
+       "author": "Signs along the roads of eastern Montana"
       }
      ]
     },
@@ -966,23 +4352,85 @@
      "text": "The fight has gone all the way to Washington. In May 2026, the federal government cancelled the group's permits to graze bison on public land. In September, a judge in Great Falls let the animals stay where they were grazing while the case goes on. And in December, a new federal rule said that such permits are for animals raised for meat, milk or fiber. American Prairie answers that its bison are sold for meat too, and the case is still in court.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:2025-02-10 Department of the Interior Udall building sign Washington DC 11-41-24 1.jpg",
+       "on_screen_text": "The US Department of the Interior, Washington"
+      },
+      {
+       "type": "photo",
+       "at": "In May 2026, the",
+       "photo": "File:American Bison with Rainbow (48804798767).jpg"
+      },
+      {
+       "type": "map",
+       "at": "In September, a judge",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.115,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -109.07,
+           "lat": 47.832,
+           "span": 7.128
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Great Falls",
+            "lon": -111.3008,
+            "lat": 47.5053,
+            "kind": "pin",
+            "label": "Great Falls"
+           }
           ]
+         },
+         {
+          "at": "let the animals stay",
+          "places": [
+           {
+            "name": "Great Falls",
+            "lon": -111.3008,
+            "lat": 47.5053,
+            "kind": "pin",
+            "label": "Great Falls"
+           },
+           {
+            "name": "American Prairie",
+            "lon": -107.95,
+            "lat": 47.83,
+            "kind": "site",
+            "label": "American Prairie"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -108.0,
+             46.9
+            ],
+            "value": "MAY STAY",
+            "color": "gold",
+            "label": "THE BISON, FOR NOW, SEPTEMBER 2026"
+           }
+          ],
+          "view": {
+           "lon": -109.07,
+           "lat": 47.832,
+           "span": 7.128
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "And in December, a",
+       "photo": "File:Livestock nr 131 (37988326885).jpg"
+      },
+      {
+       "type": "photo",
+       "at": "American Prairie answers that",
+       "photo": "File:American Bison (24858288149).jpg"
       }
      ]
     },
@@ -990,27 +4438,18 @@
      "text": "So who should have this grass, the cattle that keep the last ranch families here, or the bison that were here before them? Tell us in the comments.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.588,
-           "lat": 47.0,
-           "span": 18.972
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Livestock29.tif (24009756917).jpg"
+      },
+      {
+       "type": "photo",
+       "at": "or the bison that",
+       "photo": "File:American Bison (24595316054).jpg"
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "So who should have",
       "text": "The cattle, or the bison?"
      }
     },
@@ -1018,19 +4457,42 @@
      "text": "Both sides of this fight are talking about land that had people on it long before either of them. And when you look at those people, the map does something strange.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Two Moons, a Cheyenne Chief, in Wearing Feathered Headdress and Wrapped in a Blanket at Fort Keogh (29ba7247eccd485a8af56f0a37798599).tif",
+       "photo_crop": [
+        0.03,
+        0.03,
+        0.955,
+        0.915
+       ]
+      },
+      {
+       "type": "map",
+       "at": "And when you look",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.831,
-           "lat": 46.241,
-           "span": 23.525
+           "lon": -105.896,
+           "lat": 46.242,
+           "span": 23.528
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:counties18.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "the map does something",
+          "highlight": [
+           "file:counties18.geojson@neutral:quiet",
+           "file:three.geojson@accent:quiet"
+          ],
+          "view": {
+           "lon": -105.896,
+           "lat": 46.242,
+           "span": 23.528
+          }
          }
         ],
         "cut": true
@@ -1054,12 +4516,350 @@
         "steps": [
          {
           "view": {
-           "lon": -106.969,
-           "lat": 47.759,
-           "span": 21.249
+           "lon": -102.7,
+           "lat": 47.55,
+           "span": 16.2
+          },
+          "living": {
+           "file": "file:counties18.geojson",
+           "key": "area",
+           "years": [
+            1930,
+            1940,
+            1950,
+            1960,
+            1970,
+            1980,
+            1990,
+            2000,
+            2010,
+            2020,
+            2025
+           ],
+           "values": {
+            "Big Horn": [
+             8543,
+             10419,
+             9824,
+             10007,
+             10057,
+             11096,
+             11337,
+             12671,
+             12865,
+             13122,
+             12752
+            ],
+            "Carter": [
+             4136,
+             3280,
+             2798,
+             2493,
+             1956,
+             1799,
+             1503,
+             1360,
+             1160,
+             1413,
+             1383
+            ],
+            "Custer": [
+             11242,
+             10422,
+             12661,
+             13227,
+             12174,
+             13109,
+             11697,
+             11696,
+             11699,
+             11862,
+             12034
+            ],
+            "Daniels": [
+             5553,
+             4563,
+             3946,
+             3755,
+             3083,
+             2835,
+             2266,
+             2017,
+             1751,
+             1653,
+             1612
+            ],
+            "Dawson": [
+             9881,
+             8618,
+             9092,
+             12314,
+             11269,
+             11805,
+             9505,
+             9059,
+             8966,
+             8941,
+             8692
+            ],
+            "Fallon": [
+             4568,
+             3719,
+             3660,
+             3997,
+             4050,
+             3763,
+             3103,
+             2837,
+             2890,
+             3049,
+             2959
+            ],
+            "Garfield": [
+             4252,
+             2641,
+             2172,
+             1981,
+             1796,
+             1656,
+             1589,
+             1279,
+             1206,
+             1170,
+             1148
+            ],
+            "McCone": [
+             4790,
+             3798,
+             3258,
+             3321,
+             2875,
+             2702,
+             2276,
+             1977,
+             1734,
+             1728,
+             1720
+            ],
+            "Phillips": [
+             8208,
+             7892,
+             6334,
+             6027,
+             5386,
+             5367,
+             5163,
+             4601,
+             4253,
+             4216,
+             4203
+            ],
+            "Powder River": [
+             3909,
+             3159,
+             2693,
+             2485,
+             2862,
+             2520,
+             2090,
+             1858,
+             1743,
+             1695,
+             1781
+            ],
+            "Prairie": [
+             3941,
+             2410,
+             2377,
+             2318,
+             1752,
+             1836,
+             1383,
+             1199,
+             1179,
+             1094,
+             1112
+            ],
+            "Richland": [
+             9633,
+             10209,
+             10366,
+             10504,
+             9837,
+             12243,
+             10716,
+             9667,
+             9746,
+             11488,
+             11377
+            ],
+            "Roosevelt": [
+             10672,
+             9806,
+             9580,
+             11731,
+             10365,
+             10467,
+             10999,
+             10620,
+             10425,
+             10804,
+             10242
+            ],
+            "Rosebud": [
+             7347,
+             6477,
+             6570,
+             6187,
+             6032,
+             9899,
+             10505,
+             9383,
+             9233,
+             8335,
+             8253
+            ],
+            "Sheridan": [
+             9869,
+             7814,
+             6674,
+             6458,
+             5779,
+             5414,
+             4732,
+             4105,
+             3384,
+             3547,
+             3436
+            ],
+            "Treasure": [
+             1661,
+             1499,
+             1402,
+             1345,
+             1069,
+             981,
+             874,
+             861,
+             718,
+             760,
+             728
+            ],
+            "Valley": [
+             11181,
+             15181,
+             11353,
+             17080,
+             11471,
+             10250,
+             8239,
+             7675,
+             7369,
+             7584,
+             7385
+            ],
+            "Wibaux": [
+             2767,
+             2161,
+             1907,
+             1698,
+             1465,
+             1476,
+             1191,
+             1068,
+             1017,
+             937,
+             885
+            ]
+           },
+           "title": "People in 18 counties"
+          }
+         },
+         {
+          "at": 9,
+          "view": {
+           "lon": -103.45,
+           "lat": 47.25,
+           "span": 12.75
+          }
+         },
+         {
+          "at": "eastern Montana turns almost",
+          "year": 2025,
+          "view": {
+           "lon": -103.45,
+           "lat": 47.25,
+           "span": 12.75
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Only four of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.56,
+           "lat": 47.001,
+           "span": 18.974
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:down14.geojson@red:quiet",
+           "file:up4.geojson@alt:quiet"
+          ]
+         },
+         {
+          "at": "Custer County has Miles",
+          "view": {
+           "lon": -107.034,
+           "lat": 47.76,
+           "span": 21.251
+          },
+          "highlight": [
+           "file:down14.geojson@red:quiet",
+           "file:up4.geojson@alt:quiet"
+          ],
+          "places": [
+           {
+            "name": "Miles City",
+            "lon": -105.8406,
+            "lat": 46.4083,
+            "kind": "pin",
+            "label": "Miles City"
+           }
+          ]
+         },
+         {
+          "at": "and Richland County has",
+          "view": {
+           "lon": -106.256,
+           "lat": 47.001,
+           "span": 18.974
+          },
+          "highlight": [
+           "file:down14.geojson@red:quiet",
+           "file:up4.geojson@alt:quiet"
+          ],
+          "places": [
+           {
+            "name": "Oil",
+            "lon": -104.35,
+            "lat": 47.85,
+            "kind": "site",
+            "label": "Oil",
+            "icon": "oil"
+           },
+           {
+            "name": "Sidney",
+            "lon": -104.1563,
+            "lat": 47.7167,
+            "kind": "pin",
+            "label": "Sidney"
+           }
           ]
          }
         ],
@@ -1078,13 +4878,205 @@
         "steps": [
          {
           "view": {
-           "lon": -106.294,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.35,
+           "lat": 45.919,
+           "span": 8.659
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_big_horn.geojson@alt:quiet",
+           "file:county_rosebud.geojson@alt:quiet"
+          ],
+          "places": [
+           {
+            "name": "Big Horn",
+            "lon": -107.5,
+            "lat": 45.42,
+            "kind": "label",
+            "label": "BIG HORN"
+           },
+           {
+            "name": "Rosebud",
+            "lon": -106.73,
+            "lat": 46.2,
+            "kind": "label",
+            "label": "ROSEBUD"
+           }
           ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "film",
+       "at": "Rosebud has a coal",
+       "made": {
+        "kind": "years",
+        "view": {
+         "lon": -106.66,
+         "lat": 45.875,
+         "span": 0.4
+        },
+        "years": [
+         1984,
+         1987,
+         1990,
+         1993,
+         1996,
+         1999,
+         2002,
+         2005,
+         2008,
+         2011,
+         2014,
+         2017,
+         2020,
+         2023
+        ],
+        "marks": [
+         {
+          "text": "Colstrip",
+          "lon": -106.624,
+          "lat": 45.884
+         }
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "Between them, they hold",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -107.393,
+           "lat": 45.919,
+           "span": 8.659
+          },
+          "highlight": [
+           "file:county_big_horn.geojson@alt:quiet",
+           "file:county_rosebud.geojson@alt:quiet"
+          ]
+         },
+         {
+          "at": "the Northern Cheyenne Reservation",
+          "highlight": [
+           "file:res_northern_cheyenne.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "NC",
+            "lon": -106.68,
+            "lat": 45.55,
+            "kind": "label",
+            "label": "Northern Cheyenne"
+           }
+          ],
+          "view": {
+           "lon": -107.393,
+           "lat": 45.919,
+           "span": 8.659
+          }
+         },
+         {
+          "at": "most of the Crow",
+          "highlight": [
+           "file:res_crow.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "NC",
+            "lon": -106.68,
+            "lat": 45.55,
+            "kind": "label",
+            "label": "Northern Cheyenne"
+           },
+           {
+            "name": "CR",
+            "lon": -107.75,
+            "lat": 45.42,
+            "kind": "label",
+            "label": "Crow"
+           }
+          ],
+          "view": {
+           "lon": -107.393,
+           "lat": 45.919,
+           "span": 8.659
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Add Roosevelt County, where",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.882,
+           "lat": 46.778,
+           "span": 16.834
+          },
+          "highlight": [
+           "file:three.geojson@alt:quiet"
+          ]
+         },
+         {
+          "at": "and these three together",
+          "highlight": [
+           "file:three.geojson@alt:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -111.2,
+             47.6
+            ],
+            "value": "+18 %",
+            "color": "teal",
+            "label": "THREE COUNTIES, SINCE 1930"
+           }
+          ],
+          "view": {
+           "lon": -106.882,
+           "lat": 46.778,
+           "span": 16.834
+          }
+         },
+         {
+          "at": "The other fifteen have",
+          "highlight": [
+           "file:three.geojson@alt:quiet",
+           "file:other15.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -111.2,
+             47.6
+            ],
+            "value": "+18 %",
+            "color": "teal",
+            "label": "THREE COUNTIES, SINCE 1930"
+           },
+           {
+            "where": [
+             -111.2,
+             46.3
+            ],
+            "value": "-37 %",
+            "color": "red",
+            "label": "THE OTHER FIFTEEN"
+           }
+          ],
+          "view": {
+           "lon": -106.882,
+           "lat": 47.001,
+           "span": 18.974
+          }
          }
         ],
         "cut": true
@@ -1096,18 +5088,35 @@
      "text": "In the early 1930s, there were fewer than seventeen hundred Crow people left. Today the tribe has about eleven thousand members, and most of them live on the reservation.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:MISSING crow_1930s"
+      },
+      {
+       "type": "map",
+       "at": "Today the tribe has",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.655,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -107.852,
+           "lat": 45.401,
+           "span": 3.774
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_crow.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.05,
+             45.85
+            ],
+            "value": "11,000",
+            "color": "gold",
+            "label": "MEMBERS OF THE CROW TRIBE",
+            "count_from": 1674
+           }
           ]
          }
         ],
@@ -1120,18 +5129,207 @@
      "text": "The Northern Cheyenne can show you why. In 1877, the Army sent them to what is now Oklahoma, more than eight hundred miles from home. In September 1878, about three hundred men, women and children, led by Little Wolf and Morning Star, set out to go back, with soldiers behind them. Morning Star's group was caught in Nebraska, and nearly half of them were killed when they tried to escape in the middle of winter. Little Wolf's group made it to Montana, and in 1884, their people were given a reservation here, in the hills by the Tongue River.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Animals (20210716-APHIS-LSC-1163).jpg",
+       "on_screen_text": "Horses on the Northern Cheyenne Reservation, 2021"
+      },
+      {
+       "type": "map",
+       "at": "In 1877, the Army",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.217,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -101.2,
+           "lat": 40.137,
+           "span": 21.442
           },
+          "places": [
+           {
+            "name": "Fort Robinson",
+            "lon": -103.47,
+            "lat": 42.67,
+            "kind": "site",
+            "label": "Fort Robinson, Nebraska"
+           }
+          ]
+         },
+         {
+          "at": "to what is now",
+          "places": [
+           {
+            "name": "Fort Robinson",
+            "lon": -103.47,
+            "lat": 42.67,
+            "kind": "site",
+            "label": "Fort Robinson, Nebraska"
+           },
+           {
+            "name": "Oklahoma",
+            "lon": -98.01,
+            "lat": 35.54,
+            "kind": "site",
+            "label": "Oklahoma"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -103.47,
+             42.67
+            ],
+            "via": [
+             [
+              -101.0,
+              40.0
+             ]
+            ],
+            "to": [
+             -98.01,
+             35.54
+            ],
+            "mode": "line",
+            "label": "1877",
+            "color": "red",
+            "seconds": 2.4
+           }
+          ],
+          "view": {
+           "lon": -101.2,
+           "lat": 39.135,
+           "span": 29.703
+          }
+         },
+         {
+          "at": "more than eight hundred",
+          "callouts": [
+           {
+            "where": [
+             -104.6,
+             37.6
+            ],
+            "value": "OVER 800 MILES",
+            "color": "red",
+            "label": "FROM HOME"
+           }
+          ],
+          "view": {
+           "lon": -101.2,
+           "lat": 39.135,
+           "span": 29.703
+          }
+         },
+         {
+          "at": "In September 1878, about",
+          "clear": true,
+          "places": [
+           {
+            "name": "Oklahoma",
+            "lon": -98.01,
+            "lat": 35.54,
+            "kind": "site",
+            "label": "Oklahoma"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -98.01,
+             35.54
+            ],
+            "via": [
+             [
+              -100.0,
+              38.4
+             ]
+            ],
+            "to": [
+             -101.72,
+             41.13
+            ],
+            "mode": "line",
+            "label": "September 1878",
+            "color": "accent",
+            "seconds": 3.6
+           }
+          ],
+          "view": {
+           "lon": -101.2,
+           "lat": 39.135,
+           "span": 29.703
+          }
+         }
+        ],
+        "cut": true
+       },
+       "year": 1877
+      },
+      {
+       "type": "photo",
+       "at": "led by Little Wolf",
+       "photo": "File:Little Coyote and Morning Star.jpg",
+       "on_screen_text": "Little Wolf and Morning Star, 1873"
+      },
+      {
+       "type": "photo",
+       "at": "Morning Star's group was",
+       "photo": "File:Fort Robinson cavalry barracks.jpg",
+       "on_screen_text": "Fort Robinson, Nebraska: the rebuilt barracks"
+      },
+      {
+       "type": "map",
+       "at": "Little Wolf's group made",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.0,
+           "lat": 43.769,
+           "span": 23.484
+          },
+          "routes": [
+           {
+            "from": [
+             -101.72,
+             41.13
+            ],
+            "via": [
+             [
+              -103.0,
+              43.4
+             ]
+            ],
+            "to": [
+             -105.89,
+             46.38
+            ],
+            "mode": "line",
+            "label": "Little Wolf's way home",
+            "color": "accent",
+            "seconds": 2.0
+           }
+          ]
+         },
+         {
+          "at": "and in 1884, their",
+          "view": {
+           "lon": -106.6,
+           "lat": 45.7,
+           "span": 3.0
+          },
+          "clear": true,
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_northern_cheyenne.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "NC",
+            "lon": -106.68,
+            "lat": 45.55,
+            "kind": "label",
+            "label": "Northern Cheyenne Reservation"
+           }
           ]
          }
         ],
@@ -1144,18 +5342,110 @@
      "text": "Almost ninety years later, energy companies came for the coal under those hills, and by the early 1970s their leases and permits covered more than half of the reservation. In March 1973, the tribal council voted eleven to zero to ask the government to cancel every one of them. No coal was ever mined from those leases, and today, about ninety-nine percent of that land belongs to the tribe and its members.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:PEABODY COAL COMPANY STRIP MINE, SOUTH OF COLSTRIP - NARA - 549124.jpg",
+       "year": 1973,
+       "on_screen_text": "Coal mining near Colstrip, June 1973",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.97
+       ]
+      },
+      {
+       "type": "map",
+       "at": "and by the early",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.523,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -106.62,
+           "lat": 45.702,
+           "span": 2.808
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_northern_cheyenne.geojson@red:quiet"
+          ]
+         },
+         {
+          "at": "covered more than half",
+          "highlight": [
+           "file:res_northern_cheyenne.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.45,
+             45.95
+            ],
+            "value": "OVER HALF",
+            "color": "red",
+            "label": "UNDER COAL LEASES AND PERMITS"
+           }
+          ],
+          "view": {
+           "lon": -106.62,
+           "lat": 45.702,
+           "span": 2.808
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "In March 1973, the",
+       "photo": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
+       "on_screen_text": "A protest against strip mining on an old schoolhouse nearby, 1973",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.97
+       ]
+      },
+      {
+       "type": "stat",
+       "at": "eleven to zero to",
+       "stat": {
+        "value": "11 to 0",
+        "label": "the Northern Cheyenne tribal council against the coal leases, March 1973",
+        "source": null
+       }
+      },
+      {
+       "type": "photo",
+       "at": "No coal was ever",
+       "photo": "File:Farmers and Ranchers (20210716-APHIS-LSC-0878).jpg",
+       "on_screen_text": "The hills of the Northern Cheyenne Reservation, 2021"
+      },
+      {
+       "type": "map",
+       "at": "about ninety-nine percent of",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.649,
+           "lat": 45.557,
+           "span": 1.926
+          },
+          "highlight": [
+           "file:res_northern_cheyenne.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.67,
+             45.6
+            ],
+            "value": "99 %",
+            "color": "gold",
+            "label": "OWNED BY THE TRIBE AND ITS MEMBERS"
+           }
           ]
          }
         ],
@@ -1168,23 +5458,53 @@
      "text": "And the land at Fort Peck, the million acres that were opened to homesteaders in 1913? In the Depression, many of those farms failed, and the government bought them back. In 1975, much of that bought-back land was returned to the tribes. On that part of the map, the land rush ran backwards.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Fort Peck Indian Reservation, 1934 - DPLA - 1c35bbedf0e5734ebdfa1ba1ed3f18e0.jpg",
+       "on_screen_text": "The Fort Peck Reservation, map of 1934"
+      },
+      {
+       "type": "photo",
+       "at": "In the Depression, many",
+       "photo": "File:Abandoned Farmstead (13106277905).jpg"
+      },
+      {
+       "type": "map",
+       "at": "In 1975, much of",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.079,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -105.41,
+           "lat": 48.426,
+           "span": 4.104
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_fort_peck.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "Wolf Point",
+            "lon": -105.6406,
+            "lat": 48.0906,
+            "kind": "pin",
+            "label": "Wolf Point"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "On that part of",
+       "photo": "File:Yellowstone bison released at Ft. Peck Indian Reservation (4) (48595275311).jpg",
+       "from_map": [
+        -105.64,
+        48.09
+       ],
+       "on_screen_text": "Bison come back to the Fort Peck Reservation, 2019"
       }
      ]
     },
@@ -1192,18 +5512,57 @@
      "text": "The Crow saw it coming. In 1910, 1915 and 1919, three senators wrote bills to open the rest of the Crow Reservation to settlers, and all three of them failed. Then, in 1920, the tribe sponsored a law of its own. It divided the remaining land among the members of the tribe, so there was nothing left over to hand out.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Crow Indian Reservation, 1921 - DPLA - cc66bc50571059e4e30bfe253bc86542.jpg",
+       "on_screen_text": "The Crow Reservation, map of 1921"
+      },
+      {
+       "type": "photo",
+       "at": "three senators wrote bills",
+       "photo": "File:Crow delegation - NARA - 523622.jpg",
+       "photo_crop": [
+        0.012,
+        0.02,
+        0.985,
+        0.975
+       ]
+      },
+      {
+       "type": "map",
+       "at": "Then, in 1920, the",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.671,
-           "lat": 47.379,
-           "span": 20.49
+           "lon": -107.82,
+           "lat": 45.398,
+           "span": 3.738
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:res_crow.geojson@accent:quiet"
+          ]
+         },
+         {
+          "at": "so there was nothing",
+          "view": {
+           "lon": -107.852,
+           "lat": 45.385,
+           "span": 3.619
+          },
+          "highlight": [
+           "file:res_crow.geojson@accent:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.75,
+             45.5
+            ],
+            "value": "NOTHING LEFT",
+            "color": "gold",
+            "label": "FOR OUTSIDE HOMESTEADERS"
+           }
           ]
          }
         ],
@@ -1222,13 +5581,135 @@
         "steps": [
          {
           "view": {
-           "lon": -105.072,
-           "lat": 47.0,
-           "span": 22.766
+           "lon": -106.772,
+           "lat": 46.778,
+           "span": 16.834
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_roosevelt.geojson@neutral:quiet",
+           "file:county_big_horn.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "Roosevelt and Big Horn",
+          "highlight": [
+           "file:county_roosevelt.geojson@red:quiet",
+           "file:county_big_horn.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.4,
+             48.2
+            ],
+            "value": "22.8 %",
+            "color": "red",
+            "label": "ROOSEVELT, POVERTY RATE 2024"
+           },
+           {
+            "where": [
+             -110.6,
+             45.4
+            ],
+            "value": "22.2 %",
+            "color": "red",
+            "label": "BIG HORN, POVERTY RATE 2024"
+           }
+          ],
+          "view": {
+           "lon": -106.772,
+           "lat": 46.778,
+           "span": 16.834
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "But the homesteaders, the",
+       "photo": "File:Hancock homestead. Settler from Benson, Minn.jpg",
+       "photo_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.96
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "the dam builders and",
+       "photo": "File:MISSING dam_workers"
+      },
+      {
+       "type": "photo",
+       "at": "and when the chance",
+       "photo": "File:MISSING empty_road"
+      },
+      {
+       "type": "map",
+       "at": "The Crow, the Cheyenne,",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.69,
+           "lat": 46.295,
+           "span": 12.198
+          },
+          "highlight": [
+           "file:res_crow.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "CR",
+            "lon": -107.75,
+            "lat": 45.42,
+            "kind": "label",
+            "label": "Crow"
+           }
+          ]
+         },
+         {
+          "at": "the Cheyenne, the Assiniboine",
+          "highlight": [
+           "file:res_northern_cheyenne.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "NC",
+            "lon": -106.45,
+            "lat": 45.72,
+            "kind": "label",
+            "label": "Cheyenne"
+           }
+          ],
+          "view": {
+           "lon": -106.69,
+           "lat": 46.295,
+           "span": 12.198
+          }
+         },
+         {
+          "at": "the Assiniboine and the",
+          "highlight": [
+           "file:res_fort_peck.geojson@accent:quiet"
+          ],
+          "places": [
+           {
+            "name": "FP",
+            "lon": -105.4,
+            "lat": 48.45,
+            "kind": "label",
+            "label": "Assiniboine and Sioux"
+           }
+          ],
+          "view": {
+           "lon": -106.69,
+           "lat": 46.984,
+           "span": 15.602
+          }
          }
         ],
         "cut": true
@@ -1246,23 +5727,604 @@
      "text": "So why does almost nobody live in eastern Montana? Because the crowd was the accident. A few wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif",
+       "photo_crop": [
+        0.035,
+        0.045,
+        0.945,
+        0.96
+       ]
+      },
+      {
+       "type": "chart",
+       "at": "A few wet years",
+       "chart": {
+        "type": "columns",
+        "title": "131 years of rain",
+        "unit": "inches a year, eastern Montana",
+        "data": [
+         [
+          "1895",
+          12.84
+         ],
+         [
+          "1896",
+          15.87
+         ],
+         [
+          "1897",
+          10.52
+         ],
+         [
+          "1898",
+          15.0
+         ],
+         [
+          "1899",
+          14.62
+         ],
+         [
+          "1900",
+          12.32
+         ],
+         [
+          "1901",
+          12.93
+         ],
+         [
+          "1902",
+          13.38
+         ],
+         [
+          "1903",
+          13.5
+         ],
+         [
+          "1904",
+          11.09
+         ],
+         [
+          "1905",
+          13.01
+         ],
+         [
+          "1906",
+          18.87
+         ],
+         [
+          "1907",
+          13.27
+         ],
+         [
+          "1908",
+          14.85
+         ],
+         [
+          "1909",
+          14.13
+         ],
+         [
+          "1910",
+          11.43
+         ],
+         [
+          "1911",
+          14.56
+         ],
+         [
+          "1912",
+          17.34
+         ],
+         [
+          "1913",
+          13.0
+         ],
+         [
+          "1914",
+          13.91
+         ],
+         [
+          "1915",
+          17.3
+         ],
+         [
+          "1916",
+          15.27
+         ],
+         [
+          "1917",
+          9.13
+         ],
+         [
+          "1918",
+          13.27
+         ],
+         [
+          "1919",
+          9.54
+         ],
+         [
+          "1920",
+          13.16
+         ],
+         [
+          "1921",
+          13.0
+         ],
+         [
+          "1922",
+          15.55
+         ],
+         [
+          "1923",
+          17.82
+         ],
+         [
+          "1924",
+          13.54
+         ],
+         [
+          "1925",
+          13.19
+         ],
+         [
+          "1926",
+          11.44
+         ],
+         [
+          "1927",
+          19.48
+         ],
+         [
+          "1928",
+          11.88
+         ],
+         [
+          "1929",
+          12.8
+         ],
+         [
+          "1930",
+          11.68
+         ],
+         [
+          "1931",
+          8.53
+         ],
+         [
+          "1932",
+          15.38
+         ],
+         [
+          "1933",
+          13.2
+         ],
+         [
+          "1934",
+          6.74
+         ],
+         [
+          "1935",
+          12.25
+         ],
+         [
+          "1936",
+          7.65
+         ],
+         [
+          "1937",
+          10.44
+         ],
+         [
+          "1938",
+          14.43
+         ],
+         [
+          "1939",
+          12.23
+         ],
+         [
+          "1940",
+          14.99
+         ],
+         [
+          "1941",
+          16.98
+         ],
+         [
+          "1942",
+          15.44
+         ],
+         [
+          "1943",
+          15.38
+         ],
+         [
+          "1944",
+          16.86
+         ],
+         [
+          "1945",
+          12.25
+         ],
+         [
+          "1946",
+          16.2
+         ],
+         [
+          "1947",
+          13.28
+         ],
+         [
+          "1948",
+          14.74
+         ],
+         [
+          "1949",
+          9.3
+         ],
+         [
+          "1950",
+          14.09
+         ],
+         [
+          "1951",
+          12.7
+         ],
+         [
+          "1952",
+          8.71
+         ],
+         [
+          "1953",
+          16.98
+         ],
+         [
+          "1954",
+          12.89
+         ],
+         [
+          "1955",
+          12.72
+         ],
+         [
+          "1956",
+          10.53
+         ],
+         [
+          "1957",
+          13.12
+         ],
+         [
+          "1958",
+          11.25
+         ],
+         [
+          "1959",
+          11.39
+         ],
+         [
+          "1960",
+          8.7
+         ],
+         [
+          "1961",
+          10.46
+         ],
+         [
+          "1962",
+          16.73
+         ],
+         [
+          "1963",
+          15.73
+         ],
+         [
+          "1964",
+          14.39
+         ],
+         [
+          "1965",
+          15.29
+         ],
+         [
+          "1966",
+          11.68
+         ],
+         [
+          "1967",
+          14.44
+         ],
+         [
+          "1968",
+          14.11
+         ],
+         [
+          "1969",
+          14.17
+         ],
+         [
+          "1970",
+          14.74
+         ],
+         [
+          "1971",
+          14.73
+         ],
+         [
+          "1972",
+          14.94
+         ],
+         [
+          "1973",
+          14.88
+         ],
+         [
+          "1974",
+          13.79
+         ],
+         [
+          "1975",
+          17.5
+         ],
+         [
+          "1976",
+          13.72
+         ],
+         [
+          "1977",
+          13.94
+         ],
+         [
+          "1978",
+          19.27
+         ],
+         [
+          "1979",
+          8.97
+         ],
+         [
+          "1980",
+          10.73
+         ],
+         [
+          "1981",
+          11.72
+         ],
+         [
+          "1982",
+          17.36
+         ],
+         [
+          "1983",
+          9.54
+         ],
+         [
+          "1984",
+          10.52
+         ],
+         [
+          "1985",
+          12.01
+         ],
+         [
+          "1986",
+          16.75
+         ],
+         [
+          "1987",
+          12.72
+         ],
+         [
+          "1988",
+          8.01
+         ],
+         [
+          "1989",
+          13.86
+         ],
+         [
+          "1990",
+          9.33
+         ],
+         [
+          "1991",
+          16.8
+         ],
+         [
+          "1992",
+          13.08
+         ],
+         [
+          "1993",
+          18.26
+         ],
+         [
+          "1994",
+          12.4
+         ],
+         [
+          "1995",
+          14.47
+         ],
+         [
+          "1996",
+          14.18
+         ],
+         [
+          "1997",
+          12.87
+         ],
+         [
+          "1998",
+          15.28
+         ],
+         [
+          "1999",
+          14.58
+         ],
+         [
+          "2000",
+          13.24
+         ],
+         [
+          "2001",
+          12.76
+         ],
+         [
+          "2002",
+          11.33
+         ],
+         [
+          "2003",
+          13.45
+         ],
+         [
+          "2004",
+          11.31
+         ],
+         [
+          "2005",
+          16.48
+         ],
+         [
+          "2006",
+          12.41
+         ],
+         [
+          "2007",
+          15.28
+         ],
+         [
+          "2008",
+          15.27
+         ],
+         [
+          "2009",
+          13.5
+         ],
+         [
+          "2010",
+          18.58
+         ],
+         [
+          "2011",
+          20.8
+         ],
+         [
+          "2012",
+          10.93
+         ],
+         [
+          "2013",
+          19.27
+         ],
+         [
+          "2014",
+          15.48
+         ],
+         [
+          "2015",
+          13.27
+         ],
+         [
+          "2016",
+          17.44
+         ],
+         [
+          "2017",
+          8.95
+         ],
+         [
+          "2018",
+          15.95
+         ],
+         [
+          "2019",
+          20.13
+         ],
+         [
+          "2020",
+          10.55
+         ],
+         [
+          "2021",
+          9.13
+         ],
+         [
+          "2022",
+          13.82
+         ],
+         [
+          "2023",
+          15.12
+         ],
+         [
+          "2024",
+          12.51
+         ],
+         [
+          "2025",
+          16.11
+         ]
+        ],
+        "ref": [
+         13.6,
+         "normal"
+        ],
+        "sides": [
+         "wetter than normal",
+         "drier"
+        ],
+        "focus": [
+         "1909",
+         "1916"
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "thirty farms slowly became",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -107.728,
-           "lat": 47.0,
-           "span": 19.731
+           "lon": -106.709,
+           "lat": 47.142,
+           "span": 0.207
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:homesteads30.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "slowly became one, and",
+          "clear": true,
+          "highlight": [
+           "file:ranch_garfield.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -106.709,
+           "lat": 47.142,
+           "span": 0.207
+          }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "and the banks, the",
+       "photo": "File:MISSING bank2"
+      },
+      {
+       "type": "photo",
+       "at": "the trains and the",
+       "photo": "File:Wolf Point Montana Depot.jpg"
       }
      ]
     },
@@ -1270,23 +6332,57 @@
      "text": "In Terry, a small museum still shows Evelyn Cameron's pictures, faces that look sure they are building something that will last. So the next time you see America at night from space, look for the dark space at the top of the plains. It is easy to think that nobody ever wanted to live there. Eighty-two thousand people came and tried.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
+       "photo_restore": true,
+       "on_screen_text": "Photo: Evelyn Cameron, 1898"
+      },
+      {
+       "type": "photo",
+       "at": "faces that look sure",
+       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+       "photo_restore": true,
+       "on_screen_text": "Photo: Evelyn Cameron, 1912"
+      },
+      {
+       "type": "map",
+       "at": "So the next time",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.26,
-           "lat": 47.0,
-           "span": 18.972
+           "lon": -100.325,
+           "lat": 43.27,
+           "span": 25.38
           },
+          "layer": "night"
+         },
+         {
+          "at": "look for the dark",
+          "layer": "night",
           "highlight": [
-           "file:region.geojson@red"
-          ]
+           "file:region.geojson@red:quiet"
+          ],
+          "view": {
+           "lon": -102.846,
+           "lat": 44.992,
+           "span": 37.333
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "It is easy to",
+       "photo": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg"
+      },
+      {
+       "type": "photo",
+       "at": "Eighty-two thousand people came",
+       "photo": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg"
       }
      ]
     }
@@ -1300,7 +6396,7 @@
    "Where Did Everyone in Eastern Montana Go?",
    "The Middle of Nowhere Used to Be Crowded"
   ],
-  "description": "The Washington Post went looking for the middle of nowhere and found Glasgow, in eastern Montana. A hundred years ago whole trains of families came here for free land. Today a region bigger than England has fewer people than one football stadium has seats. We follow the wet years of 1909 to 1917 that fooled everyone, the drought of 1919, the Fort Peck Dam and the B-52 base near Glasgow, the ranches that swallowed thirty homesteads each, the towns that lost their train, their school and their hospital, the fight over American Prairie's bison, and the Crow, Northern Cheyenne, Assiniboine and Sioux, whose counties are the ones that kept their people.",
+  "description": "The Washington Post went looking for the middle of nowhere and found Glasgow, in eastern Montana. A hundred years ago whole trains of families came here for free land. Today a region bigger than England has fewer people than one football stadium has seats. We follow the run of wet years before 1917 that fooled everyone, the drought of 1919, the Fort Peck Dam and the B-52 base near Glasgow, the ranches that swallowed thirty homesteads each, the towns that lost their train, their school and their hospital, the fight over American Prairie's bison, and the Crow, Northern Cheyenne, Assiniboine and Sioux, whose counties are the ones that kept their people.",
   "tags": [
    "Eastern Montana",
    "Glasgow Montana",

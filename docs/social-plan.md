@@ -28,7 +28,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 |---|---|---|
 | 22-25 Dec | New Mexico (20 Dec) | mystery 22, carousel 23, number 24, zoom 25 (SCHEDULED 2026-12-22) |
 | 26-27 Dec | Aral Sea (older video) | carousel 26, zoom 27 (re-scheduled: the 22/23 Dec slots had vanished from the planner) |
-| 28 Dec-3 Jan | Upper Peninsula (fHSIFTVqUKg, 28 Dec 02:00) | MAP MYSTERY #3: lines drafted 2026-12-22, wait for the user's OK |
+| 28 Dec-3 Jan | Upper Peninsula (fHSIFTVqUKg, 28 Dec 02:00) | MAP MYSTERY #3: mystery 28, carousel 29, number 31 Dec, zoom 2 Jan (lines OK'd 2026-12-22) |
 | 4-10 Jan | West Virginia (iwClMflNnOw) | #4 |
 | 11-17 Jan | Northern California (MJtPXWn3bDU) | #5 |
 | 18-24 Jan | Northern Pennsylvania (MIuwAvRDUgc) | #6 |
@@ -37,7 +37,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 | 8-14 Feb | Salton Sea (after the user's OK and upload) | #9 |
 | 15 Feb- | Eastern Montana | #10 |
 
-## Open proposals (need the user's yes)
-- YouTube Shorts from the narrated reels, each linked to its long video (the release plan of 2026-11-12 dropped Shorts;
-  earlier Shorts pulled a Turkish audience): a two-week test.
-- Instagram bio link = the week's video; Instagram added to the YouTube channel links (account settings).
+## Decided by the user, 2026-12-22
+- NO YouTube Shorts: YouTube stays long videos + community posts ("Hayır, sadece uzun video").
+- Profile links stay as they are: the Instagram bio link and the YouTube channel links are not changed ("Hayır, dokunma").
+- The Upper Peninsula series lines are OK'd (voice + build + schedule 28 Dec-2 Jan).

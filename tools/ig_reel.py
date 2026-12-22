@@ -17,7 +17,7 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
             çıkartma -> Bağlantı)
 Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
-    python tools/ig_reel.py <topic: aral-sea | new-mexico-empty> [mystery number zoom carousel story] [--silent]
+    python tools/ig_reel.py <topic: aral-sea | new-mexico-empty | upper-peninsula> [mystery number zoom carousel story] [--silent]
                                          ->  %USERPROFILE%/Videos/yt-pipeline/instagram/<topic>/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
 pictures are the episode's own (licences checked there); credits.txt collects the credit lines for the caption.
@@ -812,7 +812,8 @@ def make_story_link(t: dict, out: Path, cache: Path) -> Path:
     sticker(im, st["badge"], 0.135, 54, [PINK, ORANGE], WHITE, -2, play=True)
     sticker(im, st["cta"][1], 0.235, 92, YELLOW, BLACK, -3)
     tw = 900
-    thumb = cover(yt_thumb(st["video_id"], cache), tw, round(tw * 9 / 16))
+    src = Image.open(st["thumb_file"]).convert("RGB") if st.get("thumb_file") else yt_thumb(st["video_id"], cache)
+    thumb = cover(src, tw, round(tw * 9 / 16))
     card = Image.new("RGBA", (tw + 60, thumb.height + 60), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
     cd.rounded_rectangle((22, 26, tw + 50, thumb.height + 54), radius=34, fill=(0, 0, 0, 150))
@@ -1016,7 +1017,110 @@ def new_mexico(cache: Path) -> dict:
     }
 
 
-TOPICS = {"aral-sea": aral_sea, "new-mexico-empty": new_mexico}
+def upper_peninsula(cache: Path) -> dict:
+    """Facts: episodes/upper-peninsula/factcheck.md rows 2-3 (bigger than nine states; 3 % of Michigan's people), 6
+    (nearly a third of the land), 10 (Keweenaw County lost seven in ten people since 1910), 11/37 (Christmas Eve 1913, 73
+    died on the Italian Hall stairs), 12 (almost 400 inches of snow in one winter), 29 (1845-1887 the top US copper
+    region), 31 (Houghton County ~88,000 in 1910) and narration P7/P9 (got in 1836 as compensation for giving up Toledo;
+    cut off from the rest of Michigan by water). The user OK'd the lines (Turkish summary) on 2026-12-22."""
+    g = ROOT / "episodes/upper-peninsula/geo"
+    clear = "2025-07-07"  # a cloud-free MODIS day over the Keweenaw (checked by eye)
+    state = vbox(-86.4, 45.0, 15.5)  # all of Michigan
+    day = outline(outline(raster("day", state, 1400, cache), state, g / "up.geojson", WHITE, 5), state,
+                  g / "lp.geojson", WHITE, 5)
+    night = outline(outline(raster("night", state, 1400, cache), state, g / "up.geojson", WHITE, 5), state,
+                    g / "lp.geojson", WHITE, 5)
+    up_red = outline(day, state, g / "up.geojson", RED, 9)
+    night_red = outline(night, state, g / "up.geojson", RED, 9)
+    toledo = outline(up_red, state, g / "toledo_strip.geojson", YELLOW, 9)
+    tag(toledo, *at(toledo, state, -83.9, 41.0), "TOLEDO", 56)
+    hb = vbox(-86.9, 46.35, 14.0)  # the hook: the peninsula alone, in red
+    hook = outline(raster("day", hb, 1400, cache), hb, g / "up.geojson", RED, 9)
+    tag(hook, *at(hook, hb, -87.2, 48.25), "THIS PLACE", 60)
+    calumet = (-88.4537, 47.2467)  # Italian Hall stood in Calumet, Houghton County
+    near = vbox(*calumet, 2.0)
+    near_img = raster("modis", near, 1400, cache, clear)
+    lined = outline(near_img, near, g / "county_houghton.geojson", RED, 8)
+    x, y, _ = ring(lined, near, *calumet, 2.5, YELLOW, 6, dot=14)
+    tag(lined, x, y + 60, "CALUMET", 54)
+    far, mid, mid2 = vbox(*calumet, 66), vbox(*calumet, 20), vbox(*calumet, 6.0)
+    mason = photo("File:Thomas Mickell Burnham - Stevens Thomson Mason - 57.268 - Detroit Institute of Arts.jpg")
+    harbor = photo("File:Aerial panorama of Copper Harbor, Michigan 2020-08-31.jpg")
+    winter = photo('File:Winter scenery on Keweenaw Point, "Hotel de Flap-Jack." (NYPL NYPG90-F397-G90F397 062F).tiff')
+    mine = photo("File:Calumet and hecla no 2.jpg")
+    funeral = photo("File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 "
+                    "(NBY 1450).jpg")
+    town = photo("File:Copper Harbor Michigan-20251123.jpg")
+    return {
+        "series": "MAP MYSTERY #3",
+        "hook_photo": hook, "hook_y": 0.80,
+        "question": [("BIGGER THAN 9 US STATES", "plain"), ("ONLY 3% OF ITS STATE", "plain"), ("LIVES HERE", "plain"),
+                     ("WHERE IS IT?", "box")],
+        "clues": [(mason, ["1836: ITS STATE GOT IT", "FOR GIVING UP", "TOLEDO"]),
+                  (harbor, ["WATER CUTS IT OFF", "FROM THE REST", "OF ITS STATE"]),
+                  (winter, ["ONE WINTER:", "ALMOST 400 INCHES", "OF SNOW"])],
+        "answer": "UPPER PENINSULA",
+        "reveal_before": day, "reveal_after": up_red,
+        "reveal_labels": ("MICHIGAN, USA", "MICHIGAN, USA"),
+        "outline_note": "ONLY 3% OF MICHIGAN LIVES HERE",
+        "sat_before": day, "sat_after": night, "sat_after_lined": night_red,
+        "year_before": "BY DAY", "year_after": "BY NIGHT",
+        "number_hook": [("NEARLY 1/3 OF", "plain"), ("MICHIGAN'S LAND", "box")],
+        "number_text": "3%",
+        "number_caption": [("OF MICHIGAN'S PEOPLE", "plain"), ("LIVE HERE", "box")],
+        "number_bottom": "RED: THE UPPER PENINSULA",
+        "number_card": "WHY SO FEW?",
+        "center": calumet,
+        "zoom_levels": [(raster("day", far, 1400, cache), far), (raster("day", mid, 1400, cache), mid),
+                        (raster("modis", mid2, 1400, cache, clear), mid2), (near_img, near)],
+        "zoom_words": [(2.4, [("FROM SPACE IT", "plain"), ("LOOKS EMPTY", "box")]),
+                       (2.6, [("1910: ABOUT 88,000", "plain"), ("PEOPLE IN ONE COUNTY", "box")])],
+        "zoom_final_lined": lined,
+        "zoom_line_words": [("THEY CAME", "plain"), ("FOR COPPER", "box")],
+        "zoom_last_words": [("CHRISTMAS EVE 1913", "box")],
+        "zoom_card": "WHAT HAPPENED ON THE STAIRS?",
+        "say": {  # the user OK'd these lines (Turkish summary) on 2026-12-22
+            "mystery": ["This place is bigger than nine American states. "
+                        "Yet only three percent of its state's people live in it.",
+                        "Clue one: its state got it in 1836, as compensation for giving up Toledo.",
+                        "Clue two: water cuts it off from the rest of its state.",
+                        "Clue three: one winter, almost four hundred inches of snow fell there.",
+                        "Can you guess the place?",
+                        "It's Michigan's Upper Peninsula.",
+                        "Why does almost nobody live there? The full story is on Ink and Orbit."],
+            "number": ["The Upper Peninsula covers nearly a third of Michigan's land.", "Now watch it at night.",
+                       "Only three percent of Michigan's people live up here.",
+                       "Why so few? The full story is on Ink and Orbit."],
+            "zoom": ["From space, this looks like empty forest.",
+                     "But in 1910, about eighty-eight thousand people lived in this one county.",
+                     "They came for copper. Then, on Christmas Eve 1913, a party here ended on a staircase.",
+                     "What happened on those stairs? The full story is on Ink and Orbit."]},
+        "slides": [
+            (hook, [("BIGGER THAN", "plain"), ("9 US STATES", "box")], [("SO WHERE IS EVERYONE?", "plain")]),
+            (night_red, [("BY NIGHT", "box")], [("NEARLY 1/3 OF THE LAND", "plain"), ("ONLY 3% OF THE PEOPLE", "box")]),
+            (toledo, [("1836", "box")], [("MICHIGAN GAVE UP TOLEDO", "plain"), ("AND GOT THIS INSTEAD", "box")]),
+            (mine, [("1845-1887", "box")], [("NO REGION IN THE US", "plain"), ("MINED MORE COPPER", "box")]),
+            (funeral, [("CHRISTMAS EVE 1913", "box")], [("73 PEOPLE DIED", "plain"), ("ON ONE STAIRCASE", "box")]),
+            (town, [("KEWEENAW COUNTY", "box")], [("7 IN 10 PEOPLE", "plain"), ("GONE SINCE 1910", "box")]),
+            (harbor, [("WHY IS IT SO EMPTY?", "box")], [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]),
+        ],
+        "story": {  # link sticker -> the episode on YouTube (public 2026-12-28 02:00 TR)
+            "video_id": "fHSIFTVqUKg",
+            "link": "https://youtu.be/fHSIFTVqUKg",
+            "thumb_file": Path.home() / "Videos/yt-pipeline/upper-peninsula/cover.jpg",  # private until release
+            "title": ["WHY ALMOST NOBODY LIVES IN", "MICHIGAN'S UPPER PENINSULA"],  # its YouTube title
+            "next": "THE LINK IS IN THE NEXT STORY",
+            "badge": "FULL VIDEO ON YOUTUBE",
+            "open": ["NEARLY 1/3 OF", "MICHIGAN'S LAND"],
+            "later": "NOW AT NIGHT...",
+            "legend": "RED = THE UPPER PENINSULA",
+            "number": "3%",
+            "caption": ["OF MICHIGAN'S PEOPLE", "LIVE HERE"],
+            "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]},
+    }
+
+
+TOPICS = {"aral-sea": aral_sea, "new-mexico-empty": new_mexico, "upper-peninsula": upper_peninsula}
 
 
 def main() -> None:

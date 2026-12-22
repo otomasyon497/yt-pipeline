@@ -2007,3 +2007,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   needs the user's yes). IG scheduled 22-27 Dec 20:00 TR (NM mystery, carousel, number, zoom; Aral carousel, zoom:
   the old Aral 22/23 Dec slots had vanished). NM story live with the link sticker. Next: UP Instagram series
   (MAP MYSTERY #3) lines for the user's OK, then voice + build + schedule 28 Dec-2 Jan.
+- 2026-12-22 03:05 UTC: old 25 Dec poll DELETED (user's yes). USER: no Shorts, profile links untouched, UP Instagram
+  lines OK'd. UP series (MAP MYSTERY #3) voiced + built (~370 credits; 60,382 before) and scheduled on IG 20:00 TR:
+  mystery 28 Dec, carousel 29 Dec, number 31 Dec (verified in Planlananlar). Unfollow loop v3 now also runs in a hidden
+  tab (v2 paused whenever Chrome was covered); total 755 at 02:36 UTC.
+  NEXT (user restarts Claude Code for a model switch): schedule UP zoom 2 Jan 20:00 + UP story 28 Dec 18:00 TR
+  (episodes/upper-peninsula/instagram.md log); read window.__unf in the IG tab (hiddenOk > 0 = hidden mode works);
+  re-create the daily unfollow check (the cron was session-only); Montana gate-1 prep; Salton waits for the user's watch.

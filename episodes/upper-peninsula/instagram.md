@@ -1,0 +1,82 @@
+# Instagram: Upper Peninsula series, MAP MYSTERY #3 (lines OK'd by the user 2026-12-22, Turkish summary)
+
+Week of the YouTube video fHSIFTVqUKg (public 2026-12-28 02:00 TR), docs/social-plan.md. Facts: factcheck.md rows 2-3,
+6, 10, 11/37, 12, 29, 31 and narration P7/P9 (see tools/ig_reel.py upper_peninsula()). Build:
+`python -I tools/ig_reel.py upper-peninsula` -> %USERPROFILE%\Videos\yt-pipeline\instagram\upper-peninsula\.
+
+## Spoken lines (Ink & Orbit Narrator)
+- Mystery: "This place is bigger than nine American states. Yet only three percent of its state's people live in it." /
+  "Clue one: its state got it in 1836, as compensation for giving up Toledo." / "Clue two: water cuts it off from the
+  rest of its state." / "Clue three: one winter, almost four hundred inches of snow fell there." / "Can you guess the
+  place?" / "It's Michigan's Upper Peninsula." / "Why does almost nobody live there? The full story is on Ink and Orbit."
+- Number: "The Upper Peninsula covers nearly a third of Michigan's land." / "Now watch it at night." / "Only three
+  percent of Michigan's people live up here." / "Why so few? The full story is on Ink and Orbit."
+- Zoom: "From space, this looks like empty forest." / "But in 1910, about eighty-eight thousand people lived in this one
+  county." / "They came for copper. Then, on Christmas Eve 1913, a party here ended on a staircase." / "What happened on
+  those stairs? The full story is on Ink and Orbit."
+
+## Captions (20:00 TR; no answer in the mystery caption)
+
+### Mystery reel, Mon 28 Dec
+This place is bigger than nine US states, but only 3% of its state's people live in it. Where is it? 🤔
+
+Three clues, then the answer. Did you guess it before the end? Write your guess in the comments.
+
+Full story on YouTube: Ink & Orbit (link in bio)
+Follow us for a new map mystery every week.
+
+Photos: August Schwerdfeger (CC BY 4.0), Thomas Mickell Burnham and NYPL (public domain). Maps: NASA Blue Marble via NASA GIBS; outlines: US Census Bureau.
+
+#Geography #Maps #GuessThePlace #MapMystery #Travel
+
+### Carousel, Tue 29 Dec
+Bigger than nine US states. So where is everyone? Swipe →
+
+Michigan's Upper Peninsula covers nearly a third of the state's land, but only 3% of its people live there. Michigan got
+most of it in 1836 for giving up Toledo. From 1845 to 1887 no region in the US mined more copper. Then came Christmas
+Eve 1913.
+
+Full story on YouTube: Ink & Orbit (link in bio)
+Follow us for a new map story every week.
+
+Photos: August Schwerdfeger (CC BY 4.0), Acm23 (CC0), Detroit Publishing Co. and Chas. A. Kukkonen (public domain). Maps: NASA Blue Marble and Black Marble via NASA GIBS; outlines: US Census Bureau.
+
+#UpperPeninsula #Michigan #Geography #Maps #History
+
+### Number reel, Thu 31 Dec
+Michigan's Upper Peninsula covers nearly a third of the state's land, yet only about 3% of Michiganders live there.
+
+The same state by day and by night, seen by NASA satellites. Red: the Upper Peninsula.
+
+Why so few? Full story on YouTube: Ink & Orbit (link in bio)
+Follow us for a new map story every week.
+
+Maps: NASA Blue Marble and Black Marble via NASA GIBS; outlines: US Census Bureau.
+
+#UpperPeninsula #Michigan #Geography #Maps #USA
+
+### Zoom reel, Sat 2 Jan
+From space, this looks like empty forest. 🛰️
+
+In 1910 about 88,000 people lived in Houghton County, Michigan. They came for copper. Then, on Christmas Eve 1913, a
+party in Calumet ended on a staircase.
+
+What happened on those stairs? Full story on YouTube: Ink & Orbit (link in bio)
+Follow us for a new map story every week.
+
+Satellite: NASA Blue Marble and MODIS via NASA GIBS.
+
+#UpperPeninsula #Michigan #History #Geography #Maps
+
+### Story, Mon 28 Dec 18:00 TR
+Story video + link card; link sticker "WATCH THE FULL STORY" -> https://youtu.be/fHSIFTVqUKg
+
+## Log
+- 2026-12-22 05:35 TR: voiced build OK (~370 credits; mystery 35.3 s, number 14.3 s, zoom 21.5 s, story 15.2 s + link card,
+  carousel 7 slides). Mystery re-encoded to 6.6 MB for the upload (2000k); the others are under 10 MB as built.
+- 2026-12-22 ~06:00 TR, Business Suite, Instagram only (no FB), captions as above, verified in Planlananlar:
+  mystery reel Mon 28 Dec 20:00, carousel Tue 29 Dec 20:00 (boost offer dismissed with "Belki daha sonra"),
+  number reel Thu 31 Dec 20:00.
+- STILL TO DO: zoom reel Sat 2 Jan 20:00 (reel_zoom.mp4, 8.2 MB) and the story Mon 28 Dec 18:00 TR (story.mp4, then
+  story_link.jpg with the link sticker "WATCH THE FULL STORY" -> https://youtu.be/fHSIFTVqUKg). Upload straight from
+  %USERPROFILE%\Videos\yt-pipeline\instagram\upper-peninsula\ (the old session's scratchpad copies may be gone).

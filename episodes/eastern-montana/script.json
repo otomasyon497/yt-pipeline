@@ -1352,8 +1352,13 @@
       {
        "type": "photo",
        "at": "The government told farmers",
-       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
-       "photo_restore": true
+       "photo": "File:You came here seeking Freedom.-nYou must now help to preserve it.-nWHEAT is needed for the allies.-nWaste nothing. - btv1b10052991g.jpg",
+       "photo_crop": [
+        0.012,
+        0.03,
+        0.985,
+        0.985
+       ]
       },
       {
        "type": "film",
@@ -1884,6 +1889,7 @@
        "type": "photo",
        "at": "with two failed summers",
        "photo": "File:A frontier ranch, eastern Montana LCCN2012649611.jpg",
+       "photo_restore": true,
        "on_screen_text": "A cabin in eastern Montana, around 1900",
        "photo_crop": [
         0.01,
@@ -3652,8 +3658,8 @@
       {
        "type": "photo",
        "at": "One of them is",
-       "photo": "File:Broadview Montana school.jpg",
-       "photo_wide": 0.4
+       "photo": "File:Miles City MT - Washington Middle School.jpg",
+       "photo_wide": 0.0
       }
      ]
     }
@@ -4247,8 +4253,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
-       "photo_restore": true,
+       "photo": "File:N769EA C402 Cape Air HYA.jpg",
+       "photo_wide": 0.5,
        "on_screen_text": "A Cessna 402 of Cape Air, the airline of these flights"
       },
       {
@@ -4664,8 +4670,8 @@
       {
        "type": "photo",
        "at": "American Prairie answers that",
-       "photo": "File:American Bison (24858288149).jpg",
-       "photo_restore": true
+       "photo": "File:American Bison (24858321839).jpg",
+       "photo_wide": 0.3
       }
      ]
     },

@@ -5,7 +5,7 @@ thoeny | mt3/m1919 | 2 | 0.01,0.02,0.99,0.98
 little_wolf | mt3/littlewolf | 1 |  | restore
 robinson | mt3/robinson | 7
 sheep | mt3/m1910s | 16 | 0.085,0.45,0.49,0.88 | restore
-ranch_old | mt3/ranches | 1 | 0.01,0.02,0.99,0.96
+ranch_old | mt3/ranches | 1 | 0.01,0.02,0.99,0.96 | restore
 school2 | mt3/oneroom | 2 |  | wide=0.3
 graffiti | mt3/oneroom | 1 | 0.02,0.03,0.98,0.97 | restore unfade wide=0.5
 elevator | mt3/elevators | 1
@@ -50,7 +50,7 @@ rancher | mt3/huffman | 4 | 0.145,0.09,0.85,0.86
 cattle_b | mt3/cattle | 38 |  | wide=0.1
 cattle_row | mt3/cattle | 25
 cattle_blm | mt3/cattle | 29 |  | wide=0.55
-bison_c | mt/ampr | 7 |  | restore
+bison_c | mt/ampr | 8 |  | wide=0.3
 bison_d | mt/ampr | 12 |  | restore wide=0.4
 cmr_land | mt4/cmr | 17 |  | wide=0.4
 courthouse | mt4/courthouses | 3 |  | wide=0.55
@@ -60,10 +60,10 @@ trex_skull | = | Tyrannosaurus Rex Skull (cast).jpg |  | wide=0.55
 trex_full | = | Carnegie Tyrannosaurus.jpg |  | wide=0.6
 brown | = | Hell Creek on Charles M Russell NWR.jpg |  | wide=0.6
 bankrun | = | Bank of the United States failure NYWTS.jpg
-foodposter | mt4/foodposters | 27 |  | restore
+foodposter | = | You came here seeking Freedom.-nYou must now help to preserve it.-nWHEAT is needed for the allies.-nWaste nothing. - btv1b10052991g.jpg | 0.012,0.03,0.985,0.985 |
 shearing | mt3/shearing | 2 | 0.015,0.03,0.985,0.80 | restore
 milw_train | mt4/milwel | 14 |  | restore
-school1 | mt4/schoolsmt | 20 |  | wide=0.4
+school1 | mt4/schoolsmt | 10 |  | wide=0.0
 habs_house | = | FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif | 0.035,0.045,0.945,0.96 | wide=0.5
 habs_barn | = | FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif | 0.035,0.045,0.945,0.96 | wide=0.55
 habs_site | = | GENERAL VIEW OF SITE LOOKING SOUTHWEST - Doc Taylor Place, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1-1.tif | 0.035,0.045,0.945,0.96 | wide=0.6
@@ -79,7 +79,7 @@ barren | mt4/malta | 3 |  | wide=0.55
 # round 5 (18:20 TR)
 road | mt5/roads | 2 |  | wide=0.25
 leaving | mt5/m1936 | 7 | 0.02,0.44,0.98,0.95
-plane | mt5/capeair2 | 1 |  | restore
+plane | = | N769EA C402 Cape Air HYA.jpg |  | wide=0.5
 interior | mt5/interior | 1 |  | wide=0.15
 harvest_old | = | Agricultural Montana - "the land of opportunity" - where brains and brawn pay big dividends (1919) (14783075645).jpg | 0.015,0.015,0.985,0.985
 threshing | = | Agricultural Montana - "the land of opportunity" - where brains and brawn pay big dividends (1919) (14779926641).jpg | 0.015,0.015,0.985,0.985 | restore

@@ -57,7 +57,8 @@
    0.02,
    0.99,
    0.96
-  ]
+  ],
+  "restore": true
  },
  "school2": {
   "file": "File:Thornwood School Montana.jpg",
@@ -337,9 +338,9 @@
   "wide": 0.55
  },
  "bison_c": {
-  "file": "File:American Bison (24858288149).jpg",
-  "row": "mt/ampr#7",
-  "restore": true
+  "file": "File:American Bison (24858321839).jpg",
+  "row": "mt/ampr#8",
+  "wide": 0.3
  },
  "bison_d": {
   "file": "File:American Bison (24595316054).jpg",
@@ -391,9 +392,14 @@
   "row": "=#Bank of the United States failure NYWTS.jpg"
  },
  "foodposter": {
-  "file": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
-  "row": "mt4/foodposters#27",
-  "restore": true
+  "file": "File:You came here seeking Freedom.-nYou must now help to preserve it.-nWHEAT is needed for the allies.-nWaste nothing. - btv1b10052991g.jpg",
+  "row": "=#You came here seeking Freedom.-nYou must now help to preserve it.-nWHEAT is needed for the allies.-nWaste nothing. - btv1b10052991g.jpg",
+  "crop": [
+   0.012,
+   0.03,
+   0.985,
+   0.985
+  ]
  },
  "shearing": {
   "file": "File:6 Mexican men shearing sheep, Isabel, S.D. LCCN2004678721.jpg",
@@ -412,9 +418,9 @@
   "restore": true
  },
  "school1": {
-  "file": "File:Broadview Montana school.jpg",
-  "row": "mt4/schoolsmt#20",
-  "wide": 0.4
+  "file": "File:Miles City MT - Washington Middle School.jpg",
+  "row": "mt4/schoolsmt#10",
+  "wide": 0.0
  },
  "habs_house": {
   "file": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
@@ -542,9 +548,9 @@
   ]
  },
  "plane": {
-  "file": "File:Cape Air Cessna 402 Hagerstown Regional Airport.jpg",
-  "row": "mt5/capeair2#1",
-  "restore": true
+  "file": "File:N769EA C402 Cape Air HYA.jpg",
+  "row": "=#N769EA C402 Cape Air HYA.jpg",
+  "wide": 0.5
  },
  "interior": {
   "file": "File:2025-02-10 Department of the Interior Udall building sign Washington DC 11-41-24 1.jpg",

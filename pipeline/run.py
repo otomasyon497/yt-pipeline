@@ -39,7 +39,6 @@ import locator
 LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inset
 LOCATOR_MIN_RUN = 36  # frames: a shorter close stretch gets no inset (it would only blink)
 LOCATOR_GAP = 24  # frames: close stretches nearer than this share one inset
-BOARD_PANEL = {2: (820, 680), 3: (540, 680)}  # px of one picture on a board of two or three (remotion BoardScene)
 import maps
 import media
 import music
@@ -174,6 +173,41 @@ def pace_samples(script, voice: str, table: dict, out_dir: Path) -> None:
         wpm = words / (seconds / 60)
         sf.write(out_dir / f"pace_{speed:.2f}_{wpm:.0f}wpm.wav", np.concatenate(parts), TTS_SAMPLE_RATE, subtype="PCM_16")
         print(f"  pace {speed:.2f}: {seconds:.1f}s, {wpm:.0f} words/min")
+
+
+def photos_first(script, units: list[dict]) -> tuple[dict, dict]:
+    """Every photo of the episode, prepared before the first map is drawn: ({unit id: "cover" or "contain"}, {unit id: credits}).
+    A refused photo used to stop the run after 97 minutes, when the maps were done (Eastern Montana, 2026-12-22); now it does
+    in the first minutes, and the message lists them all."""
+    fits, credits, refused = {}, {}, []
+
+    def fetch(ref: str):
+        return (nasa_media.fetch if ref.lower().startswith("nasa:") else commons.fetch)(ref)
+
+    for u in units:
+        src, uid = u["subs"][0]["src"], u["id"]
+        if src is None or u["kind"] == "map" or src.type not in ("photo", "board"):
+            continue
+        if src.type == "photo":
+            path, credit = fetch(src.photo)
+            credits[uid] = [f"{credit} (cropped)" if src.photo_crop else credit]
+            try:
+                fits[uid] = commons.prepare(path, PUBLIC_MEDIA / f"{uid}.jpg", PUBLIC_MEDIA / f"{uid}_bg.jpg", src.photo,
+                                            strict=not script.legacy_length, **commons.options(src, script.photo_upscale))
+            except ValueError as exc:
+                refused.append(f"{uid}: {exc}")
+            continue
+        size = commons.BOARD_PANEL[len(src.board.panels)]
+        for k, p in enumerate(src.board.panels):
+            path, credit = fetch(p.photo)
+            credits.setdefault(uid, []).append(f"{credit} (cropped)")
+            try:
+                commons.panel(path, PUBLIC_MEDIA / f"{uid}_p{k + 1}.jpg", size, ref=p.photo, **commons.options(p, script.photo_upscale))
+            except ValueError as exc:
+                refused.append(f"{uid} panel {k + 1}: {exc}")
+    if refused:
+        raise ValueError(f"{len(refused)} photo(s) refused: " + " | ".join(refused))
+    return fits, credits
 
 
 def born_from_map(prev: dict, u: dict, src, block: Path, photo: Path, fit: str) -> tuple[dict | None, str | None]:
@@ -392,11 +426,13 @@ def prepare(slug: str, names_only: bool = False) -> None:
         raise ValueError(f"unknown map style {style!r} (choose from {MAP_STYLES})")
     clips, media_files, used_ids, used_ai = [], {}, set(), False
     sfx_events, extra_credits, map_warnings = [], {"Map data: Natural Earth (public domain)."}, []
-    photo_fit, photo_credits, locs, photo_depth = {}, [], {}, {}
+    photo_credits, locs, photo_depth = [], {}, {}
     extra, flights = {}, []  # the devices' media per unit (born cards, today's views); map moves for the whoosh
     docs, doc_credits, film_credits = {}, [], []
+    with step("photos"):
+        photo_fit, credit_of = photos_first(script, lay["units"]) if not names_only else ({}, {})
     with step("media"):
-        photo_errors = []
+        now_errors = []
         last_cam = None  # the camera a map unit ends on, while the next unit is a map too
         for u in lay["units"]:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
@@ -451,16 +487,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 media_files[u["id"]] = f"{u['id']}.jpg"
                 shutil.copyfile(cf_images.generate(src.prompt), PUBLIC_MEDIA / media_files[u["id"]])
             elif src.type == "photo":
-                path, credit = (nasa_media.fetch if src.photo.lower().startswith("nasa:") else commons.fetch)(src.photo)
-                media_files[u["id"]] = f"{u['id']}.jpg"
-                try:
-                    photo_fit[u["id"]] = commons.prepare(path, PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_bg.jpg", src.photo,
-                                                         strict=not script.legacy_length, upscale=script.photo_upscale,
-                                                         crop=src.photo_crop, restore=src.photo_restore, faded=src.photo_unfade,
-                                                         plate=src.photo_negative, wide=src.photo_wide)
-                except ValueError as exc:  # collect every refused photo, so one run lists them all
-                    photo_errors.append(f"{u['id']}: {exc}")
-                    continue
+                media_files[u["id"]] = f"{u['id']}.jpg"  # photos_first() made the file
                 if photo_fit[u["id"]] == "contain":  # the print's pixels: Remotion lays its words out beside it (printLayout)
                     from PIL import Image
                     with Image.open(PUBLIC_MEDIA / f"{u['id']}.jpg") as im:
@@ -469,7 +496,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
                     import photo_enhance
                     photo_enhance.depth(PUBLIC_MEDIA / f"{u['id']}.jpg", PUBLIC_MEDIA / f"{u['id']}_depth.png")
                     photo_depth[u["id"]] = f"{u['id']}_depth.png"
-                photo_credits.append(f"{credit} (cropped)" if src.photo_crop else credit)
+                photo_credits += credit_of[u["id"]]
                 if u.get("born"):  # the card at its place on the map shot before (devices: photo born from the map)
                     k = lay["units"].index(u)
                     prev = lay["units"][k - 1]
@@ -486,21 +513,13 @@ def prepare(slug: str, names_only: bool = False) -> None:
                             extra_credits.add(spec.pop("credit"))
                         extra.setdefault(u["id"], {})["now"] = spec
                     else:
-                        photo_errors.append(f"{u['id']}: {why}")
+                        now_errors.append(f"{u['id']}: {why}")
             elif src.type == "board":  # two or three pictures side by side, each on its word (steps: the later panels, then `leave`)
-                size, panels = BOARD_PANEL[len(src.board.panels)], []
+                size = commons.BOARD_PANEL[len(src.board.panels)]
                 steps = [round(x * FPS) - u["startFrame"] for x in u["subs"][0]["steps"]]
-                for k, p in enumerate(src.board.panels):
-                    name = f"{u['id']}_p{k + 1}.jpg"
-                    try:
-                        path, credit = (nasa_media.fetch if p.photo.lower().startswith("nasa:") else commons.fetch)(p.photo)
-                        commons.panel(path, PUBLIC_MEDIA / name, size, ref=p.photo, upscale=script.photo_upscale, crop=p.photo_crop,
-                                      restore=p.photo_restore, faded=p.photo_unfade, plate=p.photo_negative)
-                    except ValueError as exc:
-                        photo_errors.append(f"{u['id']} panel {k + 1}: {exc}")
-                        continue
-                    photo_credits.append(f"{credit} (cropped)")
-                    panels.append({"src": name, "label": p.label, "from": steps[k - 1] if k else 0})
+                panels = [{"src": f"{u['id']}_p{k + 1}.jpg", "label": p.label, "from": steps[k - 1] if k else 0}
+                          for k, p in enumerate(src.board.panels)]
+                photo_credits += credit_of[u["id"]]
                 extra.setdefault(u["id"], {})["board"] = {"panels": panels, "size": list(size),
                                                           "leave": steps[-1] if src.board.leave is not None else None}
             elif src.made:  # a film shot made from satellite pictures (years from space, a storm)
@@ -551,8 +570,8 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 lon, lat, label, _ = maps.resolve_point(src.where)
                 locs[u["id"]] = {"src": f"{u['id']}_loc.png", "label": src.where_label or label or ""}
                 locator.make(lon, lat, pub / locs[u["id"]]["src"])
-        if photo_errors:
-            raise ValueError(f"{len(photo_errors)} photo(s) refused: " + " | ".join(photo_errors))
+        if now_errors:
+            raise ValueError(f"{len(now_errors)} photo(s) refused: " + " | ".join(now_errors))
         card_bg = {}
         for u, nxt in zip(lay["units"], lay["units"][1:]):  # chapter cards over a blurred look at what comes next
             if names_only or u["kind"] != "chapter_card" or nxt["id"] not in media_files:

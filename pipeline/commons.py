@@ -181,10 +181,10 @@ def quality(img: Image.Image) -> dict:
             "contrast": ImageStat.Stat(small).stddev[0]}
 
 
-def check_quality(img: Image.Image, ref: str) -> dict:
+def check_quality(img: Image.Image, ref: str, min_long: int = MIN_LONG_SIDE) -> dict:
     """Raise for a photo that would look blurry on screen; returns its measurements."""
     q = quality(img)
-    if q["long"] < MIN_LONG_SIDE:
+    if q["long"] < min_long:
         raise ValueError(f"{ref}: {img.width}x{img.height} px is too small for a 1080p frame - choose a larger file")
     if q["detail"] < MIN_DETAIL:
         raise ValueError(f"{ref}: soft or upscaled (detail ratio {q['detail']:.2f} < {MIN_DETAIL}) - it looks blurry "
@@ -224,18 +224,23 @@ def negative(img: Image.Image) -> Image.Image:
 
 
 def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
-            restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None) -> Image.Image:
+            restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None,
+            min_long: int = MIN_LONG_SIDE) -> Image.Image:
     """The source photo cleaned for the screen: cropped, enlarged or rebuilt, its colours repaired, its quality checked.
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
     crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
     restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked.
-    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide."""
+    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. min_long: smallest long side allowed (px)."""
     img = Image.open(src).convert("RGB")
     if restore:
         import photo_enhance
         l, t, r, b = crop or (0.0, 0.0, 1.0, 1.0)
+        if max((r - l) * img.width, (b - t) * img.height) < 0.7 * max(img.size):
+            # A small part of a big scan (one half of a stereo card): cut it out first, so that the rebuild works on the part.
+            # Rebuilt as a whole, the part came out 908 px wide and was refused (Eastern Montana, 2026-12-22).
+            src, crop, l, t, r, b = _part(src, img, (l, t, r, b)), None, 0.0, 0.0, 1.0, 1.0
         for long_side in photo_enhance.RESTORE_LONG:  # the softer the scan, the smaller it is made before the rebuild
             img = Image.open(photo_enhance.upscale(src, long_side)).convert("RGB")
             part = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
@@ -260,7 +265,7 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
     elif grey_and_dim(img):  # old aerial scans whose snow came out mid-grey (Fort Peck, February 1936)
         img = ImageOps.autocontrast(img, cutoff=0.4)
     try:
-        q = check_quality(img, ref or src.name)
+        q = check_quality(img, ref or src.name, min_long)
     except ValueError as e:
         if strict:
             raise
@@ -272,9 +277,34 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
     return negative(img) if plate else img
 
 
+def _part(src: Path, img: Image.Image, box: tuple[float, float, float, float]) -> Path:
+    """The cropped area as a file of its own (cached): the enlarger works on files."""
+    l, t, r, b = box
+    out = CACHE_DIR / "upscaled" / f"{hashlib.sha1(src.read_bytes()).hexdigest()[:20]}_{'_'.join(str(round(v * 1000)) for v in box)}.jpg"
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height))).save(out, "JPEG", quality=95)
+    return out
+
+
+BOARD_PANEL = {2: (820, 680), 3: (540, 680)}  # px of one picture on a board of two or three (remotion BoardScene)
+
+
+def options(shot, upscale: bool) -> dict:
+    """What picture() needs from a photo shot or a board panel (a schema object, or its dict in script.json). The render and
+    tools/photo_probe.py both take it from here, so that they judge the same picture (2026-12-22: the probe passed seven
+    pictures that the render refused)."""
+    def of(name: str):
+        return shot.get(name) if isinstance(shot, dict) else getattr(shot, name, None)
+    return {"upscale": bool(upscale), "crop": of("photo_crop"), "restore": bool(of("photo_restore")),
+            "faded": bool(of("photo_unfade")), "plate": bool(of("photo_negative")), "wide": of("photo_wide")}
+
+
 def panel(src: Path, out: Path, size: tuple[int, int], **kw) -> None:
-    """One picture of a board (Shot.board): cleaned like any photo, then cut to the panel around its middle."""
-    img = ImageOps.fit(picture(src, **kw), (round(size[0] * 1.15), round(size[1] * 1.15)), Image.LANCZOS)
+    """One picture of a board (Shot.board): cleaned like any photo, then cut to the panel around its middle. It is smaller on
+    screen than a photo shot, so a smaller picture is sharp enough."""
+    wide, high = round(size[0] * 1.15), round(size[1] * 1.15)
+    img = ImageOps.fit(picture(src, min_long=max(wide, high), **kw), (wide, high), Image.LANCZOS)
     img.save(out, "JPEG", quality=90)
 
 

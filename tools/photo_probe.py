@@ -7,6 +7,7 @@ Reads tools/photo_probe.txt, one entry per line:
   r:File title         one file, also rebuilt like Shot.photo_restore (Real-ESRGAN) at several sizes
   e:episode-slug       every photo shot of the episode's script.json, cropped, rebuilt and checked exactly as the render does
                        (a picture that the render would refuse says REFUSED); its number on the sheet = its line in the report
+  e:slug c02p06s04,c08p08s02b3   only these shots (b3 = third picture of a board)
 Writes out/report.txt (detail ratio, size, licence, title; OK = passes commons.check_quality) and out/sheet_NN.jpg,
 contact sheets of the files that pass, numbered as in the report.
 """
@@ -66,29 +67,39 @@ report, passing, n = [], [], 0
 for e in entries:
     kind, _, arg = e.partition(":")
     if kind == "e":
-        script = json.loads((ROOT / "episodes" / arg / "script.json").read_text(encoding="utf-8"))
+        slug, _, names = arg.partition(" ")
+        only = set(names.replace(",", " ").split())
+        script = json.loads((ROOT / "episodes" / slug / "script.json").read_text(encoding="utf-8"))
         report.append(f"== {e}")
         for ci, ch in enumerate(script["chapters"], 1):
             for pi, para in enumerate(ch["paragraphs"], 1):
-                pics = [(f"s{si:02d}", sh) for si, sh in enumerate(para["shots"], 1) if sh.get("type") == "photo"]
-                pics += [(f"s{si:02d}b{bi}", b) for si, sh in enumerate(para["shots"], 1) if sh.get("board")
-                         for bi, b in enumerate(sh["board"]["panels"], 1)]
-                for si, sh in pics:
+                pics = [(f"s{si:02d}", sh, None) for si, sh in enumerate(para["shots"], 1) if sh.get("type") == "photo"]
+                pics += [(f"s{si:02d}b{bi}", b, commons.BOARD_PANEL[len(sh["board"]["panels"])]) for si, sh in enumerate(para["shots"], 1)
+                         if sh.get("board") for bi, b in enumerate(sh["board"]["panels"], 1)]
+                for si, sh, size in pics:
+                    ref, where = sh["photo"], f"c{ci:02d}p{pi:02d}{si}"
+                    if only and where not in only:
+                        continue
                     n += 1
-                    ref = sh["photo"]
-                    where = f"c{ci:02d}p{pi:02d}{si}"
+                    opts, out_jpg = commons.options(sh, script.get("photo_upscale")), OUT / "tmp.jpg"
                     try:
                         path, _ = commons.fetch(ref)
-                        out_jpg = OUT / "tmp.jpg"
-                        fit = commons.prepare(path, out_jpg, OUT / "tmp_bg.jpg", ref, strict=False, upscale=bool(script.get("photo_upscale")),
-                                              crop=sh.get("photo_crop"), restore=bool(sh.get("photo_restore")), faded=bool(sh.get("photo_unfade")),
-                                              plate=bool(sh.get("photo_negative")), wide=sh.get("photo_wide"))
+                        big = Image.open(path)
+                        for strict in (True, False):  # as the render does it; a refused one is made anyway, for the sheet
+                            try:
+                                if size:
+                                    fit = commons.panel(path, out_jpg, size, ref=ref, strict=strict, **opts) or "panel"
+                                else:
+                                    fit = commons.prepare(path, out_jpg, OUT / "tmp_bg.jpg", ref, strict=strict, **opts)
+                                why = "" if strict else why
+                                break
+                            except ValueError as exc:
+                                if not strict:
+                                    raise
+                                why = str(exc).partition(ref + ": ")[2][:60]
                         img = Image.open(out_jpg).convert("RGB")
                         img.load()
-                        big = Image.open(path)
-                        q = commons.quality(img)
-                        ok = q["detail"] >= commons.MIN_DETAIL
-                        report.append(f"{n:4d} {'OK  ' if ok else 'REFUSED'} {q['detail']:.2f} {where} {fit:7} source {big.width}x{big.height} -> {img.width}x{img.height} {ref[:90]}")
+                        report.append(f"{n:4d} {'REFUSED ' + why if why else 'OK'} | {where} {fit:7} source {big.width}x{big.height} -> {img.width}x{img.height} {ref[:90]}")
                         passing.append((n, img))
                     except Exception as exc:  # noqa: BLE001
                         report.append(f"{n:4d} REFUSED {where} {ref[:90]}: {str(exc)[:200]}")

@@ -61,7 +61,8 @@ def main():
                     rows.append(f"| {n} | c{ci:02d}p{pi:02d} | stat card | {text} | {s.stat.source or ''} | |")
                 if s.chart:
                     n += 1
-                    vals = ", ".join(f"{k} {v:g}" for k, v in s.chart.data)
+                    d = s.chart.data
+                    vals = ", ".join(f"{k} {v:g}" for k, v in d) if len(d) <= 12 else f"{len(d)} values, {d[0][0]}-{d[-1][0]}"
                     rows.append(f"| {n} | c{ci:02d}p{pi:02d} | chart | {s.chart.title}: {vals} | {s.chart.source or ''} | |")
                 for st in (s.map.steps if s.map else []):
                     if st.living:

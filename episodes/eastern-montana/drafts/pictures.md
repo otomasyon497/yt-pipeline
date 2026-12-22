@@ -47,3 +47,19 @@ topo:MT_Nashua_472866_1914_62500 over the dam (-106.405, 48.0325, 0.17). Living 
 | P42-P43 | Yellowstone bison released at Ft. Peck Indian Reservation (4) / (5) / (7), First Yellowstone bison out of the trailer ... (NPS, 19 Aug 2019, 7,000-8,600 px) | bison come back to the tribes: a strong picture for "the land rush ran backwards" |
 Still missing: a homestead family of the 1910s, a railroad poster, Barnum Brown at Hell Creek, Ingomar, a road sign of the ranchers, a one-room school (try the Commons
 search again when it answers; Library of Congress pictures are often on Commons).
+
+## Second round (2026-12-22 17:35 TR; titles on Commons, licence checked by the finder)
+| Sentence | File on Commons | Note |
+|---|---|---|
+| P6 | Hancock homestead. Settler from Benson, Minn.jpg (3000 px, 27 June 1910) | a homesteader before the shack at Sun River, Montana: say the place and the year |
+| P6 | RPPC View of Havre Montana A.jpg (13123 px, old postcard) | the town of Havre |
+| P7, P42 | Fort Peck Indian Reservation, 1934 - DPLA (16029 px); Fort Peck Indian Reservation, 1942 - DPLA (8143 px) | the reservation's own maps |
+| P7 or P39 | Sioux in Flaxfield LCCN2014694177.jpg (5816 px, 1910) | Fort Peck Reservation |
+| P29 | Street in Wolf Point Montana (1941).jpg (4086 px); Wolf Point Montana Depot.jpg (4032 px, today) | |
+| P27 or P28 | Wreck of the Great Northern Fast Mail train at Wolf Point, Montana, 1934 (8633 px) | another railroad: only for "the trains" in general |
+| P12 | Terry Badlands, Montana.jpg (20120 px, 2020) | |
+| P42 | Poplar River on Fort Peck Reservation (38194162475).jpg (3504 px, 2005) | |
+Category names that exist (api: categoryinfo): Laton Alton Huffman, Paintings by Karl Bodmer, Crow people, Plenty Coups, Little Wolf, Fort Robinson, Sheep shearing in the
+United States, Sheep in Montana, Cattle in Montana, Ranches in Montana, Agriculture in Montana, One-room schoolhouses in Montana, Montana in the 1910s, Abandoned
+buildings in Montana, County courthouses in Montana, Grain elevators in Montana, U.S. Route 2 in Montana, Montana Highway 200, Bank runs, Bison skulls, Prairie fires,
+Cape Air, Boeing B-52C Stratofortress, United States Food Administration posters, Milwaukee Road electric locomotives, Lame Deer/Poplar/Colstrip/Hysham/Malta, Montana.

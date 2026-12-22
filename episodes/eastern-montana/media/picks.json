@@ -1,15 +1,33 @@
 {
  "plow_photo": {
   "file": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
-  "row": "mt3/agri#2"
+  "row": "mt3/agri#2",
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.98
+  ]
  },
  "homestead1910": {
   "file": "File:Hancock homestead. Settler from Benson, Minn.jpg",
-  "row": "mt3/agri#28"
+  "row": "mt3/agri#28",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.96
+  ]
  },
- "shack2": {
+ "thoeny": {
   "file": "File:Thoeny, Montana July 1919.jpg",
-  "row": "mt3/m1919#2"
+  "row": "mt3/m1919#2",
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.98
+  ]
  },
  "little_wolf": {
   "file": "File:Little Coyote and Morning Star.jpg",
@@ -21,11 +39,23 @@
  },
  "sheep": {
   "file": "File:Thousands of sheep on one of the large ranches of Montana, by H.C. White Co..jpg",
-  "row": "mt3/m1910s#16"
+  "row": "mt3/m1910s#16",
+  "crop": [
+   0.085,
+   0.45,
+   0.49,
+   0.88
+  ]
  },
- "ranch": {
+ "ranch_old": {
   "file": "File:A frontier ranch, eastern Montana LCCN2012649611.jpg",
-  "row": "mt3/ranches#1"
+  "row": "mt3/ranches#1",
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.96
+  ]
  },
  "school2": {
   "file": "File:Thornwood School Montana.jpg",
@@ -33,37 +63,41 @@
  },
  "graffiti": {
   "file": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
-  "row": "mt3/oneroom#1"
+  "row": "mt3/oneroom#1",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.97
+  ]
  },
  "elevator": {
   "file": "File:A grain elevator in Plentywood, Montana. The tallest structure in town..jpg",
   "row": "mt3/elevators#1"
  },
- "road": {
+ "road1973": {
   "file": "File:RANCH ROAD NEAR COLSTRIP - NARA - 549235.jpg",
-  "row": "mt3/ranches#14"
+  "row": "mt3/ranches#14",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.97
+  ]
  },
  "last2": {
   "file": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg",
   "row": "mt3/abandoned#2"
- },
- "abandoned2": {
-  "file": "File:Weathered Montana.jpg",
-  "row": "mt3/abandoned#23"
  },
  "abandoned3": {
   "file": "File:Abandoned Farmstead (13106277905).jpg",
   "row": "mt3/abandoned#1"
  },
  "cattle_grass": {
-  "file": "File:Cattle Grazing - Montana - DPLA - 0fdc8883e6b5a99c1dfe569c5f5292bd.jpg",
-  "row": "mt3/cattle#20"
- },
- "cattle_b": {
   "file": "File:American Indian (37950124055).jpg",
   "row": "mt3/cattle#16"
  },
- "rancher": {
+ "ranch": {
   "file": "File:20220524-FPAC-PJK-0134 TONED.jpg",
   "row": "mt3/cattle#7"
  },
@@ -93,7 +127,13 @@
  },
  "slide_after": {
   "file": "File:Aerial Fort Peck Dam after slide B.jpg",
-  "row": "mt/fpeck#2"
+  "row": "mt/fpeck#2",
+  "crop": [
+   0.03,
+   0.03,
+   0.96,
+   0.95
+  ]
  },
  "dam_air": {
   "file": "File:USACE Fort Peck Dam.jpg",
@@ -101,19 +141,43 @@
  },
  "site1936": {
   "file": "File:Montana - Glasgow - NARA - 23941941.jpg",
-  "row": "mt/fpeck#14"
+  "row": "mt/fpeck#14",
+  "crop": [
+   0.1,
+   0.12,
+   0.9,
+   0.9
+  ]
  },
  "camps1936": {
   "file": "File:Montana - Glasgow - NARA - 23941939.jpg",
-  "row": "mt/fpeck#13"
+  "row": "mt/fpeck#13",
+  "crop": [
+   0.1,
+   0.1,
+   0.9,
+   0.88
+  ]
  },
  "site1936b": {
   "file": "File:Montana - Glasgow - NARA - 23941937.jpg",
-  "row": "mt/fpeck#12"
+  "row": "mt/fpeck#12",
+  "crop": [
+   0.1,
+   0.12,
+   0.9,
+   0.9
+  ]
  },
  "glasgow1936": {
   "file": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
-  "row": "mt/glasgow#12"
+  "row": "mt/glasgow#12",
+  "crop": [
+   0.0,
+   0.03,
+   1.0,
+   0.93
+  ]
  },
  "fp_map1934": {
   "file": "File:Fort Peck Indian Reservation, 1934 - DPLA - 1c35bbedf0e5734ebdfa1ba1ed3f18e0.jpg",

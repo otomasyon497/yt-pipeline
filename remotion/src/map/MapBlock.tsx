@@ -631,7 +631,14 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	const cornerKey = JSON.stringify(cornerCtx);
 	// A living map's panel is a corner overlay of the map itself: names keep clear of it the same way.
 	const cornerWins = useMemo(
-		() => [...cornerCtx, ...data.elements.flatMap((el) => (el.kind === 'living' ? [{from: el.in, to: el.out, box: livingBox(el.side)}] : []))],
+		() => [
+			...cornerCtx,
+			...data.elements.flatMap((el) => (el.kind === 'living' ? [{from: el.in, to: el.out, box: livingBox(el.side)}] : [])),
+			// The rain map's legend too, as long as that layer is on (the first test hid half of "WYOMING" under it, 2026-12-22).
+			...[...data.layers]
+				.sort((a, b) => a.f - b.f)
+				.flatMap((l, i, all) => (l.layer === 'rain' ? [{from: l.f, to: (all[i + 1]?.f ?? 1e9) + 18, box: rainBox(data.safeBottom)}] : [])),
+		],
 		[cornerKey, data],
 	);
 	// Label placement per "epoch" (camera arrivals and label appearances), kept stable between epochs.
@@ -1053,7 +1060,8 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	// Spotlight: the land around a subject region dims, so the region reads without a heavy fill (2026-12-07 look).
 	// A comparison shape (white dashes) dims its surroundings too: alone on light relief its dashes vanished (Mojave
 	// render 4, 1:20 / 2:48 / 7:20 / 8:06 / 11:40 / 16:50: "the marked area does not show on the light map").
-	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0)));
+	// On the rain map the colours outside the region carry the message and must match the legend: hardly any dimming there.
+	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain);
 
 	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
 	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
@@ -1212,7 +1220,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					}
 					const color = isComparison(el) ? '#ffffff' : style.tints[el.tint];
 					const age = frame - el.in;
-					const fill = smooth(8, 26, age) * visible[i] * (1 - 0.6 * big);
+					const fill = smooth(8, 26, age) * visible[i] * (1 - 0.6 * big) * (1 - 0.7 * rain);
 					const inner = dec.inner.length ? pathOf(dec.inner, xf, offsets, false) : '';
 					const step = 13 * S;
 					return (
@@ -1836,11 +1844,16 @@ const Choropleth: React.FC<{el: ChoroplethEl; items: {t: number | null; rings: R
 );
 
 // The classes of the rain map: one swatch each, the inches written on the edges between them.
+const RAIN_W = 74;
+const rainBox = (bottom: number): Box => [54, H - bottom - 176, 70 + 52 + 7 * (RAIN_W + 2) + 16, H - bottom + 6];
 const RainLegend: React.FC<{spec: NonNullable<MapBlockData['rain']>; style: MapStyle; fade: number; bottom: number}> = ({spec, style, fade, bottom}) => {
-	const w = 74;
+	const w = RAIN_W;
 	return (
 		<div style={{position: 'absolute', left: 70, bottom: bottom + 10, opacity: fade, backgroundColor: style.panel, padding: '18px 26px 16px', borderRadius: 10, fontFamily: body, color: style.label}}>
-			<div style={{fontWeight: 700, fontSize: 30}}>{spec.title}</div>
+			<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', whiteSpace: 'nowrap'}}>
+				<span style={{fontWeight: 700, fontSize: 28}}>{spec.title}</span>
+				<span style={{fontWeight: 600, fontSize: 24, opacity: 0.8}}>{spec.unit}</span>
+			</div>
 			<div style={{display: 'flex', gap: 2, margin: '14px 0 6px'}}>
 				{spec.colors.map((c, i) => (
 					<div key={c} style={{width: w, height: 24, backgroundColor: c, borderRadius: i === 0 ? '4px 0 0 4px' : i === spec.colors.length - 1 ? '0 4px 4px 0' : 0}} />
@@ -1852,7 +1865,6 @@ const RainLegend: React.FC<{spec: NonNullable<MapBlockData['rain']>; style: MapS
 						{e}
 					</span>
 				))}
-				<span style={{position: 'absolute', right: 0, fontWeight: 500, fontSize: 20, bottom: 0}}>{spec.unit}</span>
 			</div>
 		</div>
 	);

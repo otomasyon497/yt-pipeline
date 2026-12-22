@@ -22,10 +22,10 @@ wolf1941 | mt2/wolf | 6 |  | restore wide=0.45
 slide_before | mt/fpeck | 1
 slide_after | mt/fpeck | 2 | 0.03,0.03,0.96,0.95
 dam_air | mt/fpeck | 17 |  | wide=0.3
-site1936 | mt/fpeck | 14 | 0.10,0.12,0.90,0.90 | wide=0.7
-camps1936 | mt/fpeck | 13 | 0.10,0.10,0.90,0.86 | wide=0.6
-site1936b | mt/fpeck | 12 | 0.10,0.12,0.90,0.90 | wide=0.7
-glasgow1936 | mt/glasgow | 12 | 0.0,0.03,1.0,0.93
+site1935 | mt/fpeck | 14 | 0.10,0.12,0.90,0.90 | wide=0.7
+camps1935 | mt/fpeck | 13 | 0.10,0.10,0.90,0.86 | wide=0.6
+site1935b | mt/fpeck | 12 | 0.10,0.12,0.90,0.90 | wide=0.7
+glasgow1935 | mt/glasgow | 12 | 0.0,0.03,1.0,0.93
 fp_map1934 | mt2/fpres | 8
 fp_bison | mt2/fpres | 27 |  | wide=0.6
 bison_family | = | Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg |  | wide=0.55
@@ -90,3 +90,6 @@ wibaux_train | mt4/wibaux | 12 |  | wide=0.3
 negative1 | mt/cameron2 | 2 |  | restore negative
 negative2 | mt/cameron2 | 1 |  | restore negative
 homesteaders | mt3/agri | 2 | 0.50,0.20,0.872,0.80
+chrisman | = | Chrisman sisters by Solomon Butcher.jpg | 0.035,0.035,0.968,0.872
+bomber_crew | = | Boeing B-52F Stratofortress aircrew after mission over South-East Asia c1966.JPG | 0.095,0.10,0.625,0.954
+dam_workers | = | Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg | 0.471,0.0,1.0,1.0 | restore

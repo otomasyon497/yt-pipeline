@@ -28,8 +28,8 @@ topo:MT_Nashua_472866_1914_62500 over the dam (-106.405, 48.0325, 0.17). Living 
 | P12 | Badlands.Seen.From.Logan.Ave.JPG, Terry.From.WSA.JPG (2592 px) | Terry today |
 | P9b-P13 | Corn withered by the heat and chewed by grasshoppers, 8b28062.jpg (7524 px) | near Terry, July 1936: the year MUST be on screen, never as 1919 |
 | P15 | USACE Fort Peck Dam.jpg (1500 px, 1994); Fort Peck Dam (Fort Peck Montana) 1986 01.jpg (1397 px) | from the air |
-| P15-P16 | Montana - Glasgow - NARA - 23941939.jpg, 23941941, 23941937 (4385 px) | the dam site and its camps from the air, 16 Feb 1936; crop the caption border |
-| P15 or P29 | Montana - Glasgow - NARA - 23941935 (cropped).jpg (2531 px) | the town of Glasgow from the air, 16 Feb 1936 |
+| P15-P16 | Montana - Glasgow - NARA - 23941939.jpg, 23941941, 23941937 (4385 px) | the dam site and its camps from the air, 16 Feb 1935; crop the caption border |
+| P15 or P29 | Montana - Glasgow - NARA - 23941935 (cropped).jpg (2531 px) | the town of Glasgow from the air, 16 Feb 1935 |
 | P17 | Aerial Fort Peck Dam before slide B.jpg (2100 px, 29 June 1938) and Aerial Fort Peck Dam after slide B.jpg (3033 px, Sept 1938) | THE PAIR: before, then after |
 | P19-P21 | Glasgowafb-11aug1996.jpg (714 px) | too small, use NAIP instead |
 | P25 | Dry Arm (8589588537).jpg, Cabin Coulee Thunderstorm (48433188642).jpg, CMR Pronghorn USFWS.jpg | Garfield County grass, storm, pronghorn |

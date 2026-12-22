@@ -415,7 +415,7 @@
             "name": "Glasgow",
             "lon": -106.6367,
             "lat": 48.197,
-            "kind": "pin",
+            "kind": "city",
             "label": "Glasgow"
            }
           ],
@@ -423,11 +423,11 @@
            {
             "where": [
              -105.9,
-             47.35
+             46.45
             ],
-            "value": "13 IN",
+            "value": "13 INCHES",
             "color": "white",
-            "label": "GLASGOW, A YEAR"
+            "label": "A YEAR IN GLASGOW"
            }
           ]
          },
@@ -442,41 +442,34 @@
             "name": "Glasgow",
             "lon": -106.6367,
             "lat": 48.197,
-            "kind": "pin",
+            "kind": "city",
             "label": "Glasgow"
-           },
-           {
-            "name": "Iowa",
-            "lon": -93.6091,
-            "lat": 41.9,
-            "kind": "pin",
-            "label": "Iowa"
            }
           ],
           "callouts": [
            {
             "where": [
              -105.9,
-             47.35
+             46.45
             ],
-            "value": "13 IN",
+            "value": "13 INCHES",
             "color": "white",
-            "label": "GLASGOW, A YEAR"
+            "label": "A YEAR IN GLASGOW"
            },
            {
             "where": [
              -93.6,
-             40.9
+             42.0
             ],
-            "value": "36 IN",
+            "value": "36 INCHES",
             "color": "white",
-            "label": "CENTRAL IOWA, A YEAR"
+            "label": "A YEAR IN CENTRAL IOWA"
            }
           ],
           "view": {
-           "lon": -101.25,
-           "lat": 45.502,
-           "span": 32.73
+           "lon": -102.696,
+           "lat": 46.069,
+           "span": 27.569
           }
          }
         ],
@@ -1380,16 +1373,36 @@
            "lat": 47.0,
            "span": 18.972
           },
-          "layer": "rain",
           "highlight": [
            "file:region.geojson@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.4,
+             46.9
+            ],
+            "value": "6 OF 8 YEARS",
+            "color": "blue",
+            "label": "WETTER THAN NORMAL, 1909 TO 1916"
+           }
           ]
          },
          {
           "at": "and that same summer",
-          "layer": "rain",
           "highlight": [
            "file:region.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.4,
+             46.9
+            ],
+            "value": "SUMMER 1917",
+            "color": "red",
+            "label": "THE DRY YEARS BEGIN"
+           }
           ],
           "view": {
            "lon": -106.52,
@@ -1732,8 +1745,14 @@
       {
        "type": "photo",
        "at": "to look for pictures",
-       "photo": "File:MISSING chrisman",
-       "on_screen_text": "Four sisters who homesteaded in Nebraska, 1886"
+       "photo": "File:Chrisman sisters by Solomon Butcher.jpg",
+       "on_screen_text": "The Chrisman sisters, Nebraska homesteaders, 1886",
+       "photo_crop": [
+        0.035,
+        0.035,
+        0.968,
+        0.872
+       ]
       },
       {
        "type": "photo",
@@ -2055,18 +2074,11 @@
        }
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "By the summer of",
-       "photo": "File:Montana - Glasgow - NARA - 23941941.jpg",
-       "photo_wide": 0.7,
-       "year": 1936,
-       "on_screen_text": "The dam site from the air, February 1936",
-       "photo_crop": [
-        0.1,
-        0.12,
-        0.9,
-        0.9
-       ]
+       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
+       "film_start": 143.0,
+       "film_year": 1937
       },
       {
        "type": "map",
@@ -2117,7 +2129,7 @@
        "at": 0,
        "photo": "File:Montana - Glasgow - NARA - 23941939.jpg",
        "photo_wide": 0.6,
-       "on_screen_text": "The workers' camps beside the dam, February 1936",
+       "on_screen_text": "The workers' camps beside the dam, February 1935",
        "photo_crop": [
         0.1,
         0.1,
@@ -2133,11 +2145,17 @@
        "on_screen_text": "The spillway of Fort Peck Dam, under construction"
       },
       {
-       "type": "film",
+       "type": "photo",
        "at": "so for a short",
-       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
-       "film_start": 146.5,
-       "film_year": 1937
+       "photo": "File:Montana - Glasgow - NARA - 23941941.jpg",
+       "photo_wide": 0.7,
+       "on_screen_text": "The dam site from the air, February 1935",
+       "photo_crop": [
+        0.1,
+        0.12,
+        0.9,
+        0.9
+       ]
       }
      ]
     },
@@ -2241,10 +2259,10 @@
         "lat": 48.03,
         "span": 0.08,
         "at": "work. The jobs were",
-        "then": "1936",
+        "then": "1935",
         "label": "THE CAMPS"
        },
-       "on_screen_text": "The camps in February 1936",
+       "on_screen_text": "The camps in February 1935",
        "photo_crop": [
         0.1,
         0.12,
@@ -5884,7 +5902,7 @@
         "panels": [
          {
           "photo": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
-          "label": "The homesteaders",
+          "label": "Homesteaders, 1908",
           "photo_crop": [
            0.5,
            0.2,
@@ -5893,13 +5911,26 @@
           ]
          },
          {
-          "photo": "File:MISSING dam_workers",
-          "label": "The dam builders",
-          "at": "dam builders and the"
+          "photo": "File:Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
+          "label": "Fort Peck Dam, 1930s",
+          "photo_crop": [
+           0.471,
+           0.0,
+           1.0,
+           1.0
+          ],
+          "at": "dam builders and the",
+          "photo_restore": true
          },
          {
-          "photo": "File:MISSING bomber_crew",
-          "label": "The bomber crews",
+          "photo": "File:Boeing B-52F Stratofortress aircrew after mission over South-East Asia c1966.JPG",
+          "label": "A B-52 crew, 1966",
+          "photo_crop": [
+           0.095,
+           0.1,
+           0.625,
+           0.954
+          ],
           "at": "bomber crews all came"
          }
         ],

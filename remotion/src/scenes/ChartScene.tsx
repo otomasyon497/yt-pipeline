@@ -1,7 +1,7 @@
 import {CardDrift} from '../components/CardDrift';
 import {Graticule} from '../components/Graticule';
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, useCurrentFrame, interpolateColors} from 'remotion';
 import {body, clamp01, colors, display, easeOut} from '../theme';
 import type {ChartSpec} from '../types';
 
@@ -263,8 +263,8 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 				const inRun = i >= f0 && i <= f1;
 				const isNamed = !!chart.stress?.labels.includes(label);
 				return (
-					<g key={`${label}${i}`} opacity={isNamed ? 1 : 1 - 0.66 * named}>
-						<rect x={cx(i) - w / 2} y={y} width={w} height={Math.max(base - y, 0)} rx={few ? 5 : 1.5} fill={v >= normal ? BLUE : WARM} opacity={inRun ? 1 : 1 - 0.68 * grey} />
+					<g key={`${label}${i}`}>
+						<rect x={cx(i) - w / 2} y={y} width={w} height={Math.max(base - y, 0)} rx={few ? 5 : 1.5} fill={v >= normal ? BLUE : WARM} opacity={(inRun ? 1 : 1 - 0.68 * grey) * (isNamed ? 1 : 1 - 0.66 * named)} />
 						{/* The numbers stand in one row at the foot of the columns: above them they would cross the normal line. */}
 						{few ? (
 							<text
@@ -272,15 +272,16 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 								y={base - yOf(v) > 90 ? base - 24 : yOf(v) - 18}
 								fontFamily={display}
 								fontSize={Math.min(68, pitch * 0.42) * (isNamed ? 1 + 0.16 * named : 1)}
-								fill={base - yOf(v) > 90 ? colors.bg : colors.text}
+								// Dark on the full colour, light once the column has stepped back: dark on a dimmed column could not be read.
+								fill={base - yOf(v) > 90 ? interpolateColors(isNamed ? 0 : named, [0, 1], [colors.bg, colors.text]) : colors.text}
 								textAnchor="middle"
-								opacity={clamp01((p - 0.7) / 0.3)}
+								opacity={clamp01((p - 0.7) / 0.3) * (isNamed ? 1 : 1 - 0.4 * named)}
 							>
 								{num(v, dec)}
 							</text>
 						) : null}
 						{few || Number(label) % 20 === 0 ? (
-							<text x={cx(i)} y={base + 48} fontFamily={body} fontWeight={600} fontSize={few ? 36 : 30} fill={few ? colors.text : colors.muted} textAnchor="middle" opacity={clamp01((frame - (few ? t0(i) : 14)) / 10)}>
+							<text x={cx(i)} y={base + 48} fontFamily={body} fontWeight={600} fontSize={few ? 36 : 30} fill={few ? colors.text : colors.muted} textAnchor="middle" opacity={clamp01((frame - (few ? t0(i) : 14)) / 10) * (isNamed ? 1 : 1 - 0.5 * named)}>
 								{label}
 							</text>
 						) : null}

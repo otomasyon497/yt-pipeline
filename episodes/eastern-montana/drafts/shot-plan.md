@@ -37,7 +37,7 @@ then-and-now, one year stamp. Picture names and licences: pictures.md. Working s
 - P11 Cameron's pictures on a board | P12 Terry THEN AND NOW, Prairie County 3,941 -> 1,112, median age 57.8 | P13 question over the empty house
 - P14 82,000 came, 70,000 left | "And yet, twice more" map to the dam and the base
 - P15 dam from the air | "and the water behind" whole lake, 134 miles | "In 1933, in the" OLD MAP TO TODAY, 1914 -> 2021 | "By the summer of" film c. 1937 or NARA air photo 1936, 10,546 against 11,181
-- P16 NARA air photo of the camps, 16 Feb 1936 | "That November, a photograph" the spillway (never the LIFE cover) | P17 before / after the slide, 1938; "Eight of them died" 8 and 6
+- P16 NARA air photo of the camps, 16 Feb 1935 | "That November, a photograph" the spillway (never the LIFE cover) | P17 before / after the slide, 1938; "Eight of them died" 8 and 6
 - P18 lake at rest | P19 B-52 (US Air Force) and the base from the air; arrow north | P20 St. Marie from the air: 1,225 homes, $424 each | P21 closer: rows of empty houses, 489
 - P22 cattle and rider, then Garfield County
 - P23 ranch over Manhattan (e) | P24 thirty squares, then one (e); cattle | P25 Garfield + Delaware + Rhode Island; 61 cattle a person; "Its most famous" T. rex, pin north of Jordan

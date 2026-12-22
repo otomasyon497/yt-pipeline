@@ -159,7 +159,7 @@
   "row": "mt/fpeck#17",
   "wide": 0.3
  },
- "site1936": {
+ "site1935": {
   "file": "File:Montana - Glasgow - NARA - 23941941.jpg",
   "row": "mt/fpeck#14",
   "crop": [
@@ -170,7 +170,7 @@
   ],
   "wide": 0.7
  },
- "camps1936": {
+ "camps1935": {
   "file": "File:Montana - Glasgow - NARA - 23941939.jpg",
   "row": "mt/fpeck#13",
   "crop": [
@@ -181,7 +181,7 @@
   ],
   "wide": 0.6
  },
- "site1936b": {
+ "site1935b": {
   "file": "File:Montana - Glasgow - NARA - 23941937.jpg",
   "row": "mt/fpeck#12",
   "crop": [
@@ -192,7 +192,7 @@
   ],
   "wide": 0.7
  },
- "glasgow1936": {
+ "glasgow1935": {
   "file": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
   "row": "mt/glasgow#12",
   "crop": [
@@ -623,5 +623,36 @@
    0.872,
    0.8
   ]
+ },
+ "chrisman": {
+  "file": "File:Chrisman sisters by Solomon Butcher.jpg",
+  "row": "=#Chrisman sisters by Solomon Butcher.jpg",
+  "crop": [
+   0.035,
+   0.035,
+   0.968,
+   0.872
+  ]
+ },
+ "bomber_crew": {
+  "file": "File:Boeing B-52F Stratofortress aircrew after mission over South-East Asia c1966.JPG",
+  "row": "=#Boeing B-52F Stratofortress aircrew after mission over South-East Asia c1966.JPG",
+  "crop": [
+   0.095,
+   0.1,
+   0.625,
+   0.954
+  ]
+ },
+ "dam_workers": {
+  "file": "File:Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
+  "row": "=#Fort Peck Dam (Fort Peck Montana) Spillway 01.jpg",
+  "crop": [
+   0.471,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "restore": true
  }
 }

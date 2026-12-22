@@ -46,6 +46,8 @@ INFO = dict(action="query", prop="imageinfo", iiprop="url|extmetadata|size|media
 def commons(q, kind, n):
     ft = {"image": " filetype:bitmap", "video": " filetype:video", "all": ""}[kind]
     d = _json(COMMONS, generator="search", gsrnamespace=6, gsrlimit=n * 3, gsrsearch=q + ft, **INFO)
+    if "error" in d:
+        raise SystemExit(f"Commons did not search ({d['error'].get('code')}): ask again later, or use --category")
     return _files(sorted(d.get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 0)))[:n]
 
 

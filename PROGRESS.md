@@ -2226,3 +2226,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   framed, soft ones `restore`; cover_photo.json written (82,000 CAME / 70,000 LEFT; THE MIDDLE OF NOWHERE; relief BIGGER THAN ENGLAND). Keys still
   open: dam_workers, bomber_crew, chrisman (search run 51091334078). THEN: build_script, episode_check, `gh workflow run render.yml -f slug=eastern-montana
   -f stills=<seconds>`, look, ONE render.
+- 2026-12-22 18:42 TR: Eastern Montana: all 92 picks filled (last three: Chrisman sisters 1886, a B-52 crew 1966, Fort Peck spillway piers); episode_check 0 FIX.
+  Local test clip of the new scenes caught and fixed: rain legend covered a state name (legend box now blocks names), its unit ran into "45", the dimmed
+  outside did not match the legend, dimmed chart numbers unreadable, board starts with empty frames. FACT FIX: the NARA aerials say 2-16-35 = Feb 1935, not
+  1936 (titles, then-and-now). photo_probe / find_media now say NOT SEARCHED when Commons' search is overloaded. Stories 18:00-18:04 are live (Meta calendar).
+  NEXT: stills run of eastern-montana on GitHub (97 seconds), look, then ONE render.

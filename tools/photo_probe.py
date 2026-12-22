@@ -29,16 +29,20 @@ UA = commons.UA
 
 
 def get(params: dict) -> dict:
+    """{"failed": why} when Commons never answered: an overloaded search is not an empty one (2026-12-22, five searches in a
+    row reported "0 files"). Categories (c:) still answer then."""
+    why = "no answer"
     for attempt in range(6):
         try:
             j = requests.get(API, params={**params, "format": "json"}, headers=UA, timeout=90).json()
             if "error" not in j:
                 return j
-            print("api error", j["error"].get("code"))
+            why = j["error"].get("code", why)
+            print("api error", why)
         except (requests.RequestException, ValueError) as exc:
             print("api", exc)
         time.sleep(10 * (attempt + 1))
-    return {}
+    return {"failed": why}
 
 
 def sizes(titles: list[str]) -> dict[str, tuple[int, int, str]]:
@@ -92,6 +96,7 @@ for e in entries:
         for f in ("tmp.jpg", "tmp_bg.jpg"):
             (OUT / f).unlink(missing_ok=True)
         continue
+    j = {}
     if kind == "c":
         j = get({"action": "query", "list": "categorymembers", "cmtitle": f"Category:{arg}", "cmtype": "file",
                  "cmlimit": 500})
@@ -102,6 +107,10 @@ for e in entries:
         titles = [m["title"] for m in j.get("query", {}).get("search", [])]
     else:
         titles = [arg if arg.startswith("File:") else f"File:{arg}"]
+    if "failed" in j:
+        report.append(f"== {e}: NOT SEARCHED, Commons did not answer ({j['failed']}); ask again later or give a category (c:)")
+        print(report[-1])
+        continue
     info = sizes(titles)
     titles = [t for t in titles if t in info and max(info[t][:2]) >= 1400][:80]
     report.append(f"== {e} ({len(titles)} files)")

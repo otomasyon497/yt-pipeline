@@ -5,8 +5,8 @@ import {clamp01, colors, display, easeOut} from '../theme';
 import type {BoardSpec} from '../types';
 
 // A sentence that lists two or three things, as one picture instead of quick cuts (Eastern Montana 16:49, 2026-12-22: "the
-// homesteaders, the dam builders and the bomber crews"): every print comes in on its own word, with its name under it, and
-// keeps a slow push-in. On `leave` the pictures go out one after the other and only the empty frames stay.
+// homesteaders, the dam builders and the bomber crews"): the frames wait empty, every print fills its own on its word, with its
+// name under it, and keeps a slow push-in. On `leave` the pictures go out one after the other and the frames are empty again.
 const GAP = 46;
 const TOP = 150;
 
@@ -19,11 +19,13 @@ export const BoardScene: React.FC<{board: BoardSpec; durationFrames: number}> = 
 		<AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #151d33 0%, ${colors.bg} 75%)`}}>
 			{board.panels.map((p, i) => {
 				const come = easeOut((frame - p.from) / 14);
-				if (come <= 0) return null;
+				const waits = 0.3 * clamp01((frame - 4 - i * 4) / 12) * (1 - come);
 				const gone = board.leave === null ? 0 : clamp01((frame - board.leave - i * 7) / 16);
 				const z = 1 + 0.08 * clamp01((frame - p.from) / Math.max(1, durationFrames - p.from));
 				return (
-					<div key={p.src} style={{position: 'absolute', left: x0 + i * (w + GAP), top: TOP + 46 * (1 - come), width: w, opacity: clamp01((frame - p.from) / 9)}}>
+					<React.Fragment key={p.src}>
+					{waits > 0 ? <div style={{position: 'absolute', left: x0 + i * (w + GAP), top: TOP, width: w, height: h, boxSizing: 'border-box', border: `${PRINT_BORDER}px solid rgba(244,241,234,${waits.toFixed(3)})`}} /> : null}
+					<div style={{position: 'absolute', left: x0 + i * (w + GAP), top: TOP + 46 * (1 - come), width: w, opacity: clamp01((frame - p.from) / 9)}}>
 						<div
 							style={{
 								width: w,
@@ -42,6 +44,7 @@ export const BoardScene: React.FC<{board: BoardSpec; durationFrames: number}> = 
 						</div>
 						<div style={{width: 84 * come, height: 5, margin: '16px auto 0', backgroundColor: colors.accent, opacity: 1 - 0.7 * gone}} />
 					</div>
+					</React.Fragment>
 				);
 			})}
 		</AbsoluteFill>

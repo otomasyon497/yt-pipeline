@@ -672,6 +672,13 @@
        }
       },
       {
+       "type": "film",
+       "at": "fell on land that",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 462,
+       "film_year": 1936
+      },
+      {
        "type": "map",
        "at": "In the first of",
        "map": {
@@ -741,7 +748,7 @@
        "type": "film",
        "at": "They gave prizes for",
        "film": "archive:plow_that_broke_the_plains",
-       "film_start": 468,
+       "film_start": 486,
        "film_year": 1936
       }
      ]
@@ -1825,6 +1832,18 @@
       },
       {
        "type": "photo",
+       "at": "with two failed summers",
+       "photo": "File:A frontier ranch, eastern Montana LCCN2012649611.jpg",
+       "on_screen_text": "A cabin in eastern Montana, around 1900",
+       "photo_crop": [
+        0.01,
+        0.02,
+        0.99,
+        0.96
+       ]
+      },
+      {
+       "type": "photo",
        "at": "Would you stay and",
        "photo": "File:FRONT (EAST) AND SOUTH SIDE OF BARN - Doc Taylor Place, Barn, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1A-1.tif",
        "photo_crop": [
@@ -1985,12 +2004,12 @@
            "after": "2021-01-01/2021-12-31",
            "source": "naip",
            "label_after": "2021",
-           "until": "decided to stop the",
-           "seconds": 3.2
+           "until": "the government decided to",
+           "seconds": 2.2
           }
          },
          {
-          "at": "decided to stop the",
+          "at": "the government decided to",
           "view": {
            "lon": -106.405,
            "lat": 48.0325,
@@ -2098,8 +2117,25 @@
        "on_screen_text": "Fort Peck Dam before the slide, June 1938"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "the face of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.4,
+           "lat": 48.012,
+           "span": 0.17
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "A huge piece of",
        "photo": "File:Aerial Fort Peck Dam after slide B.jpg",
        "on_screen_text": "The dam after the slide, September 1938",
        "photo_crop": [
@@ -3792,10 +3828,69 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "Today, all of Garfield",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.647,
+           "lat": 47.408,
+           "span": 6.512
+          },
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ]
+         },
+         {
+          "at": "a hundred and eighty-five",
+          "highlight": [
+           "file:county_garfield.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Jordan",
+            "lon": -106.9099,
+            "lat": 47.3211,
+            "kind": "pin",
+            "label": "Jordan"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.55,
+             47.0
+            ],
+            "value": "185 PUPILS",
+            "color": "gold",
+            "label": "IN 7 PUBLIC SCHOOLS"
+           }
+          ],
+          "view": {
+           "lon": -106.647,
+           "lat": 47.408,
+           "span": 6.512
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and some of those",
        "photo": "File:Thornwood School Montana.jpg",
-       "on_screen_text": "An old one-room school in Montana"
+       "on_screen_text": "Thornwood, an old one-room school in eastern Montana"
       },
       {
        "type": "map",

@@ -1,7 +1,7 @@
 # San Luis Valley: three openings (2026-12-22, hook_check scores with the two paragraphs that follow; the user picks one)
 
 A (11/11) - the streets without houses (in narration.md now):
-Look down at this corner of Colorado's San Luis Valley, and you would think that somebody is building a city. There are straight streets and neat loops, and many have names, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley?
+Look down at this corner of Colorado's San Luis Valley, and you would think somebody is building a city. There are straight streets and neat loops, and even an Eleventh Street, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley?
 
 B (11/11) - the alligator in the frost:
 On a winter morning in Colorado's San Luis Valley, far below zero, an alligator was resting quietly in a pond. The valley has more land than New Jersey, and on some days it is colder than anywhere in Alaska. But that pond is fed by warm water from deep underground, and people have been fighting over the water down there since the eighties. So why does almost nobody live in the San Luis Valley?

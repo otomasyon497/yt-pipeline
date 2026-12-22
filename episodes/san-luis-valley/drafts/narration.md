@@ -7,7 +7,7 @@ LIVE facts, check again before the voice and before publishing: the aquifer (P10
 
 ## Hook (curious)
 
-P0: Look down at this corner of Colorado's San Luis Valley, and you would think that somebody is building a city. There are straight streets and neat loops, and many have names, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley? [S4]
+P0: Look down at this corner of Colorado's San Luis Valley, and you would think somebody is building a city. There are straight streets and neat loops, and even an Eleventh Street, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley? [S4: street names from TIGER/Line 2025: Eleventh St, Thirteenth St, Arapaho Ave and Sioux Ave stand in the first picture]
 
 P1: Look at the whole valley for a moment. It is flat, and the Rio Grande runs right through it. New Jersey has nine and a half million people, and this valley has about forty-seven thousand. That is fewer than it had in 1940, while the rest of Colorado now has more than five times as many people as it had back then. [S6: 8,194 against 7,355 sq mi; 46,625 (2025), 49,217 (1940); rest of Colorado 1,074,079 -> 5,965,936 = 5.6 times]
 
@@ -29,11 +29,11 @@ P8: That warm pond is a hint. There is a great deal of water under this desert, 
 
 ## 2. Water Under a Desert (curious)
 
-P9: Seen from space, the middle of this valley is covered with hundreds of green circles. Each circle is a field, and it is round because a long sprinkler arm turns slowly around its center. Potatoes need about twenty inches of water before the harvest, and a summer here brings two or three. The rest is pumped up through thousands of wells, and it grows so many potatoes that only Idaho sells more of them fresh. [S2: Colorado Sun, October 2026: 20 inches, 2 to 3 in the growing season, "thousands of wells"; KRDO 2023]
+P9: Seen from space, the middle of this valley is covered with hundreds of green circles. Each circle is a field, and it is round because a long sprinkler arm turns slowly around its center. Potatoes need about twenty inches of water before the harvest, and a summer here brings two or three. The rest comes from the river and out of thousands of wells, and it grows so many potatoes that only Idaho sells more of them fresh. [S2: Colorado Sun, October 2026: 20 inches, 2 to 3 in the growing season, "thousands of wells"; KRDO 2023]
 
 P10: The trouble is that the wells take out more than the mountains give back. Since 1976, the upper layer of that water, the one closest to the surface, has lost about one point four million acre-feet. If you could pour that out over the state of Delaware, all of it would be more than a foot deep. In September 2026, the water stood lower than it had ever been measured before. [S2, LIVE: 1.425 million acre-feet = 2,227 sq mi; Delaware 1,949 sq mi of land; record low, Colorado Sun 21 October 2026]
 
-P11: The farmers know this better than anyone. Several hundred of them voted to charge themselves for every acre-foot they pump, and within a few years they were pumping about a third less. Some fields were not planted at all. It helped for a while, until the dry winters came back and the water went on falling. [S2: University of Colorado 2017; CPR 2017; High Country News on the refill]
+P11: The farmers know this better than anyone. Several hundred of them voted to charge themselves for every acre-foot they pump, and within a few years they were pumping about a third less. Some fields were not planted at all. It helped for a while, until the dry years came back and the water went on falling. [S2: University of Colorado 2017; CPR 2017; High Country News on the refill]
 
 P12: Now there is a deadline. If the water is not back near its old level by 2031, the state can shut down wells by force, and a hundred and sixty thousand acres of fields depend on them. In the summer of 2026, farmers stood against farmers in a courtroom for about four weeks, over a plan that would let them pump only as much as the river brings in. [S2, LIVE: trial 29 June to late July 2026, Judge Michael Gonzales]
 
@@ -51,7 +51,7 @@ P17: His company asked for the right to pump two hundred thousand acre-feet of w
 
 P18: A fight like that costs money, and this has never been a rich place. So people here were asked in a special vote whether they would pay for it themselves, and ninety-two percent said yes. The trial began in 1991, and the company lost, because its wells would have taken water out of streams that already belonged to other people. [S3: High Country News, issue 12; Colorado Supreme Court on AWDI]
 
-P19: You would think that was the end of it. But the ranch was sold, and in 1995 its new owner came back with almost the same idea. If the land could be bought again and again, then the fight could start again and again as well. [S3: Gary Boyce, Stockman's Water]
+P19: You would think that was the end of it. But the ranch was sold, and the man who bought it in 1995 had almost the same idea. If the land could be bought again and again, then the fight could start again and again as well. [S3: Gary Boyce, Stockman's Water]
 
 P20: The way out was lying right next door. Beside the ranch stand the tallest sand dunes in North America, about seven hundred and fifty feet high. Congress was willing to make them a national park, but it needed more land around them, and the land it needed was the ranch. In September 2004 the purchase was finished, and three days later the Great Sand Dunes were a national park. [S3: National Park Service; act of 22 November 2000; 10 and 13 September 2004]
 

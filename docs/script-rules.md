@@ -250,7 +250,9 @@ How a photo sits on the screen (2026-12-22):
 - `photo_wide` (0-1): today's landscapes, streets and animals fill the screen, keeping the band around that height. Old prints, portraits,
   posters, maps and paintings stay framed: that difference tells the viewer what is archive material.
 - `photo_restore` for a soft scan, `photo_unfade` for a pink 1970s slide, `photo_negative` for a photographer's glass plates.
-- Before the render: `e:<slug>` in tools/photo_probe.txt and the "Data tools / photo_probe" workflow shows every photo as the render will (about 15
-  minutes; a photo it calls REFUSED would stop the render).
+- Before the render: `e:<slug>` in tools/photo_probe.txt and the "Data tools / photo_probe" workflow shows every photo as the render will
+  (about 15 min for a new episode) and says REFUSED for those it would not take; `e:<slug> c02p06s04,c08p08s02b3` checks only these. The
+  render itself now checks all photos before it draws the first map (2026-12-22: seven refused ones were only reported after 97 minutes).
+  A soft picture: another scan of the same thing first (poster: 0.61 at NARA, 0.92 at the French National Library), then `restore`.
 
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.

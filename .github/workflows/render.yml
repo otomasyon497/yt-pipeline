@@ -251,6 +251,11 @@ jobs:
           retention-days: 2
           if-no-files-found: error
 
+      - name: Trim asset cache (GitHub keeps 10 GB for all caches of the repository together)
+        if: always()
+        continue-on-error: true
+        run: python tools/trim_cache.py .cache
+
       - name: Save asset cache
         if: always()
         uses: actions/cache/save@v6

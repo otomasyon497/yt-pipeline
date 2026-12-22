@@ -2231,3 +2231,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   outside did not match the legend, dimmed chart numbers unreadable, board starts with empty frames. FACT FIX: the NARA aerials say 2-16-35 = Feb 1935, not
   1936 (titles, then-and-now). photo_probe / find_media now say NOT SEARCHED when Commons' search is overloaded. Stories 18:00-18:04 are live (Meta calendar).
   NEXT: stills run of eastern-montana on GitHub (97 seconds), look, then ONE render.
+- 2026-12-22 20:35 TR: Eastern Montana: the stills run 51098431814 stopped after 97 min: seven photos refused (the probe had measured shrunken copies). FIXED for
+  every episode: photos are checked before the maps, probe = render, small parts of big scans are cut out before the rebuild, tools/trim_cache.py keeps the
+  runner's cache at 3.8 GB (GitHub's limit is 10 GB for all). Sharper pictures picked (French poster scan, N769EA plane, Miles City's Washington School,
+  bison in profile). New stills run 51123383944 (103 frames) -> build/stills2. Covers final (package_sheet.jpg). Instagram: carousel 20:00 + mystery reel
+  20:01 are live. Rival report written; San Luis Valley (Colorado) passes the demand check for the 21 Feb slot, South Texas and Oklahoma Panhandle do not.
+  NEXT: look at the stills, fix, ONE render; then ask the user for the 21 Feb topic (San Luis Valley recommended).

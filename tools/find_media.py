@@ -13,6 +13,7 @@ import argparse
 import io
 import re
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -25,9 +26,16 @@ UA = {"User-Agent": "yt-pipeline/1.0 (https://github.com/otomasyon497/yt-pipelin
 
 
 def _json(url, **params):
-    r = requests.get(url, params=params, headers=UA, timeout=60)
-    r.raise_for_status()
-    return r.json()
+    for wait in (15, 40, 0):
+        r = requests.get(url, params=params, headers=UA, timeout=60)
+        r.raise_for_status()
+        d = r.json()
+        # MediaWiki answers 200 with an "error" when its search is overloaded: that is not "nothing found" (2026-12-22).
+        error = d.get("error") if isinstance(d, dict) else None
+        if not error:
+            return d
+        time.sleep(wait)
+    raise RuntimeError(f"no answer: {error.get('info', error) if isinstance(error, dict) else error}")
 
 
 def commons(q, kind, n):

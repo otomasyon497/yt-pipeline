@@ -2237,3 +2237,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   bison in profile). New stills run 51123383944 (103 frames) -> build/stills2. Covers final (package_sheet.jpg). Instagram: carousel 20:00 + mystery reel
   20:01 are live. Rival report written; San Luis Valley (Colorado) passes the demand check for the 21 Feb slot, South Texas and Oklahoma Panhandle do not.
   NEXT: look at the stills, fix, ONE render; then ask the user for the 21 Feb topic (San Luis Valley recommended).
+- 2026-12-22 21:13 TR: Eastern Montana: all 103 test frames seen (run 51123383944). Found and FIXED for every episode: "Montana" and "Maryland" were taken from
+  Bulgaria and Liberia (a state's name now means the one nearest to the view; `run.py names` reports cameras that open too wide), names stood on the scale
+  bar, Natural Earth's town ring on close photographs. In the episode: St. Marie's empty houses (the view was 4 km off), the lost railway town by town,
+  sheep print cut with the shepherd's head, film piece with the men at the tunnel, reservation names beside their areas. names: 0, episode_check: OK.
+  Second test set: run 51132834141 (33 frames) -> build/stills3. NEXT: look at them, then ONE render (`gh workflow run render.yml -f slug=eastern-montana`),
+  fetch with tools/fetch_episode.ps1 eastern-montana -Delete, report to the user; then ask for the 21 Feb topic (docs/topic-candidates-2026-12-22.md).

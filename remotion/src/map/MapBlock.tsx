@@ -921,6 +921,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 	// to the next: fading them would let the present-day imagery underneath show through for a few frames.
 	const chainedAt = (f: number, self: number, edge: 'in' | 'out') =>
 		data.elements.some((o, j) => j !== self && o.kind === 'compare' && Math.abs((edge === 'in' ? o.out : o.in) - f) <= 2);
+	// A pin's name that the frame's edge would cut fades away with its pin (Salton Sea 1:59, 2026-12-22: "BOMBAY BEACH"
+	// stood half out of the frame after the camera had moved on to the rivers).
+	const offFrame = (x0: number, y0: number, x1: number, y1: number) => clamp01((Math.max(-x0, -y0, x1 - W, y1 - H) + 16) / 24);
 	const visible = data.elements.map((el, i) => {
 		if (el.kind !== 'compare') return life(el, frame, data.frames);
 		const fromChain = el.in > 0 && chainedAt(el.in, i, 'in');
@@ -1208,7 +1211,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 				{data.elements.map((el, i) => (el.kind === 'measure' && visible[i] > 0 ? <Measure key={i} el={el} xf={xf} frame={frame} fade={visible[i]} /> : null))}
 				{data.elements.map((el, i) =>
 					el.kind === 'place' && el.marker === 'pin' && visible[i] > 0 ? (
-						<Pin key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...pinBox(el, ...toScreen(xf, el.x, el.y))))} />
+						<Pin key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...pinBox(el, ...toScreen(xf, el.x, el.y)))) * (1 - offFrame(...pinBox(el, ...toScreen(xf, el.x, el.y))))} />
 					) : el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
 						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el))} />
 					) : null,

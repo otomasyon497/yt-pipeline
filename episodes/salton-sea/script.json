@@ -380,46 +380,15 @@
           },
           "highlight": [
            "file:region.geojson@neutral",
-           "file:place_salton_city.geojson@red",
            "file:place_bombay_beach.geojson@red",
-           "file:place_desert_shores.geojson@red",
-           "file:place_salton_sea_beach.geojson@red",
            "file:place_north_shore.geojson@red"
-          ],
-          "places": [
-           {
-            "name": "Desert Shores",
-            "lon": -116.0378,
-            "lat": 33.4042,
-            "kind": "pin",
-            "label": "Desert Shores"
-           },
-           {
-            "name": "Salton Sea Beach",
-            "lon": -116.0,
-            "lat": 33.3758,
-            "kind": "pin",
-            "label": "Salton Sea Beach"
-           }
           ]
          },
          {
           "at": "Desert Shores and Salton",
-          "places": [
-           {
-            "name": "Desert Shores",
-            "lon": -116.0378,
-            "lat": 33.4042,
-            "kind": "pin",
-            "label": "Desert Shores"
-           },
-           {
-            "name": "Salton Sea Beach",
-            "lon": -116.0,
-            "lat": 33.3758,
-            "kind": "pin",
-            "label": "Salton Sea Beach"
-           }
+          "highlight": [
+           "file:place_desert_shores.geojson@red",
+           "file:place_salton_sea_beach.geojson@red"
           ],
           "callouts": [
            {
@@ -440,28 +409,8 @@
          },
          {
           "at": "and Salton City, the",
-          "places": [
-           {
-            "name": "Desert Shores",
-            "lon": -116.0378,
-            "lat": 33.4042,
-            "kind": "pin",
-            "label": "Desert Shores"
-           },
-           {
-            "name": "Salton Sea Beach",
-            "lon": -116.0,
-            "lat": 33.3758,
-            "kind": "pin",
-            "label": "Salton Sea Beach"
-           },
-           {
-            "name": "Salton City",
-            "lon": -115.9561,
-            "lat": 33.2986,
-            "kind": "pin",
-            "label": "Salton City"
-           }
+          "highlight": [
+           "file:place_salton_city.geojson@red"
           ],
           "callouts": [
            {
@@ -482,29 +431,6 @@
          },
          {
           "at": "Add them all up,",
-          "places": [
-           {
-            "name": "Salton City",
-            "lon": -115.9561,
-            "lat": 33.2986,
-            "kind": "pin",
-            "label": "Salton City"
-           },
-           {
-            "name": "North Shore",
-            "lon": -115.9256,
-            "lat": 33.5214,
-            "kind": "pin",
-            "label": "North Shore"
-           },
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           }
-          ],
           "callouts": [
            {
             "where": [
@@ -578,7 +504,7 @@
              33.3
             ],
             "mode": "line",
-            "label": "Tropical Storm Kathleen, September 1976",
+            "label": "Kathleen, September 1976",
             "color": "red",
             "seconds": 4.0
            }
@@ -613,22 +539,6 @@
           "highlight": [
            "file:place_bombay_beach.geojson@red",
            "file:place_salton_city.geojson@red"
-          ],
-          "places": [
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           },
-           {
-            "name": "Salton City",
-            "lon": -115.9561,
-            "lat": 33.2986,
-            "kind": "pin",
-            "label": "Salton City"
-           }
           ]
          },
          {
@@ -638,22 +548,6 @@
            "lat": 33.29,
            "span": 1.78
           },
-          "places": [
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           },
-           {
-            "name": "Salton City",
-            "lon": -115.9561,
-            "lat": 33.2986,
-            "kind": "pin",
-            "label": "Salton City"
-           }
-          ],
           "callouts": [
            {
             "where": [
@@ -670,8 +564,8 @@
           "at": "the farm drains and",
           "view": {
            "lon": -115.72,
-           "lat": 32.931,
-           "span": 2.172
+           "lat": 33.0,
+           "span": 2.4
           },
           "routes": [
            {
@@ -807,8 +701,8 @@
           "callouts": [
            {
             "where": [
-             -115.55,
-             33.235
+             -115.544,
+             33.145
             ],
             "value": "-226.6 FT",
             "label": "THIS GAUGE'S HIGHEST, APRIL 1995",
@@ -3210,36 +3104,6 @@
            "file:place_desert_shores.geojson@red",
            "file:place_salton_sea_beach.geojson@red",
            "file:place_north_shore.geojson@red"
-          ],
-          "places": [
-           {
-            "name": "Bombay Beach",
-            "lon": -115.7294,
-            "lat": 33.3511,
-            "kind": "pin",
-            "label": "Bombay Beach"
-           },
-           {
-            "name": "Salton City",
-            "lon": -115.9561,
-            "lat": 33.2986,
-            "kind": "pin",
-            "label": "Salton City"
-           },
-           {
-            "name": "North Shore",
-            "lon": -115.9256,
-            "lat": 33.5214,
-            "kind": "pin",
-            "label": "North Shore"
-           },
-           {
-            "name": "Desert Shores",
-            "lon": -116.0378,
-            "lat": 33.4042,
-            "kind": "pin",
-            "label": "Desert Shores"
-           }
           ]
          }
         ],

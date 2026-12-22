@@ -64,7 +64,7 @@ LAKEV = near(-115.83, 33.32, 0.95)       # the whole lake
 STORMV = near(-114.9, 30.2, 19.5)        # Baja California to the lake: Kathleen's way in, 1976
 STORML = near(-114.9, 30.6, 15.2)        # ...the part its line is drawn in
 TOWNV = near(-115.9, 33.29, 1.78)       # the lake and its two flooded towns
-DRAINV = near(-115.72, 33.02, 2.1)      # the lake and the two rivers that bring it farm water
+DRAINV = near(-115.72, 33.0, 2.4)      # the lake and the two rivers that bring it farm water
 RISEV = near(-115.76, 33.24, 1.95)
 DRAINL = near(-115.6, 32.92, 1.45)      # ...the part of the two rivers that is drawn
 MUDW = near(-115.555, 33.262, 0.2)       # Niland and the mud spring, from the air
@@ -94,6 +94,8 @@ REGN = "file:region.geojson@neutral"
 SHORE = [f"file:place_{n}.geojson@red" for n in ("salton_city", "bombay_beach", "desert_shores", "salton_sea_beach",
                                                   "north_shore")]
 NILC = "file:place_niland.geojson@red"
+EAST = [f"file:place_{n}.geojson@red" for n in ("bombay_beach", "north_shore")]
+WEST = [f"file:place_{n}.geojson@red" for n in ("desert_shores", "salton_sea_beach")]
 BOMC = "file:place_bombay_beach.geojson@red"
 SCC = "file:place_salton_city.geojson@red"
 VALLEY = [f"file:place_{n}.geojson@accent" for n in ("indio", "coachella", "palm_springs", "el_centro", "brawley",
@@ -114,7 +116,6 @@ PALMS = place("Palm Springs", -116.5453, 33.8303, "Palm Springs", "city")
 BOMBAY = pin("Bombay Beach", -115.7294, 33.3511)
 SALTONC = pin("Salton City", -115.9561, 33.2986)
 DSHORES = pin("Desert Shores", -116.0378, 33.4042)
-SSBEACH = pin("Salton Sea Beach", -116.0, 33.3758)
 NSHORE = pin("North Shore", -115.9256, 33.5214)
 NILAND = pin("Niland", -115.5186, 33.24)
 WESTM = pin("Westmorland", -115.6214, 33.0372)
@@ -232,20 +233,20 @@ P("P3",
         now={"lon": -115.7294, "lat": 33.3511, "span": 0.05, "at": "Between the last houses", "then": "2017",
              "label": "BOMBAY BEACH"}))
 P("P3b",
-  m(0, v(SHOREV, highlight=[REGN] + SHORE, places=[DSHORES, SSBEACH]),
-    step("Desert Shores and Salton", places=[DSHORES, SSBEACH],
+  m(0, v(SHOREV, highlight=[REGN] + EAST),
+    step("Desert Shores and Salton", highlight=WEST,
          callouts=[call(-116.2, 33.25, "1,636", "DESERT SHORES + SALTON SEA BEACH", color="red")]),
-    step("and Salton City, the", places=[DSHORES, SSBEACH, SALTONC],
+    step("and Salton City, the", highlight=[SCC],
          callouts=[call(-116.2, 33.25, "5,155", "SALTON CITY, 2020", color="red")]),
-    step("Add them all up,", places=[SALTONC, NSHORE, BOMBAY],
+    step("Add them all up,",
          callouts=[call(-116.2, 33.25, "10,607", "ALL SHORE TOWNS, 2020", color="red")])))
 P("P4",
   m(0, v(STORMV, highlight=[REG]),
     step("In September 1976, Tropical", view=STORMV,
-         routes=[line("kathleen", "Tropical Storm Kathleen, September 1976", "red", 4.0, on=STORML)])),
+         routes=[line("kathleen", "Kathleen, September 1976", "red", 4.0, on=STORML)])),
   m("on the desert, and", v(TOWNV, highlight=[REG]),
-    step("Bombay Beach and Salton", view=TOWNV, highlight=[BOMC, SCC], places=[BOMBAY, SALTONC]),
-    step("A year later, Tropical", view=TOWNV, places=[BOMBAY, SALTONC],
+    step("Bombay Beach and Salton", view=TOWNV, highlight=[BOMC, SCC]),
+    step("A year later, Tropical", view=TOWNV,
          callouts=[call(-115.3, 33.42, "DOREEN", "TROPICAL STORM, AUGUST 1977", color="blue")]),
     step("the farm drains and", view=DRAINV, routes=[line("new", "New River", "blue", 2.0, on=DRAINL),
                                                      line("alamo", "Alamo River", "blue", 2.0, on=DRAINL)]), cut=False),
@@ -254,7 +255,7 @@ P("P5",
   m(0, v(RISEV, highlight=[REG]),
     step("The gauge near Westmorland,", view=GAUGEV, places=[GAUGE]),
     step("recorded its highest level", view=GAUGEV, places=[GAUGE],
-         callouts=[call(-115.55, 33.235, "-226.6 FT", "THIS GAUGE'S HIGHEST, APRIL 1995", color="gold")])),
+         callouts=[call(-115.544, 33.145, "-226.6 FT", "THIS GAUGE'S HIGHEST, APRIL 1995", color="gold")])),
   chart("Then the water turned", "Lake surface, yearly average, feet (sea level = 0)", "",
         [[str(y), round(LEVEL[y], 1)] for y in LEVEL_YEARS], "USGS gauge 10254005", kind="line", highlight=0,
         reveal=["turned around, and", "since 2003 it", "has dropped about", "fifteen feet, and", "and it has fallen",
@@ -421,7 +422,7 @@ P("P30",
 P("P31",
   m(0, v(LK(), highlight=[REGR] + SHORE + [NILC])),
   stat("found that about one", "24 %", "of 722 children had asthma (about 8 % nationally)", "USC-led study, Environmental Research 2024"),
-  m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE, places=[BOMBAY, SALTONC, NSHORE, DSHORES])))
+  m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE)))
 P("P31b",
   photo(0, PH_DITCH, "Near Salton City, 2014"),
   stat("Its researchers tested nearly", "Nearly 500", "children tested, all about ten years old, 2019 to 2022", "UC Irvine news, 14 Oct 2025"),

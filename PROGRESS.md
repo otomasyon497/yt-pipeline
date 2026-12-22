@@ -2050,17 +2050,17 @@ comment. Audio of the long render was never checked. No further work planned unl
   gauge map then chart from its turn with reveals, P12/P27/P31/P34 long number cards split, P29 reveals, P33b aerial mud spring.
   NEXT: build_script (venv python), episode_check, factcheck rows for new on-screen facts, local stills of changed spots
   (mini episode), commit + push, full render, then the Instagram official pages.
-- 2026-12-22 ~10:15 TR INSTAGRAM (user's request in chat: follow only relevant official pages): following was 0. Opened and verified
+- 2026-12-22 ~07:12 TR INSTAGRAM (user's request in chat: follow only relevant official pages): following was 0. Opened and verified
   (blue badge, or official website link for the last two) 28 pages: nasa nasaearth usgs noaa noaasatellites nationalparkservice
   usinterior mypubliclands u.s.forestservice usfws librarycongress usnatarchives smithsonian uscensusbureau europeanspaceagency
   natgeo visitcalifornia puremichigan visitmontana visitpa wvtourism deathvalleynps mojavenps joshuatreenps bigbendnps
   isleroyalenps copernicus_eu newmexicotrue. NOT official, skipped: googleearth (a person), traveltexas (2.6k, unsure).
   Following them one by one, ~30 s apart, through Chrome (check "Takiptesin" on the profile = done).
 - SALTON local test: episodes/salton-fix (temporary, delete before commit), prepare log = scratchpad prep.log.
-  IG follow state ~10:25 TR: 24 of 28 followed; left: mojavenps joshuatreenps bigbendnps isleroyalenps. dem.py: 3DEP circuit
+  IG follow state ~07:24 TR: 24 of 28 followed; left: mojavenps joshuatreenps bigbendnps isleroyalenps. dem.py: 3DEP circuit
   breaker added (down for one view = AWS tiles for 15 min). Local test prepare running (task bc8n5aqfs, log scratchpad prep.log).
-- 2026-12-22 ~10:30 TR INSTAGRAM DONE: 28 official pages followed (profile shows "28 takip", 2.063 followers). Tab closed.
-- 2026-12-22 ~11:00 TR SALTON fixes (user's 5 notes) committed: readable opening (Bombay Beach photo, then the lake), camera never stops,
+- 2026-12-22 ~07:27 TR INSTAGRAM DONE: 28 official pages followed (profile shows "28 takip", 2.063 followers). Tab closed.
+- 2026-12-22 ~07:31 TR SALTON fixes (user's 5 notes) committed: readable opening (Bombay Beach photo, then the lake), camera never stops,
   charts only while spoken, music without quiet starts + swallowed words lifted, closer labelled maps instead of blur, even lake water.
   Checks: episode_check OK (with photos), chart sheet looked at, bed re-measured (median 0.1 dB). Next: stills of the changed spots on
   Actions + full render, fetch -Delete, sound at 15:00 + freezedetect, then the user watches. NOT approved for upload yet.
@@ -2076,3 +2076,15 @@ comment. Audio of the long render was never checked. No further work planned unl
   the same view), NATIVE_M naip 0.6 m, shots P31b (3 pictures) and P33b (2016 vs 2024), factcheck rows to 120. Test episode
   salton-fix = c06p07 + c07p02 (delete before commit). Next: look at its stills, naip_store.py, episode_check, commit, push,
   cancel stills run 50972929403 (old code, stuck on the dead USGS service), start new stills run + full render.
+- 2026-12-22 08:07 local: pushed 9d9053d. Running: stills 50977957730 (48 frames of the changed spots) and FULL render 50977973415. Look at the
+  stills first (gh run download 50977957730, then delete the artifact); a defect = `gh run cancel 50977973415`, fix, push, render again.
+  After the render: tools/fetch_episode.ps1 salton-sea -Delete; scratchpad final.py <mp4> 901 (old render: 17 still stretches, -49 dB at
+  15:02); report to the user, ask them to watch. NO upload without their OK.
+- 2026-12-22 08:09 TR: Eastern Montana research grew while the render runs (empty century, homestead boom and bust, farm size = 30
+  homesteads, remoteness, Fort Peck, bison permit; episodes/eastern-montana/research.md, not committed since 9d9053d). Next there:
+  Census/county boundary check, Post story origin, chapter sketch for gate 1.
+- 2026-12-22 08:27 TR: stills 50977957730 looked at (artifact deleted). Good: opening photo, charts, photos, satellite views move. Flaws to fix:
+  (a) frame 2878 (1:59.9) "BOMBAY BEACH" cut by the top edge; (b) 1949-2383 (1:21-1:39) pins DESERT SHORES / SALTON SEA BEACH / SALTON CITY
+  over the lake outline and over each other's stems; (c) 3374 (2:20.6) callout "-226.6 FT" on the lake outline; (d) 2573 Kathleen's name
+  touches the border line. Render 50977973415 keeps running ONLY to measure sound and still stretches (download to the scratchpad, not to
+  the user's folder; delete it from GitHub); then fixes -> push -> a second full render is the one for the user.

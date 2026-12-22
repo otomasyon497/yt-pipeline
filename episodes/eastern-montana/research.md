@@ -69,6 +69,37 @@ Read 2026-12-22 (Wikipedia and Living New Deal; go to the cited origin before a 
 - Garfield County: 4,675 sq mi of land, 1,173 people in 2020, 1,148 in 2025; seat Jordan; third lowest density outside Alaska
   (uncited there: compute it ourselves from the Census file). Freemen standoff of 1996: not on these pages, still open.
 
+## The size of a living (M5, 2026-12-22): the answer to "why"
+Source: USDA NASS Quick Stats, 2022 Census of Agriculture, county level (script: scratchpad nass_mt.py; key from the environment).
+- Average farm: Garfield 9,770 acres (15 sq mi), Big Horn 8,767, Rosebud 7,982, Carter 5,967, Custer 5,639, Powder River 5,587 ...
+  Sheridan 2,212. Montana 2,374, United States 463.
+- A homestead after 1909 was 320 acres: the average Garfield ranch today is 30 homesteads (9,770 / 320 = 30.5). One family now
+  lives from the land that was handed to thirty. This is the spine of the video.
+- Garfield: 238 farms, 69,989 cattle, 1,148 people = 61 cattle a person. The 18 counties: 5,745 farms, 841,204 cattle, 91,702
+  people = 9 cattle a person.
+
+## Remoteness (M6, search results of 2026-12-22: read the origin before the script)
+- Washington Post, 20 Feb 2018 ("Using the best data possible, we set out to find the middle of nowhere"; Oxford travel-time map):
+  of US towns above 1,000 people, Glasgow is the farthest from any metropolitan area above 75,000, about 4.5 hours; Scobey second,
+  Wolf Point third. All three are in our region. (Origin still to read; Columbus Dispatch reprint 21 Feb 2018 on pressreader.)
+- Milwaukee Road: bankrupt 1977, everything west of Miles City abandoned in March 1980 (Harlowton National Register nomination,
+  npgallery.nps.gov 88001024; Montana MDT rail records on archiveswest xv73126). Total mileage still open.
+
+Read 2026-12-22:
+- BLM press release of 8 May 2026 (blm.gov, primary): grazing permits of seven Phillips County allotments, issued to American Prairie
+  in 2022, revoked: BLM concluded that it manages its bison "as wildlife used primarily for conservation and ecological restoration";
+  American Prairie may appeal; transition until 30 Sept 2026. Look for the appeal's state in the script week.
+- Jordan (Wikipedia; origins Census, NWS): 356 people in 2020, 557 in 1960; settled 1896 by Arthur Jordan; record low -58 F.
+- Montana Freemen, "Justus Township" outside Jordan: 25 March to 14 June 1996, 81 days, ended in surrender (NYT, 14 June 1996).
+- "Middle of nowhere" (Washington Post, 20 Feb 2018), confirmed through two pages that quote the article word for word (kbulnewstalk.com,
+  thedailyparker.com 23 Feb 2018): of all towns above 1,000 residents in the contiguous US, Glasgow (3,363 people) is the farthest,
+  about 4.5 hours in any direction, from any metropolitan area above 75,000; Scobey and Wolf Point complete the top three. Attribute it
+  to the Post on screen/in the words ("a Washington Post analysis in 2018"); all three towns are in our 18 counties.
+
+Open check before the 1920-2025 comparison is used: the 18 counties' outer edge must be the same in both years. Counties made after the
+1920 census (Daniels, from Sheridan and Valley) stay inside the group; look for land traded with Fergus, Petroleum, Musselshell and
+Yellowstone. Newberry Library atlas (publications.newberry.org, MT_Consolidated_Chronology) did not answer on 2026-12-22: try again.
+
 ## Leads to verify (research questions, not facts yet)
 1. The homestead boom and bust: the Enlarged Homestead Act (1909), the rush of the 1910s, the drought years after
    about 1917 and how many left; which eastern counties had more people around 1920 than today (historical census).

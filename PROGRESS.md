@@ -2203,4 +2203,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   EASTERN MONTANA: factcheck.md filled, 105 of 105 with source and status, no FIX (three sentences made safer: the dam slide's men, the rations, the returned
   land). NEXT: the user's OK for text + voice (about 7,250 credits), then voice, then stage-2 shots with the six kinds (film P5-P15, topo wipe P16 or P34,
   Colstrip years P38b, storm in the winter paragraph P32, living map P38 with 'year' 1960, bison film in chapter 7).
+- 2026-12-22 16:12 TR: EASTERN MONTANA text approved by the user (dialog: "Evet, seslendir") and VOICED: 50 paragraphs, 17:39 as played (build/eleven/
+  eastern-montana/eastern-montana_full_listen.mp3), committed. claim_log.py now lists every sentence and keeps finished rows (170 of 170 done).
+  Picture finder: `find_media.py "<Commons category>" --category --deep`; picks with their sentences in episodes/eastern-montana/drafts/pictures.md.
+  NEXT: stage-2 shots by hand (shots.py), then names + chart_check + episode_check, stills, one render. The bison case is LIVE: check again before publishing.
+  The user asked twice whether pictures and narration fit: answer given (text -> voice -> pictures on their words -> one render); show it in the result.
+  GitHub failure mail of 15:51 = first silent test (Kokoro + new torch), fixed (a25b7a6); second run 51062286462 is rendering.
 

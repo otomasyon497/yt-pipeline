@@ -140,6 +140,11 @@ See docs/hook-guide.md (2026-11-28, updated 2026-12-19): sentence one is a perso
   prepare stops a render outside 15-20 min (episodes made before carry `legacy_length`).
 - `python tools/episode_check.py <slug>` before every storyboard or render: length, wipes cut off by the next
   shot, holds over 6.5 s, photo quality. prepare repeats the length and wipe checks on the real narration.
+- `python pipeline/run.py names <slug>` before every render (about 30 seconds, no downloads): every map name must stand still,
+  show, and stand outside other areas. "crowded" = too many names or numbers in one spot: show fewer (`@red:quiet` draws an
+  area without its name) or move the number. A town on a shore is named through its own area, not by a pin on the line.
+- Rivers, canals, roads and rails come from published geometry (USGS NHD, Census TIGERweb: `geo/make_lines.py`), never traced
+  by hand: the hand-traced New River ran 9 km away from the town it passes (Salton Sea, 2026-12-22). A river reaches its lake.
 - Dated views of one place are chained `compare` wipes; consecutive wipes cut straight from one to the next.
 - A wipe needs its `seconds` + 1 s before the next cut.
 - No "CHAPTER N" cards: the title shows as a small tag over the chapter's first picture (`card: true` brings a

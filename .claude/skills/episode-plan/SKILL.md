@@ -99,6 +99,7 @@ no empty Status and no FIX rows before the storyboard.
 
 ```bash
 python tools/episode_check.py <slug>
+python pipeline/run.py names <slug>     # every map name: hops, vanishes, never shown, inside another area, crowded (30 s, no downloads)
 ```
 
 It must print `OK, ready to render`. It estimates the length from the words (calibrated on episode 6),

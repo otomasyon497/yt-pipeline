@@ -6,6 +6,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - Alamosa's record low: -50 F on 28 January 1948 (National Weather Service Pueblo, yearly climate summaries: weather.gov/pub/climateALS2022).
 - Alamosa airport, 1991-2020 normals (NOAA NCEI, station USW00023061, normals-annualseasonal file): 7.41 inches of rain and melted snow a year, 27.9 inches of snow,
   mean of the year 42.3 F, 226 nights a year at or below freezing, 44 nights at or below 0 F, mean winter low 2.4 F. Height 2,296 m = 7,533 ft.
+- On 3 January 2013 the coldest place in the United States, Alaska included, was Alamosa: -33 F (University of Wisconsin CIMSS satellite blog, cimss.ssec.wisc.edu/satellite-blog/archives/12096).
+- Why: cold air is heavier, runs down from the mountains at night and stays in the bowl; the mountains keep the wind out. Same explanation for Walden, a similar high valley (cbsnews.com/colorado/news/
+  walden-colorado-coldest-location-state); for Alamosa itself say "a bowl ringed by mountains", no more.
 
 ### S2. The water under it (LIVE STORY: check in the week of the voice AND before publishing)
 - The water trial (Fourth Amended Plan of Subdistrict 1, Judge Michael Gonzales, Division 3 Water Court) ran from 29 June to late July 2026, NOT in autumn as first noted.
@@ -17,9 +20,15 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - What the water grows: potatoes, second only to Idaho for fresh ones (krdo.com 20 April 2023); nearly all of Colorado's potatoes (cpr.org 25 September 2017). They need about 20 inches of water,
   the growing season brings 2 to 3 inches (same search, source page to be read).
 
+- The river is promised too: the Rio Grande Compact of 1938 makes Colorado pass on a share that grows with the flow: from the Rio Grande 30 percent of a 200,000 acre-foot year up to 60 percent,
+  from the Conejos nothing at 100,000 up to 68 percent of 700,000 (govinfo.gov/link/statute/53/785 ; dnrweblink.state.co.us/CWCB/0/edoc/211608/Art66Title37.pdf). OPEN: read the table itself.
+
 ### S3. The city that wanted the water
 - Renewable Water Resources: 22,000 acre-feet a year from 25 new wells in the confined aquifer, a 400 million dollar pipeline to Douglas County; the commissioners declined in 2022;
-  in 2023 five of six valley counties backed a joint rule against exports. OPEN: anything after 2023.
+  in 2023 five of six valley counties backed a joint rule against exports. RWR had asked for 20 million dollars of Covid relief money; both Colorado senators wrote against it; former governor Bill Owens
+  backed it. The Wirth Amendment of 1992 asks a harder environmental review for water leaving the basin. July 2026: "nothing to suggest Douglas County will ever get" the valley's water (one side's
+  view, pagosadailypost.com/2026/07/17/big-pivots-water-trial-of-the-century/). No vote or law of 2024-2026 found (two searches): say "so far, not one litre / gallon has left through such a pipeline" only
+  with a source.
   denvergazette.com, coloradopolitics.com/2023/07/31/..., douglas.co.us due-diligence memo of 23 March 2022
 - An older attempt: American Water Development Inc. (AWDI), founded by Maurice Strong in 1986 on the Baca Ranch, wanted 200,000 acre-feet a year (another source: 65 billion gallons).
   Bumper stickers "STOP AWDI"; in a local vote 92 percent agreed to pay for the fight; trial in water court in October 1991, the company lost, and the higher court upheld it.
@@ -40,12 +49,18 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   two people, and hundreds of miles of unofficial ones; plots of people who stop paying taxes go to the county and are sold again, online; wells often fail; shelters that break the building code.
   rmpbs.org/news/rocky-mountain-pbs/cheap-land-more-subdivisions-more-problems ; pbs.org/video/colorado-voices-cheap-land-part-1-2cpfjc
 - (gis.colorado.gov, the state's public parcel map, does not answer from this PC: 22 Dec, one try.)
+- Who lives there: the county estimated at least 800 people off the grid in 2015, in a county of about 3,600 (cpr.org/2015/09/22/in-costilla-county-tempers-flare-in-a-fight-over-how-to-live).
+  A lot of five acres is offered for 6,000 to 10,000 dollars, or 169 dollars a month (listings of 2026, landmodo.com). Buyers who left after a few years and kept getting tax bills: High Country News, 1997.
+  Ted Conover's book "Cheap Land Colorado" (2022) is about these people.
+- "Thousands upon thousands of subdivided lots sit, still mostly vacant" (Rocky Mountain PBS). No county-wide figure in the county's own plans (searched 22 Dec).
 - OPEN: number of lots (no official figure found yet; assessor's parcel file = count it ourselves), whether the Federal Trade Commission acted (one extended search found nothing: do not say it without a source), lots in the whole county, how many are lived on.
 
 ### S5. The land grant and the ranch (LIVE STORY)
 - Grant of 1844; Lobato v. Taylor 2002 gave the heirs their old rights back; the ranch (Cielo Vista) has been William Harrison's since 2017; about 20 miles of high fence were built, stopped by a court order in 2023;
   a state law lets counties regulate fences over 5 ft; July 2026: a joint wildlife study asks for changes, "still tied up in court".
   coloradosun.com/2026/07/06/san-luis-valley-fence-wildlife-study-cielo-vista-ranch/ ; coloradosun.com/2025/05/27/san-luis-valley-fence/ ; gazette.com/2025/02/09/...
+- Jack Taylor, a lumberman from North Carolina, bought the mountain (La Sierra, 77,000 acres) in 1960, fenced it and shut the villagers out; "a range war broke out, there was gunfire" (NPR, 26 December
+  2006, npr.org/2006/12/26/6676185/). Local people sued in 1981; the state Supreme Court sided with them in 2002 (71 P.3d 938): grazing, firewood, timber. "Colorado's longest-running lawsuit" (gazette.com/2025/01/24/...).
 - OPEN: read (the site answered 429 = too many requests on 22 Dec, try once another day, do not work around it) coloradosun.com/2026/05/14/san-luis-ranch-land-battle-fence/ and /2026/02/20/san-luis-land-grant-billionaire-house/ ; earlier owner Jack Taylor (fence of the 1960s).
 
 ### S6. People (Census: censuses 1920-2020 and the 2025 estimate; geo/county_population.json, made with tools/county_series.py)
@@ -65,3 +80,8 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 ### S7. San Luis, the oldest town
 - Settled in 1851, recognised by the state as the oldest town of Colorado (another town disputed it for years). The People's Ditch: priority number 1, 10 April 1852, the first recorded water right of
   the state and still in use. La Vega, the common pasture, set aside in 1863 (633 or about 900 acres: sources differ). hmdb.org/m.asp?m=281600 ; sah-archipedia.org/node/3575 ; historycolorado.org/node/55608
+
+### S8. Crestone (north-east corner, the Baca Grande lots)
+- Hanne and Maurice Strong gave land to religious groups: nine land grants through the Manitou Foundation (a Carmelite monastery, Buddhist communities, a Japanese new religion); today 18 centres in the local
+  alliance, "more than two dozen" in all: startribune.com/crestone-colorado-s-spiritual-crossroads/79139502 ; tricycle.org/magazine/buddhism-baca-grande/ ; en.wikipedia.org/wiki/Crestone,_Colorado
+- The same Maurice Strong headed the company that wanted to sell the water (S3): the two stories meet on one ranch.

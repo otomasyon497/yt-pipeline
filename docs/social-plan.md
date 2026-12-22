@@ -17,6 +17,10 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 
 - Stories: link sticker (photos only) to `https://youtu.be/<id>` of the week's video; a story with a link to a video that
   is not public yet shows nothing, so the new video's link starts Monday.
+- Daily stories (the user, 2026-12-22: "instegrama hikaye paylaşmayacak mısın?"): one card a day at 18:00 TR, scheduled ahead for the whole
+  week together with the feed series. `python tools/ig_reel.py <topic> daily`: one verified fact on its own picture (own maps, NASA, public
+  domain or CC0 only: a story has no caption for a credit), sticker text at most 20 characters. The evening before a release the card says
+  "NEW VIDEO TONIGHT" and links to the channel. Business Suite schedules at most 29 days ahead. DONE up to 2 Jan 2027.
 - Every caption: the curiosity line first, then "Full story on YouTube: Ink & Orbit (link in bio)" and "Follow us for a
   new map story every week." (follow line added 2026-12-22). No answer in a mystery caption.
 - Every fact comes from the episode's factcheck.md (verified/attributed/own rows). Reels are narrated (Ink & Orbit

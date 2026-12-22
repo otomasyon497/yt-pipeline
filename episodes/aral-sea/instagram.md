@@ -85,3 +85,4 @@ Imagery: NASA Blue Marble and NASA MODIS via NASA GIBS.
   (Planlananlar and Taslaklar empty; cause unknown). Re-scheduled after the NM week: carousel 26 Dec, zoom reel 27 Dec,
   20:00 TR, captions as above + the follow line. Insights 22 Dec 00:40 TR: number reel 485 reach, 604 views, 2 likes;
   narrated mystery 136 reach, 164 views.
+- 2026-12-22 14:55 TR: daily link story SCHEDULED Sat 26 Dec 18:00 TR: "THIS WAS THE SEA FLOOR", sticker -> https://youtu.be/hrVgUCtEEKo.

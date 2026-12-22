@@ -85,3 +85,6 @@ Story video + link card; link sticker "WATCH THE FULL STORY" -> https://youtu.be
 - 2026-12-22 10:37 TR: story SCHEDULED Mon 28 Dec 18:00 (Business Suite: "Hikayen yayınlanmak üzere başarıyla planlandı"; both parts in
   the planner). The whole Upper Peninsula series is now scheduled. How: open the "Bağlantı" sticker with a real click (a click from
   JavaScript adds an empty sticker without its form); the drag tool does not move the sticker reliably, a drag of mouse events in 24 steps does.
+- 2026-12-22 14:55 TR: daily link stories SCHEDULED 18:00 TR (calendar checked): 27 Dec "NEW VIDEO TONIGHT" (sticker OUR YOUTUBE CHANNEL -> the
+  channel, because the video is private until 28 Dec 02:00), 29 Dec Toledo, 30 Dec snow (MODIS 2019-03-25), 31 Dec 120 years without a bridge,
+  1 Jan Keweenaw County 7,156 -> 2,046, 2 Jan the 51st-state bill; sticker WATCH THE FULL STORY -> https://youtu.be/fHSIFTVqUKg.

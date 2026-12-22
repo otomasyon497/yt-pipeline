@@ -2153,3 +2153,17 @@ comment. Audio of the long render was never checked. No further work planned unl
   phrases under -8 dB: 0 (was 6). Map sheets and 16 frames at the user's five places looked at: clear opening photo, moving maps at 1:34-2:00, chart
   only while spoken, 15:00 sentence audible, 15:43 map labelled. WAITS FOR THE USER'S WATCH; upload (slot 2027-02-07T23:00Z) only after their OK.
 - Quiz maps drawn: Videos\yt-pipeline\community\2027-01-15_map_quiz.jpg and 2027-01-29_map_quiz.jpg.
+- 2026-12-22 ~13:45 TR: the USER asked "instegrama hikaye paylaşmayacak mısın?" -> daily Instagram stories with the link card for 23-27 Dec are missing (NM story live until 23 Dec 00:47); build and schedule them (plan: docs/social-plan.md, daily link card).
+- 2026-12-22 ~14:00 TR: all SIX January midweek community posts SCHEDULED (13, 15, 20, 22, 27, 29 Jan 20:00 TR; Studio lists 24 scheduled posts).
+  TODO answer comments: 24 Dec (B Michigan), 7 Jan (B California), 16 Jan (B Pennsylvania), 30 Jan (B Las Vegas).
+  NOW: daily Instagram stories for 23-27 Dec (user asked), then the Montana research + script.
+- 2026-12-22 ~14:10 TR: tools/ig_reel.py has a new format "daily" (one photo story a day with the link sticker; `python tools/ig_reel.py <topic> daily`).
+  Built: instagram/new-mexico-empty/daily_2026-12-23, -24, -25.jpg, aral-sea/daily_2026-12-26.jpg, upper-peninsula/daily_2026-12-27.jpg. To schedule
+  in Business Suite at 18:00 TR each: sticker WATCH THE FULL STORY -> ZWFjF4tT0jM (23-25), hrVgUCtEEKo (26); 27: "INK & ORBIT ON YOUTUBE" -> channel.
+- 2026-12-22 ~13:45 TR: daily stories SCHEDULED 18:00 TR: 23 Dec (62 years; seen in the calendar), 24 Dec (Catron/Hawaii; success toast). Next: 25, 26, 27.
+  Composer notes: typing digits into the hour/minute fields works; the first "Düzenle" in the page is the menu editor (use the one with x > 200).
+- 2026-12-22 ~13:55 TR: FIVE daily stories SCHEDULED 18:00 TR: 23, 24, 25 Dec (New Mexico), 26 Dec (Aral), 27 Dec ("new video tonight" -> channel link,
+  sticker "OUR YOUTUBE CHANNEL"; the tool refuses sticker words over 20 characters). NEXT: the same for the Upper Peninsula week, 29 Dec - 2 Jan.
+- 2026-12-22 14:55 TR: Instagram stories SCHEDULED for every day 23 Dec - 2 Jan, 18:00 TR (calendar checked). Logs in the episodes' instagram.md,
+  rule in docs/social-plan.md. Next series: West Virginia (#4, 3-9 Jan), lines to the user in Turkish before any voice.
+  NOW: Eastern Montana research gaps -> script (gate 1 passed 2026-12-22).

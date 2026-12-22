@@ -15,9 +15,10 @@ Four formats, all built here on this PC (light: Pillow frames piped into Remotio
             "the link is in the next story"); 2) a photo with the episode's YouTube cover as a video card and an
             arrow down to the LINK STICKER (Business Suite puts link stickers on photos only: Düzenle -> Daha fazla
             çıkartma -> Bağlantı)
+  daily     one photo story a day for the week's video: a verified fact on its own picture + the link sticker (2026-12-22)
 Sound: our own procedural music bed (tools/music_lab.py via pipeline/music.py) + pipeline/sfx.py effects.
 
-    python tools/ig_reel.py <topic: aral-sea | new-mexico-empty | upper-peninsula> [mystery number zoom carousel story] [--silent]
+    python tools/ig_reel.py <topic: aral-sea | new-mexico-empty | upper-peninsula> [mystery number zoom carousel story daily] [--silent]
                                          ->  %USERPROFILE%/Videos/yt-pipeline/instagram/<topic>/
 Topic content lives in TOPICS below: every fact must already be verified/attributed in the episode's factcheck.md,
 pictures are the episode's own (licences checked there); credits.txt collects the credit lines for the caption.
@@ -319,6 +320,22 @@ def outline(img: Image.Image, box, geojson: Path, color=RED, width: int = 7, ski
             pts = [((geo.mx(lon) - box[0]) * sx, (geo.my(lat) - box[1]) * sy) for lon, lat in ring]
             d.line(pts + pts[:1] if closed else pts, fill=color, width=width, joint="curve")
     return im
+
+
+def fill(img: Image.Image, box, geojson: Path, color=RED, alpha: int = 120) -> Image.Image:
+    """The area of `geojson` in a see-through colour, so it reads at phone size (an outline alone does not)."""
+    d = json.loads(geojson.read_text(encoding="utf-8"))
+    mask = Image.new("L", img.size, 0)
+    dr = ImageDraw.Draw(mask)
+    for g in d.get("features", [d]):
+        if (g.get("properties") or {}).get("role") == "inner":
+            continue
+        g = g.get("geometry") or g
+        for poly in (g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]):
+            dr.polygon([at(img, box, *q[:2]) for q in poly[0]], fill=alpha)
+    out = img.copy()
+    out.paste(Image.new("RGB", img.size, color), (0, 0), mask)
+    return out
 
 
 def at(img: Image.Image, box, lon: float, lat: float) -> tuple[float, float]:
@@ -803,17 +820,15 @@ def make_story(t: dict, out: Path) -> float:
     return r.close()
 
 
-def make_story_link(t: dict, out: Path, cache: Path) -> Path:
-    """Story 2 of 2, a photo so it can carry the link sticker: the episode's live YouTube cover as a video card,
-    its title, and an arrow down to LINK_AT, where the sticker goes (Düzenle -> Daha fazla çıkartma -> Bağlantı)."""
-    st = t["story"]
-    im = Image.blend(cover(vivid(t["sat_after"]), W, H).filter(ImageFilter.GaussianBlur(18)),
-                     _grad(W, H, [PURPLE, PINK], vertical=True), 0.55)
-    sticker(im, st["badge"], 0.135, 54, [PINK, ORANGE], WHITE, -2, play=True)
-    sticker(im, st["cta"][1], 0.235, 92, YELLOW, BLACK, -3)
+def _link_card(out: Path, bg: Image.Image, badge: str, head: str, pic: Image.Image, lines: list[str], play: bool = True,
+               tint: tuple = (PURPLE, PINK), at: tuple[float, float] = (0.5, 0.5), zoom: float = 1.0) -> Path:
+    """A photo story that carries a link sticker: badge, headline, one picture as a tilted card, two lines and an arrow
+    down to LINK_AT, where the sticker goes by hand (Business Suite: Düzenle -> Daha fazla çıkartma -> Bağlantı)."""
+    im = Image.blend(cover(vivid(bg), W, H).filter(ImageFilter.GaussianBlur(18)), _grad(W, H, list(tint), vertical=True), 0.55)
+    sticker(im, badge, 0.135, 54, [PINK, ORANGE], WHITE, -2, play=True)
+    sticker(im, head, 0.235, 92, YELLOW, BLACK, -3)
     tw = 900
-    src = Image.open(st["thumb_file"]).convert("RGB") if st.get("thumb_file") else yt_thumb(st["video_id"], cache)
-    thumb = cover(src, tw, round(tw * 9 / 16))
+    thumb = cover(pic, tw, round(tw * 9 / 16), zoom, *at)
     card = Image.new("RGBA", (tw + 60, thumb.height + 60), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
     cd.rounded_rectangle((22, 26, tw + 50, thumb.height + 54), radius=34, fill=(0, 0, 0, 150))
@@ -821,22 +836,46 @@ def make_story_link(t: dict, out: Path, cache: Path) -> Path:
     mask = Image.new("L", thumb.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, thumb.height - 1), radius=24, fill=255)
     card.paste(thumb, (30, 30), mask)
-    pw, ph = 150, 106  # a red play button over the cover
-    px, py = 30 + (tw - pw) // 2, 30 + (thumb.height - ph) // 2
-    cd.rounded_rectangle((px - 6, py - 6, px + pw + 6, py + ph + 6), radius=34, fill=WHITE)
-    cd.rounded_rectangle((px, py, px + pw, py + ph), radius=30, fill=(255, 0, 0))
-    cd.polygon([(px + pw * 0.40, py + ph * 0.27), (px + pw * 0.40, py + ph * 0.73), (px + pw * 0.68, py + ph * 0.5)],
-               fill=WHITE)
+    if play:  # a red play button over the episode's cover
+        pw, ph = 150, 106
+        px, py = 30 + (tw - pw) // 2, 30 + (thumb.height - ph) // 2
+        cd.rounded_rectangle((px - 6, py - 6, px + pw + 6, py + ph + 6), radius=34, fill=WHITE)
+        cd.rounded_rectangle((px, py, px + pw, py + ph), radius=30, fill=(255, 0, 0))
+        cd.polygon([(px + pw * 0.40, py + ph * 0.27), (px + pw * 0.40, py + ph * 0.73), (px + pw * 0.68, py + ph * 0.5)],
+                   fill=WHITE)
     card = card.rotate(2, resample=Image.BICUBIC, expand=True)
     im.paste(card, ((W - card.width) // 2, round(0.43 * H - card.height / 2)), card)
-    sticker(im, st["title"][0], 0.585, 78, CYAN, BLACK, 2)
-    sticker(im, st["title"][1], 0.645, 78, CYAN, BLACK, -1)
+    sticker(im, lines[0], 0.585, 78, CYAN, BLACK, 2)
+    sticker(im, lines[1], 0.645, 78, CYAN, BLACK, -1)
     arrow(im, 0.5, LINK_AT - 0.085, 0.0, 120)
     sparkles(im, [(0.09, 0.185, 36, YELLOW, 0.5), (0.91, 0.19, 30, CYAN, 0.5), (0.10, 0.70, 30, PINK, 0.5),
                   (0.90, 0.72, 36, YELLOW, 0.5)], 0.0)
     im = neon(im, 0.1)
     im.save(out, quality=93)
     return out
+
+
+def make_story_link(t: dict, out: Path, cache: Path) -> Path:
+    """Story 2 of 2, a photo so it can carry the link sticker: the episode's live YouTube cover as a video card."""
+    st = t["story"]
+    src = Image.open(st["thumb_file"]).convert("RGB") if st.get("thumb_file") else yt_thumb(st["video_id"], cache)
+    return _link_card(out, t["sat_after"], st["badge"], st["cta"][1], src, st["title"])
+
+
+def make_daily(t: dict, out_dir: Path) -> list[Path]:
+    """One photo story a day for the week's video (docs/social-plan.md; the user, 2026-12-22: "Instagram'a hikâye
+    paylaşmayacak mısın?"): t["daily"] = [{day, pic, bg (the picture without labels), head, lines, link, sticker, tint, at, badge, play}]. One verified
+    fact on its own picture each. Pictures: public domain, CC0 or our own maps only (a story has no caption for credits)."""
+    done = []
+    for d in t.get("daily", []):
+        if len(d.get("sticker", "")) > 20:  # longer words reach both edges of the frame (seen 2026-12-22)
+            raise ValueError(f"{d['day']}: link sticker text over 20 characters: {d['sticker']!r}")
+        f = _link_card(out_dir / f"daily_{d['day']}.jpg", d.get("bg", d["pic"]), d.get("badge", "FULL VIDEO ON YOUTUBE"),
+                       d["head"], d["pic"], d["lines"], d.get("play", False), d.get("tint", (PURPLE, PINK)),
+                       d.get("at", (0.5, 0.5)), d.get("zoom", 1.0))
+        print(f"{f.name}: sticker \"{d.get('sticker', 'WATCH THE FULL STORY')}\" -> {d['link']}", flush=True)
+        done.append(f)
+    return done
 
 
 # ---------------------------------------------------------------------------------------------- topics
@@ -913,6 +952,10 @@ def aral_sea(cache: Path) -> dict:
             "to": 7,
             "caption": ["OF THE 1960 SEA", "IS LEFT"],
             "cta": ["WHAT HAPPENED HERE?", "WATCH THE FULL STORY"]},
+        "daily": [
+            {"day": "2026-12-26", "pic": graves, "head": "THIS WAS THE SEA FLOOR", "lines": ["WHERE DID ALL", "THE WATER GO?"],
+             "link": "https://youtu.be/hrVgUCtEEKo", "tint": ((0, 90, 110), (0, 190, 160)), "at": (0.62, 0.55), "zoom": 1.9},
+        ],
     }
 
 
@@ -935,6 +978,13 @@ def new_mexico(cache: Path) -> dict:
     hook = outline(hook, hb, g / "hawaii_by_catron.geojson", YELLOW, 7)
     tag(hook, *at(hook, hb, -108.38, 35.12), "THIS COUNTY", 60)
     tag(hook, *at(hook, hb, -106.06, 35.12), "HAWAII, SAME SCALE", 52)
+    wb = vbox(-106.75, 34.05, 2.75, 16 / 9)  # the same pair as a wide card for the daily story
+    wide = raster("day", wb, 1600, cache)
+    wide = fill(fill(wide, wb, g / "county_catron.geojson", RED, 150), wb, g / "hawaii_by_catron.geojson", YELLOW, 130)
+    wide = outline(wide, wb, g / "county_catron.geojson", RED, 9)
+    wide = outline(wide, wb, g / "hawaii_by_catron.geojson", YELLOW, 7)
+    tag(wide, *at(wide, wb, -108.38, 35.12), "THIS COUNTY", 60)
+    tag(wide, *at(wide, wb, -106.06, 35.12), "HAWAII, SAME SCALE", 52)
     trinity = (-106.4754, 33.6773)  # Trinity Site, ground zero
     near = vbox(*trinity, 2.0)
     near_img = raster("modis", near, 1400, cache, clear)
@@ -1014,6 +1064,14 @@ def new_mexico(cache: Path) -> dict:
             "number": "2 IN 3",
             "caption": ["LIVE IN THE COUNTIES", "ALONG ONE RIVER"],
             "cta": ["WHY IS THE REST EMPTY?", "WATCH THE FULL STORY"]},
+        "daily": [  # P39 (almost 62 years), P0 (more LAND than Hawaii, about 3,800 people), P10 (90 miles without water)
+            {"day": "2026-12-23", "pic": taft, "head": "ALMOST 62 YEARS", "lines": ["NEW MEXICO'S LONG WAIT", "TO BECOME A STATE"],
+             "link": "https://youtu.be/ZWFjF4tT0jM", "tint": (PURPLE, PINK), "at": (0.5, 0.35)},
+            {"day": "2026-12-24", "pic": wide, "head": "MORE LAND THAN HAWAII", "lines": ["ONLY ABOUT 3,800 PEOPLE", "LIVE IN THIS COUNTY"],
+             "link": "https://youtu.be/ZWFjF4tT0jM", "tint": ((0, 70, 170), CYAN)},
+            {"day": "2026-12-25", "pic": plain, "head": "JOURNEY OF THE DEAD MAN", "lines": ["90 MILES OF DESERT", "WITHOUT ANY WATER"],
+             "link": "https://youtu.be/ZWFjF4tT0jM", "tint": (ORANGE, PINK)},
+        ],
     }
 
 
@@ -1051,6 +1109,28 @@ def upper_peninsula(cache: Path) -> dict:
     funeral = photo("File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 "
                     "(NBY 1450).jpg")
     town = photo("File:Copper Harbor Michigan-20251123.jpg")
+    bridge = photo("File:Mackinac Bridge 2022.jpg")
+    # wide cards for the daily stories (their own framing; vivid first, or the drawn colours turn dull on the dark map)
+    tb = vbox(-86.3, 44.75, 8.4, 16 / 9)  # the trade for Toledo
+    trade = fill(vivid(raster("day", tb, 1600, cache)), tb, g / "up.geojson", RED, 205)
+    trade = outline(outline(trade, tb, g / "up.geojson", WHITE, 5, skip_inner=True), tb, g / "lp.geojson", WHITE, 5,
+                    skip_inner=True)
+    trade = outline(fill(trade, tb, g / "toledo_strip.geojson", YELLOW, 235), tb, g / "toledo_strip.geojson", YELLOW, 12)
+    tag(trade, *at(trade, tb, -80.9, 41.55), "TOLEDO", 84, "box")
+    ub = vbox(-86.9, 46.35, 4.3, 16 / 9)  # the peninsula alone
+    alone = fill(vivid(raster("day", ub, 1600, cache)), ub, g / "up.geojson", RED, 205)
+    alone = outline(outline(alone, ub, g / "lp.geojson", WHITE, 4, skip_inner=True), ub, g / "up.geojson", WHITE, 7,
+                    skip_inner=True)
+    sb = vbox(-88.15, 47.2, 1.75, 16 / 9)  # the Keweenaw in snow and ice: a cloud-free MODIS day (checked by eye)
+    snow_bg = raster("modis", sb, 1600, cache, "2019-03-25")  # without the label, for the blurred background
+    snow = snow_bg.copy()
+    tag(snow, *at(snow, sb, -87.25, 47.82), "MARCH, FROM SPACE", 72)
+    kb = vbox(-88.1, 47.33, 0.88, 16 / 9)  # Keweenaw County: 7,156 people in 1910, 2,046 in 2020 (census)
+    gone_bg = vivid(raster("modis", kb, 1600, cache, clear))
+    gone = fill(gone_bg, kb, g / "county_keweenaw.geojson", RED, 120)
+    gone = outline(gone, kb, g / "county_keweenaw.geojson", RED, 9)
+    tag(gone, *at(gone, kb, -88.58, 47.66), "1910: 7,156 PEOPLE", 88)
+    tag(gone, *at(gone, kb, -87.60, 47.03), "2020: 2,046 PEOPLE", 88, "box")
     return {
         "series": "MAP MYSTERY #3",
         "hook_photo": hook, "hook_y": 0.80,
@@ -1117,6 +1197,23 @@ def upper_peninsula(cache: Path) -> dict:
             "number": "3%",
             "caption": ["OF MICHIGAN'S PEOPLE", "LIVE HERE"],
             "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]},
+        "daily": [  # the evening before the release the link goes to the channel (a private video shows nothing)
+            {"day": "2026-12-27", "pic": Image.open(Path.home() / "Videos/yt-pipeline/upper-peninsula/cover.jpg").convert("RGB"),
+             "badge": "NEW VIDEO TONIGHT", "head": "WHY IS IT SO EMPTY?", "lines": ["MICHIGAN'S", "UPPER PENINSULA"], "play": True,
+             "link": "https://www.youtube.com/@inkandorbitmaps", "sticker": "OUR YOUTUBE CHANNEL", "tint": (PURPLE, CYAN)},
+            # factcheck.md rows 14 + narration P7/P9 (Toledo), 69 (a normal Keweenaw winter: over 200 inches), 83/162 (statehood
+            # 1837 -> bridge 1957), 10 (Keweenaw County lost 7 in 10 people since 1910), 1/5 (SB 1248, December 2026)
+            {"day": "2026-12-29", "pic": trade, "head": "MICHIGAN LOST TOLEDO", "lines": ["AND GOT THIS", "PENINSULA INSTEAD"],
+             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 70, 170), PURPLE)},
+            {"day": "2026-12-30", "pic": snow, "bg": snow_bg, "head": "200+ INCHES OF SNOW", "lines": ["A NORMAL WINTER", "ON THE KEWEENAW"],
+             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 110, 190), CYAN)},
+            {"day": "2026-12-31", "pic": bridge, "head": "120 YEARS, NO BRIDGE", "lines": ["MICHIGAN'S TWO HALVES", "MET ONLY IN 1957"],
+             "link": "https://youtu.be/fHSIFTVqUKg", "tint": (ORANGE, PINK)},
+            {"day": "2027-01-01", "pic": gone, "bg": gone_bg, "head": "7 IN 10 PEOPLE GONE", "lines": ["KEWEENAW COUNTY", "SINCE 1910"],
+             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 90, 110), (0, 190, 160))},
+            {"day": "2027-01-02", "pic": alone, "head": "THE 51ST STATE?", "lines": ["A DECEMBER 2026 BILL", "WOULD MAKE IT ONE"],
+             "link": "https://youtu.be/fHSIFTVqUKg", "tint": (PURPLE, PINK)},
+        ],
     }
 
 
@@ -1142,6 +1239,8 @@ def main() -> None:
         print(f"story 1: {make_story(t, out / 'story.mp4'):.1f} s", flush=True)
         print(f"story 2: {make_story_link(t, out / 'story_link.jpg', cache).name} "
               f"(link sticker: {t['story']['link']})", flush=True)
+    if "daily" in which:
+        make_daily(t, out)
     (out / "credits.txt").write_text("\n".join(CREDITS) + "\n", encoding="utf-8")
     print("credits:", len(CREDITS), "->", out)
 

@@ -231,6 +231,7 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 	const labels = chart.data.map(([k]) => k);
 	const [f0, f1] = chart.focus ? [labels.indexOf(chart.focus[0]), labels.indexOf(chart.focus[1])] : [0, n - 1];
 	const grey = chart.focus ? clamp01((frame - t0(n - 1) - 14) / 18) : 0; // the rest steps back once the record is drawn
+	const named = chart.stress ? easeOut((frame - chart.stress.at) / 16) : 0; // the columns the voice names now; the others step back
 	const dec = decimalsOf(chart);
 	const cx = (i: number) => x0 + (i + 0.5) * pitch;
 	const line = easeOut((frame - 8) / 26);
@@ -260,8 +261,9 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 				const p = easeOut((frame - t0(i)) / 22);
 				const y = yOf(v * p);
 				const inRun = i >= f0 && i <= f1;
+				const isNamed = !!chart.stress?.labels.includes(label);
 				return (
-					<g key={`${label}${i}`}>
+					<g key={`${label}${i}`} opacity={isNamed ? 1 : 1 - 0.66 * named}>
 						<rect x={cx(i) - w / 2} y={y} width={w} height={Math.max(base - y, 0)} rx={few ? 5 : 1.5} fill={v >= normal ? BLUE : WARM} opacity={inRun ? 1 : 1 - 0.68 * grey} />
 						{/* The numbers stand in one row at the foot of the columns: above them they would cross the normal line. */}
 						{few ? (
@@ -269,7 +271,7 @@ const Columns: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =>
 								x={cx(i)}
 								y={base - yOf(v) > 90 ? base - 24 : yOf(v) - 18}
 								fontFamily={display}
-								fontSize={Math.min(68, pitch * 0.42)}
+								fontSize={Math.min(68, pitch * 0.42) * (isNamed ? 1 + 0.3 * named : 1)}
 								fill={base - yOf(v) > 90 ? colors.bg : colors.text}
 								textAnchor="middle"
 								opacity={clamp01((p - 0.7) / 0.3)}

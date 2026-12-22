@@ -1,0 +1,81 @@
+{
+ "kind": "years",
+ "view": [
+  -106.66,
+  45.875,
+  0.4
+ ],
+ "credit": "Satellite time-lapse: Landsat images courtesy of the U.S. Geological Survey (public domain), via Microsoft Planetary Computer.",
+ "pictures": [
+  {
+   "file": "1984.webp",
+   "text": "1984",
+   "day": "1984-07-13"
+  },
+  {
+   "file": "1988.webp",
+   "text": "1988",
+   "day": "1988-08-09"
+  },
+  {
+   "file": "1990.webp",
+   "text": "1990",
+   "day": "1990-08-31"
+  },
+  {
+   "file": "1994.webp",
+   "text": "1994",
+   "day": "1994-09-11"
+  },
+  {
+   "file": "1998.webp",
+   "text": "1998",
+   "day": "1998-08-05"
+  },
+  {
+   "file": "2000.webp",
+   "text": "2000",
+   "day": "2000-07-25"
+  },
+  {
+   "file": "2002.webp",
+   "text": "2002",
+   "day": "2002-07-31"
+  },
+  {
+   "file": "2006.webp",
+   "text": "2006",
+   "day": "2006-09-12"
+  },
+  {
+   "file": "2010.webp",
+   "text": "2010",
+   "day": "2010-08-06"
+  },
+  {
+   "file": "2013.webp",
+   "text": "2013",
+   "day": "2013-08-30"
+  },
+  {
+   "file": "2015.webp",
+   "text": "2015",
+   "day": "2015-07-03"
+  },
+  {
+   "file": "2019.webp",
+   "text": "2019",
+   "day": "2019-07-30"
+  },
+  {
+   "file": "2022.webp",
+   "text": "2022",
+   "day": "2022-08-31"
+  },
+  {
+   "file": "2026.webp",
+   "text": "2026",
+   "day": "2026-07-09"
+  }
+ ]
+}

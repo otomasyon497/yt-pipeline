@@ -63,6 +63,8 @@ export type ChartSpec = {
 	// Columns: what above / below the reference means, and the run of years that keeps its colours.
 	sides?: [string, string] | null;
 	focus?: [string, string] | null;
+	// Columns named later in the sentence: from shot frame `at` they keep their colour, the others step back.
+	stress?: {labels: string[]; at: number} | null;
 };
 
 // Number inside an on-screen label that counts up ("About $9.6 billion"), decided by pipeline/timeline.py.

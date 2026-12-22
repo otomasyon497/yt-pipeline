@@ -87,5 +87,5 @@ poster | mt4/homesteading | 2 | 0.03,0.01,0.97,0.50
 train_old | mt5/oriental | 7 | | restore
 crow_1898 | mt/crow2 | 9 | 0.128,0.165,0.695,0.80
 wibaux_train | mt4/wibaux | 12
-negative1 | repo | negative1.jpg
-negative2 | repo | negative2.jpg
+negative1 | mt/cameron2 | 2 | | restore negative
+negative2 | mt/cameron2 | 1 | | restore negative

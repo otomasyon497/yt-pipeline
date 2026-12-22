@@ -538,11 +538,15 @@
   "row": "mt4/wibaux#12"
  },
  "negative1": {
-  "file": "repo:episodes/eastern-montana/media/negative1.jpg",
-  "row": "repo#negative1.jpg"
+  "file": "File:Cameron Alec Flower Montana 1898.jpg",
+  "row": "mt/cameron2#2",
+  "restore": true,
+  "negative": true
  },
  "negative2": {
-  "file": "repo:episodes/eastern-montana/media/negative2.jpg",
-  "row": "repo#negative2.jpg"
+  "file": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+  "row": "mt/cameron2#1",
+  "restore": true,
+  "negative": true
  }
 }

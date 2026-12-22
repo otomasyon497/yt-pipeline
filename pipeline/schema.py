@@ -28,6 +28,13 @@ class ChartSecond(BaseModel):
     highlight: Optional[int] = None
 
 
+class ChartStress(BaseModel):
+    """Columns named later in the sentence ("in the best of them, more than seventeen inches"): from that word on they keep their
+    colour and their number grows, the others step back. The picture moves with the voice instead of standing drawn."""
+    labels: list[str] = Field(min_length=1, max_length=4)
+    at: Union[int, str]
+
+
 class Chart(BaseModel):
     # columns (2026-12-22): a record of years against its normal value `ref`: blue above it, warm below it. Up to 140 years.
     type: Literal["bar", "line", "columns"] = "bar"
@@ -44,6 +51,7 @@ class Chart(BaseModel):
     second: Optional[ChartSecond] = None
     sides: Optional[tuple[str, str]] = None  # columns: what above / below the normal means, e.g. ("wetter", "drier")
     focus: Optional[tuple[str, str]] = None  # columns: first and last year of the run that keeps its colours, the rest greys
+    stress: Optional[ChartStress] = None  # columns (up to 12): spoken after the last reveal
 
     @model_validator(mode="after")
     def _columns(self):
@@ -51,12 +59,14 @@ class Chart(BaseModel):
         if self.type != "columns":
             if len(self.data) > 10:
                 raise ValueError(f"chart: {len(self.data)} items; a bar or line chart takes 10, a record of years is 'columns'")
-            if self.sides or self.focus:
-                raise ValueError("chart: 'sides' and 'focus' are only for columns")
+            if self.sides or self.focus or self.stress:
+                raise ValueError("chart: 'sides', 'focus' and 'stress' are only for columns")
         elif self.ref is None or min(v for _, v in self.data) < 0:
             raise ValueError("chart columns: need 'ref' (the normal value) and values from zero up")
         elif self.focus and not (set(self.focus) <= set(labels) and labels.index(self.focus[0]) < labels.index(self.focus[1])):
             raise ValueError(f"chart columns: focus {self.focus} must be two labels of the data, in order")
+        elif self.stress and (len(labels) > 12 or not set(self.stress.labels) <= set(labels)):
+            raise ValueError(f"chart columns: stress {self.stress.labels} must be labels of a record of up to 12 years")
         return self
 
     @model_validator(mode="after")
@@ -635,8 +645,8 @@ class Paragraph(BaseModel):
         for k, (shot, start) in enumerate(zip(self.shots, anchors)):
             end = anchors[k + 1] if k + 1 < len(anchors) else n_words
             idxs: list[int] = []
-            if shot.type == "chart" and shot.chart and shot.chart.reveal:
-                for at in shot.chart.reveal:
+            if shot.type == "chart" and shot.chart and (shot.chart.reveal or shot.chart.stress):
+                for at in shot.chart.reveal + ([shot.chart.stress.at] if shot.chart.stress else []):
                     idx = self._find(at, idxs[-1] + 1 if idxs else start + 1)
                     if not start < idx < end:
                         raise ValueError(f"chart reveal anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")

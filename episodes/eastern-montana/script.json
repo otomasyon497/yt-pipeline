@@ -112,7 +112,14 @@
        "type": "film",
        "at": "But a hundred years",
        "film": "archive:plow_that_broke_the_plains",
-       "film_start": 912,
+       "film_start": 374.4,
+       "film_year": 1936
+      },
+      {
+       "type": "film",
+       "at": "whole trains full of",
+       "film": "archive:plow_that_broke_the_plains",
+       "film_start": 896.2,
        "film_year": 1936
       },
       {
@@ -512,7 +519,7 @@
       },
       {
        "type": "map",
-       "at": "and the tribes had",
+       "at": "the tribes had been",
        "map": {
         "steps": [
          {
@@ -622,7 +629,7 @@
       },
       {
        "type": "chart",
-       "at": "Between 1909 and 1916,",
+       "at": "1909 and 1916, six",
        "chart": {
         "type": "columns",
         "title": "Eight years of rain",
@@ -668,7 +675,14 @@
         "sides": [
          "wetter than normal",
          "drier"
-        ]
+        ],
+        "stress": {
+         "labels": [
+          "1912",
+          "1915"
+         ],
+         "at": "in the best of"
+        }
        }
       },
       {
@@ -1340,8 +1354,7 @@
       {
        "type": "photo",
        "at": "The government told farmers",
-       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg",
-       "on_screen_text": "US Food Administration poster, 1917"
+       "photo": "File:\"Food will win the war. You came here seeking Freedom. You must now help to preserve it. WHEAT is needed for the allies - NARA - 512499.jpg"
       },
       {
        "type": "film",
@@ -1397,10 +1410,6 @@
        "type": "photo",
        "at": 0,
        "photo": "File:FRONT (WEST) AND NORTH SIDE OF HOUSE - Doc Taylor Place, House, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1B-1.tif",
-       "from_map": [
-        -106.66,
-        45.93
-       ],
        "on_screen_text": "An empty homestead near Colstrip, Montana",
        "photo_crop": [
         0.035,
@@ -1626,9 +1635,9 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
        "photo_restore": true,
-       "on_screen_text": "A ranch near Terry, 1912 (photo: Evelyn Cameron)"
+       "on_screen_text": "Photo: Evelyn Cameron, 1898"
       },
       {
        "type": "map",
@@ -1675,24 +1684,28 @@
       {
        "type": "photo",
        "at": "and for more than",
-       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
+       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
        "photo_restore": true,
        "from_map": [
         -105.3125,
         46.7931
        ],
-       "on_screen_text": "Photo: Evelyn Cameron, 1898"
+       "on_screen_text": "Photo: Evelyn Cameron, 1912"
       },
       {
        "type": "photo",
        "at": "When she died in",
-       "photo": "repo:episodes/eastern-montana/media/negative1.jpg",
-       "on_screen_text": "A Cameron photo, shown as a negative"
+       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
+       "photo_restore": true,
+       "photo_negative": true,
+       "on_screen_text": "A Cameron photo, shown as its glass negative"
       },
       {
        "type": "photo",
        "at": "ended up in a",
-       "photo": "repo:episodes/eastern-montana/media/negative2.jpg"
+       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+       "photo_restore": true,
+       "photo_negative": true
       }
      ]
     },
@@ -1704,6 +1717,12 @@
        "at": 0,
        "photo": "File:Badlands.Seen.From.Logan.Ave.JPG",
        "on_screen_text": "Terry, Montana, 2009"
+      },
+      {
+       "type": "photo",
+       "at": "to look for pictures",
+       "photo": "File:MISSING chrisman",
+       "on_screen_text": "Four sisters who homesteaded in Nebraska, 1886"
       },
       {
        "type": "photo",
@@ -2005,7 +2024,7 @@
            "source": "naip",
            "label_after": "2021",
            "until": "the government decided to",
-           "seconds": 2.2
+           "seconds": 2.0
           }
          },
          {
@@ -2113,7 +2132,6 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Aerial Fort Peck Dam before slide B.jpg",
-       "year": 1938,
        "on_screen_text": "Fort Peck Dam before the slide, June 1938"
       },
       {
@@ -2205,7 +2223,7 @@
         "lon": -106.47,
         "lat": 48.03,
         "span": 0.08,
-        "at": "The jobs were over,",
+        "at": "work. The jobs were",
         "then": "1936",
         "label": "THE CAMPS"
        },
@@ -2225,8 +2243,7 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:B-52C K3139 (7251366848).jpg",
-       "on_screen_text": "A B-52 bomber of the US Air Force"
+       "photo": "File:B-52C K3139 (7251366848).jpg"
       },
       {
        "type": "map",
@@ -2457,22 +2474,37 @@
         "steps": [
          {
           "view": {
-           "lon": -106.4985,
-           "lat": 48.4035,
-           "span": 0.0155
-          }
+           "lon": -106.55,
+           "lat": 48.31,
+           "span": 1.25
+          },
+          "places": [
+           {
+            "name": "Glasgow",
+            "lon": -106.6367,
+            "lat": 48.197,
+            "kind": "pin",
+            "label": "Glasgow"
+           },
+           {
+            "name": "St. Marie",
+            "lon": -106.4985,
+            "lat": 48.4053,
+            "kind": "pin",
+            "label": "St. Marie"
+           }
+          ]
          },
          {
           "at": 58,
           "view": {
-           "lon": -106.4985,
-           "lat": 48.4035,
-           "span": 0.0155
+           "lon": -106.55,
+           "lat": 48.31,
+           "span": 0.775
           }
          }
         ],
-        "cut": true,
-        "satellite": true
+        "cut": true
        }
       },
       {
@@ -3106,7 +3138,7 @@
       },
       {
        "type": "photo",
-       "at": "a fossil hunter named",
+       "at": "Jordan, a fossil hunter",
        "photo": "File:Hell Creek on Charles M Russell NWR.jpg",
        "from_map": [
         -106.93,
@@ -3116,9 +3148,8 @@
       },
       {
        "type": "photo",
-       "at": "skeleton that gave Tyrannosaurus",
-       "photo": "File:Carnegie Tyrannosaurus.jpg",
-       "on_screen_text": "The first Tyrannosaurus rex, today in Pittsburgh"
+       "at": "Tyrannosaurus rex its name",
+       "photo": "File:Carnegie Tyrannosaurus.jpg"
       }
      ]
     },
@@ -3523,31 +3554,6 @@
         "steps": [
          {
           "view": {
-           "lon": -107.3,
-           "lat": 46.62,
-           "span": 1.6
-          },
-          "places": [
-           {
-            "name": "Ingomar",
-            "lon": -107.3742,
-            "lat": 46.5758,
-            "kind": "pin",
-            "label": "Ingomar"
-           }
-          ]
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
-       "type": "map",
-       "at": "is a saloon now,",
-       "map": {
-        "steps": [
-         {
-          "view": {
            "lon": -107.3742,
            "lat": 46.5772,
            "span": 0.03
@@ -3561,6 +3567,14 @@
             "label": "Ingomar"
            }
           ]
+         },
+         {
+          "at": "and the tracks that",
+          "view": {
+           "lon": -107.3742,
+           "lat": 46.574,
+           "span": 0.06
+          }
          }
         ],
         "cut": true,
@@ -3686,24 +3700,29 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "That is how the",
-       "photo": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
-       "now": {
-        "lon": -106.6367,
-        "lat": 48.197,
-        "span": 0.05,
-        "at": "middle of nowhere in",
-        "then": "1936",
-        "label": "GLASGOW"
-       },
-       "on_screen_text": "Glasgow from the air, February 1936",
-       "photo_crop": [
-        0.0,
-        0.03,
-        1.0,
-        0.93
-       ]
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.6367,
+           "lat": 48.197,
+           "span": 0.04
+          }
+         },
+         {
+          "at": "found the middle of",
+          "view": {
+           "lon": -106.6367,
+           "lat": 48.197,
+           "span": 0.2
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       },
       {
        "type": "map",
@@ -4175,7 +4194,7 @@
       },
       {
        "type": "map",
-       "at": "The federal government pays",
+       "at": "pays an airline nearly",
        "map": {
         "steps": [
          {
@@ -4472,8 +4491,7 @@
       {
        "type": "photo",
        "at": "and the plan is",
-       "photo": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
-       "on_screen_text": "Bison on the wildlife refuge beside American Prairie, 2011"
+       "photo": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg"
       }
      ]
     },
@@ -5073,19 +5091,19 @@
         },
         "years": [
          1984,
-         1987,
+         1988,
          1990,
-         1993,
-         1996,
-         1999,
+         1994,
+         1998,
+         2000,
          2002,
-         2005,
-         2008,
-         2011,
-         2014,
-         2017,
-         2020,
-         2023
+         2006,
+         2010,
+         2013,
+         2015,
+         2019,
+         2022,
+         2026
         ],
         "marks": [
          {
@@ -5245,6 +5263,10 @@
        "type": "photo",
        "at": 0,
        "photo": "File:A Beautiful Summer Day,' a Man and Two Children in Fancy Traditional Dress Mounted on Horses (a4863ecfd22d4a79bd0d79385589f4d6).tif",
+       "from_map": [
+        -107.46,
+        45.6
+       ],
        "on_screen_text": "Crow riders on their reservation, about 1898",
        "photo_crop": [
         0.128,
@@ -5302,7 +5324,7 @@
       },
       {
        "type": "map",
-       "at": "In 1877, the Army",
+       "at": "1877, the Army sent",
        "map": {
         "steps": [
          {
@@ -5796,33 +5818,33 @@
        }
       },
       {
-       "type": "photo",
+       "type": "board",
        "at": "But the homesteaders, the",
-       "photo": "File:Hancock homestead. Settler from Benson, Minn.jpg",
-       "photo_crop": [
-        0.02,
-        0.03,
-        0.98,
-        0.96
-       ]
-      },
-      {
-       "type": "film",
-       "at": "the dam builders and",
-       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
-       "film_start": 152,
-       "film_year": 1937
-      },
-      {
-       "type": "photo",
-       "at": "and when the chance",
-       "photo": "File:REMAINS OF WOODEN WINDMILL - Doc Taylor Place, Windmill, East Fork of Armells Creek, Colstrip, Rosebud County, MT HABS MONT,44-COLS.V,1C-1.tif",
-       "photo_crop": [
-        0.035,
-        0.045,
-        0.945,
-        0.96
-       ]
+       "board": {
+        "panels": [
+         {
+          "photo": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
+          "label": "The homesteaders",
+          "photo_crop": [
+           0.01,
+           0.02,
+           0.99,
+           0.98
+          ]
+         },
+         {
+          "photo": "File:MISSING dam_workers",
+          "label": "The dam builders",
+          "at": "dam builders and the"
+         },
+         {
+          "photo": "File:MISSING bomber_crew",
+          "label": "The bomber crews",
+          "at": "bomber crews all came"
+         }
+        ],
+        "leave": "they went home. The"
+       }
       },
       {
        "type": "map",
@@ -6507,16 +6529,16 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
+       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
        "photo_restore": true,
-       "on_screen_text": "Photo: Evelyn Cameron, 1898"
+       "on_screen_text": "Photo: Evelyn Cameron, 1912"
       },
       {
        "type": "photo",
        "at": "faces that look sure",
-       "photo": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+       "photo": "File:Cameron Alec Flower Montana 1898.jpg",
        "photo_restore": true,
-       "on_screen_text": "Photo: Evelyn Cameron, 1912"
+       "on_screen_text": "Photo: Evelyn Cameron, 1898"
       },
       {
        "type": "map",

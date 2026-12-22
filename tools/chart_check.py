@@ -47,6 +47,8 @@ def main(slug: str) -> None:
         c.pop("reveal", None)
         if c.get("second"):
             c["reveal"] = [60]
+        if c.get("stress"):
+            c["stress"] = {**c["stress"], "at": 60}
         props = out / f"props_{i:02d}.json"
         props.write_text(json.dumps({"chart": c}), encoding="utf-8")
         dest = out / f"chart_{i:02d}.jpg"

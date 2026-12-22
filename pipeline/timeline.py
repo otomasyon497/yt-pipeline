@@ -286,7 +286,10 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
             "texts": texts,
             "onScreenText": first["title"] if src is None else src.on_screen_text,
             "subtitle": None if src is None else src.subtitle,
-            "chart": ({**src.chart.model_dump(), "reveal": [round(x * FPS) - u["startFrame"] for x in first["steps"]]}
+            "chart": ({**src.chart.model_dump(),
+                       "reveal": [round(x * FPS) - u["startFrame"] for x in first["steps"][:len(src.chart.reveal)]],
+                       **({"stress": {"labels": src.chart.stress.labels, "at": round(first["steps"][-1] * FPS) - u["startFrame"]}}
+                          if src.chart.stress else {})}
                       if src is not None and src.chart else None),
             # No count on a toll, or on a card too short to finish counting and still be read (it showed "~90 m" with
             # no label before the cut).

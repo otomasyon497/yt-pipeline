@@ -40,6 +40,7 @@ STAT_LONG_SEC = 9.0  # a stat card held longer than this is a note: a still numb
 # A photo shot shorter than this flashes past: its on-screen title waits for the transition and TEXT_DELAY and then
 # needs ~0.9 s to be read, so it never appeared (Texas render 5b: rotunda 2.0 s, feedlot 1.6 s, wind farm 2.0 s).
 PHOTO_MIN_SEC = 3.0
+PHOTO_PLAIN_MIN_SEC = 2.4  # a photo without a title has nothing to read: a plain cut on its own words
 # A close satellite stop left to Sentinel-2 (10 m pixels) and shown larger than this is refused by the render's map
 # sharpness check (tools/map_sharpness.py), 20-45 min into the run: Upper Peninsula 2026-12-13, twice (the Soo Locks
 # at 0.08 and 0.15 deg and Ontonagon at 0.10 deg, detail 0.44-0.50; both on a border or the open lake, so no NAIP
@@ -176,8 +177,9 @@ def repeats(lay: dict) -> list[str]:
         if s["src"].type == "chart" and not s["src"].chart.reveal and end - s["start"] > CHART_LONG_SEC:
             out.append(f"{s['id']}: chart held {end - s['start']:.1f}s with everything drawn in the first seconds (max "
                        f"{CHART_LONG_SEC:.0f}s): give it 'reveal' anchors up to the end of the sentence, or start it later")
-        if s["src"].type == "photo" and end - s["start"] < PHOTO_MIN_SEC:
-            out.append(f"{s['id']}: photo on screen {end - s['start']:.1f}s (min {PHOTO_MIN_SEC}s: shorter, it flashes "
+        plain = s["src"].type == "photo" and not (s["src"].on_screen_text or s["src"].from_map or s["src"].now)
+        if s["src"].type == "photo" and end - s["start"] < (PHOTO_PLAIN_MIN_SEC if plain else PHOTO_MIN_SEC):
+            out.append(f"{s['id']}: photo on screen {end - s['start']:.1f}s (min {PHOTO_PLAIN_MIN_SEC if plain else PHOTO_MIN_SEC}s: shorter, it flashes "
                        f"past and its title never appears; move the next shot's anchor later or drop the photo)")
     return out
 

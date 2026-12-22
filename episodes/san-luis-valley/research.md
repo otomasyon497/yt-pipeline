@@ -4,6 +4,7 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 
 ### S1. Cold and dry
 - Alamosa's record low: -50 F on 28 January 1948 (National Weather Service Pueblo, yearly climate summaries: weather.gov/pub/climateALS2022).
+- Same NOAA files: Phoenix airport 7.22 inches of rain a year (Alamosa 7.41); Denver airport 156 frost nights (Alamosa 226), Denver 1,650 m = 5,414 ft high at its airport.
 - Alamosa airport, 1991-2020 normals (NOAA NCEI, station USW00023061, normals-annualseasonal file): 7.41 inches of rain and melted snow a year, 27.9 inches of snow,
   mean of the year 42.3 F, 226 nights a year at or below freezing, 44 nights at or below 0 F, mean winter low 2.4 F. Height 2,296 m = 7,533 ft.
 - On 3 January 2013 the coldest place in the United States, Alaska included, was Alamosa: -33 F (University of Wisconsin CIMSS satellite blog, cimss.ssec.wisc.edu/satellite-blog/archives/12096).
@@ -17,6 +18,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - The plan: pump only as much as the river brings in (five-year running average).
 - The aquifer: 1.3 million acre-feet lost since 1976 (Inside Climate News, October 2026); September 2026 measurement: 1.425 million below 1976 (freshplaza.com/article/9885261/, check the year).
   By 2031 it must be back to within 200,000 to 400,000 acre-feet of 1976, or the state engineer closes wells.
+- The farmers' own answer: about 700 farmers with 170,000 acres voted to charge themselves for every acre-foot they pump (first years 75 dollars, later 150, 500 planned); they pumped about a third less
+  (320,000 -> 200,000 acre-feet) and left 10,000 acres unplanted by 2017. colorado.edu/today/2017/06/22/when-farmers-must-pay-groundwater-they-cut-use-third ; cpr.org/2017/09/25/... ;
+  coloradosun.com/2024/02/07/cost-to-water-crops-could-nearly-quadruple-san-luis-valley. 1.3 million acre-feet = 2,031 square miles under a foot of water (Delaware: 1,949 square miles of land).
 - What the water grows: potatoes, second only to Idaho for fresh ones (krdo.com 20 April 2023); nearly all of Colorado's potatoes (cpr.org 25 September 2017). They need about 20 inches of water,
   the growing season brings 2 to 3 inches (same search, source page to be read).
 
@@ -105,7 +109,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 ### S9. What lives there because of the water
 - Alligators: warm water comes up out of the ground near Mosca. The Young family bought 80 acres in 1977 to farm tilapia, brought in 100 young alligators in 1987 to eat the dead fish, opened to visitors in
   1990. 17 miles north of Alamosa, in the valley where it was -50 F. en.wikipedia.org/wiki/Colorado_Gators_Reptile_Park ; roadtrippers.com/magazine/colorado-gators-reptile-park/ ; coloradosun.com/2021/12/22/...
-  OPEN: temperature of the water (87 F is often given: needs a source).
+  The well is 2,050 feet deep and 87 F all year; on a morning of -18 F an alligator stayed in the water (fox13news.com/news/alligator-hangs-in-geothermal-water-amid-subfreezing-temperatures-in-colorado);
+  "warmer here in the winter than in Florida" (owner Jay Young, koaa.com/news/covering-colorado/how-100-alligators-thrive-in-colorado-during-sub-zero-temps). Number today: 100 to 300, sources differ.
 - Sandhill cranes: 18,000 to 21,000 greater and 5,000 to 6,000 lesser cranes in spring, most in the first week of March (U.S. Fish and Wildlife Service, fws.gov/refuge/monte_vista).
 - Lettuce took off in the 1950s with vacuum-packed shipping (kunc.org/environment/2019-10-04/...). Three of the valley's counties were among the ten poorest of the state in 2011 (state report, spl.cde.state.co.us).
-
+- The settlers' papers: Beaubien gave deeds for strips measured in varas and a covenant letter (the "Beaubien document") that listed the settlers and guaranteed their rights to use the land; in 1863 the common
+  pasture. The Supreme Court of 2002 rested on it. encyclopedia (coloradoencyclopedia.org) "Sangre de Cristo Land Grant" ; nps.gov/parkhistory/online_books/blm/co/17/chap5.htm

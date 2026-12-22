@@ -1,7 +1,20 @@
 {
-  "Havre": {"eleven": "HAV-er"},
-  "Assiniboine": {"eleven": "uh-SIN-uh-boyn"},
-  "Scobey": {"eleven": "SKOH-bee"},
-  "Wibaux": {"eleven": "WEE-boh"},
-  "Bakken": {"eleven": "BAH-kin"}
+  "Havre": {
+    "eleven": "HAV-er"
+  },
+  "Assiniboine": {
+    "eleven": "uh-SIN-uh-boyn"
+  },
+  "Scobey": {
+    "eleven": "SKOH-bee"
+  },
+  "Wibaux": {
+    "eleven": "WEE-boh"
+  },
+  "Bakken": {
+    "eleven": "BAH-kin"
+  },
+  "LIFE": {
+    "eleven": "Life"
+  }
 }

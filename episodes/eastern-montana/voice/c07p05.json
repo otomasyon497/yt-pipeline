@@ -1,0 +1,173 @@
+{
+ "text": "Both sides of this fight are talking about land that had people on it long before either of them. And when you look at those people, the map does something strange.",
+ "text_hash": "1f34010780ef0746",
+ "words": [
+  [
+   "Both",
+   0.0,
+   0.32
+  ],
+  [
+   "sides",
+   0.4,
+   0.64
+  ],
+  [
+   "of",
+   0.72,
+   0.76
+  ],
+  [
+   "this",
+   0.8,
+   0.96
+  ],
+  [
+   "fight",
+   1.04,
+   1.28
+  ],
+  [
+   "are",
+   1.36,
+   1.44
+  ],
+  [
+   "talking",
+   1.48,
+   1.76
+  ],
+  [
+   "about",
+   1.84,
+   2.08
+  ],
+  [
+   "land",
+   2.16,
+   2.48
+  ],
+  [
+   "that",
+   2.56,
+   2.64
+  ],
+  [
+   "had",
+   2.72,
+   2.88
+  ],
+  [
+   "people",
+   2.96,
+   3.28
+  ],
+  [
+   "on",
+   3.36,
+   3.44
+  ],
+  [
+   "it",
+   3.52,
+   3.6
+  ],
+  [
+   "long",
+   3.76,
+   4.0
+  ],
+  [
+   "before",
+   4.08,
+   4.48
+  ],
+  [
+   "either",
+   4.56,
+   4.8
+  ],
+  [
+   "of",
+   4.84,
+   4.88
+  ],
+  [
+   "them.",
+   4.96,
+   5.36
+  ],
+  [
+   "And",
+   5.6,
+   5.68
+  ],
+  [
+   "when",
+   5.76,
+   5.84
+  ],
+  [
+   "you",
+   5.88,
+   5.92
+  ],
+  [
+   "look",
+   6.0,
+   6.08
+  ],
+  [
+   "at",
+   6.16,
+   6.24
+  ],
+  [
+   "those",
+   6.32,
+   6.4
+  ],
+  [
+   "people,",
+   6.48,
+   7.12
+  ],
+  [
+   "the",
+   7.16,
+   7.2
+  ],
+  [
+   "map",
+   7.28,
+   7.52
+  ],
+  [
+   "does",
+   7.6,
+   7.76
+  ],
+  [
+   "something",
+   7.92,
+   8.08
+  ],
+  [
+   "strange.",
+   8.16,
+   8.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.8,
+ "request_id": "AquOvZFOU5fIIwgLAThM",
+ "made": 1797944733
+}

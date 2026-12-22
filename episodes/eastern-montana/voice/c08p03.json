@@ -1,0 +1,163 @@
+{
+ "text": "In the early 1930s, there were fewer than seventeen hundred Crow people left. Today the tribe has about eleven thousand members, and most of them live on the reservation.",
+ "text_hash": "1bc567007f0140af",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "the",
+   0.24,
+   0.32
+  ],
+  [
+   "early",
+   0.48,
+   0.64
+  ],
+  [
+   "1930s,",
+   0.72,
+   1.76
+  ],
+  [
+   "there",
+   1.84,
+   1.92
+  ],
+  [
+   "were",
+   2.0,
+   2.08
+  ],
+  [
+   "fewer",
+   2.16,
+   2.4
+  ],
+  [
+   "than",
+   2.48,
+   2.72
+  ],
+  [
+   "seventeen",
+   2.8,
+   3.28
+  ],
+  [
+   "hundred",
+   3.52,
+   3.84
+  ],
+  [
+   "Crow",
+   4.0,
+   4.16
+  ],
+  [
+   "people",
+   4.24,
+   4.48
+  ],
+  [
+   "left.",
+   4.56,
+   5.44
+  ],
+  [
+   "Today",
+   5.68,
+   5.92
+  ],
+  [
+   "the",
+   6.08,
+   6.24
+  ],
+  [
+   "tribe",
+   6.36,
+   6.56
+  ],
+  [
+   "has",
+   6.64,
+   6.72
+  ],
+  [
+   "about",
+   6.84,
+   6.96
+  ],
+  [
+   "eleven",
+   7.04,
+   7.44
+  ],
+  [
+   "thousand",
+   7.68,
+   8.08
+  ],
+  [
+   "members,",
+   8.32,
+   8.72
+  ],
+  [
+   "and",
+   8.84,
+   8.96
+  ],
+  [
+   "most",
+   9.08,
+   9.2
+  ],
+  [
+   "of",
+   9.24,
+   9.28
+  ],
+  [
+   "them",
+   9.36,
+   9.52
+  ],
+  [
+   "live",
+   9.6,
+   9.68
+  ],
+  [
+   "on",
+   9.76,
+   9.84
+  ],
+  [
+   "the",
+   9.88,
+   9.92
+  ],
+  [
+   "reservation.",
+   10.24,
+   10.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.96,
+ "request_id": "TLsAWGdH44uhZDTzvlMc",
+ "made": 1797944752
+}

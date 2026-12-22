@@ -1,0 +1,138 @@
+{
+ "text": "The dam was repaired, and in 1940 it went to work. The jobs were over, the shanty towns emptied, and the crowd moved on.",
+ "text_hash": "72142de4f4c8d4ef",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "dam",
+   0.24,
+   0.48
+  ],
+  [
+   "was",
+   0.56,
+   0.64
+  ],
+  [
+   "repaired,",
+   0.72,
+   1.36
+  ],
+  [
+   "and",
+   1.44,
+   1.52
+  ],
+  [
+   "in",
+   1.6,
+   1.68
+  ],
+  [
+   "1940",
+   1.76,
+   2.48
+  ],
+  [
+   "it",
+   2.8,
+   2.88
+  ],
+  [
+   "went",
+   2.96,
+   3.12
+  ],
+  [
+   "to",
+   3.2,
+   3.28
+  ],
+  [
+   "work.",
+   3.36,
+   3.92
+  ],
+  [
+   "The",
+   4.16,
+   4.24
+  ],
+  [
+   "jobs",
+   4.32,
+   4.56
+  ],
+  [
+   "were",
+   4.64,
+   4.72
+  ],
+  [
+   "over,",
+   4.8,
+   5.36
+  ],
+  [
+   "the",
+   5.4,
+   5.44
+  ],
+  [
+   "shanty",
+   5.52,
+   5.84
+  ],
+  [
+   "towns",
+   5.92,
+   6.24
+  ],
+  [
+   "emptied,",
+   6.32,
+   6.96
+  ],
+  [
+   "and",
+   7.0,
+   7.04
+  ],
+  [
+   "the",
+   7.12,
+   7.2
+  ],
+  [
+   "crowd",
+   7.28,
+   7.6
+  ],
+  [
+   "moved",
+   7.76,
+   8.0
+  ],
+  [
+   "on.",
+   8.08,
+   8.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.48,
+ "request_id": "GuRL5r6D9PUcvWR7sAAv",
+ "made": 1797944594
+}

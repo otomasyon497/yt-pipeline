@@ -1,0 +1,173 @@
+{
+ "text": "Today on Ink & Orbit, we will also meet the people who refused to leave. But the first reason is something you can only see on a map of the sky.",
+ "text_hash": "5e88f6aca7aa3c69",
+ "words": [
+  [
+   "Today",
+   0.0,
+   0.48
+  ],
+  [
+   "on",
+   0.56,
+   0.64
+  ],
+  [
+   "Ink",
+   0.8,
+   0.92
+  ],
+  [
+   "&",
+   0.96,
+   1.04
+  ],
+  [
+   "Orbit,",
+   1.12,
+   1.6
+  ],
+  [
+   "we",
+   1.68,
+   1.76
+  ],
+  [
+   "will",
+   1.88,
+   2.0
+  ],
+  [
+   "also",
+   2.08,
+   2.32
+  ],
+  [
+   "meet",
+   2.4,
+   2.56
+  ],
+  [
+   "the",
+   2.64,
+   2.72
+  ],
+  [
+   "people",
+   2.92,
+   3.12
+  ],
+  [
+   "who",
+   3.2,
+   3.28
+  ],
+  [
+   "refused",
+   3.48,
+   3.92
+  ],
+  [
+   "to",
+   4.0,
+   4.08
+  ],
+  [
+   "leave.",
+   4.16,
+   4.96
+  ],
+  [
+   "But",
+   5.0,
+   5.04
+  ],
+  [
+   "the",
+   5.12,
+   5.28
+  ],
+  [
+   "first",
+   5.4,
+   5.52
+  ],
+  [
+   "reason",
+   5.6,
+   6.0
+  ],
+  [
+   "is",
+   6.08,
+   6.16
+  ],
+  [
+   "something",
+   6.24,
+   6.56
+  ],
+  [
+   "you",
+   6.6,
+   6.64
+  ],
+  [
+   "can",
+   6.72,
+   6.88
+  ],
+  [
+   "only",
+   6.96,
+   7.28
+  ],
+  [
+   "see",
+   7.36,
+   7.6
+  ],
+  [
+   "on",
+   7.68,
+   7.76
+  ],
+  [
+   "a",
+   7.92,
+   8.027
+  ],
+  [
+   "map",
+   8.133,
+   8.24
+  ],
+  [
+   "of",
+   8.32,
+   8.4
+  ],
+  [
+   "the",
+   8.48,
+   8.56
+  ],
+  [
+   "sky.",
+   9.04,
+   9.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.52,
+ "request_id": "Y95ZRhCC8UiqNA2zSSAc",
+ "made": 1797944453
+}

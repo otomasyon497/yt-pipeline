@@ -1,0 +1,158 @@
+{
+ "text": "So who should have this grass, the cattle that keep the last ranch families here, or the bison that were here before them? Tell us in the comments.",
+ "text_hash": "d317dc9ba7ac0a56",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.16
+  ],
+  [
+   "who",
+   0.4,
+   0.56
+  ],
+  [
+   "should",
+   0.64,
+   0.72
+  ],
+  [
+   "have",
+   0.8,
+   0.96
+  ],
+  [
+   "this",
+   1.04,
+   1.12
+  ],
+  [
+   "grass,",
+   1.2,
+   2.0
+  ],
+  [
+   "the",
+   2.08,
+   2.16
+  ],
+  [
+   "cattle",
+   2.2,
+   2.48
+  ],
+  [
+   "that",
+   2.56,
+   2.64
+  ],
+  [
+   "keep",
+   2.72,
+   2.88
+  ],
+  [
+   "the",
+   2.92,
+   2.96
+  ],
+  [
+   "last",
+   3.04,
+   3.28
+  ],
+  [
+   "ranch",
+   3.36,
+   3.6
+  ],
+  [
+   "families",
+   3.68,
+   4.0
+  ],
+  [
+   "here,",
+   4.12,
+   4.56
+  ],
+  [
+   "or",
+   4.64,
+   4.8
+  ],
+  [
+   "the",
+   4.88,
+   4.96
+  ],
+  [
+   "bison",
+   5.04,
+   5.44
+  ],
+  [
+   "that",
+   5.52,
+   5.6
+  ],
+  [
+   "were",
+   5.68,
+   5.76
+  ],
+  [
+   "here",
+   5.84,
+   5.92
+  ],
+  [
+   "before",
+   6.08,
+   6.24
+  ],
+  [
+   "them?",
+   6.36,
+   6.68
+  ],
+  [
+   "Tell",
+   6.88,
+   7.04
+  ],
+  [
+   "us",
+   7.08,
+   7.12
+  ],
+  [
+   "in",
+   7.2,
+   7.24
+  ],
+  [
+   "the",
+   7.28,
+   7.36
+  ],
+  [
+   "comments.",
+   7.6,
+   8.0
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.0,
+ "request_id": "3H3zNqc4LE4F75vS0EdL",
+ "made": 1797944730
+}

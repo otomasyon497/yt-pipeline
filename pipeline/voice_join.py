@@ -24,8 +24,10 @@ MAX_GAIN_DB = 1.5
 FADE = 0.008
 # "and it might" at 15:00 of Salton Sea was read 8 dB under its own paragraph and dropped out over the music (user,
 # 2026-12-22). Words more than RIDE_FROM dB under the paragraph's level come up by RIDE_SLOPE of the rest; louder ones,
-# pauses and breaths (RIDE_OFF dB down and lower) stay as they are.
-RIDE_FROM, RIDE_SLOPE, RIDE_MAX, RIDE_OFF = 3.5, 0.8, 6.0, 20.0
+# pauses and breaths (RIDE_OFF dB down and lower) stay as they are. Measured over the 50 paragraphs (runs of three words
+# against their paragraph): that phrase was the quietest of the video at -9.6 dB; 3.5/0.8/6 left it at -6.2, still in the
+# lowest 0.2 %; 2.0/0.9/8 brings it to -4.5 and moves ordinary speech by 0.4 dB (5th percentile -3.3 -> -2.9).
+RIDE_FROM, RIDE_SLOPE, RIDE_MAX, RIDE_OFF = 2.0, 0.9, 8.0, 20.0
 RIDE_WIN = 0.30     # s, about a word
 
 

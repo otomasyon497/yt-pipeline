@@ -96,9 +96,12 @@ Read 2026-12-22:
   about 4.5 hours in any direction, from any metropolitan area above 75,000; Scobey and Wolf Point complete the top three. Attribute it
   to the Post on screen/in the words ("a Washington Post analysis in 2018"); all three towns are in our 18 counties.
 
-Open check before the 1920-2025 comparison is used: the 18 counties' outer edge must be the same in both years. Counties made after the
-1920 census (Daniels, from Sheridan and Valley) stay inside the group; look for land traded with Fergus, Petroleum, Musselshell and
-Yellowstone. Newberry Library atlas (publications.newberry.org, MT_Consolidated_Chronology) did not answer on 2026-12-22: try again.
+The 1920-2025 comparison holds (checked 2026-12-22, en.wikipedia.org/wiki/List_of_counties_in_Montana, creation dates and parent
+counties): 17 of the 18 counties existed at the 1920 census; only Daniels came later (30 Aug 1920), cut from Sheridan and Valley, both in
+the group. The two other late counties beside it (Golden Valley 1920, Petroleum 1925) were cut from counties outside the group. So the
+sum covers the same land in both years; single-county comparisons for Daniels, Sheridan and Valley do NOT (say the group, or start them
+in 1930). Color: 14 of the 18 were made between 1913 and 1920 (eight in 1913-1917, five in February-April 1919, Daniels in August 1920): the
+counties were drawn for a crowd that was already leaving.
 
 ## Leads to verify (research questions, not facts yet)
 1. The homestead boom and bust: the Enlarged Homestead Act (1909), the rush of the 1910s, the drought years after

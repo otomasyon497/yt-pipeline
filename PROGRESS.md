@@ -2088,3 +2088,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   over the lake outline and over each other's stems; (c) 3374 (2:20.6) callout "-226.6 FT" on the lake outline; (d) 2573 Kathleen's name
   touches the border line. Render 50977973415 keeps running ONLY to measure sound and still stretches (download to the scratchpad, not to
   the user's folder; delete it from GitHub); then fixes -> push -> a second full render is the one for the user.
+- 2026-12-22 08:44 TR: pushed cd7e22e (town names on leader lines, gauge number moved, wider river view, pins cut by the edge fade out).
+  Running: old render 50977973415 (measure only: download to the scratchpad, final.py <mp4> 901, delete its release), stills 50983424092
+  (26 frames of the changed spots), NEW full render 50983447361 = the one for the user. If the measurement or the stills show a flaw:
+  cancel 50983447361, fix, push, render again. episodes/salton-fix is a temporary test episode: delete it, never commit it.

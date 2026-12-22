@@ -33,7 +33,8 @@ VERSION = "n1"
 ARCHIVE_STAC = "https://planetarycomputer.microsoft.com/api/stac/v1/search"
 ARCHIVE_SAS = "https://planetarycomputer.microsoft.com/api/sas/v1/token/naip"
 STORE = ROOT / "assets" / "naip"
-_down_until = 0.0  # the image service failed on a view: until then every view goes straight to the archive
+_down_until = 0.0  # the image service failed on a view: it is left alone until then
+_refused_until = 0.0  # the same for the archive
 
 
 def _get(url: str, params: dict, timeout: int = 120) -> requests.Response:
@@ -128,22 +129,35 @@ def _whole_years(window: str | None) -> list[int] | None:
 
 
 def _photographs(unit_box, lonlat, w: int, h: int, window: str | None) -> tuple[Image.Image, list[int]] | None:
-    """The image service, and the archive when it fails (then for 15 minutes the archive at once: waiting two timeouts
-    on every view ate the preparation time). Photographs of a given year are only in the archive."""
-    global _down_until
+    """The archive first: it has the newest flights (2025 over Montana, where the image service still served 2021, paler
+    and softer: St. Marie's empty houses, 2026-12-22). Then the image service. A source that fails is left alone for 15
+    minutes: waiting for its timeouts on every view ate the preparation time. Photographs of a given year are only in
+    the archive."""
+    global _down_until, _refused_until
     wanted = _whole_years(window)
     if wanted:
         got = archive(unit_box, lonlat, w, h, window)
         if got and not (wanted[0] <= got[1][0] and got[1][-1] <= wanted[1]):
             raise RuntimeError(f"no aerial photographs of {wanted} here, only of {got[1]}")
         return got
+    got, answered = None, False
+    if time.time() >= _refused_until:
+        try:
+            got, answered = archive(unit_box, lonlat, w, h, window), True
+            if got and float(_holes(got[0]).mean()) <= MAX_HOLES:
+                return got
+        except Exception as exc:  # noqa: BLE001  (no answer, a refusal, an unreadable file: the image service)
+            _refused_until = time.time() + 900
+            print(f"  naip: the archive does not answer ({type(exc).__name__}); USGS image service", flush=True)
     if time.time() >= _down_until:
         try:
-            return _service(unit_box, lonlat, w, h)
+            return _service(unit_box, lonlat, w, h) or got
         except (requests.RequestException, RuntimeError, OSError, ValueError) as exc:
             _down_until = time.time() + 900
-            print(f"  naip: USGS image service down ({type(exc).__name__}); photographs from the archive", flush=True)
-    return archive(unit_box, lonlat, w, h, window)
+            print(f"  naip: USGS image service down ({type(exc).__name__})", flush=True)
+    if not answered:
+        raise RuntimeError("neither source of aerial photographs answers")
+    return got
 
 
 def years(lonlat) -> list[int]:

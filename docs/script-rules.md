@@ -263,3 +263,7 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
   (the "empty houses" of St. Marie were 4 km west of the point in the gazetteer).
 - An old print is cut with the people's heads in it, and stays framed. A film piece is picked by looking at its frames, not at its description.
 - A name does not lie across its area's outline: a small area gets its name beside it.
+- Close-ups from the air come from the newest flight (naip.py asks the archive first, then the USGS service, which can be four years older and paler).
+  Views the sentence stands on are stored in the repository: a small `test_clip` script with those shots, `local_stills.py <clip> list`, `naip_store.py <clip>`.
+- An old film at 640x480 is only for things that must move. Where a sharp photograph of the same work exists (Army engineers on Commons: "USACE-p15141coll5"),
+  the photograph is better (Fort Peck, 2026-12-22).

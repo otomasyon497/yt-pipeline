@@ -2074,11 +2074,16 @@
        }
       },
       {
-       "type": "film",
+       "type": "photo",
        "at": "By the summer of",
-       "film": "archive:UncleSamTheGreatestBuilderCirca1937",
-       "film_start": 151.9,
-       "film_year": 1937
+       "photo": "File:Fort Peck Dam pump barges 1937 - USACE-p15141coll5-18903.jpeg",
+       "on_screen_text": "Workers and a pump barge at Fort Peck Dam, 1937",
+       "photo_crop": [
+        0.02,
+        0.115,
+        0.985,
+        0.8
+       ]
       },
       {
        "type": "map",
@@ -2402,7 +2407,8 @@
            "lon": -106.531,
            "lat": 48.424,
            "span": 0.055
-          }
+          },
+          "date": "2025-01-01/2025-12-31"
          },
          {
           "at": "opened again for a",
@@ -2410,7 +2416,8 @@
            "lon": -106.531,
            "lat": 48.418,
            "span": 0.042
-          }
+          },
+          "date": "2025-01-01/2025-12-31"
          },
          {
           "at": "and in 1976 it",
@@ -2419,6 +2426,7 @@
            "lat": 48.418,
            "span": 0.042
           },
+          "date": "2025-01-01/2025-12-31",
           "callouts": [
            {
             "where": [
@@ -2446,7 +2454,8 @@
            "lon": -106.5455,
            "lat": 48.403,
            "span": 0.036
-          }
+          },
+          "date": "2025-01-01/2025-12-31"
          },
          {
           "at": "bought twelve hundred and",
@@ -2561,6 +2570,7 @@
            "lat": 48.4015,
            "span": 0.0128
           },
+          "date": "2025-01-01/2025-12-31",
           "callouts": [
            {
             "where": [
@@ -2593,7 +2603,8 @@
            "lon": -106.549,
            "lat": 48.4035,
            "span": 0.02
-          }
+          },
+          "date": "2025-01-01/2025-12-31"
          },
          {
           "at": "nearly five hundred of",
@@ -2673,7 +2684,8 @@
            "lon": -106.5326,
            "lat": 48.4055,
            "span": 0.0128
-          }
+          },
+          "date": "2025-01-01/2025-12-31"
          }
         ],
         "cut": true,
@@ -5455,7 +5467,7 @@
           "places": [
            {
             "name": "NC",
-            "lon": -105.35,
+            "lon": -105.12,
             "lat": 45.55,
             "kind": "label",
             "label": "Northern Cheyenne"
@@ -5475,7 +5487,7 @@
           "places": [
            {
             "name": "NC",
-            "lon": -105.35,
+            "lon": -105.12,
             "lat": 45.55,
             "kind": "label",
             "label": "Northern Cheyenne"
@@ -6239,15 +6251,15 @@
            {
             "name": "FP",
             "lon": -105.4,
-            "lat": 48.76,
+            "lat": 47.72,
             "kind": "label",
             "label": "Assiniboine and Sioux"
            }
           ],
           "view": {
            "lon": -106.69,
-           "lat": 47.048,
-           "span": 16.216
+           "lat": 46.984,
+           "span": 15.602
           }
          }
         ],

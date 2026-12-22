@@ -76,6 +76,9 @@ def arrow(a, b, color="blue", label=None, bend=0.2):
     return {"from": list(a), "to": list(b), "color": color, "bend": bend, **({"label": label} if label else {})}
 
 
+Y25 = "2025-01-01/2025-12-31"  # the flight of 2025 over St. Marie: sharp, with real shadows (2021 came out pale)
+
+
 def satm(at, *steps, **kw):
     s = m(at, *steps, **kw)
     s["map"]["satellite"] = True
@@ -284,7 +287,7 @@ P("P15",
                            "compare": {"before": "topo:MT_Nashua_472866_1914_62500", "after": "2021-01-01/2021-12-31", "source": "naip",
                                        "label_after": "2021", "until": "the government decided to", "seconds": 2.0}},
        step("the government decided to", view=near(-106.405, 48.0325, 0.17))),
-  film("By the summer of", UNCLE, 151.9, 1937),  # the men at the mouth of the tunnel
+  ph("By the summer of", "barge", "Workers and a pump barge at Fort Peck Dam, 1937"),
   m("in a county that", v(near(-107.2, 48.35, 5.0), highlight=[f("county_valley", "neutral")],
                           callouts=[call(-109.0, 48.7, "10,546", "WORKERS ON THE DAM, JULY 1936", "gold"),
                                     call(-109.0, 47.75, "11,181", "PEOPLE IN VALLEY COUNTY, 1930", "white")])))
@@ -309,21 +312,21 @@ P("P19",
                                arrows=[arrow((-106.6, 48.6), (-105.8, 53.4), "red", "TO THE SOVIET UNION", 0.12)])),
   satm("At its peak, more", v(near(-106.512, 48.412, 0.110), callouts=[call(-106.512, 48.392, "OVER 7,000", "PEOPLE AT THE PEAK", "gold")])))
 P("P20",
-  satm(0, v(near(-106.531, 48.424, 0.055)),
-       step("opened again for a", view=near(-106.531, 48.418, 0.042)),
-       step("and in 1976 it", view=near(-106.531, 48.418, 0.042), callouts=[call(-106.531, 48.4105, "1976", "CLOSED FOR GOOD", "red")])),
-  satm("Later, a retired officer", v(near(-106.5455, 48.4030, 0.036)),
+  satm(0, v(near(-106.531, 48.424, 0.055), date=Y25),
+       step("opened again for a", view=near(-106.531, 48.418, 0.042), date=Y25),
+       step("and in 1976 it", view=near(-106.531, 48.418, 0.042), date=Y25, callouts=[call(-106.531, 48.4105, "1976", "CLOSED FOR GOOD", "red")])),
+  satm("Later, a retired officer", v(near(-106.5455, 48.4030, 0.036), date=Y25),
        step("bought twelve hundred and", callouts=[call(-106.5455, 48.3998, "1,225 HOMES", "BOUGHT FROM THE GOVERNMENT", "gold")]),
        step("for five hundred and", callouts=[call(-106.5455, 48.3998, "$520,000", "FOR ALL OF THEM", "gold")]),
        step("which is less than", callouts=[call(-106.5455, 48.3998, "$424", "A HOUSE", "gold")])),
   m("He named the place", v(near(-106.55, 48.31, 1.25), places=[GLASGOW, STMARIE])),
-  satm("In ten years, he", v(near(-106.5475, 48.4015, 0.0128), callouts=[call(-106.5475, 48.4004, "UNDER 1 IN 4", "SOLD IN TEN YEARS", "red")])))
+  satm("In ten years, he", v(near(-106.5475, 48.4015, 0.0128), date=Y25, callouts=[call(-106.5475, 48.4004, "UNDER 1 IN 4", "SOLD IN TEN YEARS", "red")])))
 P("P21",
-  satm(0, v(near(-106.5490, 48.4035, 0.020)),
+  satm(0, v(near(-106.5490, 48.4035, 0.020), date=Y25),
        step("nearly five hundred of", callouts=[call(-106.5490, 48.4017, "NEARLY 500", "HOUSES CLAIMED IN 2012", "red")])),
   m("At the last census,", v(near(-106.5, 48.35, 3.0), places=[STMARIE, GLASGOW],
                              callouts=[call(-105.75, 48.75, "489", "PEOPLE IN ST. MARIE, 2020", "red", count_from=7000)])),
-  satm("and from the air", v(near(-106.5326, 48.4055, 0.0128))))  # the two closed loops of duplexes
+  satm("and from the air", v(near(-106.5326, 48.4055, 0.0128), date=Y25)))  # the two closed loops of duplexes
 P("P22",
   ph(0, "wolf1941", "Wolf Point, Montana, 1941"),
   m("The harder question is", v(near(-106.6, 47.1, 8.0), highlight=[f("counties18", "neutral")]),
@@ -476,9 +479,9 @@ P("P38b",
    "made": {"kind": "years", "view": near(-106.66, 45.875, 0.40), "years": [1984, 1988, 1990, 1994, 1998, 2000, 2002, 2006, 2010, 2013, 2015, 2019, 2022, 2026],
             "marks": [{"text": "Colstrip", "lon": -106.624, "lat": 45.884}]}},
   m("Between them, they hold", v(near(-107.1, 45.75, 4.2), highlight=[f("county_big_horn", "alt"), f("county_rosebud", "alt")]),
-    step("the Northern Cheyenne Reservation", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -105.35, 45.55, "Northern Cheyenne", "label")]),
+    step("the Northern Cheyenne Reservation", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -105.12, 45.55, "Northern Cheyenne", "label")]),
     step("most of the Crow", highlight=[f("res_crow", "accent")],
-         places=[place("NC", -105.35, 45.55, "Northern Cheyenne", "label"), place("CR", -107.75, 45.42, "Crow", "label")])),
+         places=[place("NC", -105.12, 45.55, "Northern Cheyenne", "label"), place("CR", -107.75, 45.42, "Crow", "label")])),
   m("Add Roosevelt County, where", v(near(-107.6, 47.0, 10.6), highlight=[f("three", "alt")]),
     step("and these three together", highlight=[f("three", "alt")], callouts=[call(-111.2, 47.6, "+18 %", "THREE COUNTIES, SINCE 1930", "teal")]),
     step("The other fifteen have", highlight=[f("three", "alt"), f("other15", "red")],
@@ -532,7 +535,7 @@ P("P43",
         ("bomber_crew", "B-52 crew, about 1966", "bomber crews all came"), leave="they went home. The"),
   m("The Crow, the Cheyenne,", v(near(-106.4, 46.95, 8.6), highlight=[f("res_crow", "accent")], places=[place("CR", -107.75, 45.42, "Crow", "label")]),
     step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.35, 45.90, "Cheyenne", "label")]),
-    step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 48.76, "Assiniboine and Sioux", "label")])))
+    step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 47.72, "Assiniboine and Sioux", "label")])))
 
 # ================================================================== Close
 P("P44",

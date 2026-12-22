@@ -1295,8 +1295,15 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 continue
             if c["start"] >= 0 and span < NAIP_MAX_SPAN and _season_or_recent(day):
                 try:
-                    r = naip.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_naip.webp",
-                                    gibs._feather, window=day)
+                    file = out_dir / f"{block_id}_{len(rasters) + 1}_naip.webp"
+                    try:
+                        r = naip.mosaic(bx, round(1.5 * WIDTH), file, gibs._feather, window=day)
+                    except Exception as exc:
+                        if not naip._whole_years(day):
+                            raise
+                        # The asked flight year cannot be had right now: another year's photograph, never 10 m pixels.
+                        plan.warnings.append(f"NAIP {day[:4]}: {type(exc).__name__}: {exc}; the newest flight that answers instead")
+                        r = naip.mosaic(bx, round(1.5 * WIDTH), file, gibs._feather)
                 except Exception as exc:  # Sentinel-2 below instead
                     r = None
                     plan.warnings.append(f"NAIP image failed ({type(exc).__name__}: {exc}); Sentinel-2 for this view")

@@ -33,6 +33,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - Malcolm Forbes (the magazine) bought the Trinchera Ranch in 1969 (one page says 1967) and cut a part into lots in 1971: Sangre de Cristo Ranches, about 7,700 to 8,000 lots
   (sources disagree: 7,740 / "slightly under 8,000" / "over 9,000"), sold until about 2000. The rest was sold to Louis Bacon in 2007; easement of 80,000 acres in 2004.
   scrocommunity.org/backstory ; en.wikipedia.org/wiki/Sangre_de_Cristo_Ranches,_Colorado ; postindependent.com/news/billionaire-buys-colorado-ranch/
+- THE SAME YEAR, 1971, at the other end of the valley: the Arizona-Colorado Land and Cattle Company cut a piece of the Baca Grant south of Crestone into the Baca Grande, first drawn for about
+  10,000 lots (another page: 9,000 acres, "hundreds of lots": sources differ). BacaPoa.org/history ; en.wikipedia.org/wiki/Luis_Maria_Baca_Grant_No._4 ; historycolorado.org (Baca Ranch form, 2024).
+  OPEN: how many houses stand there today; Hanne Strong and the retreat centres of Crestone (one source page to be read).
 - In the 1970s big farm tracts of Costilla County were cut into five-acre plots and sold through newspaper and magazine ads; 3 residents per square mile; almost a mile of official road for every
   two people, and hundreds of miles of unofficial ones; plots of people who stop paying taxes go to the county and are sold again, online; wells often fail; shelters that break the building code.
   rmpbs.org/news/rocky-mountain-pbs/cheap-land-more-subdivisions-more-problems ; pbs.org/video/colorado-voices-cheap-land-part-1-2cpfjc
@@ -52,6 +55,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 | Costilla | 5,032 | 7,533 | 3,091 | 3,663 | 3,679 |
 | Conejos | 8,416 | 11,648 | 7,846 | 8,400 | 7,529 |
 | Alamosa | 5,148 | 10,484 | 11,422 | 14,966 | 16,688 |
+- Peaks by county: Costilla 7,533 and Conejos 11,648 in 1940, Saguache 6,250 in 1930 (Ed Quillen, coloradocentralmagazine.com/?p=3404, agrees with the census); the valley fell through the 1950s and
+  1960s to its low in 1970 (Colorado Water Conservation Board document, dnrweblink.state.co.us/CWCB/0/doc/102424/). WHY it fell: farm machines after 1940 is the general case
+  (pmc.ncbi.nlm.nih.gov/articles/PMC2831362); OPEN: a source about the valley itself (NPS history "Land of Contrast", chapters 12 and 13).
 - THE POINT: 46,625 people in 2025 against 49,217 in 1940. Colorado in the same years: 1,123,296 -> 6,012,561, 5.4 times as many (same Census files).
 - Land area of the six counties: 8,194 square miles (Census gazetteer; Saguache 3,169, Conejos 1,287, Costilla 1,228, Rio Grande 912, Mineral 876, Alamosa 723).
   New Jersey: 7,355 square miles and 9,548,215 people in 2025. So: more land than New Jersey, and 1 person for every 205 there.

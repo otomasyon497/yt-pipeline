@@ -660,5 +660,15 @@
    1.0
   ],
   "restore": true
+ },
+ "barge": {
+  "file": "File:Fort Peck Dam pump barges 1937 - USACE-p15141coll5-18903.jpeg",
+  "row": "=#Fort Peck Dam pump barges 1937 - USACE-p15141coll5-18903.jpeg",
+  "crop": [
+   0.02,
+   0.115,
+   0.985,
+   0.8
+  ]
  }
 }

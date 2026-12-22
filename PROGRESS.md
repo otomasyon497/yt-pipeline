@@ -2131,3 +2131,25 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 10:17 TR: 25 real frames of the changed maps looked at (run 50995904566, artifact deleted): all good, GitHub's names check says
   43 of 43 steady. Full render 50995840041 goes on. Only blemish: a quiet "CALIFORNIA" between two town names at 17:08; fixed in labels.ts
   for the next render (QUIET_GAP_Y), not worth a restart.
+- 10:18 TR: Turkish plan for gate 1 in episodes/eastern-montana/plan-tr.md; show it after the Salton hand-over.
+- 2026-12-22 10:25 TR, status check asked by the user (API + Chrome): 771 subscribers, 39 public videos, 1,581 views; New Mexico after 32 h: 49 views
+  (29 above the channel's usual), 351 impressions, 4.0 % CTR, 82 % from Browse, A/B test running. Six videos scheduled to 31 Jan. Community posts
+  scheduled 23, 25, 27, 28, 30 Dec, 1 and 3 Jan, then only release-day quiz + card from 11 Jan to 1 Feb (no midweek posts). One unanswered
+  comment: @commander989 "Port Angeles?" on the rainiest-coast video. Instagram: 2,064 followers, 2 posts, 28 followed; posts planned daily
+  22-27 Dec, 28, 29, 31 Dec; MISSING: UP zoom reel 2 Jan 20:00 and UP story 28 Dec 18:00 (files ready). Asked the user what to start.
+- 2026-12-22 10:28 TR: the USER OK'd (question dialog) all four: (1) schedule UP story 28 Dec 18:00 + UP zoom reel 2 Jan 20:00 TR on Instagram;
+  (2) reply to @commander989 "Port Angeles?" with exactly: "Good one! Port Angeles is the biggest town on the peninsula, but it sits on the
+  Strait of Juan de Fuca, not on the open Pacific."; (3) show the Eastern Montana plan in Turkish; (4) draft January midweek community posts
+  (11 Jan-1 Feb), show in Turkish first, schedule only after a yes.
+- 2026-12-22 10:31 TR: reply to "Port Angeles?" POSTED (Studio said "Yanıt eklendi"). Next: Business Suite, UP zoom reel 2 Jan 20:00 (caption in episodes/upper-peninsula/instagram.md), then the story 28 Dec 18:00; then Montana plan + January posts in Turkish.
+- 2026-12-22 10:36 TR: UP zoom reel SCHEDULED on Instagram, 2 Jan 2027 20:00 TR (verified in Planlananlar). UP story in the composer.
+- 2026-12-22 10:37 TR: UP story SCHEDULED 28 Dec 18:00 TR (verified in the planner): the whole UP Instagram series is in. Next: Montana plan + January midweek posts, both to the user in Turkish.
+- 2026-12-22 (question dialog, answered by ~13:18 TR): the USER OK'd (1) the Eastern Montana plan (plan-tr.md) = GATE 1 PASSED: finish the missing research,
+  write the script, show it in Turkish before the voice (no credits before that); (2) the six January midweek community posts (docs/community-posts.md,
+  13, 15, 20, 22, 27, 29 Jan 20:00 TR): draw the two map pictures, schedule all six on Ink & Orbit.
+- 2026-12-22: full Salton render 50995840041 finished; being fetched and measured.
+- 2026-12-22 13:25 TR: SALTON RENDER 7 (run 50995840041, commit 4ad0855) downloaded to Videos\yt-pipeline\salton-sea\salton-sea.mp4, release deleted.
+  17:19.9, -14.1 LUFS, true peak -0.7 dBFS; pictures still 4 s or more: 0 (was 17); holes under -50 dB: 2, each 0.05 s, 8:10.9 and 8:19.7 (was 22);
+  phrases under -8 dB: 0 (was 6). Map sheets and 16 frames at the user's five places looked at: clear opening photo, moving maps at 1:34-2:00, chart
+  only while spoken, 15:00 sentence audible, 15:43 map labelled. WAITS FOR THE USER'S WATCH; upload (slot 2027-02-07T23:00Z) only after their OK.
+- Quiz maps drawn: Videos\yt-pipeline\community\2027-01-15_map_quiz.jpg and 2027-01-29_map_quiz.jpg.

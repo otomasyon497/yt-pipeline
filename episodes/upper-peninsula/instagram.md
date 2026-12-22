@@ -80,3 +80,8 @@ Story video + link card; link sticker "WATCH THE FULL STORY" -> https://youtu.be
 - STILL TO DO: zoom reel Sat 2 Jan 20:00 (reel_zoom.mp4, 8.2 MB) and the story Mon 28 Dec 18:00 TR (story.mp4, then
   story_link.jpg with the link sticker "WATCH THE FULL STORY" -> https://youtu.be/fHSIFTVqUKg). Upload straight from
   %USERPROFILE%\Videos\yt-pipeline\instagram\upper-peninsula\ (the old session's scratchpad copies may be gone).
+- 2026-12-22 10:36 TR: zoom reel SCHEDULED Sat 2 Jan 2027 20:00 (listed in Planlananlar as "2 Oca 2027"). Story: being built in the
+  composer (story.mp4, then the link card with the sticker "WATCH THE FULL STORY" -> https://youtu.be/fHSIFTVqUKg), for Mon 28 Dec 18:00.
+- 2026-12-22 10:37 TR: story SCHEDULED Mon 28 Dec 18:00 (Business Suite: "Hikayen yayınlanmak üzere başarıyla planlandı"; both parts in
+  the planner). The whole Upper Peninsula series is now scheduled. How: open the "Bağlantı" sticker with a real click (a click from
+  JavaScript adds an empty sticker without its form); the drag tool does not move the sticker reliably, a drag of mouse events in 24 steps does.

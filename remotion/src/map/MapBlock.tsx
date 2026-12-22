@@ -1,5 +1,5 @@
 import React, {useEffect, useId, useMemo, useState} from 'react';
-import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame} from 'remotion';
 import {body, bodyItalic, display, easeOut} from '../theme';
 import {easeInOut, makeCamera, type View} from './camera';
 import {
@@ -70,6 +70,7 @@ const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, n
 	const w = textWidth(el.label, 24 * S, 2.4 * S, true);
 	return [sx - w / 2 - 8, sy - (PIN_UP + 34) * S, sx + w / 2 + 8, sy + 8 * S];
 };
+const INSIDE_PAD = 26 * S; // clear water / land a name needs around it to go inside its region
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
@@ -236,7 +237,7 @@ export const MapBlock: React.FC<{file: string}> = ({file}) => {
 		const tout = nb.next && !sameView(viewAt(data, nb.dur - nb.tout / 2), viewAt(next, nb.tout / 2)) ? nb.tout : 0;
 		return {tin, tout, dur: nb.dur};
 	}, [nb, data, prev, next]);
-	return data ? <MapView data={data} overlayFade={fade} /> : null;
+	return data ? <MapView data={data} overlayFade={fade} file={file} /> : null;
 };
 
 // ------------------------------------------------------------------ block data, tidied once (2026-12-10)
@@ -570,7 +571,7 @@ const arcPts = (el: ArrowEl, xf: Xf, n = 24): number[] | null => {
 
 // ------------------------------------------------------------------ the map
 
-const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> = ({data: raw, overlayFade}) => {
+const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; file?: string}> = ({data: raw, overlayFade, file = ''}) => {
 	const frame = useCurrentFrame();
 	const data = useMemo(() => tidy(raw), [raw]);
 	const style: MapStyle = STYLES[data.style] ?? STYLES.satellite;
@@ -625,6 +626,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in)])).sort((a, b) => a - b);
 		let prev = new Map<string, Placement>();
 		let prevHl = new Map<string, HlLayout>();
+		let prevCam: View | null = null;
 		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
 		const list = frames.map((f, j) => {
 			const cam = camera.at(arrivalOf(f));
@@ -705,8 +707,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 					lines.push({id: `pin${i}`, pts: boxLine(pinBox(el, ...toScreen(xf, el.x, el.y)))});
 				}
 			});
-			const crossed = (cx: number, cy: number, w: number, h: number) => {
-				const b: [number, number, number, number] = [cx - w / 2 - 8, cy - h / 2 - 8, cx + w / 2 + 8, cy + h / 2 + 8];
+			// The camera has only drifted since the last placement: names stay where they are.
+			const held = prevCam !== null && !moves(prevCam);
+			prevCam = cam;
+			const crossed = (cx: number, cy: number, w: number, h: number, pad = 8) => {
+				const b: [number, number, number, number] = [cx - w / 2 - pad, cy - h / 2 - pad, cx + w / 2 + pad, cy + h / 2 + pad];
 				return lines.some((ln) => lineHitsBox(ln.pts, b));
 			};
 			const reqs: LabelReq[] = labelEls
@@ -721,11 +726,14 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 						const at = (y: HlLayout) => toScreen(xf, y.cx, y.cy);
 						// An outside name keeps its side from the last view while that side is clear (no hopping about).
 						const before = prevHl.get(l.id);
-						if (before && before.mode === 'out' && lay.mode === 'out' && before.side !== lay.side && !withCmp) {
+						if (before && before.mode === 'out' && !withCmp && (lay.mode === 'out' ? before.side !== lay.side : held)) {
 							const same = hlLayout(l, l.el, rings, xf, box, before.side);
 							if (!crossed(...at(same), same.w, same.h)) lay = same;
 						}
-						if (crossed(...at(lay), lay.w, lay.h)) {
+						// Inside only with room to spare, and then it stays while the view stands: a name that just fitted into
+						// the lake jumped out of it when the camera had drifted back by 2 % (Salton Sea 1:52, 2026-12-22).
+						const pad = lay.mode === 'out' ? 8 : held && before?.mode === 'in' ? 0 : INSIDE_PAD;
+						if (crossed(...at(lay), lay.w, lay.h, pad)) {
 							// A line or an edge runs through the name: outside, on the side left free.
 							const alts = ([-1, 1] as const).map((sd) => hlLayout(l, l.el as HighlightEl, rings, xf, box, sd));
 							lay = alts.find((y) => !crossed(...at(y), y.w, y.h)) ?? lay;
@@ -780,6 +788,24 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null}> 
 			for (const r of runs) {
 				for (let m = r[0]; m <= r[1]; m++) list[m].placements.set(l.id, {...list[m].placements.get(l.id)!, visible: false});
 			}
+		}
+		if ((getInputProps() as {labelReport?: boolean}).labelReport) {
+			// remotion/labels.mjs: where every name stands at every placement (names that hop, vanish or never show).
+			const report = list.map((e) => {
+				const c = camera.at(arrivalOf(e.f));
+				const x = xfOf(c);
+				const names = labelEls
+					.filter((l) => l.el.in <= e.f && l.el.out > e.f + 4)
+					.map((l) => {
+						const [ax, ay] = toScreen(x, l.x, l.y);
+						const h = e.hl.get(l.id);
+						const [cx, cy] = h ? toScreen(x, h.cx, h.cy) : [ax, ay];
+						const at = e.placements.get(l.id);
+						return [l.id, l.text, l.el.kind, at?.visible ? 1 : 0, Math.round(cx - ax + (at?.dx ?? 0)), Math.round(cy - ay + (at?.dy ?? 0)), h ? h.mode : ''];
+					});
+				return {f: e.f, cam: [c.x, c.y, c.w], names};
+			});
+			console.log(`LABELS ${JSON.stringify({file, report})}`);
 		}
 		return list;
 	}, [camera, labelEls, data, decoded, cornerKey]); // cornerKey: the overlays' boxes (a new array every frame)

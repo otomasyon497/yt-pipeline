@@ -2100,3 +2100,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   (1:45-2:00, 11:02, 13:58, 14:08: "BOMBAY BEACH" must have its name at 1:51, "Kathleen" readable). All 43 maps of the measured render
   looked at: no lost or crossing names besides those fixed. salton-fix test episode deleted. After the render: fetch_episode.ps1
   salton-sea -Delete, final.py, tools/holes.py + tools/phrases.py (scratchpad), then the report in Turkish; upload only after the user's OK.
+- 2026-12-22 09:14 TR: check frames 50985861168 good (Bombay Beach named, Kathleen readable) but "SALTON SEA" hopped from inside the lake to
+  outside at 1:52: render 50985876996 cancelled. MapBlock.tsx: a name goes inside a region only with 26 px to spare and stays there while the
+  view stands (INSIDE_PAD, held). NEW remotion/labels.mjs <timeline.json>: lists names that hop, vanish or never show on every map
+  (labelReport input prop). Being tested on a local prepare with flat relief (scratchpad tools/flatprep.py salton-sea, log flat.log).
+  Not committed yet. Then: commit, push, one full render + a few stills, fetch, report.

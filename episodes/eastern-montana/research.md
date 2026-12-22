@@ -105,6 +105,19 @@ sum covers the same land in both years; single-county comparisons for Daniels, S
 in 1930). Color: 14 of the 18 were made between 1913 and 1920 (eight in 1913-1917, five in February-April 1919, Daniels in August 1920): the
 counties were drawn for a crowd that was already leaving.
 
+## School and hospital (M7, computed 2026-12-22)
+Pupils: NCES Common Core of Data 2023 (school directory, through the Urban Institute's Education Data API; public schools only).
+- The 18 counties: 15,291 pupils of Montana's 148,897, in 169 schools; 42 of those schools have fewer than 20 pupils.
+- Treasure 85 pupils in the whole county, Wibaux 148, Prairie 153, Carter 159, Garfield 185 (seven schools, four under 20), Powder
+  River 227, McCone 236, Daniels 277. Garfield: 185 pupils on 4,677 sq mi of land.
+Hospitals: CMS Hospital General Information (data.cms.gov, dataset xubh-q36u), read 2026-12-22, 63 hospitals in Montana.
+- None in Powder River, Treasure and Wibaux. The other fifteen have at least one, nearly all "Critical Access" (small, up to 25 beds).
+- Garfield County Health Center (Jordan) became a Rural Emergency Hospital on 5 January 2026 (before: Critical Access). Sources: UNC Sheps
+  Center's list of conversions (shepscenter.unc.edu/programs-projects/rural-health/rural-emergency-hospitals) and the CMS list above. The
+  type keeps an emergency room and observation for under 24 hours on average and may not admit inpatients (Sheps Center; Rural Health
+  Information Hub, ruralhealthinfo.org/topics/rural-emergency-hospitals). Safe wording: "In January 2026 the only hospital in Garfield
+  County, a county larger than Delaware and Rhode Island together, stopped keeping patients overnight as inpatients."
+
 ## Leads to verify (research questions, not facts yet)
 1. The homestead boom and bust: the Enlarged Homestead Act (1909), the rush of the 1910s, the drought years after
    about 1917 and how many left; which eastern counties had more people around 1920 than today (historical census).

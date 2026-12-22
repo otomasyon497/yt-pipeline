@@ -13,11 +13,11 @@ more than doubled.
 | 2 | Nineteen Nineteen | 25 bushels an acre become 2.4; 11,000 farms vacated, 214 banks closed; the only state to lose people in the 1920s | 440 | M3 |
 | 3 | The City That Lasted Seven Years | Fort Peck Dam: 10,546 workers in July 1936, shanty towns; the slide of 22 Sept 1938; the lake, and nobody stayed | 420 | M4 |
 | 4 | Thirty Homesteads, One Family | Average Garfield ranch 9,770 acres (US 463); 61 cattle a person; the railroad leaves in 1980 | 480 | M5, M6 |
-| 5 | Four and a Half Hours | The Post's "middle of nowhere": Glasgow, Scobey, Wolf Point; -58 F at Jordan; school, hospital, shop | 420 | M6 |
+| 5 | Four and a Half Hours | The Post's "middle of nowhere": Glasgow, Scobey, Wolf Point; -58 F at Jordan; 42 schools under 20 pupils, 3 counties without a hospital, Jordan's without inpatient beds since 5 January 2026 | 420 | M6, M7 |
 | 6 | Who Wants It Empty | American Prairie and the ranchers; the bison permits revoked in May 2026; the places that grew (Crow Reservation, Bakken edge) | 400 | M4, M6, M2 |
 | 7 | Close | The boom was the exception, the empty map is the rule | 110 | |
 
-Total about 2,980 words. Gaps before the script: school and hospital numbers for the 18 counties; miles of the Milwaukee Road given up in
+Total about 2,980 words. Gaps before the script: miles of the Milwaukee Road given up in
 Montana; the reservations' own story (Fort Peck, Northern Cheyenne, Crow: asked from their side, not as an exception to a rule); the
 dam pages at the Corps of Engineers; pictures (FSA homesteads, Fort Peck construction, today's main streets); a defensible name for the
 region (18 counties east of 108 W, Billings not included). Demand check again in the script week.

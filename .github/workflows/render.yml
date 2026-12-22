@@ -161,6 +161,16 @@ jobs:
           fi
           python tools/map_sharpness.py "build/$SLUG/mapcheck.json" "build/$SLUG/mapcheck"
 
+      - name: Names check (map names that hop, vanish or never show; never blocks)
+        if: inputs.thumbs_only != true && inputs.storyboard != true
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          mkdir -p "out/$SLUG"
+          (cd remotion && node labels.mjs "../build/$SLUG/timeline.json") 2>&1 | tee "build/$SLUG/labels.txt" || true
+          cp "build/$SLUG/labels.txt" "out/$SLUG/labels.txt"
+          { echo "### Map names"; echo '```'; tail -40 "build/$SLUG/labels.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Render video (Remotion)
         if: inputs.stills == '' && !inputs.storyboard && !inputs.thumbs_only
         working-directory: remotion
@@ -228,7 +238,8 @@ jobs:
             echo "Download (PowerShell): gh release download $TAG -R $GITHUB_REPOSITORY -D \"\$env:USERPROFILE\Videos\yt-pipeline\\$SLUG\""
           } > notes.md
           cp "build/$SLUG/timeline.json" "$OUT/timeline.json"
-          gh release create "$TAG" "$OUT/$OUT_NAME.mp4" "$OUT/youtube.txt" "$OUT/credits.txt" "$OUT/timeline.json" $(ls "$OUT"/captions.en.srt "$OUT"/thumbnails/*.jpg "$OUT"/sound_* 2>/dev/null)             --prerelease --title "$OUT_NAME $(date -u +%F)" --notes-file notes.md
+          cp "build/$SLUG/labels.txt" "$OUT/labels.txt" 2>/dev/null || true
+          gh release create "$TAG" "$OUT/$OUT_NAME.mp4" "$OUT/youtube.txt" "$OUT/credits.txt" "$OUT/timeline.json" $(ls "$OUT"/captions.en.srt "$OUT"/thumbnails/*.jpg "$OUT"/sound_* "$OUT"/labels.txt 2>/dev/null)             --prerelease --title "$OUT_NAME $(date -u +%F)" --notes-file notes.md
           echo "Release: $TAG (${DUR} s, ${SIZE} MB)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload artifact (stills / storyboard, 2-day retention)

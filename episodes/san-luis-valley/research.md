@@ -32,11 +32,13 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   denvergazette.com, coloradopolitics.com/2023/07/31/..., douglas.co.us due-diligence memo of 23 March 2022
 - An older attempt: American Water Development Inc. (AWDI), founded by Maurice Strong in 1986 on the Baca Ranch, wanted 200,000 acre-feet a year (another source: 65 billion gallons).
   Bumper stickers "STOP AWDI"; in a local vote 92 percent agreed to pay for the fight; trial in water court in October 1991, the company lost, and the higher court upheld it.
-  Then Gary Boyce (Stockman's Water) bought the ranch, about 100,000 acres, in 1995. Later the land became the Baca National Wildlife Refuge.
+  (Maurice Strong bought the ranch in 1986, spoke of quinoa and a small brewery; local people found out about the water: 200,000 acre-feet a year to the cities of the Front Range: hcn.org issue 141,
+  NPS management page.) Then Gary Boyce (Stockman's Water) bought the ranch, about 100,000 acres, in 1995. Later the land became the Baca National Wildlife Refuge.
   hcn.org/issues/issue-12/rural-area-beats-back-water-diversion-plan/ ; hcn.org/issues/issue-141/a-water-baron-takes-on-the-establishment/ ; colorado.edu/center/gwc (paper) ; fws.gov/refuge/baca/about-us
   THE TURN: the ranch the water companies wanted became a national park: Congress passed the act on 22 November 2000, the purchase of the Baca Ranch (about 97,000 acres) was finished on
   10 September 2004, and three days later the Great Sand Dunes were a national park (National Park Service: nps.gov/grsa/learn/historyculture/baca-ranch.htm and
-  .../national-monument-and-national-park-status.htm). The dunes: tallest in North America, about 750 ft. So the water was asked for three times: AWDI, Stockman's Water, RWR.
+  .../national-monument-and-national-park-status.htm). "The purchase ended the possibility of commercial water development projects on the Baca Ranch" (NPS, same page, close wording); any water right of
+  the ranch may only be used in the park, the preserve and nearby parts of two counties (Senate report 106-479). The dunes: tallest in North America, about 750 ft. So the water was asked for three times: AWDI, Stockman's Water, RWR.
 
 ### S4. The five-acre lots
 - Malcolm Forbes (the magazine) bought the Trinchera Ranch in 1969 (one page says 1967) and cut a part into lots in 1971: Sangre de Cristo Ranches, about 7,700 to 8,000 lots
@@ -52,8 +54,14 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - Who lives there: the county estimated at least 800 people off the grid in 2015, in a county of about 3,600 (cpr.org/2015/09/22/in-costilla-county-tempers-flare-in-a-fight-over-how-to-live).
   A lot of five acres is offered for 6,000 to 10,000 dollars, or 169 dollars a month (listings of 2026, landmodo.com). Buyers who left after a few years and kept getting tax bills: High Country News, 1997.
   Ted Conover's book "Cheap Land Colorado" (2022) is about these people.
+- The county itself goes back to 1864: a European investment company bought the land grant and cut it up for settlers, though people were living on it (pbs.org / rmpbs.org "Cheap land"). The county
+  administrator: "your classic land speculation where you take a big, huge chunk of land and cut it up into little" pieces. Over 1,000 people live in the off-grid subdivisions now (rmpbs.org).
 - "Thousands upon thousands of subdivided lots sit, still mostly vacant" (Rocky Mountain PBS). No county-wide figure in the county's own plans (searched 22 Dec).
-- OPEN: number of lots (no official figure found yet; assessor's parcel file = count it ourselves), whether the Federal Trade Commission acted (one extended search found nothing: do not say it without a source), lots in the whole county, how many are lived on.
+- NUMBER OF LOTS: "some 40,000 subdivided lots" in Costilla County (High Country News, "Chaos comes to Costilla County", hcn.org/issues/104/3250, 1997); "something like 45,000 5-acre lots, most of them in
+  Costilla County", cut by speculators in the 1970s (Colorado Sun, 30 October 2022, on Ted Conover's book). Against 3,679 people (2025): more than ten lots for every person. Say "about forty thousand".
+- Forbes advertised in magazines like The New Yorker (same sources, search 22 Dec). The Federal Trade Commission found that developers had falsely said the lots were worth as much as land in mountain
+  resorts and were fit for homes (a 1979 Washington Post report quoted by the Colorado sources). OPEN: which companies, year, refunds: name nobody in this sentence until it is settled.
+- No water comes with the land: people haul it in tanks from public or private springs and wells; the county checks the septic system first (Ben Doon, county administrator, rmpbs.org).
 
 ### S5. The land grant and the ranch (LIVE STORY)
 - Grant of 1844; Lobato v. Taylor 2002 gave the heirs their old rights back; the ranch (Cielo Vista) has been William Harrison's since 2017; about 20 miles of high fence were built, stopped by a court order in 2023;
@@ -61,6 +69,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   coloradosun.com/2026/07/06/san-luis-valley-fence-wildlife-study-cielo-vista-ranch/ ; coloradosun.com/2025/05/27/san-luis-valley-fence/ ; gazette.com/2025/02/09/...
 - Jack Taylor, a lumberman from North Carolina, bought the mountain (La Sierra, 77,000 acres) in 1960, fenced it and shut the villagers out; "a range war broke out, there was gunfire" (NPR, 26 December
   2006, npr.org/2006/12/26/6676185/). Local people sued in 1981; the state Supreme Court sided with them in 2002 (71 P.3d 938): grazing, firewood, timber. "Colorado's longest-running lawsuit" (gazette.com/2025/01/24/...).
+- The fence today: begun in 2020, about 20 miles built and over 8 feet high in parts, stopped by a judge in October 2023 (the county had put a moratorium on fences over 5 feet); an 83-page study made for
+  both sides, July 2026: about 30 species affected, a 5-foot fence would hold the ranch's bison. A district court in 2021: the owner may not keep out people with historic rights.
+  coloradosun.com/2026/07/06/... ; coloradosun.com/2023/10/31/... ; alamosacitizen.com/cielo-vista-ranch-ordered-to-stop-fence-construction/
 - OPEN: read (the site answered 429 = too many requests on 22 Dec, try once another day, do not work around it) coloradosun.com/2026/05/14/san-luis-ranch-land-battle-fence/ and /2026/02/20/san-luis-land-grant-billionaire-house/ ; earlier owner Jack Taylor (fence of the 1960s).
 
 ### S6. People (Census: censuses 1920-2020 and the 2025 estimate; geo/county_population.json, made with tools/county_series.py)

@@ -32,3 +32,11 @@ bison_family | = | Bison family - Charles M Russell National Wildlife Refuge - M
 bison_b | mt/ampr | 5
 grass | = | Dry Arm (8589588537).jpg
 storm_photo | = | Cabin Coulee Thunderstorm (48433188642).jpg
+skulls | mt3/skulls | 6
+prairie_fire | mt3/fires | 1
+b52_a | mt3/b52c | 3
+b52_b | mt3/b52c | 4
+crow_delegation | mt3/crowp | 20
+depot_empty | mt2/wolf | 29
+terry_empty | mt/terry2 | 9
+last | = | Eastern Montana shadows - Flickr - lorenkerns.jpg

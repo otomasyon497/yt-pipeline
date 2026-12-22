@@ -202,5 +202,37 @@
  "storm_photo": {
   "file": "File:Cabin Coulee Thunderstorm (48433188642).jpg",
   "row": "=#Cabin Coulee Thunderstorm (48433188642).jpg"
+ },
+ "skulls": {
+  "file": "File:Bison skull pile-restored.jpg",
+  "row": "mt3/skulls#6"
+ },
+ "prairie_fire": {
+  "file": "File:Charles Deas - Prairie on Fire - Google Art Project.jpg",
+  "row": "mt3/fires#1"
+ },
+ "b52_a": {
+  "file": "File:B-52C K3139 (7251366848).jpg",
+  "row": "mt3/b52c#3"
+ },
+ "b52_b": {
+  "file": "File:B-52C(061026-F-1234S-019).jpg",
+  "row": "mt3/b52c#4"
+ },
+ "crow_delegation": {
+  "file": "File:Crow delegation - NARA - 523622.jpg",
+  "row": "mt3/crowp#20"
+ },
+ "depot_empty": {
+  "file": "File:Wolf Point Montana Depot.jpg",
+  "row": "mt2/wolf#29"
+ },
+ "terry_empty": {
+  "file": "File:Terry.From.WSA.JPG",
+  "row": "mt/terry2#9"
+ },
+ "last": {
+  "file": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg",
+  "row": "=#Eastern Montana shadows - Flickr - lorenkerns.jpg"
  }
 }

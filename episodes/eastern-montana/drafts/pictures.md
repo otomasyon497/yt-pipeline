@@ -63,3 +63,18 @@ Category names that exist (api: categoryinfo): Laton Alton Huffman, Paintings by
 United States, Sheep in Montana, Cattle in Montana, Ranches in Montana, Agriculture in Montana, One-room schoolhouses in Montana, Montana in the 1910s, Abandoned
 buildings in Montana, County courthouses in Montana, Grain elevators in Montana, U.S. Route 2 in Montana, Montana Highway 200, Bank runs, Bison skulls, Prairie fires,
 Cape Air, Boeing B-52C Stratofortress, United States Food Administration posters, Milwaukee Road electric locomotives, Lame Deer/Poplar/Colstrip/Hysham/Malta, Montana.
+
+## Working list by key (2026-12-22 18:05 TR). shots.py asks for pictures by key; media/picks.txt says which file; media/make_picks.py writes picks.json
+Lists of the finder: build/media/<folder>/candidates.md + sheet.jpg (mt/, mt2/, mt3/). Look at picks on one sheet with scratchpad picksheet.py.
+Still to choose, and where to look:
+- abandoned2, habs_house, habs_barn, habs_site: the HABS "Doc Taylor Place" files (titles above); abandoned2 = a second HABS view
+- bank_old, bank2: a small-town bank of eastern Montana (NRHP); ingomar_bank: Ingomar deep list with --min-width 500; bankrun: "Bank runs in the United States"
+- bison_c, bison_d: mt/ampr (American Bison 2016 series); cmr_land: Charles M. Russell National Wildlife Refuge; cattle_b, cattle_blm: mt3/cattle 2-6, 25, 31
+- bodmer: categories Assiniboine / Karl Bodmer --deep; brown: Barnum Brown with --min-width 500; trex_skull, trex_full (Carnegie Museum CM 9380)
+- cameron_ranch, cameron_flower, cameron_horse: mt/cameron2; glassplate: Glass plate negatives; crow_village, crow_map1921, crow_1930s: mt/crow2
+- coal1973: mt/colstrip; courthouse: County courthouses in Montana --deep; jordan_town: mt/jordan; school1, smalltown, empty_road: Garfield / Rosebud / Phillips lists
+- foodposter, ww1poster: United States Food Administration posters; interior: the Interior Department building; plane: Cape Air --deep
+- poster, train_old, milw_train: railroad poster and trains (mt2/gn, Milwaukee Road electric locomotives); shearing: mt3/shearing; nc_hills, nc_horses: APHIS titles above
+- shack2 (a board shack inside or outside), harvest_old, threshing, wheat_old (old wheat harvest), road (FIRST PICTURE OF THE VIDEO: an empty road or a lone house under a big sky,
+  sharp and bright), leaving (people on the way out), dam_workers (or the 1937 film), spillway, huffman_camp (mt3/huffman), stmarie_ground (else one more aerial)
+Then: build_script.py, names, chart_check, episode_check, local stills, ONE render. The federal grazing rule of 21 Dec 2026 could be a document shot in P35.

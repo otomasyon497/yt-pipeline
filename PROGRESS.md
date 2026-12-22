@@ -2252,3 +2252,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   the workers (pick `barge`); St. Marie's houses came out pale because the runner took the 2021 flight -> the 2025 flight, stored in assets/naip (naip.py now asks the archive first, both ways
   tested). Nine frames drawn on the PC: all good. THE ONE FULL RENDER IS RUNNING: 51147953696 (Salton's took 59 min). NEXT: `tools/fetch_episode.ps1 eastern-montana -Delete`, tell the user the path,
   wait for their OK before any upload (slot 14 Feb 2027 23:00Z). Meanwhile: San Luis Valley research -> outline.
+- 2026-12-22 22:54 TR: San Luis Valley PLAN APPROVED by the user (episodes/san-luis-valley/plan-tr.md: "everyone wants the valley, almost nobody lives there", 6 chapters + open + close, about 2,950 words).
+  NEXT there: close the OPEN points in research.md, then three openings + the full text (docs/hook-guide.md, docs/script-rules.md, humanizer), user picks the opening, then voice only with their OK.

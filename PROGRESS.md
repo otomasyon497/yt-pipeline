@@ -2123,3 +2123,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   south, the largest area last, the same area in a new colour = one name. Salton: 43 of 43 maps steady. Rivers and canals from USGS NHD
   (geo/make_lines.py -> lines.json; the hand-traced New River was 9 km off at Brawley), rivers reach the lake, the 1905 flood starts at the
   Colorado. Fewer names at 0:20, 11:38, 12:00. Imageless stills show ghost bands (browser glitch without rasters): only for reading names.
+- 2026-12-22 10:15 TR: THE full render for the user = 50995840041 (commit 4ad0855, started 10:01, expected ~10:45). Stills run 50995904566 done
+  (25 frames of the changed maps + labels.txt): download, look, delete its artifact. A flaw there = cancel 50995840041, fix, push, render again.
+  Then: powershell -File tools/fetch_episode.ps1 salton-sea -Delete (runs render_check --maps), compare with the numbers of the video the user
+  watched (17 still stretches, 22 sound holes, 6 swallowed phrases), report in Turkish, ask the user to watch. No upload without their OK.
+  Delete scratchpad dl_measure at the end. After that: show the Eastern Montana plan (episodes/eastern-montana/outline.md) in Turkish.
+- 2026-12-22 10:17 TR: 25 real frames of the changed maps looked at (run 50995904566, artifact deleted): all good, GitHub's names check says
+  43 of 43 steady. Full render 50995840041 goes on. Only blemish: a quiet "CALIFORNIA" between two town names at 17:08; fixed in labels.ts
+  for the next render (QUIET_GAP_Y), not worth a restart.

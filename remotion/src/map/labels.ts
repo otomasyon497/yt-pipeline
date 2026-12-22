@@ -129,6 +129,7 @@ export const boxOf = (req: LabelReq, p: Placement): Box => {
 
 const GAP_X = 18;
 const GAP_Y = 3;
+const QUIET_GAP_Y = 26;
 
 // Greedy placement inside `bounds` (screen px). `previous` keeps a label where it was if that spot is still free (no jumping).
 // Lines (routes, leaders) are avoided when a free spot off them exists; otherwise the label still shows (2026-12-07).
@@ -141,9 +142,10 @@ export const placeLabels = (reqs: LabelReq[], bounds: Box, previous: Map<string,
 	const markers = reqs.filter((r) => r.r > 0).map((r) => ({id: r.id, t: r.t, box: [r.x - r.r - 2, r.y - r.r - 2, r.x + r.r + 2, r.y + r.r + 2] as Box}));
 	// Two names keep a clear gap (GAP_X / GAP_Y on top of boxOf's padding): side by side on one line at 12 px they read
 	// as one label (Texas render 5b, 11:04: "TEXAS PANHANDLE Santa Fe").
-	const near = (t: Box, b: Box) => overlaps([t[0] - GAP_X, t[1] - GAP_Y, t[2] + GAP_X, t[3] + GAP_Y], b);
+	// A quiet name (state, city) keeps further off: squeezed between two towns' names it read as one of the list (Salton Sea 17:08).
+	const near = (t: Box, b: Box, quiet = false) => overlaps([t[0] - GAP_X, t[1] - (quiet ? QUIET_GAP_Y : GAP_Y), t[2] + GAP_X, t[3] + (quiet ? QUIET_GAP_Y : GAP_Y)], b);
 	const covered = (b: Box, req: LabelReq) => markers.some((m) => m.id !== req.id && !apart(m.t, req.t) && overlaps(m.box, b)) || blocked.some((o) => !apart(o.t, req.t) && overlaps(o.box, b));
-	const free = (b: Box, req: LabelReq) => inside(b) && !taken.some((t) => !apart(t.t, req.t) && near(t.box, b)) && !covered(b, req);
+	const free = (b: Box, req: LabelReq) => inside(b) && !taken.some((t) => !apart(t.t, req.t) && near(t.box, b, req.strict)) && !covered(b, req);
 	const hits = (b: Box, req: LabelReq) => {
 		const pad: Box = [b[0] - 6, b[1] - 6, b[2] + 6, b[3] + 6];
 		let n = 0;

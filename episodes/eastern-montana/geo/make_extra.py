@@ -264,7 +264,27 @@ def rail():
     print(f"  Hi-Line {len(q)} points, {q[0]} to {q[-1]}; Glasgow {ln.distance(Point(GLASGOW)) * 69:.1f} mi from it; Milwaukee Road {len(MILWAUKEE)} towns")
 
 
-PARTS = {f.__name__: f for f in (england, yellowstone, states6, ranch, homesteads, field, drive, schools, lines, rail)}
+def counties():
+    """Groups of counties the narration speaks of (shapes from make_regions.py)."""
+    c = {f["properties"]["area"]: shape(f["geometry"]) for f in json.loads((HERE / "counties18.geojson").read_text(encoding="utf-8"))["features"]}
+    cen = "US Census Bureau (public domain)"
+    write("nohosp.geojson", "No hospital", [c[n] for n in ("Powder River", "Treasure", "Wibaux")], cen, digits=4)  # CMS list, research.md M7
+    write("other15.geojson", "Fifteen counties", [g for n, g in c.items() if n not in ("Big Horn", "Roosevelt", "Rosebud")], cen, digits=4)
+    m = shape(json.loads((HERE / "montana.geojson").read_text(encoding="utf-8"))["features"][0]["geometry"])
+    r = unary_union([g.buffer(0.01) for g in c.values()])
+    write("rest.geojson", "The rest of Montana", [max(getattr(m.difference(r), "geoms", [m.difference(r)]), key=lambda g: g.area)], cen, digits=4)
+
+
+def grow():
+    """The thirty homesteads joining one after the other: one, its neighbour, the next seven, the rest."""
+    h = [shape(f["geometry"]) for f in json.loads((HERE / "homesteads30.geojson").read_text(encoding="utf-8"))["features"]]
+    mid = min(h, key=lambda g: g.centroid.distance(unary_union(h).centroid))
+    order = sorted(h, key=lambda g: g.centroid.distance(mid.centroid))
+    for name, part in (("grow1", order[:1]), ("grow2", order[1:2]), ("grow3", order[2:9]), ("grow4", order[9:])):
+        write(f"{name}.geojson", name, part, "BLM survey (public domain)", digits=6)
+
+
+PARTS = {f.__name__: f for f in (england, yellowstone, states6, ranch, homesteads, field, drive, schools, lines, rail, counties, grow)}
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(PARTS):
         print(f"{n}:", flush=True)

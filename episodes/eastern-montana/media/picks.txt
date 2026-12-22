@@ -1,0 +1,36 @@
+# key | list | number | crop | restore
+plow_photo | mt3/agri | 2
+homestead1910 | mt3/agri | 28
+shack2 | mt3/m1919 | 2
+little_wolf | mt3/littlewolf | 1
+robinson | mt3/robinson | 7
+sheep | mt3/m1910s | 16
+ranch | mt3/ranches | 1
+school2 | mt3/oneroom | 2
+graffiti | mt3/oneroom | 1
+elevator | mt3/elevators | 1
+road | mt3/ranches | 14
+last2 | mt3/abandoned | 2
+abandoned2 | mt3/abandoned | 23
+abandoned3 | mt3/abandoned | 1
+cattle_grass | mt3/cattle | 20
+cattle_b | mt3/cattle | 16
+rancher | mt3/cattle | 7
+terry_street | mt/terry2 | 1
+withered | mt/terry2 | 2
+snow_sunset | mt/terry2 | 7
+snow_terry | mt/terry2 | 11
+wolf1941 | mt2/wolf | 6
+slide_before | mt/fpeck | 1
+slide_after | mt/fpeck | 2
+dam_air | mt/fpeck | 17
+site1936 | mt/fpeck | 14
+camps1936 | mt/fpeck | 13
+site1936b | mt/fpeck | 12
+glasgow1936 | mt/glasgow | 12
+fp_map1934 | mt2/fpres | 8
+fp_bison | mt2/fpres | 27
+bison_family | = | Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg
+bison_b | mt/ampr | 5
+grass | = | Dry Arm (8589588537).jpg
+storm_photo | = | Cabin Coulee Thunderstorm (48433188642).jpg

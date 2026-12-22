@@ -1,1 +1,142 @@
-{}
+{
+ "plow_photo": {
+  "file": "File:\"Turning over first sod on homestead.\" Sun River Mont. By Lubkin, November 5, 1908 - NARA - 531559.jpg",
+  "row": "mt3/agri#2"
+ },
+ "homestead1910": {
+  "file": "File:Hancock homestead. Settler from Benson, Minn.jpg",
+  "row": "mt3/agri#28"
+ },
+ "shack2": {
+  "file": "File:Thoeny, Montana July 1919.jpg",
+  "row": "mt3/m1919#2"
+ },
+ "little_wolf": {
+  "file": "File:Little Coyote and Morning Star.jpg",
+  "row": "mt3/littlewolf#1"
+ },
+ "robinson": {
+  "file": "File:Fort Robinson cavalry barracks.jpg",
+  "row": "mt3/robinson#7"
+ },
+ "sheep": {
+  "file": "File:Thousands of sheep on one of the large ranches of Montana, by H.C. White Co..jpg",
+  "row": "mt3/m1910s#16"
+ },
+ "ranch": {
+  "file": "File:A frontier ranch, eastern Montana LCCN2012649611.jpg",
+  "row": "mt3/ranches#1"
+ },
+ "school2": {
+  "file": "File:Thornwood School Montana.jpg",
+  "row": "mt3/oneroom#2"
+ },
+ "graffiti": {
+  "file": "File:GRAFFITI ON ABANDONED SCHOOL HOUSE STATES OPPOSITION TO STRIP-MINING NEAR SARPY BASIN - NARA - 549160.jpg",
+  "row": "mt3/oneroom#1"
+ },
+ "elevator": {
+  "file": "File:A grain elevator in Plentywood, Montana. The tallest structure in town..jpg",
+  "row": "mt3/elevators#1"
+ },
+ "road": {
+  "file": "File:RANCH ROAD NEAR COLSTRIP - NARA - 549235.jpg",
+  "row": "mt3/ranches#14"
+ },
+ "last2": {
+  "file": "File:Big Sky Country, Bowdoin WMD (12821392014).jpg",
+  "row": "mt3/abandoned#2"
+ },
+ "abandoned2": {
+  "file": "File:Weathered Montana.jpg",
+  "row": "mt3/abandoned#23"
+ },
+ "abandoned3": {
+  "file": "File:Abandoned Farmstead (13106277905).jpg",
+  "row": "mt3/abandoned#1"
+ },
+ "cattle_grass": {
+  "file": "File:Cattle Grazing - Montana - DPLA - 0fdc8883e6b5a99c1dfe569c5f5292bd.jpg",
+  "row": "mt3/cattle#20"
+ },
+ "cattle_b": {
+  "file": "File:American Indian (37950124055).jpg",
+  "row": "mt3/cattle#16"
+ },
+ "rancher": {
+  "file": "File:20220524-FPAC-PJK-0134 TONED.jpg",
+  "row": "mt3/cattle#7"
+ },
+ "terry_street": {
+  "file": "File:Badlands.Seen.From.Logan.Ave.JPG",
+  "row": "mt/terry2#1"
+ },
+ "withered": {
+  "file": "File:Corn withered by the heat and chewed by grasshoppers, 8b28062.jpg",
+  "row": "mt/terry2#2"
+ },
+ "snow_sunset": {
+  "file": "File:Snow.Sunset.JPG",
+  "row": "mt/terry2#7"
+ },
+ "snow_terry": {
+  "file": "File:Typical.Snowday.Terry.JPG",
+  "row": "mt/terry2#11"
+ },
+ "wolf1941": {
+  "file": "File:Street in Wolf Point Montana (1941).jpg",
+  "row": "mt2/wolf#6"
+ },
+ "slide_before": {
+  "file": "File:Aerial Fort Peck Dam before slide B.jpg",
+  "row": "mt/fpeck#1"
+ },
+ "slide_after": {
+  "file": "File:Aerial Fort Peck Dam after slide B.jpg",
+  "row": "mt/fpeck#2"
+ },
+ "dam_air": {
+  "file": "File:USACE Fort Peck Dam.jpg",
+  "row": "mt/fpeck#17"
+ },
+ "site1936": {
+  "file": "File:Montana - Glasgow - NARA - 23941941.jpg",
+  "row": "mt/fpeck#14"
+ },
+ "camps1936": {
+  "file": "File:Montana - Glasgow - NARA - 23941939.jpg",
+  "row": "mt/fpeck#13"
+ },
+ "site1936b": {
+  "file": "File:Montana - Glasgow - NARA - 23941937.jpg",
+  "row": "mt/fpeck#12"
+ },
+ "glasgow1936": {
+  "file": "File:Montana - Glasgow - NARA - 23941935 (cropped).jpg",
+  "row": "mt/glasgow#12"
+ },
+ "fp_map1934": {
+  "file": "File:Fort Peck Indian Reservation, 1934 - DPLA - 1c35bbedf0e5734ebdfa1ba1ed3f18e0.jpg",
+  "row": "mt2/fpres#8"
+ },
+ "fp_bison": {
+  "file": "File:Yellowstone bison released at Ft. Peck Indian Reservation (4) (48595275311).jpg",
+  "row": "mt2/fpres#27"
+ },
+ "bison_family": {
+  "file": "File:Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg",
+  "row": "=#Bison family - Charles M Russell National Wildlife Refuge - Montana - 2011-04-11.jpg"
+ },
+ "bison_b": {
+  "file": "File:American Bison with Rainbow (48804798767).jpg",
+  "row": "mt/ampr#5"
+ },
+ "grass": {
+  "file": "File:Dry Arm (8589588537).jpg",
+  "row": "=#Dry Arm (8589588537).jpg"
+ },
+ "storm_photo": {
+  "file": "File:Cabin Coulee Thunderstorm (48433188642).jpg",
+  "row": "=#Cabin Coulee Thunderstorm (48433188642).jpg"
+ }
+}

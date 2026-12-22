@@ -233,6 +233,38 @@
  },
  "last": {
   "file": "File:Eastern Montana shadows - Flickr - lorenkerns.jpg",
-  "row": "=#Eastern Montana shadows - Flickr - lorenkerns.jpg"
+  "row": "mt/crow2#24"
+ },
+ "crow_map1921": {
+  "file": "File:Crow Indian Reservation, 1921 - DPLA - cc66bc50571059e4e30bfe253bc86542.jpg",
+  "row": "mt/crow2#3"
+ },
+ "coal1973": {
+  "file": "File:PEABODY COAL COMPANY STRIP MINE, SOUTH OF COLSTRIP - NARA - 549124.jpg",
+  "row": "mt/colstrip#21",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.97
+  ]
+ },
+ "nc_horses": {
+  "file": "File:Animals (20210716-APHIS-LSC-1163).jpg",
+  "row": "mt/ncheyenne#5"
+ },
+ "nc_hills": {
+  "file": "File:Farmers and Ranchers (20210716-APHIS-LSC-0878).jpg",
+  "row": "mt/ncheyenne#18"
+ },
+ "cameron_ranch": {
+  "file": "File:1912photoEvelynCameronRanchLonetreeMT.jpg",
+  "row": "mt/cameron2#1",
+  "restore": true
+ },
+ "cameron_flower": {
+  "file": "File:Cameron Alec Flower Montana 1898.jpg",
+  "row": "mt/cameron2#2",
+  "restore": true
  }
 }

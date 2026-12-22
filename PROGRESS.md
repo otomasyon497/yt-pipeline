@@ -2213,7 +2213,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   stretch, all six move well); release and artifacts deleted; the user has the path. Eastern Montana: six paragraphs corrected against NOAA's rain record and
   the road to Regina (research.md M21), user OK in a dialog, re-read (52,711 credits before it, about 970 used). Shot plan: drafts/shot-plan.md.
   NEXT: data and geometry a-k of the shot plan, then shots.py stage 2.
-- 2026-12-22 18:05 TR: Eastern Montana stage 2 under way: new shared devices "rain" map layer and "columns" chart (docs/script-rules.md), all map shapes made
+- 2026-12-22 17:33 TR: Eastern Montana stage 2 under way: new shared devices "rain" map layer and "columns" chart (docs/script-rules.md), all map shapes made
   (geo/make_extra.py), shots.py written for every paragraph on the narrator's words, pictures being picked (media/picks.txt, drafts/pictures.md "Working list by
   key"). NEXT: finish the picks, build_script.py, names, chart_check, episode_check, local stills, ONE render, report to the user.
 

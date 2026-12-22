@@ -64,7 +64,7 @@ United States, Sheep in Montana, Cattle in Montana, Ranches in Montana, Agricult
 buildings in Montana, County courthouses in Montana, Grain elevators in Montana, U.S. Route 2 in Montana, Montana Highway 200, Bank runs, Bison skulls, Prairie fires,
 Cape Air, Boeing B-52C Stratofortress, United States Food Administration posters, Milwaukee Road electric locomotives, Lame Deer/Poplar/Colstrip/Hysham/Malta, Montana.
 
-## Working list by key (2026-12-22 18:05 TR). shots.py asks for pictures by key; media/picks.txt says which file; media/make_picks.py writes picks.json
+## Working list by key (2026-12-22 17:33 TR). shots.py asks for pictures by key; media/picks.txt says which file; media/make_picks.py writes picks.json
 Lists of the finder: build/media/<folder>/candidates.md + sheet.jpg (mt/, mt2/, mt3/). Look at picks on one sheet with scratchpad picksheet.py.
 Still to choose, and where to look:
 - abandoned2, habs_house, habs_barn, habs_site: the HABS "Doc Taylor Place" files (titles above); abandoned2 = a second HABS view

@@ -39,4 +39,10 @@ b52_b | mt3/b52c | 4
 crow_delegation | mt3/crowp | 20
 depot_empty | mt2/wolf | 29
 terry_empty | mt/terry2 | 9
-last | = | Eastern Montana shadows - Flickr - lorenkerns.jpg
+last | mt/crow2 | 24
+crow_map1921 | mt/crow2 | 3
+coal1973 | mt/colstrip | 21 | 0.02,0.03,0.98,0.97
+nc_horses | mt/ncheyenne | 5
+nc_hills | mt/ncheyenne | 18
+cameron_ranch | mt/cameron2 | 1 | | restore
+cameron_flower | mt/cameron2 | 2 | | restore

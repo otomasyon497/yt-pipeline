@@ -16,7 +16,10 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   No decision found by 22 Dec 2026 ("later this year"); an appeal to the Colorado Supreme Court is expected.
   coyotegulch.blog/2026/07/27/... (Alamosa Citizen reposts), insideclimatenews.org/news/04102026/san-luis-valley-water-trial/
 - The plan: pump only as much as the river brings in (five-year running average).
-- The aquifer: 1.3 million acre-feet lost since 1976 (Inside Climate News, October 2026); September 2026 measurement: 1.425 million below 1976 (freshplaza.com/article/9885261/, check the year).
+- The aquifer: RECORD LOW in September 2026: 1.425 million acre-feet below its 1976 benchmark, 71,921 less than a year before (coloradosun.com/2026/10/21/san-luis-valley-aquifer-record-low/ ;
+  freshplaza.com/article/9885261/, 22 October 2026; Alamosa Citizen: lowest in the 24 years of measuring). 1.425 million acre-feet = 2,227 square miles under a foot of water (Delaware: 1,949 of land).
+  "Thousands of wells"; 160,000 acres of fields would lose their water if the plan fails; potatoes need about 20 inches, the growing season brings 2 to 3 (Colorado Sun, 4 October 2026, read on hppr.org).
+  The judge on the last day: not all sides will be satisfied, "we need to change the things we've been doing" (Alamosa Citizen, 27 July 2026, coyotegulch.blog/2026/07/27/...).
   By 2031 it must be back to within 200,000 to 400,000 acre-feet of 1976, or the state engineer closes wells.
 - The farmers' own answer: about 700 farmers with 170,000 acres voted to charge themselves for every acre-foot they pump (first years 75 dollars, later 150, 500 planned); they pumped about a third less
   (320,000 -> 200,000 acre-feet) and left 10,000 acres unplanted by 2017. colorado.edu/today/2017/06/22/when-farmers-must-pay-groundwater-they-cut-use-third ; cpr.org/2017/09/25/... ;
@@ -63,6 +66,9 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - "Thousands upon thousands of subdivided lots sit, still mostly vacant" (Rocky Mountain PBS). No county-wide figure in the county's own plans (searched 22 Dec).
 - NUMBER OF LOTS: "some 40,000 subdivided lots" in Costilla County (High Country News, "Chaos comes to Costilla County", hcn.org/issues/104/3250, 1997); "something like 45,000 5-acre lots, most of them in
   Costilla County", cut by speculators in the 1970s (Colorado Sun, 30 October 2022, on Ted Conover's book). Against 3,679 people (2025): more than ten lots for every person. Say "about forty thousand".
+- MEASURED BY US: the Census Bureau's road file (TIGER/Line 2025, county 08023), every road counted once: 3,671 miles, of them 3,426 of small local streets; 3,679 people = one mile of road a person.
+  (Rocky Mountain PBS counts only the roads the county keeps up: almost a mile for every two people, and hundreds of miles more.) Census 2020: 2,423 housing units in the county, 829 of them vacant.
+  Loop streets with nothing beside them: 37.253 N 105.503 W; grids at 37.335 N 105.485 W and 37.06 N 105.735 W; hill streets of Forbes' lots at 37.355 N 105.365 W (NAIP 2023, looked at).
 - Forbes advertised in magazines like The New Yorker (High Country News, 1997, hcn.org/issues/issue-104/chaos-comes-to-costilla-county/).
 - THE VERDICT: the Federal Trade Commission wrote "The lots are of little or no value to purchasers as investments or homesites" (quoted there from a Denver report of September 1979). Developers had falsely
   compared them with mountain resorts. 7,600 buyers in six Colorado developments, most in Costilla County, got 70 percent of their money back from San Luis Valley Ranches, Rio Grande Ranches and Top of the
@@ -74,6 +80,11 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
 - Grant of 1844; Lobato v. Taylor 2002 gave the heirs their old rights back; the ranch (Cielo Vista) has been William Harrison's since 2017; about 20 miles of high fence were built, stopped by a court order in 2023;
   a state law lets counties regulate fences over 5 ft; July 2026: a joint wildlife study asks for changes, "still tied up in court".
   coloradosun.com/2026/07/06/san-luis-valley-fence-wildlife-study-cielo-vista-ranch/ ; coloradosun.com/2025/05/27/san-luis-valley-fence/ ; gazette.com/2025/02/09/...
+- THE COURT'S OWN WORDS (Lobato v. Taylor, 71 P.3d 938, Colorado Supreme Court 2002, coloradojudicial.gov 00SC527.doc, read 22 Dec, quotes checked in the file):
+  1844: "a one million-acre land grant ... for the purpose of settlement". Beaubien Document, "Plaza of San Luis de la Culebra, May 11, 1863": "all the inhabitants will have enjoyment of benefits of pastures,
+  water, firewood and timber, always taking care that one does not injure another." Taylor took the land in 1960 subject to "claims of the local people by prescription or otherwise to right to pasture, wood,
+  and lumber"; "Despite the language in Taylor's deed, he denied the local landowners access to his land and began to fence the property." The trial court, which ruled against them, did "not dispute" that the
+  settlers could not have survived without use of the mountain. Recognised: grazing, firewood, timber; refused: hunting, fishing, recreation.
 - Jack Taylor, a lumberman from North Carolina, bought the mountain (La Sierra, 77,000 acres) in 1960, fenced it and shut the villagers out; "a range war broke out, there was gunfire" (NPR, 26 December
   2006, npr.org/2006/12/26/6676185/). Local people sued in 1981; the state Supreme Court sided with them in 2002 (71 P.3d 938): grazing, firewood, timber. "Colorado's longest-running lawsuit" (gazette.com/2025/01/24/...).
 - The fence today: begun in 2020, about 20 miles built and over 8 feet high in parts, stopped by a judge in October 2023 (the county had put a moratorium on fences over 5 feet); an 83-page study made for
@@ -98,6 +109,8 @@ Working title: "Why Almost Nobody Lives in Colorado's San Luis Valley". Every nu
   New Jersey: 7,355 square miles and 9,548,215 people in 2025. So: more land than New Jersey, and 1 person for every 205 there.
 
 ### S7. San Luis, the oldest town
+- The yearly ditch cleaning (la limpieza): everyone with a share of the water comes with shovels in spring; in San Luis around 15 May, the feast of San Ysidro; a dozen or so farmers and their families
+  (kunc.org/environment/2018-05-25/keeping-a-unique-water-tradition-alive-in-southern-colorados-acequias and other pages of the same search).
 - Settled in 1851, recognised by the state as the oldest town of Colorado (another town disputed it for years). The People's Ditch: priority number 1, 10 April 1852, the first recorded water right of
   the state and still in use. La Vega, the common pasture, set aside in 1863 (633 or about 900 acres: sources differ). hmdb.org/m.asp?m=281600 ; sah-archipedia.org/node/3575 ; historycolorado.org/node/55608
 

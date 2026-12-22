@@ -35,7 +35,7 @@ def get(url, name, **params):
     f = CACHE / f"{name}.json"
     if not f.exists():
         q = url + ("?" + urllib.parse.urlencode(params) if params else "")
-        with urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=90) as r:
+        with urllib.request.urlopen(urllib.request.Request(q, headers=UA), timeout=240) as r:
             d = json.load(r)
         if "error" in d:
             raise SystemExit(f"{name}: {d['error']}")
@@ -238,14 +238,30 @@ def lines():
     p.write_text(json.dumps(old), encoding="utf-8")
 
 
+# The Milwaukee Road west of Terry was torn up after 1980 and is in no federal rail file: its line runs through its own station towns
+# (Census / GNIS coordinates), exact enough for maps 5 degrees wide and more. Never use it on a closer map.
+MILWAUKEE = [("Terry", -105.3125, 46.7931), ("Miles City", -105.8406, 46.4083), ("Forsyth", -106.6778, 46.2664), ("Vananda", -107.0028, 46.3939),
+             ("Ingomar", -107.3742, 46.5758), ("Sumatra", -107.5508, 46.6186), ("Melstone", -107.8700, 46.5967), ("Roundup", -108.5418, 46.4453),
+             ("Harlowton", -109.8343, 46.4355), ("Three Forks", -111.5522, 45.8924), ("Butte", -112.5348, 46.0038), ("Deer Lodge", -112.7300, 46.3958),
+             ("Missoula", -113.9940, 46.8721), ("St. Regis", -115.1007, 47.2991), ("Idaho border", -115.6400, 47.3970)]
+
+
 def rail():
-    """What the federal rail file knows in the frame: fields first, then the two lines (see lines.json)."""
+    """The Hi-Line from Williston through Glasgow to Havre (federal rail lines), and the lost Milwaukee Road."""
     base = "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0/query"
-    d = get(base, "rail_mt_count", where="STATEAB='MT'", groupByFieldsForStatistics="NET,RROWNER1,SUBDIV",
-            outStatistics=json.dumps([{"statisticType": "sum", "onStatisticField": "MILES", "outStatisticFieldName": "mi"}]), f="json")
-    rows = sorted((f["attributes"] for f in d["features"]), key=lambda a: -(a["mi"] or 0))
-    for a in rows[:22]:
-        print("  ", a)
+    d = get(base, "rail_hiline", where="RROWNER1='BNSF' AND NET='M' AND SUBDIV IN ('GLASGOW','MILK RIVER')", outFields="SUBDIV,MILES", outSR=4326, f="geojson")
+    parts = [g for f in d["features"] for g in getattr(shape(f["geometry"]), "geoms", [shape(f["geometry"])])]
+    m = linemerge(unary_union(parts))
+    ln = max(getattr(m, "geoms", [m]), key=lambda g: g.length).simplify(0.01)
+    q = [[round(x, 4), round(y, 4)] for x, y in ln.coords]
+    if q[0][0] < q[-1][0]:  # east to west, the way the settlers came
+        q.reverse()
+    p = HERE / "lines.json"
+    old = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    old["hiline"] = q
+    old["milwaukee"] = [[x, y] for _, x, y in MILWAUKEE]
+    p.write_text(json.dumps(old), encoding="utf-8")
+    print(f"  Hi-Line {len(q)} points, {q[0]} to {q[-1]}; Glasgow {ln.distance(Point(GLASGOW)) * 69:.1f} mi from it; Milwaukee Road {len(MILWAUKEE)} towns")
 
 
 PARTS = {f.__name__: f for f in (england, yellowstone, states6, ranch, homesteads, field, drive, schools, lines, rail)}

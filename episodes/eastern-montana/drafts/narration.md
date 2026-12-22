@@ -16,7 +16,7 @@ P2: Today on Ink & Orbit, we will also meet the people who refused to leave. But
 
 P3: This is a map of the rain. The clouds that come in from the Pacific climb the Rocky Mountains, drop most of their water there, and arrive out here almost empty. Glasgow gets about thirteen inches of rain and snow in a normal year, while a corn field in the middle of Iowa gets more than thirty-six. [M14 NOAA 1991-2020: Glasgow 13.44, Des Moines 36.55]
 
-P4: Thirteen inches is enough for grass, and for a very long time this was a country of grass, with buffalo on it, and with the Crow, the Cheyenne, the Assiniboine and the Sioux, who lived from them. By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where the rations of food were never enough. At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death. [M10 fortpecktribes.org]
+P4: Thirteen inches is enough for grass, and for a very long time this was a country of grass, with buffalo on it, and with the Crow, the Cheyenne, the Assiniboine and the Sioux, who lived from them. By the early 1880s the buffalo were gone, and the tribes had been pushed onto reservations, where there was not enough food. At Wolf Point, by 1884, more than three hundred Assiniboine people had starved to death. [M10 fortpecktribes.org]
 
 P5: And then the sky began to lie. From 1909 to 1917, one wet year followed another, and dry places that were used to eight inches of rain suddenly got fifteen. In that first wet year, Congress doubled the size of a free homestead on dry land, to three hundred and twenty acres. The railroads had empty trains to fill, so they printed posters of a green and fertile Montana. They gave prizes for the best crops in the state, and then they advertised the winners as average Montana products. [M3 S1 p9; M15 S1 p6-7: Enlarged Homestead Act 1909]
 
@@ -48,7 +48,7 @@ P15: The long line across this picture is Fort Peck Dam, and the water behind it
 
 P16: Shanty towns grew up all around it, with names like Wheeler, New Deal and Delano Heights. That November, a photograph of the dam was on the very first cover of LIFE magazine, so for a short time the whole country was looking at this empty corner of the plains. [M4: LIFE, 23 Nov 1936, Margaret Bourke-White]
 
-P17: Then, on the twenty-second of September 1938, a little after one in the afternoon, the face of the dam began to move. A huge piece of it slid into the lake while a hundred and eighty men were working in the area. Eight of them died, and six were never found. They are still inside the dam. [M11 damfailures.org]
+P17: Then, on the twenty-second of September 1938, a little after one in the afternoon, the face of the dam began to move. A huge piece of it slid into the lake while more than a hundred men were working in the area. Eight of them died, and six were never found. They are still inside the dam. [M11 damfailures.org: 180 men in the area; Wikipedia: 134; so "more than a hundred"]
 
 P18: The dam was repaired, and in 1940 it went to work. The jobs were over, the shanty towns emptied, and the crowd moved on. [M11 regulated storage from 1940]
 
@@ -110,7 +110,7 @@ P40: The Northern Cheyenne can show you why. In 1877, the Army sent them to what
 
 P41: Almost ninety years later, energy companies came for the coal under those hills, and by the early 1970s their leases and permits covered more than half of the reservation. In March 1973, the tribal council voted eleven to zero to ask the government to cancel every one of them. No coal was ever mined from those leases, and today, about ninety-nine percent of that land belongs to the tribe and its members. [M10 HCN, BIA, tribalnations.mt.gov]
 
-P42: And the land at Fort Peck, the million acres that were opened to homesteaders in 1913? In the Depression, many of those farms failed, and the government bought them back. In 1975, Congress returned much of that land to the tribes. On that part of the map, the land rush ran backwards. [M10 OPI 2015 p56-57]
+P42: And the land at Fort Peck, the million acres that were opened to homesteaders in 1913? In the Depression, many of those farms failed, and the government bought them back. In 1975, much of that bought-back land was returned to the tribes. On that part of the map, the land rush ran backwards. [M10 OPI 2015 p56-57]
 
 P42b: The Crow saw it coming. In 1910, 1915 and 1919, three senators wrote bills to open the rest of the Crow Reservation to settlers, and all three of them failed. Then, in 1920, the tribe sponsored a law of its own. It divided the remaining land among the members of the tribe, so there was nothing left over to hand out. [M10 OPI 2015 p18]
 

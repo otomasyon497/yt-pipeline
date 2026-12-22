@@ -2197,4 +2197,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   living map (schema.Living, maps._living, remotion/src/map/Living.tsx), pipeline/nps_media.py, tools/county_series.py, tools/local_stills.py (stills of a
   test clip on the PC without a voice), episode_check.moving_kinds, claim_log rows, docs/script-rules.md last section.
   Test episode: episodes/picture-kinds-test (silent). NEXT: look at the second stills, render the test on Actions, show it to the user, code review.
+- 2026-12-22 16:10 TR: code review (low) of dc8e22b found one real bug (letterboxed film inside a 4:3 scan would be squeezed): fixed in run.py. Second stills OK.
+  Silent test render of the six kinds: Actions run 51061266815 (picture-kinds-test); when done: tools/fetch_episode.ps1 picture-kinds-test -Delete, look at
+  it, copy to Videos/yt-pipeline/ornekler, tell the user.
+  EASTERN MONTANA: factcheck.md filled, 105 of 105 with source and status, no FIX (three sentences made safer: the dam slide's men, the rations, the returned
+  land). NEXT: the user's OK for text + voice (about 7,250 credits), then voice, then stage-2 shots with the six kinds (film P5-P15, topo wipe P16 or P34,
+  Colstrip years P38b, storm in the winter paragraph P32, living map P38 with 'year' 1960, bison film in chapter 7).
 

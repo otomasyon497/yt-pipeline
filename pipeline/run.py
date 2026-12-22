@@ -498,7 +498,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 size = media.film_size(path, crop)  # a 4:3 film: whole, in a frame (user, 2026-12-22)
                 if size and not crop:
                     crop = media.film_rim(path, src.film_start, seconds)
-                    size = media.film_size(path, crop) or size
+                    size = media.film_size(path, crop)  # None: a wide film inside a 4:3 scan (black bars) fills the screen
                 clip = PUBLIC_MEDIA / media_files[u["id"]]
                 media.normalize_clip(path, clip, seconds, start=src.film_start, crop=crop, size=size)
                 if size:

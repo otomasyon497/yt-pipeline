@@ -50,10 +50,21 @@ export type ChoroplethEl = Base & {
 	scale: 'linear' | 'log';
 	items: {t: number | null; rings: number[][]}[];
 };
+// A living map (Living.tsx): v = one value per year; keys = [frame, year]: when the running year reaches which year.
+export type LivingEl = Base & {
+	kind: 'living';
+	title: string;
+	years: number[];
+	total: number[];
+	keys: [number, number][];
+	full: number;
+	side: 'right' | 'left';
+	items: {name: string; v: number[]; rings: number[][]}[];
+};
 // rings here are lon/lat floats (re-projected every frame while the outline travels)
 export type TrueSizeEl = Base & {kind: 'truesize'; from: [number, number]; to: [number, number]; label: string; move: number; rings: number[][]};
 // Sentinel-2 before/after: `after` wipes in over `before` (frames relative to `in`).
-export type CompareEl = Base & {kind: 'compare'; before: Raster; after: Raster; labelBefore: string; labelAfter: string; hold: number; wipe: number};
+export type CompareEl = Base & {kind: 'compare'; before: Raster; after: Raster; labelBefore: string; labelAfter: string; hold: number; wipe: number; big?: boolean};
 // Quiet orientation labels (neighbouring countries, big cities) placed after every story label.
 // small: a state name on a country-wide view (maps.STATE_SPAN_WIDE), drawn smaller.
 export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'; small?: boolean};
@@ -61,7 +72,7 @@ export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: num
 export type CalloutEl = Base & {kind: 'callout'; x: number; y: number; value: string; label: string | null; from: number | null; tint: 'white' | 'red' | 'blue' | 'gold' | 'teal'};
 // A measuring line a -> b (unit Mercator floats) with end ticks and its length, drawn over `draw` frames.
 export type MeasureEl = Base & {kind: 'measure'; from: [number, number]; to: [number, number]; label: string; draw: number};
-export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | TrueSizeEl | CompareEl | ContextEl | CalloutEl | MeasureEl;
+export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | LivingEl | TrueSizeEl | CompareEl | ContextEl | CalloutEl | MeasureEl;
 
 // hypso: height-coloured shaded relief (pipeline/terrain.py, script.map_terrain), the picture of views up to ~16 degrees
 export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'hypso' | 'night' | 'relief'; px: number};

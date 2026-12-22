@@ -2192,3 +2192,9 @@ comment. Audio of the long render was never checked. No further work planned unl
     fonts tools/assets/BebasNeue-Regular.ttf, theme colours #0b0f1a #f4f1ea #f5a623), clip exactly as long as the shot, always a slow zoom, finished
     storm clips committed in assets/made/. Working prototypes: build/ig_study/demo.py (seg_mine, seg_storm, seg_map), timelapse.py, goes_day.py.
   - Then: silent test render of all six through the real pipeline (episodes/feature-test style), code-review pass, docs/script-rules.md, episode_check.
+- 2026-12-22 15:45 TR: ALL SIX KINDS CODED in the shared pipeline (type check clean, stills looked at on the PC, one round of fixes): framed 4:3 film with
+  FILM year (media.film_size/film_rim, StockScene, printLayout), topo wipes with big years, pipeline/moving.py (years, storm; pictures in assets/made/),
+  living map (schema.Living, maps._living, remotion/src/map/Living.tsx), pipeline/nps_media.py, tools/county_series.py, tools/local_stills.py (stills of a
+  test clip on the PC without a voice), episode_check.moving_kinds, claim_log rows, docs/script-rules.md last section.
+  Test episode: episodes/picture-kinds-test (silent). NEXT: look at the second stills, render the test on Actions, show it to the user, code review.
+

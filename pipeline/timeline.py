@@ -221,7 +221,9 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
         marks = sorted({u["startFrame"]} | {round(x * FPS) for s in u["subs"] for x in s["steps"]} |
                        {s["startFrame"] for s in u["subs"]} | {b for b in beats or [] if u["startFrame"] < b < end}) + [end]
         hold = max(b - a for a, b in zip(marks, marks[1:])) / FPS
-        if hold > LONG_HOLD:
+        # Film, satellite time-lapses and living maps move all the time: nothing stands still in them.
+        moves = u["kind"] == "film" or any(st.living for s in u["subs"] if s["kind"] == "map" and s["src"].map for st in s["src"].map.steps)
+        if hold > LONG_HOLD and not moves:
             long_holds += 1
             print(f"  note: {u['id']} holds {hold:.1f}s without a cut, map step or question (add a beat by {LONG_HOLD:.0f}s)")
     if long_holds:
@@ -264,7 +266,11 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
                 off = first_f - u["startFrame"]
                 texts.append({"text": ch["title"], "from": off + (u["transitionIn"] if off == 0 else 0), "countUp": None,
                               "kind": "chapter", "hold": CHAPTER_TAG_FRAMES, "n": ci})
-        texts += stamps.get(u["id"], [])
+        film_year = getattr(src, "film_year", None)
+        if film_year:  # an old film carries its own year as long as it runs (its tag takes the year stamp's place)
+            texts.append({"text": str(film_year), "from": u["transitionIn"] + 4, "countUp": None, "kind": "film", "hold": u["drawFrames"]})
+        else:
+            texts += stamps.get(u["id"], [])
         texts.sort(key=lambda x: x["from"])
         ex = dict((extra or {}).get(u["id"], {}))
         if "now" in ex:  # then and now: the wipe's timing and the THEN tag (the shot's year unless now.then says)

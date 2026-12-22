@@ -9,7 +9,7 @@ import {EndCard} from './components/EndCard';
 import {Locator} from './components/Locator';
 import {OnScreenText} from './components/OnScreenText';
 import {QUESTION_TOP, QuestionCard, questionBox} from './components/QuestionCard';
-import {CAPTION_FONT, printLayoutOf, printRect} from './components/printLayout';
+import {CAPTION_FONT, FILM_TAG_H, printLayoutOf, printRect} from './components/printLayout';
 import {H, W, setFrame} from './map/geometry';
 import {textWidth} from './map/labels';
 import {MapBlock, MapNeighbours} from './map/MapBlock';
@@ -66,13 +66,13 @@ const FOOTAGE = new Set(['stock', 'film', 'photo', 'ai_image']);
 
 // Every shot after the first appears over the previous one, which stays drawn for exactly that long
 // (see timeline.py). Chapter cards punch in (scale down into place); everything else dissolves.
-const framedPhoto = (s?: ShotData) => !!s && s.visual === 'photo' && s.photoFit === 'contain' && !s.born;
+const framedPhoto = (s?: ShotData) => !!s && (s.visual === 'photo' || s.visual === 'film') && s.photoFit === 'contain' && !s.born;
 
 // How long a title (OnScreenText) holds: until the next one, at most 4 s. On a then-and-now photo the photo's label
 // goes as today's view comes in (it names the old picture).
 const titleHold = (shot: ShotData, k: number, now: ShotData['now']) => {
 	const t = shot.texts[k];
-	const next = shot.texts.slice(k + 1).find((x) => x.kind !== 'question' && x.kind !== 'chapter' && x.kind !== 'year');
+	const next = shot.texts.slice(k + 1).find((x) => !x.kind);
 	return Math.min(96, (next ? next.from : shot.durationFrames) - t.from - 14, now ? now.at - t.from + 4 : Infinity);
 };
 
@@ -118,9 +118,15 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	const now = shot.now;
 	// A framed print's words stand beside or under it, never over it (components/printLayout, user 2026-12-18).
 	const L = printLayoutOf(shot, W, H);
-	const tags: {from: number; hold: number; text: string; kicker?: string}[] = shot.texts
+	const tags: {from: number; hold: number; text: string; kicker?: string; foot?: boolean}[] = shot.texts
 		.filter((t) => t.kind === 'year')
 		.map((t) => ({from: t.from, hold: t.hold ?? 90, text: t.text}));
+	// An old film's own year, as long as it runs: at the foot of the column beside a framed film (the question card has the
+	// top); on a full-screen film in the corner, unless the question card needs that corner.
+	const film = shot.texts.find((t) => t.kind === 'film');
+	if (film && (L?.column || !shot.texts.some((t) => t.kind === 'question'))) {
+		tags.push({from: film.from, hold: shot.durationFrames, text: film.text, kicker: 'FILM', foot: !!L?.column});
+	}
 	if (now) {
 		const thenFrom = tin + 6;
 		const swap = now.at + Math.round(now.wipe / 2); // THEN goes as the wipe passes the middle, NOW follows it
@@ -136,7 +142,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 		<ShotBody shot={shot} />
 	);
 	// The top-right corner, one stacking rule (CornerTag): below the locator while it is up.
-	const tagTops = tags.map((t) => (L?.column ? L.column.top : belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP)));
+	const tagTops = tags.map((t) => (L?.column ? (t.foot ? L.column.bottom - FILM_TAG_H : L.column.top) : belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP)));
 	const questions = shot.texts
 		.filter((t) => t.kind === 'question')
 		.map((t) => ({t, top: belowLocator(stack, t.from, t.from + (t.hold ?? 120) + 10, QUESTION_TOP)}));
@@ -193,7 +199,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 						</Sequence>
 					);
 				}
-				if (t.kind === 'year') return null; // drawn with the corner tags above
+				if (t.kind === 'year' || t.kind === 'film') return null; // drawn with the corner tags above
 				if (t.kind === 'chapter') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">

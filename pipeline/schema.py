@@ -1,7 +1,7 @@
 """script.json (v2) validation: chapters -> paragraphs (continuous narration) -> shots (visuals anchored to words)."""
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Literal, Optional, Union
 
@@ -246,6 +246,35 @@ class Compare(BaseModel):
         return self
 
 
+class Living(BaseModel):
+    """A map that lives through the years (user, 2026-12-22): every area of a file changes colour while the year runs (red =
+    fewer than in the first year, teal = more), and a panel beside the map shows the year, the total and its curve.
+    The year moves from the first to the last over the shot; a later step's 'year' makes it reach that year on that word.
+    Keep the panel's side of the view free of the areas (the panel takes the outer 40 % of the frame)."""
+    file: str  # "file:<name>.geojson" (episode geo/): one feature per area
+    key: str = "name"  # the feature property that names the area
+    years: list[int] = Field(min_length=2)
+    values: dict[str, list[float]]  # area -> one value per year (fact-checked)
+    title: str = Field(max_length=30)  # panel heading, e.g. "PEOPLE IN 18 COUNTIES"
+    total: Optional[list[float]] = None  # the curve; default: the areas' sum
+    full: float = Field(0.6, gt=0.05, le=2)  # change (0.6 = 60 %) at which the colour is strongest
+    side: Literal["right", "left"] = "right"
+
+    @model_validator(mode="after")
+    def _data(self):
+        if not self.file.startswith("file:"):
+            raise ValueError("living.file must be 'file:<name>.geojson'")
+        if self.years != sorted(set(self.years)):
+            raise ValueError("living.years must rise")
+        for name, v in [*self.values.items(), *([("total", self.total)] if self.total else [])]:
+            if len(v) != len(self.years):
+                raise ValueError(f"living: {name!r} has {len(v)} values for {len(self.years)} years")
+        bad = [n for n, v in self.values.items() if v[0] <= 0]
+        if bad:
+            raise ValueError(f"living: {bad} start at zero; the colour compares each year with the first one")
+        return self
+
+
 class MapStep(BaseModel):
     at: Optional[Union[int, str]] = None  # word index / phrase in the paragraph; None = when the shot starts
     focus: list[PlaceRef] = Field(default_factory=list)  # countries / places / regions to frame
@@ -267,6 +296,8 @@ class MapStep(BaseModel):
     # backdrop shows today's coast instead of Blue Marble's 2004 one); "YYYY-MM-DD/YYYY-MM-DD": clearest in window
     date: Optional[str] = None
     compare: Optional[Compare] = None  # Sentinel-2 before/after wipe over this view
+    living: Optional[Living] = None  # areas that change colour through the years, with the year and a curve
+    year: Optional[int] = None  # a later step of a living map: its year reaches this one on this step's word
     clear: bool = False  # remove everything shown earlier in this shot first
 
     @model_validator(mode="after")
@@ -301,6 +332,20 @@ class MapSpec(BaseModel):
             u = step.compare.until if step.compare else None
             if u is not None and not any(later.at == u for later in self.steps[j + 1:]):
                 raise ValueError(f"compare.until {u!r} must be the 'at' of a later step in the same map shot")
+        return self
+
+    @model_validator(mode="after")
+    def _living_years(self):
+        run = None
+        for step in self.steps:
+            if step.living:
+                run, last = step.living.years, step.living.years[0]
+            if step.year is not None:
+                if run is None or step.living:
+                    raise ValueError(f"map step 'year' {step.year}: only for a step after a 'living' map in the same shot")
+                if not last < step.year <= run[-1]:
+                    raise ValueError(f"map step 'year' {step.year}: must rise and stay within {run[0]}-{run[-1]}")
+                last = step.year
         return self
 
     @model_validator(mode="after")
@@ -383,6 +428,47 @@ class Terrain3D(BaseModel):
     marks: list[Terrain3DMark] = Field(default_factory=list, max_length=5)
 
 
+class MadeMark(BaseModel):
+    """A ring and a short name on a made picture, e.g. the coal mine on the satellite time-lapse."""
+    text: str = Field(max_length=26)
+    lon: float
+    lat: float
+
+
+class Made(BaseModel):
+    """A moving picture the pipeline makes itself from open satellite data, for film shots (user, 2026-12-22;
+    pipeline/moving.py). years: the same place year by year from Landsat (30 m, 1984 on) with a running year counter.
+    storm: real clouds from the GOES-East weather satellite, one picture every 10 minutes; the archive holds only the last
+    ~90 days, so the frames are kept in assets/made/ and committed."""
+    kind: Literal["years", "storm"]
+    view: View
+    years: list[int] = Field(default_factory=list)  # years: from the first to the last; cloudy ones drop out by themselves
+    season: tuple[str, str] = ("06-15", "09-20")  # years: "MM-DD" window searched for the clearest pictures of each year
+    start: Optional[str] = None  # storm: first picture, UTC "YYYY-MM-DDTHH:MM" (daylight reads best: 14-22 UTC in Montana)
+    hours: float = Field(7, ge=2, le=48)
+    outline: Optional[str] = None  # "file:<name>.geojson" (episode geo/) drawn over the picture
+    marks: list[MadeMark] = Field(default_factory=list, max_length=4)
+
+    @model_validator(mode="after")
+    def _kind(self):
+        if self.kind == "years":
+            if len(self.years) < 6 or self.years != sorted(set(self.years)) or self.years[0] < 1984:
+                raise ValueError("made years: at least 6 rising years, from 1984 on")
+            for d in self.season:
+                date.fromisoformat(f"2000-{d}")
+            if self.view.span > 1.5:
+                raise ValueError("made years: a view of at most 1.5 degrees (Landsat, 30 m)")
+        else:
+            if not self.start:
+                raise ValueError("made storm needs 'start' (UTC, YYYY-MM-DDTHH:MM)")
+            datetime.fromisoformat(self.start)
+            if self.view.span < 8:
+                raise ValueError("made storm: a view of at least 8 degrees (the weather satellite sees about 1 km)")
+        if self.outline and not self.outline.startswith("file:"):
+            raise ValueError("made.outline must be 'file:<name>.geojson'")
+        return self
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -396,10 +482,14 @@ class Shot(BaseModel):
     # photo: a soft old scan that has no sharper copy (a large file whose detail is really that of a ~900 px picture):
     # shrunk to that size and rebuilt 4x with Real-ESRGAN, as small archive photos are. Only for photos the story needs.
     photo_restore: bool = False
-    # film: a Commons video "File:....webm", "nasa:<nasa_id>" or "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from
-    # `film_start` seconds in, as long as the shot lasts
+    # film: a Commons video "File:....webm", "nasa:<nasa_id>", "nps:<video id>" (National Park Service nature film) or
+    # "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from `film_start` seconds in, as long as
+    # the shot lasts. A 4:3 film is shown whole in a frame; wide film fills the screen.
     film: Optional[str] = None
     film_start: float = Field(0.0, ge=0)
+    # The year an old film was shot, on screen as long as the film runs: a 1936 film never passes for the story's own year.
+    film_year: Optional[int] = Field(None, ge=1890, le=2100)
+    made: Optional[Made] = None  # film: a moving picture made from satellite data instead of a film file
     on_screen_text: Optional[str] = None
     subtitle: Optional[str] = None
     chart: Optional[Chart] = None
@@ -433,7 +523,7 @@ class Shot(BaseModel):
             "quote": self.quote,
             "stat": self.stat,
             "document": self.document,
-            "film": self.film,
+            "film": self.film or self.made,
             "profile": self.profile,
             "terrain3d": self.terrain3d,
         }[self.type]
@@ -441,6 +531,10 @@ class Shot(BaseModel):
             raise ValueError(f"shot type '{self.type}' is missing its required field")
         if self.where is not None and self.type not in ("stock", "photo", "ai_image", "film", "map"):
             raise ValueError("'where' (locator inset) is for stock, photo, film, ai_image and map (close-up) shots")
+        if self.type != "film" and (self.made or self.film_year):
+            raise ValueError("'made' and 'film_year' are for film shots")
+        if self.made and (self.film or self.film_year):
+            raise ValueError("a film shot takes 'film' or 'made', not both (and a made picture has its own years)")
         if (self.from_map is not None or self.now is not None) and self.type != "photo":
             raise ValueError("'from_map' and 'now' are for photo shots")
         return self

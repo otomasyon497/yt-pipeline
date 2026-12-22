@@ -27,6 +27,7 @@ import {BornNext, bornFrame, bornLayout} from '../components/bornCard';
 import {ChapterWindow} from '../components/ChapterTag';
 import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
+import {LivingAreas, LivingPanel, livingBox} from './Living';
 import {apart, boxOf, lineHitsBox, lineHolds, linesCross, overlaps, placeLabels, textWidth, type Blocked, type Box, type LabelLine, type LabelReq, type Placement, type Span} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
 import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
@@ -147,21 +148,23 @@ const PlacedImg: React.FC<{r: Raster; xf: Xf; filter?: string}> = ({r, xf, filte
 	<Img src={staticFile(`media/${r.src}`)} style={{...placeStyle(r, xf), filter}} />
 );
 const DATE_TOP = 196; // below the on-screen text (a Short's hook line sits higher and runs to two lines: 410)
-const DateTag: React.FC<{text: string; side: 'left' | 'right'; opacity: number; top?: number}> = ({text, side, opacity, top = DATE_TOP}) =>
+// big: an old map against today (pipeline/topo.py): the two years are the story, so they read at a glance.
+const DateTag: React.FC<{text: string; side: 'left' | 'right'; opacity: number; top?: number; big?: boolean}> = ({text, side, opacity, top = DATE_TOP, big = false}) =>
 	text && opacity > 0 ? (
 		<div
 			style={{
 				position: 'absolute',
 				top: H > W ? 410 : top,
 				[side]: 64,
-				padding: '10px 22px',
-				borderRadius: 6,
-				background: 'rgba(8, 12, 18, 0.62)',
-				color: '#f4f1ea',
-				fontFamily: body,
-				fontWeight: 700,
-				fontSize: 34,
-				letterSpacing: 5,
+				padding: big ? '14px 26px 2px 32px' : '10px 22px',
+				borderRadius: big ? 10 : 6,
+				background: big ? 'rgba(8, 12, 18, 0.86)' : 'rgba(8, 12, 18, 0.62)',
+				color: big && side === 'left' ? '#f5a623' : '#f4f1ea',
+				fontFamily: big ? display : body,
+				fontWeight: big ? 400 : 700,
+				fontSize: big ? 124 : 34,
+				lineHeight: big ? 0.92 : undefined,
+				letterSpacing: big ? 6 : 5,
 				opacity,
 			}}
 		>
@@ -182,8 +185,8 @@ const Compare: React.FC<{el: CompareEl; xf: Xf; frame: number; fade: number; fil
 			{t > 0 && t < 1 ? (
 				<div style={{position: 'absolute', left: lineX - 2, top: 0, width: 4, height: H, background: 'rgba(255,255,255,0.92)', boxShadow: '0 0 16px rgba(0,0,0,0.6)'}} />
 			) : null}
-			<DateTag text={el.labelBefore} side="left" opacity={clamp01((lineX - W * 0.32) / (W * 0.08))} />
-			<DateTag text={el.labelAfter} side="right" opacity={clamp01((W * 0.86 - lineX) / (W * 0.08))} top={rightTop} />
+			<DateTag text={el.labelBefore} side="left" opacity={clamp01((lineX - W * 0.32) / (W * 0.08))} big={el.big} />
+			<DateTag text={el.labelAfter} side="right" opacity={clamp01((W * (el.big ? 0.8 : 0.86) - lineX) / (W * 0.08))} top={rightTop} big={el.big} />
 		</AbsoluteFill>
 	);
 };
@@ -605,6 +608,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			data.elements.map((el) => {
 				if (el.kind === 'highlight') return {rings: decodeAll(el.rings, q), inner: decodeAll(el.inner, q)};
 				if (el.kind === 'choropleth') return {items: el.items.map((it) => ({t: it.t, rings: decodeAll(it.rings, q)}))};
+				if (el.kind === 'living') return {items: el.items.map((it) => ({v: it.v, rings: decodeAll(it.rings, q)}))};
 				if (el.kind === 'route') {
 					const r = decode(el.pts, q);
 					return {line: r.pts, cum: cumulative(r.pts)};
@@ -623,8 +627,13 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 
 	// The overlays on top of the map (title box, locator inset, corner tags; Episode): labels are placed clear of those
 	// up during an epoch (2026-12-10), not only hidden under them.
-	const cornerWins = React.useContext(CornerWindow);
-	const cornerKey = JSON.stringify(cornerWins);
+	const cornerCtx = React.useContext(CornerWindow);
+	const cornerKey = JSON.stringify(cornerCtx);
+	// A living map's panel is a corner overlay of the map itself: names keep clear of it the same way.
+	const cornerWins = useMemo(
+		() => [...cornerCtx, ...data.elements.flatMap((el) => (el.kind === 'living' ? [{from: el.in, to: el.out, box: livingBox(el.side)}] : []))],
+		[cornerKey, data],
+	);
 	// Label placement per "epoch" (camera arrivals and label appearances), kept stable between epochs.
 	const epochs = useMemo(() => {
 		const arrivalOf = (f: number) => {
@@ -969,7 +978,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	const BAND: [number, number, number, number] = chapterWin?.box ?? [0, 0, 0, 0];
 	// The top-right corner's overlays (locator inset, question card, year / THEN-NOW tags; components/CornerTag): what
 	// sits under one steps aside the same way while it shows. Returns how far a box is hidden (0-1).
-	const corner = React.useContext(CornerWindow);
+	const corner = cornerWins;
 	// A photo born from this map (the next shot) sits on it as a small card first: the labels it covers fade out
 	// instead of being cut by its edge (BornFromMap; the card's geometry from components/bornCard).
 	const bornNext = React.useContext(BornNext);
@@ -1160,6 +1169,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				{data.elements.map((el, i) =>
 					el.kind === 'choropleth' && visible[i] > 0 ? (
 						<Choropleth key={i} el={el} items={(decoded[i] as {items: {t: number | null; rings: Ring[]}[]}).items} xf={xf} offsets={offsets} style={style} frame={frame} fade={visible[i]} />
+					) : null,
+				)}
+				{data.elements.map((el, i) =>
+					el.kind === 'living' && visible[i] > 0 ? (
+						<LivingAreas key={i} el={el} items={(decoded[i] as {items: {v: number[]; rings: Ring[]}[]}).items} xf={xf} offsets={offsets} frame={frame} fade={visible[i]} s={S} />
 					) : null,
 				)}
 				{dimLevel > 0 ? (
@@ -1456,10 +1470,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						cam={cam}
 						mi={stopMi}
 						style={style}
-						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay}
+						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay * (1 - Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' ? visible[i] : 0))))}
 					/>
 				</svg>
 			) : null}
+			{data.elements.map((el, i) => (el.kind === 'living' && visible[i] > 0 ? <LivingPanel key={i} el={el} frame={frame} fade={visible[i]} /> : null))}
 			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i]} bottom={data.safeBottom} /> : null))}
 			<AbsoluteFill
 				style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,${style.vignette}) 100%)`, pointerEvents: 'none'}}

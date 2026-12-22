@@ -63,7 +63,7 @@ export type ChartSpec = {
 // Number inside an on-screen label that counts up ("About $9.6 billion"), decided by pipeline/timeline.py.
 export type CountUp = {prefix: string; value: number; decimals: number; commas: boolean; suffix: string};
 // instant: a Short's hook line, fully on screen from the first frame (no slide-in).
-export type ScreenText = {text: string; from: number; countUp: CountUp | null; kind?: 'label' | 'question' | 'chapter' | 'year'; hold?: number; instant?: boolean; n?: number};
+export type ScreenText = {text: string; from: number; countUp: CountUp | null; kind?: 'label' | 'question' | 'chapter' | 'year' | 'film'; hold?: number; instant?: boolean; n?: number};
 
 // Documentary devices (2026-12-07, pipeline/devices.py). A photo born from the map: `block` = the map block JSON drawn
 // under it, `offset` = this shot's start in that block's frames, x/y = the place (unit Mercator), aspect = photo w/h, px = its width,
@@ -73,6 +73,10 @@ export type BornSpec = {block: string; offset: number; x: number; y: number; asp
 // corner tags THEN <then> and NOW <year>.
 // label: a short name for the spot, shown beside a ring at the exact place on today's view (default "HERE IN <then>").
 export type NowSpec = {src: string; year: string; at: number; wipe: number; then: string | null; label?: string | null};
+
+// A clip made from satellite pictures (pipeline/moving.py): the running year ([shot frame, year] steps; none for a storm),
+// outline paths and marked places in the clip's own 1920x1080 pixels.
+export type MovingSpec = {counter: [number, string][]; paths: string[]; marks: {text: string; x: number; y: number}[]};
 
 export type KenBurns = {z0: number; z1: number; x0: number; x1: number; y0: number; y1: number};
 
@@ -95,8 +99,9 @@ export type ShotData = {
 	author: string | null;
 	kenBurns: KenBurns;
 	chapterNumber: number | null;
-	photoFit: 'cover' | 'contain' | null; // archive photos: full frame, or framed over a blurred copy
+	photoFit: 'cover' | 'contain' | null; // archive photos (and 4:3 films): full frame, or framed over a blurred copy
 	photoSize?: [number, number] | null; // a framed print's pixels (components/printLayout: the print and its words)
+	moving?: MovingSpec | null; // film shots made from satellite pictures
 	depth?: string | null; // depth map of a full-frame photo (photo_motion = parallax): a 2.5D move in PhotoScene
 	// locator inset (stock / photo / AI shots; map close-ups). windows: a map shot's stretches narrower than
 	// run.LOCATOR_CLOSE (shot frames, each with the inset of its place); without them it shows the whole shot.

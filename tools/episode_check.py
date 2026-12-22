@@ -12,7 +12,9 @@ Exit code 1 when anything must change before rendering.
 """
 import argparse
 import datetime as dt
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,6 +45,12 @@ PHOTO_MIN_SEC = 3.0
 # at 0.08 and 0.15 deg and Ontonagon at 0.10 deg, detail 0.44-0.50; both on a border or the open lake, so no NAIP
 # photograph). Gay at 0.20 deg (1.1x) passed with 0.63.
 S2_STRETCH_MAX = 1.2
+# Moving picture kinds (user, 2026-12-22: "all six, each where the story asks for it, never piled up").
+KIND_MAX = 2  # satellite years, storms, living maps and old-map wipes: at most this many of each per video
+KIND_GAP = 25.0  # seconds between two of them
+FILM_MAX, FILM_RUN = 14, 4  # film shots per video, and in a row
+YEAR_MIN_SEC, YEAR_LONG_SEC = 0.3, 1.0  # seconds each year of a satellite time-lapse is on screen
+LIVING_MIN_SEC, STORM_MIN_SEC = 7.0, 4.0
 
 
 def fake_timings(script):
@@ -80,6 +88,8 @@ def _picture_keys(shot) -> list[tuple]:
     """What a shot puts on screen, as comparable keys: the photo file, or each map step's camera."""
     if shot.type == "photo" and shot.photo:
         return [("photo", shot.photo)]
+    if shot.type == "film" and shot.film:  # the same few seconds of the same film
+        return [("photo", f"{shot.film} at {shot.film_start // 4 * 4:.0f} s")]
     if shot.type == "map" and shot.map:
         keys = []
         for st in shot.map.steps:
@@ -98,7 +108,7 @@ def repeats(lay: dict) -> list[str]:
     out, last_seen, count = [], {}, {}
     shots = [s for s in lay["shots"] if s["src"] is not None]
     for s in shots:
-        name = s["src"].photo or "map view"
+        name = s["src"].photo or s["src"].film or "map view"
         keys = _picture_keys(s["src"])
         for key in [k for i, k in enumerate(keys) if i == 0 or k != keys[i - 1]]:  # a held camera is one picture
             t = s["start"]
@@ -125,7 +135,7 @@ def repeats(lay: dict) -> list[str]:
             run_start = s["steps"][-1] if s["steps"] else s["start"]
         if keys and i + 1 < len(shots) and _picture_keys(shots[i + 1]["src"])[:1] == keys[-1:]:
             pass  # the next shot continues this picture: judge the run where it ends
-        elif keys and end - run_start > HOLD_LIMIT + 1.5:  # a note (see HOLD_LIMIT), marked for main() to split off
+        elif keys and s["src"].type != "film" and end - run_start > HOLD_LIMIT + 1.5:  # a note (see HOLD_LIMIT), marked for main() to split off
             out.append(f"NOTE {s['id']}: the same picture for {end - run_start:.1f}s across shots (does the narration "
                        f"stay on it and does something move?)")
         prev_last = keys[-1] if keys else None
@@ -143,6 +153,59 @@ def repeats(lay: dict) -> list[str]:
     return out
 
 
+def moving_kinds(lay: dict, slug: str) -> tuple[list[str], list[str]]:
+    """Old film, satellite years, storms, living maps and old-map wipes: their data, their time on screen, their dose."""
+    import moving
+    problems, notes, seen, films = [], [], [], []
+    shots = [s for s in lay["shots"] if s["src"] is not None]
+    run = 0
+    for i, s in enumerate(shots):
+        src, sid = s["src"], s["id"]
+        end = shots[i + 1]["start"] if i + 1 < len(shots) else lay["total_frames"] / FPS
+        seconds = end - s["start"]
+        run = run + 1 if src.type == "film" and src.film else 0
+        if run == FILM_RUN + 1:
+            problems.append(f"{sid}: more than {FILM_RUN} film shots in a row (put a map or a photo between them)")
+        if src.type == "film" and src.film:
+            films.append(sid)
+            if src.film.lower().startswith("archive:") and not src.film_year:
+                problems.append(f"{sid}: give the old film's own year (film_year): it must never pass for the story's year")
+        if src.made:
+            seen.append((s["start"], src.made.kind, sid))
+            meta = moving.folder(src.made) / "meta.json"
+            if not meta.exists():
+                problems.append(f"{sid}: satellite pictures not collected: run 'python pipeline/moving.py {slug}' on the PC, look at the "
+                                f"sheet and commit assets/made/{meta.parent.name}")
+            elif subprocess.run(["git", "ls-files", "--error-unmatch", str(meta)], cwd=ROOT, capture_output=True).returncode:
+                problems.append(f"{sid}: assets/made/{meta.parent.name} is not in git yet (the render needs it)")
+            elif src.made.kind == "years":
+                each = seconds / len(json.loads(meta.read_text(encoding="utf-8"))["pictures"])
+                if each < YEAR_MIN_SEC:
+                    problems.append(f"{sid}: {each:.2f}s a year (min {YEAR_MIN_SEC}): a longer shot or fewer years")
+                elif each > YEAR_LONG_SEC:
+                    notes.append(f"{sid}: {each:.1f}s a year: slow; add years or shorten the shot")
+            if src.made.kind == "storm" and seconds < STORM_MIN_SEC:
+                problems.append(f"{sid}: the storm runs {seconds:.1f}s (min {STORM_MIN_SEC:.0f}s to see it move)")
+        for k, st in enumerate(src.map.steps if src.map else []):
+            at = s["steps"][k] if k < len(s["steps"]) else s["start"]
+            if st.living:
+                seen.append((at, "living map", sid))
+                if end - at < LIVING_MIN_SEC:
+                    problems.append(f"{sid}: the living map has {end - at:.1f}s for {st.living.years[0]}-{st.living.years[-1]} (min {LIVING_MIN_SEC:.0f}s)")
+            if st.compare and "topo:" in st.compare.before + st.compare.after:
+                seen.append((at, "old map", sid))
+    if len(films) > FILM_MAX:
+        problems.append(f"{len(films)} film shots in this video (max {FILM_MAX})")
+    for kind in {k for _, k, _ in seen}:
+        n = sum(k == kind for _, k, _ in seen)
+        if n > KIND_MAX:
+            problems.append(f"{n} pictures of the kind '{kind}' (max {KIND_MAX}: a device used again and again tires)")
+    for (t0, a, _), (t1, b, sid) in zip(sorted(seen), sorted(seen)[1:]):
+        if t1 - t0 < KIND_GAP:
+            problems.append(f"{sid}: '{b}' {t1 - t0:.0f}s after '{a}' (keep {KIND_GAP:.0f}s apart: never piled up)")
+    return problems, notes
+
+
 def compares(script) -> list[str]:
     """Landsat before/after pairs: seasons must match (a summer 'before' against a winter 'after' shows a colour
     change, not the coast), and mid-latitude winter scenes render dormant marsh maroon (ep 11, 'March 2026')."""
@@ -154,7 +217,7 @@ def compares(script) -> list[str]:
                     continue
                 for st in sh.map.steps:
                     c = st.compare
-                    if not c or c.source == "modis":
+                    if not c or c.source == "modis" or "topo:" in c.before + c.after:  # an old map has no season
                         continue
                     months = [int(d.split("/")[0][5:7]) for d in (c.before, c.after)]
                     gap = abs(months[0] - months[1])
@@ -459,6 +522,9 @@ def main():
     pic_problems, pic_notes = picture_rules(script)
     notes += pic_notes
     problems += pic_problems
+    kind_problems, kind_notes = moving_kinds(lay, a.slug)
+    notes += kind_notes
+    problems += [] if script.test_clip else kind_problems
     flow_problems, flow_notes = flow_rules(script, a.slug)
     notes += flow_notes
     problems += flow_problems

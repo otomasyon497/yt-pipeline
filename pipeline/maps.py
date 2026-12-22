@@ -697,6 +697,13 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
         if step.choropleth.world_bank:
             plan.credits.add(WORLD_BANK_CREDIT)
+    if step.living:  # the years run from here to the end of the shot (or by later steps' 'year')
+        plan.elements.append(Element("living", {"spec": step.living, "keys": [[appear + round(0.7 * FPS), step.living.years[0]]],
+                                                "until": sub_end}, appear, sub=sub))
+        plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
+    if step.year is not None:
+        keys = next(e for e in reversed(plan.elements) if e.kind == "living").data["keys"]
+        keys.append([max(f, keys[-1][0] + 2), step.year])
     if true_size:
         code, body, c, to = true_size
         label = step.true_size.label if step.true_size.label is not None else geo.country(code).name
@@ -958,6 +965,45 @@ def _layers_for(lod: str, region, w_finest: float, vector: bool, rivers: bool = 
     return out
 
 
+LIVING_PANEL = 0.39  # share of the frame the living map's panel takes (MapBlock LivingPanel)
+LIVING_HOLD = round(1.8 * FPS)  # the last year stays this long before the shot ends
+
+
+def _living(e: Element, cams: list[dict], plan: Plan) -> dict:
+    """A living map's areas with their values, the total's curve and the frames at which the year reaches a year."""
+    spec = e.data["spec"]
+    path = plan.episode_dir / "geo" / spec.file[5:]
+    if not path.exists():
+        raise ValueError(f"living: {path} does not exist")
+    w, region, shapes = min(c["w"] for c in cams), _region(cams), {}
+    for f in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        p = f.get("properties") or {}
+        if p.get("credit"):
+            plan.credits.add(p["credit"])
+        shapes[p.get(spec.key)] = shapely.make_valid(shape(f["geometry"]))
+    if set(shapes) != set(spec.values):
+        raise ValueError(f"living: {path.name} and the values name different areas: {sorted(map(str, set(shapes) ^ set(spec.values)))[:8]}")
+    items = []
+    for name, g in shapes.items():
+        pg = prepare_geom(g, region, w, True)
+        if pg is None:
+            raise ValueError(f"living: {name} lies outside the view")
+        items.append({"name": name, "v": spec.values[name], "rings": encode(pg)})
+    # Every area must stay clear of the panel (the outer PANEL share of the frame) while it is up.
+    b = [round(v, 7) for v in geo.to_unit(shapely.union_all(list(shapes.values()))).bounds]
+    for c in cams:
+        x0, x1 = (b[0] - c["x"]) / c["w"] + 0.5, (b[2] - c["x"]) / c["w"] + 0.5
+        if (x1 > 1 - LIVING_PANEL) if spec.side == "right" else (x0 < LIVING_PANEL):
+            plan.warnings.append(f"living map: the areas reach under the panel ({spec.side} side); move the view so they fill the other "
+                                 f"{1 - LIVING_PANEL:.0%} of the frame")
+            break
+    keys, end = [list(k) for k in e.data["keys"]], min(e.end, e.data["until"])
+    if keys[-1][1] < spec.years[-1]:
+        keys.append([max(keys[-1][0] + 2, end - LIVING_HOLD), spec.years[-1]])
+    total = spec.total or [sum(v[k] for v in spec.values.values()) for k in range(len(spec.years))]
+    return {"title": spec.title, "years": spec.years, "total": total, "keys": keys, "full": spec.full, "side": spec.side, "items": items}
+
+
 def _choropleth(spec, cams: list[dict]) -> dict:
     w = min(c["w"] for c in cams)
     lod = "110m" if w * 360 > 160 else "50m" if w * 360 > 30 else "10m"
@@ -1121,6 +1167,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 item["inner"] = encode(gi) if gi is not None else []
         elif e.kind == "choropleth":
             item.update(_choropleth(e.data["spec"], cams))
+        elif e.kind == "living":
+            item.update(_living(e, cams, plan))
         elif e.kind == "truesize":
             simple = e.geom.simplify(0.05)
             item["rings"] = [np.round(np.asarray(r.coords)[:, :2], 3).ravel().tolist()
@@ -1130,7 +1178,12 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 continue
         out_elements.append(item)
 
-    out_elements += _context_labels(plan, frames)
+    # No state or town names of the background across a living map's coloured areas (the panel names what is shown).
+    lived = [(e, geo.to_unit(shapely.union_all([shapely.make_valid(shape(f["geometry"])) for f in json.loads(
+        (plan.episode_dir / "geo" / e.data["spec"].file[5:]).read_text(encoding="utf-8"))["features"]])))
+        for e in plan.elements if e.kind == "living"]
+    out_elements += [c for c in _context_labels(plan, frames)
+                     if not any(c["in"] < e.end and c["out"] > e.start and shapely.contains_xy(g, c["x"], c["y"]) for e, g in lived)]
 
     # Imagery: a world image under everything, plus a sharper one around each distinct camera view.
     raster_layer = "day" if style == "satellite" else "relief"
@@ -1405,6 +1458,7 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
                 if item[side].startswith("topo:"):  # an old USGS map laid over the same ground
                     r = topo.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather, inner=1 / 1.5)
                     item[label] = item[label] or str(topo.year(item[side]))
+                    item["big"] = True  # the two years are the story: drawn large
                     plan.credits.add(topo.CREDIT)
                 elif source == "modis":
                     r = gibs.backdrop("modis", bx, round(1.5 * WIDTH), out, True, None, when=item[side])

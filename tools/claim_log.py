@@ -44,6 +44,16 @@ def main():
                     n += 1
                     vals = ", ".join(f"{k} {v:g}" for k, v in s.chart.data)
                     rows.append(f"| {n} | c{ci:02d}p{pi:02d} | chart | {s.chart.title}: {vals} | {s.chart.source or ''} | |")
+                for st in (s.map.steps if s.map else []):
+                    if st.living:
+                        n += 1
+                        v = st.living
+                        total = v.total or [sum(x[k] for x in v.values.values()) for k in range(len(v.years))]
+                        vals = ", ".join(f"{y} {t:,.0f}" for y, t in zip(v.years, total))
+                        rows.append(f"| {n} | c{ci:02d}p{pi:02d} | living map | {v.title}: {vals}; {len(v.values)} areas from {v.file} | | |")
+                if s.film_year:
+                    n += 1
+                    rows.append(f"| {n} | c{ci:02d}p{pi:02d} | film year | {s.film} was made in {s.film_year} | | |")
                 if s.on_screen_text and CHECKABLE.search(s.on_screen_text):
                     n += 1
                     rows.append(f"| {n} | c{ci:02d}p{pi:02d} | on screen | {s.on_screen_text} | | |")

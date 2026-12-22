@@ -43,7 +43,9 @@ import maps
 import media
 import music
 import archive_media
+import moving
 import nasa_media
+import nps_media
 import pexels
 import pixabay
 import pronounce
@@ -480,13 +482,29 @@ def prepare(slug: str, names_only: bool = False) -> None:
                         extra.setdefault(u["id"], {})["now"] = spec
                     else:
                         photo_errors.append(f"{u['id']}: {why}")
+            elif src.made:  # a film shot made from satellite pictures (years from space, a storm)
+                clip = PUBLIC_MEDIA / f"{u['id']}.mp4"
+                media_files[u["id"]] = clip.name
+                counter = moving.clip(src.made, seconds, clip)
+                extra.setdefault(u["id"], {})["moving"] = moving.overlay(src.made, counter, ROOT / "episodes" / slug)
+                extra_credits.add(moving.CREDIT[src.made.kind])
             elif src.type == "film":
                 path, credit = (nasa_media.fetch_video if src.film.lower().startswith("nasa:")
                                 else archive_media.fetch_video if src.film.lower().startswith("archive:")
+                                else nps_media.fetch_video if src.film.lower().startswith("nps:")
                                 else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"
-                media.normalize_clip(path, PUBLIC_MEDIA / media_files[u["id"]], seconds, start=src.film_start,
-                                     crop=src.photo_crop)
+                crop = src.photo_crop
+                size = media.film_size(path, crop)  # a 4:3 film: whole, in a frame (user, 2026-12-22)
+                if size and not crop:
+                    crop = media.film_rim(path, src.film_start, seconds)
+                    size = media.film_size(path, crop) or size
+                clip = PUBLIC_MEDIA / media_files[u["id"]]
+                media.normalize_clip(path, clip, seconds, start=src.film_start, crop=crop, size=size)
+                if size:
+                    media.film_backdrop(clip, PUBLIC_MEDIA / f"{u['id']}_bg.jpg", seconds)
+                    photo_fit[u["id"]] = "contain"
+                    extra.setdefault(u["id"], {})["photoSize"] = list(size)
                 film_credits.append(credit)
             elif src.type == "profile":  # cross-section from 3DEP elevation
                 spec, credit = profile_spec(src.profile, u["drawFrames"])

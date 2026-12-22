@@ -12,10 +12,65 @@ def run(cmd: list) -> None:
         raise RuntimeError(f"ffmpeg failed ({r.returncode}):\n{r.stderr[-1500:]}")
 
 
-def normalize_clip(src: Path, dst: Path, seconds: float, start: float = 0.0, crop=None) -> None:
+FRAMED_BELOW = 1.55  # width / height: a narrower film (4:3, the old films) is shown whole in a frame, never cropped to 16:9
+
+
+def film_size(src: Path, crop=None) -> tuple[int, int] | None:
+    """(width, height) of a film that is shown whole in a frame, or None when it fills the screen."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,sample_aspect_ratio",
+                        "-of", "json", str(src)], capture_output=True, text=True)
+    s = (json.loads(r.stdout or "{}").get("streams") or [None])[0]
+    if not s:
+        raise RuntimeError(f"no picture in {src}: {r.stderr[-300:]}")
+    n, d = (int(x) for x in (s.get("sample_aspect_ratio") or "1:1").split(":"))
+    aspect = s["width"] * (n / d if n and d else 1) / s["height"]
+    if crop:
+        aspect *= (crop[2] - crop[0]) / (crop[3] - crop[1])
+    return (2 * round(HEIGHT * aspect / 2), HEIGHT) if aspect < FRAMED_BELOW else None
+
+
+def film_rim(src: Path, start: float, seconds: float) -> tuple[float, float, float, float]:
+    """The part of an old film inside its scan's black rim, as a crop (left, top, right, bottom): rows and columns at the edges that
+    stay black all through the shot, and one percent more (soft or unsteady edges)."""
+    import numpy as np
+    w, h = 240, 180
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{start:.3f}", "-t", f"{max(seconds, 1):.3f}", "-i", str(src), "-vf",
+                        f"fps=2,scale={w}:{h},format=gray", "-f", "rawvideo", "-"], capture_output=True)
+    a = np.frombuffer(r.stdout, np.uint8)
+    if len(a) < w * h:
+        return 0.0, 0.0, 1.0, 1.0
+    top = a[:len(a) // (w * h) * w * h].reshape(-1, h, w).max(0).astype(float)  # the brightest each pixel ever gets
+    dark = lambda line: np.percentile(line, 80) < 40  # noqa: E731
+
+    def edge(lines, limit) -> int:
+        n = 0
+        while n < limit and dark(lines[n]):
+            n += 1
+        return n
+
+    cols, rows = top.T, top
+    l, r_ = edge(cols, w // 12) / w + 0.01, 1 - edge(cols[::-1], w // 12) / w - 0.01
+    t, b = edge(rows, h // 12) / h + 0.01, 1 - edge(rows[::-1], h // 12) / h - 0.01
+    return l, t, r_, b
+
+
+def film_backdrop(clip: Path, dst: Path, seconds: float) -> None:
+    """The dark, blurred picture behind a framed film: a still from the middle of its own clip (as behind framed photos)."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    still = dst.with_suffix(".png")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{seconds / 2:.3f}", "-i", clip, "-frames:v", "1", "-vf",
+         "scale=480:270:force_original_aspect_ratio=increase,crop=480:270", still])
+    with Image.open(still) as im:
+        soft = im.convert("RGB").filter(ImageFilter.GaussianBlur(14))
+    ImageEnhance.Brightness(soft).enhance(0.45).resize((WIDTH, HEIGHT), Image.BICUBIC).save(dst, "JPEG", quality=85)
+    still.unlink()
+
+
+def normalize_clip(src: Path, dst: Path, seconds: float, start: float = 0.0, crop=None, size=None) -> None:
     """Trim/loop `src` to exactly `seconds` (from `start` s in), cover-crop to 1920x1080 at project fps, strip audio.
 
     crop: (left, top, right, bottom) shares of the source frame to keep first (e.g. to leave out a burned-in logo).
+    size: a framed film's own size (film_size): scaled to it whole, nothing cut off.
     Looping (-stream_loop) is only exercised when the clip is shorter than the scene.
     """
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -23,7 +78,9 @@ def normalize_clip(src: Path, dst: Path, seconds: float, start: float = 0.0, cro
     if crop:
         l, t, r, b = crop
         pre = f"crop=iw*{r - l:.4f}:ih*{b - t:.4f}:iw*{l:.4f}:ih*{t:.4f},"
-    vf = f"{pre}scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1"
+    fit = (f"scale={size[0]}:{size[1]}:flags=lanczos" if size
+           else f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT}")
+    vf = f"{pre}{fit},fps={FPS},setsar=1"
     seek = ["-ss", f"{start:.3f}"] if start > 0 else []
     run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", *seek, "-i", src, "-t", f"{seconds:.3f}",
          "-vf", vf, "-an", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p", dst])

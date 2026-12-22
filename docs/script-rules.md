@@ -63,7 +63,7 @@ See docs/hook-guide.md (2026-11-28, updated 2026-12-19): sentence one is a perso
 - `stat`: one big number on its own screen, for the two or three figures the video turns on.
 - `document`: a public-domain page (U.S. federal PDFs) with the key line marked, or a `text` clipping card for a
   short quote from a copyrighted source. Never screenshot a news page.
-- `film`: public-domain archival film from Wikimedia Commons (NARA, NASA, Reclamation), checked like photos.
+- `film`: public-domain archival film from Wikimedia Commons (NARA, NASA, Reclamation), checked like photos; more kinds of moving pictures at the end of this file.
 - Map places take `icon` (22 Lucide icons); routes glow.
 - `chart.reveal`: anchors for the last items of a chart, so each bar / point appears when the narration says its
   number (each reveal counts as a beat). Order the data in narration order when the chart is built this way.
@@ -205,3 +205,30 @@ match the narration and the research.
   second stamp). The corner tags sit top right, under the locator inset when one is up; map labels under them step
   aside while they show.
 - Sounds are synthesized in `pipeline/sfx.py` (numpy noise shaping: no samples, no licence terms, no Content ID).
+
+## Moving picture kinds (the user, 2026-12-22: all six; study and sources in docs/ig-pages-study.md)
+
+Real moving pictures instead of static charts and stills, each only where the story asks for it and never piled up: at most two of each
+special kind per video, 25 s apart; at most 14 film shots, four in a row (tools/episode_check.py refuses more). They replace static
+full-screen charts first, then photos that only fill time.
+
+1. **Old film** `{"type": "film", "film": "archive:<id>", "film_start": 324, "film_year": 1936}`: a 4:3 film is shown whole in a frame (its scan's
+   black rim is cut off by itself), with a FILM 1936 tag as long as it runs. `film_year` is a must for archive films: a 1936 Dust Bowl
+   film never passes for Montana in 1919, and the narration must not say it does. Library of ready films: docs/ig-pages-study.md.
+2. **Old map to today**: a map step with `compare`, one side `"topo:<USGS scan>"`, the other a date with source `naip` (2-3 m) or
+   `landsat`. `python pipeline/topo.py <lon> <lat>` lists the scans over a place; join two sheets with `+`. The years are drawn large.
+   Mark the river, the dam or the town with `places` on both sides, and say what changed.
+3. **40 years from space** `{"type": "film", "made": {"kind": "years", "view": {...}, "years": [...], "marks": [...]}}`: one summer picture a
+   year from 1984 on (view up to 1.5 degrees), hazy and cloudy years drop out by themselves, 0.3-1 s a year. For a mine, a town, a lake
+   or fields that grew or shrank: the change must be visible at a glance on the sheet, or leave it.
+4. **The weather from space** `"made": {"kind": "storm", "view": {...}, "start": "2026-11-17T15:00", "hours": 7, "outline": "file:region.geojson"}`: one real
+   day of clouds (UTC; daylight reads best), 5-8 s. The archive forgets after ~90 days, so collect it early.
+   For 3 and 4: run `python pipeline/moving.py <slug>` on the PC, look at the sheet, commit `assets/made/`.
+5. **Living map**: a map step with `living` (file with one area per feature, `key`, `years`, `values`, `title`): areas turn red (fewer than in the
+   first year) or teal (more) while the year runs, with the total and its curve in a panel. `python tools/county_series.py MT "Garfield,..."
+   --out ...` writes the numbers. A later step `{"at": "By 1960", "year": 1960}` makes the year arrive on its word. Leave the panel's 39 % of
+   the frame free, give it 7 s or more, and start after the last border change. Say "green" for teal.
+6. **Real nature film** `"film": "nps:<video id>"` (`python pipeline/nps_media.py yell bison` lists a park's films), NASA or Commons: short, 3-6 s, only
+   where the words are about that animal, that weather or that land. The film's place is not claimed to be ours unless it is.
+
+Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.

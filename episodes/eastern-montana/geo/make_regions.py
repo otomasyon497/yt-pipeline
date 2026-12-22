@@ -25,9 +25,10 @@ P = lambda g: shapely.transform(g, fwd.transform, interleaved=False)
 I = lambda g: shapely.transform(g, inv.transform, interleaved=False)
 
 
-def write(name, label, gs, credit=CEN, tol=0.002):
-    feats = [{"type": "Feature", "properties": {"name": label, "credit": credit},
-              "geometry": mapping(shapely.set_precision(shapely.make_valid(g.simplify(tol)), 1e-4))} for g in gs]
+def write(name, label, gs, credit=CEN, tol=0.002, areas=()):
+    """areas: the name of each shape, for a living map (schema.Living.key = "area")."""
+    feats = [{"type": "Feature", "properties": {"name": label, "credit": credit, **({"area": areas[k]} if areas else {})},
+              "geometry": mapping(shapely.set_precision(shapely.make_valid(g.simplify(tol)), 1e-4))} for k, g in enumerate(gs)]
     (HERE / name).write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
     print(f"{name:28s} {sum(P(g).area for g in gs) / 2.589988e6:9,.0f} sq mi {(HERE / name).stat().st_size / 1e3:6.0f} kB", flush=True)
 
@@ -44,7 +45,7 @@ assert not missing, missing
 C = {n: mt[n] for n in REGION}
 write("region.geojson", "Eastern Montana", [unary_union(list(C.values()))])
 write("montana.geojson", "Montana", [unary_union(list(mt.values()))])
-write("counties18.geojson", "Eighteen counties", list(C.values()), tol=0.003)
+write("counties18.geojson", "Eighteen counties", list(C.values()), tol=0.003, areas=REGION)
 write("up4.geojson", "More people than in 1930", [C[n] for n in UP])
 write("down14.geojson", "Fewer people than in 1930", [C[n] for n in REGION if n not in UP])
 write("three.geojson", "The counties with the reservations", [C[n] for n in THREE])

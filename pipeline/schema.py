@@ -219,6 +219,7 @@ class Compare(BaseModel):
     # landsat: 30 m, 1982 on (Landsat 4-9), one clear day per side: for wipes back to the 1980s and 1990s.
     # naip: aerial photographs, about 1 m, US only, one flight year per side ("2016-01-01/2016-12-31"; California 2012,
     # 2014, 2016, 2018, 2020, 2022, 2024): a street, a pond, a road that moved (Salton Sea, the Niland mud spring).
+    # A side may also be an old map: "topo:MT_Nashua_472866_1914_62500" (USGS scan, pipeline/topo.py), whatever the source.
     source: Literal["sentinel-2", "modis", "landsat", "naip"] = "sentinel-2"
     label_before: Optional[str] = None  # default: month and year of the scenes used, e.g. "MARCH 2020"
     label_after: Optional[str] = None
@@ -231,6 +232,10 @@ class Compare(BaseModel):
     @model_validator(mode="after")
     def _dates(self):
         for d in (self.before, self.after):
+            if d.startswith("topo:"):  # a scanned USGS map of its own year (pipeline/topo.py)
+                import topo
+                topo.parse(d)
+                continue
             parts = d.split("/")
             if len(parts) > 2 or (self.source == "modis" and len(parts) > 1):
                 raise ValueError(f"compare date {d!r}: use YYYY-MM-DD or YYYY-MM-DD/YYYY-MM-DD (modis: one day)")

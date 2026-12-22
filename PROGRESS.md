@@ -2181,3 +2181,14 @@ comment. Audio of the long render was never checked. No further work planned unl
   user (50 s, silent, Turkish labels): %USERPROFILE%\Videos\yt-pipeline\ornekler\yeni-gorsel-fikirleri.mp4 (old film, 1914 map -> today, 40 years of
   Landsat, storm loop, living map, real nature film). WAITING for the user's choice; then build the chosen kinds into the shared pipeline and use them
   first in Eastern Montana's stage-2 shots. Test scripts: build/ig_study/ (git-ignored).
+- 2026-12-22 15:20 TR: the USER PICKED ALL SIX new picture kinds. Build plan at the end of docs/ig-pages-study.md (A-F). IN PROGRESS: pipeline work.
+  - B DONE in Python (pipeline/topo.py, Compare side "topo:<scan>", maps._compare_images; schema refusals tested; not rendered yet). Fort Peck view:
+    lon -106.405, lat 48.0325, width 0.17 deg, before "topo:MT_Nashua_472866_1914_62500", after "2021-01-01/2021-12-31", source naip.
+  - A NEXT: run.py film branch (~line 483): sources nps: (new pipeline/nps_media.py: public page nps.gov/media/video/view.htm?id=..., refuse a credit that
+    is not NPS) and made:; a source narrower than 1.55:1 (4:3 film) is shown whole: media.normalize_clip writes 1440x1080, one blurred frame goes to
+    <id>_bg.jpg, photo_fit[id]="contain", extra[id]["photoSize"]=[1440,1080]; Remotion: StockScene contain mode like PhotoScene (bg + border),
+    printLayoutOf and Episode.framedPhoto accept visual 'film'; the film's year = Shot.year stamp in the column beside the print.
+  - C, D, E NEXT: pipeline/moving.py makes the clip for film="made:years|storm|living" from a new schema block `made` (view [lon, lat, width],
+    fonts tools/assets/BebasNeue-Regular.ttf, theme colours #0b0f1a #f4f1ea #f5a623), clip exactly as long as the shot, always a slow zoom, finished
+    storm clips committed in assets/made/. Working prototypes: build/ig_study/demo.py (seg_mine, seg_storm, seg_map), timelapse.py, goes_day.py.
+  - Then: silent test render of all six through the real pipeline (episodes/feature-test style), code-review pass, docs/script-rules.md, episode_check.

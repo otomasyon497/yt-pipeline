@@ -29,6 +29,7 @@ import landsat
 import naip
 import sentinel
 import terrain
+import topo
 import worldcover
 from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, UI_SCALE, WIDTH
 
@@ -1401,7 +1402,11 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
         r, error = None, ""
         for attempt in range(3):  # a network hiccup must not stop an hour-long render (Texas, 2026-12-06)
             try:
-                if source == "modis":
+                if item[side].startswith("topo:"):  # an old USGS map laid over the same ground
+                    r = topo.mosaic(bx, round(1.5 * WIDTH), out, item[side], gibs._feather, inner=1 / 1.5)
+                    item[label] = item[label] or str(topo.year(item[side]))
+                    plan.credits.add(topo.CREDIT)
+                elif source == "modis":
                     r = gibs.backdrop("modis", bx, round(1.5 * WIDTH), out, True, None, when=item[side])
                     if r:
                         r["dates"] = [item[side]]
@@ -1417,6 +1422,8 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
                     if r:
                         _note_mixed_days(r, f"{block_id} compare {side} ({item[side]})", plan)
                 break  # None here means no usable day, not a network error: retrying will not help
+            except ValueError:  # a wrong date or sheet: trying again will not help
+                raise
             except Exception as exc:
                 r, error = None, f"{type(exc).__name__}: {exc}"
                 print(f"  compare {side} {item[side]}: attempt {attempt + 1} failed ({error[:300]})")

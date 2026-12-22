@@ -44,3 +44,16 @@ Not possible or not worth it: National Geographic and the state tourism pages ar
 licence rule); USGS river cameras: only one in Montana (East Poplar River), but 65 in California, 48 in Pennsylvania, 45 in Michigan.
 
 Prototype scripts and pictures: scratchpad proto/ (copy in build/ig_study/, git-ignored).
+
+## Decision and build plan (user, 2026-12-22 15:20 TR: "Altısını da ekle")
+All six kinds go into the shared pipeline; first used in Eastern Montana. Each only where the story asks for it, never piled up.
+- A `film` shots: new source `nps:` (National Park Service video page id; refuse a credit that is not NPS); 4:3 old film shown whole in a frame with dark
+  blurred sides, never cropped, with the film's year stamped.
+- B map wipe (`compare`): new side source "topo" = USGS historical map, warped with rasterio to the view (recipe: build/ig_study/topo_now.py).
+- C `film: "made:years"` = Landsat year by year (build/ig_study/timelapse.py, demo.py seg_mine), running year counter drawn by Remotion, not baked in.
+- D `film: "made:storm"` = GOES GeoColor daylight frames from GIBS (goes_day.py), region outline; frames expire after ~90 days, so the finished clip is
+  committed in assets/made/.
+- E living map: counties change colour by `series` values while the year runs, small curve beside them, all in MapBlock/Remotion.
+- F nature film = A with `nps:` (also NASA, Commons).
+Then: schema fields + checks (episode_check), a short silent test render of all six through the real pipeline, code-review pass, docs/script-rules.md.
+

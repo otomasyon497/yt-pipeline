@@ -173,23 +173,30 @@ def main_body(geom):
 # ---------------------------------------------------------------- admin-1 (states / provinces), loaded lazily
 
 @lru_cache(maxsize=None)
-def _admin1_index() -> dict:
-    out = {}
+def _admin1_index() -> dict[str, list]:
+    """name -> every state or province that carries it: (1 if only as an alternative name, properties, geometry)."""
+    out: dict[str, list] = {}
     for p, g in ne_geoms("ne_10m_admin_1_states_provinces"):
         for field in ("name", "name_en", "name_alt"):
             for n in (p.get(field) or "").split("|"):
-                if n:
-                    out.setdefault(key(n), (p, g))
-                    out.setdefault(key(f"{n}, {p.get('admin', '')}"), (p, g))
+                for k in {key(n), key(f"{n}, {p.get('admin', '')}")} if n else ():
+                    hits = out.setdefault(k, [])
+                    if all(h[2] is not g for h in hits):
+                        hits.append((int(field == "name_alt"), p, g))
     return out
 
 
-def admin1(name: str):
-    """(label, lon/lat geometry, (lon, lat) label point) for a state/province name, or None."""
-    hit = _admin1_index().get(key(name))
-    if not hit:
+def admin1(name: str, near: tuple[float, float] | None = None):
+    """(label, lon/lat geometry, (lon, lat) label point) for a state/province name, or None.
+
+    Several countries share names: "Montana" is also a province of Bulgaria, "Maryland" a county of Liberia, and the first one
+    in the file used to win (Eastern Montana's test frames, 2026-12-22: both maps opened over the whole Atlantic). `near`
+    (lon, lat), the middle of what the map shows, takes the nearest of them; without it the largest one wins."""
+    hits = _admin1_index().get(key(name))
+    if not hits:
         return None
-    p, g = hit
+    spot = shapely.Point(near) if near else None
+    _, p, g = min(hits, key=lambda h: (h[0], round(h[2].distance(spot), 1) if spot else 0.0, -h[2].area))
     return p.get("name_en") or p["name"], g, (p.get("longitude"), p.get("latitude"))
 
 

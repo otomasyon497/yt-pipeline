@@ -256,3 +256,10 @@ How a photo sits on the screen (2026-12-22):
   A soft picture: another scan of the same thing first (poster: 0.61 at NARA, 0.92 at the French National Library), then `restore`.
 
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.
+
+Before the render, look at the test frames for these (Eastern Montana, 2026-12-22, all found on 103 frames in ten minutes):
+- Is every place the right one? `run.py names` now says "opens to N degrees" when a map runs after a name in another part of the world, and a state's
+  name means the one nearest to the view. A satellite close-up must show the thing the sentence names: look at it with `naip` before writing the view
+  (the "empty houses" of St. Marie were 4 km west of the point in the gazetteer).
+- An old print is cut with the people's heads in it, and stays framed. A film piece is picked by looking at its frames, not at its description.
+- A name does not lie across its area's outline: a small area gets its name beside it.

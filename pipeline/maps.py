@@ -233,8 +233,11 @@ FILE_CREDITS: dict[str, str] = {}  # "file:<name>.geojson" -> its "credit" prope
 FILE_INNER: dict[str, object] = {}  # "file:<name>.geojson" -> its line features (drawn thin inside the region)
 
 
-def resolve_area(name: str, episode_dir: Path | None = None):
+def resolve_area(name: str, episode_dir: Path | None = None, near: tuple[float, float] | None = None):
     """('country' | 'admin1' | 'custom', id, lon/lat geom, label, (lon, lat)) or None.
+
+    near: (lon, lat) of what the map shows; of several states with one name it takes the nearest (geo.admin1), and a state
+    there before a country of the same name on another continent (Georgia).
 
     "file:<name>.geojson" loads your own polygons from episodes/<slug>/geo/ (historical borders, empires);
     the label comes from a "name" property or the file name. "seafloor:<basin>:<metres>" is the bed a lake or
@@ -281,10 +284,11 @@ def resolve_area(name: str, episode_dir: Path | None = None):
         pt = g.representative_point()
         return "custom", name, g, label or path.stem.replace("_", " ").title(), (pt.x, pt.y)
     code = geo.country_code(name)
+    hit = geo.admin1(name, near)
     if code:
         c = geo.country(code)
-        return "country", code, geo.country_geom(code, "10m"), c.name, c.label
-    hit = geo.admin1(name)
+        if not (near and hit and hit[2][0] is not None and math.dist(c.label, near) > math.dist(hit[2], near) + 25):
+            return "country", code, geo.country_geom(code, "10m"), c.name, c.label
     if hit:
         label, g, pt = hit
         return "admin1", name, g, label, pt if pt[0] is not None else (g.representative_point().x, g.representative_point().y)
@@ -480,6 +484,7 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     frame_items = []
     highlights = []
     tint_of = {}
+    near = ((step.view.lon, step.view.lat) if step.view else tuple(geo.unmerc(plan.view["x"], plan.view["y"])) if plan.view else None)
     for name in step.highlight:
         # "Western Australia@red": a solid colour for that region (accent | alt | red | blue | neutral). The niche's
         # hits paint their subject in one strong colour over the satellite base (research 2026-11-13).
@@ -490,7 +495,7 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             raise ValueError(f"map highlight tint {tint!r}: use accent, alt, red, blue or neutral")
         if mode and mode != "quiet":
             raise ValueError(f"map highlight {name!r}: unknown mode {mode!r} (only :quiet)")
-        area = resolve_area(name, plan.episode_dir)
+        area = resolve_area(name, plan.episode_dir, near)
         if area is None:
             raise ValueError(f"map highlight {name!r} is not a country, state/province, file:<name>.geojson or seafloor:<basin>:<m>")
         if name.startswith("seafloor:"):
@@ -577,7 +582,7 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
                 items.append(("geom", geo.main_body(geo.country_geom(code, "10m"))))
             elif (p := _place_or_none(ref)) is not None:
                 items.append(("pt", (*unit_pt(p.lon, p.lat), p.kind)))
-            elif (area := resolve_area(ref, plan.episode_dir)) is not None:
+            elif (area := resolve_area(ref, plan.episode_dir, near)) is not None:
                 items.append(("geom", area[2]))
             else:
                 raise ValueError(f"map focus {ref!r} is not a country, place or state/province")
@@ -843,7 +848,9 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
                         "level": "country"})
         rank = 1 if span > 25 else 3 if span > 10 else 5 if span > 4 else 6 if span > 1.5 else 8
-        if span > 60:
+        # Natural Earth sets a town up to a few km off: over a photograph of the town itself its ring stood on a field south
+        # of Glasgow (Eastern Montana 11:01, 2026-12-22). The story names the town with its own point there.
+        if span > 60 or span < 0.8:
             continue
         picked = []
         for p, g in sorted(cities, key=lambda pg: (pg[0].get("SCALERANK", 10), -(pg[0].get("POP_MAX") or 0))):

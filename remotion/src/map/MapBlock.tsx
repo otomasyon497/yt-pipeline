@@ -625,6 +625,27 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		[data, q],
 	);
 
+	// Whether a stop has a scale bar is decided by the stop's own width (the camera's keyframe), not by the slowly
+	// drifting view: a 35-degree stop crossed the old 26-34 degree fade during its push-in and showed a ghost "200 mi"
+	// (Texas render 5b, 2:36) next to stops with none (2:33). mi 0 below = no bar on that stop.
+	// One distance per stop, from the stop's own keyframe (the push-in drift used to flip it mid-hold: 100 mi -> 50 mi at
+	// 2:58), kept from the stop before while it still fits: the bar then grows and shrinks with the zoom and stays up
+	// through the move. Only a move to another distance hides it while the camera travels.
+	const scaleMi = useMemo(() => {
+		let prev = 0;
+		return [...data.cams]
+			.sort((a, b) => a.start - b.start)
+			.map((k) => {
+				if (k.w * 360 >= SCALE_MAX_SPAN) return {k, mi: (prev = 0)}; // no bar on this stop
+				const per = miPerPx(k);
+				let mi = NICE_MI[0];
+				for (const v of NICE_MI) if (v / per <= 220 * S) mi = v;
+				if (prev && prev / per >= 90 * S && prev / per <= 280 * S) mi = prev;
+				prev = mi;
+				return {k, mi};
+			});
+	}, [data]);
+
 	// The overlays on top of the map (title box, locator inset, corner tags; Episode): labels are placed clear of those
 	// up during an epoch (2026-12-10), not only hidden under them.
 	const cornerCtx = React.useContext(CornerWindow);
@@ -638,8 +659,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			...[...data.layers]
 				.sort((a, b) => a.f - b.f)
 				.flatMap((l, i, all) => (l.layer === 'rain' ? [{from: l.f, to: (all[i + 1]?.f ?? 1e9) + 18, box: rainBox(data.safeBottom)}] : [])),
+			// And the scale bar: "IDAHO" and "Boise" stood in the middle of its numbers (Eastern Montana 9:55, 2026-12-22).
+			...(H < W
+				? scaleMi.flatMap(({k, mi}, i, all) => (mi && k.w * 360 > 0.1 ? [{from: k.start + k.frames * 0.5, to: all[i + 1]?.k.start ?? 1e9, box: scaleBox(mi / miPerPx(k))}] : []))
+				: []),
 		],
-		[cornerKey, data],
+		[cornerKey, data, scaleMi],
 	);
 	// Label placement per "epoch" (camera arrivals and label appearances), kept stable between epochs.
 	const epochs = useMemo(() => {
@@ -952,26 +977,6 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		return p ? [{p, lay: curLay ?? prevLay, a: before + (now - before) * blend}] : [];
 	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-	// Whether a stop has a scale bar is decided by the stop's own width (the camera's keyframe), not by the slowly
-	// drifting view: a 35-degree stop crossed the old 26-34 degree fade during its push-in and showed a ghost "200 mi"
-	// (Texas render 5b, 2:36) next to stops with none (2:33). mi 0 below = no bar on that stop.
-	// One distance per stop, from the stop's own keyframe (the push-in drift used to flip it mid-hold: 100 mi -> 50 mi at
-	// 2:58), kept from the stop before while it still fits: the bar then grows and shrinks with the zoom and stays up
-	// through the move. Only a move to another distance hides it while the camera travels.
-	const scaleMi = useMemo(() => {
-		let prev = 0;
-		return [...data.cams]
-			.sort((a, b) => a.start - b.start)
-			.map((k) => {
-				if (k.w * 360 >= SCALE_MAX_SPAN) return {k, mi: (prev = 0)}; // no bar on this stop
-				const per = miPerPx(k);
-				let mi = NICE_MI[0];
-				for (const v of NICE_MI) if (v / per <= 220 * S) mi = v;
-				if (prev && prev / per >= 90 * S && prev / per <= 280 * S) mi = prev;
-				prev = mi;
-				return {k, mi};
-			});
-	}, [data]);
 	const stopMi = (scaleMi.filter((m) => m.k.start <= frame).pop() ?? scaleMi[0])?.mi ?? 0;
 	const still = scaleMi.reduce(
 		(a, {k, mi}, j) =>
@@ -1504,6 +1509,7 @@ const SCALE_MAX_SPAN = 40;
 const STATE_LINES_MAX = 75; // widest view (degrees) with state / province lines
 const NICE_MI = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500];
 const miPerPx = (c: View) => (40075.017 * Math.cos((unmerc(c.x, c.y)[1] * Math.PI) / 180) * c.w) / W / 1.609344;
+const scaleBox = (len: number): Box => [48 * S, H - 176 * S, 76 * S + Math.min(len, 320 * S) + 52 * S, H - 112 * S];
 const ScaleBar: React.FC<{cam: View; mi: number; style: MapStyle; opacity: number}> = ({cam, mi, style, opacity: base}) => {
 	const len = mi / miPerPx(cam);
 	const opacity = base * smooth(60 * S, 80 * S, len) * (1 - smooth(320 * S, 360 * S, len));

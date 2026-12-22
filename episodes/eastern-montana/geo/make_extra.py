@@ -240,10 +240,14 @@ def lines():
 
 # The Milwaukee Road west of Terry was torn up after 1980 and is in no federal rail file: its line runs through its own station towns
 # (Census / GNIS coordinates), exact enough for maps 5 degrees wide and more. Never use it on a closer map.
-MILWAUKEE = [("Terry", -105.3125, 46.7931), ("Miles City", -105.8406, 46.4083), ("Forsyth", -106.6778, 46.2664), ("Vananda", -107.0028, 46.3939),
-             ("Ingomar", -107.3742, 46.5758), ("Sumatra", -107.5508, 46.6186), ("Melstone", -107.8700, 46.5967), ("Roundup", -108.5418, 46.4453),
-             ("Harlowton", -109.8343, 46.4355), ("Three Forks", -111.5522, 45.8924), ("Butte", -112.5348, 46.0038), ("Deer Lodge", -112.7300, 46.3958),
-             ("Missoula", -113.9940, 46.8721), ("St. Regis", -115.1007, 47.2991), ("Idaho border", -115.6400, 47.3970)]
+# Town by town (Census gazetteer 2025; the vanished sidings Vananda, Sumatra, Two Dot, Ringling, Maudlow and Lombard from GNIS).
+MILWAUKEE = [("Terry", -105.3125, 46.7922), ("Miles City", -105.8406, 46.4083), ("Rosebud", -106.4541, 46.2698), ("Forsyth", -106.6778, 46.2664), ("Vananda", -107.0028, 46.3939),
+             ("Ingomar", -107.3742, 46.5758), ("Sumatra", -107.5508, 46.6186), ("Melstone", -107.8683, 46.5987), ("Musselshell", -108.0963, 46.5100), ("Roundup", -108.5397, 46.4453),
+             ("Lavina", -108.9388, 46.2950), ("Ryegate", -109.2537, 46.2984), ("Shawmut", -109.5122, 46.3447), ("Harlowton", -109.8351, 46.4355), ("Two Dot", -110.0717, 46.4247),
+             ("Martinsdale", -110.3120, 46.4547), ("Ringling", -110.8152, 46.2672), ("Maudlow", -111.1703, 46.1097), ("Lombard", -111.4061, 46.1047), ("Three Forks", -111.5527, 45.8924),
+             ("Cardwell", -111.9642, 45.8651), ("Whitehall", -112.0976, 45.8640), ("Butte", -112.5348, 45.9900), ("Deer Lodge", -112.7332, 46.3983), ("Garrison", -112.8168, 46.5300),
+             ("Drummond", -113.1470, 46.6666), ("Clinton", -113.7205, 46.7718), ("Missoula", -114.0100, 46.8650), ("Frenchtown", -114.2462, 47.0150), ("Alberton", -114.4853, 47.0044),
+             ("Superior", -114.9014, 47.1951), ("St. Regis", -115.1039, 47.2991), ("De Borgia", -115.3210, 47.3701), ("Saltese", -115.5121, 47.4114), ("Idaho border", -115.6900, 47.4040)]
 
 
 def rail():

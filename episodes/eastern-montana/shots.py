@@ -114,7 +114,7 @@ BILLINGS = pin("Billings", -108.5007, 45.7833)
 GREATF = pin("Great Falls", -111.3008, 47.5053)
 SIDNEY = pin("Sidney", -104.1563, 47.7167)
 COLSTRIP = pin("Colstrip", -106.6281, 45.8943)
-STMARIE = pin("St. Marie", -106.4985, 48.4053)
+STMARIE = pin("St. Marie", -106.5490, 48.4040)   # its streets of houses, west of the runway
 FTPECK = pin("Fort Peck Dam", -106.4050, 48.0050)
 DESM = pin("Iowa", -93.6091, 41.9)
 
@@ -166,7 +166,7 @@ P("P3",
   m(0, v(near(-111.8, 45.9, 24.0), layer="rain"),
     step("The clouds that come", layer="rain", arrows=[arrow((-123.2, 46.2), (-115.4, 47.3), "blue", "WET AIR FROM THE PACIFIC", 0.12)]),
     step("and arrive out here", layer="rain", highlight=[f("region", "neutral")])),
-  m("Glasgow gets about thirteen", v(near(-101.0, 44.9, 22.5), layer="rain", highlight=[f("region", "neutral")], places=[town(GLASGOW)],
+  m("Glasgow gets about thirteen", v(near(-101.4, 45.6, 25.0), layer="rain", highlight=[f("region", "neutral")], places=[town(GLASGOW)],
                                      callouts=[call(-105.9, 46.45, "13 INCHES", "A YEAR IN GLASGOW", "white")]),
     step("while a corn field", layer="rain", highlight=[f("region", "neutral")], places=[town(GLASGOW)],
          callouts=[call(-105.9, 46.45, "13 INCHES", "A YEAR IN GLASGOW", "white"),
@@ -197,7 +197,7 @@ P("P6",
     step("One spring evening, two", places=[HAVRE], routes=[way(LINES["hiline"], "Great Northern Railway", "accent", 3.4)]),
     step("train in the town", places=[HAVRE], callouts=[call(-109.6, 47.7, "250 FAMILIES", "OFF ONE TRAIN, ONE EVENING", "gold")])),
   ph("In ten years, more", "homestead1910", "A homestead at Sun River, Montana, 1910", year=1910),
-  m("all together an area", v(near(-73.6, 41.4, 11.8)),
+  m("all together an area", v(near(-74.0, 41.55, 27.2)),
     step("bigger than Massachusetts, Vermont,", highlight=["Massachusetts@accent"]),
     step("Vermont, New Hampshire, Maryland,", highlight=["Vermont@accent"]),
     step("New Hampshire, Maryland, Delaware", highlight=["New Hampshire@accent"]),
@@ -243,7 +243,7 @@ P("P10",
   ph("Back then, the government", "bankrun", "Outside the failed Bank of United States, New York, 1931"),
   film("Eleven thousand farms were", PLOW, 1379, 1936),
   ph("and half of Montana's", "abandoned2", None),
-  m("When the census counted", v(near(-106.5, 45.7, 21.5), highlight=["North Dakota@blue:quiet", "South Dakota@blue:quiet", "Wyoming@blue:quiet", "Idaho@blue:quiet"],
+  m("When the census counted", v(near(-107.0, 45.6, 23.5),  # the neighbours grew: numbers only, so that Montana is the one coloured state
                                  callouts=[call(-100.4, 47.4, "+5 %", "NORTH DAKOTA", "blue"), call(-100.3, 44.4, "+9 %", "SOUTH DAKOTA", "blue"),
                                            call(-107.5, 43.0, "+16 %", "WYOMING", "blue"), call(-114.6, 43.6, "+3 %", "IDAHO", "blue")]),
     step("Montana was the only", highlight=["Montana@red:quiet"],
@@ -274,7 +274,7 @@ P("P14",
   bars(0, "Homesteaders in Montana", [["Came for free land", 82000], ["Gone before 1925", 70000]], ["about seventy thousand were"], highlight=1),
   ph("and they even had", "leaving", "A family from the dry plains on a Montana road, July 1936"),
   m("And yet, twice more,", v(near(-106.4, 47.6, 6.6), highlight=[f("region", "neutral")]),
-    step("and both times, somebody", highlight=[f("region", "neutral")], places=[FTPECK, STMARIE])))
+    step("and both times, somebody", highlight=[f("region", "neutral")], places=[town(FTPECK), town(STMARIE)])))
 
 # ================================================================== 3. Two Cities That Came and Went
 P("P15",
@@ -284,7 +284,7 @@ P("P15",
                            "compare": {"before": "topo:MT_Nashua_472866_1914_62500", "after": "2021-01-01/2021-12-31", "source": "naip",
                                        "label_after": "2021", "until": "the government decided to", "seconds": 2.0}},
        step("the government decided to", view=near(-106.405, 48.0325, 0.17))),
-  film("By the summer of", UNCLE, 143.0, 1937),
+  film("By the summer of", UNCLE, 151.9, 1937),  # the men at the mouth of the tunnel
   m("in a county that", v(near(-107.2, 48.35, 5.0), highlight=[f("county_valley", "neutral")],
                           callouts=[call(-109.0, 48.7, "10,546", "WORKERS ON THE DAM, JULY 1936", "gold"),
                                     call(-109.0, 47.75, "11,181", "PEOPLE IN VALLEY COUNTY, 1930", "white")])))
@@ -305,25 +305,25 @@ P("P19",
   ph(0, "b52_a", None),
   satm("In the 1950s, it", v(near(-106.527, 48.418, 0.075), places=[place("The air base", -106.5278, 48.4211, "The air base", "site")])),
   ph("first for fighter jets", "b52_b", None),
-  m("because from here the", v(near(-106.0, 53.8, 23.5), places=[GLASGOW],
-                               arrows=[arrow((-106.6, 48.6), (-104.5, 58.6), "red", "TO THE SOVIET UNION", 0.12)])),
+  m("because from here the", v(near(-106.0, 51.0, 23.5), places=[GLASGOW],
+                               arrows=[arrow((-106.6, 48.6), (-105.8, 53.4), "red", "TO THE SOVIET UNION", 0.12)])),
   satm("At its peak, more", v(near(-106.512, 48.412, 0.110), callouts=[call(-106.512, 48.392, "OVER 7,000", "PEOPLE AT THE PEAK", "gold")])))
 P("P20",
   satm(0, v(near(-106.531, 48.424, 0.055)),
        step("opened again for a", view=near(-106.531, 48.418, 0.042)),
        step("and in 1976 it", view=near(-106.531, 48.418, 0.042), callouts=[call(-106.531, 48.4105, "1976", "CLOSED FOR GOOD", "red")])),
-  satm("Later, a retired officer", v(near(-106.503, 48.4055, 0.034)),
-       step("bought twelve hundred and", callouts=[call(-106.503, 48.3995, "1,225 HOMES", "BOUGHT FROM THE GOVERNMENT", "gold")]),
-       step("for five hundred and", callouts=[call(-106.503, 48.3995, "$520,000", "FOR ALL OF THEM", "gold")]),
-       step("which is less than", callouts=[call(-106.503, 48.3995, "$424", "A HOUSE", "gold")])),
+  satm("Later, a retired officer", v(near(-106.5455, 48.4030, 0.036)),
+       step("bought twelve hundred and", callouts=[call(-106.5455, 48.3998, "1,225 HOMES", "BOUGHT FROM THE GOVERNMENT", "gold")]),
+       step("for five hundred and", callouts=[call(-106.5455, 48.3998, "$520,000", "FOR ALL OF THEM", "gold")]),
+       step("which is less than", callouts=[call(-106.5455, 48.3998, "$424", "A HOUSE", "gold")])),
   m("He named the place", v(near(-106.55, 48.31, 1.25), places=[GLASGOW, STMARIE])),
-  satm("In ten years, he", v(near(-106.507, 48.4085, 0.018), callouts=[call(-106.507, 48.4053, "UNDER 1 IN 4", "SOLD IN TEN YEARS", "red")])))
+  satm("In ten years, he", v(near(-106.5475, 48.4015, 0.0128), callouts=[call(-106.5475, 48.4004, "UNDER 1 IN 4", "SOLD IN TEN YEARS", "red")])))
 P("P21",
-  satm(0, v(near(-106.4985, 48.4035, 0.022)),
-       step("nearly five hundred of", callouts=[call(-106.4985, 48.3997, "NEARLY 500", "HOUSES CLAIMED IN 2012", "red")])),
+  satm(0, v(near(-106.5490, 48.4035, 0.020)),
+       step("nearly five hundred of", callouts=[call(-106.5490, 48.4017, "NEARLY 500", "HOUSES CLAIMED IN 2012", "red")])),
   m("At the last census,", v(near(-106.5, 48.35, 3.0), places=[STMARIE, GLASGOW],
                              callouts=[call(-105.75, 48.75, "489", "PEOPLE IN ST. MARIE, 2020", "red", count_from=7000)])),
-  satm("and from the air", v(near(-106.5035, 48.4030, 0.0128))))
+  satm("and from the air", v(near(-106.5326, 48.4055, 0.0128))))  # the two closed loops of duplexes
 P("P22",
   ph(0, "wolf1941", "Wolf Point, Montana, 1941"),
   m("The harder question is", v(near(-106.6, 47.1, 8.0), highlight=[f("counties18", "neutral")]),
@@ -390,7 +390,7 @@ P("P29",
     step("There is no American", highlight=[f("drive45", "accent")],
          places=[GLASGOW, town(GREATF), town(BILLINGS), place("Bismarck", -100.7837, 46.8083, "Bismarck", "city")])),
   satm("That is how the", v(near(-106.6367, 48.1970, 0.040)),  # today's Glasgow, then the camera backs off: fields on every side
-       step("found the middle of", view=near(-106.6367, 48.1970, 0.20))),
+       step("found the middle of", view=near(-106.6367, 48.1970, 0.20), places=[town(GLASGOW)])),
   m("and the next two", v(near(-105.6, 48.4, 3.9), places=[GLASGOW]),
     step("Scobey and Wolf Point,", places=[GLASGOW, SCOBEY, WOLF])))
 P("P30",
@@ -476,9 +476,9 @@ P("P38b",
    "made": {"kind": "years", "view": near(-106.66, 45.875, 0.40), "years": [1984, 1988, 1990, 1994, 1998, 2000, 2002, 2006, 2010, 2013, 2015, 2019, 2022, 2026],
             "marks": [{"text": "Colstrip", "lon": -106.624, "lat": 45.884}]}},
   m("Between them, they hold", v(near(-107.1, 45.75, 4.2), highlight=[f("county_big_horn", "alt"), f("county_rosebud", "alt")]),
-    step("the Northern Cheyenne Reservation", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.68, 45.55, "Northern Cheyenne", "label")]),
+    step("the Northern Cheyenne Reservation", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -105.35, 45.55, "Northern Cheyenne", "label")]),
     step("most of the Crow", highlight=[f("res_crow", "accent")],
-         places=[place("NC", -106.68, 45.55, "Northern Cheyenne", "label"), place("CR", -107.75, 45.42, "Crow", "label")])),
+         places=[place("NC", -105.35, 45.55, "Northern Cheyenne", "label"), place("CR", -107.75, 45.42, "Crow", "label")])),
   m("Add Roosevelt County, where", v(near(-107.6, 47.0, 10.6), highlight=[f("three", "alt")]),
     step("and these three together", highlight=[f("three", "alt")], callouts=[call(-111.2, 47.6, "+18 %", "THREE COUNTIES, SINCE 1930", "teal")]),
     step("The other fifteen have", highlight=[f("three", "alt"), f("other15", "red")],
@@ -502,7 +502,7 @@ P("P40",
   ph("Morning Star's group was", "robinson", "Fort Robinson, Nebraska: the rebuilt barracks"),
   m("Little Wolf's group made", v(near(-104.0, 43.9, 17.0), routes=[way([OGAL, (-103.0, 43.4), KEOGH], "Little Wolf's way home", "accent", 2.0)]),
     step("and in 1884, their", view=near(-106.6, 45.7, 3.0), clear=True, highlight=[f("res_northern_cheyenne", "accent")],
-         places=[place("NC", -106.68, 45.55, "Northern Cheyenne Reservation", "label")])))
+         places=[place("NC", -106.60, 45.89, "Northern Cheyenne Reservation", "label")])))
 P("P41",
   ph(0, "coal1973", "Coal mining near Colstrip, June 1973", year=1973),
   m("and by the early", v(near(-106.75, 45.65, 2.6), highlight=[f("res_northern_cheyenne", "red")]),
@@ -531,8 +531,8 @@ P("P43",
   board("But the homesteaders, the", ("homesteaders", "Homesteaders, 1908"), ("dam_workers", "Fort Peck Dam, 1930s", "dam builders and the"),
         ("bomber_crew", "B-52 crew, about 1966", "bomber crews all came"), leave="they went home. The"),
   m("The Crow, the Cheyenne,", v(near(-106.4, 46.95, 8.6), highlight=[f("res_crow", "accent")], places=[place("CR", -107.75, 45.42, "Crow", "label")]),
-    step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.45, 45.72, "Cheyenne", "label")]),
-    step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 48.45, "Assiniboine and Sioux", "label")])))
+    step("the Cheyenne, the Assiniboine", highlight=[f("res_northern_cheyenne", "accent")], places=[place("NC", -106.35, 45.90, "Cheyenne", "label")]),
+    step("the Assiniboine and the", highlight=[f("res_fort_peck", "accent")], places=[place("FP", -105.4, 48.76, "Assiniboine and Sioux", "label")])))
 
 # ================================================================== Close
 P("P44",
@@ -544,7 +544,7 @@ P("P44",
 P("P45",
   ph(0, "cameron_ranch", "Photo: Evelyn Cameron, 1912"),
   ph("faces that look sure", "cameron_flower", "Photo: Evelyn Cameron, 1898"),
-  m("So the next time", v(near(-101.5, 42.8, 23.5), layer="night"),
+  m("So the next time", v(near(-101.5, 44.9, 25.0), layer="night"),
     step("look for the dark", layer="night", highlight=[f("region", "red")])),
   ph("It is easy to", "last", None),
   ph("Eighty-two thousand people came", "last2", None))

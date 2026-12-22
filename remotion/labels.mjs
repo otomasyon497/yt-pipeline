@@ -50,12 +50,22 @@ for (const shot of maps) {
 	const shown = new Set(report.flatMap((e) => e.names.filter((n) => n[3]).map((n) => n[0])));
 	const never = new Map(report.flatMap((e) => e.names.filter((n) => !shown.has(n[0]) && n[2] !== 'context').map((n) => [n[0], n[1]])));
 	if (never.size) console.log(`${shot.id} ${clock(shot.startFrame)}  never shown: ${[...never.values()].join(', ')}`);
-	const strays = new Set(report.filter((e) => e.f < end).flatMap((e) => e.names.filter((n) => n[7]).map((n) => n[1])));
+	const strays = new Set(report.filter((e) => e.f < end).flatMap((e) => e.names.filter((n) => n[7] && n[2] !== 'context').map((n) => n[1])));
+	// A background town beside its own dot there (Washington at the edge of Maryland) is a note, not an error.
+	const quiet = new Set(report.filter((e) => e.f < end).flatMap((e) => e.names.filter((n) => n[7] && n[2] === 'context').map((n) => n[1])));
+	if (quiet.size) console.log(`${shot.id} ${clock(shot.startFrame)}  background name over another area: ${[...quiet].join(', ')}`);
 	if (strays.size) console.log(`${shot.id} ${clock(shot.startFrame)}  stands inside another area: ${[...strays].join(', ')}`);
 	bad += strays.size;
 	// Crowded: no clean spot was left for the name or its leader (a hint to show fewer names there, not an error).
 	const tight = new Map();
 	for (const e of report) if (e.f < end) for (const n of e.names) if (n[8] >= 30 && n[3]) tight.set(n[1], Math.max(n[8], tight.get(n[1]) ?? 0));
+	// Views are written under 25 degrees (docs/script-rules.md); their content may open them a little. A camera that opens far beyond that usually ran after a name in
+	// another part of the world: "Maryland" in Liberia, "Montana" in Bulgaria (Eastern Montana, 2026-12-22).
+	const wide = report.filter((e) => e.f < end).reduce((a, e) => (e.cam[2] > a.cam[2] ? e : a), report[0]);
+	if (wide.cam[2] * 360 > 33) {
+		console.log(`${shot.id} ${clock(shot.startFrame + wide.f)}  opens to ${Math.round(wide.cam[2] * 360)} degrees: is every place on it the right one?`);
+		bad++;
+	}
 	if (tight.size) console.log(`${shot.id} ${clock(shot.startFrame)}  crowded: ${[...tight].map(([k, v]) => `${k} (${v})`).join(', ')}`);
 	for (let j = 1; j < report.length; j++) {
 		const [a, b] = [report[j - 1], report[j]];

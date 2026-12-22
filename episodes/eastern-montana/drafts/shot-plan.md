@@ -49,3 +49,18 @@ then-and-now, one year stamp. Picture names and licences: pictures.md. Working s
 - P38 LIVING MAP 1930-2025 | P38b Big Horn, Rosebud; Colstrip YEARS (12 of the 20 years); three counties +18 %, fifteen -37 %
 - P39 Crow, 1,674 -> 11,000 | P40 way home from Oklahoma 1878, line drawn as it is told | P41 coal 1973 (Documerica), school wall, 11-0, 99 % | P42 Fort Peck 1913 -> 1975, bison of 2019 | P42b Crow map of 1921 | P43 three reservations glow, names on their words
 - P44 the wet years again (short), one ranch, bank / train / hospital in three cuts | P45 Cameron, America at night, last picture: the homestead
+
+## Recipes for a-k (2026-12-22 17:25 TR; to be written as geo/make_extra.py, using write() of geo/make_regions.py)
+- England, Yellowstone: true size. Project with an equal-area projection centred on the shape itself, read the same metres in one centred on Montana, back to
+  longitude and latitude (translate() in EPSG:5070 is only good inside the US).
+- Homesteads: real survey squares, not drawn ones. BLM PLSS sections (gis.blm.gov, Cadastral/BLM_Natl_PLSS_CadNSDI, layer 2 = section). One section = 640
+  acres = two homesteads of 320. 5 x 3 sections in Garfield County = 30 homesteads (9,600 acres; the average ranch has 9,770). 160 -> 320 acres: a quarter
+  and a half of one section of wheat land near Scobey.
+- Ranch over Manhattan: a square of 9,770 acres = 6.288 km a side, centred on the island.
+- 4.5 hours: OSRM's demo speeds are far too slow out here (Billings 6.15 h for 277 miles), so take ROAD DISTANCE up to 270 miles (4.5 h at 60 mph): Great
+  Falls 271 and Billings 277 lie just outside, Regina in Canada (231) inside: the narration says "no American city".
+- 42 schools: Urban Institute API, schools/ccd/directory/2023/?fips=30 (latitude, longitude, enrollment < 20, public, the 18 counties), small discs in one file.
+- Rail: FRA/NTAD North American Rail Network lines (ArcGIS service): Hi-Line = BNSF through Glasgow to Havre; the Milwaukee Road may be there as abandoned.
+- Six states of P6: union of the counties 25, 50, 33, 24, 10, 44 in cb_2023_us_county_5m.
+- Rain chart: data/climdiv.py (years 1905-1920, normal 13.6). Rain map: a new shared map layer "rain" (like "night") from NOAA 1991-2020 station normals.
+- Cheyenne way home, 1878: Darlington/Fort Reno 35.57,-98.0; Ogallala 41.13,-101.72; Fort Robinson 42.67,-103.47 (Morning Star); Fort Keogh 46.38,-105.89 (Little Wolf).

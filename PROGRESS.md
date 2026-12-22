@@ -2092,3 +2092,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   Running: old render 50977973415 (measure only: download to the scratchpad, final.py <mp4> 901, delete its release), stills 50983424092
   (26 frames of the changed spots), NEW full render 50983447361 = the one for the user. If the measurement or the stills show a flaw:
   cancel 50983447361, fix, push, render again. episodes/salton-fix is a temporary test episode: delete it, never commit it.
+- 2026-12-22 08:52 TR: measured the old render 50977973415 (release deleted): still stretches >= 4 s 17 -> 0; holes under -45 dB 39 -> 7;
+  -14.1 LUFS, peak -1.0. "and it might" (15:00) was still the quietest phrase -> voice_join.ride 2.0/0.9/8 (893c4b8). Render 50983447361
+  cancelled; THE render for the user is 50984722247; stills 50983424092 still show the label fixes. Tools for the next measurement in the
+  scratchpad: final.py <mp4> 901, tools/holes.py, tools/phrases.py <mp4> <timeline.json>.

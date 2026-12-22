@@ -506,7 +506,7 @@
             "mode": "line",
             "label": "Kathleen, September 1976",
             "color": "red",
-            "seconds": 4.0
+            "seconds": 2.4
            }
           ]
          }
@@ -551,8 +551,8 @@
           "callouts": [
            {
             "where": [
-             -115.3,
-             33.42
+             -115.05,
+             33.12
             ],
             "value": "DOREEN",
             "label": "TROPICAL STORM, AUGUST 1977",
@@ -2254,7 +2254,6 @@
            "file:place_salton_city.geojson@red",
            "file:place_bombay_beach.geojson@red",
            "file:place_desert_shores.geojson@red",
-           "file:place_salton_sea_beach.geojson@red",
            "file:place_north_shore.geojson@red"
           ],
           "callouts": [
@@ -3068,7 +3067,6 @@
            "file:place_salton_city.geojson@red",
            "file:place_bombay_beach.geojson@red",
            "file:place_desert_shores.geojson@red",
-           "file:place_salton_sea_beach.geojson@red",
            "file:place_north_shore.geojson@red",
            "file:place_niland.geojson@red"
           ]
@@ -3102,7 +3100,6 @@
            "file:place_salton_city.geojson@red",
            "file:place_bombay_beach.geojson@red",
            "file:place_desert_shores.geojson@red",
-           "file:place_salton_sea_beach.geojson@red",
            "file:place_north_shore.geojson@red"
           ]
          }

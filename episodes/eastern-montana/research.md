@@ -84,6 +84,8 @@ Source: USDA NASS Quick Stats, 2022 Census of Agriculture, county level (script:
   Wolf Point third. All three are in our region. (Origin still to read; Columbus Dispatch reprint 21 Feb 2018 on pressreader.)
 - Milwaukee Road: bankrupt 1977, everything west of Miles City abandoned in March 1980 (Harlowton National Register nomination,
   npgallery.nps.gov 88001024; Montana MDT rail records on archiveswest xv73126). Total mileage still open.
+  Read 2026-12-22 (Wikipedia, Chicago, Milwaukee, St. Paul and Pacific Railroad): the whole company shrank between 1977 and 1984 to 3,023
+  miles, a third of its 1977 length; the Pacific Extension through Montana, Idaho and Washington went in 1980. No Montana mileage there.
 
 Read 2026-12-22:
 - BLM press release of 8 May 2026 (blm.gov, primary): grazing permits of seven Phillips County allotments, issued to American Prairie

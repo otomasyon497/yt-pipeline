@@ -93,6 +93,7 @@ REGR = "file:region.geojson@red"
 REGN = "file:region.geojson@neutral"
 SHORE = [f"file:place_{n}.geojson@red" for n in ("salton_city", "bombay_beach", "desert_shores", "salton_sea_beach",
                                                   "north_shore")]
+SHORE4 = [x for x in SHORE if "salton_sea_beach" not in x]  # in wide views its name lay across the lake
 NILC = "file:place_niland.geojson@red"
 EAST = [f"file:place_{n}.geojson@red" for n in ("bombay_beach", "north_shore")]
 WEST = [f"file:place_{n}.geojson@red" for n in ("desert_shores", "salton_sea_beach")]
@@ -243,11 +244,11 @@ P("P3b",
 P("P4",
   m(0, v(STORMV, highlight=[REG]),
     step("In September 1976, Tropical", view=STORMV,
-         routes=[line("kathleen", "Kathleen, September 1976", "red", 4.0, on=STORML)])),
+         routes=[line("kathleen", "Kathleen, September 1976", "red", 2.4, on=STORML)])),
   m("on the desert, and", v(TOWNV, highlight=[REG]),
     step("Bombay Beach and Salton", view=TOWNV, highlight=[BOMC, SCC]),
     step("A year later, Tropical", view=TOWNV,
-         callouts=[call(-115.3, 33.42, "DOREEN", "TROPICAL STORM, AUGUST 1977", color="blue")]),
+         callouts=[call(-115.05, 33.12, "DOREEN", "TROPICAL STORM, AUGUST 1977", color="blue")]),
     step("the farm drains and", view=DRAINV, routes=[line("new", "New River", "blue", 2.0, on=DRAINL),
                                                      line("alamo", "Alamo River", "blue", 2.0, on=DRAINL)]), cut=False),
   photo("Marinas, motels and beach", PH_CLUB2009, "North Shore Yacht Club, c. 2009", crop=(0.0, 0.0, 0.593, 1.0)))
@@ -366,7 +367,7 @@ P("P23",
 P("P24",
   photo(0, PH_YC2018, "The North Shore Beach and Yacht Club (built 1960), 2007",
         now={"lon": -115.932, "lat": 33.516, "span": 0.06, "at": "opened on the other", "then": "2007", "label": "NORTH SHORE YACHT CLUB"}),
-  m("and at the peak,", v(LK(), highlight=[REG] + SHORE,
+  m("and at the peak,", v(LK(), highlight=[REG] + SHORE4,
                           callouts=[call(-116.35, 33.2, "1.5 MILLION", "VISITORS A YEAR AT THE PEAK", color="gold")])))
 P("P25",
   satm(0, v(near(-115.95, 33.31, 0.3), places=[SALTONC])),
@@ -420,9 +421,9 @@ P("P30",
                                               "label_before": "SUMMER 2018", "label_after": "SUMMER 2025", "seconds": 3.0}}),
   photo("and when the desert", PH_DUST, "Bombay Beach, 2017", from_map=[-115.7294, 33.3511]))
 P("P31",
-  m(0, v(LK(), highlight=[REGR] + SHORE + [NILC])),
+  m(0, v(LK(), highlight=[REGR] + SHORE4 + [NILC])),
   stat("found that about one", "24 %", "of 722 children had asthma (about 8 % nationally)", "USC-led study, Environmental Research 2024"),
-  m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE)))
+  m("Children living closest to", v(near(-115.86, 33.36, 0.85), highlight=[REG] + SHORE4)))
 P("P31b",
   photo(0, PH_DITCH, "Near Salton City, 2014"),
   stat("Its researchers tested nearly", "Nearly 500", "children tested, all about ten years old, 2019 to 2022", "UC Irvine news, 14 Oct 2025"),

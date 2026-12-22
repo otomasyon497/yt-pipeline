@@ -5,6 +5,7 @@ in its caption. Lines start AND end inside the frame (line(..., on=VIEW)). Views
 the night map is followed by a non-map shot. Regions: geo/make_regions.py; numbers: research.md and data/*.py.
 Photos: Wikimedia Commons, public domain (NARA, LOC/Highsmith, CHS, FEMA, NASA, USFWS) or CC BY / CC0 (media/picks.md).
 """
+import json
 import math
 import re
 from pathlib import Path
@@ -61,7 +62,7 @@ PH_EV = pick("Tesla electric car recharging in Los Angeles")
 WIDE = near(-115.85, 33.2, 2.5)          # Palm Springs to Mexicali, the lake in the middle
 NIGHT = near(-115.85, 33.2, 2.6)
 LAKEV = near(-115.83, 33.32, 0.95)       # the whole lake
-STORMV = near(-114.9, 30.2, 19.5)        # Baja California to the lake: Kathleen's way in, 1976
+STORMV = near(-114.9, 29.85, 20.9)        # Baja California to the lake: Kathleen's way in, 1976
 STORML = near(-114.9, 30.6, 15.2)        # ...the part its line is drawn in
 TOWNV = near(-115.9, 33.29, 1.78)       # the lake and its two flooded towns
 DRAINV = near(-115.72, 33.0, 2.4)      # the lake and the two rivers that bring it farm water
@@ -101,12 +102,18 @@ BOMC = "file:place_bombay_beach.geojson@red"
 SCC = "file:place_salton_city.geojson@red"
 VALLEY = [f"file:place_{n}.geojson@accent" for n in ("indio", "coachella", "palm_springs", "el_centro", "brawley",
                                                       "calexico", "imperial")]
+VALLEY6 = [x for x in VALLEY if "coachella" not in x]  # wide views: Coachella and Indio touch, one name for the two
 IMPCO = "file:county_imperial.geojson@neutral"
 RIVCO = "file:county_riverside.geojson@neutral"
 
 
 def pin(name, lon, lat, label=None):
     return place(name, lon, lat, label, "pin")
+
+
+def town(p):
+    """The same place with its name on a free side: a pin's name stands above its point, across whatever line is there."""
+    return {**p, "kind": "city"}
 
 
 # ------------------------------------------------------------------ places (Wikipedia coordinates)
@@ -153,19 +160,20 @@ def satm(at, *steps, **kw):
     return s
 
 
-# Rivers and canals: hand-traced from the USGS National Map (approximate courses; the map draws them, it measures nothing).
+# Rivers and canals: their real courses from USGS NHD (geo/make_lines.py); "new", "alamo", "aac" and "colorado". Hand-traced before
+# 2026-12-22: the New River ran 9 km west of Brawley (really 2) and the Alamo through the town (really 6 km east).
+RIVERS = json.loads((HERE / "geo" / "lines.json").read_text(encoding="utf-8"))
 LINES = {
-    "flood": [[-114.75, 32.71], [-114.95, 32.56], [-115.3, 32.55], [-115.5, 32.75], [-115.55, 32.98], [-115.62, 33.18]],
-    "new": [[-115.5, 32.6], [-115.5, 32.68], [-115.6, 32.8], [-115.62, 32.98], [-115.66, 33.08], [-115.7, 33.11]],
-    "alamo": [[-115.33, 32.67], [-115.38, 32.81], [-115.52, 32.98], [-115.53, 33.12], [-115.6, 33.19]],
-    "aac": [[-114.47, 32.88], [-114.62, 32.73], [-114.8, 32.7], [-115.1, 32.7], [-115.4, 32.68]],
+    **RIVERS,
+    # 1905: from the canal cut below Yuma west through Mexico (approximate), then down the New River to the lake. Drawn whole:
+    # cut to its view it began in the middle of Mexico, not at the Colorado.
+    "flood": [[-114.75, 32.71], [-114.95, 32.56], [-115.3, 32.55], *RIVERS["new"]],
     # Kathleen, Sept 9-11, 1976: NHC best track (HURDAT2, public domain), as far as the lake
     "kathleen": [[-113.3, 23.0], [-114.0, 25.0], [-114.8, 27.5], [-115.5, 30.0], [-115.9, 31.3], [-116.0, 32.5], [-116.03, 33.3]],
     # US Census TIGER/Line (public domain) beside the mud spring near Niland
     # Traced on the 2024 aerial photo (the Census lines run 40 m beside the tracks, and the highway was moved in 2020).
     "rail": [[-115.58009, 33.28754], [-115.57967, 33.28699], [-115.57923, 33.28645], [-115.57875, 33.28591], [-115.57827, 33.28536], [-115.57773, 33.28482], [-115.57755, 33.2846], [-115.57719, 33.2842], [-115.57677, 33.28373], [-115.57638, 33.28318], [-115.57604, 33.28264], [-115.57572, 33.2821], [-115.57541, 33.28168]],
     "sr111": [[-115.58079, 33.28754], [-115.5804, 33.28699], [-115.58006, 33.28645], [-115.57978, 33.28591], [-115.57947, 33.28536], [-115.57908, 33.28482], [-115.5789, 33.2846], [-115.57866, 33.28427], [-115.57823, 33.28373], [-115.57779, 33.28318], [-115.5774, 33.28264], [-115.57699, 33.2821], [-115.57658, 33.28166]],
-    "colorado": [[-114.47, 32.9], [-114.6, 32.75], [-114.72, 32.62], [-114.8, 32.45], [-114.85, 32.3]],
 }
 
 
@@ -175,7 +183,10 @@ def line(name, label="", color="accent", seconds=3.0, on=None):
     d = {"mode": "line", "label": label, "color": color, "seconds": seconds}
     if on:
         half = (on["span"] * 0.5 * 0.84, on["span"] * 0.5625 * math.cos(math.radians(on["lat"])) * 0.5 * 0.78)
-        cut = LineString(q).intersection(box(on["lon"] - half[0], on["lat"] - half[1], on["lon"] + half[0], on["lat"] + half[1]))
+        safe = box(on["lon"] - half[0], on["lat"] - half[1], on["lon"] + half[0], on["lat"] + half[1])
+        if name in ("new", "alamo"):  # these end at the lake, which is always in the frame: only the far end is cut
+            safe = safe.union(LineString(q[-2:]).buffer(0.02)).envelope
+        cut = LineString(q).intersection(safe)
         part = max(getattr(cut, "geoms", [cut]), key=lambda g: g.length)
         if part.is_empty:
             raise SystemExit(f"line {name}: nothing inside the view")
@@ -215,9 +226,9 @@ P("P0",
   m("Look south on the", v(near(-115.85, 33.13, 3.7), highlight=[REG], places=[MEXICALI]),
     step("over a million live", places=[MEXICALI],
          callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold")]),
-    step("Around this whole lake", highlight=[REGR] + SHORE + [NILC], places=[MEXICALI],
+    step("Around this whole lake", highlight=[REGR] + [f"{x}:quiet" for x in SHORE + [NILC]], places=[MEXICALI],  # no town names: one number
          callouts=[call(-115.1, 32.75, "1,049,792", "MEXICALI, 2020", color="gold"),
-                   call(-116.45, 33.25, "~10,000", "AROUND THE LAKE", color="red")]), cut=False))
+                   call(-116.5, 33.0, "~10,000", "AROUND THE LAKE", color="red")]), cut=False))
 P("P1",
   m(0, v(NIGHT, layer="night", highlight=[]),
     step("Palm Springs and the", layer="night", places=[PALMS]),
@@ -236,11 +247,11 @@ P("P3",
 P("P3b",
   m(0, v(SHOREV, highlight=[REGN] + EAST),
     step("Desert Shores and Salton", highlight=WEST,
-         callouts=[call(-116.2, 33.25, "1,636", "DESERT SHORES + SALTON SEA BEACH", color="red")]),
+         callouts=[call(-116.2, 33.21, "1,636", "DESERT SHORES + SALTON SEA BEACH", color="red")]),
     step("and Salton City, the", highlight=[SCC],
-         callouts=[call(-116.2, 33.25, "5,155", "SALTON CITY, 2020", color="red")]),
+         callouts=[call(-116.2, 33.21, "5,155", "SALTON CITY, 2020", color="red")]),
     step("Add them all up,",
-         callouts=[call(-116.2, 33.25, "10,607", "ALL SHORE TOWNS, 2020", color="red")])))
+         callouts=[call(-116.2, 33.21, "10,607", "ALL SHORE TOWNS, 2020", color="red")])))
 P("P4",
   m(0, v(STORMV, highlight=[REG]),
     step("In September 1976, Tropical", view=STORMV,
@@ -278,9 +289,9 @@ P("P8",
       "title": "The Salton basin, below sea level"}},
   photo("The last big lake,", PH_OLDEDGE, "The old shoreline of Lake Cahuilla, c. 1903"))
 P("P9",
-  m(0, v(RIVV, highlight=[REGN], places=[YUMA], routes=[line("colorado", "Colorado River", "blue", 2.0, on=RIVV)])),
-  m("In 1905 a series", v(RIVV, highlight=[REGN], places=[YUMA, MEXICALI],
-                          routes=[line("flood", "1905: the river turns north", "blue", 3.5, on=RIVV)]), year=1905))
+  m(0, v(RIVV, highlight=[REGN], places=[town(YUMA)], routes=[line("colorado", "Colorado River", "blue", 2.0, on=RIVV)])),
+  m("In 1905 a series", v(RIVV, highlight=[REGN], places=[town(YUMA), MEXICALI],
+                          routes=[line("flood", "1905: the river turns north", "blue", 3.5)]), year=1905))
 P("P10",
   photo(0, PH_BREAK, "The canal flooded by the Colorado River, c. 1905"),
   m("In early 1907, the", v(LK(), highlight=[REG],
@@ -290,13 +301,13 @@ P("P10b",
   m("So did land of", v(LK(), highlight=[REG], places=[pin("Torres Martinez", -116.03, 33.56)],
                         callouts=[call(-116.35, 33.2, "9,000 ACRES", "OF 12,000 UNDER WATER, 1909", color="red")])))
 P("P11",
-  m(0, v(fresh(IVV), highlight=[REG], places=[BRAWLEY, ELC])),
-  m("drained downhill, through the", v(IVV, highlight=[REG], places=[BRAWLEY, ELC],
+  m(0, v(fresh(IVV), highlight=[REG], places=[town(BRAWLEY), town(ELC)])),
+  m("drained downhill, through the", v(IVV, highlight=[REG], places=[town(BRAWLEY), town(ELC)],
                                        routes=[line("new", "New River", "blue", 2.5, on=IVV),
                                                line("alamo", "Alamo River", "blue", 2.5, on=IVV)])),
   photo("The company that had", PH_FIELDS, "The Imperial Valley and the Salton Sea from the air (1917-64)"))
 P("P11b",
-  m(0, v(MEXV, highlight=[REGN], places=[MEXICALI, CALEX], routes=[line("new", "New River", "red", 3.0, on=MEXV)])),
+  m(0, v(MEXV, highlight=[REGN], places=[MEXICALI, town(CALEX)], routes=[line("new", "New River", "red", 3.0, on=MEXV)])),
   satm("The cleanup has taken", v(near(-115.5, 32.665, 0.4), places=[CALEX])))
 P("P12",
   stat(0, "1924 & 1928", "the land under the lake set aside as a permanent drainage reservoir",
@@ -344,16 +355,16 @@ P("P19",
 # ================================================================== 4. The Riviera That Came and Went
 P("P20",
   photo(0, PH_SEAPLANE, "The Navy sounds the lake for seaplanes, 1942"),
-  m("and the Navy flew", v(LK(), highlight=[REG], places=[pin("Navy seaplane base", -115.92, 33.18)])))
+  m("and the Navy flew", v(LK(), highlight=[REG], places=[town(pin("Navy seaplane base", -115.92, 33.18))])))
 P("P21",
   m(0, v(WENV, highlight=[REGR], places=[WENDOVER],
          routes=[{"from": [WENDOVER["lon"], WENDOVER["lat"]], "via": [], "to": [-115.83, 33.32], "mode": "air",
                   "label": "B-29 practice runs, 1944-45", "color": "red", "seconds": 3.0}]), year=1944),
   stat("On the sixth of", "August 6, 1945", "Tibbets and the Enola Gay drop the first atomic bomb", "US Air Force history"),
-  m("The Navy kept dropping", v(LK(), highlight=[REG], places=[pin("Salton Sea Test Base", -115.92, 33.18)])))
+  m("The Navy kept dropping", v(LK(), highlight=[REG], places=[town(pin("Salton Sea Test Base", -115.92, 33.18))])))
 P("P21b",
-  m(0, v(BS(), highlight=[REGN], places=[NILAND, SLAB])),
-  satm("When the camp was", v(SLABV, places=[SLAB, SALVM])),
+  m(0, v(BS(), highlight=[REGN], places=[town(SLAB)])),
+  satm("When the camp was", v(SLABV, places=[SLAB, town(SALVM)])),
   photo("It is called Slab", PH_SALVATION, "Salvation Mountain at the gate of Slab City", from_map=[-115.4729, 33.2542]))
 P("P22",
   m(0, v(LK(), highlight=[REG], places=[pin("State park", -115.92, 33.5)])),
@@ -373,28 +384,28 @@ P("P25",
   satm(0, v(near(-115.95, 33.31, 0.3), places=[SALTONC])),
   stat("By the 2010 census,", "81 %", "of Salton City's surveyed lots still empty, 2010", "US Census Bureau (via Wikipedia)"))
 P("P26",
-  m(0, v(SHOREV, highlight=[REGN, SCC], places=[SALTONC],
+  m(0, v(SHOREV, highlight=[REGN, SCC],
          callouts=[call(-116.2, 33.25, "5,155", "SALTON CITY, 2020", color="red")])),
   satm("The North Shore yacht", v(NSV, places=[NSHORE])))
 P("P26b",
-  m(0, v(COACHV, highlight=[REGN] + VALLEY[:3], places=[INDIO, COACH]),
+  m(0, v(COACHV, highlight=[REGN] + VALLEY[:3]),
     step("Indio, at the top", callouts=[call(-116.45, 33.45, "89,137", "INDIO, 2020 (49,116 IN 2000)", color="gold")]),
     step("and the city of", callouts=[call(-116.45, 33.45, "41,941", "COACHELLA, 2020 (22,724 IN 2000)", color="gold")])),
-  m("To the south, the", v(MEXV, highlight=[REGN] + VALLEY[3:], places=[IMPERIAL, MEXICALI]),
+  m("To the south, the", v(MEXV, highlight=[REGN, VALLEY[-1]] + [f"{x}:quiet" for x in VALLEY[3:-1]], places=[MEXICALI]),
     step("the little city of", callouts=[call(-115.95, 32.7, "20,263", "IMPERIAL, 2020 (7,560 IN 2000)", color="gold")]),
     step("and across the border", callouts=[call(-115.95, 32.7, "1,049,792", "MEXICALI, 2020 (764,602 IN 2000)",
                                                   color="gold")])))
 P("P26c",
-  m(0, v(LK(), highlight=[REGN, BOMC, NILC], places=[BOMBAY, NILAND]),
+  m(0, v(LK(), highlight=[REGN, BOMC, NILC]),
     step("Bombay Beach lost more", callouts=[call(-115.45, 33.55, "231", "BOMBAY BEACH, 2020 (366 IN 2000)", color="red")]),
     step("and Niland, the farm", callouts=[call(-115.45, 33.55, "756", "NILAND, 2020 (1,143 IN 2000)", color="red")])),
-  m("The valleys around the", v(fresh(WIDE), highlight=[REGR] + VALLEY + SHORE)),
+  m("The valleys around the", v(fresh(WIDE), highlight=[REGR, BOMC] + VALLEY6)),
   ask=("The valleys around the", "Valley town or lakeshore: where would you live?"))
 
 # ================================================================== 5. The Water Goes to the Coast
 P("P27",
   photo(0, PH_LANDSAT, "The Imperial Valley from Landsat 8, April 2023"),
-  m("fed by the All-American", v(AACV, highlight=[REGN], places=[YUMA, CALEX],
+  m("fed by the All-American", v(AACV, highlight=[REGN], places=[town(YUMA), town(CALEX)],
                                  routes=[line("aac", "All-American Canal", "blue", 3.0, on=AACV)]),
     step("Its irrigation district has", highlight=[IMPCO])),
   stat("of Colorado River water", "3.1 million", "acre-feet of Colorado River water a year: the Imperial Irrigation District",
@@ -459,10 +470,10 @@ P("P34",
   stat("enough for more than", "375 million", "electric car batteries", "Lawrence Berkeley National Laboratory, 2023"))
 P("P35",
   satm(0, v(near(-115.58, 33.19, 0.32))),
-  m("But the first big", v(fresh(AACV), highlight=[REGN], places=[YUMA],
+  m("But the first big", v(fresh(AACV), highlight=[REGN], places=[town(YUMA)],
                            routes=[line("colorado", "Colorado River", "blue", 2.0, on=AACV)]), year=2026))
 P("P36",
-  m(0, v(fresh(RIVV), highlight=[REG], routes=[line("flood", "", "blue", 2.5, on=RIVV)])),
+  m(0, v(fresh(RIVV), highlight=[REG], routes=[line("flood", "", "blue", 2.5)])),
   m("The people here live", v(fresh(WIDE), highlight=[REGN] + VALLEY, places=[MEXICALI, PALMS])))
 P("P36b",
   satm(0, v(near(-115.735, 33.355, 0.32), places=[BOMBAY])),

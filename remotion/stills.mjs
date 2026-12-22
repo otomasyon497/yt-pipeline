@@ -5,7 +5,7 @@ import path from 'node:path';
 import {bundle} from '@remotion/bundler';
 import {renderStill, selectComposition} from '@remotion/renderer';
 
-const [propsPath, outDir, frameList] = process.argv.slice(2);
+const [propsPath, outDir, frameList, publicDir] = process.argv.slice(2); // publicDir: another folder with media/ (run.py names)
 const inputProps = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
 const frames = frameList
 	.split(',')
@@ -14,7 +14,7 @@ const frames = frameList
 	.map((s) => (s.endsWith('s') ? Math.round(parseFloat(s) * inputProps.fps) : parseInt(s, 10)))
 	.filter((f) => f >= 0 && f < inputProps.totalFrames);
 fs.mkdirSync(outDir, {recursive: true});
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
+const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve(publicDir ?? 'public')});
 const composition = await selectComposition({serveUrl, id: 'Episode', inputProps});
 for (const frame of frames) {
 	const t0 = Date.now();

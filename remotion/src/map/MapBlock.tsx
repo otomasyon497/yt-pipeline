@@ -27,7 +27,7 @@ import {BornNext, bornFrame, bornLayout} from '../components/bornCard';
 import {ChapterWindow} from '../components/ChapterTag';
 import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
-import {lineHitsBox, placeLabels, textWidth, type LabelLine, type LabelReq, type Placement} from './labels';
+import {apart, boxOf, lineHitsBox, lineHolds, linesCross, overlaps, placeLabels, textWidth, type Blocked, type Box, type LabelLine, type LabelReq, type Placement, type Span} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
 import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
 
@@ -422,8 +422,8 @@ const labelSize = (l: LabelEl, el: HighlightEl) => {
 };
 // Where a region's name goes, in unit coordinates (so it moves with the camera): inside the shape when it fits with room
 // around it, otherwise outside on a leader line from the shape's edge (narrow strips, comparison shapes, small regions).
-type HlLayout = {mode: 'in' | 'out'; side: 1 | -1; ax: number; ay: number; cx: number; cy: number; w: number; h: number};
-const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [number, number, number, number], forceSide: 1 | -1 | 0 = 0): HlLayout => {
+type HlLayout = {mode: 'in' | 'out'; side: 1 | -1; level?: number; rise?: 1 | -1; ax: number; ay: number; cx: number; cy: number; w: number; h: number};
+const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [number, number, number, number], forceSide: 1 | -1 | 0 = 0, level = 0, rise: 1 | -1 = 1): HlLayout => {
 	const {w, h} = labelSize(l, el);
 	let bx0 = Infinity;
 	let by0 = Infinity;
@@ -455,7 +455,8 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	const roomL = bx0 - gap - w - box[0];
 	const side: 1 | -1 = forceSide || (roomR >= 0 || roomR >= roomL ? 1 : -1);
 	// Anchor: the shape's outermost point on that side within the middle band of its height (a real edge, not the box).
-	const cy = (Math.max(by0, box[1]) + Math.min(by1, box[3])) / 2;
+	// `level` moves that band up or down the shape, `rise` lets the leader go up (1) or down (-1): more spots to choose from.
+	const cy = (Math.max(by0, box[1]) + Math.min(by1, box[3])) / 2 + level * Math.max(0, Math.min(by1, box[3]) - Math.max(by0, box[1]));
 	const band = Math.max(12 * S, 0.22 * (by1 - by0));
 	let ax = side > 0 ? -Infinity : Infinity;
 	let ay = cy;
@@ -480,14 +481,14 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	}
 	if (!Number.isFinite(ax)) ax = side > 0 ? bx1 : bx0;
 	ax = Math.min(Math.max(ax, 8 * S), W - 8 * S);
-	const ly = Math.min(Math.max(ay - 38 * S, box[1] + h), box[3] - h);
+	const ly = Math.min(Math.max(ay - rise * 38 * S, box[1] + h), box[3] - h);
 	const lx = side > 0 ? Math.min(ax + gap + w / 2, box[2] - w / 2) : Math.max(ax - gap - w / 2, box[0] + w / 2);
 	// A leader must reach from the edge to the name: pushed against the frame's edge, the name came back over the
 	// region and its leader shrank to a stub pointing nowhere. Then the other side, else the name goes inside.
 	const reach = side > 0 ? lx - w / 2 - ax : ax - (lx + w / 2);
 	if (reach < MIN_LEADER * S) {
 		if (!forceSide) {
-			const alt = hlLayout(l, el, rings, xf, box, side > 0 ? -1 : 1);
+			const alt = hlLayout(l, el, rings, xf, box, side > 0 ? -1 : 1, level, rise);
 			if (alt.mode === 'out' && leaderReach(alt, xf) >= MIN_LEADER * S) return alt;
 		}
 		const [ux, uy] = unit(Math.min(Math.max(px, Math.max(bx0, 0) + w / 2 + 20 * S), Math.min(bx1, W) - w / 2 - 20 * S), Math.min(Math.max(py, box[1] + h), box[3] - h));
@@ -495,9 +496,16 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	}
 	const [uax, uay] = unit(ax, ay);
 	const [ucx, ucy] = unit(lx, ly);
-	return {mode: 'out', side, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
+	return {mode: 'out', side, level, rise, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
 };
 const MIN_LEADER = 44; // px between a region's edge and its outside name
+// An outside name's leader as it is drawn: slanting off the shape, then level to the name.
+const leaderPts = (y: HlLayout, xf: Xf): number[] => {
+	const [ax, ay] = toScreen(xf, y.ax, y.ay);
+	const [cx, cy] = toScreen(xf, y.cx, y.cy);
+	const ex = cx - y.side * (y.w / 2 + 14 * S);
+	return [ax, ay, ax + y.side * Math.min(Math.abs(cy - ay), Math.abs(ex - ax) * 0.6), cy, ex, cy];
+};
 const leaderReach = (y: HlLayout, xf: Xf) => {
 	const [cx] = toScreen(xf, y.cx, y.cy);
 	const [ax] = toScreen(xf, y.ax, y.ay);
@@ -624,27 +632,35 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			return f;
 		};
 		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in)])).sort((a, b) => a - b);
+		const labelReport = !!(getInputProps() as {labelReport?: boolean}).labelReport;
 		let prev = new Map<string, Placement>();
 		let prevHl = new Map<string, HlLayout>();
 		let prevCam: View | null = null;
 		const box: [number, number, number, number] = data.labelBox ?? [24, 24, W - 24, H - data.safeBottom + 40];
 		const list = frames.map((f, j) => {
 			const cam = camera.at(arrivalOf(f));
-			const until = frames[j + 1] ?? Infinity;
-			const blocked = cornerWins.filter((c) => c.from - 8 < until && c.to + 8 > f).map((c) => c.box);
+			// Everything that arrives while this view stands (names, lines, numbers, pins) is planned for from the start: a
+			// name takes a spot that stays free, instead of hopping or vanishing when the rest comes (Salton Sea 0:21, 1:50 and
+			// 15:33, 2026-12-22). A real camera move ends the view; the drift of a standing view does not.
+			const moves = (k: {x: number; y: number; w: number}) => Math.abs(k.w / cam.w - 1) > 0.1 || Math.hypot(k.x - cam.x, k.y - cam.y) > 0.06 * cam.w;
+			const nextMove = Math.min(Infinity, ...data.cams.filter((k) => k.start >= f && moves(k)).map((k) => k.start));
+			const here = (el: {in: number; out: number}) => (el.in <= f || el.in < nextMove) && el.out > f + 4;
+			const until = Math.max(frames[j + 1] ?? Infinity, nextMove);
+			const blocked: Blocked[] = cornerWins.filter((c) => c.from - 8 < until && c.to + 8 > f).map((c) => ({box: c.box, t: [c.from - 8, c.to + 8]}));
+			const when = (el: {in: number; out: number}): Span => [Math.max(el.in, f), el.out];
 			const xf = xfOf(cam);
 			// Numbers written on the map and pins' names are placed by hand: the other names keep off them.
 			data.elements.forEach((el) => {
 				if (el.in >= until || el.out <= f + 4) return;
-				if (el.kind === 'callout') blocked.push(calloutBox(el, ...calloutXY(el, xf, box)));
-				else if (el.kind === 'place' && el.marker === 'pin') blocked.push(pinBox(el, ...toScreen(xf, el.x, el.y)));
+				if (el.kind === 'callout') blocked.push({box: calloutBox(el, ...calloutXY(el, xf, box)), t: when(el)});
+				else if (el.kind === 'place' && el.marker === 'pin') blocked.push({box: pinBox(el, ...toScreen(xf, el.x, el.y)), t: when(el)});
 			});
 			const hl = new Map<string, HlLayout>();
 			// Route lines on screen: labels keep off them (and region names move outside when one crosses them).
 			const lines: LabelLine[] = [];
 			const routePts = new Map<number, number[]>();
 			data.elements.forEach((el, i) => {
-				if (el.kind !== 'route' || el.in > f || el.out <= f + 4) return;
+				if (el.kind !== 'route' || !here(el)) return;
 				const line = (decoded[i] as {line: Float64Array}).line;
 				const pts: number[] = [];
 				for (let j = 0; j < line.length; j += 2) {
@@ -652,11 +668,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					pts.push(sx, sy);
 				}
 				routePts.set(i, pts);
-				lines.push({id: `line${i}`, pts});
+				lines.push({id: `line${i}`, pts, t: when(el)});
 			});
 			// Region outlines too: a name or a line label should not sit across a shape's edge.
 			data.elements.forEach((el, i) => {
-				if (el.kind !== 'highlight' || el.in > f || el.out <= f + 4) return;
+				if (el.kind !== 'highlight' || !here(el)) return;
 				for (const r of (decoded[i] as {rings: Ring[]}).rings) {
 					const [x0, y0] = toScreen(xf, r.x0, r.y0);
 					const [x1, y1] = toScreen(xf, r.x1, r.y1);
@@ -667,96 +683,144 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						pts.push(sx, sy);
 					}
 					pts.push(pts[0], pts[1]);
-					lines.push({id: `outline${i}`, pts});
+					lines.push({id: `outline${i}`, pts, t: when(el)});
 				}
 			});
 			// Measuring lines too.
 			data.elements.forEach((el, i) => {
-				if (el.kind !== 'measure' || el.in > f || el.out <= f + 4) return;
-				lines.push({id: `measure${i}`, pts: [...toScreen(xf, el.from[0], el.from[1]), ...toScreen(xf, el.to[0], el.to[1])]});
+				if (el.kind !== 'measure' || !here(el)) return;
+				lines.push({id: `measure${i}`, pts: [...toScreen(xf, el.from[0], el.from[1]), ...toScreen(xf, el.to[0], el.to[1])], t: when(el)});
 			});
 			// Arrows too (7:26: a label sat on its own arrow, and a country name under two of them).
 			const arrowPts = new Map<number, number[]>();
 			data.elements.forEach((el, i) => {
-				if (el.kind !== 'arrow' || el.in > f || el.out <= f + 4) return;
+				if (el.kind !== 'arrow' || !here(el)) return;
 				const pts = arcPts(el, xf);
 				if (!pts) return;
 				arrowPts.set(i, pts);
-				lines.push({id: `arrowline${i}`, pts});
-			});
-			// What arrives later in this same view (lines, numbers, pins): a name takes a spot that stays free when they
-			// come, instead of hopping away (Salton Sea 15:33, 2026-12-22: the railroad's name jumped as the road was drawn).
-			const moves = (k: {x: number; y: number; w: number}) => Math.abs(k.w / cam.w - 1) > 0.1 || Math.hypot(k.x - cam.x, k.y - cam.y) > 0.06 * cam.w;
-			const nextMove = Math.min(Infinity, ...data.cams.filter((k) => k.start >= f && moves(k)).map((k) => k.start));
-			const boxLine = (b: number[]): number[] => [b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3], b[0], b[1], b[2], b[3]];
-			data.elements.forEach((el, i) => {
-				if (el.in <= f || el.in >= nextMove) return;
-				if (el.kind === 'route') {
-					const line = (decoded[i] as {line: Float64Array}).line;
-					const pts: number[] = [];
-					for (let j = 0; j < line.length; j += 2) pts.push(...toScreen(xf, line[j], line[j + 1]));
-					lines.push({id: `line${i}`, pts});
-				} else if (el.kind === 'arrow') {
-					const pts = arcPts(el, xf);
-					if (pts) lines.push({id: `arrowline${i}`, pts});
-				} else if (el.kind === 'measure') {
-					lines.push({id: `measure${i}`, pts: [...toScreen(xf, el.from[0], el.from[1]), ...toScreen(xf, el.to[0], el.to[1])]});
-				} else if (el.kind === 'callout') {
-					lines.push({id: `callout${i}`, pts: boxLine(calloutBox(el, ...calloutXY(el, xf, box)))});
-				} else if (el.kind === 'place' && el.marker === 'pin') {
-					lines.push({id: `pin${i}`, pts: boxLine(pinBox(el, ...toScreen(xf, el.x, el.y)))});
-				}
+				lines.push({id: `arrowline${i}`, pts, t: when(el)});
 			});
 			// The camera has only drifted since the last placement: names stay where they are.
 			const held = prevCam !== null && !moves(prevCam);
 			prevCam = cam;
-			const crossed = (cx: number, cy: number, w: number, h: number, pad = 8) => {
-				const b: [number, number, number, number] = [cx - w / 2 - pad, cy - h / 2 - pad, cx + w / 2 + pad, cy + h / 2 + pad];
-				return lines.some((ln) => lineHitsBox(ln.pts, b));
+			// Area names placed so far, and the towns' markers: an area's name keeps off them.
+			const named: Blocked[] = labelEls.filter((l) => l.el.kind === 'place' && l.r > 0 && here(l.el)).map((l) => {
+				const [sx, sy] = toScreen(xf, l.x, l.y);
+				return {box: [sx - l.r, sy - l.r, sx + l.r, sy + l.r], t: when(l.el)};
+			});
+			const crossed = (t: Span, cx: number, cy: number, w: number, h: number, pad = 8) => {
+				const b: Box = [cx - w / 2 - pad, cy - h / 2 - pad, cx + w / 2 + pad, cy + h / 2 + pad];
+				// Numbers, pins and overlays too: the side they stand on is taken (9:10: the lake's name chose the pin's side and was lost).
+				return lines.some((ln) => !apart(ln.t, t) && lineHitsBox(ln.pts, b)) || [...blocked, ...named].some((o) => !apart(o.t, t) && overlaps(o.box, b));
 			};
+			// Which drawn areas hold a point (over all rings of an area: a hole does not count).
+			const areasAt = (t: Span, x: number, y: number) => {
+				const odd = new Map<string, boolean>();
+				for (const ln of lines) if (ln.id.startsWith('outline') && !apart(ln.t, t) && lineHolds(ln.pts, x, y)) odd.set(ln.id, !odd.get(ln.id));
+				return [...odd].filter(([, v]) => v).map(([k]) => k);
+			};
+			// A name inside an area its place is not in reads as that area's name (Salton Sea 11:29: NILAND in the middle of the lake).
+			const strayOf = (t: Span, hx: number, hy: number) => {
+				const home = areasAt(t, hx, hy);
+				return (x: number, y: number) => areasAt(t, x, y).some((k) => !home.includes(k));
+			};
+			// The largest area last (a town's name has few places to go, a lake's can go round it), the others from north to
+			// south, so names stacked on one side keep the order of their places.
+			const sizeOf = (l: LabelEl) => (l.el.kind === 'highlight' && here(l.el) ? (l.el.bb[2] - l.el.bb[0]) * (l.el.bb[3] - l.el.bb[1]) : 0);
+			const largest = Math.max(0, ...labelEls.map(sizeOf));
+			const turn = (l: LabelEl) => (l.el.kind !== 'highlight' ? 2 : sizeOf(l) >= largest * 0.999 ? 1 : 0);
+			const costs = new Map<string, number>(); // for the name report only
 			const reqs: LabelReq[] = labelEls
-				.filter((l) => l.el.in <= f && l.el.out > f + 4)
+				.filter((l) => here(l.el) && (l.el.kind !== 'context' || l.el.in <= f))
+				.sort((a, b) => turn(a) - turn(b) || (turn(a) === 0 ? a.y - b.y : 0))
 				.map((l) => {
+					const t = when(l.el);
 					if (l.el.kind === 'highlight') {
 						const i = data.elements.indexOf(l.el);
 						// A subject sharing the view with a comparison shape: both names outside, on opposite sides.
-						const withCmp = !isComparison(l.el) && labelEls.some((o) => o.el.kind === 'highlight' && isComparison(o.el) && o.el.in <= f && o.el.out > f + 4);
+						const withCmp = !isComparison(l.el) && labelEls.some((o) => o.el.kind === 'highlight' && isComparison(o.el) && here(o.el));
 						const rings = (decoded[i] as {rings: Ring[]}).rings;
 						let lay = hlLayout(l, l.el, rings, xf, box, withCmp ? -1 : isComparison(l.el) ? 1 : 0);
 						const at = (y: HlLayout) => toScreen(xf, y.cx, y.cy);
-						// An outside name keeps its side from the last view while that side is clear (no hopping about).
-						const before = prevHl.get(l.id);
-						if (before && before.mode === 'out' && !withCmp && (lay.mode === 'out' ? before.side !== lay.side : held)) {
-							const same = hlLayout(l, l.el, rings, xf, box, before.side);
-							if (!crossed(...at(same), same.w, same.h)) lay = same;
-						}
-						// Inside only with room to spare, and then it stays while the view stands: a name that just fitted into
-						// the lake jumped out of it when the camera had drifted back by 2 % (Salton Sea 1:52, 2026-12-22).
-						const pad = lay.mode === 'out' ? 8 : held && before?.mode === 'in' ? 0 : INSIDE_PAD;
-						if (crossed(...at(lay), lay.w, lay.h, pad)) {
-							// A line or an edge runs through the name: outside, on the side left free.
-							const alts = ([-1, 1] as const).map((sd) => hlLayout(l, l.el as HighlightEl, rings, xf, box, sd));
-							lay = alts.find((y) => !crossed(...at(y), y.w, y.h)) ?? lay;
+						// While the view stands, a name stays exactly where it is, on its own anchor point (the drift alone could move
+						// the anchor to the next corner of the outline, or squeeze a name out of a lake it just fitted into: Salton
+						// Sea 1:42 and 1:52, 2026-12-22). After a move an outside name keeps its side while that side is clear.
+						// The same area drawn again in another colour is one name: one place, planned for the whole time (0:20: the
+						// lake turned red and its name jumped, because the towns that came with the red had taken the spot).
+						const twins = labelEls.filter((o) => o.el.kind === 'highlight' && o.el.name === (l.el as HighlightEl).name);
+						const spans = twins.filter((o) => here(o.el)).map((o) => when(o.el));
+						const all: Span = [Math.min(...spans.map((v) => v[0])), Math.max(...spans.map((v) => v[1]))];
+						const done = twins.map((o) => hl.get(o.id)).find((y) => y);
+						const before = prevHl.get(l.id) ?? twins.map((o) => prevHl.get(o.id)).find((y) => y);
+						const stray = strayOf(all, ...toScreen(xf, l.x, l.y));
+						// What is wrong with a spot, worst first: the name on a line, an edge, a number or another name; the name in an
+						// area it does not belong to; its leader through a name or another leader; its leader across a line or an area.
+						const own = new Set(twins.flatMap((o) => [o.id, `outline${data.elements.indexOf(o.el)}`]));
+						const cost = (y: HlLayout) => {
+							let c = crossed(all, ...at(y), y.w, y.h, y.mode === 'in' ? INSIDE_PAD : 8) ? 100 : 0;
+							if (y.mode === 'in') return c;
+							if (stray(...at(y))) c += 150;
+							const lead = leaderPts(y, xf);
+							for (const o of [...blocked, ...named]) if (!apart(o.t, all) && lineHitsBox(lead, o.box)) c += 30;
+							for (const ln of lines) if (!apart(ln.t, all) && !own.has(ln.id) && linesCross(ln.pts, lead)) c += ln.id.startsWith('highlight') ? 30 : 10;
+							return c;
+						};
+						if (done) {
+							lay = done;
+						} else if (held && before && !crossed(all, ...at(before), before.w, before.h, 0)) {
+							lay = before;
+						} else {
+							const go = (sd: 1 | -1, level: number, rise: 1 | -1) => hlLayout(l, l.el as HighlightEl, rings, xf, box, sd, level, rise);
+							const same = before && before.mode === 'out' && lay.mode === 'out' && !withCmp ? go(before.side, before.level ?? 0, before.rise ?? 1) : null;
+							if (same && cost(same) === 0) lay = same;
+							else {
+								// Something is in the way: outside, on the best spot (the two sides, then lower, then along the shape).
+								const one = lay.side;
+								let best = cost(lay);
+								for (const [level, rise] of [[0, 1], [0, -1], [-0.28, 1], [0.28, -1]] as const) {
+									for (const sd of [one, -one] as (1 | -1)[]) {
+										if (best === 0) break;
+										const y = go(sd, level, rise);
+										const c = cost(y);
+										if (c < best) {
+											best = c;
+											lay = y;
+										}
+									}
+								}
+							}
 						}
 						hl.set(l.id, lay);
+						if (labelReport) costs.set(l.id, done ? 0 : cost(lay));
+						const [nx, ny] = at(lay);
+						const [hw, hh] = [lay.w / 2 + 22, lay.h / 2 + 8]; // with crossed()'s own 8 px: the gap placeLabels keeps between two names
+						named.push({box: [nx - hw, ny - hh, nx + hw, ny + hh], t: all});
 						const [sx, sy] = toScreen(xf, lay.cx, lay.cy);
 						if (lay.mode === 'out') {
-							const [ax, ay] = toScreen(xf, lay.ax, lay.ay);
-							lines.push({id: l.id, pts: [ax, ay, sx - lay.side * (lay.w / 2), sy]});
+							lines.push({id: l.id, pts: leaderPts(lay, xf), t});
 						}
-						return {id: l.id, x: sx, y: sy, w: lay.w, h: lay.h, r: 0, priority: 0};
+						return {id: l.id, x: sx, y: sy, w: lay.w, h: lay.h, r: 0, priority: 0, t, stray: lay.mode === 'out' ? stray : undefined};
 					}
 					const [sx, sy] = toScreen(xf, l.x, l.y);
 					const w = textWidth(l.text, l.size, l.spacing, l.upper);
 					const h = l.size;
 					const k = data.elements.indexOf(l.el);
 					const rp = l.el.kind === 'route' ? routePts.get(k) : l.el.kind === 'arrow' ? arrowPts.get(k) : undefined;
-					if (rp && rp.length >= 4) return {id: l.id, x: sx, y: sy, w, h, r: 0, priority: l.priority, cands: besideLine(rp, sx, sy, w, h)};
-					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority, strict: l.el.kind === 'context', lead: l.lead};
+					if (rp && rp.length >= 4) return {id: l.id, x: sx, y: sy, w, h, r: 0, priority: l.priority, t, cands: besideLine(rp, sx, sy, w, h)};
+					return {id: l.id, x: sx, y: sy, w, h, r: l.r, priority: l.priority, strict: l.el.kind === 'context', lead: l.lead, t, stray: strayOf(t, sx, sy)};
 				});
-			prev = placeLabels(reqs, box, prev, lines, blocked);
+			prev = placeLabels(reqs, box, prev, lines, blocked, held);
 			prevHl = hl;
-			return {f, placements: prev, hl};
+			const astray = new Set<string>(); // for the name report only
+			if (labelReport) {
+				for (const r of reqs) {
+					const p = prev.get(r.id);
+					if (!p?.visible || !r.stray) continue;
+					const b = boxOf(r, p);
+					if (r.stray((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)) astray.add(r.id);
+				}
+			}
+			return {f, placements: prev, hl, astray, costs};
 		});
 		// Hysteresis for the quiet context names (states, countries, cities): a name shows for at least 1.5 s or not at
 		// all, and once gone it stays away for at least 1.25 s (of two showings closer than that, the longer stays). A
@@ -789,7 +853,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				for (let m = r[0]; m <= r[1]; m++) list[m].placements.set(l.id, {...list[m].placements.get(l.id)!, visible: false});
 			}
 		}
-		if ((getInputProps() as {labelReport?: boolean}).labelReport) {
+		if (labelReport) {
 			// remotion/labels.mjs: where every name stands at every placement (names that hop, vanish or never show).
 			const report = list.map((e) => {
 				const c = camera.at(arrivalOf(e.f));
@@ -801,7 +865,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						const h = e.hl.get(l.id);
 						const [cx, cy] = h ? toScreen(x, h.cx, h.cy) : [ax, ay];
 						const at = e.placements.get(l.id);
-						return [l.id, l.text, l.el.kind, at?.visible ? 1 : 0, Math.round(cx - ax + (at?.dx ?? 0)), Math.round(cy - ay + (at?.dy ?? 0)), h ? h.mode : ''];
+						return [l.id, l.text, l.el.kind, at?.visible ? 1 : 0, Math.round(cx - ax + (at?.dx ?? 0)), Math.round(cy - ay + (at?.dy ?? 0)), h ? h.mode : '', e.astray.has(l.id) ? 1 : 0, e.costs.get(l.id) ?? 0];
 					});
 				return {f: e.f, cam: [c.x, c.y, c.w], names};
 			});

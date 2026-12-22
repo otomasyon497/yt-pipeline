@@ -3,6 +3,7 @@
   python pipeline/run.py prepare    <slug>  # TTS, word timings, media, audio mix, timeline.json, youtube.txt
   (remotion render happens as a separate workflow step)
   python pipeline/run.py thumbnails <slug>  # 3 thumbnail variants (needs the Remotion deps)
+  python pipeline/run.py names      <slug>  # before a render: do the maps' names stand still? (1-2 min, no downloads)
   python pipeline/run.py finalize   <slug>  # mux audio, collect final.mp4 + youtube.txt + thumbnails in out/<slug>/
 """
 import hashlib
@@ -10,6 +11,7 @@ import json
 import math
 import os
 import shutil
+import subprocess
 import sys
 import time
 from contextlib import contextmanager
@@ -309,15 +311,17 @@ def terrain3d_spec(t, uid: str) -> tuple[dict, str]:
              "tilt": t.tilt_deg, "title": t.title, "marks": marks}, terrain.CREDIT)
 
 
-def prepare(slug: str) -> None:
+def prepare(slug: str, names_only: bool = False) -> None:
+    """names_only: the maps without their pictures, in build/<slug>/names (see names()); nothing else is touched."""
     script = load_script(ROOT / "episodes" / slug / "script.json")
     if script.format != FORMAT:
         raise RuntimeError(f"script.json says format {script.format!r} but YTP_FORMAT is {FORMAT!r}")
-    work = BUILD_DIR / slug
+    work = BUILD_DIR / slug / "names" if names_only else BUILD_DIR / slug
+    pub = work / "public" / "media" if names_only else PUBLIC_MEDIA
     shutil.rmtree(work, ignore_errors=True)
-    shutil.rmtree(PUBLIC_MEDIA, ignore_errors=True)
+    shutil.rmtree(pub, ignore_errors=True)
     (work / "audio").mkdir(parents=True)
-    PUBLIC_MEDIA.mkdir(parents=True)
+    pub.mkdir(parents=True)
     voice = script.voice or DEFAULT_VOICE
     speed = script.voice_speed or TTS_SPEED
     table = pronounce.load(slug)
@@ -392,6 +396,8 @@ def prepare(slug: str) -> None:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
             if u["kind"] != "map":
                 last_cam = None
+                if names_only:
+                    continue
             if u["kind"] == "map":
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
                          "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
@@ -400,12 +406,12 @@ def prepare(slug: str) -> None:
                 if len(sat) > 1:
                     raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")
                 os.environ["MAP_TERRAIN"] = "1" if script.map_terrain and True not in sat else "0"
-                res = maps.build_block(u["id"], subs, style, script.captions, u["drawFrames"], PUBLIC_MEDIA,
-                                       ROOT / "episodes" / slug)
+                res = maps.build_block(u["id"], subs, style, script.captions, u["drawFrames"], pub,
+                                       ROOT / "episodes" / slug, pictures=not names_only)
                 media_files[u["id"]] = res["file"]
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]
                 flights += [((u["startFrame"] + f) / FPS, size) for f, size in res.get("flights", [])]
-                block_cams = sorted(json.loads((PUBLIC_MEDIA / res["file"]).read_text(encoding="utf-8")).get("cams") or [],
+                block_cams = sorted(json.loads((pub / res["file"]).read_text(encoding="utf-8")).get("cams") or [],
                                     key=lambda c: c["start"])
                 # A cut from one map straight to another is a move as well (a jump in scale or place): it counts for
                 # the devices' whoosh like a camera flight of that length.
@@ -424,7 +430,7 @@ def prepare(slug: str) -> None:
                         out_w = []
                         for k, (a, b, lon, lat) in enumerate(wins):
                             name = f"{u['id']}_loc.png" if k == 0 else f"{u['id']}_loc{k + 1}.png"
-                            locator.make(lon, lat, PUBLIC_MEDIA / name)
+                            locator.make(lon, lat, pub / name)
                             out_w.append({"src": name, "from": a, "to": b})
                         locs[u["id"]] = {"src": out_w[0]["src"], "label": "", "windows": out_w}
             elif src is None:
@@ -505,12 +511,12 @@ def prepare(slug: str) -> None:
             if src is not None and src.where is not None:
                 lon, lat, label, _ = maps.resolve_point(src.where)
                 locs[u["id"]] = {"src": f"{u['id']}_loc.png", "label": src.where_label or label or ""}
-                locator.make(lon, lat, PUBLIC_MEDIA / locs[u["id"]]["src"])
+                locator.make(lon, lat, pub / locs[u["id"]]["src"])
         if photo_errors:
             raise ValueError(f"{len(photo_errors)} photo(s) refused: " + " | ".join(photo_errors))
         card_bg = {}
         for u, nxt in zip(lay["units"], lay["units"][1:]):  # chapter cards over a blurred look at what comes next
-            if u["kind"] != "chapter_card" or nxt["id"] not in media_files:
+            if names_only or u["kind"] != "chapter_card" or nxt["id"] not in media_files:
                 continue
             if nxt["kind"] == "map":
                 card_bg[u["id"]] = locator.card_background(json.loads((PUBLIC_MEDIA / media_files[nxt["id"]]).read_text(encoding="utf-8")))
@@ -528,6 +534,8 @@ def prepare(slug: str) -> None:
         for pr in devices.problems(lay, script):  # tools/episode_check.py reports these as FIX lines
             print(f"  device note: {pr}")
         (work / "timeline.json").write_text(json.dumps(timeline, indent=1), encoding="utf-8")
+        if names_only:
+            return
         total_sec = tl.build_narration_track(wavs, lay, work / "narration.wav")
         voice_lufs = media.loudness(work / "narration.wav")
         effects = None
@@ -648,6 +656,21 @@ NATIVE_M = {"naip": 0.6, "s2": 10.0, "ls": 30.0, "wc": 60.0, "modis": 250.0}  # 
 MAP_LAYER_ORDER = {"day": 0, "modis": 1, "s2": 2, "hypso": 3, "relief": 4, "night": 5}  # as remotion/src/map/MapBlock.tsx
 
 
+def names(slug: str) -> None:
+    """Every map's names, checked in a minute or two without a render or a download: which ones hop or vanish while the
+    view stands, never show, or stand inside another area (remotion/labels.mjs; Salton Sea, 2026-12-22)."""
+    prepare(slug, names_only=True)
+    work = BUILD_DIR / slug / "names"
+    site = ROOT / "remotion" / "public"
+    for item in site.iterdir():
+        if item.is_dir() and item != PUBLIC_MEDIA:
+            shutil.copytree(item, work / "public" / item.name, dirs_exist_ok=True)
+        elif item.is_file():
+            shutil.copy2(item, work / "public" / item.name)
+    sys.exit(subprocess.run(["node", "labels.mjs", str(work / "timeline.json"), "--public", str(work / "public"),
+                             "--out", str(work / "labels.json")], cwd=ROOT / "remotion").returncode)
+
+
 def mapcheck(slug: str) -> None:
     """Frames for the pre-render sharpness check: every satellite map stop narrower than MAPCHECK_SPAN, once the camera
     has arrived. New Mexico 5:07 and Texas 10:52 (2026-12-11) showed the ~60 m composite instead of the NAIP photograph
@@ -702,4 +725,4 @@ def mapcheck(slug: str) -> None:
 if __name__ == "__main__":
     cmd, slug = sys.argv[1], sys.argv[2]
     {"prepare": prepare, "thumbnails": make_thumbnails, "finalize": finalize, "storyboard": storyboard,
-     "mapcheck": mapcheck}[cmd](slug)
+     "mapcheck": mapcheck, "names": names}[cmd](slug)

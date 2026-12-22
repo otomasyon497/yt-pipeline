@@ -2105,3 +2105,21 @@ comment. Audio of the long render was never checked. No further work planned unl
   view stands (INSIDE_PAD, held). NEW remotion/labels.mjs <timeline.json>: lists names that hop, vanish or never show on every map
   (labelReport input prop). Being tested on a local prepare with flat relief (scratchpad tools/flatprep.py salton-sea, log flat.log).
   Not committed yet. Then: commit, push, one full render + a few stills, fetch, report.
+- 2026-12-22 09:26 TR: pushed 88d152c; THE render for the user is 50990043116 (names check runs inside it; its result is in the release as
+  labels.txt). Local flat prepare of salton-sea still running (flat.log); then `cd remotion && node labels.mjs ../build/salton-sea/
+  timeline.json`. A hop/vanish there = cancel 50990043116, fix, push, render again.
+- 2026-12-22 09:36 TR: render 50990043116 cancelled. labels.mjs found 10 hopping/vanishing names in 25 maps (0:21 in the opening, 1:42, 1:50 ...).
+  Fixed in MapBlock.tsx + labels.ts: every name is planned for all that arrives while a view stands (`here`, `nextMove`), a held name keeps
+  its spot, numbers/pins count when a side is chosen. Not committed yet. Now: town pins next to lines -> engine-placed names
+  (`town()` in shots.py; 5:03, 5:26, 8:45, 9:10, 9:33, 9:45, 11:29, 12:27), then test with mini.py + scratchpad tools/flatprep.py, commit,
+  push, full render, fetch, render_check, report.
+- 2026-12-22 09:41 TR: shots.py: town() for pins beside lines, areas instead of pins (11:29, 12:05), "~10,000" moved to (-116.5, 33.0),
+  STORMV (29.85, 20.9 deg), SHORE4 in the wide view. Test episode salton-fix (12 changed paragraphs, flat relief) preparing: flat2.log; then
+  `cd remotion && node labels.mjs ../build/salton-fix/timeline.json` + stills of its maps; delete episodes/salton-fix; episode_check;
+  commit MapBlock.tsx, labels.ts, labels.mjs, shots.py, script.json; push; one full render; fetch; report.
+- 2026-12-22 10:02 TR: `python pipeline/run.py names <slug>` (new, ~30 s, no downloads): prepares every map without its pictures in
+  build/<slug>/names and runs remotion/labels.mjs (hops, vanishes, never shown, stands inside another area, crowded). Placement now: each
+  view is planned for everything that comes in it, a held name keeps its spot, 8 spots per area name scored (leader included), north to
+  south, the largest area last, the same area in a new colour = one name. Salton: 43 of 43 maps steady. Rivers and canals from USGS NHD
+  (geo/make_lines.py -> lines.json; the hand-traced New River was 9 km off at Brawley), rivers reach the lake, the 1905 flood starts at the
+  Colorado. Fewer names at 0:20, 11:38, 12:00. Imageless stills show ghost bands (browser glitch without rasters): only for reading names.

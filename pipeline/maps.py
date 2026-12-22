@@ -1061,8 +1061,9 @@ def _match_file(r: dict, out_dir: Path) -> None:
 
 
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
-                episode_dir: Path | None = None) -> dict:
-    """subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame]}].
+                episode_dir: Path | None = None, pictures: bool = True) -> dict:
+    """pictures=False leaves out every image (run.py names: only the names' places are looked at).
+    subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame]}].
 
     Returns {"file", "events": [(block frame, kind, gain_db)], "credits": set, "warnings": list,
     "flights": [(block frame, flight length)]}.
@@ -1124,7 +1125,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             item["rings"] = [np.round(np.asarray(r.coords)[:, :2], 3).ravel().tolist()
                              for p in getattr(simple, "geoms", [simple]) for r in [p.exterior]]
         elif e.kind == "compare":
-            if not _compare_images(item, block_id, len(out_elements), out_dir, plan):
+            if not pictures or not _compare_images(item, block_id, len(out_elements), out_dir, plan):
                 continue
         out_elements.append(item)
 
@@ -1153,8 +1154,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         layers_used.append("relief")
     # Under the terrain picture (opaque up to TERRAIN_FULL_SPAN) satellite close-ups would never show: not fetched.
     under_terrain = (lambda c: terrain_on and c["w"] * 360 <= TERRAIN_FULL_SPAN)
-    wc = _composites(plan, frames, block_id, out_dir, rasters) if style == "satellite" and not terrain_on else []
-    for layer in layers_used:
+    wc = _composites(plan, frames, block_id, out_dir, rasters) if pictures and style == "satellite" and not terrain_on else []
+    for layer in layers_used if pictures else []:
         world_name = f"world_{layer}.webp"
         if layer == "relief":
             pass  # relief only around close views: at world scale ASTER is blocky near the poles and adds little
@@ -1183,7 +1184,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             r = add(layer, bx, round(need * (bx[2] - bx[0])), True, f"{block_id}_{len(rasters) + 1}_{layer}.webp")
             if r:
                 done.append(r)
-    if style == "satellite":
+    if pictures and style == "satellite":
         # A single-day date on a wide view: that day's MODIS image over Blue Marble (whose coasts date from 2004),
         # e.g. a shrinking sea's present shoreline. Windows and close views stay with Sentinel-2 below.
         done_modis: list[tuple] = []
@@ -1287,7 +1288,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                    and q["y0"] <= cy - h / 3.2 and q["y1"] >= cy + h / 3.2 for q in days):
                 rasters.remove(r)
                 (out_dir / r["src"]).unlink(missing_ok=True)
-    if terrain_on:
+    if terrain_on and pictures:
         _terrain(plan, block_id, out_dir, rasters)
     plan.credits.add(gibs.CREDIT)  # the Sentinel-2 line is added once by run.py, with the years of every block
 
@@ -1295,7 +1296,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     if plan.globe:
         globe = dict(plan.globe)
         globe["texture"] = None
-        if style == "satellite":
+        if pictures and style == "satellite":
             try:
                 globe["texture"] = gibs.globe_texture("day", out_dir / "globe_day.jpg")
             except Exception as exc:

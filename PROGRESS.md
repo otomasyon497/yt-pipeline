@@ -2248,3 +2248,7 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-22 21:39 TR: 21 Feb topic CHOSEN by the user: San Luis Valley, Colorado. Research started: episodes/san-luis-valley/research.md (S1-S7, open points marked OPEN), county
   populations in geo/. NEXT there: Colorado Sun articles (429 today), number of lots, then outline + plan in Turkish for the user (episode-plan skill). Montana: run 51132834141
   is at its last steps; look at build/stills3, then the ONE render.
+- 2026-12-22 22:23 TR: second test set (33 frames) looked at. Two things were still poor and are fixed (commit b893193): the 1937 film of the dam was too blurred -> a sharp Army photograph of
+  the workers (pick `barge`); St. Marie's houses came out pale because the runner took the 2021 flight -> the 2025 flight, stored in assets/naip (naip.py now asks the archive first, both ways
+  tested). Nine frames drawn on the PC: all good. THE ONE FULL RENDER IS RUNNING: 51147953696 (Salton's took 59 min). NEXT: `tools/fetch_episode.ps1 eastern-montana -Delete`, tell the user the path,
+  wait for their OK before any upload (slot 14 Feb 2027 23:00Z). Meanwhile: San Luis Valley research -> outline.

@@ -98,11 +98,13 @@ Changes since the previous snapshot (2026-12-13). Median = last 15 long uploads.
 ## For us
 - Topics / title patterns: "Why Almost NOBODY Lives On Texas' Panhandle" went from 316 k (6 Dec) to 545 k, "...Washington's Outer Coast" to 216 k,
   "...North of San Francisco?" to 313 k: our exact pattern keeps winning for places people have heard of. South Texas is the open one: "Why So Few People
-  Live In South Texas" (Coordinate X, 69.6 k at 1.4 k subs); same-day demand check PASS (4 videos at 3x+). Northern California (10 Jan) and Far West
+  Live In South Texas" (Coordinate X, 69.6 k at 1.4 k subs = 48x). The same-day check says PASS by count (4), but only two are about that coast (Padre
+  Island beach 230 k at 6.6x, "6 Texas Places That Look Caribbean" 155 k at 17x); the others are Big Bend and British Columbia. So: a near-pass with
+  three real signals, research depth not tested. Northern California (10 Jan) and Far West
   Texas / Big Bend (24 Jan, rival at 80 k) are already in our calendar.
 - The same pattern FAILS for places without a picture in people's heads: "this Part of Minnesota" 277 views, "Florida's Big Bend" 23 views in a week. The
   place name in the title must be one that people know.
 - Cover ideas (our own imagery only): the hits show one wide empty landscape with 2-4 huge words; numbers of people work ("82,000 CAME, 70,000 LEFT").
 - What to avoid: engineering / bridge stories in this niche (Long Island bridge 0.05x, "Insane Engineering" 0.05x), lists of dying towns along one road
   (Route 66 0.09x).
-- Demand checks the same day: South Texas PASS (4); Eastern Colorado, Northern Arizona 2; Central Idaho 1; Eastern Washington 0.
+- Demand checks the same day: South Texas 2 on topic + the rival's hit; Eastern Colorado, Northern Arizona 2; Central Idaho 1; Eastern Washington 0.

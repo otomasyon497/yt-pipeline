@@ -2272,3 +2272,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   colours. Covers A/B/C + rival grids drawn (B now "SOLD / STILL EMPTY": the nearest rival's cover also says "NO WATER"); competitors.md written (a rival has almost our title since 30 Oct: choose the title before the upload).
   NEXT: collector done -> commit assets/naip -> storyboard on GitHub (`gh workflow run render.yml -f slug=san-luis-valley -f storyboard=true`) -> look at the frames -> ONE full render. Then delete
   episodes/slv-test and episodes/slv-open-test (test clips, never committed).
+- 2026-12-23 06:45 TR: Eastern Montana, second full render (run 51228670103) finished OK, being downloaded to Videos\yt-pipeline\eastern-montana (same path as the old one). Live facts checked today: bison case = preliminary
+  injunction of 4 Sept 2026 still the last word; San Luis water trial = no ruling yet. Both again just before the upload (14 and 21 Feb).
+  San Luis Valley: 50 of 50 aerial views stored (assets/naip), `run.py names` clean (81 maps), storyboard run 51239468142 started 06:38.

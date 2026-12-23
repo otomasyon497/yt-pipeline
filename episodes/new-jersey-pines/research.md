@@ -1,0 +1,28 @@
+# New Jersey Pine Barrens: research (started 2026-12-23; slot 28 Feb 2027 23:00Z)
+
+Status words: [ok] = read in the source's own words in a search result or on the page; [open] = still to be confirmed at the source before the text is locked.
+
+## Size, people, water
+- N1 The Pinelands National Reserve: about 1.1 million acres, about 22 % of New Jersey's land, parts of 7 counties, all or part of 56 municipalities; the state's own Pinelands Area is 938,000 acres. [ok] nj.gov/pinelands "Pinelands Facts" (Dec 2021); fws.gov Pinelands_NJ_PDF_508.pdf
+- N2 People inside the Reserve: "about half a million" (Pinelands Commission people fact sheet); Wikipedia says 870,000 (2010), area unclear. [open] Say who counts what; better: density of the Preservation Area.
+- N3 Kirkwood-Cohansey aquifer: 17.7 trillion gallons (Pinelands Commission), under more than 3,000 square miles. [ok]
+- N4 First National Reserve of the country, 10 Nov 1978; UNESCO biosphere reserve since 1988. [ok]
+- N5 New Jersey: the most crowded state. [open] number from the Census.
+
+## Plans that did not come
+- W1 Joseph Wharton bought land here from about 1876, about 150 square miles (inquirer.com 27 Mar 2023), to send the water to Philadelphia; law against selling water over the state line (one account: 1884). [open: date and wording of the law]
+- W2 1915: the state could have bought the Wharton land, voters refused? [open: only the list of the estate's land in a 1915 law found]; 1952 state budget set 2,000,000 dollars aside for a tract of about 100,000 acres. [ok, njpinebarrens.com?p=154] 1954-55 bought. [open]
+- J1 1964: the Pinelands Regional Planning Board proposed a supersonic jetport and a city of about 250,000 people, about 50 square miles. [ok] McPhee: "four times as large as Newark Airport, LaGuardia, and Kennedy put together" (quote, book The Pine Barrens, 1967/68). [open: check wording]
+- P1 Paisley: a town promoted in a full-page ad of the New York World in the 1880s, "most claims began and ended in real estate advertising" (njpinebarrens.com?p=162). [open: numbers of buyers and houses]
+
+## How it was stopped
+- S1 John McPhee's book (1967/68) ended in pessimism; Governor Brendan Byrne took it as a challenge: "If there's one person without whom there wouldn't be a Pinelands Act that would be John McPhee" (2013). [ok] towntopics.com 6 Mar 2013
+- S2 8 Feb 1979: Byrne's Executive Order 71 stopped building over the whole area; the Pinelands Protection Act passed on 21 June 1979 at 3:12 in the morning after a filibuster of six hours. [ok] governors.rutgers.edu; Wikipedia "Pinelands Protection Act"
+- S3 Casinos in Atlantic City (from 1977-78) brought the pressure to build. [ok] Builders sued (New Jersey Builders Association v. Byrne, 80 N.J. 469, 1979). [ok]
+
+## Fire
+- F1 Jones Road fire: from 22 April 2025, 15,300 acres, fully contained 12 May 2025. [ok] NASA Earth Observatory image 154217 (public domain picture)
+- F2 20-21 April 1963, "Black Saturday". [open: acres, deaths, houses]
+
+## Still to research
+Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf pines; blueberries (Whitesbog 1916) and cranberries; Hindenburg at Lakehurst (1937); what may be built today; news of 2026; pictures (LoC, NARA, NJ public domain).

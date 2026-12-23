@@ -2277,3 +2277,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   San Luis Valley: 50 of 50 aerial views stored (assets/naip), `run.py names` clean (81 maps), storyboard run 51239468142 started 06:38.
 - 2026-12-23 07:20 TR: Eastern Montana render 2 downloaded and checked (OK, 0 still spots, 17:54.8): the user has the path, waits for their "yükle". San Luis storyboard (run 51239468142) is in build/slv_pics/sb (reduced pairs c01-c10.jpg);
   one device warning: c03p04s02 (Alamosa courthouse) is not born from the map because Alamosa lies outside the frame of the map before it (P12) -> frame it. Looking at the frames now, then the ONE render.
+- 2026-12-23 07:35 TR: San Luis frames looked at, table in episodes/san-luis-valley/drafts/frame-notes.md. Applied in shots.py: nets (grid, hills, dense, loop), five-acre square, P29 on relief, P8/P10/P12/P17 fixes.
+  Still to do: 8 photographs instead of pale aerial views (search in build/slv_pics/qa.txt -> qa.out, find.py), look at the test stills (episodes/slv-open-test, build/slv-open-test/stills), `naip_store.py san-luis-valley --collect`, names, ONE render.

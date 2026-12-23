@@ -69,6 +69,9 @@ def collect(slug: str) -> dict[str, list[int]]:
             except Exception as exc:  # noqa: BLE001  (named below; the others go on)
                 if wait is not None:
                     time.sleep(wait)
+                    # In a render a source that failed is left alone for 15 minutes; here every view counts, so ask again at once
+                    # (one lost connection cost two views, 2026-12-23).
+                    naip._refused_until = naip._down_until = 0.0
                     continue
                 lon, lat = maps.geo.unmerc((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
                 print(f"  FAILED ({lon:.4f}, {lat:.4f}) {day}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)

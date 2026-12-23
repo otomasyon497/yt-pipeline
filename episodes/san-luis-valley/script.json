@@ -312,7 +312,7 @@
          {
           "at": "New Jersey has nine",
           "highlight": [
-           "file:new_jersey_over.geojson@blue:quiet",
+           "file:new_jersey_over.geojson@accent:quiet",
            "file:region.geojson@neutral:quiet"
           ],
           "callouts": [
@@ -322,7 +322,7 @@
              38.25
             ],
             "value": "9.5 MILLION",
-            "color": "blue",
+            "color": "gold",
             "label": "PEOPLE IN NEW JERSEY"
            }
           ],
@@ -335,7 +335,7 @@
          {
           "at": "and this valley has",
           "highlight": [
-           "file:new_jersey_over.geojson@blue:quiet",
+           "file:new_jersey_over.geojson@accent:quiet",
            "file:region.geojson@neutral:quiet"
           ],
           "callouts": [
@@ -345,7 +345,7 @@
              38.25
             ],
             "value": "9.5 MILLION",
-            "color": "blue",
+            "color": "gold",
             "label": "PEOPLE IN NEW JERSEY"
            },
            {
@@ -3964,7 +3964,7 @@
           "callouts": [
            {
             "where": [
-             -106.95,
+             -106.55,
              38.45
             ],
             "value": "HIGHEST",

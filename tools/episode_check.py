@@ -404,7 +404,8 @@ def photos(script) -> list[str]:
     out, seen = [], set()
     for ch in script.chapters:
         for p in ch.paragraphs:
-            for s in [x for shot in p.shots for x in (shot.board.panels if shot.board else [shot] if shot.type == "photo" else [])]:
+            for s, panels in [(x, len(shot.board.panels) if shot.board else 0) for shot in p.shots
+                              for x in (shot.board.panels if shot.board else [shot] if shot.type == "photo" else [])]:
                 if (s.photo, s.photo_crop) in seen:
                     continue
                 seen.add((s.photo, s.photo_crop))
@@ -432,7 +433,9 @@ def photos(script) -> list[str]:
                         continue  # judged after the upscale, in prepare
                     if s.photo_crop:
                         img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
-                    q = commons.check_quality(img, s.photo)
+                    # A picture on a board fills a third of the frame: the same rule as commons.panel, not the full-frame one.
+                    small = {"min_long": round(max(commons.BOARD_PANEL[panels]) * 1.15)} if panels else {}
+                    q = commons.check_quality(img, s.photo, **small)
                     hazy = " (hazy: levels will be stretched)" if q["contrast"] < commons.HAZY else ""
                     print(f"  photo ok: {s.photo[:60]} detail {q['detail']:.2f}{hazy}")
                 except Exception as exc:  # report every photo, not just the first failure

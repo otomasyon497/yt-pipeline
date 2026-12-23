@@ -90,3 +90,28 @@ then an airport city nearly came, then a law passed at 3:12 in the morning. Toda
 
 ## Still to research
 Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf pines; blueberries (Whitesbog 1916) and cranberries; Hindenburg at Lakehurst (1937); what may be built today; news of 2026; pictures (LoC, NARA, NJ public domain).
+
+## Added 23 December: the army's neighbours (nobody among the rivals has these)
+- F1 3 November 2004, shortly before 10:15 pm: an F-16 of the 113th Wing, D.C. Air National Guard, training at the Warren Grove range, fired its 20 mm cannon by mistake; rounds went through the roof of the Little Egg Harbor
+  Intermediate School, 3 miles (NBC/AP) or about 4 miles from the target range; nobody was hurt. Accident board: pilot error and a badly designed control. 27 rounds (AP) / 25 (Wikipedia): say "about two dozen". [ok: NBC 6409517, 6728472; CBS]
+- F2 15 May 2007: an F-16 dropped flares below the range's minimum height of 500 feet and set the pines on fire: 17,250 acres (Philadelphia Inquirer), more than 17,000 (Air & Space Forces), 13,500 (Guard, first count);
+  four homes destroyed, about 50 damaged, thousands evacuated; Air Force: pilot error; the range stayed shut until September 2008. [ok: af.mil 126161, airandspaceforces.com, inquirer.com]
+- F3 July 1928: Captain Emilio Carranza, "the Lindbergh of Mexico", crashed in the pines in a thunderstorm on his way home from New York; found by the Carr family who were picking berries; monument (1931?) paid by Mexican
+  schoolchildren; the American Legion post of Mount Holly holds a ceremony every July. [ok: nj.gov/dep, whyy.org, AOPA; year of the monument and 12/13 July differ: do not say them]
+- F4 BOMARC today: Air Force Safety Center's final report says the last surveys found the ground fit for unrestricted use; Wikipedia still says fenced, 75 acres. [open: read safety.af.mil "BOMARC Final RA Report-DISTA"; until then say only that the
+  poisoned soil was dug up and taken away]
+- F5 BOMARC cleanup: 21,998 cubic yards of debris and soil packed and sent to Envirocare in Utah (Air Force final report, words in the search result); 2002 to 2004 (Wikipedia; Navy page: last shipments "in May"). [ok for "about 22,000 cubic
+  yards, to Utah, in the early 2000s"] The page itself answers 403: do not try again. Nothing certain on the fence today: do not mention it.
+- F6 Fielder, second source: The Sun Papers (thesunpapers.com ?p=124104): in 1913 acting Governor James F. Fielder went to Burlington County and "told one newspaper" that "the state must segregate and sterilize these people"; he won the
+  election that November and served from 1914 to 1917 (nga.org). Quote with "told a newspaper". [ok] Kite's article "The Pineys": The Survey, 4 October 1913 (disabilitymuseum.org 2181). [ok]
+- F7 Cones: in the plains the pitch pines bear closed cones already when young; they stay shut for years until the heat of a fire opens them and the seed falls on bare sand (nj.gov/pinelands ppfais78, DEP dwarf pines guide); dwarf trees
+  50 cm to 4 m (USDA FEIS pinrig); elsewhere only some trees have such cones: say "many of them". [ok]
+- F8 Credits: whoever owns land in the middle can sell the right to build and keeps the land under a permanent restriction; a builder at the edge buys that right and may build more houses there; the bank belongs to the state; sending areas
+  401,000 acres in 33 towns (nj.gov/pinelands/landuse/perm/pdc, pdcbank). [ok]
+- F9 Burning on purpose: the Forest Fire Service has done it since the 1920s, mostly in the pines, January to March; 22,616 acres in early 2019 (nj.gov/dep 19_0029); goal for 2025 25,000 acres, after the drought of 2024 only 3,958,
+  the lowest in 25 years (season not certain: check before use); winter 2026 snow held it back again (Inside Climate News, 16 May 2026). [ok except the 3,958 season]
+- F10 The school, details: the custodian was the only person in the building, heard "what sounded like someone running across the roof" and the police were called; 27 rounds of inert 20 mm ammunition; the Air Force paid the school 519,070 dollars
+  (NBC 15519398, CBS, Fox). [ok] Custodian's gender not given: write "the custodian". Say "a night in November 2004", "at about ten in the evening".
+- F11 Warren Grove range: 9,400 acres (New Jersey National Guard, ABC News 2024/25), in Bass River Township (Wikipedia), one of our three townships; began in World War II as a weapons research site, New Jersey Air National Guard since the
+  early 1960s (108thwing.ang.af.mil); lies in the dwarf forest (DEP guide). [ok]
+

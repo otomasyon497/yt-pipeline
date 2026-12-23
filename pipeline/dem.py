@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from config import CACHE_DIR
 
@@ -43,7 +43,7 @@ def grid_size(bbox, res: float) -> tuple[int, int]:
 
 def _cache_path(bbox, W: int, H: int) -> Path:
     tag = hashlib.sha1(("%.5f,%.5f,%.5f,%.5f,%d,%d" % (*bbox, W, H)).encode()).hexdigest()[:16]
-    return DEM_DIR / f"3dep_{tag}.npy"
+    return DEM_DIR / f"3dep2_{tag}.npy"
 
 
 def _request(bbox, W: int, H: int) -> np.ndarray:
@@ -116,11 +116,23 @@ def _terrarium_tile(zoom: int, x: int, y: int) -> np.ndarray:
             r = requests.get(TERRARIUM.format(z=zoom, x=x, y=y), headers=HEADERS, timeout=(15, 60))
             r.raise_for_status()
             a = np.asarray(Image.open(io.BytesIO(r.content)).convert("RGB"), dtype=np.float32)
-            return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+            return _without_holes(a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768, zoom, x, y)
         except (requests.RequestException, OSError):
             if attempt == 3:
                 raise
             time.sleep(3 * (attempt + 1))
+
+
+def _without_holes(a: np.ndarray, zoom: int, x: int, y: int) -> np.ndarray:
+    """The finest tiles have holes: 850 pixels of -32768 m, blurred into what lies around them, on the top of Culebra Peak,
+    Colorado, drawn as a dark green spot under the words THE MOUNTAIN (San Luis Valley, 2026-12-23). They are filled from
+    the next coarser tile. Sea tiles, where low values are true, stay as they are."""
+    if zoom == 0 or a.min() > -250 or (a.min() > -12000 and np.median(a) < 300):
+        return a
+    ox, oy = (x % 2) * 128, (y % 2) * 128
+    coarse = np.asarray(Image.fromarray(_terrarium_tile(zoom - 1, x // 2, y // 2)).resize((256, 256), Image.BILINEAR, box=(ox, oy, ox + 128, oy + 128)))
+    hole = Image.fromarray((((a < -12000) | (a < coarse - 1000)) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))
+    return np.where(np.asarray(hole) > 0, coarse, a).astype(np.float32)
 
 
 def _terrarium(bbox_m, W: int, H: int) -> np.ndarray:
@@ -156,7 +168,7 @@ def _terrarium_lonlat(bbox, W: int, H: int) -> np.ndarray:
 def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
     """One exportImage call on the Web Mercator grid (bbox in EPSG:3857 metres: west, south, east, north), cached."""
     tag = hashlib.sha1(("m%.2f,%.2f,%.2f,%.2f,%d,%d" % (*bbox_m, W, H)).encode()).hexdigest()[:16]
-    path = DEM_DIR / f"3dep_m_{tag}.npy"
+    path = DEM_DIR / f"3dep_m2_{tag}.npy"  # m2: without the holes of the AWS tiles (2026-12-23)
     if path.exists():
         return np.load(path)
     params = {"bbox": ",".join(f"{v:.2f}" for v in bbox_m), "bboxSR": 3857, "imageSR": 3857, "size": f"{W},{H}",

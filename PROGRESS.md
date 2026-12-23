@@ -2338,3 +2338,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   Commons lists: build/njp/pics/c.json; good: "Warren Grove Gunnery Range" 212 usable (military photos), "Wildfires in New Jersey" 20 usable, "Batsto Village, New Jersey" 71 usable, "Pinus rigida" 32,
   "James Fairman Fielder" 9 and "Henry H. Goddard" 12 (b.json from the first run), Kallikak tree PSM V82 D419, NASA fire images 154217 (4). Missing: Hindenburg (24 usable in b), airships, BOMARC, blueberries, Whitesbog, cranberries,
   Byrne, McPhee, State House, Atlantic City casinos, Concorde/SST, suburbs (DOCUMERICA), Lewis Hine's pickers at Whites Bog 1910 (LoC).
+- 2026-12-23 11:55 TR: SALTON SEA UPLOADED: https://youtu.be/dd_VZPd2UvM (4K, private, public 2027-02-07T23:00:00Z). Still by hand in Studio: A/B covers (A, B, C) + end screen; teaser quiz 7 Feb 20:00 TR + video card 8 Feb 02:30 TR
+  (ask the user before scheduling posts).
+- New Jersey living map data: build/njp/pop3090.json now has all 568 towns 1930-1990 (sums match the 21 counties within 11 people); names cut off at 22 characters. make_living.py: join by the first 22 characters.

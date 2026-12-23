@@ -41,5 +41,37 @@ Status words: [ok] = read in the source's own words in a search result or on the
 - T1 2026: still disputes over single building sites (Heritage Minerals tract, Manchester: revised settlement proposal 22 Oct 2026, under review on 30 Nov 2026; affordable-housing sites): Pinelands Commission
   management report Nov 2026. [ok, LIVE] A section on "building is allowed only at the edges; builders buy credits from the middle" (Pinelands Development Credits). [open: rules in plain words]
 
+## Second round (23 Dec 2026)
+Main idea, so that it is not San Luis Valley again (everybody wanted a piece there): THIS forest is empty on purpose. First the sand, then the iron left, then a water plan that failed kept the land in one piece,
+then an airport city nearly came, then a law passed at 3:12 in the morning. Today you may stay, but hardly move in.
+- N6 Three neighbouring townships of Burlington County in the middle of the pines, 1 July 2025 (Census sub-est2025_34, Gazetteer 2020): Washington 723 people on 101.7 square miles, Woodland 1,581 on 92.6, Bass River
+  1,408 on 75.1 = 3,712 people on 269.4 square miles. New York City: 8,584,629 people (sub-est2025_36) on about 300 square miles. [ok; NYC land area from the Gazetteer still to be read]
+  Washington, 7 a square mile, is the emptiest township of the state over 15 square miles except Walpack (8 people, a national recreation area).
+- G1 The name: early settlers could not grow their usual crops in the sandy, fast-draining, acid soil (Pinelands Commission brochure); "The sandy soil acts more like a sieve than a sponge"
+  (nj.gov/pinelands curriculum psb.htm). [ok]
+- I2 First iron furnaces 1765, the end of smelting and forging 1869 (Pinelands timeline 2021). 1778: the British came for Batsto's ironworks and were stopped (Battle of Chestnut Neck). [ok]
+- W3 1873 first purchases (Wikipedia, from the Pinelands Alliance); 1878 "proposes exporting Pinelands water to Philadelphia" (state timeline), 1884 law; died 1909; 1915 referendum: 1 million dollars refused
+  (Press of Atlantic City 27 July 2013, via Wikipedia); Wharton State Forest named 30 December 1954; 1956 second purchase, 96,000 acres in all for 3 million dollars (Pinelands Alliance PDF, via Wikipedia).
+  State timeline: "1955, 100,000-acre Wharton Tract". Say: "in the middle of the 1950s". So a failed water plan kept a hundred thousand acres in one piece: the heart of today's forest.
+- K2 1913, James Fielder, acting governor, to a newspaper after a visit to Burlington County: "the state must segregate and sterilize these people" (patch.com/new-jersey/lacey, after the Asbury Park Press); elected
+  governor on 4 Nov 1913 (nga.org). [one source for the words: read the page before the text]
+- B1 Elizabeth White of Whitesbog paid the people of the pines for wild bushes with the biggest berries; with Frederick Coville of the USDA the first farmed blueberries were sold in 1916 ("Tru-Blu-Berries").
+  usda.gov/node/16002; nj.gov whitesbogvillage; npr.org 4 Aug 2015. [ok] Were the bushes named after the finders (Rubel = Rube Leek)? [open: njmonthly "Blue Heaven"]
+  The turn of the chapter: the people whom the state called feeble-minded found the plants of a whole industry.
+- A1 Space for what nobody wanted near a city: Fort Dix 1917; Lakehurst, Hindenburg 6 May 1937; 7 June 1960: a BOMARC missile with a nuclear warhead burned in shelter 204, plutonium got out, about 218 acres in
+  Plumsted Township (Air Force fact sheet 2006, webarchive.library.unt.edu; Wikipedia "BOMARC missile accident site"). [ok; state today: open]
+- J2 The jetport: Herbert Smith Associates' report of November 1963, just west of Stafford, 50 square miles (32,500 acres), 106 million dollars; the new city 11 miles away near Forked River, 100,000 to 250,000
+  people; opponents; Governor Cahill (in office from January 1970) wanted nothing to do with it (wobm.com 22 Jan 2021). [ok]
+- S4 McPhee closed the book with the forecast that the pines were headed for extinction (Pinelands Alliance); Byrne, his tennis partner from the mid-1970s, vowed to prove him wrong. [ok]
+- S5 28 June 1979 signed; 8 Aug 1980 plan for 368,000 acres in the middle (Preservation Area), 21 Nov 1980 for 556,000 around it (Protection Area). [ok, state timeline]
+- R1 Who may still build in the middle: "cultural housing": a house on 3.2 acres for the owner or close family, the land in the family since before 8 Feb 1979, the person at least 5 years in the Pinelands, the family at
+  least 20 years (N.J.A.C. 7:50-5.32; Commission's eligibility form). [ok; read the form again before the text]
+- R2 Credits: owners in the middle sell their right to build, each credit lets a builder put up four more homes at the edge; 55,951 acres protected that way by June 2021. [ok] nj.gov/pinelands/cmp/summary
+- F3 State timeline: 1963 "nearly 190,000 acres", 185 homes, seven people. Prescribed burning by the Fire Service since 1928. [ok]
+- F4 Dwarf forest: over 12,000 acres in four places, grown trees often no taller than six feet (Pinelands brochure), "less than 11 feet" (reserve page). [ok] Cones that open in fire: [open]
+- D1 Jersey Devil: 13th child of Mother Leeds, "1735" (tradition, not a document), first printed 1859 in the Atlantic Monthly (National Geographic); 21 January 1909 drawing in the Philadelphia Evening Bulletin. [ok]
+- T2 2026: Jackson Township wanted to change 477 acres (Pine Barrens Golf Course) for more than 1,400 homes; the Commission: the land "cannot reasonably be considered suitable" (Jackson conservation coalition,
+  Oct 2026). 15 July 2026: a court made the Commission responsible for the region's water (Pinelands Alliance, fall 2026). Data centres: towns act against them. [LIVE, check again before the upload]
+
 ## Still to research
 Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf pines; blueberries (Whitesbog 1916) and cranberries; Hindenburg at Lakehurst (1937); what may be built today; news of 2026; pictures (LoC, NARA, NJ public domain).

@@ -410,9 +410,10 @@ def photos(script) -> list[str]:
         for p in ch.paragraphs:
             for s, panels in [(x, len(shot.board.panels) if shot.board else 0) for shot in p.shots
                               for x in (shot.board.panels if shot.board else [shot] if shot.type == "photo" else [])]:
-                if (s.photo, s.photo_crop) in seen:
+                opts = commons.options(s, script.photo_upscale)
+                if (s.photo, panels, str(opts)) in seen:
                     continue
-                seen.add((s.photo, s.photo_crop))
+                seen.add((s.photo, panels, str(opts)))
                 # prepare crops AFTER the upscale and checks the cut-out (Texas render 7, 2026-12-10: a 1000x405
                 # drawing -> 2400 px upscale -> a 0.54-wide crop of 1296 px was refused 30 min into the run)
                 l, t, r, b = s.photo_crop or (0.0, 0.0, 1.0, 1.0)
@@ -420,9 +421,9 @@ def photos(script) -> list[str]:
                     path, _ = (nasa_media.fetch if s.photo.lower().startswith("nasa:") else commons.fetch)(s.photo)
                     img = Image.open(path).convert("RGB")
                     if s.photo_restore:
-                        print(f"  photo restore: {s.photo[:60]} {img.width}x{img.height} -> rebuilt on the runner")
+                        print(f"  photo restore: {s.photo[:60]} {img.width}x{img.height} -> rebuilt on the runner: TEST IT FIRST (tools.yml, photo_probe, e:<slug>)")
                         continue  # judged after the rebuild, in prepare
-                    if script.photo_upscale and commons.UPSCALE_MIN_LONG <= max(img.size) < commons.MIN_LONG_SIDE:
+                    if script.photo_upscale and not opts["drawing"] and commons.UPSCALE_MIN_LONG <= max(img.size) < commons.MIN_LONG_SIDE:
                         # photo_enhance.upscale: 4x, then fitted into 2400 px; quality() measures edges at 1600 px
                         # WIDTH, so a portrait that stays narrower than that is always "soft" (Venice storyboard
                         # 2026-11-20: a 546x1024 diagram -> 1280 px wide failed prepare on the runner).
@@ -435,13 +436,12 @@ def photos(script) -> list[str]:
                                              f"file or a wider crop")
                         print(f"  photo upscale: {s.photo[:60]} {img.width}x{img.height} -> Real-ESRGAN 4x on the runner")
                         continue  # judged after the upscale, in prepare
-                    if s.photo_crop:
-                        img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
-                    # A picture on a board fills a third of the frame: the same rule as commons.panel, not the full-frame one.
+                    # Judged by the render's own function, with crop, photo_wide and all: this check used to look at the uncropped
+                    # picture and let five through that stopped New Jersey's render after 40 minutes (2026-12-23). A picture on a
+                    # board fills a third of the frame: the same rule as commons.panel, not the full-frame one.
                     small = {"min_long": round(max(commons.BOARD_PANEL[panels]) * 1.15)} if panels else {}
-                    q = commons.check_quality(img, s.photo, **small)
-                    hazy = " (hazy: levels will be stretched)" if q["contrast"] < commons.HAZY else ""
-                    print(f"  photo ok: {s.photo[:60]} detail {q['detail']:.2f}{hazy}")
+                    commons.picture(path, s.photo, **{**opts, "upscale": False}, **small)
+                    print(f"  photo ok: {s.photo[:60]}")
                 except Exception as exc:  # report every photo, not just the first failure
                     out.append(str(exc))
     return out

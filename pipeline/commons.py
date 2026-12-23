@@ -162,6 +162,9 @@ MIN_DETAIL = 0.65
 MIN_LONG_SIDE = 1400
 UPSCALE_MIN_LONG = 600  # smaller than this stays refused even with photo_upscale: 4x of mush is still mush
 HAZY = 26
+# A sharp motif before a blurred background (a pine cone, 0.63) lands a hair under the line although it is crisp on screen: it gets
+# the light sharpening of any photo print and is measured again. Really soft pictures (0.60 and less) stay refused (2026-12-23).
+NEARLY = 0.03
 
 
 def quality(img: Image.Image) -> dict:
@@ -212,6 +215,21 @@ def grey_and_dim(img: Image.Image) -> bool:
     return float(np.mean(a.max(axis=2) - a.min(axis=2))) < 8 and float(np.percentile(a.mean(axis=2), 99)) < 200
 
 
+def line_drawing(img: Image.Image) -> Image.Image:
+    """A line drawing or printed chart for the screen (Shot.photo_drawing): a small one is enlarged and its edges, wide after
+    the enlargement, are narrowed again by a steeper step between ink and paper."""
+    import numpy as np
+    k = 2400 / max(img.size)
+    if k < 1.05:
+        return img
+    a = np.asarray(img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS), dtype=np.float32)
+    ink, paper = np.percentile(a, 1), np.percentile(a, 90)
+    t = np.clip((a - ink) / max(paper - ink, 1), 0, 1)
+    s = 1 / (1 + np.exp(-9 * (t - 0.5)))
+    s = (s - 1 / (1 + np.exp(4.5))) / (1 - 2 / (1 + np.exp(4.5)))
+    return Image.fromarray((ink + np.clip(s, 0, 1) * (paper - ink)).round().astype("uint8"))
+
+
 def negative(img: Image.Image) -> Image.Image:
     """A photo as the glass plate it was printed from: light and dark turned round, cool glass tones, the plate's dark rim."""
     grey = ImageOps.autocontrast(img.convert("L"), cutoff=0.5)
@@ -225,14 +243,16 @@ def negative(img: Image.Image) -> Image.Image:
 
 def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
             restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None,
-            min_long: int = MIN_LONG_SIDE) -> Image.Image:
+            drawing: bool = False, min_long: int = MIN_LONG_SIDE) -> Image.Image:
     """The source photo cleaned for the screen: cropped, enlarged or rebuilt, its colours repaired, its quality checked.
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
     hazy ones get a levels stretch. upscale=True (script.photo_upscale): a photo under MIN_LONG_SIDE but at least
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
     crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
     restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked.
-    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. min_long: smallest long side allowed (px)."""
+    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. min_long: smallest long side allowed (px).
+    drawing: Shot.photo_drawing: only its size is checked, because clean black lines on plain paper keep just half of their edges
+    when shown twice as wide (0.50 by geometry), however sharp they are."""
     img = Image.open(src).convert("RGB")
     if restore:
         import photo_enhance
@@ -246,7 +266,7 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
             part = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
             if quality(part)["detail"] >= MIN_DETAIL:
                 break
-    elif upscale and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
+    elif upscale and not drawing and UPSCALE_MIN_LONG <= max(img.size) < MIN_LONG_SIDE:
         import photo_enhance
         img = Image.open(photo_enhance.upscale(src)).convert("RGB")
     if crop:
@@ -264,6 +284,14 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
         img = unfade(img)
     elif grey_and_dim(img):  # old aerial scans whose snow came out mid-grey (Fort Peck, February 1936)
         img = ImageOps.autocontrast(img, cutoff=0.4)
+    if drawing:
+        if max(img.size) < UPSCALE_MIN_LONG:
+            raise ValueError(f"{ref or src.name}: {img.width}x{img.height} px is too small, even for a drawing")
+        return line_drawing(img)
+    q = quality(img)
+    if q["long"] >= min_long and MIN_DETAIL - NEARLY <= q["detail"] < MIN_DETAIL:
+        img = img.filter(ImageFilter.UnsharpMask(radius=1.0, percent=60, threshold=2))
+        print(f"  photo {ref or src.name}: lightly sharpened (detail {q['detail']:.2f} -> {quality(img)['detail']:.2f})")
     try:
         q = check_quality(img, ref or src.name, min_long)
     except ValueError as e:
@@ -297,7 +325,8 @@ def options(shot, upscale: bool) -> dict:
     def of(name: str):
         return shot.get(name) if isinstance(shot, dict) else getattr(shot, name, None)
     return {"upscale": bool(upscale), "crop": of("photo_crop"), "restore": bool(of("photo_restore")),
-            "faded": bool(of("photo_unfade")), "plate": bool(of("photo_negative")), "wide": of("photo_wide")}
+            "faded": bool(of("photo_unfade")), "plate": bool(of("photo_negative")), "wide": of("photo_wide"),
+            "drawing": bool(of("photo_drawing"))}
 
 
 def panel(src: Path, out: Path, size: tuple[int, int], **kw) -> None:

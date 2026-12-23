@@ -23,7 +23,8 @@ def ph(at, key, text=None, **kw):
         MISSING.append(key)
         return photo(at, "File:MISSING " + key, text, **kw)
     return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}),
-                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_wide": q["wide"]} if "wide" in q else {}), **kw)
+                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_wide": q["wide"]} if "wide" in q else {}),
+                 **({"photo_drawing": True} if q.get("drawing") else {}), **kw)
 
 
 def board(at, *panels, leave=None):

@@ -266,6 +266,12 @@
          {
           "photo": "File:Burning for People and Wildlife (7060824545).jpg",
           "label": "A FIRE",
+          "photo_crop": [
+           0.38,
+           0.0,
+           0.975,
+           1.0
+          ],
           "at": "one suspect"
          }
         ]
@@ -1960,10 +1966,9 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Training School, Vineland, N. J. LCCN2013646506.tif",
-       "photo_wide": 0.8,
        "on_screen_text": "The school in Vineland where he worked, 1907",
        "photo_crop": [
-        0.0,
+        0.36,
         0.03,
         1,
         0.86
@@ -1979,7 +1984,7 @@
        },
        "backdrop": "File:Training School, Vineland, N. J. LCCN2013646506.tif",
        "backdrop_crop": [
-        0.0,
+        0.36,
         0.03,
         1,
         0.86
@@ -1989,7 +1994,7 @@
        "type": "photo",
        "at": "His idea was that",
        "photo": "File:Fig 112. Family Chart of a Feeble-Minded Boy in the Training School at Vineland, New Jersey.png",
-       "photo_restore": true,
+       "photo_drawing": true,
        "on_screen_text": "A family chart from the school in Vineland",
        "photo_crop": [
         0.02,
@@ -2065,6 +2070,7 @@
        "type": "photo",
        "at": "The science behind all",
        "photo": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png",
+       "photo_drawing": true,
        "on_screen_text": "The family tree of the \"Kallikaks\""
       },
       {
@@ -2795,8 +2801,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg",
-       "photo_restore": true,
-       "on_screen_text": "An F-16 drops a flare, Georgia, 2016"
+       "on_screen_text": "An F-16 drops a flare, Georgia, 2016",
+       "photo_crop": [
+        0.08,
+        0.0,
+        0.94,
+        1.0
+       ]
       },
       {
        "type": "map",
@@ -4081,8 +4092,7 @@
       {
        "type": "photo",
        "at": "opens them, so that",
-       "photo": "File:Pinus rigida foliagecone.jpg",
-       "photo_restore": true
+       "photo": "File:Pinus rigida foliagecone.jpg"
       },
       {
        "type": "map",

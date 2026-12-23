@@ -46,8 +46,7 @@
   "file": "File:Pitch Pine cone.jpg"
  },
  "cone_open": {
-  "file": "File:Pinus rigida foliagecone.jpg",
-  "restore": true
+  "file": "File:Pinus rigida foliagecone.jpg"
  },
  "batsto_houses": {
   "file": "File:Batsto Village NJ - houses.jpg",
@@ -206,7 +205,12 @@
  },
  "f16_flare": {
   "file": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg",
-  "restore": true
+  "crop": [
+   0.08,
+   0.0,
+   0.94,
+   1.0
+  ]
  },
  "burn_baker": {
   "file": "File:Chief Baker Lights Controlled Burn (7060826077).jpg",
@@ -225,9 +229,8 @@
  },
  "vineland": {
   "file": "File:Training School, Vineland, N. J. LCCN2013646506.tif",
-  "wide": 0.8,
   "crop": [
-   0.0,
+   0.36,
    0.03,
    1,
    0.86
@@ -241,7 +244,7 @@
    0.98,
    0.8
   ],
-  "restore": true
+  "drawing": true
  },
  "brick": {
   "file": "File:John McPhee and Adlai Stevenson memorial bricks - Palmer Square - Princeton, NJ - DSC00892.jpg",
@@ -435,7 +438,8 @@
   "file": "File:Jones Road Wildfire in New Jersey at Night (CIRA 2025-04-23 nolabel-nologo).png"
  },
  "kallikak_tree": {
-  "file": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png"
+  "file": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png",
+  "drawing": true
  },
  "pines1900": {
   "file": "File:The forestal conditions and silvicultural prospects of the coastal plain of New Jersey, with remarks in reference to other regions and kindred subjects (1900) (14783282862).jpg",
@@ -563,7 +567,12 @@
  },
  "fire_floor": {
   "file": "File:Burning for People and Wildlife (7060824545).jpg",
-  "wide": 0.7
+  "panel": [
+   0.38,
+   0.0,
+   0.975,
+   1.0
+  ]
  },
  "smoke_pines": {
   "file": "File:Smoke Plume away from Powerline (7090643281).jpg",

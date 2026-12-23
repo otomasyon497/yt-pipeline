@@ -10,132 +10,131 @@ Status: verified (primary source) | attributed (secondary source, said in the sc
 | 4 | c01p03 | narration | Somebody did this, and there is more than one suspect. | question, bridge or figure of speech | no claim |
 | 5 | c01p03 | narration | But the first suspect is the one that you would be standing on. | question, bridge or figure of speech | no claim |
 | 6 | c02p01 | narration | A lesson that New Jersey wrote for its own schools says the soil acts "more like a sieve than a sponge." | P3: G1: Pinelands Commission, curriculum psb.htm | verified |
-| 7 | c02p02 | on screen | New Jersey on a map of 1777 | | |
-| 8 | c02p02 | on screen | Pines near Lakehurst, 1914 | | |
-| 9 | c02p02 | stat card | PINE BARRENS: barren: soil where crops do not grow |  | |
+| 7 | c02p02 | on screen | New Jersey on a map of 1777 | title, date and description on the picture's Commons / NASA page | verified |
+| 8 | c02p02 | on screen | Pines near Lakehurst, 1914 | title, date and description on the picture's Commons / NASA page | verified |
+| 9 | c02p02 | stat card | PINE BARRENS: barren: soil where crops do not grow | G1: Pinelands Commission brochure; dictionary sense of barren | verified |
 | 10 | c02p03 | narration | It is still down there between the grains of sand, more than seventeen trillion gallons of it, and all of New York City could live on that for more than forty years. | N3 + V3: 17.7 trillion gallons at 1.0 billion a day = 48 years | own |
 | 11 | c02p03 | narration | Keep that water in mind, because it is going to bring us the second suspect. | question, bridge or figure of speech | no claim |
 | 12 | c02p04 | narration | From 1765 on, furnaces were burning in these woods, and the most famous one, at Batsto, made cannon for George Washington's army. | P6: I1, I2; nj.gov/dep/daw/batsto | verified |
 | 13 | c02p04 | narration | In its best years, about a thousand people worked there. | P6: I1, I2; nj.gov/dep/daw/batsto | verified |
-| 14 | c02p04 | on screen | The Battle of Monmouth, New Jersey, 1778 | | |
+| 14 | c02p04 | on screen | The Battle of Monmouth, New Jersey, 1778 | title, date and description on the picture's Commons / NASA page | verified |
 | 15 | c02p05 | narration | Then Pennsylvania made better iron with its coal, and the fires went out one after another, the last of them in 1869. | P7: I1, I2; nj.gov/dep/daw/batsto: early 1980s; other sources 1989 | verified |
 | 16 | c02p05 | narration | When the state bought the village of Batsto in the 1950s, it let the last families stay for as long as they wanted, and in the 1980s they were gone. | P7: I1, I2; nj.gov/dep/daw/batsto: early 1980s; other sources 1989 | verified |
-| 17 | c02p05 | on screen | Iron works in Allentown, Pennsylvania, 1860 | | |
-| 18 | c02p05 | on screen | A workman's house in Batsto, 1937 | | |
+| 17 | c02p05 | on screen | Iron works in Allentown, Pennsylvania, 1860 | title, date and description on the picture's Commons / NASA page | verified |
+| 18 | c02p05 | on screen | A workman's house in Batsto, 1937 | title, date and description on the picture's Commons / NASA page | verified |
 | 19 | c02p06 | narration | What came was one very rich man. | question, bridge or figure of speech | no claim |
-| 20 | c02p06 | on screen | Philadelphia, 1875 | | |
+| 20 | c02p06 | on screen | Philadelphia, 1875 | title, date and description on the picture's Commons / NASA page | verified |
 | 21 | c03p01 | narration | This big block of green on the map is Wharton State Forest, the largest one in New Jersey, with more than a hundred and twenty thousand acres. | P9: W2 | verified |
 | 22 | c03p02 | narration | So from 1873 on, he bought up the dead iron towns and the woods around them, until he owned about a hundred and fifty square miles. | P10: W1; Encyclopedia of Greater Philadelphia, "Typhoid Fever and Filtered Water"; inquirer.com 27 March 2023 | verified |
-| 23 | c03p02 | on screen | Philadelphia, 1876 | | |
-| 24 | c03p02 | on screen | Philadelphia's waterworks on the Schuylkill, 1834 | | |
-| 25 | c03p02 | on screen | The river and the city, 1897 | | |
+| 23 | c03p02 | on screen | Philadelphia, 1876 | title, date and description on the picture's Commons / NASA page | verified |
+| 24 | c03p02 | on screen | Philadelphia's waterworks on the Schuylkill, 1834 | title, date and description on the picture's Commons / NASA page | verified |
+| 25 | c03p02 | on screen | The river and the city, 1897 | title, date and description on the picture's Commons / NASA page | verified |
 | 26 | c03p03 | narration | It was a serious plan with only one mistake in it, because the water belonged to New Jersey. | P11: W4 | verified |
 | 27 | c03p03 | narration | In 1884, the state made it illegal to send its water across the border. | P11: W4 | verified |
 | 28 | c03p04 | narration | After he died in 1909, his family offered the whole thing to the state for a million dollars, which was about ten dollars an acre, and in 1915 the question went to the voters. | V1: 1,000,000 dollars / 96,000 acres = 10.4 | own |
 | 29 | c03p04 | narration | So how would you have voted, a million dollars for a forest that nobody can farm, yes or no? | question, bridge or figure of speech | no claim |
-| 30 | c03p04 | on screen | New Jersey's State House, 1889 | | |
-| 31 | c03p04 | stat card | $1,000,000: for the whole forest (about ten dollars an acre) |  | |
-| 32 | c03p04 | on screen | A vote in Chicago, 1916 | | |
+| 30 | c03p04 | on screen | New Jersey's State House, 1889 | title, date and description on the picture's Commons / NASA page | verified |
+| 31 | c03p04 | stat card | $1,000,000: for the whole forest (about ten dollars an acre) | W2, W3, W4: Laws of 1915, chapter 396; 96,000 acres | verified |
+| 32 | c03p04 | on screen | A vote in Chicago, 1916 | title, date and description on the picture's Commons / NASA page | verified |
 | 33 | c03p05 | narration | The voters said no. | P13: W3; nj.gov/dep/daw/batsto: managed by a trust company until 1954 | verified |
 | 34 | c03p05 | narration | The family held on to the land in one piece for almost forty years more, while the suburbs came closer from both sides. | P13: W3; nj.gov/dep/daw/batsto: managed by a trust company until 1954 | verified |
 | 35 | c03p05 | narration | In the 1950s New Jersey tried again, and this time it paid about three million dollars. | P13: W3; nj.gov/dep/daw/batsto: managed by a trust company until 1954 | verified |
-| 36 | c03p05 | stat card | NO: New Jersey's voters, November 1915 |  | |
+| 36 | c03p05 | stat card | NO: New Jersey's voters, November 1915 | W3; nj.gov/dep/daw/batsto | verified |
 | 37 | c03p06 | narration | He had come for the water, and by accident he had kept the forest together, about a hundred thousand acres in one block. | P14: W3 | verified |
 | 38 | c04p02 | narration | In 1912, a psychologist named Henry Goddard published a book about a family to which he had given a made-up name, the Kallikaks. | P16: K1 | verified |
 | 39 | c04p02 | narration | One of his assistants, Elizabeth Kite, wrote about the people in these woods as well. | P16: K1 | verified |
 | 40 | c04p02 | narration | And in 1913 the acting governor, James Fielder, went out there to see them for himself. | P16: K1 | verified |
-| 41 | c04p02 | on screen | The school in Vineland where he worked, 1907 | | |
-| 42 | c04p02 | on screen | One of Goddard's family charts | | |
-| 43 | c04p03 | narration | He came back and called them "a serious menace to the State of New Jersey." According to a local author, he also told a newspaper that the state had to keep these people apart and sterilize them, and that November, he was elected governor. | F6, V4: William J. Lewis in The Sun Papers and patch.com: said as "according to a local author" | attributed |
-| 44 | c04p03 | stat card | WRONG: the main story of the book |  | |
-| 45 | c04p05 | narration | Then she named each bush after the person who had found it, so one was called Harding, and one was called Sam. | P19: B1: njmonthly.com 2016 | verified |
-| 46 | c04p05 | stat card | RUBE + L = RUBEL: a name for the best blueberry |  | |
-| 47 | c04p06 | narration | In 1916, the first farmed blueberries were sold from here. | P20: B1: usda.gov/node/16002; American Pomological Society: Rubel still grown, ancestor of Bluecrop and others | verified |
-| 48 | c04p06 | narration | So the next time you have a bowl of them, there is a good chance that somebody from these woods once found their great-grandmother. | question, bridge or figure of speech | no claim |
-| 49 | c05p01 | narration | It is this one. | question, bridge or figure of speech | no claim |
-| 50 | c05p01 | narration | On the sixth of May, 1937, the Hindenburg was about to land at Lakehurst, at the northern end of the forest, when it caught fire. | P22: A1; Wikipedia "Hindenburg disaster", "Naval Air Engineering Station Lakehurst" | verified |
-| 51 | c05p01 | narration | Little more than half a minute later it lay on the ground, and thirty-six people died. | P22: A1; Wikipedia "Hindenburg disaster", "Naval Air Engineering Station Lakehurst" | verified |
-| 52 | c05p01 | on screen | Lakehurst, New Jersey, May 6, 1937 | | |
-| 53 | c05p01 | film year | File:Hindenburg Explodes.webm was made in 1937 | | |
-| 54 | c05p01 | on screen | The Navy's airship Akron in Lakehurst, 1931 | | |
-| 55 | c05p02 | narration | Less than five miles west of that field, the Air Force put something else into the woods. | V5: 4.6 miles between the missile site and the Hindenburg's place | own |
-| 56 | c05p02 | narration | There were fifty-six missiles with nuclear warheads, each in its own concrete shelter, and they were meant to stop Soviet bombers. | P23: A1, A2; readex.com; Broken Arrow Project; 4.6 miles between 40.0333, -74.4408 and the Hindenburg site | verified |
-| 57 | c05p02 | narration | On the seventh of June, 1960, a tank of gas exploded in shelter number 204, and the missile caught fire. | P23: A1, A2; readex.com; Broken Arrow Project; 4.6 miles between 40.0333, -74.4408 and the Hindenburg site | verified |
-| 58 | c05p03 | narration | The Air Force covered the ground with concrete, and more than forty years later, about twenty-two thousand cubic yards of soil and rubble were dug up and taken to Utah. | P24: readex.com; Air Force narrative in the Broken Arrow Project; A2; F5 | verified |
-| 59 | c05p03 | narration | All of this happened fifty-five miles from Times Square. | A2: straight line from 40.0333 N, 74.4408 W to Times Square = 55 miles | own |
-| 60 | c05p03 | stat card | 22,000: cubic yards of soil and rubble, taken to Utah |  | |
-| 61 | c05p04 | narration | One of our three townships has a range where pilots train to drop bombs and fire their guns. | P25: F1, F10, F11 | verified |
-| 62 | c05p04 | narration | One night in November 2004, the custodian of a school a few miles away was alone in the building and heard footsteps on the roof, or at least it sounded like footsteps. | P25: F1, F10, F11 | verified |
-| 63 | c05p04 | on screen | Pilots of the 177th Fighter Wing, Atlantic City | | |
-| 64 | c05p04 | on screen | An F-16 from Atlantic City, 2015 | | |
-| 65 | c05p05 | narration | Two and a half years later, another jet dropped its flares too low over the same range, and more than seventeen thousand acres of forest burned, with four homes in it. | P26: F2 | verified |
-| 66 | c05p05 | on screen | An F-16 drops a flare, Georgia, 2016 | | |
-| 67 | c05p05 | on screen | Near Warren Grove, May 2007 | | |
-| 68 | c05p06 | narration | So the military goes on the list, because it needs the dark. | question, bridge or figure of speech | no claim |
-| 69 | c05p06 | narration | But in the 1960s, somebody else was looking at the same empty map, and these people did not want to hide anything in it. | J1, S7: planning board's report of 1964, bridge to chapter 5 | verified |
-| 70 | c06p01 | narration | In 1964, a planning board proposed an airport for supersonic jets in the middle of the pines, four times as big as Newark, LaGuardia and Kennedy put together. | P28: J1, J2: governors.rutgers.edu/?p=7276; wobm.com | verified |
-| 71 | c06p01 | narration | Eleven miles away, there would be a brand-new city for two hundred and fifty thousand people. | P28: J1, J2: governors.rutgers.edu/?p=7276; wobm.com | verified |
-| 72 | c06p01 | on screen | A supersonic airliner as a model, NASA, 1973 | | |
-| 73 | c06p02 | narration | A county historian thinks that it never really had a chance, and the governor who took office in 1970 wanted nothing to do with it. | J1: county historian Timothy Hart (wobm.com) | attributed |
-| 74 | c06p02 | on screen | Governor William Cahill (left), 1973 | | |
-| 75 | c06p03 | narration | In 1970, Ocean County, on the eastern side of the pines, approved about forty-one hundred new homes. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
-| 76 | c06p03 | narration | By 1974, it was fourteen thousand seven hundred. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
-| 77 | c06p03 | narration | One single company was planning fifteen thousand. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
-| 78 | c06p03 | narration | And when a council finished a master plan for the forest in 1975, there was room in it for four hundred thousand people. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
-| 79 | c06p03 | chart | New homes approved in Ocean County: 1970 4100, 1974 14700 |  | |
-| 80 | c06p04 | on screen | Atlantic City, 1985 | | |
-| 81 | c06p04 | living map | People in New Jersey: 1930 4,041,323, 1940 4,160,210, 1950 4,835,316, 1960 6,066,792, 1970 7,171,122, 1980 7,365,002; 570 areas from file:towns_nj.geojson | | |
-| 82 | c06p05 | narration | It would have been a slow and quiet end, one street after another. | question, bridge or figure of speech | no claim |
-| 83 | c07p01 | narration | One of the men who played there was Brendan Byrne, who had become governor of New Jersey in 1974. | P33: S1, S4; governors.rutgers.edu/?p=7276 | verified |
-| 84 | c07p01 | narration | Another one was a writer named John McPhee, who had written a book about the pines and the people in them, and had finished it without much hope. | P33: S1, S4; governors.rutgers.edu/?p=7276 | verified |
-| 85 | c07p01 | on screen | Brendan Byrne in 2011 | | |
-| 86 | c07p02 | narration | On the eighth of February, 1979, he signed an order that froze new building in the pines, without waiting for the lawmakers, and almost all of his own lawyers were convinced that he was not allowed to do it. | V8: John Degnan, Rutgers p=7276 | attributed |
-| 87 | c07p03 | narration | The attorney general, who had to defend the order there, said later that he had expected to lose badly. | V8: John Degnan in his own words, Rutgers p=7276 | attributed |
-| 88 | c07p03 | narration | But the lawmakers were under pressure as well, because if the judges agreed with the governor, the freeze would stay, and nobody would have asked them. | P35: S6; governors.rutgers.edu/?p=7276; New Jersey Builders Association v. Byrne | verified |
-| 89 | c07p03 | narration | So in June, they had to make up their minds. | P35: S6; governors.rutgers.edu/?p=7276; New Jersey Builders Association v. Byrne | verified |
-| 90 | c07p04 | narration | When the session was finally over, the clock showed twelve minutes past three in the morning, and the forest had its law. | P36: S6 | verified |
-| 91 | c07p05 | narration | That law drew two lines on this map. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
-| 92 | c07p05 | narration | In the outer part, towns may still grow, but only in certain places. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
-| 93 | c07p05 | narration | In the inner part, on nearly three hundred thousand acres, new homes are almost completely forbidden. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
-| 94 | c07p05 | narration | Fifteen people watch over it, seven chosen by the governor, seven by the counties, and one by the government in Washington. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
-| 95 | c07p06 | on screen | Pitch pines on fire, Massachusetts, 2012 | | |
-| 96 | c08p01 | narration | This is what that looked like from space in April 2025. | question, bridge or figure of speech | no claim |
-| 97 | c08p01 | narration | The Jones Road fire burned more than fifteen thousand acres on the eastern side of the pines. | P39: F1; NASA Earth Observatory 154217 | verified |
-| 98 | c08p01 | narration | Thousands of people had to leave their homes, and for a while even the Garden State Parkway was closed, one of the main roads of the state. | P39: F1; NASA Earth Observatory 154217 | verified |
-| 99 | c08p01 | on screen | The fire at night, April 23, 2025 | | |
-| 100 | c08p01 | on screen | The smoke from space, April 2025 | | |
-| 101 | c08p02 | narration | That was a small one, compared with one weekend in April 1963. | question, bridge or figure of speech | no claim |
-| 102 | c08p02 | narration | In two days, about a hundred and eighty-three thousand acres burned, and that is almost as much land as all of New York City. | F2: 183,000 acres = 286 sq mi against 300.5 | own |
-| 103 | c08p02 | narration | Seven people died, and a hundred and eighty-six homes were gone. | P40: F2: 286 sq mi against 300.5 | verified |
-| 104 | c08p02 | on screen | The Jones Road fire, April 2025 | | |
-| 105 | c08p02 | chart | Acres burned: Jones Road fire, 2025 15300, One weekend in 1963 183000, All of New York City 192300 |  | |
-| 106 | c08p02 | stat card | 186 homes: gone in two days, and seven people dead |  | |
-| 107 | c08p03 | narration | Many of these pines keep their cones shut for years, and only the heat of a fire opens them, so that the seeds fall on clean, bare sand. | P41: F4, F7 | verified |
-| 108 | c08p03 | narration | You can stand there among full-grown trees and look right over the top of them, because many are no taller than you are. | P41: F4, F7 | verified |
-| 109 | c08p04 | narration | The state's fire service has been doing it since 1928, because a small fire in February takes away the dry wood that a big fire would need in April. | P42: F3, F9 | verified |
-| 110 | c08p04 | narration | In early 2019 they burned more than twenty-two thousand acres that way, and in the winter of 2026 the snow held them up, so there is a lot left to do. | P42: F3, F9 | verified |
-| 111 | c08p04 | on screen | A controlled fire in Massachusetts, 2012 | | |
-| 112 | c08p04 | stat card | 22,000 acres: burned on purpose in early 2019 |  | |
-| 113 | c08p05 | narration | Now put four hundred thousand people in there, as that old plan did, with their gardens and gas stations and schools. | question, bridge or figure of speech | no claim |
-| 114 | c08p05 | narration | So if you lived at the edge of this forest, what would you rather have, the smoke every winter, or one enormous fire that comes once in a lifetime? | question, bridge or figure of speech | no claim |
-| 115 | c08p05 | on screen | A controlled fire in Georgia, 2025 | | |
-| 116 | c08p05 | on screen | Smoke from a controlled fire, Maryland, 2012 | | |
-| 117 | c08p06 | narration | The fire is a suspect too, then, and it is the only one that keeps coming back. | question, bridge or figure of speech | no claim |
-| 118 | c08p06 | narration | There are a few people who may still turn on a new light in there. | R1, V9: cultural housing | verified |
-| 119 | c09p01 | narration | The land must have belonged to you or to your close family since the seventh of February, 1979, and that was the day before the governor signed his order. | P45: R1: Cultural Housing Eligibility Affidavit; nj.gov/pinelands/cmp/summary/ma | verified |
-| 120 | c09p01 | narration | You must have lived in the pines for five years, and you or your family for twenty. | P45: R1: Cultural Housing Eligibility Affidavit; nj.gov/pinelands/cmp/summary/ma | verified |
-| 121 | c09p01 | stat card | 1 DAY: before the governor signed his order |  | |
-| 122 | c09p02 | narration | In 1913, a governor wanted to keep the people of these woods apart from everybody else. | P46: R1, F6 | verified |
-| 123 | c09p02 | narration | Today, the families who have been here long enough are almost the only ones who may still build a new house in the middle of them. | P46: R1, F6 | verified |
-| 124 | c09p03 | narration | That has already happened to more than fifty-five thousand acres. | P47: R2, F8 | verified |
-| 125 | c09p04 | narration | In 2026, the town of Jackson wanted to turn a golf course on the northern edge into more than fourteen hundred homes, and some of them were meant for people who cannot afford New Jersey's prices. | P48: T2, LIVE; nj.gov: Jackson update of 30 January 2026: 1,496 homes, 275 of them affordable | verified |
-| 126 | c09p05 | narration | Since 1980, New Jersey has gained more than two million people, and our three townships together have not gained a single one. | V11: Census 1980 4,437 -> 2025 3,712; New Jersey 7,365,011 -> 9,548,215 | own |
-| 127 | c09p05 | narration | But if you come in October, the middle of the dark hole turns bright red. | P49: Census 1980: 808 + 2,285 + 1,344 = 4,437 against 3,712 in 2025; New Jersey 7,365,011 -> 9,548,215; whyy.org; Special Agricultural Production Area | verified |
-| 128 | c09p05 | narration | Berries are welcome in there, because they never needed much more than sand and clean water. | P49: Census 1980: 808 + 2,285 + 1,344 = 4,437 against 3,712 in 2025; New Jersey 7,365,011 -> 9,548,215; whyy.org; Special Agricultural Production Area | verified |
-| 129 | c09p05 | living map | People in New Jersey: 1980 7,365,002, 1990 7,730,188, 2000 8,414,350, 2010 8,791,894, 2020 9,289,024, 2025 9,548,215; 570 areas from file:towns_nj.geojson | | |
-| 130 | c10p01 | narration | They talked about it until twelve minutes past three in the morning, and then they left it off. | S6: session ended at 3:12 am | verified |
-| 131 | c10p02 | narration | And if you want to see a place right next door that lost its people without anybody deciding it, we have told the story of northern Pennsylvania too. | our video MIuwAvRDUgc, public on 17 January 2027 | own |
-| 132 | c10p02 | on screen | Photographed from the Space Station, 2010 | | |
+| 41 | c04p02 | on screen | The school in Vineland where he worked, 1907 | title, date and description on the picture's Commons / NASA page | verified |
+| 42 | c04p03 | narration | He came back and called them "a serious menace to the State of New Jersey." According to a local author, he also told a newspaper that the state had to keep these people apart and sterilize them, and that November, he was elected governor. | F6, V4: William J. Lewis in The Sun Papers and patch.com: said as "according to a local author" | attributed |
+| 43 | c04p03 | stat card | WRONG: the main story of the book | K1: PMC3987907 | verified |
+| 44 | c04p05 | narration | Then she named each bush after the person who had found it, so one was called Harding, and one was called Sam. | P19: B1: njmonthly.com 2016 | verified |
+| 45 | c04p05 | stat card | RUBE + L = RUBEL: a name for the best blueberry | B1: njmonthly.com 2016 | verified |
+| 46 | c04p06 | narration | In 1916, the first farmed blueberries were sold from here. | P20: B1: usda.gov/node/16002; American Pomological Society: Rubel still grown, ancestor of Bluecrop and others | verified |
+| 47 | c04p06 | narration | So the next time you have a bowl of them, there is a good chance that somebody from these woods once found their great-grandmother. | question, bridge or figure of speech | no claim |
+| 48 | c05p01 | narration | It is this one. | question, bridge or figure of speech | no claim |
+| 49 | c05p01 | narration | On the sixth of May, 1937, the Hindenburg was about to land at Lakehurst, at the northern end of the forest, when it caught fire. | P22: A1; Wikipedia "Hindenburg disaster", "Naval Air Engineering Station Lakehurst" | verified |
+| 50 | c05p01 | narration | Little more than half a minute later it lay on the ground, and thirty-six people died. | P22: A1; Wikipedia "Hindenburg disaster", "Naval Air Engineering Station Lakehurst" | verified |
+| 51 | c05p01 | on screen | Lakehurst, New Jersey, May 6, 1937 | title, date and description on the picture's Commons / NASA page | verified |
+| 52 | c05p01 | film year | File:Hindenburg Explodes.webm was made in 1937 | Commons: newsreel of 6 May 1937 | verified |
+| 53 | c05p01 | on screen | The Navy's airship Akron in Lakehurst, 1931 | title, date and description on the picture's Commons / NASA page | verified |
+| 54 | c05p02 | narration | Less than five miles west of that field, the Air Force put something else into the woods. | V5: 4.6 miles between the missile site and the Hindenburg's place | own |
+| 55 | c05p02 | narration | There were fifty-six missiles with nuclear warheads, each in its own concrete shelter, and they were meant to stop Soviet bombers. | P23: A1, A2; readex.com; Broken Arrow Project; 4.6 miles between 40.0333, -74.4408 and the Hindenburg site | verified |
+| 56 | c05p02 | narration | On the seventh of June, 1960, a tank of gas exploded in shelter number 204, and the missile caught fire. | P23: A1, A2; readex.com; Broken Arrow Project; 4.6 miles between 40.0333, -74.4408 and the Hindenburg site | verified |
+| 57 | c05p03 | narration | The Air Force covered the ground with concrete, and more than forty years later, about twenty-two thousand cubic yards of soil and rubble were dug up and taken to Utah. | P24: readex.com; Air Force narrative in the Broken Arrow Project; A2; F5 | verified |
+| 58 | c05p03 | narration | All of this happened fifty-five miles from Times Square. | A2: straight line from 40.0333 N, 74.4408 W to Times Square = 55 miles | own |
+| 59 | c05p03 | stat card | 22,000: cubic yards of soil and rubble, taken to Utah | A2; F5; readex.com | verified |
+| 60 | c05p04 | narration | One of our three townships has a range where pilots train to drop bombs and fire their guns. | P25: F1, F10, F11 | verified |
+| 61 | c05p04 | narration | One night in November 2004, the custodian of a school a few miles away was alone in the building and heard footsteps on the roof, or at least it sounded like footsteps. | P25: F1, F10, F11 | verified |
+| 62 | c05p04 | on screen | Pilots of the 177th Fighter Wing, Atlantic City | title, date and description on the picture's Commons / NASA page | verified |
+| 63 | c05p04 | on screen | An F-16 from Atlantic City, 2015 | title, date and description on the picture's Commons / NASA page | verified |
+| 64 | c05p05 | narration | Two and a half years later, another jet dropped its flares too low over the same range, and more than seventeen thousand acres of forest burned, with four homes in it. | P26: F2 | verified |
+| 65 | c05p05 | on screen | An F-16 drops a flare, Georgia, 2016 | title, date and description on the picture's Commons / NASA page | verified |
+| 66 | c05p05 | on screen | Near Warren Grove, May 2007 | title, date and description on the picture's Commons / NASA page | verified |
+| 67 | c05p06 | narration | So the military goes on the list, because it needs the dark. | question, bridge or figure of speech | no claim |
+| 68 | c05p06 | narration | But in the 1960s, somebody else was looking at the same empty map, and these people did not want to hide anything in it. | J1, S7: planning board's report of 1964, bridge to chapter 5 | verified |
+| 69 | c06p01 | narration | In 1964, a planning board proposed an airport for supersonic jets in the middle of the pines, four times as big as Newark, LaGuardia and Kennedy put together. | P28: J1, J2: governors.rutgers.edu/?p=7276; wobm.com | verified |
+| 70 | c06p01 | narration | Eleven miles away, there would be a brand-new city for two hundred and fifty thousand people. | P28: J1, J2: governors.rutgers.edu/?p=7276; wobm.com | verified |
+| 71 | c06p01 | on screen | A supersonic airliner as a model, NASA, 1973 | title, date and description on the picture's Commons / NASA page | verified |
+| 72 | c06p02 | narration | A county historian thinks that it never really had a chance, and the governor who took office in 1970 wanted nothing to do with it. | J1: county historian Timothy Hart (wobm.com) | attributed |
+| 73 | c06p02 | on screen | Governor William Cahill (left), 1973 | title, date and description on the picture's Commons / NASA page | verified |
+| 74 | c06p03 | narration | In 1970, Ocean County, on the eastern side of the pines, approved about forty-one hundred new homes. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
+| 75 | c06p03 | narration | By 1974, it was fourteen thousand seven hundred. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
+| 76 | c06p03 | narration | One single company was planning fifteen thousand. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
+| 77 | c06p03 | narration | And when a council finished a master plan for the forest in 1975, there was room in it for four hundred thousand people. | P30: S7: governors.rutgers.edu/?p=7276 | verified |
+| 78 | c06p03 | chart | New homes approved in Ocean County: 1970 4100, 1974 14700 | S7: governors.rutgers.edu/?p=7276 | verified |
+| 79 | c06p04 | on screen | Atlantic City, 1985 | title, date and description on the picture's Commons / NASA page | verified |
+| 80 | c06p04 | living map | People in New Jersey: 1930 4,041,323, 1940 4,160,210, 1950 4,835,316, 1960 6,066,792, 1970 7,171,122, 1980 7,365,002; 570 areas from file:towns_nj.geojson | US Census Bureau, counts and estimates by municipality (geo/make_living.py) | own |
+| 81 | c06p05 | narration | It would have been a slow and quiet end, one street after another. | question, bridge or figure of speech | no claim |
+| 82 | c07p01 | narration | One of the men who played there was Brendan Byrne, who had become governor of New Jersey in 1974. | P33: S1, S4; governors.rutgers.edu/?p=7276 | verified |
+| 83 | c07p01 | narration | Another one was a writer named John McPhee, who had written a book about the pines and the people in them, and had finished it without much hope. | P33: S1, S4; governors.rutgers.edu/?p=7276 | verified |
+| 84 | c07p01 | on screen | Brendan Byrne in 2011 | title, date and description on the picture's Commons / NASA page | verified |
+| 85 | c07p02 | narration | On the eighth of February, 1979, he signed an order that froze new building in the pines, without waiting for the lawmakers, and almost all of his own lawyers were convinced that he was not allowed to do it. | V8: John Degnan, Rutgers p=7276 | attributed |
+| 86 | c07p03 | narration | The attorney general, who had to defend the order there, said later that he had expected to lose badly. | V8: John Degnan in his own words, Rutgers p=7276 | attributed |
+| 87 | c07p03 | narration | But the lawmakers were under pressure as well, because if the judges agreed with the governor, the freeze would stay, and nobody would have asked them. | P35: S6; governors.rutgers.edu/?p=7276; New Jersey Builders Association v. Byrne | verified |
+| 88 | c07p03 | narration | So in June, they had to make up their minds. | P35: S6; governors.rutgers.edu/?p=7276; New Jersey Builders Association v. Byrne | verified |
+| 89 | c07p04 | narration | When the session was finally over, the clock showed twelve minutes past three in the morning, and the forest had its law. | P36: S6 | verified |
+| 90 | c07p05 | narration | That law drew two lines on this map. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
+| 91 | c07p05 | narration | In the outer part, towns may still grow, but only in certain places. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
+| 92 | c07p05 | narration | In the inner part, on nearly three hundred thousand acres, new homes are almost completely forbidden. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
+| 93 | c07p05 | narration | Fifteen people watch over it, seven chosen by the governor, seven by the counties, and one by the government in Washington. | P37: S5, R1; nj.gov/pinelands/about/memb | verified |
+| 94 | c07p06 | on screen | Pitch pines on fire, Massachusetts, 2012 | title, date and description on the picture's Commons / NASA page | verified |
+| 95 | c08p01 | narration | This is what that looked like from space in April 2025. | question, bridge or figure of speech | no claim |
+| 96 | c08p01 | narration | The Jones Road fire burned more than fifteen thousand acres on the eastern side of the pines. | P39: F1; NASA Earth Observatory 154217 | verified |
+| 97 | c08p01 | narration | Thousands of people had to leave their homes, and for a while even the Garden State Parkway was closed, one of the main roads of the state. | P39: F1; NASA Earth Observatory 154217 | verified |
+| 98 | c08p01 | on screen | The fire at night, April 23, 2025 | title, date and description on the picture's Commons / NASA page | verified |
+| 99 | c08p01 | on screen | The smoke from space, April 2025 | title, date and description on the picture's Commons / NASA page | verified |
+| 100 | c08p02 | narration | That was a small one, compared with one weekend in April 1963. | question, bridge or figure of speech | no claim |
+| 101 | c08p02 | narration | In two days, about a hundred and eighty-three thousand acres burned, and that is almost as much land as all of New York City. | F2: 183,000 acres = 286 sq mi against 300.5 | own |
+| 102 | c08p02 | narration | Seven people died, and a hundred and eighty-six homes were gone. | P40: F2: 286 sq mi against 300.5 | verified |
+| 103 | c08p02 | on screen | The Jones Road fire, April 2025 | title, date and description on the picture's Commons / NASA page | verified |
+| 104 | c08p02 | chart | Acres burned: Jones Road fire, 2025 15300, One weekend in 1963 183000, All of New York City 192300 | F1, F2; New York City 300.5 sq mi = 192,300 acres (Census) | verified |
+| 105 | c08p02 | stat card | 186 homes: gone in two days, and seven people dead | F2 | verified |
+| 106 | c08p03 | narration | Many of these pines keep their cones shut for years, and only the heat of a fire opens them, so that the seeds fall on clean, bare sand. | P41: F4, F7 | verified |
+| 107 | c08p03 | narration | You can stand there among full-grown trees and look right over the top of them, because many are no taller than you are. | P41: F4, F7 | verified |
+| 108 | c08p04 | narration | The state's fire service has been doing it since 1928, because a small fire in February takes away the dry wood that a big fire would need in April. | P42: F3, F9 | verified |
+| 109 | c08p04 | narration | In early 2019 they burned more than twenty-two thousand acres that way, and in the winter of 2026 the snow held them up, so there is a lot left to do. | P42: F3, F9 | verified |
+| 110 | c08p04 | on screen | A controlled fire in Massachusetts, 2012 | title, date and description on the picture's Commons / NASA page | verified |
+| 111 | c08p04 | stat card | 22,000 acres: burned on purpose in early 2019 | F3, F9 | verified |
+| 112 | c08p05 | narration | Now put four hundred thousand people in there, as that old plan did, with their gardens and gas stations and schools. | question, bridge or figure of speech | no claim |
+| 113 | c08p05 | narration | So if you lived at the edge of this forest, what would you rather have, the smoke every winter, or one enormous fire that comes once in a lifetime? | question, bridge or figure of speech | no claim |
+| 114 | c08p05 | on screen | A controlled fire in Georgia, 2025 | title, date and description on the picture's Commons / NASA page | verified |
+| 115 | c08p05 | on screen | Smoke from a controlled fire, Maryland, 2012 | title, date and description on the picture's Commons / NASA page | verified |
+| 116 | c08p06 | narration | The fire is a suspect too, then, and it is the only one that keeps coming back. | question, bridge or figure of speech | no claim |
+| 117 | c08p06 | narration | There are a few people who may still turn on a new light in there. | R1, V9: cultural housing | verified |
+| 118 | c09p01 | narration | The land must have belonged to you or to your close family since the seventh of February, 1979, and that was the day before the governor signed his order. | P45: R1: Cultural Housing Eligibility Affidavit; nj.gov/pinelands/cmp/summary/ma | verified |
+| 119 | c09p01 | narration | You must have lived in the pines for five years, and you or your family for twenty. | P45: R1: Cultural Housing Eligibility Affidavit; nj.gov/pinelands/cmp/summary/ma | verified |
+| 120 | c09p01 | stat card | 1 DAY: before the governor signed his order | R1: affidavit 7 Feb 1979; S2: order of 8 Feb 1979 | verified |
+| 121 | c09p02 | narration | In 1913, a governor wanted to keep the people of these woods apart from everybody else. | P46: R1, F6 | verified |
+| 122 | c09p02 | narration | Today, the families who have been here long enough are almost the only ones who may still build a new house in the middle of them. | P46: R1, F6 | verified |
+| 123 | c09p03 | narration | That has already happened to more than fifty-five thousand acres. | P47: R2, F8 | verified |
+| 124 | c09p04 | narration | In 2026, the town of Jackson wanted to turn a golf course on the northern edge into more than fourteen hundred homes, and some of them were meant for people who cannot afford New Jersey's prices. | P48: T2, LIVE; nj.gov: Jackson update of 30 January 2026: 1,496 homes, 275 of them affordable | verified |
+| 125 | c09p05 | narration | Since 1980, New Jersey has gained more than two million people, and our three townships together have not gained a single one. | V11: Census 1980 4,437 -> 2025 3,712; New Jersey 7,365,011 -> 9,548,215 | own |
+| 126 | c09p05 | narration | But if you come in October, the middle of the dark hole turns bright red. | P49: Census 1980: 808 + 2,285 + 1,344 = 4,437 against 3,712 in 2025; New Jersey 7,365,011 -> 9,548,215; whyy.org; Special Agricultural Production Area | verified |
+| 127 | c09p05 | narration | Berries are welcome in there, because they never needed much more than sand and clean water. | P49: Census 1980: 808 + 2,285 + 1,344 = 4,437 against 3,712 in 2025; New Jersey 7,365,011 -> 9,548,215; whyy.org; Special Agricultural Production Area | verified |
+| 128 | c09p05 | living map | People in New Jersey: 1980 7,365,002, 1990 7,730,188, 2000 8,414,350, 2010 8,791,894, 2020 9,289,024, 2025 9,548,215; 570 areas from file:towns_nj.geojson | US Census Bureau, counts and estimates by municipality (geo/make_living.py) | own |
+| 129 | c10p01 | narration | They talked about it until twelve minutes past three in the morning, and then they left it off. | S6: session ended at 3:12 am | verified |
+| 130 | c10p02 | narration | And if you want to see a place right next door that lost its people without anybody deciding it, we have told the story of northern Pennsylvania too. | our video MIuwAvRDUgc, public on 17 January 2027 | own |
+| 131 | c10p02 | on screen | Photographed from the Space Station, 2010 | NASA ISS024-E-16051, 27 August 2010 | verified |
 
 ## Every other sentence (no number, date or name of a source in it)
 

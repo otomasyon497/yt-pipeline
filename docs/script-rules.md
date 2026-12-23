@@ -263,6 +263,10 @@ Two story pictures (2026-12-23, first used in New Jersey):
   quotation or a clipping never stands on an empty dark screen. The picture is of what the card talks about; a portrait (the speaker) stands sharp at the
   right with the text beside it, any other picture fills the screen, dark and soft. It makes no claim of its own, so it needs no caption, but same licences.
 
+- **One scene per video that looks hard to make** (user, 2026-12-23, praising San Luis Valley 8:12-8:22): real data that grows into a shape before the viewer's eyes with one running number, on
+  the sentence that says it. So far: every road of a county (`made.streets`; several counties "34029+34005"; `public: true` leaves out sand tracks and private roads so that empty land stays dark), 40 years
+  from space, the storm loop, the living map. 7-10 seconds, nothing else on the screen; at most two per video.
+
 How a photo sits on the screen (2026-12-22):
 
 - Order of work (user, 2026-12-22): text, locked -> voice, recorded -> every picture chosen for its sentence and cut on its word -> one render. Once

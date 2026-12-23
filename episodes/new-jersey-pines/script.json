@@ -1557,7 +1557,14 @@
        "type": "photo",
        "at": "After he died in",
        "photo": "File:Capitol of New Jersey in Trenton, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834727.jpg",
-       "on_screen_text": "New Jersey's State House, 1889"
+       "photo_framed": true,
+       "on_screen_text": "New Jersey's State House, 1889",
+       "photo_crop": [
+        0.012,
+        0.022,
+        0.985,
+        0.982
+       ]
       },
       {
        "type": "stat",
@@ -2397,7 +2404,7 @@
        "type": "film",
        "at": "was about to land",
        "film": "File:Hindenburg Explodes.webm",
-       "film_start": 2.0,
+       "film_start": 195.8,
        "film_year": 1937
       },
       {
@@ -9509,11 +9516,13 @@
       {
        "type": "photo",
        "at": "and millions of cranberries",
-       "photo": "File:Cranberrys beim Ernten.jpeg"
+       "photo": "File:Bobby Bennett (foreground) and Nicole Allen work at one of the Freetown Farm Bogs harvesting locations, by Carol M. Highsmith, 2019, from the Library of Congress - master-pnp-highsm-57600-57645a.tiff",
+       "photo_wide": 0.7,
+       "on_screen_text": "Cranberry harvest in Massachusetts"
       },
       {
        "type": "photo",
-       "at": "Berries are welcome in",
+       "at": "because they never needed",
        "photo": "File:Cranberries in hands 20170929-OSEC-LSC-2123 (36687305094).jpg",
        "photo_wide": 0.5
       }

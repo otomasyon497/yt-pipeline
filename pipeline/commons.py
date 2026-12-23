@@ -242,7 +242,7 @@ def negative(img: Image.Image) -> Image.Image:
 
 
 def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
-            restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None,
+            restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None, framed: bool = False,
             drawing: bool = False, min_long: int = MIN_LONG_SIDE) -> Image.Image:
     """The source photo cleaned for the screen: cropped, enlarged or rebuilt, its colours repaired, its quality checked.
     Blurry photos are refused (check_quality; only a note when not strict, for episodes made before the check);
@@ -250,7 +250,7 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
     UPSCALE_MIN_LONG is enlarged 4x with Real-ESRGAN first (photo_enhance.upscale), then checked like any other.
     crop (fractions left, top, right, bottom) keeps only that part, e.g. to cut a camera's date stamp off.
     restore=True (Shot.photo_restore): a soft large scan is shrunk and rebuilt 4x the same way, then checked.
-    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. min_long: smallest long side allowed (px).
+    faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. framed: Shot.photo_framed (see prepare). min_long: smallest long side allowed (px).
     drawing: Shot.photo_drawing: only its size is checked, because clean black lines on plain paper keep just half of their edges
     when shown twice as wide (0.50 by geometry), however sharp they are."""
     img = Image.open(src).convert("RGB")
@@ -326,7 +326,7 @@ def options(shot, upscale: bool) -> dict:
         return shot.get(name) if isinstance(shot, dict) else getattr(shot, name, None)
     return {"upscale": bool(upscale), "crop": of("photo_crop"), "restore": bool(of("photo_restore")),
             "faded": bool(of("photo_unfade")), "plate": bool(of("photo_negative")), "wide": of("photo_wide"),
-            "drawing": bool(of("photo_drawing"))}
+            "drawing": bool(of("photo_drawing")), "framed": bool(of("photo_framed"))}
 
 
 def panel(src: Path, out: Path, size: tuple[int, int], **kw) -> None:
@@ -343,7 +343,7 @@ def prepare(src: Path, out_main: Path, out_bg: Path, ref: str = "", **kw) -> str
     `kw`: see picture()."""
     img = picture(src, ref, **kw)
     ratio = img.width / img.height
-    mode = "cover" if 1.55 <= ratio <= 2.0 and img.width >= 1400 else "contain"
+    mode = "cover" if 1.55 <= ratio <= 2.0 and img.width >= 1400 and not kw.get("framed") else "contain"
     main = img.copy()
     main.thumbnail((int(WIDTH * 1.25), int(HEIGHT * 1.25)), Image.LANCZOS)
     main.save(out_main, "JPEG", quality=90)

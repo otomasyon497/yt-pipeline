@@ -277,6 +277,7 @@ How a photo sits on the screen (2026-12-22):
 
 - Order of work (user, 2026-12-22): text, locked -> voice, recorded -> every picture chosen for its sentence and cut on its word -> one render. Once
   `voice/` exists, `tools/episode_check.py` measures every shot on the recording itself: a photo with a title needs 3.0 s, a plain one 2.4 s.
+- `photo_framed: true`: an old card or print with words of its own near the edge stays whole, in a frame (New Jersey's State House, 1889).
 - `photo_wide` (0-1): today's landscapes, streets and animals fill the screen, keeping the band around that height. Old prints, portraits,
   posters, maps and paintings stay framed: that difference tells the viewer what is archive material.
 - `photo_restore` for a soft scan, `photo_unfade` for a pink 1970s slide, `photo_negative` for a photographer's glass plates.

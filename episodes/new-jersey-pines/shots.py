@@ -23,7 +23,7 @@ def ph(at, key, text=None, **kw):
         MISSING.append(key)
         return photo(at, "File:MISSING " + key, text, **kw)
     return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}),
-                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_wide": q["wide"]} if "wide" in q else {}),
+                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_wide": q["wide"]} if "wide" in q else {}), **({"photo_framed": True} if q.get("framed") else {}),
                  **({"photo_drawing": True} if q.get("drawing") else {}), **kw)
 
 
@@ -282,7 +282,7 @@ P("P21",
 P("P22",
   ph(0, "pine_sky", None),
   ph("It is this one", "hind2", "Lakehurst, New Jersey, May 6, 1937"),
-  film("was about to land", "File:Hindenburg Explodes.webm", 2.0, 1937),
+  film("was about to land", "File:Hindenburg Explodes.webm", 195.8, 1937),
   ph("Little more than half", "wreck", None),
   ph("The Navy had its", "akron_hangar", "The Navy's airship Akron in Lakehurst, 1931"))
 CRASH, BOMARC = (-74.3257, 40.0304), (-74.4408, 40.0333)
@@ -452,8 +452,8 @@ P("P49",
        step("and our three townships", highlight=[f("towns3", "red")])),
   ph("But if you come", "harvest", None),
   satm("Around Chatsworth, the farmers", v(near(-74.53, 39.775, 0.205), date="2022-10-22/2022-10-23")),
-  ph("and millions of cranberries", "red_harvest", None),
-  ph("Berries are welcome in", "cranberries", None))
+  ph("and millions of cranberries", "raking", "Cranberry harvest in Massachusetts"),
+  ph("because they never needed", "cranberries", None))
 # ================================================================== Somebody Chose the Dark
 P("P50",
   satm(0, {"view": near(-74.25, 39.95, 3.0), "layer": "night"}),

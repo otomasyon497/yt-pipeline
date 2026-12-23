@@ -463,9 +463,6 @@
   "file": "File:Cranberries in hands 20170929-OSEC-LSC-2123 (36687305094).jpg",
   "wide": 0.5
  },
- "red_harvest": {
-  "file": "File:Cranberrys beim Ernten.jpeg"
- },
  "blue_bowl": {
   "file": "File:Blueberries (3442291079).jpg"
  },
@@ -494,7 +491,14 @@
   ]
  },
  "capitol1900": {
-  "file": "File:Capitol of New Jersey in Trenton, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834727.jpg"
+  "file": "File:Capitol of New Jersey in Trenton, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834727.jpg",
+  "crop": [
+   0.012,
+   0.022,
+   0.985,
+   0.982
+  ],
+  "framed": true
  },
  "assembly": {
   "file": "File:New Jersey General Assembly.jpg",
@@ -580,5 +584,9 @@
  },
  "forest_house": {
   "file": "repo:episodes/new-jersey-pines/media/forest_house.jpg"
+ },
+ "raking": {
+  "file": "File:Bobby Bennett (foreground) and Nicole Allen work at one of the Freetown Farm Bogs harvesting locations, by Carol M. Highsmith, 2019, from the Library of Congress - master-pnp-highsm-57600-57645a.tiff",
+  "wide": 0.7
  }
 }

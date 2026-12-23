@@ -454,5 +454,84 @@
    1,
    0.98
   ]
+ },
+ "cranberries": {
+  "file": "File:Cranberries in hands 20170929-OSEC-LSC-2123 (36687305094).jpg",
+  "wide": 0.5
+ },
+ "red_harvest": {
+  "file": "File:Cranberrys beim Ernten.jpeg"
+ },
+ "blue_bowl": {
+  "file": "File:Blueberries (3442291079).jpg"
+ },
+ "blue_bush": {
+  "file": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg"
+ },
+ "blue_wild": {
+  "file": "File:Cranberry bog.jpg"
+ },
+ "fairmount": {
+  "file": "File:PH(1897) p32 PANORAMA FROM LEMON HILL OBSERVATORY, FAIRMOUNT PARK.jpg",
+  "crop": [
+   0.012,
+   0.02,
+   0.988,
+   0.975
+  ]
+ },
+ "statehouse_old": {
+  "file": "File:State Capitol of New Jersey at Trenton. Built 1794. Altered & enlarged 1845 & 46 - H. Whateley ; John Notman, Phila, archt. ; H. Whateley, del. ; T. Sinclair's lith., Philada. LCCN92507914.jpg",
+  "crop": [
+   0.04,
+   0.06,
+   0.96,
+   0.86
+  ]
+ },
+ "capitol1900": {
+  "file": "File:Capitol of New Jersey in Trenton, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834727.jpg"
+ },
+ "assembly": {
+  "file": "File:New Jersey General Assembly.jpg",
+  "wide": 0.55
+ },
+ "ironworks": {
+  "file": "File:Allentown Iron Works - 1860.jpg",
+  "restore": true
+ },
+ "burned_floor": {
+  "file": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+  "wide": 0.6
+ },
+ "sprout": {
+  "file": "File:Albany Pine Bush controlled burn.jpg",
+  "wide": 0.5
+ },
+ "house_pines": {
+  "file": "File:Company houses (6312502874).jpg",
+  "wide": 0.6
+ },
+ "pinelands": {
+  "file": "File:Pinelands (6312502904).jpg",
+  "wide": 0.5
+ },
+ "oak_pine": {
+  "file": "File:Oak-Pine (6312502898).jpg",
+  "wide": 0.5
+ },
+ "trail_dusk": {
+  "file": "File:Bass-River-State-Forest.jpg",
+  "wide": 0.5
+ },
+ "batsto_lake": {
+  "file": "File:Chamaecyparis thyoides Batsto NJ.jpg",
+  "wide": 0.55
+ },
+ "princeton": {
+  "file": "File:Corner of Nassau Street and Palmer Square, Princeton, 2007.jpg"
+ },
+ "capitol_day": {
+  "file": "File:NJ State House.JPG"
  }
 }

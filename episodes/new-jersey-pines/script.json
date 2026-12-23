@@ -708,7 +708,9 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING ironworks"
+       "photo": "File:Allentown Iron Works - 1860.jpg",
+       "photo_restore": true,
+       "on_screen_text": "Iron works in Allentown, Pennsylvania, 1860"
       },
       {
        "type": "map",
@@ -819,10 +821,6 @@
        "type": "photo",
        "at": "When the state bought",
        "photo": "File:Historic American Buildings Survey Nathaniel R. Ewan, Photographer May 7, 1937 EXTERIOR - WORKMAN'S HOUSE - Batsto Village, Typical Workman's Cottage, Batsto, Burlington County, NJ HABS NJ,3-BATO,2-1.tif",
-       "from_map": [
-        -74.6478,
-        39.6433
-       ],
        "on_screen_text": "A workman's house in Batsto, 1937",
        "photo_crop": [
         0.03,
@@ -1072,7 +1070,14 @@
       {
        "type": "photo",
        "at": "It drank from the",
-       "photo": "File:MISSING fairmount"
+       "photo": "File:PH(1897) p32 PANORAMA FROM LEMON HILL OBSERVATORY, FAIRMOUNT PARK.jpg",
+       "on_screen_text": "The Schuylkill in Philadelphia, 1897",
+       "photo_crop": [
+        0.012,
+        0.02,
+        0.988,
+        0.975
+       ]
       },
       {
        "type": "photo",
@@ -1082,7 +1087,8 @@
       {
        "type": "photo",
        "at": "And out in the",
-       "photo": "File:MISSING batsto_lake"
+       "photo": "File:Chamaecyparis thyoides Batsto NJ.jpg",
+       "photo_wide": 0.55
       },
       {
        "type": "map",
@@ -1514,8 +1520,8 @@
       {
        "type": "photo",
        "at": "After he died in",
-       "photo": "File:MISSING capitol1900",
-       "on_screen_text": "The State House in Trenton, about 1900"
+       "photo": "File:Capitol of New Jersey in Trenton, from the General Government and State Capitol Buildings series (N14) for Allen & Ginter Cigarettes Brands MET DP834727.jpg",
+       "on_screen_text": "New Jersey's State House, 1889"
       },
       {
        "type": "stat",
@@ -1526,7 +1532,7 @@
         "source": "",
         "note": "about ten dollars an acre"
        },
-       "backdrop": "File:MISSING pinelands"
+       "backdrop": "File:Pinelands (6312502904).jpg"
       },
       {
        "type": "photo",
@@ -1779,7 +1785,7 @@
           "label": "MOSS"
          },
          {
-          "photo": "File:MISSING blue_wild",
+          "photo": "File:Cranberry bog.jpg",
           "label": "BERRIES",
           "at": "and berries in the"
          },
@@ -2003,7 +2009,13 @@
       {
        "type": "photo",
        "at": "and that November, he",
-       "photo": "File:MISSING statehouse_old"
+       "photo": "File:State Capitol of New Jersey at Trenton. Built 1794. Altered & enlarged 1845 & 46 - H. Whateley ; John Notman, Phila, archt. ; H. Whateley, del. ; T. Sinclair's lith., Philada. LCCN92507914.jpg",
+       "photo_crop": [
+        0.04,
+        0.06,
+        0.96,
+        0.86
+       ]
       },
       {
        "type": "photo",
@@ -2120,7 +2132,7 @@
       {
        "type": "photo",
        "at": "She paid for every",
-       "photo": "File:MISSING blue_bush"
+       "photo": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg"
       },
       {
        "type": "signs",
@@ -2157,7 +2169,7 @@
         "label": "a name for the best blueberry",
         "source": ""
        },
-       "backdrop": "File:MISSING blue_ripe"
+       "backdrop": "File:Blueberries on branch.jpg"
       }
      ]
     },
@@ -2185,7 +2197,7 @@
       {
        "type": "photo",
        "at": "So the next time",
-       "photo": "File:MISSING blue_bowl"
+       "photo": "File:Blueberries (3442291079).jpg"
       }
      ]
     },
@@ -2430,7 +2442,7 @@
       },
       {
        "type": "map",
-       "at": "each in its own",
+       "at": "in its own concrete",
        "map": {
         "steps": [
          {
@@ -2733,15 +2745,15 @@
         "steps": [
          {
           "view": {
-           "lon": -74.4,
-           "lat": 39.69,
+           "lon": -74.345,
+           "lat": 39.715,
            "span": 0.4
           },
           "compare": {
-           "before": "2006-06-25/2006-07-20",
+           "before": "2005-06-01/2005-09-30",
            "after": "2007-05-24/2007-06-20",
            "source": "landsat",
-           "label_before": "2006",
+           "label_before": "2005",
            "label_after": "2007",
            "until": "and more than seventeen",
            "seconds": 1.8
@@ -2750,8 +2762,8 @@
          {
           "at": "and more than seventeen",
           "view": {
-           "lon": -74.4,
-           "lat": 39.69,
+           "lon": -74.345,
+           "lat": 39.715,
            "span": 0.4
           }
          }
@@ -2833,9 +2845,9 @@
           },
           "compare": {
            "before": "topo:DE_Wilmington_463183_1966_250000",
-           "after": "2023-06-01/2023-09-15",
+           "after": "2024-06-01/2024-10-10",
            "source": "landsat",
-           "label_after": "2023",
+           "label_after": "2024",
            "until": "and these people did",
            "seconds": 1.8
           }
@@ -3195,7 +3207,7 @@
       },
       {
        "type": "photo",
-       "at": "Atlantic City, just beyond",
+       "at": "City, just beyond the",
        "photo": "File:Atlantic City, aerial view.jpg"
       },
       {
@@ -7898,7 +7910,7 @@
       {
        "type": "photo",
        "at": "If somebody was going",
-       "photo": "File:MISSING princeton",
+       "photo": "File:Corner of Nassau Street and Palmer Square, Princeton, 2007.jpg",
        "on_screen_text": "Princeton, New Jersey"
       },
       {
@@ -7952,7 +7964,8 @@
       {
        "type": "photo",
        "at": "the people in them",
-       "photo": "File:MISSING pine_cones"
+       "photo": "File:Oak-Pine (6312502898).jpg",
+       "photo_wide": 0.5
       },
       {
        "type": "quote",
@@ -8051,7 +8064,9 @@
       {
        "type": "photo",
        "at": "But the lawmakers were",
-       "photo": "File:MISSING senate_rows"
+       "photo": "File:New Jersey Senate chamber.jpg",
+       "photo_wide": 0.5,
+       "on_screen_text": "The Senate chamber in Trenton"
       },
       {
        "type": "map",
@@ -8073,11 +8088,23 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "So in June, they",
-       "photo": "File:New Jersey Senate chamber.jpg",
-       "photo_wide": 0.5,
-       "on_screen_text": "The Senate chamber in Trenton"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.77,
+           "lat": 40.2205,
+           "span": 0.0125
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       }
       }
      ]
     },
@@ -8087,7 +8114,9 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING statehouse_night"
+       "photo": "File:New Jersey General Assembly.jpg",
+       "photo_wide": 0.55,
+       "on_screen_text": "The Assembly chamber in Trenton"
       },
       {
        "type": "clock",
@@ -8380,9 +8409,14 @@
        }
       },
       {
-       "type": "photo",
+       "type": "stat",
        "at": "Seven people died",
-       "photo": "File:MISSING chimney"
+       "stat": {
+        "value": "186 homes",
+        "label": "gone in two days, and seven people dead",
+        "source": ""
+       },
+       "backdrop": "File:FEMA - 30023 - Adm. Kempf and Forest Service in New Jersey.jpg"
       }
      ]
     },
@@ -8392,7 +8426,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING sprout"
+       "photo": "File:Albany Pine Bush controlled burn.jpg",
+       "photo_wide": 0.5
       },
       {
        "type": "photo",
@@ -8459,7 +8494,8 @@
       {
        "type": "photo",
        "at": "because a small fire",
-       "photo": "File:MISSING burned_floor"
+       "photo": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+       "photo_wide": 0.6
       },
       {
        "type": "stat",
@@ -8469,7 +8505,7 @@
         "label": "burned on purpose in early 2019",
         "source": ""
        },
-       "backdrop": "File:MISSING burn_low"
+       "backdrop": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg"
       },
       {
        "type": "map",
@@ -8686,7 +8722,7 @@
         "highlight": "Cultural Housing Provision",
         "source": "New Jersey Pinelands Commission"
        },
-       "backdrop": "File:MISSING house_pines"
+       "backdrop": "File:Batsto Village NJ - houses.jpg"
       },
       {
        "type": "document",
@@ -8696,7 +8732,7 @@
         "highlight": "since February 7, 1979",
         "source": "Condition 1 on the form"
        },
-       "backdrop": "File:MISSING house_pines"
+       "backdrop": "File:Batsto Village NJ - houses.jpg"
       },
       {
        "type": "stat",
@@ -8776,7 +8812,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING house_pines"
+       "photo": "File:Company houses (6312502874).jpg",
+       "photo_wide": 0.6
       },
       {
        "type": "board",
@@ -9093,7 +9130,7 @@
        "at": "The answer from the",
        "quote": "cannot reasonably be considered suitable",
        "author": "New Jersey Pinelands Commission, 2026",
-       "backdrop": "File:MISSING oak_pine"
+       "backdrop": "File:Pinus rigida Batsto NJ 2.jpg"
       },
       {
        "type": "map",
@@ -13760,15 +13797,6 @@
            "span": 0.205
           },
           "date": "2022-10-22/2022-10-23"
-         },
-         {
-          "at": 50,
-          "view": {
-           "lon": -74.53,
-           "lat": 39.775,
-           "span": 0.127
-          },
-          "date": "2022-10-22/2022-10-23"
          }
         ],
         "cut": true,
@@ -13778,8 +13806,14 @@
       },
       {
        "type": "photo",
+       "at": "and millions of cranberries",
+       "photo": "File:Cranberrys beim Ernten.jpeg"
+      },
+      {
+       "type": "photo",
        "at": "Berries are welcome in",
-       "photo": "File:MISSING cranberries"
+       "photo": "File:Cranberries in hands 20170929-OSEC-LSC-2123 (36687305094).jpg",
+       "photo_wide": 0.5
       }
      ]
     }
@@ -13850,7 +13884,7 @@
       {
        "type": "photo",
        "at": "But the last hand",
-       "photo": "File:MISSING capitol_night"
+       "photo": "File:NJ State House.JPG"
       },
       {
        "type": "map",
@@ -13899,7 +13933,8 @@
       {
        "type": "photo",
        "at": "And if you had",
-       "photo": "File:MISSING trail_dusk"
+       "photo": "File:Bass-River-State-Forest.jpg",
+       "photo_wide": 0.5
       },
       {
        "type": "map",

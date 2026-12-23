@@ -396,6 +396,7 @@ class Plan:
     warnings: list = field(default_factory=list)
     episode_dir: Path | None = None
     pins: set = field(default_factory=set)  # names of every place marked in the shot being built (its areas go unnamed)
+    quiet: list = field(default_factory=list)  # (from, to) frames of the shots that want no background names (MapSpec.names)
 
     @property
     def view(self):
@@ -1206,6 +1207,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         if si > 0 and not spec.keep:
             plan.clear(sub["startFrame"], grace=round(MIN_VISIBLE * FPS))
         sub_end = sub["startFrame"] + sub["frames"]
+        if not spec.names:
+            plan.quiet.append((sub["startFrame"], sub_end))
         plan.pins = {(p.name if p.label is None else p.label).strip().lower() for s in spec.steps for p in s.places} - {""}
         for j, (step, f) in enumerate(zip(spec.steps, sub["steps"])):
             nxt = sub["steps"][j + 1] if j + 1 < len(sub["steps"]) else None
@@ -1267,8 +1270,16 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     lived = [(e, geo.to_unit(shapely.union_all([shapely.make_valid(shape(f["geometry"])) for f in json.loads(
         (plan.episode_dir / "geo" / e.data["spec"].file[5:]).read_text(encoding="utf-8"))["features"]])))
         for e in plan.elements if e.kind == "living"]
+    wide = max((c["w"] for c in plan.cams), default=0)
+
+    def words(c):
+        """The ground a background name covers (its letters about 0.9 % of the view each): "PENNSYLVANIA" lay across the lights of Philadelphia."""
+        half, up = 0.005 * wide * len(c["text"]), 0.012 * wide
+        return shapely.box(c["x"] - half, c["y"] - up, c["x"] + half, c["y"] + up)
+
     out_elements += [c for c in _context_labels(plan, frames)
-                     if not any(c["in"] < e.end and c["out"] > e.start and shapely.contains_xy(g, c["x"], c["y"]) for e, g in lived)]
+                     if not any(c["in"] < e.end and c["out"] > e.start and g.intersects(words(c)) for e, g in lived)
+                     and not any(c["in"] < to - 6 and c["out"] > from_ + 6 for from_, to in plan.quiet)]
 
     # Imagery: a world image under everything, plus a sharper one around each distinct camera view.
     raster_layer = "day" if style == "satellite" else "relief"

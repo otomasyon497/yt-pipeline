@@ -2341,3 +2341,18 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-23 11:55 TR: SALTON SEA UPLOADED: https://youtu.be/dd_VZPd2UvM (4K, private, public 2027-02-07T23:00:00Z). Still by hand in Studio: A/B covers (A, B, C) + end screen; teaser quiz 7 Feb 20:00 TR + video card 8 Feb 02:30 TR
   (ask the user before scheduling posts).
 - New Jersey living map data: build/njp/pop3090.json now has all 568 towns 1930-1990 (sums match the 21 counties within 11 people); names cut off at 22 characters. make_living.py: join by the first 22 characters.
+- 2026-12-23 11:59 TR: SALTON SEA COMPLETE in Studio: A/B test with covers A, B, C saved; end screen saved and looked at again (Mojave, best for viewer, subscribe; 17:11 to the end, boxes inside the neon frames);
+  private, public 2027-02-07T23:00:00Z, 17:20, 4K. Left: teaser quiz + video card (ask the user first), pinned comment after publish.
+- 2026-12-23 12:15 TR: Eastern Montana's render 51272198206 fetched and checked (17:54.8, chapter card "The Crowd Was the Accident" right), but at 0:47-0:52 the chapter's name stood on the rain map's key: fixed in MapBlock (a map's key
+  waits until the chapter card is gone) and rendered again (the run after this line). The first chapter is now "The Middle of Nowhere" in script.json too. AFTER IT: fetch -Delete, look at 0:48-0:54, frame_audit --approve, upscale_4k,
+  yt_upload dry run, upload with --publish-at 2027-02-14T23:00:00Z, Studio (covers A/B/C, end screen box 1 = New Mexico ZWFjF4tT0jM).
+- Living map look "lights" (schema/maps/Living.tsx) written for New Jersey; local test: episodes/njp-open-test (build/njp/open_test.py; never commit), stills in build/njp-open-test/stills.
+- 2026-12-23 12:36 TR: New Jersey: the living map of lights WORKS (stills looked at: 1930-1980 and 1980-2025, the three townships stay dark; panel left/right free). New: MapSpec `names: False` (no background names), night photograph on a bigger
+  canvas (make_night_photo.py), geo/hole_ring (white ring), geo/nyc_over (New York's LAND, 298.6 sq mi, laid over the townships at the same scale), second test episodes/njp-open-test (build/njp/open_test.py). The state is flat: maps with
+  `satellite: True` / script map_terrain False (the forest itself is the dark green), not the height relief.
+- PICTURES FOUND (Commons, free; lists build/njp/pics/c.json, d.json, e.json = searches): Jones Road Fire from space as VIDEO "Jones Road Fire Burns Over Multiple Days (CIRA 2025-04-24 - nolabels).webm"; "New Jersey Senate chamber.jpg"
+  (CC BY 2024); State House 2026 (55142365455, Portico 55141082862, Annex 55141976606 = the Supreme Court's seat until 1982: check); Hughes Justice Complex (55141085347); "Cranberry harvest in New Jersey" and K4418-6 (USDA);
+  CIM-10 Bomarc missile battery / on launch pad; Warthogs train at Warren Grove Range 120919-F-AL508-073/077/103; F-16 releases a flare over Grand Bay 2016; "Time-lapse- Using drip torch for prescribed burn (37896304436).webm" (PD video);
+  PSM V85 D349 pitch pine near Lakehurst 1914; Flooded forest in the Pine Barrens, February 2021 (CC0); LandingCreekNorth... (CC0 2021); Lewis Hine Whites Bog 1910 (NARA 523266 general view); 1938 cranberry bog FSA 8a10151;
+  Hindenburg disaster (24 usable + "Hindenburg Explodes.webm"); USS Los Angeles / Akron at Lakehurst; Fielder LCCN2014701799; Joseph Wharton portrait 1906; Batsto 71; Boeing 2707 NARA 17468533 / Proposed United States SST;
+  Atlantic City 1978 and 1985 (Margolies, LoC); Brendan Byrne 2011 (CC BY) and 1949; no free photo of John McPhee.

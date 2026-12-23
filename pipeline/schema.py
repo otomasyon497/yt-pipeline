@@ -377,6 +377,8 @@ class MapSpec(BaseModel):
     # Satellite imagery although the script uses map_terrain (2026-12-14): before/after wipes, close views of a mine or a
     # town. One map block is all satellite or all terrain, so give the first shot of the block "cut" as well.
     satellite: bool = False
+    # False: no quiet names of states and towns in the background, only the shot's own (a night photograph, a map of lights; New Jersey, 2026-12-23)
+    names: bool = True
     steps: list[MapStep] = Field(default_factory=list)
     # v2 shorthand (one step): countries to highlight + labelled points
     highlight: list[str] = Field(default_factory=list)

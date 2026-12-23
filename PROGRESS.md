@@ -2266,3 +2266,9 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-23 06:20 TR: San Luis covers: A "40,000 LOTS / NO CITY" (own street plan, media/street_plan.jpg), B "5 ACRES / NO WATER" (white empty house, CC BY 2.0); C planned: aerial of the empty loop streets
   "WHERE ARE / THE HOUSES?" (same picture as the first frame; from the NAIP view -105.503,37.253). Running in the background: photo check (build/slv_pics/check.txt), test clip prepare (build/slv_pics/test_list.txt).
   Still to do: rival grid + competitors.md, naip_store + commit, frames of the test clip, then the ONE render.
+- 2026-12-23 06:35 TR: San Luis Valley, pictures finished on the PC side: `episode_check` OK; all 73 photographs passed the render's own check on GitHub (photo_probe run 51236136577).
+  NEW in the shared pipeline: map step `streets` (net of light over an aerial photograph: schema.Streets, maps._street_net, MapBlock.StreetNet, tools/streets_geo.py --seen; the opening of San Luis uses it),
+  `tools/naip_store.py <slug> --collect` (all aerial views of the real episode in minutes, no other picture is made), satellite readers wait out a network break (sentinel.READ_WAITS), schema refuses unknown highlight
+  colours. Covers A/B/C + rival grids drawn (B now "SOLD / STILL EMPTY": the nearest rival's cover also says "NO WATER"); competitors.md written (a rival has almost our title since 30 Oct: choose the title before the upload).
+  NEXT: collector done -> commit assets/naip -> storyboard on GitHub (`gh workflow run render.yml -f slug=san-luis-valley -f storyboard=true`) -> look at the frames -> ONE full render. Then delete
+  episodes/slv-test and episodes/slv-open-test (test clips, never committed).

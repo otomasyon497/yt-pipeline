@@ -39,11 +39,11 @@
    "place": "COLORADO, USA",
    "lines": [
     {
-     "t": "5 ACRES",
+     "t": "SOLD",
      "color": "white"
     },
     {
-     "t": "NO WATER",
+     "t": "STILL EMPTY",
      "color": "yellow"
     }
    ],

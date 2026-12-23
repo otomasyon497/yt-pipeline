@@ -2950,6 +2950,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:DESERT REAL ESTATE - NARA - 549039.jpg",
+       "photo_restore": true,
        "photo_unfade": true,
        "on_screen_text": "Desert land for sale in California, 1972",
        "photo_crop": [

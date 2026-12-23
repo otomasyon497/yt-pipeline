@@ -1,2 +1,2 @@
-# San Luis Valley, 2026-12-23: every photograph exactly as the render will check it
-e:san-luis-valley
+# San Luis Valley, 2026-12-23: the one refused picture again, rebuilt (photo_restore)
+e:san-luis-valley c05p02s01

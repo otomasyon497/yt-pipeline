@@ -229,6 +229,9 @@ full-screen charts first, then photos that only fill time.
    first year) or teal (more) while the year runs, with the total and its curve in a panel. `python tools/county_series.py MT "Garfield,..."
    --out ...` writes the numbers. A later step `{"at": "By 1960", "year": 1960}` makes the year arrive on its word. Leave the panel's 39 % of
    the frame free, give it 7 s or more, and start after the last border change. Say "green" for teal.
+   `"look": "lights"` (New Jersey, 2026-12-23): the values are people per square mile and the areas light up like towns at night, from dark (20) to bright
+   (10,000), with the number of people as `total`. For a place that stays empty while everything around it fills up: put its outline on top (`highlight`,
+   only a line is drawn there). Example with a century of 564 towns: episodes/new-jersey-pines/geo/make_living.py.
 7. **Every road of a county** `{"type": "film", "made": {"kind": "streets", "county": "08023", "view": {...}}}` (2026-12-23): the roads of the
    Census (TIGER/Line, each road once) grow out of the main roads as glowing lines while a counter of miles runs up to the measured
    total. For empty subdivisions, ghost suburbs, oil field grids. 8-12 s; once per video; the net fills the height of the frame.
@@ -257,6 +260,10 @@ How a photo sits on the screen (2026-12-22):
   (about 15 min for a new episode) and says REFUSED for those it would not take; `e:<slug> c02p06s04,c08p08s02b3` checks only these. The
   render itself now checks all photos before it draws the first map (2026-12-22: seven refused ones were only reported after 97 minutes).
   A soft picture: another scan of the same thing first (poster: 0.61 at NARA, 0.92 at the French National Library), then `restore`.
+
+Maps without the quiet background names (2026-12-23): `"map": {"names": false, ...}` for a night photograph or a map of lights; the shot's own `places` stay.
+An episode's own night photograph (`geo/night_photo.webp` + `.json`: a picture from the Space Station laid on the ground) takes the place of NASA's night map
+wherever it covers the view (how it was fitted: episodes/new-jersey-pines/geo/make_night_photo.py).
 
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.
 

@@ -1117,7 +1117,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	// On the rain map the colours outside the region carry the message and must match the legend: hardly any dimming there.
 	// Over a living map of lights (New Jersey) a region is only its outline: dimming or hatching would change the colours that carry the message.
 	const lights = Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' && el.look === 'lights' ? visible[i] : 0)));
-	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain) * (1 - lights);
+	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain) * (1 - 0.75 * night) * (1 - lights); // at night the lights are the picture: hardly dimmed
 
 	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
 	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
@@ -1296,7 +1296,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 								</pattern>
 							</defs>
 							{isComparison(el) ? (
-								<path d={d} fill="#ffffff" fillOpacity={0.1 * fill} />
+								<path d={d} fill="#ffffff" fillOpacity={0.1 * fill * (1 - night)} />
 							) : (
 								<>
 									<path d={d} fill={color} fillOpacity={0.06 * fill} />
@@ -1305,8 +1305,8 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 							)}
 							<g clipPath={`url(#${uid}clip${i})`}>
 								{/* Inner glow along the edge (the outer half of the strokes is clipped away). */}
-								<path d={d} fill="none" stroke={color} strokeOpacity={0.16 * fill} strokeWidth={26 * S} strokeLinejoin="round" />
-								<path d={d} fill="none" stroke={color} strokeOpacity={0.26 * fill} strokeWidth={10 * S} strokeLinejoin="round" />
+								<path d={d} fill="none" stroke={color} strokeOpacity={0.16 * fill * (isComparison(el) ? 1 - night : 1)} strokeWidth={26 * S} strokeLinejoin="round" />
+								<path d={d} fill="none" stroke={color} strokeOpacity={0.26 * fill * (isComparison(el) ? 1 - night : 1)} strokeWidth={10 * S} strokeLinejoin="round" />
 								{inner ? <path d={inner} fill="none" stroke="#ffffff" strokeOpacity={0.5 * fill} strokeWidth={1.3 * S} strokeLinejoin="round" /> : null}
 							</g>
 						</g>

@@ -2258,3 +2258,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   (4:17, 13:11) -> QuoteScene now drifts like the number cards; render started again: run 51228670103. render_check hears swallowed phrases by their loudest
   word now (Salton Sea: OK). San Luis Valley: opening A picked by the user (streets without houses), text 2,987 words with a source for all 163 sentences,
   script.json without pictures; NEXT: the user's OK for the text -> voice (about 6,970 credits of 51,746) -> pictures by hand on the recorded words.
+- 2026-12-23 06:15 TR: San Luis Valley: the user approved the text and the voice ("Evet, seslendir"). VOICE DONE (48 paragraphs, 957 s of speech, about 16.5-17 min; about 6,970 credits), text LOCKED.
+  New moving picture kind "streets" (pipeline/moving.py: every road of a county draws itself with a counter of miles; docs/script-rules.md no. 7). STAGE 2 written: 162 shots on their words
+  (episodes/san-luis-valley/shots.py, media/picks.json, geo/make_extra.py), check clean but for the photo pass (running). Test clip episodes/slv-test (all maps and aerial views, no photos) is being prepared on the
+  PC: then `tools/naip_store.py slv-test` + commit assets/naip (GitHub cannot fetch the aerial photographs), look at the frames, delete episodes/slv-test, ONE full render.
+  Montana render 51228670103 still running (started 05:30 TR).

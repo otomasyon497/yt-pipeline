@@ -2,7 +2,11 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, display, easeOut} from '../theme';
 import type {ShotData} from '../types';
+import {CardDrift} from '../components/CardDrift';
+import {Graticule} from '../components/Graticule';
 
+// Same ground as the number cards (glow, faint grid, slow drift): the two quotes of Eastern Montana stood still for 5 s each
+// (4:17 and 13:11, render_check 2026-12-23).
 export const QuoteScene: React.FC<{scene: ShotData}> = ({scene}) => {
 	const frame = useCurrentFrame();
 	const words = (scene.quote ?? '').split(' ');
@@ -11,7 +15,11 @@ export const QuoteScene: React.FC<{scene: ShotData}> = ({scene}) => {
 	const authorAt = Math.min(14 + words.length * 4 + 8, Math.floor(scene.durationFrames * 0.7));
 	const authorP = easeOut((frame - authorAt) / 18);
 	return (
-		<AbsoluteFill style={{backgroundColor: colors.bg, justifyContent: 'center', alignItems: 'center'}}>
+		<AbsoluteFill style={{backgroundColor: colors.bg}}>
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 25% 30%, rgba(245,166,35,0.10), transparent 60%)'}} />
+			<Graticule />
+			<CardDrift>
+			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
 			<div style={{width: 1400, textAlign: 'left', position: 'relative'}}>
 				<div style={{fontFamily: display, fontSize: 340, color: colors.accent, lineHeight: 0.8, opacity: markP, height: 170}}>“</div>
 				<div style={{fontFamily: body, fontWeight: 700, fontSize: 68, lineHeight: 1.3, color: colors.text}}>
@@ -28,6 +36,8 @@ export const QuoteScene: React.FC<{scene: ShotData}> = ({scene}) => {
 					</div>
 				) : null}
 			</div>
+			</AbsoluteFill>
+			</CardDrift>
 		</AbsoluteFill>
 	);
 };

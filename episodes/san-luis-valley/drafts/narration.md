@@ -1,7 +1,7 @@
 # Why Almost Nobody Lives in Colorado's San Luis Valley - narration draft 2 (2026-12-22)
 
 Draft for the user's review (text not locked; no voice yet). Sources in [brackets] point to research.md (S1-S9) and are stripped for the
-voice. [ASK] = engagement question. The opening is one of three (openings.md); the user picks. Hook guide 22-27: no list after the
+voice. [ASK] = engagement question. Opening A of three (openings.md), picked by the user on 2026-12-22. Hook guide 22-27: no list after the
 question, one loop ("put the pieces back together", paid in chapter 6), reason one opens on the present day.
 LIVE facts, check again before the voice and before publishing: the aquifer (P10), the water trial (P12), the pipeline plan (P22), the fence case (P40).
 
@@ -22,6 +22,7 @@ P4: On the third of January, 2013, Alamosa was the coldest place in the whole Un
 P5: The map shows you why. The floor of the valley is about seven and a half thousand feet high, which is already two thousand feet above Denver, and mountains stand around it on three sides like the rim of a bowl. At night the cold air slides down the slopes, because it is heavier than warm air, and it collects at the bottom and stays there. [S1]
 
 P6: It is dry as well. About seven and a half inches of rain and snow fall here in a normal year, and that is almost exactly what Phoenix gets. [ASK] So if you had to pick one of these two deserts, which one would it be, the one that burns in July or the one that freezes in January? [S1: Alamosa 7.41 in, Phoenix 7.22 in]
+[ASK card: "The desert that burns, or the one that freezes?"]
 
 P7: Either way, the last animal you would expect up here is an alligator, and there they are. North of Alamosa, a family that raised fish for a living brought in a hundred young alligators in 1987, to eat the fish that died. One winter morning, at eighteen below zero, one of them was filmed resting quietly in its pond. The owner says that they are warmer here in winter than they would be in Florida, because the water comes out of a well two thousand feet deep, and it is eighty-seven degrees all year round. [S9]
 
@@ -38,6 +39,7 @@ P11: The farmers know this better than anyone. Several hundred of them voted to 
 P12: Now there is a deadline. If the water is not back near its old level by 2031, the state can shut down wells by force, and a hundred and sixty thousand acres of fields depend on them. In the summer of 2026, farmers stood against farmers in a courtroom for about four weeks, over a plan that would let them pump only as much as the river brings in. [S2, LIVE: trial 29 June to late July 2026, Judge Michael Gonzales]
 
 P13: On the last day, the judge told them that not everybody would be happy with his decision, and that "we need to change the things we've been doing." When we finished this video, he had not decided yet. [ASK] If you were that judge, what would you protect first, the farms that are there today, or the water that is left under them? [S2, LIVE: Alamosa Citizen 27 July 2026]
+[ASK card: "What would you protect first: the farms or the water?"]
 
 P14: You may be wondering why they do not simply take more from the river. The Rio Grande begins in the mountains on the left side of this map, and it flows right past these fields. But in 1938 Colorado signed a contract with New Mexico and Texas. Ever since, a share of the river has to flow on to them, and in a very wet year that can be up to sixty percent. [S2: Rio Grande Compact, 53 Stat. 785]
 
@@ -60,6 +62,7 @@ P21: From that day on, nobody could sell the water under it to a city. If you cl
 P22: It did not stay quiet for long. In 2021 a third company offered water from this valley to Douglas County, a fast-growing place just south of Denver, and asked it for twenty million dollars of Covid relief money. The county said no in 2022, and a year later five of the six counties in the valley joined up against plans like this one. As far as we could find out, not one mile of that pipeline has been built. [S3, LIVE]
 
 P23: [ASK] Now imagine that one of these farms is yours. Somebody offers you more for the water than you could ever earn with potatoes. Would you sell, or would you stay and fight?
+[ASK card: "Would you sell the water, or stay and fight?"]
 
 P24: That question was about the water. But when the first water company came, another sale had already been going on for years, and it was much bigger, because this one was about the land itself.
 
@@ -96,6 +99,7 @@ P37: The ones who stayed went to court in 1981. It took them until 2002, but the
 P38: That somebody is now a billionaire named William Harrison, who bought the ranch in 2017. Three years later, a new fence began to grow along its edge, and parts of it are more than eight feet high. About twenty miles were standing when a judge stopped the work in 2023. A study that both sides had ordered together says that five feet would be enough to hold the ranch's bison, and that the fence gets in the way of about thirty kinds of animals. The case is still open. [S5, LIVE: Colorado Sun, 6 July 2026]
 
 P39: [ASK] So who should have the last word about that mountain, the man who paid for it, or the families who were promised it first? Whatever you think, at the foot of it there is a town that is older than the state of Colorado, and it has an answer of its own.
+[ASK card: "Who should have the last word about the mountain?"]
 
 ## 6. The Ones Who Stayed (calm)
 

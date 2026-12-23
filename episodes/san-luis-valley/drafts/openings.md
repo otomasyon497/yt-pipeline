@@ -1,5 +1,7 @@
 # San Luis Valley: three openings (2026-12-22, hook_check scores with the two paragraphs that follow; the user picks one)
 
+THE USER PICKED A on 2026-12-22 (no reaction sentence added).
+
 A (11/11) - the streets without houses (in narration.md now):
 Look down at this corner of Colorado's San Luis Valley, and you would think somebody is building a city. There are straight streets and neat loops, and even an Eleventh Street, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley?
 

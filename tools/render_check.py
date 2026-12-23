@@ -7,7 +7,7 @@ Salton Sea, 2026-12-22: the user saw pictures standing still at 1:34 and 2:22 an
 Each of these can be measured:
   still    4 s or more without movement (ffmpeg freezedetect)
   holes    the sound under HOLE dB for a moment inside the narration (music gone while the voice pauses)
-  quiet    three words more than QUIET dB under the words within 4 s around them (a phrase the narrator swallowed)
+  quiet    the loudest of three words more than QUIET dB under the words within 4 s around them (a swallowed phrase)
   loudness integrated level and true peak
   --maps   the last clear frame of every map on contact sheets: names lost, cut by the edge, or lying across a line
 Exit code 1 when something needs a look.
@@ -24,7 +24,8 @@ from pathlib import Path
 import numpy as np
 
 FPS, RATE = 24, 16000
-STILL, HOLE, QUIET = 4.0, -50.0, -8.0  # the phrase the user heard at 15:00 measured -8.4
+STILL, HOLE, QUIET = 4.0, -50.0, -6.5  # "and it might" of Salton Sea (15:00, heard by the user) measured -8.3, the next phrase -2.2
+SOUNDING = -42.0  # dB: under it a word's time holds only the music and the pause
 LOUD = {"lufs": r"I:\s+(-?[\d.]+) LUFS", "peak": r"Peak:\s+(-?[\d.]+) dBFS"}
 VIDEOS = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Videos" / "yt-pipeline"
 
@@ -72,18 +73,26 @@ def holes(x: np.ndarray, first: float, last: float) -> list:
     low = np.where((db < HOLE) & (t > first) & (t < last))[0]
     out = []
     for run in np.split(low, np.where(np.diff(low) > 1)[0] + 1) if len(low) else []:
-        out.append((float(t[run[np.argmin(db[run])]]), float(db[run].min()), len(run) * hop / RATE))
+        if len(run) * hop / RATE >= 0.2:  # shorter ones are the plain pause between two sentences
+            out.append((float(t[run[np.argmin(db[run])]]), float(db[run].min()), len(run) * hop / RATE))
     return out
 
 
 def quiet(x: np.ndarray, words: list) -> list:
-    """(dB against its surroundings, time, text) of every run of three words, quietest first."""
+    """(dB against its surroundings, time, text) of every run of three words, quietest first. The loudest word of the run
+    counts: "at the bank" has two weak words and one at full level, and nobody misses it; a swallowed phrase has none."""
     s = np.array([w["start"] / FPS for w in words])
     e = np.array([max(w["end"], w["start"] + 2) / FPS for w in words])
-    c = np.concatenate([[0.0], np.cumsum(x ** 2)])
-    at = lambda t: np.clip((t * RATE).astype(int), 0, len(x))
-    energy = np.concatenate([[0.0], np.cumsum(c[at(e)] - c[at(s)])])
-    spent = np.concatenate([[0.0], np.cumsum(e - s)])
+    # Only the sounding part of a word counts: "bank." at 5:46 of Eastern Montana was given 0.4 s of the pause after it, and
+    # a phrase at its normal level was reported 10 dB down (2026-12-23).
+    hop = RATE // 100
+    p = (x[: len(x) // hop * hop].reshape(-1, hop) ** 2).mean(1)
+    on = p > 10 ** (SOUNDING / 10)
+    ce, ct = (np.concatenate([[0.0], np.cumsum(v)]) for v in (p * on * hop, on / 100.0))
+    at = lambda t: np.clip((t * 100).astype(int), 0, len(p))
+    word_e, word_t = ce[at(e)] - ce[at(s)], ct[at(e)] - ct[at(s)]
+    level = np.where(word_t > 0.03, word_e / np.maximum(word_t, 1e-6), 1e-9)
+    energy, spent = (np.concatenate([[0.0], np.cumsum(v)]) for v in (word_e, word_t))
     out = []
     for i in range(len(words) - 2):
         if s[i + 2] - s[i] > 2.0:
@@ -91,8 +100,8 @@ def quiet(x: np.ndarray, words: list) -> list:
         a, b = np.searchsorted(s, s[i] - 4), np.searchsorted(s, e[i + 2] + 4)
         own_e, own_t = energy[i + 3] - energy[i], spent[i + 3] - spent[i]
         rest_e, rest_t = energy[b] - energy[a] - own_e, spent[b] - spent[a] - own_t
-        if rest_t > 1 and own_e > 0:
-            out.append((10 * np.log10(own_e / own_t / (rest_e / rest_t)), float(s[i]), " ".join(w["text"] for w in words[i:i + 3])))
+        if rest_t > 1:
+            out.append((10 * np.log10(level[i:i + 3].max() / (rest_e / rest_t)), float(s[i]), " ".join(w["text"] for w in words[i:i + 3])))
     return sorted(out)
 
 

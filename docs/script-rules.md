@@ -267,6 +267,12 @@ Two story pictures (2026-12-23, first used in New Jersey):
   the sentence that says it. So far: every road of a county (`made.streets`; several counties "34029+34005"; `public: true` leaves out sand tracks and private roads so that empty land stays dark), 40 years
   from space, the storm loop, the living map. 7-10 seconds, nothing else on the screen; at most two per video.
 
+Before a render, every photo must have passed (New Jersey, 2026-12-23: six refused after 40 minutes, the user got GitHub's error mail):
+- `tools/episode_check.py` judges photos with the render's own function. A FIX line stops the episode: change the crop or the picture, never "accept" it.
+- Lines with "TEST IT FIRST" (photo_restore) are judged on the runner only: put `e:<slug>` into tools/photo_probe.txt, run tools.yml with photo_probe, read the report, then render.
+- A family tree, plan or printed chart: `"drawing": true` in picks.json (`photo_drawing`). A 3-picture board shows portraits: give the panel a portrait crop (`"panel"`).
+- An unknown field name in a script is an error (schema.py); a caption field is `on_screen_text`.
+
 How a photo sits on the screen (2026-12-22):
 
 - Order of work (user, 2026-12-22): text, locked -> voice, recorded -> every picture chosen for its sentence and cut on its word -> one render. Once

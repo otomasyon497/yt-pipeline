@@ -2378,3 +2378,8 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-23 14:33 TR: SAN LUIS VALLEY UPLOADED: https://youtu.be/BrVYtTEzFZI (4K, private, public 2027-02-21T23:00:00Z = 22 Feb 02:00 TR; playlists + English captions set). Studio: A/B cover test saved (starts when public).
   Still open: end screen (Studio opens it after processing). Eastern Montana's upload started 14:32 (build/checks/up_emt.sh). A 4K upload takes about 25 minutes (2.7 MB/s).
 - 2026-12-23: shared: an unknown field name in a script stops the build (schema.py, extra="forbid"): New Jersey's caption had been dropped silently. `tools/local_stills.py` needs no photo shots on this PC (torch is only on the runner).
+- 2026-12-23 14:57 TR: EASTERN MONTANA UPLOADED: https://youtu.be/mkJ3FwHjoCY (4K, private, public 2027-02-14T23:00:00Z = 15 Feb 02:00 TR). Studio done for San Luis Valley and Eastern Montana: A/B test of three covers, end screen
+  (New Mexico + best for the viewer + subscribe), both read back after a reload.
+- 2026-12-23 14:55 TR: the preview run of New Jersey failed (GitHub mailed the user): six photos refused after 40 minutes. Causes: `photo_wide` was not judged by the local check; pictures with `restore` are only judged on the runner; line drawings
+  fail the edge measure by geometry (0.50). Corrected in the shared pipeline (commons.picture is now the judge in tools/episode_check.py, `photo_drawing`, light sharpening just under the line). Final render = run 51326030380
+  (commit 3714d78, started 14:55). RULE: a FIX line of episode_check is never "accepted"; pictures marked "TEST IT FIRST" go through tools.yml photo_probe (e:<slug>) before the render.

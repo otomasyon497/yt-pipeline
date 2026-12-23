@@ -1,0 +1,168 @@
+{
+ "text": "So every drop in this valley already had somebody's name on it. Then, in 1986, a man came along with a plan, and he believed that there was plenty left.",
+ "text_hash": "5042324d26ca3da6",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "every",
+   0.4,
+   0.64
+  ],
+  [
+   "drop",
+   0.8,
+   1.04
+  ],
+  [
+   "in",
+   1.12,
+   1.2
+  ],
+  [
+   "this",
+   1.28,
+   1.36
+  ],
+  [
+   "valley",
+   1.44,
+   1.84
+  ],
+  [
+   "already",
+   1.92,
+   2.4
+  ],
+  [
+   "had",
+   2.52,
+   2.64
+  ],
+  [
+   "somebody's",
+   2.8,
+   3.28
+  ],
+  [
+   "name",
+   3.4,
+   3.52
+  ],
+  [
+   "on",
+   3.6,
+   3.68
+  ],
+  [
+   "it.",
+   3.76,
+   4.24
+  ],
+  [
+   "Then,",
+   4.32,
+   4.72
+  ],
+  [
+   "in",
+   4.8,
+   4.88
+  ],
+  [
+   "1986,",
+   4.96,
+   6.08
+  ],
+  [
+   "a",
+   6.12,
+   6.16
+  ],
+  [
+   "man",
+   6.24,
+   6.48
+  ],
+  [
+   "came",
+   6.56,
+   6.64
+  ],
+  [
+   "along",
+   6.72,
+   6.96
+  ],
+  [
+   "with",
+   7.0,
+   7.04
+  ],
+  [
+   "a",
+   7.12,
+   7.2
+  ],
+  [
+   "plan,",
+   7.28,
+   7.84
+  ],
+  [
+   "and",
+   7.92,
+   8.0
+  ],
+  [
+   "he",
+   8.08,
+   8.16
+  ],
+  [
+   "believed",
+   8.24,
+   8.64
+  ],
+  [
+   "that",
+   8.72,
+   8.8
+  ],
+  [
+   "there",
+   8.84,
+   8.88
+  ],
+  [
+   "was",
+   8.96,
+   9.2
+  ],
+  [
+   "plenty",
+   9.28,
+   9.6
+  ],
+  [
+   "left.",
+   9.68,
+   10.16
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.16,
+ "request_id": "iQBm0zaVvOwayvyiVY0J",
+ "made": 1797993530
+}

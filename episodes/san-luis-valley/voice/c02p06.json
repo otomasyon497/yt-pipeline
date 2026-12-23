@@ -1,0 +1,173 @@
+{
+ "text": "That warm pond is a hint. There is a great deal of water under this desert, and over the years it has caused more trouble here than the cold ever did.",
+ "text_hash": "7acb7769e13857ef",
+ "words": [
+  [
+   "That",
+   0.0,
+   0.21
+  ],
+  [
+   "warm",
+   0.24,
+   0.58
+  ],
+  [
+   "pond",
+   0.64,
+   1.02
+  ],
+  [
+   "is",
+   1.12,
+   1.18
+  ],
+  [
+   "a",
+   1.2,
+   1.28
+  ],
+  [
+   "hint.",
+   1.36,
+   1.76
+  ],
+  [
+   "There",
+   2.24,
+   2.32
+  ],
+  [
+   "is",
+   2.4,
+   2.48
+  ],
+  [
+   "a",
+   2.56,
+   2.64
+  ],
+  [
+   "great",
+   2.72,
+   3.04
+  ],
+  [
+   "deal",
+   3.12,
+   3.2
+  ],
+  [
+   "of",
+   3.28,
+   3.36
+  ],
+  [
+   "water",
+   3.44,
+   3.76
+  ],
+  [
+   "under",
+   3.88,
+   4.0
+  ],
+  [
+   "this",
+   4.08,
+   4.16
+  ],
+  [
+   "desert,",
+   4.24,
+   4.8
+  ],
+  [
+   "and",
+   4.88,
+   5.12
+  ],
+  [
+   "over",
+   5.2,
+   5.28
+  ],
+  [
+   "the",
+   5.36,
+   5.44
+  ],
+  [
+   "years",
+   5.52,
+   5.84
+  ],
+  [
+   "it",
+   6.0,
+   6.08
+  ],
+  [
+   "has",
+   6.16,
+   6.24
+  ],
+  [
+   "caused",
+   6.32,
+   6.56
+  ],
+  [
+   "more",
+   6.64,
+   6.88
+  ],
+  [
+   "trouble",
+   6.92,
+   7.2
+  ],
+  [
+   "here",
+   7.32,
+   7.44
+  ],
+  [
+   "than",
+   7.52,
+   7.6
+  ],
+  [
+   "the",
+   7.68,
+   7.76
+  ],
+  [
+   "cold",
+   7.84,
+   8.16
+  ],
+  [
+   "ever",
+   8.24,
+   8.48
+  ],
+  [
+   "did.",
+   8.56,
+   8.96
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.96,
+ "request_id": "vp57HcWerOW4OfmlATTN",
+ "made": 1797993486
+}

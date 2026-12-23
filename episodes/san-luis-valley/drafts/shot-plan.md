@@ -39,3 +39,13 @@ NEW against Montana: never the same devices in the same order; the signature pic
 - P33 villages under La Sierra, year stamp 1844 | P34 long strips from the air (visible near San Luis: check), quote on the picture | P35 mountain, fence; "closed it with a fence" | P36 4,219 -> 3,091, living map (e) | P37 Colorado Supreme Court, 2002 | P38 the ridge, 20 miles, 5 feet against 8 | P39 question card
 - P40 San Luis, People's Ditch, "No. 1" | P41 ditch, strip, snow, grass: board | P42 the three pieces come back on ONE map (water, land, mountain light up on their words): the payoff of the loop | P43 Crestone stupa / temple | P44 1970 -> 2025; ditch cleaning | P45 cranes (film if a public one exists)
 - P46 valley at dusk, the three pieces go dark one after the other | P47 loops from the air again (second and last use), the river flows on into New Mexico
+
+## State and next steps (2026-12-23 05:50 TR)
+- Voice: `tools/eleven_voice.py full san-luis-valley --yes` runs (48 paragraphs); then `seams`, `listen`, commit voice/, real word times for the anchors.
+- Photo lists: build/slv_pics/list.json (Wikimedia, only public domain / CC0 / CC BY, 1200 px and more; made by build/slv_pics/cats.py). Strong ones by name: "Sangre de Cristo Ranches.JPG"
+  (Forbes' lots), "Abandoned house 6-mile road san luis valley (16814693105).jpg", "RANCH IN THE SAN LUIS VALLEY - NARA - 544888.jpg" and "SAN LUIS VALLEY AFTER RAIN ..." (Documerica 1972),
+  "San Luis Valley and lake, with the Sierra Blanca ..." (1874), "Map of the San Luis Valley showing contours of elevation and a..." (1897), "Rio Grande Canal.JPG", "Meadow outside San Luis, Colorado - panoramio.jpg",
+  "San Luis, Colorado - panoramio.jpg", "Sanchez Reservoir.JPG", "Alamosa, CO.jpg", "Rio Grande in Alamosa, Colorado.JPG", "Culebra Peak closeup.jpg", "FORT GARLAND, COLORADO - NARA - 5240xx.jpg" (1874),
+  "Colorado State Highway 142 - panoramio.jpg", 135 pictures of Monte Vista refuge (cranes, winter), 42 of Alamosa refuge, 23 of Baca refuge (the ranch!), "Co mosca gator farm1/2.jpg".
+- SIGNATURE PICTURE (P25): new kind "streets" for `made` film shots in pipeline/moving.py + schema.Made: the roads of a county (TIGER/Line, public domain; every road once, main roads first,
+  then outward) grow as glowing lines over dark ground with a running counter of miles that stops on the real total (3,671); used for any later episode with empty subdivisions as well.

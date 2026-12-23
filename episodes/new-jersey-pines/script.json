@@ -259,12 +259,12 @@
           "label": "A RICH MAN"
          },
          {
-          "photo": "File:CIM-10 Bomarc missile battery.jpg",
+          "photo": "File:CIM-10 Bomarc missile on launch pad.jpg",
           "label": "THE MILITARY",
           "at": "and there is"
          },
          {
-          "photo": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+          "photo": "File:Burning for People and Wildlife (7060824545).jpg",
           "label": "A FIRE",
           "at": "one suspect"
          }
@@ -376,7 +376,7 @@
       },
       {
        "type": "photo",
-       "at": "and most of them",
+       "at": "of them did badly",
        "photo": "File:PSM V85 D349 Typical pine barrens of pitch pine near lakehurst nj.png",
        "photo_restore": true,
        "on_screen_text": "Pines near Lakehurst, 1914",
@@ -1567,7 +1567,15 @@
       {
        "type": "photo",
        "at": "and in 1915 the",
-       "photo": "File:MISSING vote1915"
+       "photo": "File:William Hale Thompson voting in 1916.png",
+       "photo_restore": true,
+       "on_screen_text": "A vote in Chicago, 1916",
+       "photo_crop": [
+        0.0,
+        0.03,
+        0.985,
+        0.93
+       ]
       },
       {
        "type": "map",
@@ -1614,7 +1622,13 @@
         "label": "New Jersey's voters, November 1915",
         "source": ""
        },
-       "backdrop": "File:MISSING vote1915"
+       "backdrop": "File:William Hale Thompson voting in 1916.png",
+       "backdrop_crop": [
+        0.0,
+        0.03,
+        0.985,
+        0.93
+       ]
       },
       {
        "type": "map",
@@ -2162,7 +2176,7 @@
       {
        "type": "photo",
        "at": "She paid for every",
-       "photo": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg"
+       "photo": "File:Blueray Blueberry Bush.JPG"
       },
       {
        "type": "signs",
@@ -2769,7 +2783,8 @@
       {
        "type": "photo",
        "at": "It was the gun",
-       "photo": "File:MISSING f16_day"
+       "photo": "File:Viper Ops at Atlantic City 150307-Z-NI803-332.jpg",
+       "on_screen_text": "An F-16 from Atlantic City, 2015"
       }
      ]
     },
@@ -3104,9 +3119,32 @@
        ]
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "But land in the",
-       "photo": "File:MISSING houses70s"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.87,
+           "lat": 40.029,
+           "span": 0.04
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and the builders had",
+          "view": {
+           "lon": -74.872,
+           "lat": 40.03,
+           "span": 0.018
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       }
       }
      ]
     },
@@ -8165,7 +8203,7 @@
       },
       {
        "type": "clock",
-       "at": "It got late, and",
+       "at": "and then it got",
        "clock": {
         "start": "20:40",
         "end": "3:12",
@@ -8462,7 +8500,7 @@
         "label": "gone in two days, and seven people dead",
         "source": ""
        },
-       "backdrop": "File:FEMA - 30023 - Adm. Kempf and Forest Service in New Jersey.jpg"
+       "backdrop": "File:Jones Road Wildfire in New Jersey at Night (CIRA 2025-04-23 nolabel-nologo).png"
       }
      ]
     },
@@ -8507,17 +8545,32 @@
            "span": 0.0135
           },
           "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "You can stand there",
+          "view": {
+           "lon": -74.395,
+           "lat": 39.719,
+           "span": 0.0135
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -74.3925,
+             39.7207
+            ],
+            "value": "HEAD HIGH",
+            "color": "white",
+            "label": "MANY OF THE FULL-GROWN PINES"
+           }
+          ]
          }
         ],
         "cut": true,
         "satellite": true,
         "names": false
        }
-      },
-      {
-       "type": "photo",
-       "at": "You can stand there",
-       "photo": "File:MISSING pygmy"
       }
      ]
     },
@@ -8540,7 +8593,7 @@
       {
        "type": "photo",
        "at": "because a small fire",
-       "photo": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+       "photo": "File:Burn Objectives Met (7060832425).jpg",
        "photo_wide": 0.6
       },
       {
@@ -8624,7 +8677,9 @@
       {
        "type": "photo",
        "at": "So if you lived",
-       "photo": "File:MISSING smoke_pines"
+       "photo": "File:Smoke Plume away from Powerline (7090643281).jpg",
+       "photo_wide": 0.35,
+       "on_screen_text": "Smoke from a controlled fire, Maryland, 2012"
       },
       {
        "type": "film",
@@ -8802,7 +8857,7 @@
          },
          {
           "icon": "people",
-          "label": "Your family: 20 years",
+          "label": "Family: 20 years",
           "at": "your family for twenty",
           "tint": "teal"
          }
@@ -8856,10 +8911,41 @@
      "text": "The rule is called cultural housing, and it was made for the people who were already here. Think about that for a moment. In 1913, a governor wanted to keep the people of these woods apart from everybody else. Today, the families who have been here long enough are almost the only ones who may still build a new house in the middle of them.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:Company houses (6312502874).jpg",
-       "photo_wide": 0.6
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.588,
+           "lat": 39.612,
+           "span": 0.024
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -74.5865,
+           "lat": 39.613,
+           "span": 0.0165
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "Think about that for",
+          "view": {
+           "lon": -74.5865,
+           "lat": 39.613,
+           "span": 0.0165
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       }
       },
       {
        "type": "board",
@@ -8867,17 +8953,17 @@
        "board": {
         "panels": [
          {
-          "photo": "File:Gov. Fielder LCCN2014701799.jpg",
+          "photo": "File:FIELDER, J.F. GOVERNOR LCCN2016858783.jpg",
           "label": "1913",
           "photo_crop": [
            0.04,
-           0.05,
+           0.03,
            0.96,
            0.97
           ]
          },
          {
-          "photo": "File:Batsto Village NJ - houses.jpg",
+          "photo": "repo:episodes/new-jersey-pines/media/forest_house.jpg",
           "label": "TODAY",
           "at": "Today, the families who"
          }
@@ -13968,6 +14054,7 @@
        "type": "photo",
        "at": 0,
        "photo": "nasa:iss024e016051",
+       "photo_restore": true,
        "on_screen_text": "Photographed from the Space Station, 2010",
        "photo_crop": [
         0.0,

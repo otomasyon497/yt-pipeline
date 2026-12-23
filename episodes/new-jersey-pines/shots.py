@@ -143,7 +143,7 @@ P("P1",
        step("has more than eight", highlight=[REG, f("nyc_side", "blue")],
             callouts=[call(-74.56, 39.425, "3,700", "THREE TOWNSHIPS", "red"), call(-73.93, 39.425, "8.6 MILLION", "NEW YORK CITY, SAME SCALE", "blue")])))
 P("P2",
-  board(0, ("wharton", "A RICH MAN"), ("bomarc_battery", "THE MILITARY", "and there is"), ("fire_pines", "A FIRE", "one suspect")),
+  board(0, ("wharton", "A RICH MAN"), ("bomarc_pad", "THE MILITARY", "and there is"), ("fire_floor", "A FIRE", "one suspect")),
   satm("Today on Ink &", v(near(*HOUSE, 0.05), date=A23), step("the few people who", view=near(*HOUSE, 0.0135), date=A23)),
   ph("But the first suspect", "sandroad", None))
 # ================================================================== 1. A Floor Made of Sand
@@ -154,7 +154,7 @@ P("P3",
   over(quote("A lesson that New", "more like a sieve than a sponge", "The soil of the pines, in a lesson for New Jersey's schools"), "sandroad2"))
 P("P4",
   ph(0, "nj1777", "New Jersey on a map of 1777"),
-  ph("and most of them", "pines1914", "Pines near Lakehurst, 1914"),
+  ph("of them did badly", "pines1914", "Pines near Lakehurst, 1914"),
   over(stat("like a warning sign", "PINE BARRENS", "barren: soil where crops do not grow", ""), "pines1900"),
   satm("The better soil lay", v(near(-75.0, 39.908, 3.06), highlight=[f("better_soil", "alt")]),
        step("on the way to", highlight=[f("better_soil", "alt")], places=[pin("Philadelphia", -75.1635, 39.9526)]),
@@ -217,7 +217,7 @@ P("P12",
   satm(0, v(near(-74.733, 39.742, 0.036), date=A23), step("and he could not", view=near(-74.733, 39.742, 0.03), date=A23)),
   ph("After he died in", "capitol1900", "New Jersey's State House, 1889"),
   over(stat("for a million dollars", "$1,000,000", "for the whole forest", "", "about ten dollars an acre"), "pinelands"),
-  ph("and in 1915 the", "vote1915", None),
+  ph("and in 1915 the", "vote1915", "A vote in Chicago, 1916"),
   satm("So how would you", v(near(-74.62, 39.72, 0.09), date=A23)),
   ask=("So how would you", ASK["P12"]))
 P("P13",
@@ -305,7 +305,7 @@ P("P25",
        step("where pilots train to", clear=True, view=near(-74.4002, 39.697, 0.05), date=A23)),
   ph("One night in November", "f16_night", "Pilots of the 177th Fighter Wing, Atlantic City"),
   satm("was alone in the", v(near(-74.3277, 39.6296, 0.02), date=A23), step("or at least it", view=near(-74.3277, 39.6296, 0.0125), date=A23)),
-  ph("It was the gun", "f16_day", None))
+  ph("It was the gun", "f16_day", "An F-16 from Atlantic City, 2015"))
 P("P26",
   ph(0, "f16_flare", "An F-16 drops a flare, Georgia, 2016"),
   satm("over the same range", {"view": near(-74.345, 39.715, 0.40), "compare": {"before": "2005-06-01/2005-09-30", "after": "2007-05-24/2007-06-20", "source": "landsat", "label_before": "2005",
@@ -333,7 +333,7 @@ P("P28",
 P("P29",
   ph(0, "sst2707", None),
   ph("and the governor who", "cahill", "Governor William Cahill (left), 1973"),
-  ph("But land in the", "houses70s", None))
+  satm("But land in the", v(near(-74.8700, 40.0290, 0.04), date=A23), step("and the builders had", view=near(-74.8720, 40.0300, 0.018), date=A23)))
 P("P30",
   satm(0, v(near(-74.3, 39.838, 2.05)), step("Ocean County, on the", highlight=[f("ocean_county", "accent", False)])),
   chart("approved about forty-one hundred", "New homes approved in Ocean County", "", [["1970", 4100], ["1974", 14700]], None, reveal=["it was fourteen thousand"], highlight=1),
@@ -372,7 +372,7 @@ P("P35",
   satm("So in June, they", v(near(-74.7700, 40.2205, 0.0125), date=A23)))
 P("P36",
   ph(0, "assembly", "The Assembly chamber in Trenton"),
-  {"type": "clock", "at": "It got late, and", "clock": {"start": "20:40", "end": "3:12", "at": "twelve minutes past three", "label": "JUNE 21, 1979"}})
+  {"type": "clock", "at": "and then it got", "clock": {"start": "20:40", "end": "3:12", "at": "twelve minutes past three", "label": "JUNE 21, 1979"}})
 P("P37",
   satm(0, v(VR),
        step("two lines on this", highlight=[OUT, INN]),
@@ -394,13 +394,13 @@ P("P40",
   ph(0, "nasa_fire_wide", "The Jones Road fire, April 2025"),
   chart("In two days, about", "Acres burned", "", [["Jones Road fire, 2025", 15300], ["One weekend in 1963", 183000], ["All of New York City", 192300]], None,
         reveal=["and eighty-three thousand acres", "as much land as"], highlight=1),
-  over(stat("Seven people died", "186 homes", "gone in two days, and seven people dead", ""), "fema2007"))
+  over(stat("Seven people died", "186 homes", "gone in two days, and seven people dead", ""), "fire_night"))
 P("P41",
   ph(0, "sprout", None),
   ph("Many of these pines", "cone_closed", None),
   ph("opens them, so that", "cone_open", None),
-  satm("In some places the", v(near(-74.385, 39.7235, 0.034), date=A23), step("the forest has stayed", view=near(-74.3872, 39.7215, 0.0135), date=A23)),
-  ph("You can stand there", "pygmy", None))
+  satm("In some places the", v(near(-74.385, 39.7235, 0.034), date=A23), step("the forest has stayed", view=near(-74.3872, 39.7215, 0.0135), date=A23),
+       step("You can stand there", view=near(-74.3950, 39.7190, 0.0135), date=A23, callouts=[call(-74.3925, 39.7207, "HEAD HIGH", "MANY OF THE FULL-GROWN PINES", "white")])))
 P("P42",
   film(0, "File:Time-lapse- Using drip torch for prescribed burn (37896304436).webm", 4.0),
   ph("The state's fire service", "burn_baker", "A controlled fire in Massachusetts, 2012"),
@@ -410,7 +410,7 @@ P("P42",
 P("P43",
   satm(0, v(near(-74.20, 39.975, 0.045), date=A23), step("with their gardens and", view=near(-74.2010, 39.9720, 0.014), date=A23)),
   ph("It would be very", "burn_shuman", "A controlled fire in Georgia, 2025"),
-  ph("So if you lived", "smoke_pines", None),
+  ph("So if you lived", "smoke_pines", "Smoke from a controlled fire, Maryland, 2012"),
   film("or one enormous fire", "File:Jones Road Fire Burns Over Multiple Days (CIRA 2025-04-24 - nolabels).webm", 6.0),
   ask=("So if you lived", ASK["P43"]))
 P("P44",
@@ -423,11 +423,11 @@ P("P45",
   over(clip("There is a form", "Cultural Housing Provision: Eligibility Affidavit", "Cultural Housing Provision", "New Jersey Pinelands Commission"), "batsto_houses"),
   over(clip("The land must have", "The parcel was owned continuously by the applicant or a member of the applicant's immediate family since February 7, 1979", "since February 7, 1979", "Condition 1 on the form"), "batsto_houses"),
   over(stat("and that was the", "1 DAY", "before the governor signed his order", ""), "statehouse_dome"),
-  signs("You must have lived", [sg("person", "You: 5 years", at="for five years"), sg("people", "Your family: 20 years", at="your family for twenty", tint="teal")], "In the pines for at least"),
+  signs("You must have lived", [sg("person", "You: 5 years", at="for five years"), sg("people", "Family: 20 years", at="your family for twenty", tint="teal")], "In the pines for at least"),
   satm("If not, apart from", v(near(-74.5335, 39.8165, 0.02), date=A23), step("the answer is no", view=near(-74.5335, 39.8165, 0.0165), date=A23, callouts=[call(-74.5290, 39.8185, "NO", "NO NEW HOUSE", "red")])))
 P("P46",
-  ph(0, "house_pines", None),
-  board("In 1913, a governor", ("fielder2", "1913"), ("batsto_houses", "TODAY", "Today, the families who")))
+  satm(0, v(near(-74.588, 39.612, 0.024), date=A23), step("Think about that for", view=near(-74.5865, 39.6130, 0.0165), date=A23)),
+  board("In 1913, a governor", ("fielder", "1913"), ("forest_house", "TODAY", "Today, the families who")))
 EDGE = [((-74.62, 39.86), (-74.86, 39.88)), ((-74.66, 39.74), (-74.90, 39.71)), ((-74.42, 39.76), (-74.27, 39.735)), ((-74.58, 39.66), (-74.62, 39.49))]  # toward Medford, Winslow, Stafford, Galloway
 P("P47",
   satm(0, v(VR, highlight=[OUT, INN]),
@@ -457,7 +457,7 @@ P("P50",
   satm("They talked about it", {"view": near(-74.35, 39.86, 2.6), "layer": "night"},
        step("and then they left", view=near(-74.45, 39.80, 1.7))))
 P("P51",
-  photo(0, "nasa:iss024e016051", "Photographed from the Space Station, 2010", crop=[0.0, 0.05, 1.0, 0.93]),
+  photo(0, "nasa:iss024e016051", "Photographed from the Space Station, 2010", crop=[0.0, 0.05, 1.0, 0.93], photo_restore=True),
   ph("And if you had", "trail_dusk", None),
   satm("And if you want", {"view": near(-76.7, 40.78, 7.4), "layer": "day", "highlight": [REG]}, step("a place right next", highlight=[REG, f("north_pa", "accent")]),
        step("we have told the", highlight=[REG, f("north_pa", "accent")], callouts=[call(-77.4, 40.55, "NEXT DOOR", "NORTHERN PENNSYLVANIA", "gold")])),

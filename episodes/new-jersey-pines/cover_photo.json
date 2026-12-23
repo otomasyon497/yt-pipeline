@@ -1,12 +1,71 @@
 {
  "photo": "repo:episodes/new-jersey-pines/media/night_cover.jpg",
- "focus": [0.5, 0.5],
+ "focus": [
+  0.5,
+  0.5
+ ],
  "zoom": 1.0,
- "lines": [{"t": "WHO LEFT", "color": "white"}, {"t": "IT DARK?", "color": "yellow"}],
- "text_at": [0.565, 0.22],
+ "lines": [
+  {
+   "t": "WHO LEFT",
+   "color": "white"
+  },
+  {
+   "t": "IT DARK?",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.565,
+  0.22
+ ],
  "text_size": 145,
  "underline": true,
  "place": "NEW JERSEY, USA",
  "locator": null,
- "variants": []
+ "variants": [
+  {
+   "photo": "File:CIM-10 Bomarc missile battery.jpg",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.0,
+   "lines": [
+    {
+     "t": "56 NUKES",
+     "color": "yellow"
+    }
+   ],
+   "text_at": [
+    0.545,
+    0.05
+   ],
+   "text_size": 158,
+   "place": "NEW JERSEY, USA",
+   "locator": null
+  },
+  {
+   "photo": "repo:episodes/new-jersey-pines/media/compare_cover.jpg",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.0,
+   "lines": [
+    {
+     "t": "3,700",
+     "color": "yellow"
+    }
+   ],
+   "text_at": [
+    0.145,
+    0.05
+   ],
+   "text_size": 122,
+   "underline": false,
+   "place": "NEW JERSEY, USA",
+   "locator": null
+  }
+ ]
 }

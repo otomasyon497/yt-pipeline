@@ -466,7 +466,7 @@
   "file": "File:Blueberries (3442291079).jpg"
  },
  "blue_bush": {
-  "file": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg"
+  "file": "File:Blueray Blueberry Bush.JPG"
  },
  "blue_wild": {
   "file": "File:Cranberry bog.jpg"
@@ -501,16 +501,12 @@
   "restore": true
  },
  "burned_floor": {
-  "file": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+  "file": "File:Burn Objectives Met (7060832425).jpg",
   "wide": 0.6
  },
  "sprout": {
   "file": "File:Albany Pine Bush controlled burn.jpg",
   "wide": 0.5
- },
- "house_pines": {
-  "file": "File:Company houses (6312502874).jpg",
-  "wide": 0.6
  },
  "pinelands": {
   "file": "File:Pinelands (6312502904).jpg",
@@ -551,5 +547,29 @@
    1.0,
    0.86
   ]
+ },
+ "f16_day": {
+  "file": "File:Viper Ops at Atlantic City 150307-Z-NI803-332.jpg"
+ },
+ "vote1915": {
+  "file": "File:William Hale Thompson voting in 1916.png",
+  "crop": [
+   0.0,
+   0.03,
+   0.985,
+   0.93
+  ],
+  "restore": true
+ },
+ "fire_floor": {
+  "file": "File:Burning for People and Wildlife (7060824545).jpg",
+  "wide": 0.7
+ },
+ "smoke_pines": {
+  "file": "File:Smoke Plume away from Powerline (7090643281).jpg",
+  "wide": 0.35
+ },
+ "forest_house": {
+  "file": "repo:episodes/new-jersey-pines/media/forest_house.jpg"
  }
 }

@@ -30,11 +30,12 @@ WHOLE_TILE_LEVEL = 8  # this level and coarser: whole tiles are read once per ru
 # Per run only: the Actions cache (.cache) is near GitHub's 10 GB limit, and a run downloads a region's tiles in seconds.
 TILE_DIR = Path(tempfile.gettempdir()) / "ytp_worldcover"
 DARK = (0.04, 0.035, 0.03)  # fixed haze offset (red, green, blue reflectance): the same tone in every image
+FOOT = (0.0065, 0.0105, 0.0058)  # reflectance (red, green, blue): how softly the curve starts at the haze offset; most in green (see _tone)
 CONTRAST = 1.3  # a year's median is flatter than one clear day: contrast around mid-grey (tuned on Texas, 2026-12-10)
 CREDIT = ("Satellite base map: ESA WorldCover Sentinel-2 composite 2021, (c) ESA WorldCover project 2021 / Contains "
           "modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, licensed under CC BY 4.0 "
           "(creativecommons.org/licenses/by/4.0); reprojected and colour-graded.")
-VERSION = "wc1"
+VERSION = "wc2"
 DEEP_WATER = (17, 50, 64)  # even_water: open water of the aerial close-ups, near the blue of our relief maps
 
 
@@ -119,9 +120,14 @@ def _block_mean(a: np.ndarray, k: int) -> np.ndarray:
 def _tone(refl: np.ndarray) -> np.ndarray:
     """Reflectance -> display 0..1: Sentinel-2's curve (sentinel._tone) with a fixed haze offset, so every image of
     the composite, at every scale, has exactly the same colours."""
-    v = np.clip(refl - np.asarray(DARK, dtype=np.float32), 0, None)
+    # A soft foot instead of a hard cut at the haze offset: pine forest reflects 3-4 %, less than the offset in red and blue, and
+    # the New Jersey pines came out as a black hole on a day map (2026-12-23) where the narrator says "this big block of green".
+    d = refl - np.asarray(DARK, dtype=np.float32)
+    v = 0.5 * (d + np.sqrt(d * d + 4 * np.asarray(FOOT, dtype=np.float32) ** 2))
     out = np.clip((1 - np.exp(-v / 0.17)) / (1 - np.exp(-0.62 / 0.17)), 0, 1) ** TONE_GAMMA
-    return np.clip(0.5 + (out - 0.5) * CONTRAST, 0, 1)
+    w = np.clip((out - 0.12) / 0.26, 0, 1)  # the contrast around mid-grey leaves the deepest shadows alone
+    w = w * w * (3 - 2 * w)
+    return np.clip(out + (out - 0.5) * (CONTRAST - 1) * w, 0, 1)
 
 
 def render(unit_box, width: int, finest: int = 2, bands: tuple[int, int, int] = (1, 2, 3),

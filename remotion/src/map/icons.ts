@@ -23,4 +23,8 @@ export const ICONS: Record<string, string> = {
 	"train": "<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\" /> <path d=\"m9 15-1-1\" /> <path d=\"m15 15 1-1\" /> <path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\" /> <path d=\"m8 19-2 3\" /> <path d=\"m16 19 2 3\" />",
 	"warning": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />",
 	"water": "<path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\" />",
+	// Our own signs (schema.py SignName): a heap of sand with grains falling on it, a top hat, one person (Lucide "user").
+	"sand": "<path d=\"M2 20c4-.6 5.2-8 10-8s6 7.400 10 8z\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 6.500h.01\" /> <path d=\"M9.500 5h.01\" /> <path d=\"M14.500 5h.01\" /> <path d=\"M10.500 16h.01\" /> <path d=\"M13.500 16h.01\" /> <path d=\"M12 9h.01\" />",
+	"hat": "<path d=\"M2.500 19h19\" /> <path d=\"M7 19V5.500c0-.8 10-.8 10 0V19\" /> <path d=\"M7 15h10\" />",
+	"person": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /> <circle cx=\"12\" cy=\"7\" r=\"4\" />",
 };

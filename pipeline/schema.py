@@ -8,7 +8,7 @@ from typing import Literal, Optional, Union
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film",
-                   "profile", "terrain3d", "board"]
+                   "profile", "terrain3d", "board", "signs", "clock"]
 Mood = Literal["calm", "curious", "tension"]
 
 
@@ -557,6 +557,45 @@ class Board(BaseModel):
         return self
 
 
+SignName = Literal[IconName, "sand", "hat", "person"]  # the map's icons and a few of our own (remotion/src/map/icons.ts)
+
+
+class Sign(BaseModel):
+    """One round sign of a row (or a group of small figures), with its name and, if it is judged, a stamp across it."""
+    icon: SignName
+    label: str = Field(max_length=22)
+    count: int = Field(1, ge=1, le=8)  # more than one: a group of small figures ("seven chosen by the governor")
+    at: Optional[Union[int, str]] = None  # the word it appears on; None = there when the shot starts
+    stamp: Optional[str] = Field(None, max_length=16)  # "GUILTY", "CLEARED"
+    stamp_at: Optional[Union[int, str]] = None  # the word the stamp lands on; None = it already carries it
+    tint: Literal["accent", "red", "teal", "blue", "white"] = "accent"
+
+
+class Signs(BaseModel):
+    """A row of signs that fills up as the story goes on (New Jersey, 2026-12-23: the suspects of "who left the lights off?", and the
+    fifteen people of a commission). `open`: how many places at the end of the row still wait with a question mark."""
+    signs: list[Sign] = Field(min_length=1, max_length=7)
+    title: Optional[str] = Field(None, max_length=48)
+    open: int = Field(0, ge=0, le=6)
+
+    @model_validator(mode="after")
+    def _row(self):
+        if len(self.signs) + self.open > 7:
+            raise ValueError("signs: at most 7 places in a row")
+        if any(s.stamp_at is not None and not s.stamp for s in self.signs):
+            raise ValueError("signs: 'stamp_at' needs its 'stamp'")
+        return self
+
+
+class Clock(BaseModel):
+    """A clock whose hands run through the night and stop at `end` on the word `at` (New Jersey, 2026-12-23: the session that ended at
+    3:12 in the morning). Only the end time is written out: how long before it began is not claimed."""
+    start: str = Field(pattern=r"^\d{1,2}:\d{2}$")  # 24 h, where the hands set off
+    end: str = Field(pattern=r"^\d{1,2}:\d{2}$")  # 24 h, may be the next day
+    at: Optional[Union[int, str]] = None  # the word the hands arrive on; None = near the end of the shot
+    label: Optional[str] = Field(None, max_length=40)  # under the time, e.g. "JUNE 21, 1979"
+
+
 class Shot(BaseModel):
     type: ShotType
     at: Union[int, str] = 0  # word index in the paragraph, or the word/phrase the cut lands on
@@ -579,6 +618,8 @@ class Shot(BaseModel):
     # height (0 = top, 1 = bottom; a panorama: 0 = left, 1 = right). For today's landscapes and streets; old prints stay framed.
     photo_wide: Optional[float] = Field(None, ge=0, le=1)
     board: Optional[Board] = None
+    signs: Optional[Signs] = None  # a row of signs with names and stamps
+    clock: Optional[Clock] = None
     # film: a Commons video "File:....webm", "nasa:<nasa_id>", "nps:<video id>" (National Park Service nature film) or
     # "archive:<Internet Archive id>[/<file>]" (archival film; same licence rules), from `film_start` seconds in, as long as
     # the shot lasts. A 4:3 film is shown whole in a frame; wide film fills the screen.
@@ -624,6 +665,8 @@ class Shot(BaseModel):
             "profile": self.profile,
             "terrain3d": self.terrain3d,
             "board": self.board,
+            "signs": self.signs,
+            "clock": self.clock,
         }[self.type]
         if not need:
             raise ValueError(f"shot type '{self.type}' is missing its required field")
@@ -697,6 +740,15 @@ class Paragraph(BaseModel):
                     idx = self._find(at, idxs[-1] + 1 if idxs else start + 1)
                     if not start < idx < end:
                         raise ValueError(f"board anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
+                    idxs.append(idx)
+                out.append(idxs)
+                continue
+            if shot.signs is not None or shot.clock is not None:  # a sign and its stamp on their words; the hands' arrival
+                ats = [a for s in shot.signs.signs for a in (s.at, s.stamp_at) if a is not None] if shot.signs else [shot.clock.at]
+                for at in [a for a in ats if a is not None]:
+                    idx = self._find(at, idxs[-1] + 1 if idxs else start + 1)
+                    if not start < idx < end:
+                        raise ValueError(f"{shot.type} anchor {at!r} is outside its shot (words {start + 1}-{end - 1}): {self.text[:60]!r}")
                     idxs.append(idx)
                 out.append(idxs)
                 continue

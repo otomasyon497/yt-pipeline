@@ -18,6 +18,8 @@ import {ChartScene} from './scenes/ChartScene';
 import {DocumentScene} from './scenes/DocumentScene';
 import {ImageScene} from './scenes/ImageScene';
 import {BoardScene} from './scenes/BoardScene';
+import {ClockScene} from './scenes/ClockScene';
+import {SignsScene} from './scenes/SignsScene';
 import {PhotoScene, PrintFade} from './scenes/PhotoScene';
 import {ProfileScene} from './scenes/ProfileScene';
 import {Terrain3DScene} from './scenes/Terrain3DScene';
@@ -57,6 +59,10 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 			return <Terrain3DScene spec={shot.terrain3d!} />;
 		case 'board':
 			return <BoardScene board={shot.board!} durationFrames={shot.durationFrames} />;
+		case 'signs':
+			return <SignsScene spec={shot.signs!} />;
+		case 'clock':
+			return <ClockScene spec={shot.clock!} />;
 	}
 };
 
@@ -82,7 +88,7 @@ const titleHold = (shot: ShotData, k: number, now: ShotData['now']) => {
 // A chapter opener never covers a card (2026-12-10, Texas 5:23: the chapter 3 title lay over the 1876 constitution's
 // text). On a card (document, stat, quote, chart, title) it moves to the chapter's first picture shot (map, photo,
 // footage) long enough to show it; with none before the next chapter it is left out (YouTube's chapters remain).
-const CARDS = new Set(['document', 'stat', 'quote', 'chart', 'title_card']);
+const CARDS = new Set(['document', 'stat', 'quote', 'chart', 'title_card', 'signs', 'clock']);
 const PICTURES = new Set(['map', 'photo', 'stock', 'film', 'ai_image']);
 const CHAPTER_MIN = 8 + 48 + 14; // frames: in, readable hold, out
 const moveChapters = (shots: ShotData[]): ShotData[] => {

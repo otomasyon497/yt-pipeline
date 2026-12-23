@@ -297,6 +297,8 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
                       or u["drawFrames"] - u["transitionIn"] < STAT_COUNT_FRAMES else count_up(src.stat.value, any_unit=True)}
                      if src is not None and src.stat else None),
             "document": (docs or {}).get(u["id"]),
+            "signs": signs_spec(src.signs, [round(x * FPS) - u["startFrame"] for x in first["steps"]]) if src is not None and src.signs else None,
+            "clock": clock_spec(src.clock, [round(x * FPS) - u["startFrame"] for x in first["steps"]], u["drawFrames"]) if src is not None and src.clock else None,
             "quote": None if src is None else src.quote,
             "author": None if src is None else src.author,
             "kenBurns": {"z0": kb[0], "z1": kb[1], "x0": kb[2], "x1": kb[3], "y0": kb[4], "y1": kb[5]},
@@ -323,6 +325,21 @@ def to_timeline(lay: dict, script, media: dict, map_style: str, photo_fit: dict 
     }
 
 
+def signs_spec(signs, frames: list[int]) -> dict:
+    """A row of signs (schema Signs) with the shot frame each sign and each stamp lands on; None = there from the start."""
+    left = list(frames)
+    row = []
+    for s in signs.signs:
+        row.append({"icon": s.icon, "label": s.label, "count": s.count, "tint": s.tint, "stamp": s.stamp,
+                    "from": left.pop(0) if s.at is not None else None, "stampFrom": left.pop(0) if s.stamp_at is not None else None})
+    return {"title": signs.title, "open": signs.open, "signs": row}
+
+
+def clock_spec(clock, frames: list[int], total: int) -> dict:
+    a, b = (int(h) * 60 + int(mi) for h, mi in (clock.start.split(":"), clock.end.split(":")))
+    return {"start": a, "end": b if b > a else b + 24 * 60, "arrive": frames[0] if frames else max(24, total - 48), "label": clock.label}
+
+
 def card_sfx(timeline: dict) -> list[tuple[float, str, float]]:
     """Sound effects for cards and counting numbers (map effects come from maps.build_block)."""
     events = []
@@ -342,6 +359,11 @@ def card_sfx(timeline: dict) -> list[tuple[float, str, float]]:
             events += [(t + f / FPS + 0.1, "pop", -6.0) for f in s["chart"]["reveal"]]
         elif s["visual"] == "board" and s.get("board"):  # every picture lands with a soft pop on its word
             events += [(t + p["from"] / FPS + 0.05, "pop", -7.0) for p in s["board"]["panels"]]
+        elif s["visual"] == "signs" and s.get("signs"):  # a sign pops up on its word, a stamp comes down on its own
+            events += [(t + p["from"] / FPS + 0.05, "pop", -6.0) for p in s["signs"]["signs"] if p["from"] is not None]
+            events += [(t + p["stampFrom"] / FPS + 0.12, "hit", -7.0) for p in s["signs"]["signs"] if p["stampFrom"] is not None]
+        elif s["visual"] == "clock" and s.get("clock"):
+            events += [(t + 0.2, "ticks", -3.0), (t + s["clock"]["arrive"] / FPS + 0.05, "hit", -5.0)]
         for text in s["texts"]:
             if text.get("kind") == "question":
                 events.append(((s["startFrame"] + text["from"]) / FPS, "pop", -1.0))

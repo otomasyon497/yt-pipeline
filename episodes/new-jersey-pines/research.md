@@ -69,6 +69,13 @@ then an airport city nearly came, then a law passed at 3:12 in the morning. Toda
 - S4 McPhee closed the book with the forecast that the pines were headed for extinction (Pinelands Alliance); Byrne, governor from 1974 and his tennis partner, vowed to prove him wrong; in 2024 McPhee gave all future
   royalties of the book to the Pinelands Alliance. [ok]
 - S5 28 June 1979 signed; 8 Aug 1980 plan for 368,000 acres in the middle (Preservation Area), 21 Nov 1980 for 556,000 around it (Protection Area). [ok, state timeline]
+- S6 The night: the Assembly approved the bill on 21 June 1979 "only after extensive debate that prolonged the session until adjournment at 3:12 am" (governors.rutgers.edu/?p=7276); the six-hour filibuster stands only in
+  a discussion of 1987 (Eagleton Institute, via Wikipedia): say "after hours of debate", never "one man talked for six hours". Executive Order 71, 8 Feb 1979: no more approvals of building applications; "strong protests
+  from area legislators, local officials and development interests"; the builders' case was never decided by the Supreme Court. The core: 576 square miles (njmonthly.com 7 Feb 2008). [ok]
+- S7 The pressure: Ocean County approved 4,140 homes in 1970 and 14,700 by 1974; one builder (Leisure Technology) had 4,473 homes by 1974 and plans for 15,000; the regional council's own plan of 1975 left room for
+  400,000 people. [ok] governors.rutgers.edu/?p=7276
+- A2 7 June 1960, shelter 204: the fire burned for about 30 minutes, 15 hours of water; about 300 g of plutonium never recovered; 2002-2004 21,998 cubic yards of soil and rubble taken to Utah; fenced site of 75 acres
+  today; 40.0333 N, 74.4408 W = 55 miles from Times Square in a straight line. [ok: Wikipedia; second source Air Force fact sheet]
 - R1 Who may still build in the middle: "cultural housing": a house on 3.2 acres for the owner or close family, the land in the family since before 1979, the person at least 5 years in the Pinelands, the family at
   least 20 years (N.J.A.C. 7:50-5.32; Commission's eligibility form). [ok; read the form again before the text]
   nj.gov/pinelands/cmp/summary/ma: Preservation Area District, 295,000 acres: "No residential development is permitted, except for one-acre lots in designated infill areas" and "special 'cultural housing' exceptions, on

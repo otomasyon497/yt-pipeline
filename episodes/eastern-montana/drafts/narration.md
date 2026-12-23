@@ -4,7 +4,7 @@ Draft for the user's review (text not locked; no voice yet). Sources in [bracket
 voice. [ASK] = engagement question. The opening is one of three (openings.md); the user picks. Hook guide 22-27: no list after the
 question, one loop ("the people who refused to leave", paid in chapter 7), reason one opens on the present day.
 
-## Hook (curious)
+## The Middle of Nowhere (curious)
 
 P0: The Washington Post once went looking for the middle of nowhere, and the map led it to Glasgow, a small town in eastern Montana, in a region bigger than England. But a hundred years ago, this was a place people ran to, and whole trains full of families came here for free land. So why does almost nobody live in eastern Montana? [M6 Washington Post 2018; M1: 36.4 % of 145,550 sq mi = 52,980 sq mi, England 50,301 (ONS 130,279 km2); M3]
 

@@ -2302,3 +2302,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   episode_check: a picture on a photo board is judged by the board's size (B-52 crew was a false alarm). naip_store --collect asks a lost source again at once.
   Eastern Montana: 28 aerial views, only 14 collected so far (both sources stumble), second collection running (build/checks/naip_em2.txt); its render starts when all are in assets/naip.
   New Jersey: all rivals read; TruGeo (14 Dec, 22.6K) tells most of our first plan -> plan-tr.md second version (whodunit, our own parts first); research F1-F11 added; dialog for plan + opening is next.
+- 2026-12-23 10:37 TR: USER APPROVED the New Jersey plan (second version, whodunit) and chose opening 1 "Karanlik delik" (the dark hole), no own sentence added. Next: narration draft (about 2,950 words), Turkish summary to the user, then voice only after their OK.
+  Running: San Luis full render 51271846297 (since 10:03), Eastern Montana full render (chain em_chain.sh, all 28 aerial views stored).
+- 2026-12-23 10:40 TR: USER APPROVED EASTERN MONTANA after watching the old file ("montana videosu tamam"), only wish: another name than CLOSE for chapter 8, then "4k ya donusturup yukleyebilirsin". The corrected render 51272198206 ("The Crowd Was the Accident" + 12 numbers off the lines) is running.
+  Next for Montana: fetch, look at the changed places, check the bison case again, 4K, upload for 2027-02-14T23:00:00Z, Studio covers A/B + end screen. The user watches Salton Sea next and will tell.

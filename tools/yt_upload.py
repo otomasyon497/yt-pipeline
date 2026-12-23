@@ -112,6 +112,10 @@ def check(meta: dict) -> None:
     tag_len = sum(len(t) + (2 if " " in t else 0) for t in meta["tags"]) + max(0, len(meta["tags"]) - 1)
     if tag_len > 500:
         errors.append(f"tags count as {tag_len} characters (limit 500)")
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from youtube_meta import working_titles
+    if bad := working_titles(re.findall(r"^\d+:\d\d(?::\d\d)? (.+)$", meta["description"], re.M)):
+        errors.append(f"the chapter list shows our working name {', '.join(bad)}: give the chapter a real name")
     if errors:
         sys.exit("Not uploading: " + "; ".join(errors))
 

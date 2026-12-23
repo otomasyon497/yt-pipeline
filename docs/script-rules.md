@@ -285,4 +285,6 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
   "number on a line" is looked at and nearly always moved.
 - Every chapter has a real name, the last one too: it stands on the picture and in YouTube's chapter list ("CHAPTER 8 CLOSE" reached a finished video, 2026-12-23).
   Name the idea of the closing: "A Valley in Pieces", "The Crowd Was the Accident". run.py refuses Close, Ending, Outro, Intro.
+  The opening needs one as well: it is never on the picture, but YouTube's chapter list begins with it ("00:00 Hook" in 23 of our 45 videos, seen 2026-12-23).
+  Name what the first picture shows: "Streets Without Houses", "The Dark Hole". run.py and yt_upload.py both refuse Hook.
 

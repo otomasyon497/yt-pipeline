@@ -1,6 +1,15 @@
 """youtube.txt: title, ready-to-paste description (intro + chapters) and tags for an upload."""
 from pathlib import Path
 
+# Our own working names for a chapter. "CHAPTER 8 CLOSE" stood in Eastern Montana's finished video, and "00:00 Hook" in the
+# chapter list of 23 of our 45 videos on YouTube (both seen 2026-12-23). run.py and tools/yt_upload.py refuse them.
+WORKING_TITLES = {"close", "closing", "ending", "end", "outro", "conclusion", "intro", "introduction", "hook"}
+
+
+def working_titles(titles) -> list[str]:
+    return [t for t in titles if t.strip().lower() in WORKING_TITLES]
+
+
 TITLE_SOFT_MAX = 50  # characters: a warning, not an error (yt-package scores the pairing)
 
 

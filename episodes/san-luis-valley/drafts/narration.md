@@ -5,7 +5,7 @@ voice. [ASK] = engagement question. Opening A of three (openings.md), picked by 
 question, one loop ("put the pieces back together", paid in chapter 6), reason one opens on the present day.
 LIVE facts, check again before the voice and before publishing: the aquifer (P10), the water trial (P12), the pipeline plan (P22), the fence case (P40).
 
-## Hook (curious)
+## Streets Without Houses (curious)
 
 P0: Look down at this corner of Colorado's San Luis Valley, and you would think somebody is building a city. There are straight streets and neat loops, and even an Eleventh Street, but the houses are missing. This valley has more land than New Jersey, and the plots along these streets were sold long ago, through magazine ads, and most of the buyers never came. So why does almost nobody live in the San Luis Valley? [S4: street names from TIGER/Line 2025: Eleventh St, Thirteenth St, Arapaho Ave and Sioux Ave stand in the first picture]
 

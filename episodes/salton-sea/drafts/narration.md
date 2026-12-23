@@ -4,7 +4,7 @@ Draft for the user's review (text not locked; no voice yet). Sources in [bracket
 the voice. [ASK] = engagement question. Opening B picked by the user 2026-12-20. Hook guide 22-26: no roadmap list, one loop
 (the atomic-bomb dummies), reason one opens on the present day, chapters open on a picture line or a hook sentence.
 
-## Hook (curious)
+## A Lake Bigger Than Tahoe (curious)
 
 P0: In 1976, a tropical storm put the whole town of Bombay Beach under water, on the shore of the Salton Sea, a lake bigger than Lake Tahoe. But today the lake is fifteen feet lower, and its shore is walking away from the town. Look south on the map: across the border, over a million live in Mexicali. Around this whole lake live about 10,000. So why does almost nobody live at the Salton Sea? [Wikipedia ref 33 + BoR 1976/77; USGS gauge 2003 -228.45 vs 2026 -243.30; Tahoe 191 vs Salton 318 sq mi (2023); INEGI 2020 1,049,792; census 2020 shore places 10,607]
 

@@ -12,12 +12,17 @@ from config import (CARD_SEC, CARD_TRANSITION_FRAMES, CHAPTER_PAUSE, CUT_LEAD, E
 import devices
 
 # Deterministic Ken Burns variations: (zoom_from, zoom_to, pan_x_from, pan_x_to, pan_y_from, pan_y_to) in % of frame.
+# A picture zoomed by z hangs over the frame by (z - 1) / 2 on each side; a pan further than that shows a black strip
+# (up to 38 px for a second in every episode until New Jersey, 2026-12-23).
 _KB = [
     (1.00, 1.14, 0, -2, 0, -1),
-    (1.14, 1.00, -2, 2, -1, 1),
-    (1.02, 1.12, 2, -2, 1, -1),
+    (1.14, 1.045, -2, 2, -1, 1),
+    (1.045, 1.14, 2, -2, 1, -1),
     (1.12, 1.02, -2, 0, 1, 0),
 ]
+for _z0, _z1, *_pan in _KB:
+    for _p0, _p1 in (_pan[:2], _pan[2:]):
+        assert all(abs(_p0 + (_p1 - _p0) * u / 50) <= 50 * (_z0 + (_z1 - _z0) * u / 50 - 1) + 1e-9 for u in range(51)), "a pan leaves the picture"
 TEXT_DELAY = 6  # frames after the transition before an on-screen label slides in
 CHAPTER_TAG_FRAMES = 84  # the chapter title tag over a chapter's first picture (3.5 s)
 # Seconds without a cut, a map step or a question card before prepare warns. Similar channels change the picture in

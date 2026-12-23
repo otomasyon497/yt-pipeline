@@ -79,6 +79,7 @@ const framedPhoto = (s?: ShotData) => !!s && (s.visual === 'photo' || s.visual =
 
 // How long a title (OnScreenText) holds: until the next one, at most 4 s. On a then-and-now photo the photo's label
 // goes as today's view comes in (it names the old picture).
+const UNDER_TITLE = 200; // the title box ends at 173 px
 const titleHold = (shot: ShotData, k: number, now: ShotData['now']) => {
 	const t = shot.texts[k];
 	const next = shot.texts.slice(k + 1).find((x) => !x.kind);
@@ -152,14 +153,20 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	);
 	// The top-right corner, one stacking rule (CornerTag): below the locator while it is up.
 	const tagTops = tags.map((t) => (L?.column ? (t.foot ? L.column.bottom - FILM_TAG_H : L.column.top) : belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP)));
+	// The title box (OnScreenText, top left): map labels keep clear of it too (2026-12-10: ring names on close-ups).
+	const titles = (H < W ? shot.texts.flatMap((t, k) => (t.kind ? [] : [{t, hold: titleHold(shot, k, now)}])).filter((x) => x.hold > 20) : [])
+		.map((x) => ({...x, box: [80, 70, 104 + 40 + textWidth(x.t.text, 48, 1) + 40, 190] as [number, number, number, number]}));
+	// A long title reaches across to the question card (New Jersey 14:28, 2026-12-23): the card then stands below it.
 	const questions = shot.texts
 		.filter((t) => t.kind === 'question')
-		.map((t) => ({t, top: belowLocator(stack, t.from, t.from + (t.hold ?? 120) + 10, QUESTION_TOP)}));
-	// The title box (OnScreenText, top left): map labels keep clear of it too (2026-12-10: ring names on close-ups).
-	const titles = H < W ? shot.texts.flatMap((t, k) => (t.kind ? [] : [{t, hold: titleHold(shot, k, now)}])).filter((x) => x.hold > 20) : [];
+		.map((t) => {
+			const until = t.from + (t.hold ?? 120) + 10;
+			const met = !L && titles.some((x) => x.t.from < until && t.from < x.t.from + x.hold + 10 && x.box[2] > questionBox(t.text, 0, W)[0]);
+			return {t, top: Math.max(belowLocator(stack, t.from, until, QUESTION_TOP), met ? UNDER_TITLE : 0)};
+		});
 	// What map labels and markers under the corner's overlays step aside for (MapBlock).
 	const corner = [
-		...titles.map(({t, hold}) => ({from: t.from, to: t.from + hold + 10, box: [80, 70, 104 + 40 + textWidth(t.text, 48, 1) + 40, 190] as [number, number, number, number]})),
+		...titles.map(({t, hold, box}) => ({from: t.from, to: t.from + hold + 10, box})),
 		...tags.map((t, k) => ({from: t.from, to: t.from + t.hold + 16, box: tagBox(tagTops[k], W)})),
 		...stack.loc.map((w) => ({...w, box: [W - LOC_TOP - LOC_W - 12, LOC_TOP - 12, W, stack.bottom + 12] as [number, number, number, number]})),
 		...questions.map(({t, top}) => ({from: t.from, to: t.from + (t.hold ?? 120) + 10, box: questionBox(t.text, top, W)})),

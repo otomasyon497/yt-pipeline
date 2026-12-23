@@ -2387,3 +2387,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   FINAL RENDER = run 51330985836 (commit 4adbab0, started 15:21); all maps, cards, films of chapters 1-10 prepared locally without an error. A background job downloads it, then `bash build/checks/finish_njp.sh` (frame_audit + 4K),
   approve, `tools/yt_upload.py new-jersey-pines --publish-at 2027-02-28T23:00:00Z`, Studio (covers B, C from the scratchpad folder njp; end screen box 1 = Northern Pennsylvania). The user said on 23 Dec: upload it as soon as it is
   there, they watch it later and report problems. RULE for every episode: prepare the maps locally on a test clip BEFORE the render.
+- 2026-12-23 16:02 TR: New Jersey: run 51330985836 stopped at the map sharpness check (the 2007 fire view, Landsat stretched 1.5x). Corrected: view 0.60 deg, May 2002 -> May 2007 (same season), measured and looked at on this PC;
+  shared: tools/episode_check.py now also judges then-and-now views. FINAL RENDER = run 51338224602 (commit b6e23ec, started 15:59). `build/checks/local_sharp.sh <test slug>` = the render's own sharpness check on this PC:
+  RULE: before every render, prepare all maps AND measure them locally (one test clip at a time: they share remotion/public/media). TODO after the upload: turn it into a tool in tools/.

@@ -35,7 +35,123 @@
         "steps": [
          {
           "view": {
-           "lon": -106.113,
+           "lon": -105.503,
+           "lat": 37.253,
+           "span": 0.045
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "There are straight streets",
+          "view": {
+           "lon": -105.5035,
+           "lat": 37.2515,
+           "span": 0.032
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and even an Eleventh",
+          "view": {
+           "lon": -105.5035,
+           "lat": 37.2515,
+           "span": 0.032
+          },
+          "date": "2023-01-01/2023-12-31",
+          "places": [
+           {
+            "name": "Eleventh",
+            "lon": -105.5064,
+            "lat": 37.2509,
+            "kind": "site",
+            "label": "Eleventh Street"
+           }
+          ]
+         },
+         {
+          "at": "but the houses are",
+          "view": {
+           "lon": -105.5035,
+           "lat": 37.2515,
+           "span": 0.032
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.4955,
+             37.2475
+            ],
+            "value": "NO HOUSES",
+            "color": "red"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "This valley has more",
+       "photo": "File:Colorado State Highway 159.JPG"
+      },
+      {
+       "type": "map",
+       "at": "and the plots along",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.735,
+           "lat": 37.06,
+           "span": 0.06
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "and most of the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.365,
+           "lat": 37.355,
+           "span": 0.05
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "So why does almost",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.551,
+           "lat": 38.993,
+           "span": 16.667
+          },
+          "highlight": [
+           "file:colorado.geojson@neutral:quiet"
+          ]
+         },
+         {
+          "at": "nobody live in the",
+          "view": {
+           "lon": -106.138,
            "lat": 37.717,
            "span": 5.971
           },
@@ -59,13 +175,240 @@
         "steps": [
          {
           "view": {
-           "lon": -105.961,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.839,
+           "lat": 37.836,
+           "span": 6.449
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@neutral:quiet"
           ]
+         },
+         {
+          "at": "and the Rio Grande",
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "routes": [
+           {
+            "from": [
+             -107.427,
+             37.776
+            ],
+            "via": [
+             [
+              -107.386,
+              37.753
+             ],
+             [
+              -107.138,
+              37.761
+             ],
+             [
+              -107.019,
+              37.74
+             ],
+             [
+              -106.949,
+              37.835
+             ],
+             [
+              -106.885,
+              37.832
+             ],
+             [
+              -106.764,
+              37.783
+             ],
+             [
+              -106.731,
+              37.736
+             ],
+             [
+              -106.625,
+              37.677
+             ],
+             [
+              -106.291,
+              37.679
+             ],
+             [
+              -106.134,
+              37.598
+             ],
+             [
+              -105.912,
+              37.553
+             ],
+             [
+              -105.859,
+              37.524
+             ],
+             [
+              -105.778,
+              37.441
+             ],
+             [
+              -105.721,
+              37.3
+             ],
+             [
+              -105.744,
+              37.244
+             ],
+             [
+              -105.729,
+              37.204
+             ],
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.724,
+              37.011
+             ],
+             [
+              -105.728,
+              36.94
+             ],
+             [
+              -105.688,
+              36.848
+             ]
+            ],
+            "to": [
+             -105.692,
+             36.637
+            ],
+            "mode": "line",
+            "label": "RIO GRANDE",
+            "color": "blue",
+            "seconds": 3.2
+           }
+          ],
+          "view": {
+           "lon": -106.185,
+           "lat": 37.537,
+           "span": 7.41
+          }
+         },
+         {
+          "at": "New Jersey has nine",
+          "highlight": [
+           "file:new_jersey_over.geojson@blue:quiet",
+           "file:region.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.75,
+             38.25
+            ],
+            "value": "9.5 MILLION",
+            "color": "blue",
+            "label": "PEOPLE IN NEW JERSEY"
+           }
+          ],
+          "view": {
+           "lon": -106.185,
+           "lat": 37.627,
+           "span": 9.904
+          }
+         },
+         {
+          "at": "and this valley has",
+          "highlight": [
+           "file:new_jersey_over.geojson@blue:quiet",
+           "file:region.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.75,
+             38.25
+            ],
+            "value": "9.5 MILLION",
+            "color": "blue",
+            "label": "PEOPLE IN NEW JERSEY"
+           },
+           {
+            "where": [
+             -107.75,
+             37.35
+            ],
+            "value": "47,000",
+            "color": "red",
+            "label": "PEOPLE IN THE VALLEY"
+           }
+          ],
+          "view": {
+           "lon": -106.185,
+           "lat": 37.627,
+           "span": 9.904
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "That is fewer than",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.718,
+           "lat": 39.326,
+           "span": 18.0
+          },
+          "highlight": [
+           "file:colorado.geojson@neutral:quiet",
+           "file:region.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.6,
+             37.75
+            ],
+            "value": "FEWER",
+            "color": "red",
+            "label": "THAN IN 1940"
+           }
+          ]
+         },
+         {
+          "at": "while the rest of",
+          "highlight": [
+           "file:colorado.geojson@neutral:quiet",
+           "file:region.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.6,
+             37.75
+            ],
+            "value": "FEWER",
+            "color": "red",
+            "label": "THAN IN 1940"
+           },
+           {
+            "where": [
+             -104.2,
+             39.6
+            ],
+            "value": "OVER 5 TIMES",
+            "color": "teal",
+            "label": "AS MANY AS IN 1940"
+           }
+          ],
+          "view": {
+           "lon": -104.718,
+           "lat": 39.326,
+           "span": 18.0
+          }
          }
         ],
         "cut": true
@@ -77,23 +420,79 @@
      "text": "And yet everybody seems to want it. People have come here for the water, for the land and for a mountain, and each of them bought one piece. Today on Ink & Orbit, we will put those pieces back together. The first piece is the only one that nobody has ever tried to buy.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:San Luis Creek (Colorado).JPG"
+      },
+      {
+       "type": "board",
+       "at": "for the water, for",
+       "board": {
+        "panels": [
+         {
+          "photo": "File:Rio Grande River (7395446126).jpg",
+          "label": "WATER"
+         },
+         {
+          "photo": "File:Jaroso, Colorado.JPG",
+          "label": "LAND",
+          "at": "for the land and"
+         },
+         {
+          "photo": "File:Culebra Peak closeup.jpg",
+          "label": "A MOUNTAIN",
+          "at": "for a mountain, and"
+         }
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "Today on Ink &",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.214,
+           "lon": -106.036,
            "lat": 37.717,
            "span": 5.971
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@neutral:quiet"
+          ],
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           },
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           },
+           {
+            "name": "Mountain",
+            "lon": -105.19,
+            "lat": 37.12,
+            "kind": "label",
+            "label": "THE MOUNTAIN"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "The first piece is",
+       "photo": "File:Center, Colorado.JPG",
+       "on_screen_text": "Center, in the middle of the valley"
       }
      ]
     }
@@ -113,13 +512,133 @@
         "steps": [
          {
           "view": {
-           "lon": -105.933,
-           "lat": 37.697,
-           "span": 6.128
+           "lon": -105.9,
+           "lat": 37.55,
+           "span": 1.7
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
           ]
+         },
+         {
+          "at": "On two hundred and",
+          "callouts": [
+           {
+            "where": [
+             -105.35,
+             37.75
+            ],
+            "value": "226 NIGHTS",
+            "color": "blue",
+            "label": "FREEZING OR COLDER"
+           }
+          ],
+          "view": {
+           "lon": -105.9,
+           "lat": 37.55,
+           "span": 1.7
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the biggest town in",
+       "photo": "File:Alamosa, CO.jpg",
+       "from_map": [
+        -105.877,
+        37.4681
+       ],
+       "on_screen_text": "Alamosa"
+      },
+      {
+       "type": "map",
+       "at": "That is seventy nights",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.6,
+           "lat": 38.593,
+           "span": 9.381
+          },
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           },
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.0,
+             37.75
+            ],
+            "value": "226 NIGHTS",
+            "color": "blue"
+           },
+           {
+            "where": [
+             -103.9,
+             39.95
+            ],
+            "value": "156 NIGHTS",
+            "color": "white"
+           }
+          ]
+         },
+         {
+          "at": "and on forty-four of",
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           },
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.0,
+             37.75
+            ],
+            "value": "44 NIGHTS",
+            "color": "blue",
+            "label": "ZERO OR COLDER"
+           }
+          ],
+          "view": {
+           "lon": -105.6,
+           "lat": 38.593,
+           "span": 9.381
+          }
          }
         ],
         "cut": true
@@ -137,16 +656,65 @@
         "steps": [
          {
           "view": {
-           "lon": -106.138,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -104.2,
+           "lat": 39.4,
+           "span": 21.6
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
           ]
+         },
+         {
+          "at": "The thermometer showed",
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.5,
+             36.6
+            ],
+            "value": "-33 °F",
+            "color": "blue",
+            "label": "3 JANUARY 2013"
+           }
+          ],
+          "view": {
+           "lon": -104.2,
+           "lat": 39.4,
+           "span": 21.6
+          }
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Older people here had",
+       "photo": "File:Abandoned house monte vista (16767387006).jpg",
+       "on_screen_text": "An abandoned house near Monte Vista"
+      },
+      {
+       "type": "stat",
+       "at": "because one night in",
+       "stat": {
+        "value": "-50 °F",
+        "label": "Alamosa, 28 January 1948",
+        "source": "National Weather Service"
        }
       }
      ]
@@ -161,16 +729,104 @@
         "steps": [
          {
           "view": {
-           "lon": -105.86,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.82,
+           "lat": 37.572,
+           "span": 6.264
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "callouts": [
+           {
+            "where": [
+             -105.95,
+             37.72
+            ],
+            "value": "7,500 FT",
+            "color": "white",
+            "label": "THE VALLEY FLOOR"
+           }
+          ]
+         },
+         {
+          "at": "which is already two",
+          "view": {
+           "lon": -105.9,
+           "lat": 38.896,
+           "span": 6.921
+          },
+          "places": [
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.95,
+             37.72
+            ],
+            "value": "7,500 FT",
+            "color": "white",
+            "label": "THE VALLEY FLOOR"
+           },
+           {
+            "where": [
+             -103.9,
+             39.4
+            ],
+            "value": "5,280 FT",
+            "color": "white",
+            "label": "DENVER"
+           }
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and mountains stand around",
+       "photo": "File:ISS-64 Snow-capped peaks, Rocky Mountains, Colorado.jpg",
+       "on_screen_text": "The San Luis Valley under snow, from the Space Station"
+      },
+      {
+       "type": "profile",
+       "at": "At night the cold",
+       "profile": {
+        "from": [
+         -107.05,
+         37.55
+        ],
+        "to": [
+         -105.1,
+         37.55
+        ],
+        "title": "West to east across the valley",
+        "marks": [
+         {
+          "text": "San Juan Mountains",
+          "km": 14
+         },
+         {
+          "text": "Alamosa",
+          "where": [
+           -105.877,
+           37.55
+          ]
+         },
+         {
+          "text": "Sangre de Cristo",
+          "where": [
+           -105.485,
+           37.55
+          ]
+         }
+        ],
+        "label_from": "WEST",
+        "label_to": "EAST"
        }
       }
      ]
@@ -185,21 +841,92 @@
         "steps": [
          {
           "view": {
-           "lon": -106.205,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -108.739,
+           "lat": 36.021,
+           "span": 11.466
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -104.6,
+             38.1
+            ],
+            "value": "7.4 INCHES",
+            "color": "blue",
+            "label": "ALAMOSA, IN A YEAR"
+           }
           ]
+         },
+         {
+          "at": "and that is almost",
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           },
+           {
+            "name": "Phoenix",
+            "lon": -112.074,
+            "lat": 33.448,
+            "kind": "pin",
+            "label": "Phoenix"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -104.6,
+             38.1
+            ],
+            "value": "7.4 INCHES",
+            "color": "blue",
+            "label": "ALAMOSA, IN A YEAR"
+           },
+           {
+            "where": [
+             -112.3,
+             34.6
+            ],
+            "value": "7.2 INCHES",
+            "color": "gold",
+            "label": "PHOENIX"
+           }
+          ],
+          "view": {
+           "lon": -108.975,
+           "lat": 35.449,
+           "span": 15.937
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "So if you had",
+       "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 117.jpg"
+      },
+      {
+       "type": "photo",
+       "at": "or the one that",
+       "photo": "File:Sanchez Reservoir.JPG"
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "So if you had",
       "text": "The desert that burns, or the one that freezes?"
      }
     },
@@ -207,22 +934,119 @@
      "text": "Either way, the last animal you would expect up here is an alligator, and there they are. North of Alamosa, a family that raised fish for a living brought in a hundred young alligators in 1987, to eat the fish that died. One winter morning, at eighteen below zero, one of them was filmed resting quietly in its pond. The owner says that they are warmer here in winter than they would be in Florida, because the water comes out of a well two thousand feet deep, and it is eighty-seven degrees all year round.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Co mosca gator farm1.jpg",
+       "on_screen_text": "At an alligator farm in the San Luis Valley"
+      },
+      {
+       "type": "map",
+       "at": "North of Alamosa, a",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.87,
+           "lat": 37.6,
+           "span": 0.95
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           },
+           {
+            "name": "Alligators",
+            "lon": -105.8709,
+            "lat": 37.7052,
+            "kind": "site",
+            "label": "The alligator farm"
+           }
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "brought in a hundred",
+       "photo": "File:Co mosca gator farm2.jpg",
+       "from_map": [
+        -105.8709,
+        37.7052
+       ]
+      },
+      {
+       "type": "map",
+       "at": "One winter morning, at",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.8709,
+           "lat": 37.7052,
+           "span": 0.016
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.8745,
+             37.7075
+            ],
+            "value": "-18 °F",
+            "color": "blue",
+            "label": "THE AIR, THAT MORNING"
+           }
+          ]
+         },
+         {
+          "at": "The owner says that",
+          "view": {
+           "lon": -105.8709,
+           "lat": 37.7052,
+           "span": 0.0135
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.8745,
+             37.7075
+            ],
+            "value": "-18 °F",
+            "color": "blue",
+            "label": "THE AIR, THAT MORNING"
+           }
+          ]
+         },
+         {
+          "at": "because the water comes",
+          "view": {
+           "lon": -105.8709,
+           "lat": 37.7052,
+           "span": 0.0135
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.8745,
+             37.7072
+            ],
+            "value": "87 °F",
+            "color": "red",
+            "label": "THE WATER, ALL YEAR"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -231,23 +1055,15 @@
      "text": "That warm pond is a hint. There is a great deal of water under this desert, and over the years it has caused more trouble here than the cold ever did.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -106.0,
-           "lat": 37.657,
-           "span": 6.449
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Stabilization Reservoir.JPG"
+      },
+      {
+       "type": "photo",
+       "at": "and over the years",
+       "photo": "File:Center, Colorado water tower and irrigation canal.JPG",
+       "on_screen_text": "Center, in the middle of the valley"
       }
      ]
     }
@@ -267,12 +1083,132 @@
         "steps": [
          {
           "view": {
-           "lon": -105.946,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 1.3
+          },
+          "date": "2025-07-01/2025-08-10"
+         },
+         {
+          "at": "covered with hundreds of",
+          "view": {
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 0.42
+          },
+          "date": "2025-07-01/2025-08-10"
+         },
+         {
+          "at": "Each circle is a",
+          "view": {
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 0.14
+          },
+          "date": "2025-07-01/2025-08-10"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and it is round",
+       "photo": "File:Center pivot irrigation in Colorado.JPG"
+      },
+      {
+       "type": "map",
+       "at": "Potatoes need about twenty",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.985,
+           "lat": 37.7,
+           "span": 0.11
+          },
+          "date": "2025-07-01/2025-08-10",
+          "callouts": [
+           {
+            "where": [
+             -106.012,
+             37.712
+            ],
+            "value": "20 INCHES",
+            "color": "gold",
+            "label": "WHAT POTATOES NEED"
+           }
+          ]
+         },
+         {
+          "at": "and a summer here",
+          "callouts": [
+           {
+            "where": [
+             -106.012,
+             37.712
+            ],
+            "value": "20 INCHES",
+            "color": "gold",
+            "label": "WHAT POTATOES NEED"
+           },
+           {
+            "where": [
+             -105.955,
+             37.688
+            ],
+            "value": "2 TO 3 INCHES",
+            "color": "blue",
+            "label": "RAIN IN SUMMER"
+           }
+          ],
+          "view": {
+           "lon": -105.985,
+           "lat": 37.7,
+           "span": 0.11
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The rest comes from",
+       "photo": "File:Rio Grande Canal.JPG",
+       "on_screen_text": "The Rio Grande Canal"
+      },
+      {
+       "type": "map",
+       "at": "and it grows so",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -109.815,
+           "lat": 40.028,
+           "span": 28.693
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:region.geojson@gold:quiet"
+          ],
+          "places": [
+           {
+            "name": "Idaho",
+            "lon": -114.5,
+            "lat": 43.4,
+            "kind": "label",
+            "label": "IDAHO: NO. 1"
+           },
+           {
+            "name": "Valley2",
+            "lon": -106.1,
+            "lat": 36.6,
+            "kind": "label",
+            "label": "THE VALLEY: NO. 2"
+           }
           ]
          }
         ],
@@ -285,19 +1221,95 @@
      "text": "The trouble is that the wells take out more than the mountains give back. Since 1976, the upper layer of that water, the one closest to the surface, has lost about one point four million acre-feet. If you could pour that out over the state of Delaware, all of it would be more than a foot deep. In September 2026, the water stood lower than it had ever been measured before.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:PivotWithDrops.JPG"
+      },
+      {
+       "type": "map",
+       "at": "Since 1976, the upper",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.23,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.015,
+           "lat": 37.774,
+           "span": 2.916
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "callouts": [
+           {
+            "where": [
+             -106.75,
+             38.15
+            ],
+            "value": "-1.4 MILLION",
+            "color": "red",
+            "label": "ACRE-FEET SINCE 1976"
+           }
           ]
+         },
+         {
+          "at": "If you could pour",
+          "highlight": [
+           "file:delaware_over.geojson@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.55,
+             38.12
+            ],
+            "value": "DELAWARE",
+            "color": "blue",
+            "label": "AT THE SAME SCALE"
+           }
+          ],
+          "view": {
+           "lon": -106.098,
+           "lat": 37.824,
+           "span": 5.668
+          }
+         },
+         {
+          "at": "all of it would",
+          "highlight": [
+           "file:delaware_over.geojson@blue:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.55,
+             38.12
+            ],
+            "value": "OVER 1 FOOT",
+            "color": "blue",
+            "label": "DEEP, EVERYWHERE"
+           }
+          ],
+          "view": {
+           "lon": -106.098,
+           "lat": 37.824,
+           "span": 5.668
+          }
+         },
+         {
+          "at": "In September 2026, the",
+          "callouts": [
+           {
+            "where": [
+             -106.75,
+             38.15
+            ],
+            "value": "LOWEST EVER",
+            "color": "red",
+            "label": "SEPTEMBER 2026"
+           }
+          ],
+          "view": {
+           "lon": -106.098,
+           "lat": 37.824,
+           "span": 5.668
+          }
          }
         ],
         "cut": true
@@ -309,23 +1321,61 @@
      "text": "The farmers know this better than anyone. Several hundred of them voted to charge themselves for every acre-foot they pump, and within a few years they were pumping about a third less. Some fields were not planted at all. It helped for a while, until the dry years came back and the water went on falling.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:MISSING farmer"
+      },
+      {
+       "type": "map",
+       "at": "and within a few",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.916,
-           "lat": 37.689,
-           "span": 6.19
+           "lon": -106.12,
+           "lat": 37.66,
+           "span": 0.17
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2025-07-01/2025-08-10",
+          "callouts": [
+           {
+            "where": [
+             -106.165,
+             37.685
+            ],
+            "value": "A THIRD LESS",
+            "color": "teal",
+            "label": "WATER PUMPED"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "map",
+       "at": "Some fields were not",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.965,
+           "lat": 37.705,
+           "span": 0.05
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "It helped for a",
+       "photo": "File:Estrella, Colorado.JPG"
       }
      ]
     },
@@ -339,17 +1389,56 @@
         "steps": [
          {
           "view": {
-           "lon": -105.839,
-           "lat": 37.836,
-           "span": 6.449
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 1.9
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             38.02
+            ],
+            "value": "2031",
+            "color": "red",
+            "label": "THE DEADLINE"
+           }
           ]
+         },
+         {
+          "at": "and a hundred and",
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             38.02
+            ],
+            "value": "160,000 ACRES",
+            "color": "gold",
+            "label": "DEPEND ON THE WELLS"
+           }
+          ],
+          "view": {
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 1.9
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "In the summer of",
+       "photo": "File:The low-slung Alamosa County Courthouse in Alamosa, Colorado LCCN2015632594.tif",
+       "on_screen_text": "The county courthouse in Alamosa"
+      },
+      {
+       "type": "photo",
+       "at": "over a plan that",
+       "photo": "File:Rio Grande in Alamosa, Colorado.JPG",
+       "on_screen_text": "The Rio Grande in Alamosa"
       }
      ]
     },
@@ -357,27 +1446,64 @@
      "text": "On the last day, the judge told them that not everybody would be happy with his decision, and that \"we need to change the things we've been doing.\" When we finished this video, he had not decided yet. If you were that judge, what would you protect first, the farms that are there today, or the water that is left under them?",
      "shots": [
       {
-       "type": "map",
+       "type": "quote",
        "at": 0,
+       "quote": "We need to change the things we've been doing.",
+       "author": "The judge, July 2026"
+      },
+      {
+       "type": "map",
+       "at": "When we finished this",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.678,
-           "lat": 37.65,
-           "span": 5.686
+           "lon": -106.03,
+           "lat": 37.62,
+           "span": 0.3
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2025-07-01/2025-08-10"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "map",
+       "at": "If you were that",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.075,
+           "lat": 37.775,
+           "span": 0.085
+          },
+          "date": "2025-07-01/2025-08-10"
+         },
+         {
+          "at": 46,
+          "view": {
+           "lon": -106.075,
+           "lat": 37.775,
+           "span": 0.08
+          },
+          "date": "2025-07-01/2025-08-10"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "or the water that",
+       "photo": "File:Blanca Wetlands and Blanca Peak (29279068390).jpg"
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "If you were that",
       "text": "What would you protect first: the farms or the water?"
      }
     },
@@ -385,19 +1511,312 @@
      "text": "You may be wondering why they do not simply take more from the river. The Rio Grande begins in the mountains on the left side of this map, and it flows right past these fields. But in 1938 Colorado signed a contract with New Mexico and Texas. Ever since, a share of the river has to flow on to them, and in a very wet year that can be up to sixty percent.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Rio Grande in the Weminuche Wilderness.JPG",
+       "on_screen_text": "The Rio Grande near its source"
+      },
+      {
+       "type": "map",
+       "at": "The Rio Grande begins",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -106.219,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.558,
+           "lat": 37.272,
+           "span": 5.214
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "routes": [
+           {
+            "from": [
+             -107.427,
+             37.776
+            ],
+            "via": [
+             [
+              -107.386,
+              37.753
+             ],
+             [
+              -107.138,
+              37.761
+             ],
+             [
+              -107.019,
+              37.74
+             ],
+             [
+              -106.949,
+              37.835
+             ],
+             [
+              -106.885,
+              37.832
+             ],
+             [
+              -106.764,
+              37.783
+             ],
+             [
+              -106.731,
+              37.736
+             ],
+             [
+              -106.625,
+              37.677
+             ],
+             [
+              -106.291,
+              37.679
+             ],
+             [
+              -106.134,
+              37.598
+             ],
+             [
+              -105.912,
+              37.553
+             ],
+             [
+              -105.859,
+              37.524
+             ],
+             [
+              -105.778,
+              37.441
+             ],
+             [
+              -105.721,
+              37.3
+             ],
+             [
+              -105.744,
+              37.244
+             ],
+             [
+              -105.729,
+              37.204
+             ],
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.724,
+              37.011
+             ],
+             [
+              -105.728,
+              36.94
+             ],
+             [
+              -105.688,
+              36.848
+             ]
+            ],
+            "to": [
+             -105.692,
+             36.637
+            ],
+            "mode": "line",
+            "label": "RIO GRANDE",
+            "color": "blue",
+            "seconds": 3.2
+           }
           ]
+         },
+         {
+          "at": "and it flows right",
+          "view": {
+           "lon": -106.15,
+           "lat": 37.62,
+           "span": 2.3
+          },
+          "places": [
+           {
+            "name": "Center",
+            "lon": -106.1088,
+            "lat": 37.7508,
+            "kind": "pin",
+            "label": "Center"
+           },
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "But in 1938 Colorado",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.0,
+           "lat": 34.833,
+           "span": 23.686
+          },
+          "routes": [
+           {
+            "from": [
+             -107.427,
+             37.776
+            ],
+            "via": [
+             [
+              -107.019,
+              37.74
+             ],
+             [
+              -106.934,
+              37.838
+             ],
+             [
+              -106.772,
+              37.788
+             ],
+             [
+              -106.625,
+              37.677
+             ],
+             [
+              -106.291,
+              37.679
+             ],
+             [
+              -105.859,
+              37.524
+             ],
+             [
+              -105.721,
+              37.3
+             ],
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.683,
+              36.744
+             ],
+             [
+              -105.734,
+              36.361
+             ],
+             [
+              -106.058,
+              36.097
+             ],
+             [
+              -106.115,
+              35.903
+             ],
+             [
+              -106.319,
+              35.713
+             ],
+             [
+              -106.417,
+              35.454
+             ],
+             [
+              -106.698,
+              35.14
+             ],
+             [
+              -106.677,
+              34.939
+             ],
+             [
+              -106.836,
+              34.307
+             ],
+             [
+              -106.892,
+              34.257
+             ],
+             [
+              -106.868,
+              33.818
+             ],
+             [
+              -107.108,
+              33.54
+             ],
+             [
+              -107.304,
+              32.871
+             ],
+             [
+              -107.223,
+              32.687
+             ],
+             [
+              -107.018,
+              32.637
+             ],
+             [
+              -106.972,
+              32.527
+             ],
+             [
+              -106.846,
+              32.426
+             ],
+             [
+              -106.847,
+              32.32
+             ]
+            ],
+            "to": [
+             -106.566,
+             31.82
+            ],
+            "mode": "line",
+            "label": "RIO GRANDE",
+            "color": "blue",
+            "seconds": 3.4
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             37.0
+            ],
+            "value": "1938",
+            "color": "gold",
+            "label": "THE CONTRACT"
+           }
+          ]
+         },
+         {
+          "at": "and in a very",
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             35.0
+            ],
+            "value": "UP TO 60 %",
+            "color": "blue",
+            "label": "HAS TO FLOW ON"
+           }
+          ],
+          "view": {
+           "lon": -106.0,
+           "lat": 34.833,
+           "span": 23.686
+          }
          }
         ],
         "cut": true
@@ -409,18 +1828,35 @@
      "text": "So every drop in this valley already had somebody's name on it. Then, in 1986, a man came along with a plan, and he believed that there was plenty left.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Irrigation ditch in Conejos County, Colorado.JPG",
+       "on_screen_text": "An irrigation ditch in Conejos County"
+      },
+      {
+       "type": "map",
+       "at": "Then, in 1986, a",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.701,
-           "lat": 37.836,
-           "span": 6.449
+           "lon": -105.75,
+           "lat": 37.88,
+           "span": 1.6
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             38.05
+            ],
+            "value": "1986",
+            "color": "gold",
+            "label": "A MAN WITH A PLAN"
+           }
           ]
          }
         ],
@@ -445,16 +1881,65 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.649,
-           "span": 6.515
+           "lon": -105.615,
+           "lat": 37.674,
+           "span": 2.916
+          }
+         },
+         {
+          "at": "There was a ranch",
+          "view": {
+           "lon": -105.72,
+           "lat": 37.874,
+           "span": 1.266
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.1,
+             38.12
+            ],
+            "value": "100,000 ACRES",
+            "color": "gold",
+            "label": "THE RANCH"
+           }
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and a Canadian businessman",
+       "photo": "File:Baca NWR (50098269552).jpg",
+       "on_screen_text": "The land of the ranch, today a wildlife refuge"
+      },
+      {
+       "type": "photo",
+       "at": "He talked about growing",
+       "photo": "File:MISSING quinoa",
+       "on_screen_text": "Quinoa"
+      },
+      {
+       "type": "map",
+       "at": "That sounded harmless, until",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.79,
+           "lat": 37.91,
+           "span": 0.26
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -469,17 +1954,109 @@
         "steps": [
          {
           "view": {
-           "lon": -105.93,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.45,
+           "lat": 38.446,
+           "span": 6.043
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.1,
+             38.1
+            ],
+            "value": "200,000",
+            "color": "blue",
+            "label": "ACRE-FEET A YEAR"
+           }
           ]
+         },
+         {
+          "at": "and to send it",
+          "highlight": [
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "places": [
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.1,
+             38.1
+            ],
+            "value": "200,000",
+            "color": "blue",
+            "label": "ACRE-FEET A YEAR"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -105.6,
+             38.08
+            ],
+            "to": [
+             -105.05,
+             39.5
+            ],
+            "color": "blue",
+            "bend": 0.15,
+            "label": "TO DENVER"
+           }
+          ],
+          "view": {
+           "lon": -105.45,
+           "lat": 38.72,
+           "span": 8.35
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "That is as much",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.02,
+           "lat": 37.7,
+           "span": 0.62
+          },
+          "date": "2025-07-01/2025-08-10",
+          "callouts": [
+           {
+            "where": [
+             -106.2,
+             37.8
+            ],
+            "value": "AS MUCH",
+            "color": "gold",
+            "label": "AS THESE FARMS PUMP TODAY"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "quote",
+       "at": "carried the same sticker",
+       "quote": "STOP AWDI",
+       "author": "Sticker on cars in the valley"
       }
      ]
     },
@@ -487,23 +2064,77 @@
      "text": "A fight like that costs money, and this has never been a rich place. So people here were asked in a special vote whether they would pay for it themselves, and ninety-two percent said yes. The trial began in 1991, and the company lost, because its wells would have taken water out of streams that already belonged to other people.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Alamosa East, Colorado.JPG",
+       "on_screen_text": "Alamosa"
+      },
+      {
+       "type": "stat",
+       "at": "and ninety-two percent said",
+       "stat": {
+        "value": "92 %",
+        "label": "voted to pay for the fight themselves",
+        "source": "High Country News"
+       }
+      },
+      {
+       "type": "map",
+       "at": "The trial began in",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.931,
-           "lat": 37.836,
-           "span": 6.449
+           "lon": -105.72,
+           "lat": 37.9,
+           "span": 1.5
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.15,
+             38.12
+            ],
+            "value": "1991",
+            "color": "white",
+            "label": "THE TRIAL"
+           }
           ]
+         },
+         {
+          "at": "and the company lost",
+          "highlight": [
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.15,
+             38.12
+            ],
+            "value": "LOST",
+            "color": "teal",
+            "label": "NO WATER FOR THE CITIES"
+           }
+          ],
+          "view": {
+           "lon": -105.72,
+           "lat": 37.9,
+           "span": 1.5
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "because its wells would",
+       "photo": "File:Sangre de Cristo Creek.JPG",
+       "on_screen_text": "Sangre de Cristo Creek"
       }
      ]
     },
@@ -517,17 +2148,40 @@
         "steps": [
          {
           "view": {
-           "lon": -105.898,
-           "lat": 37.681,
-           "span": 6.254
+           "lon": -105.7,
+           "lat": 37.88,
+           "span": 0.34
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and the man who",
+          "callouts": [
+           {
+            "where": [
+             -105.79,
+             37.94
+            ],
+            "value": "1995",
+            "color": "gold",
+            "label": "SOLD AGAIN"
+           }
+          ],
+          "view": {
+           "lon": -105.7,
+           "lat": 37.88,
+           "span": 0.34
+          }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "If the land could",
+       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 019.jpg"
       }
      ]
     },
@@ -541,13 +2195,106 @@
         "steps": [
          {
           "view": {
-           "lon": -106.437,
-           "lat": 37.598,
-           "span": 6.926
+           "lon": -105.669,
+           "lat": 37.853,
+           "span": 1.091
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:refuge.geojson@gold:quiet"
           ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Beside the ranch stand",
+       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 018.jpg",
+       "from_map": [
+        -105.56,
+        37.76
+       ],
+       "on_screen_text": "Great Sand Dunes"
+      },
+      {
+       "type": "map",
+       "at": "about seven hundred and",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.555,
+           "lat": 37.755,
+           "span": 0.15
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.59,
+             37.775
+            ],
+            "value": "750 FEET",
+            "color": "gold",
+            "label": "HIGH"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Congress was willing to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.62,
+           "lat": 37.807,
+           "span": 1.199
+          },
+          "highlight": [
+           "file:park.geojson@alt:quiet"
+          ]
+         },
+         {
+          "at": "and the land it",
+          "highlight": [
+           "file:park.geojson@alt:quiet",
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "view": {
+           "lon": -105.644,
+           "lat": 37.823,
+           "span": 1.329
+          }
+         },
+         {
+          "at": "In September 2004 the",
+          "highlight": [
+           "file:park.geojson@alt:quiet",
+           "file:refuge.geojson@gold:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.95,
+             38.03
+            ],
+            "value": "2004",
+            "color": "teal",
+            "label": "A NATIONAL PARK"
+           }
+          ],
+          "view": {
+           "lon": -105.644,
+           "lat": 37.823,
+           "span": 1.329
+          }
          }
         ],
         "cut": true
@@ -559,23 +2306,15 @@
      "text": "From that day on, nobody could sell the water under it to a city. If you climb those dunes today, you are looking out over a water war that the farmers won.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.678,
-           "lat": 37.65,
-           "span": 5.856
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 146.jpg",
+       "on_screen_text": "Medano Creek, Great Sand Dunes"
+      },
+      {
+       "type": "photo",
+       "at": "you are looking out",
+       "photo": "File:Alpenglow on Dunes and Mount Herard (27390082818).jpg"
       }
      ]
     },
@@ -589,17 +2328,160 @@
         "steps": [
          {
           "view": {
-           "lon": -106.234,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.4,
+           "lat": 38.965,
+           "span": 6.351
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.2,
+             38.2
+            ],
+            "value": "2021",
+            "color": "gold",
+            "label": "A THIRD COMPANY"
+           }
           ]
+         },
+         {
+          "at": "to Douglas County, a",
+          "places": [
+           {
+            "name": "Denver",
+            "lon": -104.985,
+            "lat": 39.739,
+            "kind": "pin",
+            "label": "Denver"
+           }
+          ],
+          "arrows": [
+           {
+            "from": [
+             -105.85,
+             37.95
+            ],
+            "to": [
+             -105.0,
+             39.25
+            ],
+            "color": "blue",
+            "bend": 0.15,
+            "label": "TO DOUGLAS COUNTY"
+           }
+          ],
+          "view": {
+           "lon": -105.4,
+           "lat": 38.835,
+           "span": 7.415
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "a fast-growing place just",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -104.955,
+           "lat": 39.54,
+           "span": 0.05
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and asked it for",
+          "callouts": [
+           {
+            "where": [
+             -104.966,
+             39.5475
+            ],
+            "value": "$20 MILLION",
+            "color": "red",
+            "label": "OF COVID RELIEF MONEY"
+           }
+          ],
+          "view": {
+           "lon": -104.955,
+           "lat": 39.54,
+           "span": 0.05
+          }
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "The county said no",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.28,
+           "lat": 37.788,
+           "span": 5.832
+          },
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -108.4,
+             38.2
+            ],
+            "value": "NO",
+            "color": "red",
+            "label": "DOUGLAS COUNTY, 2022"
+           }
+          ]
+         },
+         {
+          "at": "and a year later",
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -108.4,
+             38.2
+            ],
+            "value": "5 OF 6",
+            "color": "teal",
+            "label": "COUNTIES AGAINST IT, 2023"
+           }
+          ],
+          "view": {
+           "lon": -106.28,
+           "lat": 37.788,
+           "span": 5.832
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "As far as we",
+       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 004.jpg"
       }
      ]
     },
@@ -613,21 +2495,25 @@
         "steps": [
          {
           "view": {
-           "lon": -106.299,
-           "lat": 37.598,
-           "span": 6.926
+           "lon": -106.09,
+           "lat": 37.8,
+           "span": 0.08
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2025-07-01/2025-08-10"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "Somebody offers you more",
+       "photo": "File:Franklin Eddy Canal looking west.JPG"
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "Would you sell, or",
       "text": "Would you sell the water, or stay and fight?"
      }
     },
@@ -641,13 +2527,44 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.64,
-           "span": 6.583
+           "lon": -106.05,
+           "lat": 37.72,
+           "span": 2.2
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           }
           ]
+         },
+         {
+          "at": "another sale had already",
+          "view": {
+           "lon": -105.6,
+           "lat": 37.35,
+           "span": 2.4
+          },
+          "places": [
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           }
+          ]
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -105.6,
+           "lat": 37.35,
+           "span": 2.05
+          }
          }
         ],
         "cut": true
@@ -671,16 +2588,37 @@
         "steps": [
          {
           "view": {
-           "lon": -105.77,
-           "lat": 37.742,
-           "span": 5.429
+           "lon": -106.38,
+           "lat": 37.588,
+           "span": 5.336
+          }
+         },
+         {
+          "at": "in Costilla County, in",
+          "view": {
+           "lon": -105.42,
+           "lat": 37.322,
+           "span": 2.69
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_costilla.geojson@red:quiet"
           ]
          }
         ],
         "cut": true
+       }
+      },
+      {
+       "type": "film",
+       "at": "and this is what",
+       "made": {
+        "kind": "streets",
+        "county": "08023",
+        "view": {
+         "lon": -105.452,
+         "lat": 37.32,
+         "span": 1.75
+        }
        }
       }
      ]
@@ -695,17 +2633,85 @@
         "steps": [
          {
           "view": {
-           "lon": -106.529,
-           "lat": 37.598,
-           "span": 6.926
+           "lon": -105.52,
+           "lat": 37.49,
+           "span": 0.06
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -105.52,
+           "lat": 37.49,
+           "span": 0.06
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Malcolm Forbes, the man",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.36,
+           "lat": 37.42,
+           "span": 1.1
+          },
+          "places": [
+           {
+            "name": "Fort Garland",
+            "lon": -105.4339,
+            "lat": 37.4289,
+            "kind": "pin",
+            "label": "Fort Garland"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "and he turned a",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.345,
+           "lat": 37.385,
+           "span": 0.055
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.357,
+             37.393
+            ],
+            "value": "ALMOST 8,000",
+            "color": "gold",
+            "label": "LOTS"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He advertised them in",
+       "photo": "File:Sangre de Cristo Ranches.JPG",
+       "on_screen_text": "The entrance to Forbes' lots today"
       }
      ]
     },
@@ -713,19 +2719,122 @@
      "text": "You can picture somebody finding that page in a small apartment in the city, with five acres of Colorado on it and mountains all around. A lot of people said yes, and other companies were selling the same dream. In the end, this one county had about forty thousand lots. When the census came by in 2020, it counted about twenty-four hundred homes in the whole county, and in a third of them nobody was living either.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:MISSING apartment",
+       "on_screen_text": "New York City, 1970s"
+      },
+      {
+       "type": "photo",
+       "at": "with five acres of",
+       "photo": "File:Trinchera Peak.jpg",
+       "on_screen_text": "Trinchera Peak, Costilla County"
+      },
+      {
+       "type": "map",
+       "at": "and other companies were",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.88,
-           "lat": 37.673,
-           "span": 6.32
+           "lon": -105.485,
+           "lat": 37.335,
+           "span": 0.06
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "In the end, this",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.285,
+           "lat": 37.376,
+           "span": 2.905
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             37.55
+            ],
+            "value": "40,000",
+            "color": "gold",
+            "label": "LOTS"
+           }
           ]
+         },
+         {
+          "at": "it counted about twenty-four",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             37.55
+            ],
+            "value": "40,000",
+            "color": "gold",
+            "label": "LOTS"
+           },
+           {
+            "where": [
+             -106.05,
+             37.25
+            ],
+            "value": "2,400",
+            "color": "white",
+            "label": "HOMES IN 2020"
+           }
+          ],
+          "view": {
+           "lon": -105.285,
+           "lat": 37.376,
+           "span": 2.905
+          }
+         },
+         {
+          "at": "and in a third",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             37.55
+            ],
+            "value": "40,000",
+            "color": "gold",
+            "label": "LOTS"
+           },
+           {
+            "where": [
+             -106.05,
+             37.25
+            ],
+            "value": "1 IN 3",
+            "color": "red",
+            "label": "HOMES STOOD EMPTY"
+           }
+          ],
+          "view": {
+           "lon": -105.285,
+           "lat": 37.376,
+           "span": 2.905
+          }
          }
         ],
         "cut": true
@@ -743,17 +2852,39 @@
         "steps": [
          {
           "view": {
-           "lon": -105.959,
-           "lat": 37.478,
-           "span": 7.404
+           "lon": -105.655,
+           "lat": 37.415,
+           "span": 0.06
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -105.655,
+           "lat": 37.415,
+           "span": 0.022
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "You had bought a",
+          "view": {
+           "lon": -105.655,
+           "lat": 37.415,
+           "span": 0.022
+          },
+          "date": "2023-01-01/2023-12-31"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "and if you wanted",
+       "photo": "File:Colorado State Highway 142 - panoramio.jpg"
       }
      ]
     },
@@ -761,22 +2892,71 @@
      "text": "At last, the Federal Trade Commission looked at some of the sellers. The lots, it said, \"are of little or no value to purchasers as investments or homesites.\" Three companies that had sold land here, San Luis Valley Ranches, Rio Grande Ranches and Top of the World, had to give seventy percent of the money back, and about seventy-six hundred buyers were on the list.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Federal Trade Commission Building.jpg",
+       "on_screen_text": "The Federal Trade Commission in Washington"
+      },
+      {
+       "type": "quote",
+       "at": "The lots, it said,",
+       "quote": "...of little or no value to purchasers as investments or homesites.",
+       "author": "Federal Trade Commission"
+      },
+      {
+       "type": "map",
+       "at": "Three companies that had",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.678,
-           "lat": 37.65,
-           "span": 6.032
+           "lon": -105.7,
+           "lat": 37.075,
+           "span": 0.08
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "had to give seventy",
+          "callouts": [
+           {
+            "where": [
+             -105.718,
+             37.088
+            ],
+            "value": "70 %",
+            "color": "teal",
+            "label": "OF THE MONEY BACK"
+           }
+          ],
+          "view": {
+           "lon": -105.7,
+           "lat": 37.075,
+           "span": 0.08
+          }
+         },
+         {
+          "at": "and about seventy-six hundred",
+          "callouts": [
+           {
+            "where": [
+             -105.718,
+             37.088
+            ],
+            "value": "7,600",
+            "color": "white",
+            "label": "BUYERS"
+           }
+          ],
+          "view": {
+           "lon": -105.7,
+           "lat": 37.075,
+           "span": 0.08
+          }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -791,16 +2971,68 @@
         "steps": [
          {
           "view": {
-           "lon": -106.249,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.6,
+           "lat": 37.4,
+           "span": 0.17
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -105.6,
+           "lat": 37.4,
+           "span": 0.105
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "the county takes it",
+       "photo": "File:Costilla County Courthouse.JPG",
+       "on_screen_text": "The county courthouse in San Luis"
+      },
+      {
+       "type": "map",
+       "at": "these days on the",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.495,
+           "lat": 37.262,
+           "span": 0.03
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "Five acres cost around",
+          "view": {
+           "lon": -105.495,
+           "lat": 37.262,
+           "span": 0.022
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.4995,
+             37.265
+            ],
+            "value": "$6,000-10,000",
+            "color": "gold",
+            "label": "FIVE ACRES, 2026"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -815,17 +3047,44 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.88,
-           "span": 6.434
+           "lon": -105.535,
+           "lat": 37.475,
+           "span": 0.035
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.5425,
+             37.4805
+            ],
+            "value": "800 PEOPLE",
+            "color": "red",
+            "label": "NO POWER LINE, NO WATER PIPE"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "They bring their water",
+       "photo": "File:Estrella, Colorado.JPG"
+      },
+      {
+       "type": "photo",
+       "at": "and they go through",
+       "photo": "File:Moonrise Over Blanca Peak (26569761492).jpg",
+       "on_screen_text": "Moonrise over Blanca Peak"
+      },
+      {
+       "type": "photo",
+       "at": "Others give up after",
+       "photo": "File:Abandoned house 6-mile road san luis valley (16814693105).jpg",
+       "on_screen_text": "An abandoned house in the San Luis Valley"
       }
      ]
     },
@@ -839,17 +3098,37 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.632,
-           "span": 6.653
+           "lon": -105.45,
+           "lat": 37.31,
+           "span": 0.24
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -105.45,
+           "lat": 37.31,
+           "span": 0.149
+          },
+          "date": "2023-01-01/2023-12-31"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "But when the first",
+       "photo": "File:San Luis, Colorado - panoramio (1).jpg",
+       "on_screen_text": "San Luis, Costilla County"
+      },
+      {
+       "type": "photo",
+       "at": "To see how they",
+       "photo": "File:Culebra Peak closeup from C-159.jpg",
+       "on_screen_text": "Culebra Peak"
       }
      ]
     }
@@ -869,17 +3148,102 @@
         "steps": [
          {
           "view": {
-           "lon": -105.77,
-           "lat": 37.742,
-           "span": 5.592
+           "lon": -105.33,
+           "lat": 37.16,
+           "span": 0.8
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "San Pablo",
+            "lon": -105.397,
+            "lat": 37.1492,
+            "kind": "pin",
+            "label": "San Pablo"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ]
+         },
+         {
+          "at": "Their families came up",
+          "view": {
+           "lon": -105.55,
+           "lat": 36.684,
+           "span": 3.14
+          },
+          "arrows": [
+           {
+            "from": [
+             -105.62,
+             36.3
+            ],
+            "to": [
+             -105.45,
+             37.08
+            ],
+            "color": "accent",
+            "bend": 0.12,
+            "label": "FROM NEW MEXICO"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "The land belonged to",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.22,
+           "lat": 37.152,
+           "span": 2.808
+          },
+          "places": [
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.0,
+             37.45
+            ],
+            "value": "1 MILLION",
+            "color": "gold",
+            "label": "ACRES, THE GRANT OF 1844"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "that Mexico had handed",
+       "photo": "File:Slv1862.jpg",
+       "on_screen_text": "The valley on a map of 1862"
       }
      ]
     },
@@ -893,17 +3257,60 @@
         "steps": [
          {
           "view": {
-           "lon": -106.051,
-           "lat": 37.478,
-           "span": 7.404
+           "lon": -105.4,
+           "lat": 37.176,
+           "span": 0.055
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -105.4,
+           "lat": 37.176,
+           "span": 0.055
+          },
+          "date": "2023-01-01/2023-12-31"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "For everything else, the",
+       "photo": "File:Meadow outside San Luis, Colorado - panoramio.jpg",
+       "on_screen_text": "Near San Luis"
+      },
+      {
+       "type": "quote",
+       "at": "All the inhabitants, it",
+       "quote": "All the inhabitants will have enjoyment of benefits of pastures, water, firewood and timber.",
+       "author": "A promise in writing, 11 May 1863"
+      },
+      {
+       "type": "map",
+       "at": "So their sheep went",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.2,
+           "lat": 37.12,
+           "span": 0.22
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and their firewood came",
+       "photo": "File:MISSING forest"
       }
      ]
     },
@@ -917,17 +3324,132 @@
         "steps": [
          {
           "view": {
-           "lon": -105.862,
-           "lat": 37.665,
-           "span": 6.388
+           "lon": -105.3,
+           "lat": 37.14,
+           "span": 1.1
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
           ]
+         },
+         {
+          "at": "Then, in 1960, a",
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.62,
+             37.3
+            ],
+            "value": "1960",
+            "color": "red",
+            "label": "THE MOUNTAIN IS SOLD"
+           }
+          ],
+          "view": {
+           "lon": -105.3,
+           "lat": 37.14,
+           "span": 1.1
+          }
+         },
+         {
+          "at": "all seventy-seven thousand acres",
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.62,
+             37.3
+            ],
+            "value": "77,000 ACRES",
+            "color": "red",
+            "label": "BEHIND A FENCE"
+           }
+          ],
+          "view": {
+           "lon": -105.3,
+           "lat": 37.14,
+           "span": 1.1
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "His own deed said",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.31,
+           "lat": 37.15,
+           "span": 0.14
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -105.31,
+           "lat": 37.15,
+           "span": 0.087
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "He closed it with",
+       "photo": "File:MISSING fence"
       }
      ]
     },
@@ -941,12 +3463,94 @@
         "steps": [
          {
           "view": {
-           "lon": -106.317,
-           "lat": 37.956,
-           "span": 6.688
+           "lon": -105.555,
+           "lat": 37.268,
+           "span": 3.12
           },
           "highlight": [
-           "file:region.geojson@red"
+           "file:county_costilla.geojson@red:quiet"
+          ]
+         },
+         {
+          "at": "In 1960, about forty-two",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             37.4
+            ],
+            "value": "4,219",
+            "color": "white",
+            "label": "PEOPLE IN 1960"
+           }
+          ],
+          "view": {
+           "lon": -105.555,
+           "lat": 37.268,
+           "span": 3.12
+          }
+         },
+         {
+          "at": "and ten years later",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             37.4
+            ],
+            "value": "3,091",
+            "color": "red",
+            "label": "PEOPLE IN 1970",
+            "count_from": 4219
+           }
+          ],
+          "view": {
+           "lon": -105.555,
+           "lat": 37.268,
+           "span": 3.12
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Tractors were sending people",
+       "photo": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg",
+       "on_screen_text": "Haymaking in the San Luis Valley, 1972"
+      },
+      {
+       "type": "map",
+       "at": "But an article in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.384,
+           "lat": 38.66,
+           "span": 19.334
+          },
+          "highlight": [
+           "file:colorado.geojson@neutral:quiet",
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -107.4,
+             37.35
+            ],
+            "value": "HIGHEST",
+            "color": "red",
+            "label": "OUT-MIGRATION IN COLORADO"
+           }
           ]
          }
         ],
@@ -959,18 +3563,61 @@
      "text": "The ones who stayed went to court in 1981. It took them until 2002, but then the highest court in Colorado read that old paper again, and decided that the promise in it still counts. The families may graze their animals and cut their firewood up there, on a mountain that belongs to somebody else.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:San Luis, Colorado - panoramio.jpg",
+       "on_screen_text": "San Luis"
+      },
+      {
+       "type": "photo",
+       "at": "It took them until",
+       "photo": "File:Colorado Supreme Court.jpg",
+       "on_screen_text": "The court building in Denver"
+      },
+      {
+       "type": "map",
+       "at": "The families may graze",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.678,
-           "lat": 37.65,
-           "span": 6.213
+           "lon": -105.31,
+           "lat": 37.15,
+           "span": 0.85
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "San Pablo",
+            "lon": -105.397,
+            "lat": 37.1492,
+            "kind": "pin",
+            "label": "San Pablo"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.52,
+             37.28
+            ],
+            "value": "2002",
+            "color": "teal",
+            "label": "THE PROMISE COUNTS"
+           }
           ]
          }
         ],
@@ -989,17 +3636,90 @@
         "steps": [
          {
           "view": {
-           "lon": -106.265,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.28,
+           "lat": 37.16,
+           "span": 0.2
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "Three years later, a",
+          "view": {
+           "lon": -105.29,
+           "lat": 37.155,
+           "span": 0.13
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.325,
+             37.175
+            ],
+            "value": "OVER 8 FEET",
+            "color": "red",
+            "label": "IN SOME PLACES"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "About twenty miles were",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.3,
+           "lat": 37.15,
+           "span": 1.0
+          },
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.58,
+             37.31
+            ],
+            "value": "20 MILES",
+            "color": "red",
+            "label": "WHEN A JUDGE STOPPED IT"
+           }
           ]
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "A study that both",
+       "photo": "File:Bison with Calves, Dunes in Background (12658347513).jpg",
+       "on_screen_text": "Bison near the Great Sand Dunes"
+      },
+      {
+       "type": "photo",
+       "at": "and that the fence",
+       "photo": "File:MISSING elk"
       }
      ]
     },
@@ -1013,13 +3733,54 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.88,
-           "span": 6.627
+           "lon": -105.24,
+           "lat": 37.13,
+           "span": 0.3
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -105.24,
+           "lat": 37.13,
+           "span": 0.186
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Whatever you think, at",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.4,
+           "lat": 37.19,
+           "span": 0.75
+          },
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           }
           ]
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -105.4,
+           "lat": 37.19,
+           "span": 0.465
+          }
          }
         ],
         "cut": true
@@ -1027,7 +3788,7 @@
       }
      ],
      "ask": {
-      "at": 0,
+      "at": "So who should have",
       "text": "Who should have the last word about the mountain?"
      }
     }
@@ -1047,16 +3808,99 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.623,
-           "span": 6.726
+           "lon": -105.425,
+           "lat": 37.199,
+           "span": 0.05
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31",
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "site",
+            "label": "San Luis"
+           }
+          ]
+         },
+         {
+          "at": "The first families came",
+          "view": {
+           "lon": -105.425,
+           "lat": 37.197,
+           "span": 0.036
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.4325,
+             37.202
+            ],
+            "value": "1851",
+            "color": "gold",
+            "label": "THE FIRST FAMILIES"
+           }
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "On the tenth of",
+       "photo": "File:Irrigation ditch north of Sanford, Colorado.JPG",
+       "on_screen_text": "An irrigation ditch in the San Luis Valley"
+      },
+      {
+       "type": "map",
+       "at": "In Colorado the oldest",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.415,
+           "lat": 37.19,
+           "span": 0.042
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.424,
+             37.1965
+            ],
+            "value": "NO. 1",
+            "color": "blue",
+            "label": "THE OLDEST CLAIM TO WATER"
+           }
+          ]
+         },
+         {
+          "at": "Everyone who came later,",
+          "view": {
+           "lon": -105.413,
+           "lat": 37.187,
+           "span": 0.055
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.424,
+             37.1965
+            ],
+            "value": "NO. 1",
+            "color": "blue",
+            "label": "THE OLDEST CLAIM TO WATER"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -1071,17 +3915,54 @@
         "steps": [
          {
           "view": {
-           "lon": -105.77,
-           "lat": 37.742,
-           "span": 5.759
+           "lon": -105.392,
+           "lat": 37.15,
+           "span": 0.05
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -105.392,
+           "lat": 37.15,
+           "span": 0.05
+          },
+          "date": "2023-01-01/2023-12-31"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "The ditch only runs",
+       "photo": "File:Culebra Peak.jpg",
+       "on_screen_text": "Culebra Peak above San Luis"
+      },
+      {
+       "type": "map",
+       "at": "that you will never",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.735,
+           "lat": 37.045,
+           "span": 0.035
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Even a judge who",
+       "photo": "File:Sanchez Stabilizing Dam.JPG"
       }
      ]
     },
@@ -1095,12 +3976,112 @@
         "steps": [
          {
           "view": {
-           "lon": -106.409,
-           "lat": 37.956,
-           "span": 6.688
+           "lon": -106.012,
+           "lat": 37.496,
+           "span": 5.704
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           },
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           },
+           {
+            "name": "Mountain",
+            "lon": -105.19,
+            "lat": 37.12,
+            "kind": "label",
+            "label": "THE MOUNTAIN"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "When one of them",
+       "photo": "File:What's left of the old Ute Cafe in Fort Garland, Colorado LCCN2015632579.tif",
+       "on_screen_text": "Fort Garland, Costilla County"
+      },
+      {
+       "type": "map",
+       "at": "Everybody who came later",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.77,
+           "lat": 37.722,
+           "span": 3.888
+          }
+         },
+         {
+          "at": "The water companies wanted",
+          "view": {
+           "lon": -106.02,
+           "lat": 37.72,
+           "span": 1.7
+          },
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           }
+          ]
+         },
+         {
+          "at": "the land companies sold",
+          "view": {
+           "lon": -105.62,
+           "lat": 37.28,
+           "span": 1.5
+          },
+          "places": [
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           }
+          ]
+         },
+         {
+          "at": "and the mountain was",
+          "view": {
+           "lon": -105.27,
+           "lat": 37.14,
+           "span": 1.0
+          },
+          "places": [
+           {
+            "name": "Mountain",
+            "lon": -105.19,
+            "lat": 37.12,
+            "kind": "label",
+            "label": "THE MOUNTAIN"
+           },
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           }
           ]
          }
         ],
@@ -1119,17 +4100,71 @@
         "steps": [
          {
           "view": {
-           "lon": -105.862,
-           "lat": 37.656,
-           "span": 6.458
+           "lon": -105.85,
+           "lat": 37.9,
+           "span": 1.9
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "places": [
+           {
+            "name": "Crestone",
+            "lon": -105.6997,
+            "lat": 37.9964,
+            "kind": "pin",
+            "label": "Crestone"
+           }
           ]
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -105.85,
+           "lat": 37.9,
+           "span": 1.178
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "map",
+       "at": "another company had drawn",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.675,
+           "lat": 37.965,
+           "span": 0.055
+          },
+          "date": "2023-01-01/2023-12-31",
+          "callouts": [
+           {
+            "where": [
+             -105.687,
+             37.973
+            ],
+            "value": "10,000 LOTS",
+            "color": "gold",
+            "label": "DRAWN IN 1971"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "Hanne Strong, the wife",
+       "photo": "File:Welcome to Crestone sign.JPG",
+       "on_screen_text": "Crestone"
+      },
+      {
+       "type": "photo",
+       "at": "Today there are more",
+       "photo": "File:MISSING stupa"
       }
      ]
     },
@@ -1143,17 +4178,155 @@
         "steps": [
          {
           "view": {
-           "lon": -105.72,
-           "lat": 37.717,
-           "span": 7.165
+           "lon": -104.69,
+           "lat": 37.764,
+           "span": 7.776
           },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
+          "living": {
+           "file": "file:counties6.geojson",
+           "key": "area",
+           "years": [
+            1920,
+            1930,
+            1940,
+            1950,
+            1960,
+            1970,
+            1980,
+            1990,
+            2000,
+            2010,
+            2020,
+            2025
+           ],
+           "values": {
+            "Alamosa": [
+             5148,
+             8602,
+             10484,
+             10531,
+             10000,
+             11422,
+             11799,
+             13617,
+             14966,
+             15445,
+             16378,
+             16688
+            ],
+            "Conejos": [
+             8416,
+             9803,
+             11648,
+             10171,
+             8428,
+             7846,
+             7794,
+             7453,
+             8400,
+             8256,
+             7464,
+             7529
+            ],
+            "Costilla": [
+             5032,
+             5779,
+             7533,
+             6067,
+             4219,
+             3091,
+             3071,
+             3190,
+             3663,
+             3524,
+             3494,
+             3679
+            ],
+            "Mineral": [
+             779,
+             640,
+             975,
+             698,
+             424,
+             786,
+             804,
+             558,
+             831,
+             712,
+             865,
+             910
+            ],
+            "Rio Grande": [
+             7855,
+             9953,
+             12404,
+             12832,
+             11160,
+             10494,
+             10511,
+             10770,
+             12413,
+             11982,
+             11539,
+             11087
+            ],
+            "Saguache": [
+             4638,
+             6250,
+             6173,
+             5664,
+             4473,
+             3827,
+             3935,
+             4619,
+             5917,
+             6108,
+             6373,
+             6732
+            ]
+           },
+           "title": "People in the valley"
+          }
+         },
+         {
+          "at": 7,
+          "view": {
+           "lon": -105.05,
+           "lat": 37.62,
+           "span": 6.12
+          }
+         },
+         {
+          "at": "it has gained about",
+          "year": 2025,
+          "view": {
+           "lon": -105.05,
+           "lat": 37.62,
+           "span": 6.12
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -104.744,
+           "lat": 37.742,
+           "span": 6.61
+          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "Down in San Luis,",
+       "photo": "File:San Luis People's Market.JPG",
+       "on_screen_text": "The market in San Luis"
+      },
+      {
+       "type": "photo",
+       "at": "Every spring they walk",
+       "photo": "File:Franklin Eddy Canal looking east.JPG"
       }
      ]
     },
@@ -1161,23 +4334,25 @@
      "text": "One crowd comes back every single year. In March, more than twenty thousand sandhill cranes land in the wet fields around Monte Vista. They rest here for a few weeks, and then they fly on to the north. They use the water and the fields together, and they leave all of it exactly where it is.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.678,
-           "lat": 37.65,
-           "span": 6.399
-          },
-          "highlight": [
-           "file:region.geojson@red"
-          ]
-         }
-        ],
-        "cut": true
-       }
+       "photo": "File:Sandhill Cranes (7029882053).jpg",
+       "on_screen_text": "Sandhill cranes near Monte Vista"
+      },
+      {
+       "type": "photo",
+       "at": "They rest here for",
+       "photo": "File:Sandhill Cranes (7029881069).jpg"
+      },
+      {
+       "type": "photo",
+       "at": "and then they fly",
+       "photo": "File:SandHillCranes-6.jpg"
+      },
+      {
+       "type": "photo",
+       "at": "They use the water",
+       "photo": "File:Loafing Cranes (7006903865).jpg"
       }
      ]
     }
@@ -1197,13 +4372,125 @@
         "steps": [
          {
           "view": {
-           "lon": -106.281,
+           "lon": -106.224,
            "lat": 37.717,
            "span": 5.971
           },
           "highlight": [
            "file:region.geojson@red"
           ]
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The cold is real,",
+       "photo": "File:Blanca Peak and Little Bear Peak (53025664960).jpg",
+       "on_screen_text": "Blanca Peak at sunset"
+      },
+      {
+       "type": "map",
+       "at": "But the families in",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.405,
+           "lat": 37.172,
+           "span": 0.095
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "What they could not",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.68,
+           "lat": 37.618,
+           "span": 3.672
+          }
+         },
+         {
+          "at": "the water to one",
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           }
+          ],
+          "view": {
+           "lon": -105.68,
+           "lat": 37.618,
+           "span": 3.672
+          }
+         },
+         {
+          "at": "the land to another,",
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           },
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           }
+          ],
+          "view": {
+           "lon": -105.68,
+           "lat": 37.618,
+           "span": 3.672
+          }
+         },
+         {
+          "at": "and the mountain to",
+          "places": [
+           {
+            "name": "Water",
+            "lon": -106.08,
+            "lat": 37.72,
+            "kind": "label",
+            "label": "THE WATER"
+           },
+           {
+            "name": "Land",
+            "lon": -105.62,
+            "lat": 37.26,
+            "kind": "label",
+            "label": "THE LAND"
+           },
+           {
+            "name": "Mountain",
+            "lon": -105.19,
+            "lat": 37.12,
+            "kind": "label",
+            "label": "THE MOUNTAIN"
+           }
+          ],
+          "view": {
+           "lon": -105.68,
+           "lat": 37.618,
+           "span": 3.672
+          }
          }
         ],
         "cut": true
@@ -1221,12 +4508,138 @@
         "steps": [
          {
           "view": {
-           "lon": -106.0,
-           "lat": 37.88,
-           "span": 6.826
+           "lon": -105.51,
+           "lat": 37.255,
+           "span": 0.052
           },
-          "highlight": [
-           "file:region.geojson@red"
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 10,
+          "view": {
+           "lon": -105.507,
+           "lat": 37.2535,
+           "span": 0.038
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "Look for the streets",
+          "view": {
+           "lon": -105.507,
+           "lat": 37.2535,
+           "span": 0.038
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "and then ask where",
+       "photo": "File:Monte vista sunset (16605687228).jpg",
+       "on_screen_text": "Evening near Monte Vista"
+      },
+      {
+       "type": "map",
+       "at": "And if you want",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.124,
+           "lat": 36.258,
+           "span": 12.566
+          },
+          "routes": [
+           {
+            "from": [
+             -107.427,
+             37.776
+            ],
+            "via": [
+             [
+              -107.019,
+              37.74
+             ],
+             [
+              -106.934,
+              37.838
+             ],
+             [
+              -106.772,
+              37.788
+             ],
+             [
+              -106.625,
+              37.677
+             ],
+             [
+              -106.291,
+              37.679
+             ],
+             [
+              -105.859,
+              37.524
+             ],
+             [
+              -105.721,
+              37.3
+             ],
+             [
+              -105.763,
+              37.058
+             ],
+             [
+              -105.683,
+              36.744
+             ],
+             [
+              -105.734,
+              36.361
+             ],
+             [
+              -106.058,
+              36.097
+             ],
+             [
+              -106.115,
+              35.903
+             ],
+             [
+              -106.319,
+              35.713
+             ],
+             [
+              -106.417,
+              35.454
+             ],
+             [
+              -106.698,
+              35.14
+             ]
+            ],
+            "to": [
+             -106.677,
+             34.939
+            ],
+            "mode": "line",
+            "label": "RIO GRANDE",
+            "color": "blue",
+            "seconds": 3.0
+           }
+          ],
+          "places": [
+           {
+            "name": "NM",
+            "lon": -106.1,
+            "lat": 34.7,
+            "kind": "label",
+            "label": "NEW MEXICO"
+           }
           ]
          }
         ],

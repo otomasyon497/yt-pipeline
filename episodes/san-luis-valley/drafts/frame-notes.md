@@ -36,3 +36,13 @@ P26 Forbes "almost 8,000 lots"; P30 "nobody erased the streets" (wide, dense); P
 Relief instead of beige: P29 (70 %, 7,600 buyers) on the county. Square of 5 acres to scale: P30 "Five acres cost around".
 Photographs wanted (PD / CC0 / CC BY, 1920 px): P16 "That sounded harmless", P26 "It began in the sixties" (old ranch), P27 "other companies were selling the same dream" (land for sale sign?),
 P28 "What did not come with the five acres was water" (dry ground), P31 800 people (home without a power line), P32 "After all this", P41 "That little ditch", P41 "a lot in the desert".
+
+## Final choices (07:45 TR), in work
+- P16 "That sounded harmless": photo smith_res (Blanca Peak over blue water: hints at the water he wanted).
+- P26: first shot = hills net ("cut the desert into small pieces"); then the relief map with two steps, "ALMOST 8,000 LOTS" on the second; the separate Forbes aerial goes.
+- P27 "the same dream": photo valley1972 (rainbow over a ranch, San Luis Valley, May 1972, NARA; unfade).
+- P28: photo sage (sagebrush, Baca refuge) for "What did not come..."; "You had bought a square on a map" = the five-acre square on the aerial, "5 ACRES".
+- P30 price: stat card "$6,000-10,000". P31 800 people: aerial (-105.655, 37.415) where homes on the lots are seen, callout stays.
+- P32: photo pinon (dry land above the Rio Grande's canyon). P40 "NO. 1": relief map that widens on "Everyone who came later".
+- P41 "That little ditch": aerial (-105.448, 37.2005, 0.080) with the People's Ditch drawn in blue (USGS NHD, public domain; geo/lines.json "ditch"); aspens photo on "and the mountain also".
+- Not used: the 1972-73 land-for-sale signs from Oregon and Florida (they name real sellers; must not stand beside the fraud verdict).

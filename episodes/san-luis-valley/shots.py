@@ -85,6 +85,7 @@ JULY = "2025-07-01/2025-08-10"  # the circles are green
 ALAMOSA = pin("Alamosa", -105.877, 37.4681)
 DENVER = pin("Denver", -104.985, 39.739)
 PHOENIX = pin("Phoenix", -112.074, 33.448)
+FTG = pin("Fort Garland", -105.4339, 37.4289)
 CENTER = pin("Center", -106.1088, 37.7508)
 SANLUIS = pin("San Luis", -105.4239, 37.2009)
 CRESTONE = pin("Crestone", -105.6997, 37.9964)
@@ -234,7 +235,7 @@ P("P16",
     step("There was a ranch", view=near(-105.72, 37.92, 1.25), highlight=RANCH, callouts=[call(-106.1, 38.12, "100,000 ACRES", "THE RANCH", "gold")])),
   ph("and a Canadian businessman", "baca", "The land of the ranch, today a wildlife refuge"),
   ph("He talked about growing", "quinoa", "Quinoa, here in Peru"),
-  satm("That sounded harmless, until", v(near(-105.79, 37.91, 0.26), date=A23)))
+  ph("That sounded harmless, until", "smith_res", "Smith Reservoir and Blanca Peak"))
 P("P17",
   m(0, v(near(-105.45, 38.75, 5.0), highlight=RANCH, callouts=[call(-107.1, 38.1, "200,000", "ACRE-FEET A YEAR", "blue")]),
     step("and to send it", highlight=RANCH, places=[DENVER], callouts=[call(-107.1, 38.1, "200,000", "ACRE-FEET A YEAR", "blue")],
@@ -287,20 +288,21 @@ P("P25",
   m(0, v(VAL), step("in Costilla County, in", view=near(-105.42, 37.32, 1.9), highlight=COSTI)),
   {"type": "film", "at": "and this is what", "made": {"kind": "streets", "county": "08023", "view": near(-105.452, 37.32, 1.75)}})
 P("P26",
-  satm(0, v(near(-105.52, 37.49, 0.060), date=A23)),
-  m("Malcolm Forbes, the man", v(near(-105.36, 37.42, 1.1), places=[place("Fort Garland", -105.4339, 37.4289, "Fort Garland", "pin")])),
-  satm("and he turned a", v(near(-105.345, 37.385, 0.055), date=A23, streets={"file": "file:hills_streets.geojson", "seconds": 2.2}, callouts=[call(-105.357, 37.393, "ALMOST 8,000", "LOTS", "gold")])),
+  satm(0, v(near(-105.345, 37.385, 0.055), date=A23, streets={"file": "file:hills_streets.geojson", "seconds": 3.0})),
+  m("Malcolm Forbes, the man", v(near(-105.36, 37.42, 1.3), places=[FTG]),
+       step("and he turned a", view=near(-105.36, 37.42, 1.0), places=[FTG], callouts=[call(-105.62, 37.56, "ALMOST 8,000", "LOTS", "gold")])),
   ph("He advertised them in", "forbes_sign", "The entrance to Forbes' lots today"))
 P("P27",
   ph(0, "apartment", "New York City, 1973"),
   ph("with five acres of", "trinchera", "Trinchera Peak, Costilla County"),
-  satm("and other companies were", v(near(-105.485, 37.335, 0.060), date=A23)),
+  ph("and other companies were", "valley1972", "The San Luis Valley, May 1972"),
   m("In the end, this", v(COST, highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold")]),
     step("it counted about twenty-four", highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold"), call(-106.05, 37.25, "2,400", "HOMES IN 2020", "white")]),
     step("and in a third", highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold"), call(-106.05, 37.25, "1 IN 3", "HOMES STOOD EMPTY", "red")])))
 P("P28",
-  satm(0, v(near(-105.655, 37.415, 0.060), date=A23),
-       step("You had bought a", view=near(-105.655, 37.415, 0.022), date=A23)),
+  ph(0, "sage", "Sagebrush in the San Luis Valley"),
+  satm("There was no pipe", v(near(-105.495, 37.262, 0.030), date=A23),
+       step("You had bought a", view=near(-105.495, 37.262, 0.022), date=A23, highlight=["file:five_acres.geojson@accent"], callouts=[call(-105.4995, 37.2650, "5 ACRES", "AT TRUE SCALE", "gold")])),
   ph("and if you wanted", "jaroso_road", None))
 P("P29",
   ph(0, "ftc", "The Federal Trade Commission in Washington"),
@@ -311,15 +313,16 @@ P("P29",
 P("P30",
   satm(0, v(near(-105.60, 37.40, 0.15), date=A23), step("but nobody erased the", view=near(-105.60, 37.40, 0.13), date=A23, streets={"file": "file:dense_streets.geojson", "seconds": 2.4})),
   ph("the county takes it", "court_costilla", "The county courthouse in San Luis"),
-  satm("these days on the", v(near(-105.495, 37.262, 0.030), date=A23),
-       step("Five acres cost around", view=near(-105.495, 37.262, 0.022), date=A23, highlight=["file:five_acres.geojson@accent"], callouts=[call(-105.4995, 37.2650, "$6,000-10,000", "FIVE ACRES, 2026", "gold")])))
+  stat("Five acres cost around", "$6,000-10,000", "for five acres today", "landmodo.com listings, 2026"),
+  ph("and there is always", "sunflowers", "Sunflowers near the Great Sand Dunes"))
 P("P31",
-  satm(0, v(near(-105.535, 37.475, 0.035), date=A23, callouts=[call(-105.5425, 37.4805, "800 PEOPLE", "NO POWER LINE, NO WATER PIPE", "red")])),
+  satm(0, v(near(-105.655, 37.415, 0.032), date=A23),
+       step("at least eight hundred", view=near(-105.655, 37.415, 0.020), date=A23, callouts=[call(-105.6590, 37.4180, "800 PEOPLE", "NO POWER LINE, NO WATER PIPE", "red")])),
   ph("They bring their water", "poles", None),
   ph("the same winter nights", "moonrise", "Moonrise over Blanca Peak"),
   ph("Others give up after", "white_house", "An abandoned house in the San Luis Valley"))
 P("P32",
-  satm(0, v(near(-105.45, 37.31, 0.24), date=A23)),
+  ph(0, "pinon", "The Rio Grande and the Piñon Hills"),
   ph("But when the first", "sanluis_motel", "San Luis, Costilla County"),
   ph("To see how they", "culebra_wide", "Culebra Peak"))
 # ================================================================== 5. The mountain
@@ -371,13 +374,13 @@ P("P40",
   satm(0, v(near(-105.425, 37.199, 0.050), date=A23, places=[place("San Luis", -105.4239, 37.2009, "San Luis", "site")]),
        step("The first families came", view=near(-105.425, 37.197, 0.036), date=A23, callouts=[call(-105.4325, 37.2020, "1851", "THE FIRST FAMILIES", "gold")])),
   ph("On the tenth of", "ditch_green", "An irrigation ditch in the San Luis Valley"),
-  satm("In Colorado the oldest", v(near(-105.415, 37.190, 0.042), date=A23, callouts=[call(-105.424, 37.1965, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")]),
-       step("Everyone who came later,", view=near(-105.413, 37.187, 0.055), date=A23, callouts=[call(-105.424, 37.1965, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")])))
+  m("In Colorado the oldest", v(near(-105.75, 37.40, 2.4), places=[SANLUIS], callouts=[call(-105.80, 37.42, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")]),
+    step("Everyone who came later,", view=near(-105.95, 37.62, 4.2), places=[SANLUIS], callouts=[call(-106.45, 37.95, "LATER", "EVERYONE ELSE", "white")])))
 P("P41",
-  satm(0, v(near(-105.4185, 37.1955, 0.020), date=A23)),
+  satm(0, v(near(-105.448, 37.2005, 0.080), date=A23, routes=[way(LINES["ditch"], "THE PEOPLE'S DITCH", "blue", 2.4)])),
   ph("A narrow strip of", "meadow", "Near San Luis"),
   ph("The ditch only runs", "culebra3", "Culebra Peak above San Luis"),
-  satm("that you will never", v(near(-105.735, 37.045, 0.035), date=A23)),
+  ph("and the mountain also", "aspens", "Aspens in the Sangre de Cristo Mountains"),
   satm("Even a judge who", v(near(-105.20, 37.12, 0.24), date=A23)))
 P("P42",
   m(0, v(VAL, places=[WATER_L, LAND_L, MOUNT_L])),

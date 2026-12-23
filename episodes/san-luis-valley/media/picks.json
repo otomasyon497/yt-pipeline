@@ -532,5 +532,60 @@
 1,
 0.957
 ]
+},
+"valley1972": {
+"file": "File:San Luis Valley after rain, 05-1972 (7065950125).jpg",
+"crop": [
+0.03,
+0.04,
+0.97,
+0.82
+],
+"unfade": true
+},
+"smith_res": {
+"file": "File:Smith Reservoir.JPG",
+"crop": [
+0,
+0.03,
+1,
+0.994
+]
+},
+"sage": {
+"file": "File:Fish Surveys at Baca National Wildlife Refuge (28379376391).jpg",
+"crop": [
+0,
+0.12,
+1,
+0.963
+]
+},
+"pinon": {
+"file": "File:Piñon Hills.JPG",
+"crop": [
+0,
+0.1,
+1,
+0.903
+]
+},
+"aspens": {
+"file": "File:Golden Aspens, Mosca Pass Trail (36725223263).jpg",
+"crop": [
+0,
+0.1,
+1,
+0.85
+]
+},
+"sunflowers": {
+"file": "File:Prairie Sunflowers, Dunes, and Crestone Peaks (28375745010).jpg",
+"crop": [
+0,
+0.1,
+1,
+0.905
+]
 }
 }

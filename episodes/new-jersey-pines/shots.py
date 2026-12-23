@@ -179,7 +179,7 @@ P("P7",
        {"Batsto": (-74.648, 39.643), "Atsion": (-74.726, 39.743), "Hampton": (-74.680, 39.770), "Weymouth": (-74.780, 39.515)}.items()]),
        step("one after another", clear=True, places=[place(k, *q, "", "site", "fire", "gold") for k, q in {"Atsion": (-74.726, 39.743), "Weymouth": (-74.780, 39.515)}.items()]),
        step("the last of them", clear=True, callouts=[call(-74.62, 39.69, "1869", "THE LAST FIRE GOES OUT", "white")])),
-  ph("When the state bought", "workman37", "A workman's house in Batsto, 1937", from_map=[-74.6478, 39.6433]),
+  ph("When the state bought", "workman37", "A workman's house in Batsto, 1937"),
   ph("it let the last", "batsto_store", None),
   ph("You can still walk", "batsto_row", None))
 P("P8",
@@ -288,7 +288,7 @@ P("P23",
   satm(0, v(near(-74.385, 40.02, 0.26), places=[pin("Lakehurst", *CRASH, "Hindenburg, 1937")]),
        step("the Air Force put", places=[pin("Lakehurst", *CRASH, "Hindenburg, 1937"), pin("Missiles", *BOMARC, "Missiles, 1959")], measures=[{"from": list(BOMARC), "to": list(CRASH), "label": "under 5 miles"}])),
   ph("There were fifty-six missiles", "bomarc_battery", "The missiles in the pines", from_map=[-74.4408, 40.0333]),
-  satm("each in its own", v(near(*BOMARC, 0.016), date=A23),
+  satm("in its own concrete", v(near(*BOMARC, 0.016), date=A23),
        step("On the seventh of", view=near(-74.4405, 40.0345, 0.0125), date=A23, callouts=[call(-74.4365, 40.0365, "SHELTER 204", "JUNE 7, 1960", "red")])))
 TIMES = (-73.9855, 40.758)
 P("P24",
@@ -342,7 +342,7 @@ P("P30",
 NY2, PH2 = word("New York", -73.72, 40.72), word("Philadelphia", -75.24, 40.2)
 P("P31",
   ph(0, "resorts", "Atlantic City, 1985", from_map=[-74.4229, 39.3643]),
-  ph("Atlantic City, just beyond", "ac_air", None),
+  ph("City, just beyond the", "ac_air", None),
   satm("Now there were suburbs", {"view": near(-73.72, 40.1, 4.0), "layer": "day", "living": living(1930, 1980), "places": [NY2, PH2]}),
   satm("Be honest, if you", v(near(-74.27, 39.745, 0.045), date=A23)),
   ask=("Be honest, if you", ASK["P31"]))

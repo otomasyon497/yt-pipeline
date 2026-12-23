@@ -1,0 +1,12 @@
+{
+ "photo": "repo:episodes/new-jersey-pines/media/night_cover.jpg",
+ "focus": [0.5, 0.5],
+ "zoom": 1.0,
+ "lines": [{"t": "WHO LEFT", "color": "white"}, {"t": "IT DARK?", "color": "yellow"}],
+ "text_at": [0.565, 0.22],
+ "text_size": 145,
+ "underline": true,
+ "place": "NEW JERSEY, USA",
+ "locator": null,
+ "variants": []
+}

@@ -341,10 +341,15 @@ P("P30",
   satm("And when a council", v(VL, highlight=[OUT]),
        step("room in it for", highlight=[OUT], callouts=[call(-75.72, 39.60, "400,000", "PEOPLE IN THE PLAN OF 1975", "red")])))
 NY2, PH2 = word("New York", -73.72, 40.72), word("Philadelphia", -75.24, 40.2)
+SIEGE = [arrow((-74.12, 40.58), (-74.40, 40.13), "blue", "SUBURBS", -0.15), arrow((-75.10, 39.97), (-74.86, 39.84), "blue", "SUBURBS", 0.15),
+         arrow((-74.40, 39.34), (-74.55, 39.56), "red", "CASINO MONEY", 0.15)]
 P("P31",
   ph(0, "resorts", "Atlantic City, 1985", from_map=[-74.4229, 39.3643]),
   ph("City, just beyond the", "ac_air", None),
-  satm("Now there were suburbs", {"view": near(-73.72, 40.1, 4.0), "layer": "day", "living": living(1930, 1980), "places": [NY2, PH2]}),
+  satm("Now there were suburbs", v(near(-74.35, 40.02, 3.7), highlight=[OUT], places=[NY2, PH2]),  # not a living map: the road net 14 s later is the scene of this chapter
+       step("New York, suburbs coming", highlight=[OUT], places=[NY2, PH2], arrows=SIEGE[:1]),
+       step("Philadelphia and gambling", highlight=[OUT], places=[NY2, PH2], arrows=SIEGE[:2]),
+       step("money on the coast", highlight=[OUT], places=[NY2, PH2], arrows=SIEGE)),
   satm("Be honest, if you", v(near(-74.27, 39.745, 0.045), date=A23)),
   ask=("Be honest, if you", ASK["P31"]))
 P("P32",

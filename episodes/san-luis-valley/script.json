@@ -1299,7 +1299,7 @@
            "span": 28.693
           },
           "highlight": [
-           "file:region.geojson@gold:quiet"
+           "file:region.geojson@accent:quiet"
           ],
           "places": [
            {
@@ -2066,7 +2066,7 @@
            "span": 1.6
           },
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {
@@ -2115,7 +2115,7 @@
            "span": 1.266
           },
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {
@@ -2192,7 +2192,7 @@
            "span": 6.043
           },
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {
@@ -2209,7 +2209,7 @@
          {
           "at": "and to send it",
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "places": [
            {
@@ -2362,7 +2362,7 @@
            "span": 1.5
           },
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {
@@ -2379,7 +2379,7 @@
          {
           "at": "and the company lost",
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {
@@ -2484,7 +2484,7 @@
            "span": 1.091
           },
           "highlight": [
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ]
          }
         ],
@@ -2555,7 +2555,7 @@
           "at": "and the land it",
           "highlight": [
            "file:park.geojson@alt:quiet",
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "view": {
            "lon": -105.644,
@@ -2567,7 +2567,7 @@
           "at": "In September 2004 the",
           "highlight": [
            "file:park.geojson@alt:quiet",
-           "file:refuge.geojson@gold:quiet"
+           "file:refuge.geojson@accent:quiet"
           ],
           "callouts": [
            {

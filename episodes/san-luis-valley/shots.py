@@ -186,7 +186,7 @@ P("P9",
        step("and a summer here", callouts=[call(-106.080, 37.822, "20 INCHES", "WHAT POTATOES NEED", "gold"),
                                                     call(-105.975, 37.780, "2 TO 3 INCHES", "RAIN IN SUMMER", "blue")])),
   ph("The rest comes from", "rg_canal", "The Rio Grande Canal"),
-  m("and it grows so", v(near(-109.8, 40.6, 17.5), highlight=[f("region", "gold")],
+  m("and it grows so", v(near(-109.8, 40.6, 17.5), highlight=[f("region", "accent")],
                          places=[place("Idaho", -114.5, 43.4, "IDAHO: NO. 1", "label"), place("Valley2", -106.1, 36.6, "THE VALLEY: NO. 2", "label")])))
 P("P10",
   ph(0, "pivot_drops", None),
@@ -223,12 +223,12 @@ P("P14",
     step("and in a very", callouts=[call(-109.6, 35.0, "UP TO 60 %", "HAS TO FLOW ON", "blue")])))
 P("P15",
   ph(0, "ditch_gate", "An irrigation ditch in Conejos County"),
-  m("Then, in 1986, a", v(near(-105.75, 37.88, 1.6), highlight=[f("refuge", "gold")], callouts=[call(-106.2, 38.05, "1986", "A MAN WITH A PLAN", "gold")])))
+  m("Then, in 1986, a", v(near(-105.75, 37.88, 1.6), highlight=[f("refuge", "accent")], callouts=[call(-106.2, 38.05, "1986", "A MAN WITH A PLAN", "gold")])))
 # ================================================================== 3. The ranch and the water companies
 SANPABLO = pin("San Pablo", -105.397, 37.1492)
 CHAMA = pin("Chama", -105.3749, 37.1629)
 SIERRA = place("La Sierra", -105.185, 37.13, "LA SIERRA", "label")
-RANCH = [f("refuge", "gold")]
+RANCH = [f("refuge", "accent")]
 P("P16",
   m(0, v(near(-105.75, 37.62, 2.7)),
     step("There was a ranch", view=near(-105.72, 37.92, 1.25), highlight=RANCH, callouts=[call(-106.1, 38.12, "100,000 ACRES", "THE RANCH", "gold")])),
@@ -258,8 +258,8 @@ P("P20",
   ph("Beside the ranch stand", "dunes_peaks", "Great Sand Dunes", from_map=[-105.56, 37.76]),
   satm("about seven hundred and", v(near(-105.555, 37.755, 0.15), date=A23, callouts=[call(-105.59, 37.775, "750 FEET", "HIGH", "gold")])),
   m("Congress was willing to", v(near(-105.62, 37.84, 1.0), highlight=[f("park", "alt")]),
-    step("and the land it", highlight=[f("park", "alt"), f("refuge", "gold")]),
-    step("In September 2004 the", highlight=[f("park", "alt"), f("refuge", "gold")], callouts=[call(-105.95, 38.03, "2004", "A NATIONAL PARK", "teal")])))
+    step("and the land it", highlight=[f("park", "alt"), f("refuge", "accent")]),
+    step("In September 2004 the", highlight=[f("park", "alt"), f("refuge", "accent")], callouts=[call(-105.95, 38.03, "2004", "A NATIONAL PARK", "teal")])))
 P("P21",
   ph(0, "dunes_creek", "Medano Creek, Great Sand Dunes"),
   ph("you are looking out", "dunes_glow", None))

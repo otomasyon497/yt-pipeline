@@ -351,6 +351,10 @@ class MapStep(BaseModel):
             raise ValueError("a map step takes only one of focus / view / world")
         if self.compare and not self.view:
             raise ValueError("map step 'compare' needs a 'view' (the before/after imagery is fetched for it)")
+        for name in self.highlight:  # maps.py refuses these too, but only an hour into a preparation (San Luis Valley: "@gold")
+            tint, _, mode = name.partition("@")[2].partition(":")
+            if tint and tint not in ("accent", "alt", "red", "blue", "neutral") or mode not in ("", "quiet"):
+                raise ValueError(f"map highlight {name!r}: the colour is accent, alt, red, blue or neutral, the mode only :quiet")
         if self.streets and not self.view:
             raise ValueError("map step 'streets' needs a 'view' (the net grows out of its middle)")
         if self.date:

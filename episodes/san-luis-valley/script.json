@@ -2949,15 +2949,15 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:DESERT REAL ESTATE - NARA - 549039.jpg",
+       "photo": "repo:episodes/san-luis-valley/media/landsale72.jpg",
        "photo_restore": true,
        "photo_unfade": true,
        "on_screen_text": "Desert land for sale in California, 1972",
        "photo_crop": [
-        0.05,
-        0.045,
-        0.95,
-        0.735
+        0.03,
+        0.195,
+        0.97,
+        0.974
        ]
       },
       {
@@ -3367,9 +3367,9 @@
        "on_screen_text": "Sunflowers near the Great Sand Dunes",
        "photo_crop": [
         0,
-        0.1,
+        0.01,
         1,
-        0.905
+        0.815
        ]
       }
      ]

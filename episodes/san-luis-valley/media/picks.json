@@ -583,18 +583,18 @@
 "file": "File:Prairie Sunflowers, Dunes, and Crestone Peaks (28375745010).jpg",
 "crop": [
 0,
-0.1,
+0.01,
 1,
-0.905
+0.815
 ]
 },
 "landsale72": {
-"file": "File:DESERT REAL ESTATE - NARA - 549039.jpg",
+"file": "repo:episodes/san-luis-valley/media/landsale72.jpg",
 "crop": [
-0.05,
-0.045,
-0.95,
-0.735
+0.03,
+0.195,
+0.97,
+0.974
 ],
 "unfade": true,
 "restore": true

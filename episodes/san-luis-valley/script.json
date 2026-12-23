@@ -3199,8 +3199,7 @@
              37.265
             ],
             "value": "5 ACRES",
-            "color": "gold",
-            "label": "AT TRUE SCALE"
+            "color": "gold"
            }
           ]
          }
@@ -3384,35 +3383,55 @@
         "steps": [
          {
           "view": {
-           "lon": -105.655,
-           "lat": 37.415,
-           "span": 0.032
+           "lon": -105.53,
+           "lat": 37.518,
+           "span": 3.672
           },
-          "date": "2023-01-01/2023-12-31"
+          "layer": "night",
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ]
          },
          {
           "at": "at least eight hundred",
           "view": {
-           "lon": -105.655,
-           "lat": 37.415,
-           "span": 0.02
+           "lon": -105.6,
+           "lat": 37.322,
+           "span": 2.69
           },
-          "date": "2023-01-01/2023-12-31",
+          "layer": "night",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ],
           "callouts": [
            {
             "where": [
-             -105.659,
-             37.418
+             -106.35,
+             37.05
             ],
             "value": "800 PEOPLE",
-            "color": "red",
+            "color": "white",
             "label": "NO POWER LINE, NO WATER PIPE"
            }
           ]
          }
         ],
-        "cut": true,
-        "satellite": true
+        "cut": true
        }
       },
       {

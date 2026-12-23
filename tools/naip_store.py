@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from config import CACHE_DIR, PUBLIC_MEDIA  # noqa: E402
 
 STORE = ROOT / "assets" / "naip"
+PALE = 16.0  # San Luis Valley, 2026-12-23: bare desert 5-13, everything that reads 18 and more
 
 
 def used_keys(slug: str) -> dict[str, list[int]]:
@@ -37,6 +38,17 @@ def used_keys(slug: str) -> dict[str, list[int]]:
             for m in re.finditer(r'"source": ?"naip", ?"key": ?"([0-9a-f]{40})", ?"years": ?\[([\d, ]*)\]', text):
                 found[m[1]] = [int(y) for y in m[2].split(",") if y.strip()]
     return found
+
+
+def glance(path: Path) -> float:
+    """How much the eye finds at a glance: the spread of light and colour between patches of 1/40 of the width.
+    Bare ground stays under PALE: it needs a net, a line or a square on it, or a photograph instead (script-rules)."""
+    import numpy as np
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    a = np.asarray(im.resize((40, max(1, round(im.height * 40 / im.width))), Image.BOX), float)
+    light = a @ [0.299, 0.587, 0.114]
+    return float(light.std() + (a[..., 0] - a[..., 1]).std() + ((a[..., 0] + a[..., 1]) / 2 - a[..., 2]).std())
 
 
 def collect(slug: str) -> dict[str, list[int]]:
@@ -64,6 +76,11 @@ def collect(slug: str) -> dict[str, list[int]]:
     with ThreadPoolExecutor(3) as ex:
         got = list(ex.map(one, enumerate(wants)))
     print(f"{sum(g is not None for g in got)} of {len(wants)} have a photograph")
+    seen = [(glance(Path(CACHE_DIR) / "naip" / f"{g['key']}.jpg"), w[0]) for w, g in zip(wants, got) if g]
+    for sight, box in sorted(seen, key=lambda t: t[0]):
+        lon, lat = maps.geo.unmerc((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+        span = maps.geo.unmerc(box[2], box[1])[0] - maps.geo.unmerc(box[0], box[1])[0]
+        print(f"  {'PALE' if sight < PALE else 'ok  '} {sight:5.1f}  ({lon:.4f}, {lat:.4f}) {span:.3f} deg wide")
     shutil.rmtree(tmp, ignore_errors=True)
     return {g["key"]: g["years"] for g in got if g}
 

@@ -49,3 +49,4 @@ P28 "What did not come with the five acres was water" (dry ground), P31 800 peop
 
 Changed again (07:50): P26 first = photo landsale72 (a LAND FOR SALE sign in the empty desert near Blythe, California, May 1972, NARA 549039; no seller's name, phone number cropped away), Forbes aerial with the hills net stays.
 P30: stat card for the price, then photo sunflowers (Crestone Peaks, dunes) on "somebody who sees the picture".
+P31 "at least eight hundred people ... without a power line": night-lights map, Costilla County dark beside Alamosa (then a photo). No pale aerial view without a net, a line or a square is left (naip_store --collect prints PALE).

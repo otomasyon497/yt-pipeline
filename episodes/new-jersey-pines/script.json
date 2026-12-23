@@ -7970,13 +7970,13 @@
       {
        "type": "film",
        "at": 0,
-       "text": "Every street in Ocean County today",
+       "on_screen_text": "Ocean County, today",
        "made": {
         "kind": "streets",
         "county": "34029",
         "public": true,
         "view": {
-         "lon": -74.29,
+         "lon": -74.42,
          "lat": 39.838,
          "span": 1.75
         }

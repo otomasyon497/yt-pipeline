@@ -5,11 +5,16 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel as PydanticModel, ConfigDict, Field, model_validator
 
 ShotType = Literal["stock", "ai_image", "photo", "chart", "map", "title_card", "quote", "stat", "document", "film",
                    "profile", "terrain3d", "board", "signs", "clock"]
 Mood = Literal["calm", "curious", "tension"]
+
+
+class BaseModel(PydanticModel):
+    """An unknown field name is an error: New Jersey's "text" (for on_screen_text) was dropped without a word (2026-12-23)."""
+    model_config = ConfigDict(extra="forbid")
 
 
 def words_of(text: str) -> list[str]:
@@ -805,7 +810,7 @@ class Thumbnail(BaseModel):
     focus: Optional[tuple[float, float, float]] = None
 
 
-class YouTubeMeta(BaseModel):
+class YouTubeMeta(PydanticModel):  # may carry notes of ours (title_candidates, title_v1)
     title: str = Field(max_length=100)
     description: str  # summary first (the search words up top); chapters, related links and hashtags are appended
     # Course (2026-12): ~3-8 core search phrases plus common misspellings of the place names, never a 500-char dump.

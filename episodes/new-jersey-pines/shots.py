@@ -348,8 +348,8 @@ P("P31",
   satm("Be honest, if you", v(near(-74.27, 39.745, 0.045), date=A23)),
   ask=("Be honest, if you", ASK["P31"]))
 P("P32",
-  {"type": "film", "at": 0, "text": "Every street in Ocean County today",  # the scene the user praised in San Luis Valley: a county's road net grows, the pines stay dark
-   "made": {"kind": "streets", "county": "34029", "public": True, "view": near(-74.29, 39.838, 1.75)}},
+  {"type": "film", "at": 0, "on_screen_text": "Ocean County, today",  # the scene the user praised in San Luis Valley: a county's road net grows, the pines stay dark
+   "made": {"kind": "streets", "county": "34029", "public": True, "view": near(-74.42, 39.838, 1.75)}},
   satm("and that part of", v(near(-74.6531, 40.3411, 0.024), date=A23), step("on a tennis court", view=near(-74.6531, 40.3411, 0.0125), date=A23)))
 # ================================================================== 6. Twelve Minutes Past Three
 P("P33",

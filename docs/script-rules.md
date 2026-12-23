@@ -269,6 +269,10 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 - Close-ups from the air come from the newest flight (naip.py asks the archive first, then the USGS service, which can be four years older and paler).
   GitHub cannot fetch them: `python tools/naip_store.py <slug> --collect` (after the voice; a few minutes) works out the episode's real camera stops,
   fetches every aerial view and stores it in assets/naip. Commit that before the storyboard and the render.
+  Its list marks PALE views: bare ground that nobody reads at a glance (San Luis Valley had ten of them, 2026-12-23). Such a view stays only with
+  something on it: a net of streets (`streets`; going out again it shows what was never built), a line (a ditch or canal: USGS NHD,
+  hydro.nationalmap.gov, public domain, as `routes`), a lot at true scale (a square as `highlight`, its name beside it). Otherwise a photograph,
+  or the night map where the words are about living without power.
 - Thin roads, ditches or lot lines on a pale plain do not read at a glance, least of all in the first picture: draw them as a net of light with a step's
   `streets` ({"file": "file:x.geojson", "seconds": 2.6}); `tools/streets_geo.py <county> lon,lat,span x.geojson --seen 2023-01-01/2023-12-31` cuts them out
   of the Census file and keeps only the ones that the photograph shows. A later step with `clear=True` puts the net out: the bare land is the answer

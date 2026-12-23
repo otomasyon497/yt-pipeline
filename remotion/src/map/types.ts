@@ -59,6 +59,7 @@ export type LivingEl = Base & {
 	keys: [number, number][];
 	full: number;
 	side: 'right' | 'left';
+	look?: 'change' | 'lights'; // lights: v = people per square mile, dark to bright (New Jersey, 2026-12-23)
 	items: {name: string; v: number[]; rings: number[][]}[];
 };
 // rings here are lon/lat floats (re-projected every frame while the outline travels)

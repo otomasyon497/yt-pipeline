@@ -1070,6 +1070,8 @@ def _living(e: Element, cams: list[dict], plan: Plan) -> dict:
     for name, g in shapes.items():
         pg = prepare_geom(g, region, w, True)
         if pg is None:
+            if spec.look == "lights":
+                continue  # a closer view of a whole state's towns
             raise ValueError(f"living: {name} lies outside the view")
         items.append({"name": name, "v": spec.values[name], "rings": encode(pg)})
     # Every area must stay clear of the panel (the outer PANEL share of the frame) while it is up.
@@ -1084,7 +1086,7 @@ def _living(e: Element, cams: list[dict], plan: Plan) -> dict:
     if keys[-1][1] < spec.years[-1]:
         keys.append([max(keys[-1][0] + 2, end - LIVING_HOLD), spec.years[-1]])
     total = spec.total or [sum(v[k] for v in spec.values.values()) for k in range(len(spec.years))]
-    return {"title": spec.title, "years": spec.years, "total": total, "keys": keys, "full": spec.full, "side": spec.side, "items": items}
+    return {"title": spec.title, "years": spec.years, "total": total, "keys": keys, "full": spec.full, "side": spec.side, "look": spec.look, "items": items}
 
 
 def _choropleth(spec, cams: list[dict]) -> dict:

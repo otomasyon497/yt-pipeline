@@ -1,6 +1,6 @@
 import React from 'react';
 import {body, clamp01, colors, display, easeOut} from '../theme';
-import {W, pathOf, type Ring, type Xf} from './geometry';
+import {H, W, pathOf, type Ring, type Xf} from './geometry';
 import type {LivingEl} from './types';
 
 // The living map (user, 2026-12-22): areas change colour while the years run - red = fewer than in the first year,
@@ -9,6 +9,22 @@ const SAME = [236, 229, 210];
 const LESS = [198, 40, 34];
 const MORE = [17, 148, 136];
 const INK = 'rgba(12,18,28,0.95)';
+// look "lights": people per square mile from 20 (dark) to 10,000 (bright), one step for every factor (logarithm).
+const GLOW: [number, number[]][] = [
+	[0, [15, 19, 34]],
+	[0.3, [54, 35, 30]],
+	[0.5, [118, 63, 27]],
+	[0.65, [192, 106, 31]],
+	[0.8, [248, 172, 54]],
+	[1, [255, 240, 192]],
+];
+const lit = (density: number) => clamp01((Math.log10(Math.max(1, density)) - Math.log10(20)) / (4 - Math.log10(20)));
+const glow = (t: number) => {
+	let i = 1;
+	while (i < GLOW.length - 1 && GLOW[i][0] < t) i++;
+	const [[t0, a], [t1, b]] = [GLOW[i - 1], GLOW[i]];
+	return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * clamp01((t - t0) / (t1 - t0)))).join(',')})`;
+};
 
 // The year at a frame: straight from key to key ([frame, year] pairs).
 export const livingYear = (el: LivingEl, frame: number) => {
@@ -33,6 +49,21 @@ const colorOf = (ratio: number, full: number) => {
 
 export const LivingAreas: React.FC<{el: LivingEl; items: {v: number[]; rings: Ring[]}[]; xf: Xf; offsets: number[]; frame: number; fade: number; s: number}> = ({el, items, xf, offsets, frame, fade, s}) => {
 	const y = livingYear(el, frame);
+	if (el.look === 'lights') {
+		const areas = items.map((it) => ({d: pathOf(it.rings, xf, offsets, true), t: lit(at(el.years, it.v, y))}));
+		return (
+			<g opacity={fade * easeOut((frame - el.in) / 14)}>
+				<rect x={0} y={0} width={W} height={H} fill="rgb(6,9,18)" fillOpacity={0.8} />
+				{areas.map((a, k) => (
+					<path key={k} d={a.d} fill={glow(a.t)} fillOpacity={0.96} stroke="rgba(4,7,14,0.7)" strokeWidth={0.9 * s} strokeLinejoin="round" />
+				))}
+				{/* The bright towns shine a little over their borders, as on a photograph taken at night. */}
+				<g style={{filter: `blur(${(9 * s).toFixed(1)}px)`, mixBlendMode: 'screen'}} opacity={0.5}>
+					{areas.map((a, k) => (a.t > 0.6 ? <path key={k} d={a.d} fill={glow(a.t)} /> : null))}
+				</g>
+			</g>
+		);
+	}
 	return (
 		<g opacity={fade * easeOut((frame - el.in) / 14)}>
 			{items.map((it, k) => (
@@ -93,8 +124,32 @@ export const LivingPanel: React.FC<{el: LivingEl; frame: number; fade: number}> 
 			<text x={PW / 2} y={610} textAnchor="middle" fontFamily={display} fontSize={236} letterSpacing={6} fill={colors.accent} style={{fontVariantNumeric: 'tabular-nums'}}>
 				{Math.floor(y + 1e-6)}
 			</text>
-			{chip(cx0, LESS, `FEWER THAN ${y0}`)}
-			{chip(cx0 + 320, MORE, 'MORE')}
+			{el.look === 'lights' ? (
+				<g fontFamily={body} fontWeight={700} fontSize={22} letterSpacing={1} fill={colors.text}>
+					<defs>
+						<linearGradient id="livingGlow" x1="0" x2="1" y1="0" y2="0">
+							{GLOW.map(([t]) => (
+								<stop key={t} offset={t} stopColor={glow(t)} />
+							))}
+						</linearGradient>
+					</defs>
+					<rect x={cx0} y={634} width={cx1 - cx0} height={20} rx={10} fill="url(#livingGlow)" stroke="rgba(255,255,255,0.35)" strokeWidth={1.5} />
+					<text x={cx0} y={683}>
+						20
+					</text>
+					<text x={PW / 2} y={683} textAnchor="middle">
+						PEOPLE A SQUARE MILE
+					</text>
+					<text x={cx1} y={683} textAnchor="end">
+						10,000
+					</text>
+				</g>
+			) : (
+				<>
+					{chip(cx0, LESS, `FEWER THAN ${y0}`)}
+					{chip(cx0 + 320, MORE, 'MORE')}
+				</>
+			)}
 		</svg>
 	);
 };

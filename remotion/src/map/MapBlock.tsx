@@ -1115,7 +1115,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	// A comparison shape (white dashes) dims its surroundings too: alone on light relief its dashes vanished (Mojave
 	// render 4, 1:20 / 2:48 / 7:20 / 8:06 / 11:40 / 16:50: "the marked area does not show on the light map").
 	// On the rain map the colours outside the region carry the message and must match the legend: hardly any dimming there.
-	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain);
+	// Over a living map of lights (New Jersey) a region is only its outline: dimming or hatching would change the colours that carry the message.
+	const lights = Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' && el.look === 'lights' ? visible[i] : 0)));
+	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain) * (1 - lights);
 
 	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
 	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
@@ -1274,7 +1276,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					}
 					const color = isComparison(el) ? '#ffffff' : style.tints[el.tint];
 					const age = frame - el.in;
-					const fill = smooth(8, 26, age) * visible[i] * (1 - 0.6 * big) * (1 - 0.7 * rain);
+					const fill = smooth(8, 26, age) * visible[i] * (1 - 0.6 * big) * (1 - 0.7 * rain) * (1 - lights);
 					const inner = dec.inner.length ? pathOf(dec.inner, xf, offsets, false) : '';
 					const step = 13 * S;
 					return (
@@ -1545,8 +1547,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				</svg>
 			) : null}
 			{data.elements.map((el, i) => (el.kind === 'living' && visible[i] > 0 ? <LivingPanel key={i} el={el} frame={frame} fade={visible[i]} /> : null))}
-			{data.rain && rain > 0 ? <RainLegend spec={data.rain} style={style} fade={rain} bottom={data.safeBottom} /> : null}
-			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i]} bottom={data.safeBottom} /> : null))}
+			{/* A map's key waits until the chapter card in the same corner is gone (Montana 0:47: the chapter's name stood on the key's words). */}
+			{data.rain && rain > 0 ? <RainLegend spec={data.rain} style={style} fade={rain * (1 - inBand(...rainBox(data.safeBottom)))} bottom={data.safeBottom} /> : null}
+			{data.elements.map((el, i) => (el.kind === 'choropleth' && visible[i] > 0 ? <Legend key={i} el={el} style={style} fade={visible[i] * (1 - chapterOn)} bottom={data.safeBottom} /> : null))}
 			<AbsoluteFill
 				style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,${style.vignette}) 100%)`, pointerEvents: 'none'}}
 			/>

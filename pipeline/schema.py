@@ -292,6 +292,8 @@ class Compare(BaseModel):
 class Living(BaseModel):
     """A map that lives through the years (user, 2026-12-22): every area of a file changes colour while the year runs (red =
     fewer than in the first year, teal = more), and a panel beside the map shows the year, the total and its curve.
+    look "lights" (New Jersey, 2026-12-23): the values are people per square mile, and the areas light up like towns at night, from dark
+    (20 and under) to bright (10,000 and more); the total must then be given (densities do not add up), and areas outside the view are left out.
     The year moves from the first to the last over the shot; a later step's 'year' makes it reach that year on that word.
     Keep the panel's side of the view free of the areas (the panel takes the outer 40 % of the frame)."""
     file: str  # "file:<name>.geojson" (episode geo/): one feature per area
@@ -302,17 +304,20 @@ class Living(BaseModel):
     total: Optional[list[float]] = None  # the curve; default: the areas' sum
     full: float = Field(0.6, gt=0.05, le=2)  # change (0.6 = 60 %) at which the colour is strongest
     side: Literal["right", "left"] = "right"
+    look: Literal["change", "lights"] = "change"
 
     @model_validator(mode="after")
     def _data(self):
         if not self.file.startswith("file:"):
             raise ValueError("living.file must be 'file:<name>.geojson'")
+        if self.look == "lights" and not self.total:
+            raise ValueError("living.look 'lights' shows people per square mile: give the number of people as 'total'")
         if self.years != sorted(set(self.years)):
             raise ValueError("living.years must rise")
         for name, v in [*self.values.items(), *([("total", self.total)] if self.total else [])]:
             if len(v) != len(self.years):
                 raise ValueError(f"living: {name!r} has {len(v)} values for {len(self.years)} years")
-        bad = [n for n, v in self.values.items() if v[0] <= 0]
+        bad = [n for n, v in self.values.items() if v[0] <= 0 and self.look == "change"]
         if bad:
             raise ValueError(f"living: {bad} start at zero; the colour compares each year with the first one")
         return self

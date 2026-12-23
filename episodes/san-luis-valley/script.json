@@ -192,9 +192,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.839,
-           "lat": 37.836,
-           "span": 6.449
+           "lon": -106.38,
+           "lat": 37.717,
+           "span": 5.971
           },
           "highlight": [
            "file:region.geojson@neutral:quiet"
@@ -304,7 +304,7 @@
            }
           ],
           "view": {
-           "lon": -106.185,
+           "lon": -106.353,
            "lat": 37.537,
            "span": 7.41
           }
@@ -318,7 +318,7 @@
           "callouts": [
            {
             "where": [
-             -107.75,
+             -109.15,
              38.25
             ],
             "value": "9.5 MILLION",
@@ -327,7 +327,7 @@
            }
           ],
           "view": {
-           "lon": -106.185,
+           "lon": -106.353,
            "lat": 37.627,
            "span": 9.904
           }
@@ -341,7 +341,7 @@
           "callouts": [
            {
             "where": [
-             -107.75,
+             -109.15,
              38.25
             ],
             "value": "9.5 MILLION",
@@ -350,7 +350,7 @@
            },
            {
             "where": [
-             -107.75,
+             -109.15,
              37.35
             ],
             "value": "47,000",
@@ -359,7 +359,7 @@
            }
           ],
           "view": {
-           "lon": -106.185,
+           "lon": -106.353,
            "lat": 37.627,
            "span": 9.904
           }
@@ -386,7 +386,7 @@
           "callouts": [
            {
             "where": [
-             -107.6,
+             -110.6,
              37.75
             ],
             "value": "FEWER",
@@ -404,7 +404,7 @@
           "callouts": [
            {
             "where": [
-             -107.6,
+             -110.6,
              37.75
             ],
             "value": "FEWER",
@@ -413,7 +413,7 @@
            },
            {
             "where": [
-             -104.2,
+             -104.6,
              39.6
             ],
             "value": "OVER 5 TIMES",
@@ -476,9 +476,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.036,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.839,
+           "lat": 37.836,
+           "span": 6.449
           },
           "highlight": [
            "file:region.geojson@neutral:quiet"
@@ -719,8 +719,8 @@
           "callouts": [
            {
             "where": [
-             -110.5,
-             36.6
+             -111.2,
+             36.2
             ],
             "value": "COLDEST",
             "color": "blue",
@@ -792,9 +792,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.38,
-           "lat": 37.588,
-           "span": 5.336
+           "lon": -105.92,
+           "lat": 37.772,
+           "span": 4.968
           }
          }
         ],
@@ -1984,8 +1984,8 @@
           "callouts": [
            {
             "where": [
-             -109.6,
-             37.0
+             -110.4,
+             38.3
             ],
             "value": "1938",
             "color": "gold",
@@ -1998,8 +1998,8 @@
           "callouts": [
            {
             "where": [
-             -109.6,
-             35.0
+             -111.7,
+             34.6
             ],
             "value": "A SHARE",
             "color": "blue",
@@ -2017,8 +2017,8 @@
           "callouts": [
            {
             "where": [
-             -109.6,
-             35.0
+             -111.7,
+             34.6
             ],
             "value": "UP TO 60 %",
             "color": "blue",
@@ -2321,9 +2321,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.012,
-           "lat": 37.712,
-           "span": 6.006
+           "lon": -106.289,
+           "lat": 37.717,
+           "span": 5.971
           },
           "highlight": [
            "file:region.geojson@neutral:quiet"
@@ -2742,9 +2742,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.38,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.28,
+           "lat": 37.788,
+           "span": 5.832
           },
           "highlight": [
            "file:region.geojson@neutral:quiet"
@@ -2778,9 +2778,9 @@
            }
           ],
           "view": {
-           "lon": -106.38,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -106.28,
+           "lat": 37.788,
+           "span": 5.832
           }
          }
         ],
@@ -2909,9 +2909,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.288,
-           "lat": 37.864,
-           "span": 5.152
+           "lon": -106.012,
+           "lat": 37.496,
+           "span": 5.704
           }
          },
          {
@@ -3964,8 +3964,8 @@
           "callouts": [
            {
             "where": [
-             -107.3,
-             38.15
+             -106.95,
+             38.45
             ],
             "value": "HIGHEST",
             "color": "red",
@@ -4863,9 +4863,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.828,
-           "lat": 37.68,
-           "span": 5.52
+           "lon": -106.254,
+           "lat": 37.712,
+           "span": 5.0
           },
           "places": [
            {
@@ -5315,9 +5315,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.28,
-           "lat": 37.717,
-           "span": 5.971
+           "lon": -105.828,
+           "lat": 37.68,
+           "span": 5.52
           },
           "highlight": [
            "file:region.geojson@red"

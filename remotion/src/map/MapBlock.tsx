@@ -882,11 +882,15 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				const calls = data.elements.flatMap((el) => {
 					if (el.kind !== 'callout' || el.in >= until || el.out <= f + 4) return [];
 					const [x0, y0, x1, y1] = calloutBox(el, ...calloutXY(el, xf, box));
-					return [{el, b: [x0 + 10, y0 + 8, x1 - 10, y1 - 8] as Box, line: [x0 + 10, y1 - 8 - CALLOUT_LABEL * 1.5 * S, x1 - 10, y1 - 8] as Box}];
+					// Both ends of the small line: a border that touches the two of them runs through the words like a strike-through; one that
+					// only crosses it (a state line from north to south) does not hurt.
+					const lw = el.label ? textWidth(el.label, CALLOUT_LABEL * S, 2.4 * S, true) : 0;
+					const [mid, top, low] = [(x0 + x1) / 2, y1 - 8 - CALLOUT_LABEL * 1.5 * S, y1 - 8];
+					return [{el, b: [x0 + 10, y0 + 8, x1 - 10, y1 - 8] as Box, ends: [[mid - lw / 2, top, mid - lw / 6, low], [mid + lw / 6, top, mid + lw / 2, low]] as Box[]}];
 				});
 				const onScreen = (pts: ArrayLike<number>) => Array.from(pts, (v, k) => v * xf.k + (k % 2 ? xf.oy : xf.ox));
 				const lodHere = lods[lodIndex(lods, cam)];
-				calls.forEach(({el, b, line}, k) => {
+				calls.forEach(({el, b, ends}, k) => {
 					const who = `"${el.value}"`;
 					for (const q of calls.slice(k + 1)) if (both(el, q.el) && overlaps(b, q.b)) over.add(`${who} on "${q.el.value}"`);
 					for (const r of reqs) {
@@ -903,7 +907,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						if (q.kind !== 'highlight' || !both(el, q)) return;
 						if ((decoded[i] as {rings: Ring[]}).rings.some((r) => lineHitsBox(onScreen(r.pts), b))) edge.add(`${who} on the edge of ${q.name || q.id}`);
 					});
-					if (el.label && cam.w * 360 < STATE_LINES_MAX && lodHere.statesR.some((r) => lineHitsBox(onScreen(r.pts), line))) edge.add(`${who} (small line) on a state line`);
+					if (el.label && cam.w * 360 < STATE_LINES_MAX && lodHere.statesR.some((r) => ends.every((e) => lineHitsBox(onScreen(r.pts), e)))) edge.add(`${who}: a state line runs through its small line`);
 				});
 			}
 			return {f, placements: prev, hl, astray, costs, over: [...over], edge: [...edge]};

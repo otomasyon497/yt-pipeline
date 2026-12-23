@@ -501,7 +501,8 @@ class Made(BaseModel):
     streets: every road of a US county (Census TIGER/Line) grows as glowing lines over dark ground, outward from the main
     roads, with a running counter of miles that stops on the measured total (San Luis Valley, 2026-12-23)."""
     kind: Literal["years", "storm", "streets"]
-    county: Optional[str] = Field(None, pattern=r"^\d{5}$")  # streets: state + county FIPS, e.g. 08023
+    county: Optional[str] = Field(None, pattern=r"^\d{5}(\+\d{5})*$")  # streets: state + county FIPS, e.g. 08023; several counties: "34029+34005"
+    public: bool = False  # streets: only streets and highways, without sand tracks, driveways and private roads (New Jersey: the forest stays dark)
     view: View
     years: list[int] = Field(default_factory=list)  # years: from the first to the last; cloudy ones drop out by themselves
     season: tuple[str, str] = ("06-15", "09-20")  # years: "MM-DD" window searched for the clearest pictures of each year
@@ -521,7 +522,7 @@ class Made(BaseModel):
                 raise ValueError("made years: a view of at most 1.5 degrees (Landsat, 30 m)")
         elif self.kind == "streets":
             if not self.county:
-                raise ValueError("made streets needs 'county' (five-digit FIPS)")
+                raise ValueError("made streets needs 'county' (five-digit FIPS, several joined by +)")
         else:
             if not self.start:
                 raise ValueError("made storm needs 'start' (UTC, YYYY-MM-DDTHH:MM)")

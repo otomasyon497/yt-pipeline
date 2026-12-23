@@ -47,7 +47,7 @@ def box_of(view) -> tuple[float, float, float, float]:
 
 
 def folder(m) -> Path:
-    what = [m.kind, m.view.lon, m.view.lat, m.view.span] + {"years": [m.years, list(m.season)], "storm": [m.start, m.hours], "streets": [m.county]}[m.kind]
+    what = [m.kind, m.view.lon, m.view.lat, m.view.span] + {"years": [m.years, list(m.season)], "storm": [m.start, m.hours], "streets": [m.county] + (["public"] if m.public else [])}[m.kind]
     return STORE / f"{m.kind}_{m.view.lat:.2f}_{m.view.lon:.2f}_{hashlib.sha1(json.dumps(what).encode()).hexdigest()[:8]}"
 
 
@@ -151,6 +151,7 @@ def _storm(m, dst: Path) -> list[dict]:
 
 TIGER = "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_{}_roads.zip"
 MAIN = ("S1100", "S1200")  # interstates, US and state highways: the net grows out of them
+PUBLIC = (*MAIN, "S1400", "S1630", "S1640")  # and streets, ramps; not S1500 tracks, S1740 private roads, S1780 car parks
 
 
 def roads_zip(county: str) -> Path:
@@ -170,11 +171,12 @@ def _streets(m, dst: Path) -> list[dict]:
     import heapq
     import shapefile
     from pyproj import Geod
-    rd = shapefile.Reader(str(roads_zip(m.county)))
-    names = [f[0] for f in rd.fields[1:]]
     seg: dict = {}
-    for s in rd.iterShapeRecords():
-        main = dict(zip(names, s.record))["MTFCC"] in MAIN
+    for s in (r for c in m.county.split("+") for r in shapefile.Reader(str(roads_zip(c))).iterShapeRecords()):
+        kind = s.record["MTFCC"]
+        if m.public and kind not in PUBLIC:
+            continue
+        main = kind in MAIN
         pts, parts = [(round(x, 6), round(y, 6)) for x, y in s.shape.points], [*s.shape.parts, len(s.shape.points)]
         for i, j in zip(parts, parts[1:]):
             for a, b in zip(pts[i:j], pts[i + 1:j]):

@@ -1990,7 +1990,7 @@
        "at": "His idea was that",
        "photo": "File:Fig 112. Family Chart of a Feeble-Minded Boy in the Training School at Vineland, New Jersey.png",
        "photo_restore": true,
-       "on_screen_text": "One of Goddard's family charts",
+       "on_screen_text": "A family chart from the school in Vineland",
        "photo_crop": [
         0.02,
         0.03,
@@ -7968,33 +7968,19 @@
      "text": "It would have been a slow and quiet end, one street after another. If somebody was going to stop it, it had to happen fast, and that part of the story begins on a tennis court in Princeton.",
      "shots": [
       {
-       "type": "map",
+       "type": "film",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -74.2716,
-           "lat": 39.9646,
-           "span": 0.031
-          },
-          "date": "2023-01-01/2023-12-31",
-          "streets": {
-           "file": "file:suburb_streets.geojson",
-           "seconds": 4.0
-          }
-         }
-        ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+       "text": "Every street in Ocean County today",
+       "made": {
+        "kind": "streets",
+        "county": "34029",
+        "public": true,
+        "view": {
+         "lon": -74.29,
+         "lat": 39.838,
+         "span": 1.75
+        }
        }
-      },
-      {
-       "type": "photo",
-       "at": "If somebody was going",
-       "photo": "File:Corner of Nassau Street and Palmer Square, Princeton, 2007.jpg",
-       "on_screen_text": "Princeton, New Jersey"
       },
       {
        "type": "map",
@@ -8002,6 +7988,15 @@
        "map": {
         "steps": [
          {
+          "view": {
+           "lon": -74.6531,
+           "lat": 40.3411,
+           "span": 0.024
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "on a tennis court",
           "view": {
            "lon": -74.6531,
            "lat": 40.3411,

@@ -245,7 +245,7 @@ P("P15",
 P("P16",
   ph(0, "vineland", "The school in Vineland where he worked, 1907"),
   over(clip("published a book about", "The Kallikak Family: A Study in the Heredity of Feeble-Mindedness", "The Kallikak Family", "Henry Herbert Goddard, 1912"), "vineland"),
-  ph("His idea was that", "family_chart", "One of Goddard's family charts"),
+  ph("His idea was that", "family_chart", "A family chart from the school in Vineland"),
   ph("One of his assistants", "pines1900", None),
   ph("And in 1913 the", "fielder2", "James Fielder"))
 P("P17",
@@ -348,9 +348,9 @@ P("P31",
   satm("Be honest, if you", v(near(-74.27, 39.745, 0.045), date=A23)),
   ask=("Be honest, if you", ASK["P31"]))
 P("P32",
-  satm(0, {"view": near(-74.2716, 39.9646, 0.031), "date": A23, "streets": {"file": "file:suburb_streets.geojson", "seconds": 4.0}}),
-  ph("If somebody was going", "princeton", "Princeton, New Jersey"),
-  satm("and that part of", v(near(-74.6531, 40.3411, 0.0125), date=A23)))
+  {"type": "film", "at": 0, "text": "Every street in Ocean County today",  # the scene the user praised in San Luis Valley: a county's road net grows, the pines stay dark
+   "made": {"kind": "streets", "county": "34029", "public": True, "view": near(-74.29, 39.838, 1.75)}},
+  satm("and that part of", v(near(-74.6531, 40.3411, 0.024), date=A23), step("on a tennis court", view=near(-74.6531, 40.3411, 0.0125), date=A23)))
 # ================================================================== 6. Twelve Minutes Past Three
 P("P33",
   ph(0, "byrne", "Brendan Byrne in 2011"),

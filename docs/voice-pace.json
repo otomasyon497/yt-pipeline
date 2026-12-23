@@ -8,9 +8,9 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "words_per_sec": 3.12,
+ "words_per_sec": 3.132,
  "measured_speed": 1.08,
- "measured_from": "san-luis-valley",
- "words": 2987,
- "seconds": 957.3
+ "measured_from": "new-jersey-pines",
+ "words": 3221,
+ "seconds": 1028.5
 }

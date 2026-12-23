@@ -2283,3 +2283,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   address blurred, 1972 rainbow valley, sunflowers, aspens ...). Checks: validate 0, episode_check OK, 77 photos OK, names 74/74, 37/37 aerial views. FULL RENDER run 51251590222 started 07:57 (watcher in the background).
   In parallel a silent test of the 7 changed maps on the PC (episodes/slv-open-test, list2.txt, want.txt, local_stills --keep): look at its frames; a real fault = cancel the run, fix, start again.
   New shared: naip_store --collect retries and marks PALE views; locator leaves out a suburb as second city. Next topic check for 28 Feb: docs/topic-candidates-2026-12-23.md (New Jersey Pine Barrens PASS, Baja PASS): the user chooses.
+- 2026-12-23 08:30 TR: run 51251590222 cancelled by me after the PC frames showed real faults: locator named Fort Collins instead of Denver (my change of the same morning), "DELAWARE" over the shape's edge, "COLORADO" inside Costilla
+  County's outline, "NO. 1" away from San Luis. Fixed in shared code (maps._state_names keeps out of painted areas; locator CITY_GAP) and in shots.py. Names 74/74 clean again. New full render started (next run id below);
+  second silent PC test (list3.txt, make_test2.py) checks the same maps meanwhile.

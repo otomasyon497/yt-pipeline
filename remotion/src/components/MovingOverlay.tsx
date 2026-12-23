@@ -35,21 +35,28 @@ export const MovingMarks: React.FC<{spec: MovingSpec}> = ({spec}) => {
 
 // The running year of "40 years from space": big, bottom right (clear of the channel mark in the very corner, the chapter
 // opener bottom left and the title top left), with a thin line that fills up.
-export const YearCounter: React.FC<{steps: [number, string][]}> = ({steps}) => {
+// With `unit` it counts something else, e.g. the miles of a growing road net: the unit stands small above the number.
+const num = (s: string) => Number(s.replace(/[^\d.]/g, ''));
+export const YearCounter: React.FC<{steps: [number, string][]; unit?: string}> = ({steps, unit}) => {
 	const frame = useCurrentFrame();
 	const {width, height} = useVideoConfig();
 	if (!steps.length) return null;
 	let k = 0;
 	while (k + 1 < steps.length && frame >= steps[k + 1][0]) k++;
-	const [a, b] = [Number(steps[0][1]), Number(steps[steps.length - 1][1])];
+	const [a, b] = [num(steps[0][1]), num(steps[steps.length - 1][1])];
 	const next = steps[k + 1];
-	const y = Number(steps[k][1]) + (next ? ((frame - steps[k][0]) / (next[0] - steps[k][0])) * (Number(next[1]) - Number(steps[k][1])) : 0);
+	const y = num(steps[k][1]) + (next ? ((frame - steps[k][0]) / (next[0] - steps[k][0])) * (num(next[1]) - num(steps[k][1])) : 0);
 	const right = width - 150;
 	return (
 		<svg width={width} height={height} style={{position: 'absolute', left: 0, top: 0, opacity: easeOut(frame / 10)}}>
 			<text x={right + 6} y={height - 118} textAnchor="end" fontFamily={display} fontSize={220} letterSpacing={6} fill={colors.accent} stroke="rgba(8,10,18,0.92)" strokeWidth={20} strokeLinejoin="round" paintOrder="stroke" style={{fontVariantNumeric: 'tabular-nums'}}>
 				{steps[k][1]}
 			</text>
+			{unit ? (
+				<text x={right} y={height - 300} textAnchor="end" fontFamily={body} fontWeight={700} fontSize={42} letterSpacing={5} fill={colors.text} stroke="rgba(8,10,18,0.92)" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke">
+					{unit}
+				</text>
+			) : null}
 			<rect x={right - 400} y={height - 90} width={400} height={12} rx={6} fill="rgba(8,10,18,0.85)" />
 			<rect x={right - 400} y={height - 90} width={Math.max(12, 400 * ((y - a) / Math.max(1, b - a)))} height={12} rx={6} fill={colors.accent} />
 		</svg>

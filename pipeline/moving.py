@@ -3,6 +3,7 @@
 
 years: one clear Landsat summer picture a year (30 m, 1984 on), colours matched, cloudy years dropped, with a running year.
 storm: the GOES-East weather satellite's true colour picture every 10 minutes (about 1 km), moved smoothly between pictures.
+streets: every road of a US county grows outward from its main roads as glowing lines, with a running counter of miles.
 
 The pictures are collected on the PC and committed in assets/made/<name>/ (Planetary Computer refuses GitHub's runners, and
 the weather archive forgets after about 90 days); the render only turns them into a clip exactly as long as its shot:
@@ -30,7 +31,8 @@ GOES = "GOES-East_ABI_GeoColor"
 WMS = "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi"
 EARTH = 40075016.68557849
 CREDIT = {"years": "Satellite time-lapse: Landsat images courtesy of the U.S. Geological Survey (public domain), via Microsoft Planetary Computer.",
-          "storm": "Weather satellite pictures: NOAA GOES-East GeoColor (public domain), via NASA's Global Imagery Browse Services (GIBS)."}
+          "storm": "Weather satellite pictures: NOAA GOES-East GeoColor (public domain), via NASA's Global Imagery Browse Services (GIBS).",
+          "streets": "Road network: U.S. Census Bureau, TIGER/Line Shapefiles 2025 (public domain)."}
 HAZY = 1.75  # a year this many times farther from the usual picture than the middle year is hazy, snowy or overcast
 CLOUD = 0.0005  # share of the view under white blobs that no neighbouring year shows: clouds
 FADE = 4  # frames one year takes to turn into the next
@@ -45,7 +47,7 @@ def box_of(view) -> tuple[float, float, float, float]:
 
 
 def folder(m) -> Path:
-    what = [m.kind, m.view.lon, m.view.lat, m.view.span] + ([m.years, list(m.season)] if m.kind == "years" else [m.start, m.hours])
+    what = [m.kind, m.view.lon, m.view.lat, m.view.span] + {"years": [m.years, list(m.season)], "storm": [m.start, m.hours], "streets": [m.county]}[m.kind]
     return STORE / f"{m.kind}_{m.view.lat:.2f}_{m.view.lon:.2f}_{hashlib.sha1(json.dumps(what).encode()).hexdigest()[:8]}"
 
 
@@ -147,6 +149,120 @@ def _storm(m, dst: Path) -> list[dict]:
     return out
 
 
+TIGER = "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_{}_roads.zip"
+MAIN = ("S1100", "S1200")  # interstates, US and state highways: the net grows out of them
+
+
+def _streets(m, dst: Path) -> list[dict]:
+    """Every road of the county once (TIGER lists a road again for each of its names), in the order it is drawn: by the way
+    along the roads from the nearest main road. roads.npy holds x0, y0, x1, y1 (0..1 of the frame), miles so far, main or not."""
+    import heapq
+    import urllib.request
+    import shapefile
+    from pyproj import Geod
+    zf = CACHE_DIR / "tiger" / f"tl_2025_{m.county}_roads.zip"
+    if not zf.exists():
+        zf.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(TIGER.format(m.county), timeout=90) as r:
+            zf.write_bytes(r.read())
+    rd = shapefile.Reader(str(zf))
+    names = [f[0] for f in rd.fields[1:]]
+    seg: dict = {}
+    for s in rd.iterShapeRecords():
+        main = dict(zip(names, s.record))["MTFCC"] in MAIN
+        pts, parts = [(round(x, 6), round(y, 6)) for x, y in s.shape.points], [*s.shape.parts, len(s.shape.points)]
+        for i, j in zip(parts, parts[1:]):
+            for a, b in zip(pts[i:j], pts[i + 1:j]):
+                if a != b:
+                    k = (a, b) if a < b else (b, a)
+                    seg[k] = seg.get(k, False) or main
+    keys = list(seg)
+    A = np.array(keys)
+    miles = Geod(ellps="WGS84").inv(A[:, 0, 0], A[:, 0, 1], A[:, 1, 0], A[:, 1, 1])[2] / 1609.344
+    near: dict = {}
+    for (a, b), d in zip(keys, miles):
+        near.setdefault(a, []).append((b, d))
+        near.setdefault(b, []).append((a, d))
+    far = {p: 0.0 for k in keys if seg[k] for p in k}
+    todo = [(0.0, p) for p in far]
+    done = set()
+    while True:
+        heapq.heapify(todo)
+        while todo:
+            d, p = heapq.heappop(todo)
+            if p in done:
+                continue
+            done.add(p)
+            for q, w in near[p]:
+                if d + w < far.get(q, 1e9):
+                    far[q] = d + w
+                    heapq.heappush(todo, (d + w, q))
+        rest = [p for p in near if p not in done]
+        if not rest:
+            break
+        # A net of its own: it starts where it comes closest to the roads already drawn.
+        D = np.array(list(done))
+        R = np.array(rest[:: max(1, len(rest) // 400)])
+        g = np.hypot((R[:, None, 0] - D[None, :, 0]) * np.cos(np.radians(m.view.lat)), R[:, None, 1] - D[None, :, 1])
+        i, j = np.unravel_index(np.argmin(g), g.shape)
+        p = tuple(R[i])
+        far[p] = far[tuple(D[j])] + g[i, j] * 69
+        todo = [(far[p], p)]
+    reach = np.array([min(far[a], far[b]) for a, b in keys])
+    order = np.argsort(reach, kind="stable")
+    x0, y0, x1, y1 = box_of(m.view)
+    xy = np.stack([(geo.mx(A[..., 0]) - x0) / (x1 - x0), (geo.my(A[..., 1]) - y0) / (y1 - y0)], -1)
+    away = np.array([far[a] > far[b] for a, b in keys])
+    xy[away] = xy[away][:, ::-1]  # each piece is drawn away from the main road
+    out = np.column_stack([xy.reshape(-1, 4)[order], np.cumsum(miles[order]), np.array([seg[k] for k in keys])[order]])
+    np.save(dst / "roads.npy", out.astype(np.float32))
+    return [{"file": "roads.npy", "text": f"{round(float(miles.sum())):,} miles", "day": "", "miles": round(float(miles.sum()), 1), "pieces": len(keys)}]
+
+
+GROUND, ROAD, FRONT = (9, 14, 21), np.array([255, 205, 120], np.float32), np.array([255, 246, 225], np.float32)
+GROW = 0.93  # share of the clip in which the net grows; it slows down but never stands still for long
+
+
+def _draw_streets(src: Path, picture: dict, total: int, enc, last: Path | None = None) -> list[list]:
+    """Frames of the growing net; returns the counter steps."""
+    from PIL import ImageDraw, ImageFilter
+    road = np.load(src / picture["file"])
+    S = 2  # drawn at twice the size: fine lines stay clean
+    lines, fresh = (Image.new("L", (WIDTH * S, HEIGHT * S)) for _ in range(2))
+    pen, new = ImageDraw.Draw(lines), ImageDraw.Draw(fresh)
+    P = road[:, :4] * np.array([WIDTH * S, HEIGHT * S] * 2)
+    upto, all_miles = road[:, 4], float(road[-1, 4])
+    heat, k, counter = np.zeros((HEIGHT, WIDTH), np.float32), 0, []
+    ground = np.broadcast_to(np.array(GROUND, np.float32), (HEIGHT, WIDTH, 3))
+    for f in range(total):
+        u = min(1.0, (f + 1) / (total * GROW))
+        u = 0.35 * u + 0.65 * (1 - (1 - u) ** 2)  # fast first, then easing out
+        n = int(np.searchsorted(upto, u * all_miles + 1e-3, side="right")) if u < 1 else len(P)
+        fresh.paste(0, (0, 0, *fresh.size))
+        for a, b, c, d, main in np.column_stack([P[k:n], road[k:n, 5]]):
+            w = 7 if main else 3
+            pen.line((a, b, c, d), fill=255 if main else 205, width=w)
+            new.line((a, b, c, d), fill=255, width=w + 3)
+        k = n
+        done = float(upto[k - 1]) if k else 0.0
+        text = f"{round(done):,}"
+        if not counter or counter[-1][1] != text:
+            counter.append([f, text])
+        heat = np.maximum(heat * 0.87, np.asarray(fresh.reduce(S), np.float32) / 255)
+        thin = lines.reduce(S)
+        glow = np.asarray(thin.reduce(2).filter(ImageFilter.GaussianBlur(5)).resize((WIDTH, HEIGHT), Image.BILINEAR), np.float32) / 255
+        head = np.asarray(Image.fromarray((heat * 255).astype(np.uint8)).reduce(2).filter(ImageFilter.GaussianBlur(4)).resize((WIDTH, HEIGHT), Image.BILINEAR),
+                          np.float32) / 255
+        a = np.clip(np.asarray(thin, np.float32) / 255, 0, 1)[..., None]
+        img = ground * (1 - a) + ROAD * a + ROAD * (glow[..., None] * 0.55) + FRONT * (head[..., None] * 0.9)
+        img = np.clip(img, 0, 255).astype(np.uint8)
+        if enc is not None:
+            enc.stdin.write(img.tobytes())
+    if last is not None:
+        Image.fromarray(img).save(last, quality=92)
+    return counter
+
+
 def collect(m) -> tuple[Path, list[dict]]:
     """The pictures of a made shot: from assets/made, or fetched now (and to be committed)."""
     dst = folder(m)
@@ -155,7 +271,7 @@ def collect(m) -> tuple[Path, list[dict]]:
         return dst, json.loads(meta.read_text(encoding="utf-8"))["pictures"]
     shutil.rmtree(dst, ignore_errors=True)  # a half-finished collection of ours
     dst.mkdir(parents=True)
-    pictures = (_years if m.kind == "years" else _storm)(m, dst)
+    pictures = {"years": _years, "storm": _storm, "streets": _streets}[m.kind](m, dst)
     meta.write_text(json.dumps({"kind": m.kind, "view": [m.view.lon, m.view.lat, m.view.span], "credit": CREDIT[m.kind], "pictures": pictures},
                                indent=1), encoding="utf-8")
     size = sum(p.stat().st_size for p in dst.iterdir()) / 1e6
@@ -185,6 +301,13 @@ def clip(m, seconds: float, out: Path) -> list[list]:
     src, pictures = collect(m)
     total = max(2, round(seconds * FPS))
     out.parent.mkdir(parents=True, exist_ok=True)
+    if m.kind == "streets":
+        enc = _encoder(out)
+        counter = _draw_streets(src, pictures[0], total, enc)
+        enc.stdin.close()
+        if enc.wait():
+            raise RuntimeError("made streets: ffmpeg failed")
+        return counter
     load = lambda p: np.asarray(Image.open(src / p["file"]).convert("RGB"), np.float32)  # noqa: E731
     if m.kind == "years":
         starts = year_frames(len(pictures), total)
@@ -235,12 +358,16 @@ def overlay(m, counter: list[list], episode_dir: Path) -> dict:
     for k in marks:
         if not (60 < k["x"] < WIDTH - 60 and 60 < k["y"] < HEIGHT - 60):
             raise ValueError(f"made mark {k['text']!r} lies outside the view")
-    return {"counter": counter, "paths": paths, "marks": marks}
+    return {"counter": counter, "paths": paths, "marks": marks, **({"unit": "MILES OF ROAD"} if m.kind == "streets" else {})}
 
 
 def sheet(m, out: Path) -> None:
     from PIL import ImageDraw, ImageFont
     src, pictures = collect(m)
+    if m.kind == "streets":  # the finished net, large: do the streets read at a glance?
+        counter = _draw_streets(src, pictures[0], 48, None, out)
+        print(f"  {pictures[0]['pieces']:,} pieces of road, counter ends on {counter[-1][1]} miles")
+        return
     if len(pictures) > 24:
         pictures = [pictures[round(i * (len(pictures) - 1) / 23)] for i in range(24)]
     rows = (len(pictures) + 5) // 6

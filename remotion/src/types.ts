@@ -83,7 +83,7 @@ export type NowSpec = {src: string; year: string; at: number; wipe: number; then
 
 // A clip made from satellite pictures (pipeline/moving.py): the running year ([shot frame, year] steps; none for a storm),
 // outline paths and marked places in the clip's own 1920x1080 pixels.
-export type MovingSpec = {counter: [number, string][]; paths: string[]; marks: {text: string; x: number; y: number}[]};
+export type MovingSpec = {counter: [number, string][]; paths: string[]; marks: {text: string; x: number; y: number}[]; unit?: string};
 
 export type KenBurns = {z0: number; z1: number; x0: number; x1: number; y0: number; y1: number};
 

@@ -8,9 +8,9 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "words_per_sec": 2.952,
+ "words_per_sec": 3.12,
  "measured_speed": 1.08,
- "measured_from": "eastern-montana",
- "words": 3067,
- "seconds": 1039.0
+ "measured_from": "san-luis-valley",
+ "words": 2987,
+ "seconds": 957.3
 }

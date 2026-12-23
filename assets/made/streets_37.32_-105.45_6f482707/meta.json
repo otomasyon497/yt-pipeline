@@ -1,0 +1,18 @@
+{
+ "kind": "streets",
+ "view": [
+  -105.452,
+  37.32,
+  1.75
+ ],
+ "credit": "Road network: U.S. Census Bureau, TIGER/Line Shapefiles 2025 (public domain).",
+ "pictures": [
+  {
+   "file": "roads.npy",
+   "text": "3,671 miles",
+   "day": "",
+   "miles": 3670.9,
+   "pieces": 116659
+  }
+ ]
+}

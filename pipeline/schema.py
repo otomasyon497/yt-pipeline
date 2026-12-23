@@ -467,8 +467,11 @@ class Made(BaseModel):
     """A moving picture the pipeline makes itself from open satellite data, for film shots (user, 2026-12-22;
     pipeline/moving.py). years: the same place year by year from Landsat (30 m, 1984 on) with a running year counter.
     storm: real clouds from the GOES-East weather satellite, one picture every 10 minutes; the archive holds only the last
-    ~90 days, so the frames are kept in assets/made/ and committed."""
-    kind: Literal["years", "storm"]
+    ~90 days, so the frames are kept in assets/made/ and committed.
+    streets: every road of a US county (Census TIGER/Line) grows as glowing lines over dark ground, outward from the main
+    roads, with a running counter of miles that stops on the measured total (San Luis Valley, 2026-12-23)."""
+    kind: Literal["years", "storm", "streets"]
+    county: Optional[str] = Field(None, pattern=r"^\d{5}$")  # streets: state + county FIPS, e.g. 08023
     view: View
     years: list[int] = Field(default_factory=list)  # years: from the first to the last; cloudy ones drop out by themselves
     season: tuple[str, str] = ("06-15", "09-20")  # years: "MM-DD" window searched for the clearest pictures of each year
@@ -486,6 +489,9 @@ class Made(BaseModel):
                 date.fromisoformat(f"2000-{d}")
             if self.view.span > 1.5:
                 raise ValueError("made years: a view of at most 1.5 degrees (Landsat, 30 m)")
+        elif self.kind == "streets":
+            if not self.county:
+                raise ValueError("made streets needs 'county' (five-digit FIPS)")
         else:
             if not self.start:
                 raise ValueError("made storm needs 'start' (UTC, YYYY-MM-DDTHH:MM)")

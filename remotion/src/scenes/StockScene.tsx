@@ -48,7 +48,7 @@ export const StockScene: React.FC<{scene: ShotData}> = ({scene}) => {
 				<Video src={src} muted objectFit="cover" />
 				{scene.moving ? <MovingMarks spec={scene.moving} /> : null}
 			</AbsoluteFill>
-			{scene.moving ? <YearCounter steps={scene.moving.counter} /> : null}
+			{scene.moving ? <YearCounter steps={scene.moving.counter} unit={scene.moving.unit} /> : null}
 			{/* Flat dark wash under stock footage's captions (no gradient/blur: slow on CPU renderers); real film stays bright. */}
 			{scene.visual === 'stock' ? <AbsoluteFill style={{backgroundColor: 'rgba(0,0,0,0.18)'}} /> : null}
 		</AbsoluteFill>

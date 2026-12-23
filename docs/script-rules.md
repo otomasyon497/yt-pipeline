@@ -229,6 +229,9 @@ full-screen charts first, then photos that only fill time.
    first year) or teal (more) while the year runs, with the total and its curve in a panel. `python tools/county_series.py MT "Garfield,..."
    --out ...` writes the numbers. A later step `{"at": "By 1960", "year": 1960}` makes the year arrive on its word. Leave the panel's 39 % of
    the frame free, give it 7 s or more, and start after the last border change. Say "green" for teal.
+7. **Every road of a county** `{"type": "film", "made": {"kind": "streets", "county": "08023", "view": {...}}}` (2026-12-23): the roads of the
+   Census (TIGER/Line, each road once) grow out of the main roads as glowing lines while a counter of miles runs up to the measured
+   total. For empty subdivisions, ghost suburbs, oil field grids. 8-12 s; once per video; the net fills the height of the frame.
 6. **Real nature film** `"film": "nps:<video id>"` (`python pipeline/nps_media.py yell bison` lists a park's films), NASA or Commons: short, 3-6 s, only
    where the words are about that animal, that weather or that land. The film's place is not claimed to be ours unless it is.
 

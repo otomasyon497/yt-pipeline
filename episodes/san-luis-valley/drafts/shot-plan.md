@@ -49,3 +49,6 @@ NEW against Montana: never the same devices in the same order; the signature pic
   "Colorado State Highway 142 - panoramio.jpg", 135 pictures of Monte Vista refuge (cranes, winter), 42 of Alamosa refuge, 23 of Baca refuge (the ranch!), "Co mosca gator farm1/2.jpg".
 - SIGNATURE PICTURE (P25): new kind "streets" for `made` film shots in pipeline/moving.py + schema.Made: the roads of a county (TIGER/Line, public domain; every road once, main roads first,
   then outward) grow as glowing lines over dark ground with a running counter of miles that stops on the real total (3,671); used for any later episode with empty subdivisions as well.
+- 2026-12-23 05:45 TR: VOICE DONE (48 paragraphs, 957 s of speech, about 17 min with pauses and cards; about 6,970 credits). The text is LOCKED. `made` kind "streets" built (pipeline/moving.py, schema.Made,
+  MovingOverlay unit "MILES OF ROAD"), picture stored: {"kind": "streets", "county": "08023", "view": {"lon": -105.452, "lat": 37.32, "span": 1.75}} -> counter ends on 3,671. NEXT: seams (5 joins listed by
+  `eleven_voice.py seams`), then photos by hand -> drafts/pictures.md, geometry a-i, shots.py stage 2, episode_check, chart_check, one render.

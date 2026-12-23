@@ -52,3 +52,6 @@ NEW against Montana: never the same devices in the same order; the signature pic
 - 2026-12-23 05:45 TR: VOICE DONE (48 paragraphs, 957 s of speech, about 17 min with pauses and cards; about 6,970 credits). The text is LOCKED. `made` kind "streets" built (pipeline/moving.py, schema.Made,
   MovingOverlay unit "MILES OF ROAD"), picture stored: {"kind": "streets", "county": "08023", "view": {"lon": -105.452, "lat": 37.32, "span": 1.75}} -> counter ends on 3,671. NEXT: seams (5 joins listed by
   `eleven_voice.py seams`), then photos by hand -> drafts/pictures.md, geometry a-i, shots.py stage 2, episode_check, chart_check, one render.
+- Seams: 5 small steps, fewer than Montana (8) and Salton (6), both fine -> nothing to re-read. Photo lists complete (build/slv_pics/list.json, 660 usable files): dunes 325, Monte Vista cranes 135 + 36,
+  Blanca Peak 19, Rio Grande 28, Conejos 24, Center 5 ("Center, Colorado water tower and irrigation canal.JPG"), "Abandoned house monte vista (16767387006).jpg", "The low-slung Alamosa County Courthouse in Alamosa, ...",
+  "Costilla County Courthouse.JPG", "Irrigation ditch north of Sanford, Colorado.JPG", "Blanca Wetlands and Blanca Peak (29279068390).jpg", "Colorado State Highway 159.JPG". NEXT: contact sheets (build/slv_pics/sheet.py), choose per sentence.

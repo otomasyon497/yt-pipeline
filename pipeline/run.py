@@ -43,6 +43,7 @@ import maps
 import media
 import music
 import archive_media
+import backdrop
 import moving
 import nasa_media
 import nps_media
@@ -186,6 +187,12 @@ def photos_first(script, units: list[dict]) -> tuple[dict, dict]:
 
     for u in units:
         src, uid = u["subs"][0]["src"], u["id"]
+        if src is not None and src.backdrop:  # the picture behind a text card
+            if src.type not in ("stat", "quote", "document"):
+                raise ValueError(f"{uid}: backdrop is for stat, quote and document cards, not for {src.type}")
+            path, credit = fetch(src.backdrop)
+            fits[uid], credits[uid] = backdrop.make(path, PUBLIC_MEDIA / f"{uid}_back.jpg", src.backdrop_crop), [f"{credit} (cropped, darkened)"]
+            continue
         if src is None or u["kind"] == "map" or src.type not in ("photo", "board"):
             continue
         if src.type == "photo":
@@ -488,7 +495,10 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 used_ai = True
                 media_files[u["id"]] = f"{u['id']}.jpg"
                 shutil.copyfile(cf_images.generate(src.prompt), PUBLIC_MEDIA / media_files[u["id"]])
-            elif src.type == "photo":
+            if src.backdrop:  # photos_first() made the file; the card itself is drawn below as always
+                photo_credits += credit_of[u["id"]]
+                extra.setdefault(u["id"], {})["backdrop"] = {"src": f"{u['id']}_back.jpg", "side": photo_fit.pop(u["id"]) == "side"}
+            if src.type == "photo":
                 media_files[u["id"]] = f"{u['id']}.jpg"  # photos_first() made the file
                 if photo_fit[u["id"]] == "contain":  # the print's pixels: Remotion lays its words out beside it (printLayout)
                     from PIL import Image

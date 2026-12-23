@@ -50,9 +50,9 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 		case 'chapter_card':
 			return <ChapterCard shot={shot} />;
 		case 'stat':
-			return <StatScene stat={shot.stat!} />;
+			return <StatScene stat={shot.stat!} backdrop={shot.backdrop} />;
 		case 'document':
-			return <DocumentScene doc={shot.document!} />;
+			return <DocumentScene doc={shot.document!} backdrop={shot.backdrop} />;
 		case 'profile':
 			return <ProfileScene spec={shot.profile!} />;
 		case 'terrain3d':

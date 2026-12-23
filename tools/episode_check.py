@@ -169,6 +169,10 @@ def repeats(lay: dict) -> list[str]:
             out.append(f"NOTE {s['id']}: the same picture for {end - run_start:.1f}s across shots (does the narration "
                        f"stay on it and does something move?)")
         prev_last = keys[-1] if keys else None
+        if s["src"].type in ("signs", "clock") and s["steps"]:  # the last sign, stamp or the clock's hands need a moment to be read
+            need = 1.6 if s["src"].type == "clock" else 1.1
+            if end - s["steps"][-1] < need:
+                out.append(f"{s['id']}: the last {'stop of the clock' if need > 1.5 else 'sign or stamp'} is on screen {end - s['steps'][-1]:.1f}s (min {need}s)")
         if s["src"].type == "stat" and end - s["start"] < STAT_MIN_SEC:
             out.append(f"{s['id']}: stat card on screen {end - s['start']:.1f}s (min {STAT_MIN_SEC}s to read it)")
         if s["src"].type == "stat" and end - s["start"] > STAT_LONG_SEC:

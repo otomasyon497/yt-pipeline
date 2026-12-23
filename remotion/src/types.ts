@@ -95,6 +95,8 @@ export type MovingSpec = {counter: [number, string][]; paths: string[]; marks: {
 
 export type KenBurns = {z0: number; z1: number; x0: number; x1: number; y0: number; y1: number};
 
+export type BackdropSpec = {src: string; side: boolean}; // side: a portrait at the right, the text keeps to the left
+
 export type ShotData = {
 	id: string;
 	visual: Visual;
@@ -112,6 +114,7 @@ export type ShotData = {
 	terrain3d?: Terrain3DSpec | null;
 	board?: BoardSpec | null;
 	signs?: SignsSpec | null;
+	backdrop?: BackdropSpec | null; // the photograph behind a stat, quote or document card
 	clock?: ClockSpec | null;
 	quote: string | null;
 	author: string | null;

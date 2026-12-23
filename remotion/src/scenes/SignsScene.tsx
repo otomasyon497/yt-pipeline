@@ -7,7 +7,8 @@ import {clamp01, colors, display, easeOut} from '../theme';
 import type {SignsSpec} from '../types';
 
 // A row of round signs that fills up as the story goes on (New Jersey, 2026-12-23). Each sign comes on the word that names it, a stamp
-// lands on the word that judges it; places nobody has filled yet wait with a question mark. A sign with a count is a group of figures.
+// lands on the word that judges it; places nobody has filled yet wait with a question mark. A sign with a count is a group of figures,
+// and beside such a group one person is one figure too, not a round sign.
 const TINT = {accent: colors.accent, red: '#ff5a52', teal: '#38c6b4', blue: '#5aa9ff', white: '#f4f1ea'} as const;
 const R = 122; // radius of a sign
 const FIG = 104; // one figure of a group
@@ -15,7 +16,7 @@ const MID = 440; // height of the row's middle
 
 type S = SignsSpec['signs'][number];
 const colsOf = (n: number) => (n <= 4 ? n : Math.ceil(n / 2));
-const widthOf = (s: S) => (s.count > 1 ? colsOf(s.count) * FIG : 2 * R);
+const widthOf = (s: S, figures: boolean) => (figures ? Math.max(2 * R, colsOf(s.count) * FIG) : 2 * R);
 
 const Icon: React.FC<{name: string; size: number; color: string; width?: number}> = ({name, size, color, width = 1.6}) => (
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{__html: ICONS[name] ?? ''}} />
@@ -54,7 +55,8 @@ const Stamp: React.FC<{text: string; from: number | null}> = ({text, from}) => {
 export const SignsScene: React.FC<{spec: SignsSpec}> = ({spec}) => {
 	const frame = useCurrentFrame();
 	const n = spec.signs.length + spec.open;
-	const used = spec.signs.reduce((a, s) => a + widthOf(s), 0) + spec.open * 2 * R;
+	const figures = spec.signs.some((s) => s.count > 1);
+	const used = spec.signs.reduce((a, s) => a + widthOf(s, figures), 0) + spec.open * 2 * R;
 	const gap = Math.min(96, (1760 - used) / Math.max(1, n - 1));
 	let x = (1920 - used - gap * (n - 1)) / 2;
 	// The newest sign or stamp is the one the voice is on: the signs before it step back a little.
@@ -70,7 +72,7 @@ export const SignsScene: React.FC<{spec: SignsSpec}> = ({spec}) => {
 					</div>
 				) : null}
 				{spec.signs.map((s, i) => {
-					const w = widthOf(s);
+					const w = widthOf(s, figures);
 					const left = x;
 					x += w + gap;
 					const color = TINT[s.tint];
@@ -81,7 +83,7 @@ export const SignsScene: React.FC<{spec: SignsSpec}> = ({spec}) => {
 					const wait = s.from !== null && p <= 0;
 					return (
 						<div key={i} style={{position: 'absolute', left: left - 40, top: MID - R, width: w + 80, textAlign: 'center'}}>
-							{s.count > 1 ? (
+							{figures ? (
 								<div style={{width: w, margin: '0 auto', height: 2 * R, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', opacity: lit}}>
 									{Array.from({length: s.count}, (_, k) => {
 										const q = s.from === null ? p : clamp01((frame - s.from - k * 2) / 9);

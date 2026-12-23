@@ -18,7 +18,8 @@
    0.03,
    0.98,
    0.97
-  ]
+  ],
+  "restore": true
  },
  "trail1": {
   "file": "File:Pine Barrens 1.jpg",
@@ -45,7 +46,8 @@
   "file": "File:Pitch Pine cone.jpg"
  },
  "cone_open": {
-  "file": "File:Pinus rigida foliagecone.jpg"
+  "file": "File:Pinus rigida foliagecone.jpg",
+  "restore": true
  },
  "batsto_houses": {
   "file": "File:Batsto Village NJ - houses.jpg",
@@ -203,7 +205,8 @@
   "file": "File:177th EOD Blows It Up 160429-Z-YH452-017.jpg"
  },
  "f16_flare": {
-  "file": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg"
+  "file": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg",
+  "restore": true
  },
  "burn_baker": {
   "file": "File:Chief Baker Lights Controlled Burn (7060826077).jpg",
@@ -237,7 +240,8 @@
    0.03,
    0.98,
    0.8
-  ]
+  ],
+  "restore": true
  },
  "brick": {
   "file": "File:John McPhee and Adlai Stevenson memorial bricks - Palmer Square - Princeton, NJ - DSC00892.jpg",
@@ -351,7 +355,8 @@
    0.04,
    0.93,
    0.86
-  ]
+  ],
+  "restore": true
  },
  "workman37": {
   "file": "File:Historic American Buildings Survey Nathaniel R. Ewan, Photographer May 7, 1937 EXTERIOR - WORKMAN'S HOUSE - Batsto Village, Typical Workman's Cottage, Batsto, Burlington County, NJ HABS NJ,3-BATO,2-1.tif",
@@ -369,7 +374,8 @@
    0.05,
    0.97,
    0.95
-  ]
+  ],
+  "restore": true
  },
  "ac_sunset": {
   "file": "File:Skyline sunset, Atlantic City, New Jersey LCCN2017712061.tif",
@@ -390,7 +396,8 @@
    0.05,
    0.94,
    0.92
-  ]
+  ],
+  "restore": true
  },
  "cannon": {
   "file": "File:Molly Pitcher firing cannon at Battle of Monmouth) - E. Percy Moran LCCN96516279.tif",

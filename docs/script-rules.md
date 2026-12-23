@@ -249,6 +249,20 @@ Two data pictures (2026-12-22, first used in Eastern Montana):
   `"stress": {"labels": ["1912", "1915"], "at": "in the best of"}`: the columns the voice names keep their colour from that word on, the others
   step back, so the chart moves with the sentence.
 
+Two story pictures (2026-12-23, first used in New Jersey):
+
+- **Row of signs** `{"type": "signs", "at": ..., "signs": {"title": "Who left the lights off?", "open": 3, "signs": [{"icon": "sand", "label": "The sand", "stamp": "In part",
+  "stamp_at": "is guilty but only"}, ...]}}`: suspects, reasons or steps that fill up through the film, one more at the end of each chapter. `at` = the word
+  that names a sign (left out: there from the start), `stamp_at` = the word that judges it, `open` = places still waiting with a question mark, so the row
+  itself asks who is next. At most 7 places; labels of 22, stamps of 16 characters. `count` turns a sign into a group of figures (fifteen people of a
+  commission: 7 + 7 + 1). The row is always the same length and in the same order, and it comes back only when something in it changes.
+- **Clock** `{"type": "clock", "at": ..., "clock": {"start": "20:40", "end": "3:12", "at": "twelve minutes past three", "label": "JUNE 21, 1979"}}`: the hands run from
+  one time to the other and stop on the word; only then the time stands in letters. For a real clock time in the story, once per video.
+
+- **A photograph behind every text card** (`"backdrop": "File:..."` on `stat`, `quote` and `document` shots, 2026-12-23; `over(card, key)` in shots.py): a number, a
+  quotation or a clipping never stands on an empty dark screen. The picture is of what the card talks about; a portrait (the speaker) stands sharp at the
+  right with the text beside it, any other picture fills the screen, dark and soft. It makes no claim of its own, so it needs no caption, but same licences.
+
 How a photo sits on the screen (2026-12-22):
 
 - Order of work (user, 2026-12-22): text, locked -> voice, recorded -> every picture chosen for its sentence and cut on its word -> one render. Once

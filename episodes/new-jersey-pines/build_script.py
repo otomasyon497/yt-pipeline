@@ -113,10 +113,10 @@ def prefit_views():
                 if st.get("view"):
                     cur = {"x": float(geo.mx(st["view"]["lon"])), "y": float(geo.my(st["view"]["lat"])), "w": st["view"]["span"] / 360.0}
                 items = items_of(st)
-                if cur is None or not items or _inside_safe(_bounds_of(items), cur, True, slack=0.0):
+                if cur is None or not items or _inside_safe(_bounds_of(items), cur, None, slack=0.0):
                     continue
                 span0 = cur["w"] * 360
-                cur = fit(union_box([_bounds_of(items), view_box(cur, 0.4)]), True, min(_span_for(items), span0))
+                cur = fit(union_box([_bounds_of(items), view_box(cur, 0.4)]), None, min(_span_for(items), span0))
                 old, st["view"] = st.get("view"), to_view(cur)
                 n += 1
                 if not old or st["view"]["span"] > old["span"] * 1.12:
@@ -173,6 +173,7 @@ script = {
     "photo_upscale": True,
     "photo_motion": "kenburns",
     "devices": True,
+    "end_screen_related": "MIuwAvRDUgc",  # northern-pennsylvania: the last sentence hands over to it
     "sources": ["episodes/new-jersey-pines/research.md and factcheck.md",
                 "Townships, people and borders: US Census Bureau; forest, law and building rules: New Jersey Pinelands Commission; the governor and the night of the "
                 "vote: Rutgers, Center on the American Governor; fires: New Jersey Forest Fire Service, NASA; missile fire of 1960: US Air Force; heights: USGS 3DEP; "

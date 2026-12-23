@@ -32,7 +32,7 @@ import rain
 import terrain
 import topo
 import worldcover
-from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, UI_SCALE, WIDTH
+from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, SHORT, UI_SCALE, WIDTH
 
 Q = 10_000_000  # unit Mercator -> int quantisation (0.07 px at a 1-degree view)
 RHO = 1.25  # flight curvature (van Wijk & Nuij); sqrt(2) is d3's default, lower = less zoom-out mid-flight
@@ -87,15 +87,26 @@ def union_box(boxes):
     return min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)
 
 
-def fit(bounds, captions: bool, min_span: float = 2.0) -> dict:
+FREE_MARGIN = 110  # px above and below an outline on a long video when neither captions nor a text box need the room
+
+
+def _margins(captions: bool | None) -> tuple[int, int]:
+    """(top, bottom) px kept clear of what a map has to show. captions None: no captions and no on-screen text box on this map, so
+    an outline may use their room (a tall area like the New Jersey Pinelands filled only half of the frame, 2026-12-23)."""
+    if captions is None and not SHORT:
+        return FREE_MARGIN, FREE_MARGIN
+    return MAP_SAFE["top"], MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
+
+
+def fit(bounds, captions: bool | None, min_span: float = 2.0) -> dict:
     """Camera (x, y, w) that shows unit-Mercator `bounds` inside the safe area (clear of captions)."""
     x0, y0, x1, y1 = bounds
-    bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
+    top, bottom = _margins(captions)
     sw = WIDTH - MAP_SAFE["left"] - MAP_SAFE["right"]
-    sh = HEIGHT - MAP_SAFE["top"] - bottom
+    sh = HEIGHT - top - bottom
     w = max((x1 - x0) * WIDTH / sw, (y1 - y0) * WIDTH / sh) * 1.16  # margin: the slow push-in eats ~10 % on long holds
     w = min(max(w, min_span / 360.0), 1.0)
-    sx, sy = MAP_SAFE["left"] + sw / 2, MAP_SAFE["top"] + sh / 2
+    sx, sy = MAP_SAFE["left"] + sw / 2, top + sh / 2
     return {"x": (x0 + x1) / 2 - (sx - WIDTH / 2) * w / WIDTH, "y": (y0 + y1) / 2 - (sy - HEIGHT / 2) * w / WIDTH, "w": w}
 
 
@@ -386,6 +397,7 @@ class Plan:
     style: str
     captions: bool
     frames: int
+    boxed: bool = False  # an on-screen text box stands on one of this block's maps
     cams: list = field(default_factory=list)  # {"start", "frames", "x", "y", "w"}
     elements: list = field(default_factory=list)
     layers: list = field(default_factory=list)  # {"f", "layer"}
@@ -397,6 +409,11 @@ class Plan:
     episode_dir: Path | None = None
     pins: set = field(default_factory=set)  # names of every place marked in the shot being built (its areas go unnamed)
     quiet: list = field(default_factory=list)  # (from, to) frames of the shots that want no background names (MapSpec.names)
+
+    @property
+    def room(self) -> bool | None:
+        """What `fit` and `_inside_safe` keep clear: None = nothing above or below the map needs the room."""
+        return None if not self.captions and not self.boxed else self.captions
 
     @property
     def view(self):
@@ -441,15 +458,15 @@ class Plan:
         return start + round(frames * 0.55)
 
 
-def _inside_safe(bounds, view: dict, captions: bool, slack: float = 0.03) -> bool:
+def _inside_safe(bounds, view: dict, captions: bool | None, slack: float = 0.03) -> bool:
     """True if unit-Mercator `bounds` sit inside the view's safe area (clear of edges and captions)."""
     if bounds is None:
         return True
     k = view["w"] / WIDTH  # unit per pixel
-    bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
+    top, bottom = _margins(captions)
     x0 = view["x"] + (MAP_SAFE["left"] - WIDTH / 2) * k
     x1 = view["x"] + (WIDTH / 2 - MAP_SAFE["right"]) * k
-    y0 = view["y"] + (MAP_SAFE["top"] - HEIGHT / 2) * k
+    y0 = view["y"] + (top - HEIGHT / 2) * k
     y1 = view["y"] + (HEIGHT / 2 - bottom) * k
     pad = slack * view["w"]
     return bounds[0] >= x0 - pad and bounds[2] <= x1 + pad and bounds[1] >= y0 - pad and bounds[3] <= y1 + pad
@@ -595,12 +612,12 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     target = None
     if step.view:
         target = {"x": float(geo.mx(step.view.lon)), "y": float(geo.my(step.view.lat)), "w": step.view.span / 360.0}
-        if frame_items and not _inside_safe(_bounds_of(frame_items), target, plan.captions, slack=0.0):
+        if frame_items and not _inside_safe(_bounds_of(frame_items), target, plan.room, slack=0.0):
             # Content wins over a hand-picked view: every arrow, route, area and marker of this step must show from
             # start to end, so zoom out around them and keep the middle of the requested view.
             # The hand-picked span is the zoom floor: _span_for's 2-degree floor (meant for countries) would throw
             # away a close view of a small area that only just misses the safe box.
-            target = fit(union_box([_bounds_of(frame_items), view_box(target, 0.4)]), plan.captions,
+            target = fit(union_box([_bounds_of(frame_items), view_box(target, 0.4)]), plan.room,
                          min(_span_for(frame_items), step.view.span))
     elif step.world:
         target = dict(WORLD)
@@ -617,16 +634,16 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
                 items.append(("geom", area[2]))
             else:
                 raise ValueError(f"map focus {ref!r} is not a country, place or state/province")
-        target = fit(_bounds_of(items), plan.captions, _span_for(items))
+        target = fit(_bounds_of(items), plan.room, _span_for(items))
     elif plan.view is None:
-        target = fit(_bounds_of(frame_items), plan.captions, _span_for(frame_items)) if frame_items else dict(WORLD)
-    elif frame_items and not _inside_safe(_bounds_of(frame_items), plan.view, plan.captions):
+        target = fit(_bounds_of(frame_items), plan.room, _span_for(frame_items)) if frame_items else dict(WORLD)
+    elif frame_items and not _inside_safe(_bounds_of(frame_items), plan.view, plan.room):
         # The camera follows the new content and keeps what is on screen right now from earlier steps in frame
         # (overlays that are already out of view, e.g. a city from a world view, do not pull it back out).
         cur = view_box(plan.view)
         still = [e.bounds for e in plan.elements if e.end > f and e.bounds and e.bounds[0] < cur[2] and cur[0] < e.bounds[2]
                  and e.bounds[1] < cur[3] and cur[1] < e.bounds[3]]
-        target = fit(union_box([_bounds_of(frame_items), *still]), plan.captions, _span_for(frame_items))
+        target = fit(union_box([_bounds_of(frame_items), *still]), plan.room, _span_for(frame_items))
 
     if target is not None and step.date:
         target["date"] = step.date  # imagery of that day around this view (events)
@@ -1201,7 +1218,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     Returns {"file", "events": [(block frame, kind, gain_db)], "credits": set, "warnings": list,
     "flights": [(block frame, flight length)]}.
     """
-    plan = Plan(style, captions, frames, episode_dir=episode_dir)
+    plan = Plan(style, captions, frames, boxed=any(sub["shot"].on_screen_text for sub in subs), episode_dir=episode_dir)
     for si, sub in enumerate(subs):
         spec = sub["shot"].map
         if si > 0 and not spec.keep:

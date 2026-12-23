@@ -13,6 +13,7 @@
  "photo_upscale": true,
  "photo_motion": "kenburns",
  "devices": true,
+ "end_screen_related": "MIuwAvRDUgc",
  "sources": [
   "episodes/new-jersey-pines/research.md and factcheck.md",
   "Townships, people and borders: US Census Bureau; forest, law and building rules: New Jersey Pinelands Commission; the governor and the night of the vote: Rutgers, Center on the American Governor; fires: New Jersey Forest Fire Service, NASA; missile fire of 1960: US Air Force; heights: USGS 3DEP; aerial photographs: USDA NAIP"
@@ -127,8 +128,8 @@
           "at": "three townships in that",
           "clear": true,
           "view": {
-           "lon": -74.367,
-           "lat": 39.731,
+           "lon": -74.35,
+           "lat": 39.78,
            "span": 1.7
           },
           "highlight": [
@@ -152,8 +153,8 @@
            }
           ],
           "view": {
-           "lon": -74.367,
-           "lat": 39.731,
+           "lon": -74.35,
+           "lat": 39.78,
            "span": 1.7
           }
          }
@@ -347,7 +348,14 @@
        "type": "quote",
        "at": "A lesson that New",
        "quote": "more like a sieve than a sponge",
-       "author": "The soil of the pines, in a lesson for New Jersey's schools"
+       "author": "The soil of the pines, in a lesson for New Jersey's schools",
+       "backdrop": "File:Typical road to bogs - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-60.tif",
+       "backdrop_crop": [
+        0.035,
+        0.045,
+        0.925,
+        0.95
+       ]
       }
      ]
     },
@@ -358,6 +366,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:PSM V85 D349 Typical pine barrens of pitch pine near lakehurst nj.png",
+       "photo_restore": true,
        "on_screen_text": "Pines near Lakehurst, 1914",
        "photo_crop": [
         0.02,
@@ -378,18 +387,18 @@
         "steps": [
          {
           "view": {
-           "lon": -74.693,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.847,
+           "lat": 39.969,
+           "span": 3.305
           },
           "highlight": [
-           "file:pines_outer.geojson@accent:quiet"
+           "file:better_soil.geojson@alt:quiet"
           ]
          },
          {
           "at": "on the way to",
           "highlight": [
-           "file:pines_outer.geojson@accent:quiet"
+           "file:better_soil.geojson@alt:quiet"
           ],
           "places": [
            {
@@ -400,30 +409,16 @@
             "label": "Philadelphia"
            }
           ],
-          "arrows": [
-           {
-            "from": [
-             -74.62,
-             39.83
-            ],
-            "to": [
-             -74.99,
-             39.92
-            ],
-            "color": "alt",
-            "bend": 0.12
-           }
-          ],
           "view": {
-           "lon": -74.693,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.847,
+           "lat": 39.969,
+           "span": 3.305
           }
          },
          {
           "at": "and that is where",
           "highlight": [
-           "file:pines_outer.geojson@accent:quiet"
+           "file:better_soil.geojson@alt:quiet"
           ],
           "places": [
            {
@@ -434,25 +429,20 @@
             "label": "Philadelphia"
            }
           ],
-          "arrows": [
-           {
-            "from": [
-             -74.62,
-             39.83
-            ],
-            "to": [
-             -74.99,
-             39.92
-            ],
-            "color": "alt",
-            "bend": 0.12
-           }
-          ],
           "callouts": [
            {
             "where": [
-             -75.2,
-             39.66
+             -73.95,
+             39.62
+            ],
+            "value": "PINE BARRENS",
+            "color": "white",
+            "label": "SAND"
+           },
+           {
+            "where": [
+             -76.02,
+             39.62
             ],
             "value": "BETTER SOIL",
             "color": "teal",
@@ -460,9 +450,9 @@
            }
           ],
           "view": {
-           "lon": -74.693,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.847,
+           "lat": 39.969,
+           "span": 3.305
           }
          }
         ],
@@ -489,9 +479,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.469,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.332,
+           "lat": 39.764,
+           "span": 3.046
           },
           "highlight": [
            "file:pines_outer.geojson@blue:quiet"
@@ -499,8 +489,8 @@
           "callouts": [
            {
             "where": [
-             -73.72,
-             39.98
+             -73.5,
+             39.9
             ],
             "value": "17 TRILLION",
             "color": "blue",
@@ -516,8 +506,8 @@
           "callouts": [
            {
             "where": [
-             -73.72,
-             39.98
+             -73.5,
+             39.9
             ],
             "value": "17 TRILLION",
             "color": "blue",
@@ -525,8 +515,8 @@
            },
            {
             "where": [
-             -73.72,
-             39.62
+             -73.5,
+             39.42
             ],
             "value": "40+ YEARS",
             "color": "white",
@@ -534,9 +524,9 @@
            }
           ],
           "view": {
-           "lon": -74.469,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.332,
+           "lat": 39.764,
+           "span": 3.046
           }
          }
         ],
@@ -560,6 +550,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Historic American Buildings Survey Copy of old print EXTERIOR - SOUTHEAST VIEW - MANOR HOUSE - Manor House, Batsto Village, Batsto, Burlington County, NJ HABS NJ,3-BATO,3-1.tif",
+       "photo_restore": true,
        "on_screen_text": "The manor house in Batsto, old print",
        "photo_crop": [
         0.03,
@@ -571,7 +562,7 @@
       {
        "type": "photo",
        "at": "The water carries iron",
-       "photo": "File:MISSING bog_iron",
+       "photo": "File:Limonite, bog iron ore, Nova Scotia - Redpath Museum - McGill University - Montreal, Canada - DSC08020.jpg",
        "on_screen_text": "Bog iron ore"
       },
       {
@@ -582,8 +573,8 @@
          {
           "view": {
            "lon": -74.638,
-           "lat": 39.645,
-           "span": 1.111
+           "lat": 39.648,
+           "span": 0.891
           },
           "places": [
            {
@@ -646,9 +637,60 @@
           "at": "and the most famous",
           "clear": true,
           "view": {
+           "lon": -74.62,
+           "lat": 39.66,
+           "span": 0.3
+          },
+          "places": [
+           {
+            "name": "Batsto",
+            "lon": -74.648,
+            "lat": 39.643,
+            "kind": "site",
+            "label": "Batsto",
+            "icon": "fire",
+            "tint": "gold"
+           }
+          ]
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       },
+       "year": 1765
+      },
+      {
+       "type": "photo",
+       "at": "Batsto, made cannon",
+       "photo": "File:Molly Pitcher firing cannon at Battle of Monmouth) - E. Percy Moran LCCN96516279.tif",
+       "on_screen_text": "The Battle of Monmouth, New Jersey, 1778",
+       "photo_crop": [
+        0.035,
+        0.085,
+        0.955,
+        0.885
+       ]
+      },
+      {
+       "type": "map",
+       "at": "In its best years",
+       "map": {
+        "steps": [
+         {
+          "view": {
            "lon": -74.6478,
            "lat": 39.6433,
-           "span": 0.015
+           "span": 0.018
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "a thousand people worked",
+          "view": {
+           "lon": -74.6478,
+           "lat": 39.6433,
+           "span": 0.0135
           },
           "date": "2023-01-01/2023-12-31"
          }
@@ -657,18 +699,6 @@
         "satellite": true,
         "names": false
        }
-      },
-      {
-       "type": "photo",
-       "at": "made cannon for George",
-       "photo": "File:MISSING cannon",
-       "on_screen_text": "The Battle of Monmouth, New Jersey, 1778"
-      },
-      {
-       "type": "photo",
-       "at": "In its best years",
-       "photo": "File:Batsto Village NJ - building.jpg",
-       "photo_wide": 0.5
       }
      ]
     },
@@ -688,8 +718,8 @@
          {
           "view": {
            "lon": -74.638,
-           "lat": 39.64,
-           "span": 1.069
+           "lat": 39.643,
+           "span": 0.858
           },
           "places": [
            {
@@ -755,8 +785,8 @@
           ],
           "view": {
            "lon": -74.638,
-           "lat": 39.64,
-           "span": 1.069
+           "lat": 39.643,
+           "span": 0.858
           }
          },
          {
@@ -775,8 +805,8 @@
           ],
           "view": {
            "lon": -74.638,
-           "lat": 39.64,
-           "span": 1.069
+           "lat": 39.643,
+           "span": 0.858
           }
          }
         ],
@@ -789,6 +819,10 @@
        "type": "photo",
        "at": "When the state bought",
        "photo": "File:Historic American Buildings Survey Nathaniel R. Ewan, Photographer May 7, 1937 EXTERIOR - WORKMAN'S HOUSE - Batsto Village, Typical Workman's Cottage, Batsto, Burlington County, NJ HABS NJ,3-BATO,2-1.tif",
+       "from_map": [
+        -74.6478,
+        39.6433
+       ],
        "on_screen_text": "A workman's house in Batsto, 1937",
        "photo_crop": [
         0.03,
@@ -837,9 +871,9 @@
         "steps": [
          {
           "view": {
-           "lon": -83.833,
-           "lat": 27.755,
-           "span": 23.655
+           "lon": -82.16,
+           "lat": 28.186,
+           "span": 18.144
           },
           "highlight": [
            "file:florida.geojson@accent:quiet"
@@ -959,9 +993,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.6,
-           "lat": 39.8,
-           "span": 2.3
+           "lon": -74.52,
+           "lat": 39.74,
+           "span": 1.45
           }
          },
          {
@@ -970,9 +1004,9 @@
            "file:wharton.geojson@accent:quiet"
           ],
           "view": {
-           "lon": -74.6,
-           "lat": 39.8,
-           "span": 2.3
+           "lon": -74.52,
+           "lat": 39.74,
+           "span": 1.45
           }
          },
          {
@@ -983,8 +1017,8 @@
           "callouts": [
            {
             "where": [
-             -73.98,
-             39.62
+             -74.13,
+             39.6
             ],
             "value": "120,000 ACRES",
             "color": "gold",
@@ -992,9 +1026,9 @@
            }
           ],
           "view": {
-           "lon": -74.6,
-           "lat": 39.8,
-           "span": 2.3
+           "lon": -74.52,
+           "lat": 39.74,
+           "span": 1.45
           }
          }
         ],
@@ -1007,12 +1041,16 @@
        "type": "photo",
        "at": "It is named after",
        "photo": "File:Batsto Village NJ - mansion.jpg",
+       "from_map": [
+        -74.6478,
+        39.6433
+       ],
        "on_screen_text": "His house in Batsto"
       },
       {
        "type": "photo",
        "at": "He wanted the water",
-       "photo": "File:MISSING clean_water"
+       "photo": "File:Mullica River (6312502902).jpg"
       }
      ]
     },
@@ -1093,6 +1131,11 @@
          },
          {
           "at": "until he owned about",
+          "view": {
+           "lon": -74.6,
+           "lat": 39.74,
+           "span": 1.3
+          },
           "places": [
            {
             "name": "Batsto",
@@ -1122,12 +1165,7 @@
             "color": "gold",
             "label": "BOUGHT PIECE BY PIECE"
            }
-          ],
-          "view": {
-           "lon": -74.65,
-           "lat": 39.731,
-           "span": 1.083
-          }
+          ]
          }
         ],
         "cut": true,
@@ -1147,8 +1185,8 @@
         "steps": [
          {
           "view": {
-           "lon": -74.914,
-           "lat": 39.796,
+           "lon": -74.92,
+           "lat": 39.84,
            "span": 1.3
           },
           "places": [
@@ -1221,8 +1259,76 @@
            }
           ],
           "view": {
-           "lon": -74.914,
-           "lat": 39.796,
+           "lon": -74.92,
+           "lat": 39.84,
+           "span": 1.3
+          }
+         },
+         {
+          "at": "with only one mistake",
+          "places": [
+           {
+            "name": "Batsto",
+            "lon": -74.6478,
+            "lat": 39.6433,
+            "kind": "pin",
+            "label": "Batsto"
+           },
+           {
+            "name": "Philadelphia",
+            "lon": -75.1635,
+            "lat": 39.9526,
+            "kind": "pin",
+            "label": "Philadelphia"
+           }
+          ],
+          "routes": [
+           {
+            "from": [
+             -74.6478,
+             39.6433
+            ],
+            "via": [
+             [
+              -74.726,
+              39.7426
+             ],
+             [
+              -74.86,
+              39.82
+             ],
+             [
+              -75.0,
+              39.9
+             ],
+             [
+              -75.118,
+              39.943
+             ]
+            ],
+            "to": [
+             -75.1635,
+             39.9526
+            ],
+            "mode": "line",
+            "label": "HIS PIPE",
+            "color": "blue",
+            "seconds": 3.2
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -75.3,
+             40.12
+            ],
+            "value": "1 MISTAKE",
+            "color": "red"
+           }
+          ],
+          "view": {
+           "lon": -74.92,
+           "lat": 39.84,
            "span": 1.3
           }
          },
@@ -1290,8 +1396,8 @@
            }
           ],
           "view": {
-           "lon": -74.914,
-           "lat": 39.796,
+           "lon": -74.92,
+           "lat": 39.84,
            "span": 1.3
           }
          },
@@ -1361,9 +1467,9 @@
            }
           ],
           "view": {
-           "lon": -75.027,
-           "lat": 39.903,
-           "span": 1.881
+           "lon": -75.03,
+           "lat": 39.929,
+           "span": 1.359
           }
          }
         ],
@@ -1378,9 +1484,32 @@
      "text": "Now Wharton was sitting on all that land, and he could not sell a drop. After he died in 1909, his family offered the whole thing to the state for a million dollars, which was about ten dollars an acre, and in 1915 the question went to the voters. So how would you have voted, a million dollars for a forest that nobody can farm, yes or no?",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:MISSING atsion"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.733,
+           "lat": 39.742,
+           "span": 0.036
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and he could not",
+          "view": {
+           "lon": -74.733,
+           "lat": 39.742,
+           "span": 0.03
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       }
       },
       {
        "type": "photo",
@@ -1396,7 +1525,8 @@
         "label": "for the whole forest",
         "source": "",
         "note": "about ten dollars an acre"
-       }
+       },
+       "backdrop": "File:MISSING pinelands"
       },
       {
        "type": "photo",
@@ -1447,7 +1577,8 @@
         "value": "NO",
         "label": "New Jersey's voters, November 1915",
         "source": ""
-       }
+       },
+       "backdrop": "File:MISSING vote1915"
       },
       {
        "type": "map",
@@ -1465,12 +1596,12 @@
            "after": "2023-01-01/2023-12-31",
            "source": "naip",
            "label_after": "2023",
-           "until": "came closer from both",
-           "seconds": 2.4
+           "until": "for almost forty years",
+           "seconds": 2.6
           }
          },
          {
-          "at": "came closer from both",
+          "at": "for almost forty years",
           "view": {
            "lon": -74.94,
            "lat": 39.912,
@@ -1795,12 +1926,20 @@
         "text": "The Kallikak Family: A Study in the Heredity of Feeble-Mindedness",
         "highlight": "The Kallikak Family",
         "source": "Henry Herbert Goddard, 1912"
-       }
+       },
+       "backdrop": "File:Training School, Vineland, N. J. LCCN2013646506.tif",
+       "backdrop_crop": [
+        0.0,
+        0.03,
+        1,
+        0.86
+       ]
       },
       {
        "type": "photo",
        "at": "His idea was that",
        "photo": "File:Fig 112. Family Chart of a Feeble-Minded Boy in the Training School at Vineland, New Jersey.png",
+       "photo_restore": true,
        "on_screen_text": "One of Goddard's family charts",
        "photo_crop": [
         0.02,
@@ -1812,7 +1951,13 @@
       {
        "type": "photo",
        "at": "One of his assistants",
-       "photo": "File:Pinus rigida Batsto NJ 1.jpg"
+       "photo": "File:The forestal conditions and silvicultural prospects of the coastal plain of New Jersey, with remarks in reference to other regions and kindred subjects (1900) (14783282862).jpg",
+       "photo_crop": [
+        0.01,
+        0.01,
+        0.99,
+        0.97
+       ]
       },
       {
        "type": "photo",
@@ -1835,7 +1980,14 @@
        "type": "quote",
        "at": 0,
        "quote": "a serious menace to the State of New Jersey",
-       "author": "James Fielder, acting governor, 1913"
+       "author": "James Fielder, acting governor, 1913",
+       "backdrop": "File:Gov. Fielder LCCN2014701799.jpg",
+       "backdrop_crop": [
+        0.04,
+        0.05,
+        0.96,
+        0.97
+       ]
       },
       {
        "type": "photo",
@@ -1851,13 +2003,12 @@
       {
        "type": "photo",
        "at": "and that November, he",
-       "photo": "File:MISSING statehouse_old",
-       "on_screen_text": "The State House in Trenton"
+       "photo": "File:MISSING statehouse_old"
       },
       {
        "type": "photo",
        "at": "The science behind all",
-       "photo": "File:MISSING kallikak_tree",
+       "photo": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png",
        "on_screen_text": "The family tree of the \"Kallikaks\""
       },
       {
@@ -1867,7 +2018,8 @@
         "value": "WRONG",
         "label": "the main story of the book",
         "source": ""
-       }
+       },
+       "backdrop": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png"
       }
      ]
     },
@@ -1931,6 +2083,10 @@
        "type": "photo",
        "at": "Elizabeth White wanted to",
        "photo": "File:View looking southwest - Whitesbog Village and Cranberry Bog, Suningive House and Garden, 120-34 Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-A-4.tif",
+       "from_map": [
+        -74.5082,
+        39.9573
+       ],
        "on_screen_text": "Elizabeth White's house in Whitesbog",
        "photo_crop": [
         0.035,
@@ -1995,12 +2151,13 @@
       },
       {
        "type": "stat",
-       "at": "and added the L",
+       "at": "since nobody wants a",
        "stat": {
         "value": "RUBE + L = RUBEL",
         "label": "a name for the best blueberry",
         "source": ""
-       }
+       },
+       "backdrop": "File:MISSING blue_ripe"
       }
      ]
     },
@@ -2265,6 +2422,10 @@
        "type": "photo",
        "at": "There were fifty-six missiles",
        "photo": "File:CIM-10 Bomarc missile battery.jpg",
+       "from_map": [
+        -74.4408,
+        40.0333
+       ],
        "on_screen_text": "The missiles in the pines"
       },
       {
@@ -2319,8 +2480,8 @@
          {
           "view": {
            "lon": -74.585,
-           "lat": 40.319,
-           "span": 3.288
+           "lat": 40.326,
+           "span": 2.638
           },
           "places": [
            {
@@ -2384,8 +2545,8 @@
           ],
           "view": {
            "lon": -74.585,
-           "lat": 40.319,
-           "span": 3.288
+           "lat": 40.326,
+           "span": 2.638
           }
          }
         ],
@@ -2411,7 +2572,8 @@
         "value": "22,000",
         "label": "cubic yards of soil and rubble, taken to Utah",
         "source": ""
-       }
+       },
+       "backdrop": "File:CIM-10 Bomarc missile battery.jpg"
       },
       {
        "type": "map",
@@ -2420,9 +2582,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.3,
-           "lat": 40.391,
-           "span": 3.072
+           "lon": -74.2,
+           "lat": 40.4,
+           "span": 2.2
           },
           "measures": [
            {
@@ -2480,7 +2642,7 @@
          {
           "view": {
            "lon": -74.42,
-           "lat": 39.655,
+           "lat": 39.68,
            "span": 1.0
           },
           "highlight": [
@@ -2561,11 +2723,12 @@
        "type": "photo",
        "at": 0,
        "photo": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg",
+       "photo_restore": true,
        "on_screen_text": "An F-16 drops a flare, Georgia, 2016"
       },
       {
        "type": "map",
-       "at": "and more than seventeen",
+       "at": "over the same range",
        "map": {
         "steps": [
          {
@@ -2580,12 +2743,12 @@
            "source": "landsat",
            "label_before": "2006",
            "label_after": "2007",
-           "until": "acres of forest burned",
+           "until": "and more than seventeen",
            "seconds": 1.8
           }
          },
          {
-          "at": "acres of forest burned",
+          "at": "and more than seventeen",
           "view": {
            "lon": -74.4,
            "lat": 39.69,
@@ -2600,9 +2763,15 @@
       },
       {
        "type": "photo",
-       "at": "The range stayed closed",
-       "photo": "File:Warthogs train at Warren Grove Range 120919-F-AL508-077.jpg",
-       "on_screen_text": "A jet over the range, 2012"
+       "at": "with four homes in",
+       "photo": "File:FEMA - 30023 - Adm. Kempf and Forest Service in New Jersey.jpg",
+       "photo_wide": 0.5,
+       "on_screen_text": "Near Warren Grove, May 2007"
+      },
+      {
+       "type": "photo",
+       "at": "than a year, and",
+       "photo": "File:Warthogs train at Warren Grove Range 120919-F-AL508-077.jpg"
       },
       {
        "type": "photo",
@@ -2667,12 +2836,12 @@
            "after": "2023-06-01/2023-09-15",
            "source": "landsat",
            "label_after": "2023",
-           "until": "They wanted to fill",
-           "seconds": 1.6
+           "until": "and these people did",
+           "seconds": 1.8
           }
          },
          {
-          "at": "They wanted to fill",
+          "at": "and these people did",
           "view": {
            "lon": -74.5,
            "lat": 39.73,
@@ -2719,6 +2888,7 @@
        "type": "photo",
        "at": "In 1964, a planning",
        "photo": "File:Photocopy of photograph (original in the Langley Research Center Archives, Hampton, VA (LaRC)) (L73-5028) MODEL OF SUPERSONIC TRANSPORT IN FULL-SCALE WIND TUNNEL.tiff",
+       "photo_restore": true,
        "on_screen_text": "A supersonic airliner as a model, NASA, 1973",
        "photo_crop": [
         0.05,
@@ -2861,14 +3031,20 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING sst2707",
-       "on_screen_text": "Boeing's supersonic airliner was never built"
+       "photo": "File:Boeing SST 2707 Mockup Front-Section (9079486906) (2).jpg",
+       "photo_wide": 0.4
       },
       {
        "type": "photo",
        "at": "and the governor who",
-       "photo": "File:MISSING cahill",
-       "on_screen_text": "Governor William Cahill"
+       "photo": "File:Meeting in the Oval office with Republican leaders - NARA - 194496.tif",
+       "on_screen_text": "Governor William Cahill (left), 1973",
+       "photo_crop": [
+        0.0,
+        0.0,
+        1,
+        0.98
+       ]
       },
       {
        "type": "photo",
@@ -2888,8 +3064,8 @@
          {
           "view": {
            "lon": -74.3,
-           "lat": 39.86,
-           "span": 1.6
+           "lat": 39.838,
+           "span": 2.05
           }
          },
          {
@@ -2899,8 +3075,8 @@
           ],
           "view": {
            "lon": -74.3,
-           "lat": 39.831,
-           "span": 2.833
+           "lat": 39.838,
+           "span": 2.05
           }
          }
         ],
@@ -2959,9 +3135,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.276,
-           "lat": 39.723,
-           "span": 4.169
+           "lon": -74.814,
+           "lat": 39.709,
+           "span": 2.938
           },
           "highlight": [
            "file:pines_outer.geojson@accent:quiet"
@@ -2975,8 +3151,8 @@
           "callouts": [
            {
             "where": [
-             -73.74,
-             39.9
+             -75.72,
+             39.6
             ],
             "value": "400,000",
             "color": "red",
@@ -2984,9 +3160,9 @@
            }
           ],
           "view": {
-           "lon": -74.276,
-           "lat": 39.723,
-           "span": 4.169
+           "lon": -74.814,
+           "lat": 39.709,
+           "span": 2.938
           }
          }
         ],
@@ -3004,6 +3180,11 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Resorts Casino, Atlantic City, New Jersey LCCN2017710918.tif",
+       "photo_restore": true,
+       "from_map": [
+        -74.4229,
+        39.3643
+       ],
        "on_screen_text": "Atlantic City, 1985",
        "photo_crop": [
         0.03,
@@ -3014,7 +3195,7 @@
       },
       {
        "type": "photo",
-       "at": "just beyond the southern",
+       "at": "Atlantic City, just beyond",
        "photo": "File:Atlantic City, aerial view.jpg"
       },
       {
@@ -3024,9 +3205,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.385,
-           "lat": 40.3,
-           "span": 4.678
+           "lon": -73.72,
+           "lat": 40.1,
+           "span": 4.0
           },
           "layer": "day",
           "living": {
@@ -7616,15 +7797,15 @@
           "places": [
            {
             "name": "New York",
-            "lon": -73.42,
-            "lat": 40.86,
+            "lon": -73.72,
+            "lat": 40.72,
             "kind": "label",
             "label": "NEW YORK"
            },
            {
             "name": "Philadelphia",
-            "lon": -75.62,
-            "lat": 40.13,
+            "lon": -75.24,
+            "lat": 40.2,
             "kind": "label",
             "label": "PHILADELPHIA"
            }
@@ -7633,7 +7814,7 @@
          {
           "at": 30,
           "view": {
-           "lon": -73.95,
+           "lon": -73.72,
            "lat": 40.1,
            "span": 3.4
           },
@@ -7642,7 +7823,7 @@
          {
           "at": 40,
           "view": {
-           "lon": -73.95,
+           "lon": -73.72,
            "lat": 40.1,
            "span": 2.89
           },
@@ -7727,8 +7908,8 @@
         "steps": [
          {
           "view": {
-           "lon": -74.648,
-           "lat": 40.342,
+           "lon": -74.6531,
+           "lat": 40.3411,
            "span": 0.0125
           },
           "date": "2023-01-01/2023-12-31"
@@ -7770,14 +7951,15 @@
       },
       {
        "type": "photo",
-       "at": "and had finished it",
+       "at": "the people in them",
        "photo": "File:MISSING pine_cones"
       },
       {
        "type": "quote",
        "at": "They seem to be",
        "quote": "They seem to be headed slowly toward extinction.",
-       "author": "John McPhee, The Pine Barrens, 1968"
+       "author": "John McPhee, The Pine Barrens, 1968",
+       "backdrop": "File:Pinus rigida Batsto NJ 1.jpg"
       }
      ]
     },
@@ -7798,9 +7980,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.35,
-           "lat": 39.72,
-           "span": 2.15
+           "lon": -74.114,
+           "lat": 39.709,
+           "span": 2.938
           }
          },
          {
@@ -7809,9 +7991,9 @@
            "file:pines_outer.geojson@blue:quiet"
           ],
           "view": {
-           "lon": -74.662,
-           "lat": 39.569,
-           "span": 4.478
+           "lon": -74.273,
+           "lat": 39.654,
+           "span": 3.097
           }
          },
          {
@@ -7822,8 +8004,8 @@
           "callouts": [
            {
             "where": [
-             -73.72,
-             39.9
+             -73.5,
+             39.8
             ],
             "value": "FROZEN",
             "color": "blue",
@@ -7831,9 +8013,9 @@
            }
           ],
           "view": {
-           "lon": -74.662,
-           "lat": 39.569,
-           "span": 4.478
+           "lon": -74.273,
+           "lat": 39.654,
+           "span": 3.097
           }
          }
         ],
@@ -7867,41 +8049,22 @@
        "photo_wide": 0.5
       },
       {
-       "type": "map",
+       "type": "photo",
        "at": "But the lawmakers were",
+       "photo": "File:MISSING senate_rows"
+      },
+      {
+       "type": "map",
+       "at": "the freeze would stay",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -74.353,
-           "lat": 39.492,
-           "span": 4.786
+           "lon": -74.42,
+           "lat": 39.755,
+           "span": 0.05
           },
-          "highlight": [
-           "file:pines_outer.geojson@blue:quiet"
-          ]
-         },
-         {
-          "at": "the freeze would stay",
-          "highlight": [
-           "file:pines_outer.geojson@blue:quiet"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.72,
-             39.9
-            ],
-            "value": "FROZEN",
-            "color": "blue",
-            "label": "FOR HOW LONG?"
-           }
-          ],
-          "view": {
-           "lon": -74.353,
-           "lat": 39.492,
-           "span": 4.786
-          }
+          "date": "2023-01-01/2023-12-31"
          }
         ],
         "cut": true,
@@ -7924,7 +8087,7 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING senate_rows"
+       "photo": "File:MISSING statehouse_night"
       },
       {
        "type": "clock",
@@ -7948,9 +8111,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.35,
-           "lat": 39.72,
-           "span": 2.15
+           "lon": -74.386,
+           "lat": 39.601,
+           "span": 3.155
           }
          },
          {
@@ -7960,9 +8123,9 @@
            "file:pines_inner.geojson@red:quiet"
           ],
           "view": {
-           "lon": -74.585,
-           "lat": 39.8,
-           "span": 4.323
+           "lon": -74.386,
+           "lat": 39.601,
+           "span": 3.155
           }
          },
          {
@@ -7974,8 +8137,8 @@
           "callouts": [
            {
             "where": [
-             -73.74,
-             40.02
+             -73.5,
+             39.92
             ],
             "value": "OUTER PART",
             "color": "gold",
@@ -7983,9 +8146,9 @@
            }
           ],
           "view": {
-           "lon": -74.585,
-           "lat": 39.8,
-           "span": 4.323
+           "lon": -74.386,
+           "lat": 39.601,
+           "span": 3.155
           }
          },
          {
@@ -7997,8 +8160,8 @@
           "callouts": [
            {
             "where": [
-             -73.74,
-             40.02
+             -73.5,
+             39.92
             ],
             "value": "OUTER PART",
             "color": "gold",
@@ -8006,8 +8169,8 @@
            },
            {
             "where": [
-             -73.74,
-             39.62
+             -73.5,
+             39.45
             ],
             "value": "INNER PART",
             "color": "red",
@@ -8015,9 +8178,9 @@
            }
           ],
           "view": {
-           "lon": -74.585,
-           "lat": 39.8,
-           "span": 4.323
+           "lon": -74.386,
+           "lat": 39.601,
+           "span": 3.155
           }
          }
         ],
@@ -8117,14 +8280,20 @@
      "text": "This is what that looked like from space in April 2025. The Jones Road fire burned more than fifteen thousand acres on the eastern side of the pines. Thousands of people had to leave their homes, and for a while even the Garden State Parkway was closed, one of the main roads of the state.",
      "shots": [
       {
-       "type": "film",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Jones Road Wildfire in New Jersey at Night (CIRA 2025-04-23 nolabel-nologo).png",
+       "on_screen_text": "The fire at night, April 23, 2025"
+      },
+      {
+       "type": "film",
+       "at": "The Jones Road fire",
        "film": "File:Jones Road Fire Burns Over Multiple Days (CIRA 2025-04-24 - nolabels).webm",
        "film_start": 0.0
       },
       {
        "type": "map",
-       "at": "burned more than fifteen",
+       "at": "more than fifteen thousand",
        "map": {
         "steps": [
          {
@@ -8160,31 +8329,16 @@
        "on_screen_text": "The smoke from space, April 2025"
       },
       {
-       "type": "map",
+       "type": "photo",
        "at": "even the Garden State",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -74.27,
-           "lat": 39.83,
-           "span": 0.62
-          },
-          "routes": []
-         },
-         {
-          "at": 47,
-          "view": {
-           "lon": -74.27,
-           "lat": 39.83,
-           "span": 0.384
-          }
-         }
-        ],
-        "cut": true,
-        "satellite": true,
-        "names": false
-       }
+       "photo": "File:Shore bound traffic on the Garden State Parkway of New Jersey (8575724182).jpg",
+       "on_screen_text": "The Garden State Parkway on an old postcard",
+       "photo_crop": [
+        0.015,
+        0.1,
+        0.985,
+        0.985
+       ]
       }
      ]
     },
@@ -8248,7 +8402,8 @@
       {
        "type": "photo",
        "at": "opens them, so that",
-       "photo": "File:Pinus rigida foliagecone.jpg"
+       "photo": "File:Pinus rigida foliagecone.jpg",
+       "photo_restore": true
       },
       {
        "type": "map",
@@ -8257,17 +8412,17 @@
         "steps": [
          {
           "view": {
-           "lon": -74.42,
-           "lat": 39.755,
-           "span": 0.05
+           "lon": -74.385,
+           "lat": 39.7235,
+           "span": 0.034
           },
           "date": "2023-01-01/2023-12-31"
          },
          {
           "at": "the forest has stayed",
           "view": {
-           "lon": -74.42,
-           "lat": 39.755,
+           "lon": -74.3872,
+           "lat": 39.7215,
            "span": 0.0135
           },
           "date": "2023-01-01/2023-12-31"
@@ -8307,44 +8462,14 @@
        "photo": "File:MISSING burned_floor"
       },
       {
-       "type": "map",
+       "type": "stat",
        "at": "In early 2019 they",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -74.4,
-           "lat": 39.8,
-           "span": 1.6
-          }
-         },
-         {
-          "at": "more than twenty-two thousand",
-          "highlight": [
-           "file:pines_outer.geojson@accent:quiet"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.86,
-             39.86
-            ],
-            "value": "22,000 ACRES",
-            "color": "gold",
-            "label": "BURNED ON PURPOSE, 2019"
-           }
-          ],
-          "view": {
-           "lon": -74.549,
-           "lat": 39.646,
-           "span": 3.86
-          }
-         }
-        ],
-        "cut": true,
-        "satellite": true,
-        "names": false
-       }
+       "stat": {
+        "value": "22,000 acres",
+        "label": "burned on purpose in early 2019",
+        "source": ""
+       },
+       "backdrop": "File:MISSING burn_low"
       },
       {
        "type": "map",
@@ -8418,6 +8543,12 @@
        "type": "photo",
        "at": "So if you lived",
        "photo": "File:MISSING smoke_pines"
+      },
+      {
+       "type": "photo",
+       "at": "or one enormous fire",
+       "photo": "File:New Jersey Pine Barrens Ablaze (154217 - wide oli2 20250423 lrg).jpg",
+       "on_screen_text": "The Jones Road fire, April 23, 2025"
       }
      ],
      "ask": {
@@ -8554,7 +8685,8 @@
         "text": "Cultural Housing Provision: Eligibility Affidavit",
         "highlight": "Cultural Housing Provision",
         "source": "New Jersey Pinelands Commission"
-       }
+       },
+       "backdrop": "File:MISSING house_pines"
       },
       {
        "type": "document",
@@ -8563,7 +8695,8 @@
         "text": "The parcel was owned continuously by the applicant or a member of the applicant's immediate family since February 7, 1979",
         "highlight": "since February 7, 1979",
         "source": "Condition 1 on the form"
-       }
+       },
+       "backdrop": "File:MISSING house_pines"
       },
       {
        "type": "stat",
@@ -8572,7 +8705,8 @@
         "value": "1 DAY",
         "label": "before the governor signed his order",
         "source": ""
-       }
+       },
+       "backdrop": "File:New Jersey State House (55142365455).jpg"
       },
       {
        "type": "signs",
@@ -8679,9 +8813,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.48,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.168,
+           "lat": 39.546,
+           "span": 3.373
           },
           "highlight": [
            "file:pines_outer.geojson@accent:quiet",
@@ -8697,8 +8831,8 @@
           "callouts": [
            {
             "where": [
-             -73.8,
-             39.93
+             -73.5,
+             39.85
             ],
             "value": "FOR SALE:",
             "color": "white",
@@ -8706,9 +8840,9 @@
            }
           ],
           "view": {
-           "lon": -74.48,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.168,
+           "lat": 39.546,
+           "span": 3.373
           }
          },
          {
@@ -8769,9 +8903,9 @@
            }
           ],
           "view": {
-           "lon": -74.48,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.168,
+           "lat": 39.546,
+           "span": 3.373
           }
          },
          {
@@ -8833,8 +8967,8 @@
           "callouts": [
            {
             "where": [
-             -73.8,
-             39.93
+             -73.5,
+             39.85
             ],
             "value": "MORE HOUSES",
             "color": "teal",
@@ -8842,9 +8976,9 @@
            }
           ],
           "view": {
-           "lon": -74.48,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.168,
+           "lat": 39.546,
+           "span": 3.373
           }
          },
          {
@@ -8857,8 +8991,8 @@
           "callouts": [
            {
             "where": [
-             -73.78,
-             39.76
+             -73.5,
+             39.6
             ],
             "value": "55,000 ACRES",
             "color": "red",
@@ -8866,9 +9000,9 @@
            }
           ],
           "view": {
-           "lon": -74.48,
-           "lat": 39.646,
-           "span": 3.86
+           "lon": -74.168,
+           "lat": 39.546,
+           "span": 3.373
           }
          }
         ],
@@ -8889,9 +9023,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.507,
-           "lat": 39.81,
-           "span": 2.378
+           "lon": -74.45,
+           "lat": 39.852,
+           "span": 1.95
           },
           "highlight": [
            "file:pines_inner.geojson@red:quiet"
@@ -8904,9 +9038,9 @@
            "file:jackson.geojson@accent"
           ],
           "view": {
-           "lon": -74.507,
-           "lat": 39.847,
-           "span": 2.698
+           "lon": -74.45,
+           "lat": 39.852,
+           "span": 1.95
           }
          }
         ],
@@ -8958,7 +9092,8 @@
        "type": "quote",
        "at": "The answer from the",
        "quote": "cannot reasonably be considered suitable",
-       "author": "New Jersey Pinelands Commission, 2026"
+       "author": "New Jersey Pinelands Commission, 2026",
+       "backdrop": "File:MISSING oak_pine"
       },
       {
        "type": "map",
@@ -8967,11 +9102,20 @@
         "steps": [
          {
           "view": {
-           "lon": -74.2862,
-           "lat": 40.0563,
-           "span": 0.09
+           "lon": -74.29,
+           "lat": 40.045,
+           "span": 0.21
           },
-          "date": "2026-09-01/2026-11-20"
+          "date": "2026-09-01/2026-11-20",
+          "places": [
+           {
+            "name": "Golf course",
+            "lon": -74.2862,
+            "lat": 40.0563,
+            "kind": "pin",
+            "label": "Golf course"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -13611,18 +13755,18 @@
         "steps": [
          {
           "view": {
-           "lon": -74.526,
-           "lat": 39.75,
-           "span": 0.105
+           "lon": -74.53,
+           "lat": 39.775,
+           "span": 0.205
           },
           "date": "2022-10-22/2022-10-23"
          },
          {
           "at": 50,
           "view": {
-           "lon": -74.526,
-           "lat": 39.75,
-           "span": 0.08
+           "lon": -74.53,
+           "lat": 39.775,
+           "span": 0.127
           },
           "date": "2022-10-22/2022-10-23"
          }
@@ -13743,8 +13887,14 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING iss_night",
-       "on_screen_text": "Photographed from the Space Station, 2010"
+       "photo": "nasa:iss024e016051",
+       "on_screen_text": "Photographed from the Space Station, 2010",
+       "photo_crop": [
+        0.0,
+        0.05,
+        1.0,
+        0.93
+       ]
       },
       {
        "type": "photo",
@@ -13758,14 +13908,26 @@
         "steps": [
          {
           "view": {
-           "lon": -75.765,
-           "lat": 40.4,
-           "span": 7.356
+           "lon": -76.7,
+           "lat": 40.78,
+           "span": 7.4
           },
           "layer": "day",
           "highlight": [
            "file:region.geojson@red:quiet"
           ]
+         },
+         {
+          "at": "a place right next",
+          "highlight": [
+           "file:region.geojson@red:quiet",
+           "file:north_pa.geojson@accent:quiet"
+          ],
+          "view": {
+           "lon": -76.7,
+           "lat": 40.78,
+           "span": 7.4
+          }
          },
          {
           "at": "we have told the",
@@ -13785,9 +13947,9 @@
            }
           ],
           "view": {
-           "lon": -76.997,
-           "lat": 40.762,
-           "span": 10.489
+           "lon": -76.7,
+           "lat": 40.78,
+           "span": 7.4
           }
          }
         ],

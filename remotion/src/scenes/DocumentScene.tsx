@@ -1,7 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, easeOut, serif} from '../theme';
-import type {DocSpec} from '../types';
+import type {BackdropSpec, DocSpec} from '../types';
+import {CardGround} from '../components/Backdrop';
 
 const MARKER = 'rgba(255, 196, 36, 0.48)';
 const INK = '#1b2232';
@@ -83,7 +84,7 @@ const Page: React.FC<{doc: DocSpec}> = ({doc}) => {
 };
 
 // Our own setting of a short quoted line on paper (for sources we may quote but not reproduce), marker over the key part.
-const Clipping: React.FC<{doc: DocSpec}> = ({doc}) => {
+const Clipping: React.FC<{doc: DocSpec; backdrop?: BackdropSpec | null}> = ({doc, backdrop}) => {
 	const frame = useCurrentFrame();
 	const text = doc.text ?? '';
 	const hi = doc.highlight && text.includes(doc.highlight) ? doc.highlight : text;
@@ -91,10 +92,13 @@ const Clipping: React.FC<{doc: DocSpec}> = ({doc}) => {
 	const mark = easeOut((frame - 30) / 30);
 	return (
 		// Centre about 580 px down: clear of a question card (top right) and of the captions (below ~880).
-		<AbsoluteFill style={{backgroundColor: colors.bg, justifyContent: 'center', alignItems: 'center', paddingTop: 140, paddingBottom: 60}}>
+		<AbsoluteFill style={{backgroundColor: colors.bg}}>
+			<CardGround backdrop={backdrop} glow="radial-gradient(ellipse at 50% 45%, rgba(245,166,35,0.08), transparent 65%)" />
+			<AbsoluteFill style={{justifyContent: 'center', alignItems: backdrop?.side ? 'flex-start' : 'center', paddingTop: 140, paddingBottom: 60, paddingLeft: backdrop?.side ? 110 : 0}}>
 			<div
 				style={{
-					width: 1360,
+					width: backdrop?.side ? 1120 : 1360,
+					boxSizing: backdrop?.side ? 'border-box' : 'content-box',
 					padding: '56px 70px 50px',
 					backgroundColor: PAPER,
 					backgroundImage: 'radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.55), rgba(0,0,0,0.05) 80%)',
@@ -124,8 +128,9 @@ const Clipping: React.FC<{doc: DocSpec}> = ({doc}) => {
 				</div>
 				<div style={{fontFamily: body, fontWeight: 500, fontSize: 26, color: PAPER_MUTED, marginTop: 30}}>{`— ${doc.source}`}</div>
 			</div>
+			</AbsoluteFill>
 		</AbsoluteFill>
 	);
 };
 
-export const DocumentScene: React.FC<{doc: DocSpec}> = ({doc}) => (doc.src ? <Page doc={doc} /> : <Clipping doc={doc} />);
+export const DocumentScene: React.FC<{doc: DocSpec; backdrop?: BackdropSpec | null}> = ({doc, backdrop}) => (doc.src ? <Page doc={doc} /> : <Clipping doc={doc} backdrop={backdrop} />);

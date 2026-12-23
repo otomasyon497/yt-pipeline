@@ -7,11 +7,15 @@ Status words: [ok] = read in the source's own words in a search result or on the
 - N2 People inside the Reserve: "about half a million" (Pinelands Commission people fact sheet); Wikipedia says 870,000 (2010), area unclear. [open] Say who counts what; better: density of the Preservation Area.
 - N3 Kirkwood-Cohansey aquifer: 17.7 trillion gallons (Pinelands Commission), under more than 3,000 square miles. [ok]
 - N4 First National Reserve of the country, 10 Nov 1978; UNESCO biosphere reserve since 1988. [ok]
-- N5 New Jersey: the most crowded state. [open] number from the Census.
+- N5 New Jersey: the most crowded state: 9,548,215 people on 1 July 2025 (Census QuickFacts), 7,354.76 square miles of land = about 1,298 a square mile. [ok] Woodland Township (Burlington County, the middle of the pines): [open: people and land area, Census]
 
 ## Plans that did not come
-- W1 Joseph Wharton bought land here from about 1876, about 150 square miles (inquirer.com 27 Mar 2023), to send the water to Philadelphia; law against selling water over the state line (one account: 1884). [open: date and wording of the law]
-- W2 1915: the state could have bought the Wharton land, voters refused? [open: only the list of the estate's land in a 1915 law found]; 1952 state budget set 2,000,000 dollars aside for a tract of about 100,000 acres. [ok, njpinebarrens.com?p=154] 1954-55 bought. [open]
+- W1 Joseph Wharton bought land here from 1873 (Batsto in 1876), about 150 square miles in the end, to dam the streams and send the water to Philadelphia; New Jersey's legislature blocked it in 1884 with a law
+  against taking water out of the state (Wikipedia "Wharton State Forest", inquirer.com 27 Mar 2023). [open: the law itself]
+- W2 After his death in 1909 the family offered the land to New Jersey for 1 million dollars; the voters said no in a referendum in 1915 (Wikipedia). [open: second source]
+  The state bought it in 1954-55 (NJ DEP: 1954; another NJ release: 1955); Wharton State Forest is over 120,000 acres, the largest of the state. [ok]
+- I1 Batsto: iron furnace founded in 1766, cannon and kettles for the Continental Army; ore dug from the bogs; about 1,000 people worked there at its height; Pennsylvania's better iron won;
+  glass from 1846; the state gives 1766-1867 for its industry. Preserved village today, not a ruin. [ok] nj.gov/dep, revolutionarynj.org
 - J1 1964: the Pinelands Regional Planning Board proposed a supersonic jetport and a city of about 250,000 people, about 50 square miles. [ok] McPhee: "four times as large as Newark Airport, LaGuardia, and Kennedy put together" (quote, book The Pine Barrens, 1967/68). [open: check wording]
 - P1 Paisley: a town promoted in a full-page ad of the New York World in the 1880s, "most claims began and ended in real estate advertising" (njpinebarrens.com?p=162). [open: numbers of buyers and houses]
 

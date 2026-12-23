@@ -1,0 +1,2738 @@
+{
+ "title": "Why Almost Nobody Lives in the Middle of New Jersey",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "auto",
+ "outro_region": "file:region.geojson@red",
+ "outro_sec": 12.0,
+ "map_style": "satellite",
+ "map_terrain": true,
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/new-jersey-pines/research.md and factcheck.md",
+  "Townships, people and borders: US Census Bureau; forest, law and building rules: New Jersey Pinelands Commission; the governor and the night of the vote: Rutgers, Center on the American Governor; fires: New Jersey Forest Fire Service, NASA; missile fire of 1960: US Air Force; heights: USGS 3DEP; aerial photographs: USDA NAIP"
+ ],
+ "thumbnail": {
+  "text": "WHO LEFT IT DARK?"
+ },
+ "chapters": [
+  {
+   "title": "The Dark Hole",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Seen from space at night, the lights run from New York to Philadelphia almost without a break, but right beside them, in the middle of New Jersey, there is a dark hole. This is the most crowded state in America, and yet three townships in that hole, together almost as big as New York City, have only about thirty-seven hundred people. So who left the lights off, and why does almost nobody live there?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 3.28
+          }
+         },
+         {
+          "at": 44,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.788
+          }
+         },
+         {
+          "at": 59,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.55
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Look at those three for a moment. There is no mountain range in there, and there is no desert. And New York City, on only a little more land, has more than eight and a half million people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 3.542
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Somebody did this, and there is more than one suspect. Today on Ink & Orbit, we will also find the few people who still have a key to this place. But the first suspect is the one that you would be standing on.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 3.805
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A Floor Made of Sand",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Walk into this forest today, and under the pine needles you will find sand, for miles in every direction. It rains plenty here, but the ground cannot hold on to the water. A lesson that New Jersey wrote for its own schools says the soil acts \"more like a sieve than a sponge.\"",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.067
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.011
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The first settlers planted the crops that they knew, and most of them did badly, so they gave this place a name that works like a warning sign, the Pine Barrens. The better soil lay to the west, on the way to Philadelphia, and that is where the farms and the towns went.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 3.674
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.234
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "But all that rain is not lost. It is still down there between the grains of sand, more than seventeen trillion gallons of it, and all of New York City could live on that for more than forty years. Keep that water in mind, because it is going to bring us the second suspect.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 3.936
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 3.457
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "For a while, this place even had its lights on. The water carries iron out of the sand, and in the bogs it hardens into ore that you could dig up with a shovel. From 1765 on, furnaces were burning in these woods, and the most famous one, at Batsto, made cannon for George Washington's army. In its best years, about a thousand people worked there.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.411
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.123
+          }
+         },
+         {
+          "at": 52,
+          "view": {
+           "lon": -74.422,
+           "lat": 39.901,
+           "span": 2.754
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Then Pennsylvania made better iron with its coal, and the fires went out one after another, the last of them in 1869. When the state bought the village of Batsto in the 1950s, it let the last families stay for as long as they wanted, and in the 1980s they were gone. You can still walk through it in the afternoon, but at night every house is empty.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.198
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.355,
+           "lat": 39.85,
+           "span": 3.346
+          }
+         },
+         {
+          "at": 54,
+          "view": {
+           "lon": -74.677,
+           "lat": 39.799,
+           "span": 2.958
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So the sand is guilty, but only in part. Much of Florida stands on sand too, and nobody would call Florida empty. When that last fire went out, Philadelphia was the second biggest city in the country, and it was only about thirty miles away. The next thing to come into this forest should have been houses. What came was one very rich man.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 4.33
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -74.745,
+           "lat": 39.85,
+           "span": 2.9
+          }
+         },
+         {
+          "at": 51,
+          "view": {
+           "lon": -74.474,
+           "lat": 39.748,
+           "span": 3.162
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Man With the Pipe",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "This big block of green on the map is Wharton State Forest, the largest one in New Jersey, with more than a hundred and twenty thousand acres. It is named after Joseph Wharton, who never wanted a forest at all. He wanted the water underneath it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 23,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 3.649
+          }
+         },
+         {
+          "at": 34,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.989,
+           "span": 3.569
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Wharton was a businessman from Philadelphia, and his city had a problem. It drank from the same rivers that it used as a sewer, and typhoid took more lives there than in most of the other big cities in America. And out in the pines, under the sand, lay some of the cleanest water in the country. So from 1873 on, he bought up the dead iron towns and the woods around them, until he owned about a hundred and fifty square miles.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 3.919
+          }
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.711,
+           "span": 3.68
+          }
+         },
+         {
+          "at": 55,
+          "view": {
+           "lon": -74.626,
+           "lat": 39.952,
+           "span": 2.856
+          }
+         },
+         {
+          "at": 69,
+          "view": {
+           "lon": -74.371,
+           "lat": 39.85,
+           "span": 3.06
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "He drew lakes and canals, and a pipe that would run under the Delaware River and carry the water into the city. It was a serious plan with only one mistake in it, because the water belonged to New Jersey. In 1884, the state made it illegal to send its water across the border.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.189
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.101
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Now Wharton was sitting on all that land, and he could not sell a drop. After he died in 1909, his family offered the whole thing to the state for a million dollars, which was about ten dollars an acre, and in 1915 the question went to the voters. So how would you have voted, a million dollars for a forest that nobody can farm, yes or no?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 3.784
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.331
+          }
+         },
+         {
+          "at": 54,
+          "view": {
+           "lon": -74.728,
+           "lat": 39.85,
+           "span": 2.652
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "A million dollars for this forest: yes or no?"
+     }
+    },
+    {
+     "text": "The voters said no. And then something strange happened, which is that nothing happened. The family held on to the land in one piece for almost forty years more, while the suburbs came closer from both sides. In the 1950s New Jersey tried again, and this time it paid about three million dollars.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 4.054
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 3.561
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So the second suspect is guilty as well, and he never knew it. He had come for the water, and by accident he had kept the forest together, about a hundred thousand acres in one block. But it was never completely empty. People had been living in these woods all along, and in those same years, New Jersey became ashamed of them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.514
+          }
+         },
+         {
+          "at": 37,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.216
+          }
+         },
+         {
+          "at": 49,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.977,
+           "span": 3.264
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The People New Jersey Was Ashamed Of",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "They lived from the forest, and their year followed whatever it gave them. They gathered moss in the spring and berries in the summer and the fall, they cut wood and burned it into charcoal, and in the winter they hunted. The towns around the forest called them Pineys, and it was not a compliment.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.324
+          }
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -74.355,
+           "lat": 39.85,
+           "span": 3.446
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1912, a psychologist named Henry Goddard published a book about a family to which he had given a made-up name, the Kallikaks. His idea was that a weak mind is inherited, like the color of your eyes, and that poverty and crime come along with it. One of his assistants, Elizabeth Kite, wrote about the people in these woods as well. And in 1913 the acting governor, James Fielder, went out there to see them for himself.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 4.459
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.745,
+           "lat": 39.85,
+           "span": 2.987
+          }
+         },
+         {
+          "at": 52,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.723,
+           "span": 3.366
+          }
+         },
+         {
+          "at": 65,
+          "view": {
+           "lon": -74.422,
+           "lat": 39.901,
+           "span": 2.837
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "He came back and called them \"a serious menace to the State of New Jersey.\" According to a local author, he also told a newspaper that the state had to keep these people apart and sterilize them, and that November, he was elected governor. The science behind all this was worthless. When researchers later checked Goddard's family tree, the main story in his book turned out to be wrong.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 3.758
+          }
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.989,
+           "span": 3.676
+          }
+         },
+         {
+          "at": 55,
+          "view": {
+           "lon": -74.677,
+           "lat": 39.799,
+           "span": 3.047
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "But while the politicians were talking, some of these same people were helping with something that nobody had managed before. In those days, you could not farm blueberries, you could only go and pick them wild. At the northern edge of the forest, on a cranberry farm called Whitesbog, Elizabeth White wanted to change that, and she knew whom to ask. She asked the people who knew every bush in these woods.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 4.037
+          }
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.711,
+           "span": 3.791
+          }
+         },
+         {
+          "at": 57,
+          "view": {
+           "lon": -74.474,
+           "lat": 39.748,
+           "span": 3.257
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "She gave them a little gauge to measure the berries with. She paid for every wild bush that had really big ones, and she paid again if they led her to it. Then she named each bush after the person who had found it, so one was called Harding, and one was called Sam. The best of them all came from a man named Rube Leek, and since nobody wants a berry called Leek, they took Rube and added the L.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.315
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.194
+          }
+         },
+         {
+          "at": 54,
+          "view": {
+           "lon": -74.626,
+           "lat": 39.952,
+           "span": 2.942
+          }
+         },
+         {
+          "at": 67,
+          "view": {
+           "lon": -74.371,
+           "lat": 39.85,
+           "span": 3.152
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "In 1916, the first farmed blueberries were sold from here. The Rubel is still being grown today, and it is in the family tree of many of the blueberries in the supermarket. So the next time you have a bowl of them, there is a good chance that somebody from these woods once found their great-grandmother.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 3.897
+          }
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.431
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So we can cross these people off our list. But for everybody outside, this was bad soil with strange people on it, and nothing else. And a place like that is exactly what you are looking for when you have a job that no city wants next door.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 4.176
+          }
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 3.668
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Jobs Nobody Wants Next Door",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "You have probably seen a picture of the Pine Barrens before, without knowing it. It is this one. On the sixth of May, 1937, the Hindenburg was about to land at Lakehurst, at the northern end of the forest, when it caught fire. Little more than half a minute later it lay on the ground, and thirty-six people died. The Navy had its own giant airships out here, where there was plenty of room for them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.619
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.313
+          }
+         },
+         {
+          "at": 50,
+          "view": {
+           "lon": -74.728,
+           "lat": 39.85,
+           "span": 2.732
+          }
+         },
+         {
+          "at": 63,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.977,
+           "span": 3.362
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Less than five miles west of that field, the Air Force put something else into the woods. There were fifty-six missiles with nuclear warheads, each in its own concrete shelter, and they were meant to stop Soviet bombers. On the seventh of June, 1960, a tank of gas exploded in shelter number 204, and the missile caught fire.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.454
+          }
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -74.355,
+           "lat": 39.85,
+           "span": 3.549
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "For a while, the state police believed that a nuclear warhead had gone off. It had not, but it had melted, and plutonium ran into the sand with the water from the fire hoses. The Air Force covered the ground with concrete, and more than forty years later, about twenty-two thousand cubic yards of soil and rubble were dug up and taken to Utah. All of this happened fifty-five miles from Times Square.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 4.593
+          }
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -74.745,
+           "lat": 39.85,
+           "span": 3.076
+          }
+         },
+         {
+          "at": 58,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.723,
+           "span": 3.467
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And the military still practices here. One of our three townships has a range where pilots train to drop bombs and fire their guns. One night in November 2004, the custodian of a school a few miles away was alone in the building and heard footsteps on the roof, or at least it sounded like footsteps. It was the gun of a fighter jet. The pilot had fired by mistake, and the bullets had gone right through the roof.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 3.871
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.989,
+           "span": 3.786
+          }
+         },
+         {
+          "at": 52,
+          "view": {
+           "lon": -74.422,
+           "lat": 39.901,
+           "span": 2.922
+          }
+         },
+         {
+          "at": 65,
+          "view": {
+           "lon": -74.677,
+           "lat": 39.799,
+           "span": 3.138
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Nobody was hurt. Two and a half years later, another jet dropped its flares too low over the same range, and more than seventeen thousand acres of forest burned, with four homes in it. The range stayed closed for more than a year, and then it opened again. Would you want to live next door to it? Most people would not, and that keeps the lights off as well.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 4.158
+          }
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.711,
+           "span": 3.904
+          }
+         },
+         {
+          "at": 55,
+          "view": {
+           "lon": -74.474,
+           "lat": 39.748,
+           "span": 3.355
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Would you live next to a bombing range?"
+     }
+    },
+    {
+     "text": "So the military goes on the list, because it needs the dark. But in the 1960s, somebody else was looking at the same empty map, and these people did not want to hide anything in it. They wanted to fill it up.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.444
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "A City for a Quarter of a Million",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "If their plan had worked, you would be looking at runways now. In 1964, a planning board proposed an airport for supersonic jets in the middle of the pines, four times as big as Newark, LaGuardia and Kennedy put together. Eleven miles away, there would be a brand-new city for two hundred and fifty thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 4.014
+          }
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.29
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The airport never got off the ground. A county historian thinks that it never really had a chance, and the governor who took office in 1970 wanted nothing to do with it. But land in the rest of New Jersey was getting expensive, and the builders had begun to look at the pines.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 4.301
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.534
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So the houses came without an airport. In 1970, Ocean County, on the eastern side of the pines, approved about forty-one hundred new homes. By 1974, it was fourteen thousand seven hundred. One single company was planning fifteen thousand. And when a council finished a master plan for the forest in 1975, there was room in it for four hundred thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.728
+          }
+         },
+         {
+          "at": 37,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 3.778
+          }
+         },
+         {
+          "at": 49,
+          "view": {
+           "lon": -74.626,
+           "lat": 39.952,
+           "span": 3.03
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "A year later, New Jersey voted to allow casinos in Atlantic City, just beyond the southern end of the pines. Now there were suburbs coming from New York, suburbs coming from Philadelphia and gambling money on the coast, and all of them were looking at the forest in the middle. Be honest, if you had been a builder in those years, would you have left it alone?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.588
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.412
+          }
+         },
+         {
+          "at": 53,
+          "view": {
+           "lon": -74.371,
+           "lat": 39.85,
+           "span": 3.246
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Would you have left it alone?"
+     }
+    },
+    {
+     "text": "It would have been a slow and quiet end, one street after another. If somebody was going to stop it, it had to happen fast, and that part of the story begins on a tennis court in Princeton.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 4.731
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Twelve Minutes Past Three",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "One of the men who played there was Brendan Byrne, who had become governor of New Jersey in 1974. Another one was a writer named John McPhee, who had written a book about the pines and the people in them, and had finished it without much hope. \"They seem to be headed slowly toward extinction,\" he wrote about the woods.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 3.987
+          }
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -74.355,
+           "lat": 39.85,
+           "span": 3.656
+          }
+         },
+         {
+          "at": 48,
+          "view": {
+           "lon": -74.728,
+           "lat": 39.85,
+           "span": 2.814
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Byrne had read that book, and he wanted to prove his friend wrong. Some of his own people thought that it was hopeless. On the eighth of February, 1979, he signed an order that froze new building in the pines, without waiting for the lawmakers, and almost all of his own lawyers were convinced that he was not allowed to do it.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 4.282
+          }
+         },
+         {
+          "at": 37,
+          "view": {
+           "lon": -74.745,
+           "lat": 39.85,
+           "span": 3.168
+          }
+         },
+         {
+          "at": 49,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.977,
+           "span": 3.463
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The builders sued, and the case went all the way up to the highest court in the state. The attorney general, who had to defend the order there, said later that he had expected to lose badly. But the lawmakers were under pressure as well, because if the judges agreed with the governor, the freeze would stay, and nobody would have asked them. So in June, they had to make up their minds.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.578
+          }
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.989,
+           "span": 3.9
+          }
+         },
+         {
+          "at": 58,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.723,
+           "span": 3.571
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "They argued about it for hours. It got late, and then it got early. When the session was finally over, the clock showed twelve minutes past three in the morning, and the forest had its law.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 4.135
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "That law drew two lines on this map. In the outer part, towns may still grow, but only in certain places. In the inner part, on nearly three hundred thousand acres, new homes are almost completely forbidden. Fifteen people watch over it, seven chosen by the governor, seven by the counties, and one by the government in Washington.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 4.43
+          }
+         },
+         {
+          "at": 43,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.711,
+           "span": 4.021
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So now we know whose hand was on the switch, and we even know the time. But the forest that the governor saved has a habit that makes it a difficult neighbor. It burns, and it has to.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.839
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Forest That Has to Burn",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "This is what that looked like from space in April 2025. The Jones Road fire burned more than fifteen thousand acres on the eastern side of the pines. Thousands of people had to leave their homes, and for a while even the Garden State Parkway was closed, one of the main roads of the state.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.725
+          }
+         },
+         {
+          "at": 41,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.389
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "That was a small one, compared with one weekend in April 1963. In two days, about a hundred and eighty-three thousand acres burned, and that is almost as much land as all of New York City. Seven people died, and a hundred and eighty-six homes were gone.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 11,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 23,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 4.873
+          }
+         },
+         {
+          "at": 35,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.64
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "For the trees, a fire is not the end. Many of these pines keep their cones shut for years, and only the heat of a fire opens them, so that the seeds fall on clean, bare sand. In some places the fires have come back so often that the forest has stayed small. You can stand there among full-grown trees and look right over the top of them, because many are no taller than you are.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 4.107
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 3.891
+          }
+         },
+         {
+          "at": 50,
+          "view": {
+           "lon": -74.422,
+           "lat": 39.901,
+           "span": 3.009
+          }
+         },
+         {
+          "at": 63,
+          "view": {
+           "lon": -74.677,
+           "lat": 39.799,
+           "span": 3.232
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "That is why, every winter, people walk into these woods with torches and light fires on purpose. The state's fire service has been doing it since 1928, because a small fire in February takes away the dry wood that a big fire would need in April. In early 2019 they burned more than twenty-two thousand acres that way, and in the winter of 2026 the snow held them up, so there is a lot left to do.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 4.411
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.514
+          }
+         },
+         {
+          "at": 51,
+          "view": {
+           "lon": -74.474,
+           "lat": 39.748,
+           "span": 3.455
+          }
+         },
+         {
+          "at": 64,
+          "view": {
+           "lon": -74.626,
+           "lat": 39.952,
+           "span": 3.121
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Now put four hundred thousand people in there, as that old plan did, with their gardens and gas stations and schools. It would be very hard to burn anything on purpose then. So if you lived at the edge of this forest, what would you rather have, the smoke every winter, or one enormous fire that comes once in a lifetime?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 24,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.715
+          }
+         },
+         {
+          "at": 36,
+          "view": {
+           "lon": -74.355,
+           "lat": 39.85,
+           "span": 3.766
+          }
+         },
+         {
+          "at": 48,
+          "view": {
+           "lon": -74.371,
+           "lat": 39.85,
+           "span": 3.344
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Smoke every winter, or one enormous fire?"
+     }
+    },
+    {
+     "text": "The fire is a suspect too, then, and it is the only one that keeps coming back. That leaves the key from the beginning. There are a few people who may still turn on a new light in there. So who are they?",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.648,
+           "lat": 39.981,
+           "span": 4.259
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who Has the Key",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "Let's say that you have fallen in love with this forest, and you want to build a house in the middle of it. There is a form for that, and it asks about your family. The land must have belonged to you or to your close family since the seventh of February, 1979, and that was the day before the governor signed his order. You must have lived in the pines for five years, and you or your family for twenty. If not, apart from a few gaps between the houses in the old villages, the answer is no.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.32,
+           "lat": 39.85,
+           "span": 4.563
+          }
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -74.745,
+           "lat": 39.85,
+           "span": 3.263
+          }
+         },
+         {
+          "at": 56,
+          "view": {
+           "lon": -74.728,
+           "lat": 39.85,
+           "span": 2.898
+          }
+         },
+         {
+          "at": 70,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.977,
+           "span": 3.567
+          }
+         },
+         {
+          "at": 84,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.723,
+           "span": 3.678
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "The rule is called cultural housing, and it was made for the people who were already here. Think about that for a moment. In 1913, a governor wanted to keep the people of these woods apart from everybody else. Today, the families who have been here long enough are almost the only ones who may still build a new house in the middle of them.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 26,
+          "view": {
+           "lon": -74.78,
+           "lat": 39.85,
+           "span": 3.955
+          }
+         },
+         {
+          "at": 39,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.989,
+           "span": 4.017
+          }
+         },
+         {
+          "at": 52,
+          "view": {
+           "lon": -74.422,
+           "lat": 39.901,
+           "span": 3.1
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "Everybody else who owns land in there can do something unusual. They can sell the right to build on it, and still keep the land. A builder buys that right and uses it at the edge of the pines, to put up more houses there than the rules would normally allow, and the land in the middle stays empty for good. That has already happened to more than fifty-five thousand acres.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.55,
+           "lat": 40.014,
+           "span": 4.867
+          }
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.711,
+           "span": 4.142
+          }
+         },
+         {
+          "at": 56,
+          "view": {
+           "lon": -74.677,
+           "lat": 39.799,
+           "span": 3.329
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "And there is always somebody trying the door. In 2026, the town of Jackson wanted to turn a golf course on the northern edge into more than fourteen hundred homes, and some of them were meant for people who cannot afford New Jersey's prices. The answer from the commission was that the land \"cannot reasonably be considered suitable.\" When we finished this video, nothing had been built there.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 13,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 27,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.686,
+           "span": 5.019
+          }
+         },
+         {
+          "at": 40,
+          "view": {
+           "lon": -74.411,
+           "lat": 39.906,
+           "span": 3.491
+          }
+         },
+         {
+          "at": 54,
+          "view": {
+           "lon": -74.474,
+           "lat": 39.748,
+           "span": 3.559
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "So the door has stayed shut. Since 1980, New Jersey has gained more than two million people, and our three townships together have not gained a single one. But if you come in October, the middle of the dark hole turns bright red. Around Chatsworth, the farmers flood their fields, and millions of cranberries float to the top. Berries are welcome in there, because they never needed much more than sand and clean water.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 29,
+          "view": {
+           "lon": -74.386,
+           "lat": 39.916,
+           "span": 4.23
+          }
+         },
+         {
+          "at": 44,
+          "view": {
+           "lon": -74.689,
+           "lat": 39.794,
+           "span": 3.749
+          }
+         },
+         {
+          "at": 59,
+          "view": {
+           "lon": -74.626,
+           "lat": 39.952,
+           "span": 3.214
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Somebody Chose the Dark",
+   "mood": "calm",
+   "paragraphs": [
+    {
+     "text": "So who left the lights off in the middle of New Jersey? The sand sent the farmers away. A man with a pipe held the land together without meaning to, and the voters, the pilots and the fires all did their part. But the last hand on the switch belonged to people who could have turned it on. They talked about it until twelve minutes past three in the morning, and then they left it off.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 25,
+          "view": {
+           "lon": -74.714,
+           "lat": 39.784,
+           "span": 4.543
+          }
+         },
+         {
+          "at": 38,
+          "view": {
+           "lon": -74.466,
+           "lat": 39.738,
+           "span": 4.008
+          }
+         },
+         {
+          "at": 50,
+          "view": {
+           "lon": -74.371,
+           "lat": 39.85,
+           "span": 3.444
+          }
+         },
+         {
+          "at": 63,
+          "view": {
+           "lon": -74.728,
+           "lat": 39.85,
+           "span": 2.985
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ]
+    },
+    {
+     "text": "If you ever fly into Newark or Philadelphia at night, look for the place where the lights stop. Nobody forgot it. And if you had the key, would you open the door, or would you leave it dark? Tell us in the comments. And if you want to see a place right next door that lost its people without anybody deciding it, we have told the story of northern Pennsylvania too.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.4
+          }
+         },
+         {
+          "at": 14,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.85,
+           "span": 2.05
+          }
+         },
+         {
+          "at": 28,
+          "view": {
+           "lon": -74.452,
+           "lat": 39.719,
+           "span": 4.856
+          }
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -74.634,
+           "lat": 39.962,
+           "span": 3.62
+          }
+         },
+         {
+          "at": 56,
+          "view": {
+           "lon": -74.55,
+           "lat": 39.977,
+           "span": 3.674
+          }
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "ask": {
+      "at": 0,
+      "text": "Open the door, or leave it dark?"
+     }
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in the Middle of New Jersey",
+  "title_candidates": [
+   "Why Almost Nobody Lives in the Middle of New Jersey",
+   "Who Left the Lights Off in the Middle of New Jersey?",
+   "The Dark Hole in America's Most Crowded State"
+  ],
+  "description": "Seen from space at night, there is a dark hole between New York and Philadelphia, in the middle of the most crowded state in America. Three townships of New Jersey's Pine Barrens cover almost as much land as New York City and have about thirty-seven hundred people. We go through the suspects: the sand, the man who wanted to pipe the water to Philadelphia, the voters of 1915, the nuclear missile that burned in 1960, the plan for a city of 250,000, and the night in 1979 when a law passed at 3:12 in the morning. And we meet the few people who may still build a house in there.",
+  "tags": [
+   "New Jersey",
+   "Pine Barrens",
+   "New Jersey Pinelands",
+   "Wharton State Forest",
+   "Batsto Village",
+   "Pineys",
+   "Chatsworth New Jersey",
+   "Joseph Wharton",
+   "John McPhee",
+   "Brendan Byrne",
+   "BOMARC",
+   "why nobody lives in New Jersey"
+  ],
+  "hashtags": [
+   "NewJersey",
+   "Geography",
+   "Maps"
+  ],
+  "pinned_comment": "In the middle of New Jersey there is a dark hole nearly as big as New York City, and the law keeps it dark. If you had the key, would you open the door for new homes, or leave it dark? Tell us below."
+ }
+}

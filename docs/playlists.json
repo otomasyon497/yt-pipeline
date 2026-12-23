@@ -20,7 +20,9 @@
         "northern-california",
         "northern-pennsylvania",
         "far-west-texas",
-        "mojave-desert"
+        "mojave-desert",
+        "salton-sea",
+        "eastern-montana"
       ]
     },
     {
@@ -70,7 +72,9 @@
         "northern-california",
         "northern-pennsylvania",
         "far-west-texas",
-        "mojave-desert"
+        "mojave-desert",
+        "salton-sea",
+        "eastern-montana"
       ]
     },
     {
@@ -96,7 +100,8 @@
         "green-sahara",
         "aral-sea",
         "caspian-sea",
-        "great-salt-lake"
+        "great-salt-lake",
+        "salton-sea"
       ]
     },
     {

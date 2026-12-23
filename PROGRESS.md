@@ -2254,3 +2254,7 @@ comment. Audio of the long render was never checked. No further work planned unl
   wait for their OK before any upload (slot 14 Feb 2027 23:00Z). Meanwhile: San Luis Valley research -> outline.
 - 2026-12-22 22:54 TR: San Luis Valley PLAN APPROVED by the user (episodes/san-luis-valley/plan-tr.md: "everyone wants the valley, almost nobody lives there", 6 chapters + open + close, about 2,950 words).
   NEXT there: close the OPEN points in research.md, then three openings + the full text (docs/hook-guide.md, docs/script-rules.md, humanizer), user picks the opening, then voice only with their OK.
+- 2026-12-23 05:30 TR: Eastern Montana, first full render (51147953696, 17:55) downloaded, release deleted. render_check: two quote cards stood still for 5 s
+  (4:17, 13:11) -> QuoteScene now drifts like the number cards; render started again: run 51228670103. render_check hears swallowed phrases by their loudest
+  word now (Salton Sea: OK). San Luis Valley: opening A picked by the user (streets without houses), text 2,987 words with a source for all 163 sentences,
+  script.json without pictures; NEXT: the user's OK for the text -> voice (about 6,970 credits of 51,746) -> pictures by hand on the recorded words.

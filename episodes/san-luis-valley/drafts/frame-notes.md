@@ -28,3 +28,11 @@ Motif (new): the gold net (`streets`) = what was drawn and sold; the net goes ou
 
 All ten sheets looked at (0:00-16:21). Everything not in the table is right: places, names, charts, living map, cards.
 Order of work: table -> validate.py + build_script -> `naip_store.py --collect` (new views) -> `run.py names` -> commit + push -> ONE full render.
+
+## Decisions (2026-12-23, 07:40 TR)
+DONE in shots.py: P8 caption, P10 Delaware (clear), P12 frame + callouts at lat 37.90, P17 "AS MUCH" in one place. P42 was right (THE LAND + THE MOUNTAIN).
+Net (gold, `streets`), four times after the opening: P0 one wide grid for "the plots along ... most of the buyers never came" (net goes out on "never came", HILLS shot dropped);
+P26 Forbes "almost 8,000 lots"; P30 "nobody erased the streets" (wide, dense); P47 "The next time you see an ad" (callback).
+Relief instead of beige: P29 (70 %, 7,600 buyers) on the county. Square of 5 acres to scale: P30 "Five acres cost around".
+Photographs wanted (PD / CC0 / CC BY, 1920 px): P16 "That sounded harmless", P26 "It began in the sixties" (old ranch), P27 "other companies were selling the same dream" (land for sale sign?),
+P28 "What did not come with the five acres was water" (dry ground), P31 800 people (home without a power line), P32 "After all this", P41 "That little ditch", P41 "a lot in the desert".

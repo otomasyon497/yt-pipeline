@@ -391,5 +391,61 @@
    0.94,
    0.92
   ]
+ },
+ "cannon": {
+  "file": "File:Molly Pitcher firing cannon at Battle of Monmouth) - E. Percy Moran LCCN96516279.tif",
+  "crop": [
+   0.035,
+   0.085,
+   0.955,
+   0.885
+  ]
+ },
+ "bog_iron": {
+  "file": "File:Limonite, bog iron ore, Nova Scotia - Redpath Museum - McGill University - Montreal, Canada - DSC08020.jpg"
+ },
+ "clean_water": {
+  "file": "File:Mullica River (6312502902).jpg"
+ },
+ "fema2007": {
+  "file": "File:FEMA - 30023 - Adm. Kempf and Forest Service in New Jersey.jpg",
+  "wide": 0.5
+ },
+ "sst2707": {
+  "file": "File:Boeing SST 2707 Mockup Front-Section (9079486906) (2).jpg",
+  "wide": 0.4
+ },
+ "parkway_card": {
+  "file": "File:Shore bound traffic on the Garden State Parkway of New Jersey (8575724182).jpg",
+  "crop": [
+   0.015,
+   0.1,
+   0.985,
+   0.985
+  ]
+ },
+ "fire_night": {
+  "file": "File:Jones Road Wildfire in New Jersey at Night (CIRA 2025-04-23 nolabel-nologo).png"
+ },
+ "kallikak_tree": {
+  "file": "File:PSM V82 D419 Kallikak family tree in heredity research 1.png"
+ },
+ "pines1900": {
+  "file": "File:The forestal conditions and silvicultural prospects of the coastal plain of New Jersey, with remarks in reference to other regions and kindred subjects (1900) (14783282862).jpg",
+  "crop": [
+   0.01,
+   0.01,
+   0.99,
+   0.97
+  ]
+ },
+ "cahill": {
+  "file": "File:Meeting in the Oval office with Republican leaders - NARA - 194496.tif",
+  "crop": [
+   0.0,
+   0.0,
+   1,
+   0.98
+  ]
  }
 }

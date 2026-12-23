@@ -1,0 +1,53 @@
+{
+ "photo": "repo:episodes/san-luis-valley/media/street_plan.jpg",
+ "focus": [
+  0.5,
+  0.5
+ ],
+ "zoom": 1.0,
+ "lines": [
+  {
+   "t": "40,000 LOTS",
+   "color": "white"
+  },
+  {
+   "t": "NO CITY",
+   "color": "yellow"
+  }
+ ],
+ "text_at": [
+  0.04,
+  0.08
+ ],
+ "text_size": 150,
+ "underline": true,
+ "place": "COLORADO, USA",
+ "locator": null,
+ "variants": [
+  {
+   "photo": "File:Abandoned house 6-mile road san luis valley (16814693105).jpg",
+   "focus": [
+    0.45,
+    0.75
+   ],
+   "zoom": 1.0,
+   "text_size": 150,
+   "text_at": [
+    0.42,
+    0.06
+   ],
+   "place": "COLORADO, USA",
+   "lines": [
+    {
+     "t": "5 ACRES",
+     "color": "white"
+    },
+    {
+     "t": "NO WATER",
+     "color": "yellow"
+    }
+   ],
+   "locator": null
+  }
+ ]
+}

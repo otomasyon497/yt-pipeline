@@ -2263,3 +2263,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   (episodes/san-luis-valley/shots.py, media/picks.json, geo/make_extra.py), check clean but for the photo pass (running). Test clip episodes/slv-test (all maps and aerial views, no photos) is being prepared on the
   PC: then `tools/naip_store.py slv-test` + commit assets/naip (GitHub cannot fetch the aerial photographs), look at the frames, delete episodes/slv-test, ONE full render.
   Montana render 51228670103 still running (started 05:30 TR).
+- 2026-12-23 06:20 TR: San Luis covers: A "40,000 LOTS / NO CITY" (own street plan, media/street_plan.jpg), B "5 ACRES / NO WATER" (white empty house, CC BY 2.0); C planned: aerial of the empty loop streets
+  "WHERE ARE / THE HOUSES?" (same picture as the first frame; from the NAIP view -105.503,37.253). Running in the background: photo check (build/slv_pics/check.txt), test clip prepare (build/slv_pics/test_list.txt).
+  Still to do: rival grid + competitors.md, naip_store + commit, frames of the test clip, then the ONE render.

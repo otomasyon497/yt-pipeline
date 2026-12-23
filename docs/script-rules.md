@@ -279,3 +279,10 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
   (San Luis Valley's opening: "you would think somebody is building a city ... but the houses are missing").
 - An old film at 640x480 is only for things that must move. Where a sharp photograph of the same work exists (Army engineers on Commons: "USACE-p15141coll5"),
   the photograph is better (Fort Peck, 2026-12-22).
+- Numbers written on a map (callouts) stand beside the marked shape or fully inside it, never across its outline, never with their small line on a border, and in
+  the colour of the thing they belong to (New Jersey's outline had the river's blue: gold for one, blue for the other). The view opens by itself when a big shape
+  arrives, so a number that was beside the shape can end up on it. `python pipeline/run.py names <slug>` lists all of these (2026-12-23): OVERLAP must be fixed,
+  "number on a line" is looked at and nearly always moved.
+- Every chapter has a real name, the last one too: it stands on the picture and in YouTube's chapter list ("CHAPTER 8 CLOSE" reached a finished video, 2026-12-23).
+  Name the idea of the closing: "A Valley in Pieces", "The Crowd Was the Accident". run.py refuses Close, Ending, Outro, Intro.
+

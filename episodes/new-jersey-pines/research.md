@@ -7,7 +7,9 @@ Status words: [ok] = read in the source's own words in a search result or on the
 - N2 People inside the Reserve: "about half a million" (Pinelands Commission people fact sheet); Wikipedia says 870,000 (2010), area unclear. [open] Say who counts what; better: density of the Preservation Area.
 - N3 Kirkwood-Cohansey aquifer: 17.7 trillion gallons (Pinelands Commission), under more than 3,000 square miles. [ok]
 - N4 First National Reserve of the country, 10 Nov 1978; UNESCO biosphere reserve since 1988. [ok]
-- N5 New Jersey: the most crowded state: 9,548,215 people on 1 July 2025 (Census QuickFacts), 7,354.76 square miles of land = about 1,298 a square mile. [ok] Woodland Township (Burlington County, the middle of the pines): [open: people and land area, Census]
+- N5 New Jersey: the most crowded state: 9,548,215 people on 1 July 2025 (Census QuickFacts), 7,354.76 square miles of land = about 1,298 a square mile. [ok] Woodland Township (Burlington County, the middle of the pines, Chatsworth):
+  1,544 people in 2020 (1,788 in 2010, -13.6 %) on 92.64 square miles of land = 16.7 a square mile, against 1,263 for the state in the same census: about 75 times emptier. [ok] Census 2020 via Wikipedia
+  "Woodland Township, New Jersey"; Census Reporter 06000US3400582420 (ACS 2024: 1,486 people, 16 a square mile)
 
 ## Plans that did not come
 - W1 Joseph Wharton bought land here from 1873 (Batsto in 1876), about 150 square miles in the end, to dam the streams and send the water to Philadelphia; New Jersey's legislature blocked it in 1884 with a law
@@ -16,7 +18,9 @@ Status words: [ok] = read in the source's own words in a search result or on the
   The state bought it in 1954-55 (NJ DEP: 1954; another NJ release: 1955); Wharton State Forest is over 120,000 acres, the largest of the state. [ok]
 - I1 Batsto: iron furnace founded in 1766, cannon and kettles for the Continental Army; ore dug from the bogs; about 1,000 people worked there at its height; Pennsylvania's better iron won;
   glass from 1846; the state gives 1766-1867 for its industry. Preserved village today, not a ruin. [ok] nj.gov/dep, revolutionarynj.org
-- J1 1964: the Pinelands Regional Planning Board proposed a supersonic jetport and a city of about 250,000 people, about 50 square miles. [ok] McPhee: "four times as large as Newark Airport, LaGuardia, and Kennedy put together" (quote, book The Pine Barrens, 1967/68). [open: check wording]
+- J1 1964: the Pinelands Regional Planning Board (chosen by the governing bodies of Burlington and Ocean Counties) proposed a supersonic jetport in Ocean County, four times the size of Newark, LaGuardia and
+  Kennedy together, with a new city of about 250,000 people, about 50 square miles, a fast railway between them (nj.gov/pinelands/reserve/hist; wobm.com; co.ocean.nj.us PDF). [ok]
+  A county historian (Timothy Hart) thinks it never had much of a chance: say "proposed", never "almost built". Its use: it woke the opposition, with John McPhee's book (1967, book 1968).
 - P1 Paisley: a town promoted in a full-page ad of the New York World in the 1880s, "most claims began and ended in real estate advertising" (njpinebarrens.com?p=162). [open: numbers of buyers and houses]
 
 ## How it was stopped

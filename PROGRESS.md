@@ -2287,3 +2287,6 @@ comment. Audio of the long render was never checked. No further work planned unl
   County's outline, "NO. 1" away from San Luis. Fixed in shared code (maps._state_names keeps out of painted areas; locator CITY_GAP) and in shots.py. Names 74/74 clean again. New full render started (next run id below);
   second silent PC test (list3.txt, make_test2.py) checks the same maps meanwhile.
 - 2026-12-23 08:55 TR: the user chose NEW JERSEY (Pine Barrens) for 28 Feb 2027. Salton + Eastern Montana paths given again, waiting for the user's watch. Next: New Jersey plan (gate 1: episodes/new-jersey-pines/plan-tr.md, Turkish), no text before their OK.
+- 2026-12-23 09:07 TR: run 51256278555 cancelled by me: in P40 the callout "NO. 1" lay over the name SAN LUIS after the view widened. Fixed (same view in both steps), plus two shared changes: a state's name moves only when it would stand in a painted
+  area (maps._state_names), and a mask fault of the PC's browser (pale copies of small marked areas, seen only in PC frames; Montana's and Salton's finished videos checked on 70 maps: clean) is closed (MapBlock FAR_SPECK).
+  Running: full render 51262529277 and storyboard 51262543835 (look at the sheets when it ends; delete its artifact afterwards). PC test of the maps with the name COSTILLA COUNTY: build/slv_pics/draw5.py -> maps5_*.jpg.

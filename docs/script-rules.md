@@ -291,6 +291,9 @@ An episode's own night photograph (`geo/night_photo.webp` + `.json`: a picture f
 wherever it covers the view (how it was fitted: episodes/new-jersey-pines/geo/make_night_photo.py).
 
 Try new shots on the PC first: a script with `"test_clip": true` and `python tools/local_stills.py <slug> 0:2,1:3`.
+Before every render, also on the PC (2026-12-23: three New Jersey renders stopped at faults these two would have shown):
+- `python tools/local_sharp.py <test slug>`: prepares every map of the test clip and measures the close satellite views exactly as the render does.
+- `python tools/look_shots.py <slug> <shot id>...`: draws chosen photo and film shots (captions, frames, question cards) on one sheet.
 
 Before the render, look at the test frames for these (Eastern Montana, 2026-12-22, all found on 103 frames in ten minutes):
 - Is every place the right one? `run.py names` now says "opens to N degrees" when a map runs after a name in another part of the world, and a state's

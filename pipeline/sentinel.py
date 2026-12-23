@@ -39,8 +39,17 @@ CLOUD_SCL = {3, 8, 9, 10}  # cloud shadow, cloud medium/high, cirrus (Sen2Cor al
 GDAL_ENV = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
             "GDAL_HTTP_MAX_RETRY": "4", "GDAL_HTTP_RETRY_DELAY": "2", "VSI_CACHE": "TRUE",
             "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES", "GDAL_HTTP_MULTIPLEX": "YES", "GDAL_HTTP_VERSION": "2"}
+# Seconds before each new try of a broken read. 3 + 6 + 9 s was too short: a busy line on the PC (70 photographs downloading at
+# the same time) stopped a whole preparation (San Luis Valley, 2026-12-23), and a runner's hiccup would do the same to a render.
+READ_WAITS = (3, 8, 20, 45, 60)
 BANDS = ("red", "green", "blue", "scl")
 YEARS_USED: set[int] = set()  # for the credit line
+
+
+def read_env(attempt: int) -> dict:
+    """GDAL settings of one try. From the second on, nothing of the address is taken from GDAL's own cache: a broken
+    download would come back from there again and again."""
+    return GDAL_ENV if attempt == 0 else {**GDAL_ENV, "VSI_CACHE": "FALSE", "CPL_VSIL_CURL_NON_CACHED": "/vsicurl/https://"}
 
 
 def _post_page(body: dict) -> dict:
@@ -437,15 +446,15 @@ def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=
             buf = np.zeros((height, width), dtype=np.float32)
             if name not in it["assets"]:
                 return buf
-            for attempt in range(4):  # transient network errors (DNS, resets) happen on long runs
+            for attempt in range(len(READ_WAITS) + 1):  # transient network errors (DNS, resets) happen on long runs
                 try:
-                    with rasterio.Env(**GDAL_ENV):
+                    with rasterio.Env(**read_env(attempt)):
                         _read(it["assets"][name]["href"], buf, transform, ground_res, nearest=(name == "scl"))
                     return buf
                 except rasterio.errors.RasterioIOError:
-                    if attempt == 3:
+                    if attempt == len(READ_WAITS):
                         raise
-                    time.sleep(3 * (attempt + 1))
+                    time.sleep(READ_WAITS[attempt])
             return buf
 
         used, read, seams = [], [], []

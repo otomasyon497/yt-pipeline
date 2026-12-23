@@ -114,7 +114,8 @@
 "file": "File:Abandoned house monte vista (16767387006).jpg"
 },
 "culebra_wide": {
-"file": "File:Culebra Peak closeup from C-159.jpg"
+"file": "File:Culebra Peak closeup from C-159.jpg",
+"restore": true
 },
 "culebra": {
 "file": "File:Culebra Peak closeup.jpg"
@@ -180,12 +181,12 @@
 ]
 },
 "cranes_many": {
-"file": "File:Sandhill Cranes (7029882053).jpg",
+"file": "File:Sandhill Cranes (7029881573).jpg",
 "crop": [
 0,
-0.031,
+0.03,
 1,
-0.969
+0.97
 ]
 },
 "cranes_fly": {
@@ -282,12 +283,12 @@
 "file": "File:Jaroso, Colorado.JPG"
 },
 "bison": {
-"file": "File:Bison with Calves, Dunes in Background (12658347513).jpg",
+"file": "File:Bison at South Twin Lake (35466380512).jpg",
 "crop": [
 0,
-0.033,
+0,
 1,
-0.967
+0.75
 ]
 },
 "gator1": {
@@ -414,13 +415,15 @@
 ]
 },
 "hay1972": {
-"file": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg",
+"file": "File:RANCH IN THE SAN LUIS VALLEY - NARA - 544888.jpg",
 "crop": [
 0.03,
 0.05,
 0.97,
 0.93
-]
+],
+"restore": true,
+"unfade": true
 },
 "jaroso_road": {
 "file": "File:Colorado State Highway 142 - panoramio.jpg",

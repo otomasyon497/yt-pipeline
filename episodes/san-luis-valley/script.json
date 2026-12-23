@@ -1198,7 +1198,7 @@
           "view": {
            "lon": -106.05,
            "lat": 37.74,
-           "span": 0.14
+           "span": 0.19
           },
           "date": "2025-07-01/2025-08-10"
          }
@@ -1220,16 +1220,16 @@
         "steps": [
          {
           "view": {
-           "lon": -105.985,
-           "lat": 37.7,
-           "span": 0.11
+           "lon": -106.03,
+           "lat": 37.8,
+           "span": 0.2
           },
           "date": "2025-07-01/2025-08-10",
           "callouts": [
            {
             "where": [
-             -106.012,
-             37.712
+             -106.08,
+             37.822
             ],
             "value": "20 INCHES",
             "color": "gold",
@@ -1242,8 +1242,8 @@
           "callouts": [
            {
             "where": [
-             -106.012,
-             37.712
+             -106.08,
+             37.822
             ],
             "value": "20 INCHES",
             "color": "gold",
@@ -1251,8 +1251,8 @@
            },
            {
             "where": [
-             -105.955,
-             37.688
+             -105.975,
+             37.78
             ],
             "value": "2 TO 3 INCHES",
             "color": "blue",
@@ -1260,9 +1260,9 @@
            }
           ],
           "view": {
-           "lon": -105.985,
-           "lat": 37.7,
-           "span": 0.11
+           "lon": -106.03,
+           "lat": 37.8,
+           "span": 0.2
           }
          }
         ],
@@ -1661,20 +1661,20 @@
         "steps": [
          {
           "view": {
-           "lon": -106.075,
-           "lat": 37.775,
+           "lon": -106.14,
+           "lat": 37.64,
            "span": 0.085
           },
-          "date": "2025-07-01/2025-08-10"
+          "date": "2023-01-01/2023-12-31"
          },
          {
           "at": 46,
           "view": {
-           "lon": -106.075,
-           "lat": 37.775,
+           "lon": -106.14,
+           "lat": 37.64,
            "span": 0.08
           },
-          "date": "2025-07-01/2025-08-10"
+          "date": "2023-01-01/2023-12-31"
          }
         ],
         "cut": true,
@@ -2813,11 +2813,11 @@
         "steps": [
          {
           "view": {
-           "lon": -106.09,
+           "lon": -106.02,
            "lat": 37.8,
-           "span": 0.08
+           "span": 0.085
           },
-          "date": "2025-07-01/2025-08-10"
+          "date": "2023-01-01/2023-12-31"
          }
         ],
         "cut": true,
@@ -3488,6 +3488,7 @@
        "type": "photo",
        "at": "To see how they",
        "photo": "File:Culebra Peak closeup from C-159.jpg",
+       "photo_restore": true,
        "on_screen_text": "Culebra Peak"
       }
      ]
@@ -3685,7 +3686,7 @@
       },
       {
        "type": "photo",
-       "at": "So their sheep went",
+       "at": "another So their sheep",
        "photo": "File:Counting Sheep (8026481405).jpg",
        "on_screen_text": "Sheep in the Colorado mountains",
        "photo_crop": [
@@ -3918,7 +3919,9 @@
       {
        "type": "photo",
        "at": "Tractors were sending people",
-       "photo": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg",
+       "photo": "File:RANCH IN THE SAN LUIS VALLEY - NARA - 544888.jpg",
+       "photo_restore": true,
+       "photo_unfade": true,
        "on_screen_text": "Haymaking in the San Luis Valley, 1972",
        "photo_crop": [
         0.03,
@@ -4189,13 +4192,13 @@
       {
        "type": "photo",
        "at": "A study that both",
-       "photo": "File:Bison with Calves, Dunes in Background (12658347513).jpg",
+       "photo": "File:Bison at South Twin Lake (35466380512).jpg",
        "on_screen_text": "Bison near the Great Sand Dunes",
        "photo_crop": [
         0,
-        0.033,
+        0,
         1,
-        0.967
+        0.75
        ]
       },
       {
@@ -4656,7 +4659,7 @@
       },
       {
        "type": "map",
-       "at": "another company had drawn",
+       "at": "company had drawn about",
        "map": {
         "steps": [
          {
@@ -4894,13 +4897,13 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Sandhill Cranes (7029882053).jpg",
+       "photo": "File:Sandhill Cranes (7029881573).jpg",
        "on_screen_text": "Sandhill cranes near Monte Vista",
        "photo_crop": [
         0,
-        0.031,
+        0.03,
         1,
-        0.969
+        0.97
        ]
       },
       {

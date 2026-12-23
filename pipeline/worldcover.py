@@ -21,7 +21,7 @@ import rasterio.errors
 from PIL import Image, ImageEnhance, ImageFilter
 from rasterio.windows import Window
 
-from sentinel import GDAL_ENV, TONE_GAMMA
+from sentinel import READ_WAITS, TONE_GAMMA, read_env
 
 BASE = "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021"
 TILE_PX = 12000  # full-resolution pixels per tile side (and per degree)
@@ -70,9 +70,9 @@ def _read_tile(ilat: int, ilon: int, level: int, rows: tuple[int, int], cols: tu
         rows_r, cols_r = rows, cols
     url = "/vsicurl/" + _tile_url(ilat, ilon)
     kw = {} if level == 1 else {"overview_level": LEVELS[::-1].index(level) - 1}
-    for attempt in range(4):
+    for attempt in range(len(READ_WAITS) + 1):
         try:
-            with rasterio.Env(**GDAL_ENV):
+            with rasterio.Env(**read_env(attempt)):
                 with rasterio.open(url, **kw) as src:
                     win = Window(cols_r[0], rows_r[0], cols_r[1] - cols_r[0], rows_r[1] - rows_r[0])
                     data = np.moveaxis(src.read(bands, window=win, boundless=False), 0, -1)
@@ -83,9 +83,9 @@ def _read_tile(ilat: int, ilon: int, level: int, rows: tuple[int, int], cols: tu
                     TILE_DIR.mkdir(parents=True, exist_ok=True)
                     store.with_suffix(".none").touch()
                 return None
-            if attempt == 3:
+            if attempt == len(READ_WAITS):
                 raise
-            time.sleep(3 * (attempt + 1))
+            time.sleep(READ_WAITS[attempt])
     if whole:
         TILE_DIR.mkdir(parents=True, exist_ok=True)
         tmp = store.with_suffix(".part.npy")

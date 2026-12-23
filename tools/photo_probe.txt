@@ -1,2 +1,2 @@
-# Eastern Montana, 2026-12-22: the sharper pictures for the ones the render refused
-e:eastern-montana c02p06s04,c05p06s03,c07p03s05,c08p08s02b3
+# San Luis Valley, 2026-12-23: every photograph exactly as the render will check it
+e:san-luis-valley

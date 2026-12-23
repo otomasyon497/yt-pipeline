@@ -2330,3 +2330,11 @@ comment. Audio of the long render was never checked. No further work planned unl
   - LIVING MAP planned (P31 1930 -> 1980, P49 1980 -> 2025): people per square mile of all 564 towns, dark -> amber like lights going on; needs a second look ("density") in Living.tsx / maps.py _living / schema Living.
     Numbers: build/njp/pop3090.json (state table 1930-1990, web.archive.org poptrd6.htm), build/njp/cousubs.json (2020, 2025).
   - Commons answers 429 when asked twice at once: build/njp/catlist.py runs one request at a time (list c running: build/njp/pics/c.txt + c.json).
+- 2026-12-23 11:51 TR: the night photograph iss024e016051 FITS THE MAP (build/njp/fit_night.py + fit_night2.py, check build/njp/pics/nasa/fit.jpg: Manhattan, Philadelphia, shore and Atlantic City lie exactly on the borders, the three
+  townships in complete darkness; fit kept in .cache/geo/njp/night). Next: write it as episodes/new-jersey-pines/geo/night_photo.webp + .json (edges outside the photograph filled with NASA's night map in the same colours,
+  because Delaware is not dark) and let the pipeline's layer="night" use an episode's own night_photo when it has one (maps.py, add() in the raster loop). View about near(-74.6, 40.0, 3.2).
+- 2026-12-23 11:52 TR: NIGHT PHOTO DONE: episodes/new-jersey-pines/geo/night_photo.webp + .json (make_night_photo.py); pipeline/maps.py _night_photo(): layer="night" uses it in every view it covers. Views: near(-74.5, 40.05, 3.7)
+  for the opening, then into the hole near(-74.5, 39.85, 2.6). STILL TO DO: a local still of the opening map to see names and outlines on it.
+  Commons lists: build/njp/pics/c.json; good: "Warren Grove Gunnery Range" 212 usable (military photos), "Wildfires in New Jersey" 20 usable, "Batsto Village, New Jersey" 71 usable, "Pinus rigida" 32,
+  "James Fairman Fielder" 9 and "Henry H. Goddard" 12 (b.json from the first run), Kallikak tree PSM V82 D419, NASA fire images 154217 (4). Missing: Hindenburg (24 usable in b), airships, BOMARC, blueberries, Whitesbog, cranberries,
+  Byrne, McPhee, State House, Atlantic City casinos, Concorde/SST, suburbs (DOCUMERICA), Lewis Hine's pickers at Whites Bog 1910 (LoC).

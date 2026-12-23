@@ -999,6 +999,25 @@ def _layer_cams(plan: Plan, name: str) -> list[dict]:
     return out
 
 
+def _night_photo(plan: Plan, bx, px: int, out: Path) -> dict | None:
+    """The episode's own night photograph laid on the ground (geo/night_photo.webp + .json: unit-Mercator box, credit), where it covers the
+    view: a real picture from the Space Station, twice as fine as NASA's night map (New Jersey, 2026-12-23)."""
+    meta = plan.episode_dir / "geo" / "night_photo.json"
+    if not meta.exists():
+        return None
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    if bx[0] < m["x0"] or bx[1] < m["y0"] or bx[2] > m["x1"] or bx[3] > m["y1"]:
+        return None
+    img = Image.open(meta.with_suffix(".webp")).convert("RGB")
+    k = img.width / (m["x1"] - m["x0"])
+    img = img.crop(tuple(round(v) for v in ((bx[0] - m["x0"]) * k, (bx[1] - m["y0"]) * k, (bx[2] - m["x0"]) * k, (bx[3] - m["y0"]) * k)))
+    w = int(min(px, 4096, max(img.width, 2 * WIDTH)))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.resize((w, max(64, round(w * img.height / img.width))), Image.LANCZOS).save(out, "WEBP", quality=90, method=4)
+    plan.credits.add(m["credit"])
+    return {"src": out.name, "x0": bx[0], "y0": bx[1], "x1": bx[2], "y1": bx[3], "layer": "night", "px": w}
+
+
 def _region(cams: list[dict]):
     return union_box([view_box(c, 2.2) for c in cams])
 
@@ -1255,6 +1274,9 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     world_cache = _WORLD_IMAGES.setdefault(str(out_dir), {})
 
     def add(layer: str, bx, px: int, feather: bool, name: str) -> dict | None:
+        if layer == "night" and feather and (r := _night_photo(plan, bx, px, out_dir / name)):
+            rasters.append(r)
+            return r
         try:
             r = gibs.backdrop(layer, bx, px, out_dir / name, feather, land_mask if layer == "relief" else None)
         except Exception as exc:  # imagery is decoration: a failed fetch must not stop the render

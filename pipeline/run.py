@@ -348,11 +348,18 @@ def terrain3d_spec(t, uid: str) -> tuple[dict, str]:
              "tilt": t.tilt_deg, "title": t.title, "marks": marks}, terrain.CREDIT)
 
 
+# Our own working names for a chapter: "CHAPTER 8 CLOSE" stood in Eastern Montana's finished video (2026-12-23).
+WORKING_TITLES = {"close", "closing", "ending", "end", "outro", "conclusion", "intro", "introduction", "hook"}
+
+
 def prepare(slug: str, names_only: bool = False) -> None:
     """names_only: the maps without their pictures, in build/<slug>/names (see names()); nothing else is touched."""
     script = load_script(ROOT / "episodes" / slug / "script.json")
     if script.format != FORMAT:
         raise RuntimeError(f"script.json says format {script.format!r} but YTP_FORMAT is {FORMAT!r}")
+    for n, ch in enumerate(script.chapters[1:], 1):  # the first one's name is never shown
+        if ch.title.strip().lower() in WORKING_TITLES:
+            raise RuntimeError(f"chapter {n} is called {ch.title!r}: viewers read it on the picture and in YouTube's chapter list. Give it a real name")
     work = BUILD_DIR / slug / "names" if names_only else BUILD_DIR / slug
     pub = work / "public" / "media" if names_only else PUBLIC_MEDIA
     shutil.rmtree(work, ignore_errors=True)

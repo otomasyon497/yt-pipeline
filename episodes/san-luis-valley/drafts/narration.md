@@ -115,7 +115,7 @@ P44: And the valley has slowly been filling up again. Since its low point around
 
 P45: One crowd comes back every single year. In March, more than twenty thousand sandhill cranes land in the wet fields around Monte Vista. They rest here for a few weeks, and then they fly on to the north. They use the water and the fields together, and they leave all of it exactly where it is. [S9: U.S. Fish and Wildlife Service]
 
-## Close (calm)
+## A Valley in Pieces (calm)
 
 P46: So why does almost nobody live in the San Luis Valley? The cold is real, and so is the drought, and they keep plenty of people away. But the families in those villages had learned to live with both. What they could not live with was a valley that was sold in pieces, the water to one buyer, the land to another, and the mountain to a third.
 

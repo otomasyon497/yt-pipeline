@@ -56,6 +56,12 @@ for (const shot of maps) {
 	if (quiet.size) console.log(`${shot.id} ${clock(shot.startFrame)}  background name over another area: ${[...quiet].join(', ')}`);
 	if (strays.size) console.log(`${shot.id} ${clock(shot.startFrame)}  stands inside another area: ${[...strays].join(', ')}`);
 	bad += strays.size;
+	// Numbers written on the map (callouts) that lie on a name, a marker or each other: an error. On an outline or a state line: a note.
+	const over = new Set(report.filter((e) => e.f < end).flatMap((e) => e.over ?? []));
+	const edge = new Set(report.filter((e) => e.f < end).flatMap((e) => e.edge ?? []));
+	if (over.size) console.log(`${shot.id} ${clock(shot.startFrame)}  OVERLAP: ${[...over].join('; ')}`);
+	if (edge.size) console.log(`${shot.id} ${clock(shot.startFrame)}  number on a line: ${[...edge].join('; ')}`);
+	bad += over.size;
 	// Crowded: no clean spot was left for the name or its leader (a hint to show fewer names there, not an error).
 	const tight = new Map();
 	for (const e of report) if (e.f < end) for (const n of e.names) if (n[8] >= 30 && n[3]) tight.set(n[1], Math.max(n[8], tight.get(n[1]) ?? 0));

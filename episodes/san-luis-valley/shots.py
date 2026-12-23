@@ -351,7 +351,7 @@ P("P36",
     step("and ten years later", highlight=COSTI, callouts=[call(-106.05, 37.4, "3,091", "PEOPLE IN 1970", "red", count_from=4219)])),
   ph("Tractors were sending people", "hay1972", "Haymaking in the San Luis Valley, 1972"),
   m("But an article in", v(COLO, highlight=[f("colorado", "neutral"), f("county_costilla", "red")],
-                          callouts=[call(-107.4, 37.35, "HIGHEST", "OUT-MIGRATION IN COLORADO", "red")]),
+                          callouts=[call(-107.3, 38.15, "HIGHEST", "OUT-MIGRATION IN COLORADO", "red")]),
     step("because people had lost", view=near(-105.42, 37.28, 1.6), highlight=COSTI, places=[SANLUIS, SIERRA])))
 P("P37",
   ph(0, "sanluis_street", "San Luis"),
@@ -417,8 +417,8 @@ P("P46",
     step("the land to another,", places=[WATER_L, LAND_L]),
     step("and the mountain to", places=[WATER_L, LAND_L, MOUNT_L])))
 P("P47",
-  satm(0, v(near(-105.503, 37.254, 0.060), date=A23),
-       step("Look for the streets", view=near(-105.503, 37.253, 0.045), date=A23, streets={"file": "file:loop_streets.geojson", "seconds": 1.6})),
+  satm(0, v(near(-105.503, 37.254, 0.060), date=A23, streets={"file": "file:loop_streets.geojson", "seconds": 2.4}),
+       step("Look for the streets", view=near(-105.503, 37.253, 0.045), date=A23, streets={"file": "file:loop_streets.geojson", "seconds": 2.4})),
   ph("and then ask where", "sunset", None),
   m("And if you want", v(near(-106.1, 36.0, 6.4), routes=[way([q for q in LINES["rio_full"] if q[1] > 35.0], "RIO GRANDE", "blue", 3.0)], places=[place("NM", -106.1, 34.7, "NEW MEXICO", "label")])))
 

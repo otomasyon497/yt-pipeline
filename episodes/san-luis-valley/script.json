@@ -3964,8 +3964,8 @@
           "callouts": [
            {
             "where": [
-             -107.4,
-             37.35
+             -107.3,
+             38.15
             ],
             "value": "HIGHEST",
             "color": "red",
@@ -5302,7 +5302,7 @@
    ]
   },
   {
-   "title": "Close",
+   "title": "A Valley in Pieces",
    "mood": "calm",
    "paragraphs": [
     {
@@ -5461,7 +5461,11 @@
            "lat": 37.254,
            "span": 0.06
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:loop_streets.geojson",
+           "seconds": 2.4
+          }
          },
          {
           "at": 10,
@@ -5482,7 +5486,7 @@
           "date": "2023-01-01/2023-12-31",
           "streets": {
            "file": "file:loop_streets.geojson",
-           "seconds": 1.6
+           "seconds": 2.4
           }
          }
         ],

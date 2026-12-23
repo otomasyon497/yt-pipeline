@@ -45,7 +45,7 @@ Status words: [ok] = read in the source's own words in a search result or on the
 Main idea, so that it is not San Luis Valley again (everybody wanted a piece there): THIS forest is empty on purpose. First the sand, then the iron left, then a water plan that failed kept the land in one piece,
 then an airport city nearly came, then a law passed at 3:12 in the morning. Today you may stay, but hardly move in.
 - N6 Three neighbouring townships of Burlington County in the middle of the pines, 1 July 2025 (Census sub-est2025_34, Gazetteer 2020): Washington 723 people on 101.7 square miles, Woodland 1,581 on 92.6, Bass River
-  1,408 on 75.1 = 3,712 people on 269.4 square miles. New York City: 8,584,629 people (sub-est2025_36) on about 300 square miles. [ok; NYC land area from the Gazetteer still to be read]
+  1,408 on 75.1 = 3,712 people on 269.4 square miles. New York City: 8,584,629 people (sub-est2025_36) on about 300 square miles. [ok; New York City: 300.5 square miles of land, Gazetteer 2020: the three townships are nine tenths of it]
   Washington, 7 a square mile, is the emptiest township of the state over 15 square miles except Walpack (8 people, a national recreation area).
 - G1 The name: early settlers could not grow their usual crops in the sandy, fast-draining, acid soil (Pinelands Commission brochure); "The sandy soil acts more like a sieve than a sponge"
   (nj.gov/pinelands curriculum psb.htm). [ok]

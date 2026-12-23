@@ -836,13 +836,15 @@ def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
             return poly, polylabel(poly, tolerance=(x1 - x0) / 400)
 
         found = spot(part)
-        if found and painted is not None:
+        # An area that covers (nearly) the whole of the state is the state itself, not a part of it.
+        mine = [g for g in painted or [] if g.intersection(part).area < 0.8 * part.area]
+        if found and mine:
             half_w, half_h = (len(name) * 8.5 + 12) * UI_SCALE / k, 24 * UI_SCALE / k
             at = found[1]
-            if painted.intersects(shapely.box(at.x - half_w, at.y - half_h, at.x + half_w, at.y + half_h)):
-                rest = part.difference(painted)
-                if rest.area > 0.2 * part.area:  # else the state itself is painted: its name belongs there
-                    found = spot(rest)
+            name_box = shapely.box(at.x - half_w, at.y - half_h, at.x + half_w, at.y + half_h)
+            if any(g.intersects(name_box) for g in mine):
+                rest = part.difference(shapely.union_all(mine))
+                found = spot(rest) if rest.area > 0.2 * part.area else found
         if found is None:
             continue
         poly, pt = found
@@ -889,7 +891,7 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
                 continue  # too small on screen for its name
             shown.append(((bx[2] - bx[0]) * (bx[3] - bx[1]), name, lx, ly, code))
         areas = [e.geom for e in story if e.kind == "highlight" and e.geom is not None]
-        painted = shapely.union_all([geo.to_unit(g).buffer(0) for g in areas]) if areas else None
+        painted = [geo.to_unit(g).buffer(0) for g in areas]
         states = _state_names(c, span, k, painted) if span <= STATE_SPAN_WIDE else []
         by_country: dict[str, int] = {}
         for _, _, _, _, a3 in states:

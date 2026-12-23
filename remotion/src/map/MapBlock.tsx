@@ -873,7 +873,40 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					if (r.stray((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)) astray.add(r.id);
 				}
 			}
-			return {f, placements: prev, hl, astray, costs};
+			// For the name report only: numbers written on the map that lie on something. Three of them reached a render of San Luis
+			// Valley ("NO. 1" on the name San Luis, "DELAWARE" on the shape's edge, "HIGHEST" on the state line; 2026-12-23).
+			const over = new Set<string>(); // a name, a marker or another number: an error
+			const edge = new Set<string>(); // the outline of a marked area or a state line: a note
+			if (labelReport) {
+				const both = (a: {in: number; out: number}, b: {in: number; out: number}) => a.in < b.out - 6 && b.in < a.out - 6;
+				const calls = data.elements.flatMap((el) => {
+					if (el.kind !== 'callout' || el.in >= until || el.out <= f + 4) return [];
+					const [x0, y0, x1, y1] = calloutBox(el, ...calloutXY(el, xf, box));
+					return [{el, b: [x0 + 10, y0 + 8, x1 - 10, y1 - 8] as Box, line: [x0 + 10, y1 - 8 - CALLOUT_LABEL * 1.5 * S, x1 - 10, y1 - 8] as Box}];
+				});
+				const onScreen = (pts: ArrayLike<number>) => Array.from(pts, (v, k) => v * xf.k + (k % 2 ? xf.oy : xf.ox));
+				const lodHere = lods[lodIndex(lods, cam)];
+				calls.forEach(({el, b, line}, k) => {
+					const who = `"${el.value}"`;
+					for (const q of calls.slice(k + 1)) if (both(el, q.el) && overlaps(b, q.b)) over.add(`${who} on "${q.el.value}"`);
+					for (const r of reqs) {
+						const p = prev.get(r.id);
+						const l = labelEls.find((n) => n.id === r.id);
+						if (p?.visible && l && both(el, l.el) && overlaps(b, boxOf(r, p))) over.add(`${who} on the name ${l.text}`);
+					}
+					for (const q of data.elements) {
+						if (q.kind !== 'place' || q.marker === 'label' || !both(el, q)) continue;
+						const [px, py] = toScreen(xf, q.x, q.y);
+						if (px > b[0] && px < b[2] && py > b[1] && py < b[3]) over.add(`${who} on the marker of ${q.label}`);
+					}
+					data.elements.forEach((q, i) => {
+						if (q.kind !== 'highlight' || !both(el, q)) return;
+						if ((decoded[i] as {rings: Ring[]}).rings.some((r) => lineHitsBox(onScreen(r.pts), b))) edge.add(`${who} on the edge of ${q.name || q.id}`);
+					});
+					if (el.label && cam.w * 360 < STATE_LINES_MAX && lodHere.statesR.some((r) => lineHitsBox(onScreen(r.pts), line))) edge.add(`${who} (small line) on a state line`);
+				});
+			}
+			return {f, placements: prev, hl, astray, costs, over: [...over], edge: [...edge]};
 		});
 		// Hysteresis for the quiet context names (states, countries, cities): a name shows for at least 1.5 s or not at
 		// all, and once gone it stays away for at least 1.25 s (of two showings closer than that, the longer stays). A
@@ -920,7 +953,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						const at = e.placements.get(l.id);
 						return [l.id, l.text, l.el.kind, at?.visible ? 1 : 0, Math.round(cx - ax + (at?.dx ?? 0)), Math.round(cy - ay + (at?.dy ?? 0)), h ? h.mode : '', e.astray.has(l.id) ? 1 : 0, e.costs.get(l.id) ?? 0];
 					});
-				return {f: e.f, cam: [c.x, c.y, c.w], names};
+				return {f: e.f, cam: [c.x, c.y, c.w], names, over: e.over, edge: e.edge};
 			});
 			console.log(`LABELS ${JSON.stringify({file, report})}`);
 		}

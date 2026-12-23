@@ -120,7 +120,7 @@ P42b: The Crow saw it coming. In 1910, 1915 and 1919, three senators wrote bills
 
 P43: Life on the reservations is not easy. Roosevelt and Big Horn have two of the three highest poverty rates of any county in Montana. But the homesteaders, the dam builders and the bomber crews all came for a chance, and when the chance was gone, they went home. The Crow, the Cheyenne, the Assiniboine and the Sioux were already home. [Census SAIPE 2024: Glacier 25.9 %, Roosevelt 22.8 %, Big Horn 22.2 %]
 
-## Close (calm)
+## The Crowd Was the Accident (calm)
 
 P44: So why does almost nobody live in eastern Montana? Because the crowd was the accident. A few wet years filled a country that only ever had enough water for grass. When the rain went back to normal, thirty farms slowly became one, and the banks, the trains and the hospital beds followed the people out.
 

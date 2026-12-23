@@ -267,6 +267,11 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 - An old print is cut with the people's heads in it, and stays framed. A film piece is picked by looking at its frames, not at its description.
 - A name does not lie across its area's outline: a small area gets its name beside it.
 - Close-ups from the air come from the newest flight (naip.py asks the archive first, then the USGS service, which can be four years older and paler).
-  Views the sentence stands on are stored in the repository: a small `test_clip` script with those shots, `local_stills.py <clip> list`, `naip_store.py <clip>`.
+  GitHub cannot fetch them: `python tools/naip_store.py <slug> --collect` (after the voice; a few minutes) works out the episode's real camera stops,
+  fetches every aerial view and stores it in assets/naip. Commit that before the storyboard and the render.
+- Thin roads, ditches or lot lines on a pale plain do not read at a glance, least of all in the first picture: draw them as a net of light with a step's
+  `streets` ({"file": "file:x.geojson", "seconds": 2.6}); `tools/streets_geo.py <county> lon,lat,span x.geojson --seen 2023-01-01/2023-12-31` cuts them out
+  of the Census file and keeps only the ones that the photograph shows. A later step with `clear=True` puts the net out: the bare land is the answer
+  (San Luis Valley's opening: "you would think somebody is building a city ... but the houses are missing").
 - An old film at 640x480 is only for things that must move. Where a sharp photograph of the same work exists (Army engineers on Commons: "USACE-p15141coll5"),
   the photograph is better (Fort Peck, 2026-12-22).

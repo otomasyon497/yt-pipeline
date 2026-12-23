@@ -475,6 +475,36 @@ def _span_for(items) -> float:
     return min((DEFAULT_SPAN.get(k, 5.0) for k in kinds), default=5.0)
 
 
+# (box, window) of every aerial photograph the blocks prepared without pictures would have asked for: tools/naip_store.py --collect
+# fetches exactly these on the PC, because the archive refuses GitHub's runners.
+AERIAL_WANTS: list[tuple] = []
+STREET_Q = 200_000_000  # finer than Q: a street view is 0.03-0.1 degrees wide (0.1 px at 0.03)
+STREET_LATE = 0.6  # the last street starts at this part of the drawing time
+STREET_CREDIT = "Streets drawn over aerial photographs: U.S. Census Bureau, TIGER/Line Shapefiles 2025 (public domain)."
+
+
+def _street_net(spec, view: dict, episode_dir: Path) -> dict:
+    """The lines of a step's `streets`: each starts at its end nearer to the middle of the view, the far ones later."""
+    path = episode_dir / "geo" / spec.file[5:]
+    lines = []
+    for feat in json.loads(path.read_text(encoding="utf-8"))["features"]:
+        g = shape(feat["geometry"])
+        lines += [np.asarray(part.coords)[:, :2] for part in getattr(g, "geoms", [g]) if part.geom_type == "LineString"]
+    if not lines:
+        raise ValueError(f"streets: no lines in {path}")
+    out, far = [], []
+    for ll in lines:
+        xy = np.column_stack([geo.mx(ll[:, 0]), geo.my(ll[:, 1])])
+        d = np.hypot(xy[[0, -1], 0] - view["x"], xy[[0, -1], 1] - view["y"])
+        out.append(xy if d[0] <= d[1] else xy[::-1])
+        far.append(float(d.min()))
+    top = max(far) or 1.0
+    order = sorted(range(len(out)), key=far.__getitem__)
+    return {"q": STREET_Q, "lines": [np.round(out[i] * STREET_Q).astype(np.int64).ravel().tolist() for i in order],
+            "late": [round(STREET_LATE * far[i] / top, 3) for i in order], "span": STREET_LATE,
+            "tint": spec.color, "draw": round(spec.seconds * FPS), "veil": spec.veil}
+
+
 def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f: int | None = None,
           first: bool = False) -> None:
     if step.clear:
@@ -637,6 +667,11 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
             "source": c.source, "labelBefore": c.label_before, "labelAfter": c.label_after,
             "hold": hold, "wipe": round(c.seconds * FPS)}, start, sub=sub))
         plan.events.append((start + hold, "swoosh", SFX_GAIN["swoosh"]))
+
+    if step.streets:
+        if plan.add(Element("streets", _street_net(step.streets, plan.view, plan.episode_dir), 0 if first else appear, sub=sub)):
+            plan.events.append((0 if first else appear, "swoosh", SFX_GAIN["swoosh"]))
+        plan.credits.add(STREET_CREDIT)
 
     # Overlays, staggered so they land one after another.
     k = 0
@@ -1246,6 +1281,14 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             r = add(layer, bx, round(need * (bx[2] - bx[0])), True, f"{block_id}_{len(rasters) + 1}_{layer}.webp")
             if r:
                 done.append(r)
+    if not pictures and style == "satellite":
+        for c in plan.cams:
+            if c["start"] >= 0 and c["w"] * 360 < NAIP_MAX_SPAN and not under_terrain(c) and _season_or_recent(c.get("date")):
+                AERIAL_WANTS.append((view_box(c, 1.5), c.get("date")))
+        for e in plan.elements:
+            if e.kind == "compare" and e.data["source"] == "naip":
+                AERIAL_WANTS.extend((view_box(e.data["cam"], 1.5), e.data[side]) for side in ("before", "after")
+                                    if not e.data[side].startswith("topo:"))
     if pictures and style == "satellite":
         # A single-day date on a wide view: that day's MODIS image over Blue Marble (whose coasts date from 2004),
         # e.g. a shrinking sea's present shoreline. Windows and close views stay with Sentinel-2 below.

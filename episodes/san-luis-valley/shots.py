@@ -110,11 +110,11 @@ ASK = {k: t for k, t in __import__("re").findall(r"^(P\d+):.*\n+\[ASK card: \"(.
 
 # ================================================================== Hook
 P("P0",
-  satm(0, v(near(-105.503, 37.254, 0.075), date=A23),
+  satm(0, v(near(-105.503, 37.254, 0.075), date=A23, streets={"file": "file:loop_streets.geojson", "seconds": 2.6}),
        step("and you would think", view=LOOPS, date=A23),
        step("There are straight streets", view=near(-105.5035, 37.2515, 0.032), date=A23),
        step("and even an Eleventh", view=near(-105.5035, 37.2515, 0.032), date=A23, places=[place("Eleventh", -105.5064, 37.2509, "Eleventh Street", "site")]),
-       step("but the houses are", view=near(-105.5035, 37.2515, 0.032), date=A23, callouts=[call(-105.4955, 37.2475, "NO HOUSES", None, "red")])),
+       step("but the houses are", view=near(-105.5035, 37.2515, 0.032), date=A23, clear=True, callouts=[call(-105.5035, 37.2515, "NO HOUSES", None, "red")])),
   ph("This valley has more", "road_blanca", None),
   satm("and the plots along", v(GRID, date=A23)),
   satm("and most of the", v(HILLS, date=A23)),

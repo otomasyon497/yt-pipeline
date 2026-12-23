@@ -6,11 +6,14 @@ photographs are public domain (USDA). Run after `run.py prepare <slug>` (a test 
 
     python tools/naip_store.py salton-fix            # copies the views used by that preparation, lists their sizes
     python tools/naip_store.py salton-fix --dry      # only lists them
+    python tools/naip_store.py <slug> --collect      # the whole episode in a few minutes: its real camera stops (voice needed),
+                                                     # no other picture is made; fetches and stores what is missing
 """
 import json
 import re
 import shutil
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -35,10 +38,35 @@ def used_keys(slug: str) -> dict[str, list[int]]:
     return found
 
 
+def collect(slug: str) -> dict[str, list[int]]:
+    """Fetches every aerial view of the episode, three at a time; {key: flight years}."""
+    import maps
+    import naip
+    import run
+    run.prepare(slug, names_only=True)
+    wants = list(dict.fromkeys((tuple(b), day) for b, day in maps.AERIAL_WANTS))
+    print(f"{len(wants)} aerial views", flush=True)
+    tmp = ROOT / "build" / slug / "names" / "aerial"
+
+    def one(job):
+        i, (box, day) = job
+        try:
+            return naip.mosaic(box, round(1.5 * maps.WIDTH), tmp / f"{i}.webp", None, window=day)
+        except Exception as exc:  # noqa: BLE001  (named below; the others go on)
+            lon, lat = maps.geo.unmerc((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+            print(f"  FAILED ({lon:.4f}, {lat:.4f}) {day}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+            return None
+    with ThreadPoolExecutor(3) as ex:
+        got = list(ex.map(one, enumerate(wants)))
+    print(f"{sum(g is not None for g in got)} of {len(wants)} have a photograph")
+    shutil.rmtree(tmp, ignore_errors=True)
+    return {g["key"]: g["years"] for g in got if g}
+
+
 def main() -> None:
     slug, dry = sys.argv[1], "--dry" in sys.argv
     total = 0
-    for key, years in used_keys(slug).items():
+    for key, years in (collect(slug) if "--collect" in sys.argv else used_keys(slug)).items():
         src, out = Path(CACHE_DIR) / "naip" / f"{key}.jpg", STORE / f"{key}.jpg"
         if not src.exists():
             print(f"  {key[:10]}  {years}  {'already stored' if out.exists() else 'NOT in the cache'}")

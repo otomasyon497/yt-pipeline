@@ -153,19 +153,24 @@ TIGER = "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_{}_roads.zip"
 MAIN = ("S1100", "S1200")  # interstates, US and state highways: the net grows out of them
 
 
+def roads_zip(county: str) -> Path:
+    """The Census road file of a county (five-digit FIPS), downloaded once."""
+    import urllib.request
+    zf = CACHE_DIR / "tiger" / f"tl_2025_{county}_roads.zip"
+    if not zf.exists():
+        zf.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(TIGER.format(county), timeout=90) as r:
+            zf.write_bytes(r.read())
+    return zf
+
+
 def _streets(m, dst: Path) -> list[dict]:
     """Every road of the county once (TIGER lists a road again for each of its names), in the order it is drawn: by the way
     along the roads from the nearest main road. roads.npy holds x0, y0, x1, y1 (0..1 of the frame), miles so far, main or not."""
     import heapq
-    import urllib.request
     import shapefile
     from pyproj import Geod
-    zf = CACHE_DIR / "tiger" / f"tl_2025_{m.county}_roads.zip"
-    if not zf.exists():
-        zf.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(TIGER.format(m.county), timeout=90) as r:
-            zf.write_bytes(r.read())
-    rd = shapefile.Reader(str(zf))
+    rd = shapefile.Reader(str(roads_zip(m.county)))
     names = [f[0] for f in rd.fields[1:]]
     seg: dict = {}
     for s in rd.iterShapeRecords():

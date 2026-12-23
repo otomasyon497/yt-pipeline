@@ -72,7 +72,10 @@ export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: num
 export type CalloutEl = Base & {kind: 'callout'; x: number; y: number; value: string; label: string | null; from: number | null; tint: 'white' | 'red' | 'blue' | 'gold' | 'teal'};
 // A measuring line a -> b (unit Mercator floats) with end ticks and its length, drawn over `draw` frames.
 export type MeasureEl = Base & {kind: 'measure'; from: [number, number]; to: [number, number]; label: string; draw: number};
-export type MapElement = HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | LivingEl | TrueSizeEl | CompareEl | ContextEl | CalloutEl | MeasureEl;
+// Streets of a close view as a net of light over its photograph: whole numbers at the net's own (finer) scale q; late = the part of
+// the drawing time after which each line starts, span = the largest of them.
+export type StreetsEl = Base & {kind: 'streets'; q: number; lines: number[][]; late: number[]; span: number; tint: Tint; draw: number; veil: number};
+export type MapElement = StreetsEl | HighlightEl | PlaceEl | RouteEl | ArrowEl | ChoroplethEl | LivingEl | TrueSizeEl | CompareEl | ContextEl | CalloutEl | MeasureEl;
 
 // hypso: height-coloured shaded relief (pipeline/terrain.py, script.map_terrain), the picture of views up to ~16 degrees
 export type Raster = {src: string; x0: number; y0: number; x1: number; y1: number; layer: 'day' | 'modis' | 's2' | 'hypso' | 'rain' | 'night' | 'relief'; px: number};

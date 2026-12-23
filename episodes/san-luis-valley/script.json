@@ -40,7 +40,11 @@
            "lat": 37.254,
            "span": 0.075
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:loop_streets.geojson",
+           "seconds": 2.6
+          }
          },
          {
           "at": "and you would think",
@@ -86,11 +90,12 @@
            "span": 0.032
           },
           "date": "2023-01-01/2023-12-31",
+          "clear": true,
           "callouts": [
            {
             "where": [
-             -105.4955,
-             37.2475
+             -105.5035,
+             37.2515
             ],
             "value": "NO HOUSES",
             "color": "red"

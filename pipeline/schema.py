@@ -229,6 +229,22 @@ class Measure(BaseModel):
     unit: Literal["m", "km", "mi", "ft"] = "m"
 
 
+class Streets(BaseModel):
+    """The streets of a close view as a net of light over its aerial photograph (San Luis Valley's opening, 2026-12-23: thin dirt
+    roads in a beige plain did not read at a glance). The net grows out of the middle of the view, the photograph is a little
+    darker under it, and both go back to normal with the step that says "clear": the empty land is the answer."""
+    file: str  # "file:<name>.geojson" (episode geo/), lines only: tools/streets_geo.py cuts them out of the Census road file
+    color: Tint = "accent"
+    seconds: float = Field(2.0, ge=0.5, le=8)  # time until the last street is there
+    veil: float = Field(0.4, ge=0, le=0.7)  # how much darker the photograph is under the net
+
+    @model_validator(mode="after")
+    def _file(self):
+        if not (self.file.startswith("file:") and self.file.endswith(".geojson")):
+            raise ValueError("streets.file must be 'file:<name>.geojson'")
+        return self
+
+
 class View(BaseModel):
     lon: float
     lat: float
@@ -318,6 +334,7 @@ class MapStep(BaseModel):
     true_size: Optional[TrueSize] = None
     callouts: list[Callout] = Field(default_factory=list)  # numbers / words written on the map
     measures: list[Measure] = Field(default_factory=list)  # measuring lines with their length
+    streets: Optional[Streets] = None  # the streets of a close view as a net of light (needs the step's view)
     # night = VIIRS city lights; rain = normal yearly rain and snow in seven classes with a legend (rain.py; the 48 states)
     layer: Optional[Literal["day", "night", "rain"]] = None
     # "YYYY-MM-DD": imagery of that day (events; on views wider than 2 degrees a MODIS image of that day, so the
@@ -334,6 +351,8 @@ class MapStep(BaseModel):
             raise ValueError("a map step takes only one of focus / view / world")
         if self.compare and not self.view:
             raise ValueError("map step 'compare' needs a 'view' (the before/after imagery is fetched for it)")
+        if self.streets and not self.view:
+            raise ValueError("map step 'streets' needs a 'view' (the net grows out of its middle)")
         if self.date:
             if not (self.focus or self.view):
                 raise ValueError("map step 'date' needs a focus or view (the imagery is fetched for that view)")

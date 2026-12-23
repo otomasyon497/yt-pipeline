@@ -30,7 +30,7 @@ import {ICONS} from './icons';
 import {LivingAreas, LivingPanel, livingBox} from './Living';
 import {apart, boxOf, lineHitsBox, lineHolds, linesCross, overlaps, placeLabels, textWidth, type Blocked, type Box, type LabelLine, type LabelReq, type Placement, type Span} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
-import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, TrueSizeEl} from './types';
+import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, StreetsEl, TrueSizeEl} from './types';
 
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
 const smooth = (a: number, b: number, t: number) => {
@@ -612,6 +612,14 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				if (el.kind === 'route') {
 					const r = decode(el.pts, q);
 					return {line: r.pts, cum: cumulative(r.pts)};
+				}
+				if (el.kind === 'streets') {
+					return {
+						net: el.lines.map((l) => {
+							const pts = decode(l, el.q).pts;
+							return {line: pts, cum: cumulative(pts)};
+						}),
+					};
 				}
 				if (el.kind === 'truesize') return {mover: sphereMover(el.from, el.to)};
 				return {};
@@ -1316,6 +1324,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					),
 				)}
 				{data.elements.map((el, i) =>
+					el.kind === 'streets' && visible[i] > 0 ? (
+						<StreetNet key={i} el={el} net={(decoded[i] as {net: Net}).net} xf={xf} style={style} frame={frame} fade={visible[i]} />
+					) : null,
+				)}
+				{data.elements.map((el, i) =>
 					el.kind === 'truesize' && visible[i] > 0 ? (
 						<TrueSize key={i} el={el} mover={(decoded[i] as {mover: ReturnType<typeof sphereMover>}).mover} xf={xf} style={style} frame={frame} fade={visible[i]} />
 					) : null,
@@ -1744,6 +1757,36 @@ const Route: React.FC<{el: RouteEl; line: {line: Float64Array; cum: Float64Array
 			<path d={d} fill="none" stroke={color} strokeWidth={5 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
 			<path d={d} fill="none" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1.6 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
 			<circle cx={hx} cy={hy} r={(p < 1 ? 9 : 8) * S} fill={color} stroke="#ffffff" strokeWidth={3} />
+		</g>
+	);
+};
+
+type Net = {line: Float64Array; cum: Float64Array}[];
+
+// Streets as a net of light over a photograph that is a little darker under it; it grows out of the middle of the view.
+const StreetNet: React.FC<{el: StreetsEl; net: Net; xf: Xf; style: MapStyle; frame: number; fade: number}> = ({el, net, xf, style, frame, fade}) => {
+	// On a video's first frame the net has begun already: that frame has to say what the picture is.
+	const head = el.in <= 0 ? 0.24 : 0;
+	const t = clamp01(head + ((1 - head) * (frame - el.in)) / el.draw);
+	let d = '';
+	net.forEach((l, k) => {
+		const p = clamp01((t - el.late[k]) / (1 - el.span));
+		if (p > 0) d += linePath(partialLine(l.line, l.cum, 1 - (1 - p) * (1 - p)).pts, xf);
+	});
+	const color = style.tints[el.tint];
+	const line = {d, fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round'} as const;
+	return (
+		<g opacity={fade}>
+			<rect x={0} y={0} width={W} height={H} fill={style.dim} opacity={el.veil * clamp01(t * 3)} />
+			{d ? (
+				<>
+					<path {...line} stroke={style.labelHalo} strokeOpacity={0.5} strokeWidth={9 * S} />
+					<path {...line} stroke={color} strokeOpacity={0.12} strokeWidth={26 * S} />
+					<path {...line} stroke={color} strokeOpacity={0.26} strokeWidth={14 * S} />
+					<path {...line} stroke={color} strokeWidth={4.6 * S} />
+					<path {...line} stroke="#ffffff" strokeOpacity={0.6} strokeWidth={1.7 * S} />
+				</>
+			) : null}
 		</g>
 	);
 };

@@ -365,6 +365,18 @@
       {
        "type": "photo",
        "at": 0,
+       "photo": "File:The Province of New Jersey, Divided into East and West, commonly called The Jerseys. LOC 74692203 (cropped).jpg",
+       "on_screen_text": "New Jersey on a map of 1777",
+       "photo_crop": [
+        0.0,
+        0.36,
+        1.0,
+        0.86
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "and most of them",
        "photo": "File:PSM V85 D349 Typical pine barrens of pitch pine near lakehurst nj.png",
        "photo_restore": true,
        "on_screen_text": "Pines near Lakehurst, 1914",
@@ -376,9 +388,20 @@
        ]
       },
       {
-       "type": "photo",
-       "at": "so they gave this",
-       "photo": "File:MISSING barrens_map"
+       "type": "stat",
+       "at": "like a warning sign",
+       "stat": {
+        "value": "PINE BARRENS",
+        "label": "barren: soil where crops do not grow",
+        "source": ""
+       },
+       "backdrop": "File:The forestal conditions and silvicultural prospects of the coastal plain of New Jersey, with remarks in reference to other regions and kindred subjects (1900) (14783282862).jpg",
+       "backdrop_crop": [
+        0.01,
+        0.01,
+        0.99,
+        0.97
+       ]
       },
       {
        "type": "map",
@@ -1070,19 +1093,26 @@
       {
        "type": "photo",
        "at": "It drank from the",
+       "photo": "File:HINTON(1834) 2.468 Fair Mount waterworks, Philadelphia.jpg",
+       "on_screen_text": "Philadelphia's waterworks on the Schuylkill, 1834",
+       "photo_crop": [
+        0.03,
+        0.035,
+        0.97,
+        0.955
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "and typhoid took more",
        "photo": "File:PH(1897) p32 PANORAMA FROM LEMON HILL OBSERVATORY, FAIRMOUNT PARK.jpg",
-       "on_screen_text": "The Schuylkill in Philadelphia, 1897",
+       "on_screen_text": "The river and the city, 1897",
        "photo_crop": [
         0.012,
         0.02,
         0.988,
         0.975
        ]
-      },
-      {
-       "type": "photo",
-       "at": "and typhoid took more",
-       "photo": "File:MISSING typhoid"
       },
       {
        "type": "photo",
@@ -2570,12 +2600,27 @@
       {
        "type": "photo",
        "at": "It had not, but",
-       "photo": "File:MISSING bomarc_burned"
+       "photo": "File:CIM-10 Bomarc missile on launch pad.jpg",
+       "on_screen_text": "A missile of the same kind"
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "The Air Force covered",
-       "photo": "File:MISSING bomarc_site"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -74.4402,
+           "lat": 40.0362,
+           "span": 0.0122
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true,
+        "names": false
+       }
       },
       {
        "type": "stat",
@@ -8377,7 +8422,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING burned_forest"
+       "photo": "File:New Jersey Pine Barrens Ablaze (154217 - wide oli2 20250423 lrg).jpg",
+       "on_screen_text": "The Jones Road fire, April 2025"
       },
       {
        "type": "chart",
@@ -8581,10 +8627,10 @@
        "photo": "File:MISSING smoke_pines"
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "or one enormous fire",
-       "photo": "File:New Jersey Pine Barrens Ablaze (154217 - wide oli2 20250423 lrg).jpg",
-       "on_screen_text": "The Jones Road fire, April 23, 2025"
+       "film": "File:Jones Road Fire Burns Over Multiple Days (CIRA 2025-04-24 - nolabels).webm",
+       "film_start": 6.0
       }
      ],
      "ask": {

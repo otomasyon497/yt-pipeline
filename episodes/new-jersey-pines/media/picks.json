@@ -533,5 +533,23 @@
  },
  "capitol_day": {
   "file": "File:NJ State House.JPG"
+ },
+ "waterworks": {
+  "file": "File:HINTON(1834) 2.468 Fair Mount waterworks, Philadelphia.jpg",
+  "crop": [
+   0.03,
+   0.035,
+   0.97,
+   0.955
+  ]
+ },
+ "nj1777": {
+  "file": "File:The Province of New Jersey, Divided into East and West, commonly called The Jerseys. LOC 74692203 (cropped).jpg",
+  "crop": [
+   0.0,
+   0.36,
+   1.0,
+   0.86
+  ]
  }
 }

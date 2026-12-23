@@ -2322,3 +2322,11 @@ comment. Audio of the long render was never checked. No further work planned unl
 - New Jersey map shapes made: episodes/new-jersey-pines/geo/make_regions.py (raw files in .cache/geo/njp, never committed: the Pinelands Commission's own files may not be passed on; our two lines are a simplified drawing of 400 m tolerance).
   Next: pictures (Commons, LoC, NASA, Air Force), then shots on the recorded words, checks, one render.
 - The user got the path of San Luis Valley's video (asked three times: answers written between tool calls do not reach them: answer in the last message of the turn).
+- 2026-12-23 11:47 TR: NEW JERSEY pictures, state of the search:
+  - Voice checked by a transcript: 97 % the same words, no sentence skipped or misread. build/njp/words.py P0 P1 ... prints when each sentence is spoken.
+  - OPENING PICTURE FOUND: NASA iss024e016051 (27 Aug 2010, night, New York, Philadelphia, Atlantic City and the dark hole between them, closed by the lights of the shore). It is upside down (south on top): plan = warp it
+    onto the map (ground control points) and use it as the map's picture, so that names and the outline of the three townships sit exactly on it. Full size (4288 px) at eol.jsc.nasa.gov, 1600 px in NASA's library.
+    Second: iss072e402101 (22 Dec 2024, 3:30 am, New York + Philadelphia + shore, north up).
+  - LIVING MAP planned (P31 1930 -> 1980, P49 1980 -> 2025): people per square mile of all 564 towns, dark -> amber like lights going on; needs a second look ("density") in Living.tsx / maps.py _living / schema Living.
+    Numbers: build/njp/pop3090.json (state table 1930-1990, web.archive.org poptrd6.htm), build/njp/cousubs.json (2020, 2025).
+  - Commons answers 429 when asked twice at once: build/njp/catlist.py runs one request at a time (list c running: build/njp/pics/c.txt + c.json).

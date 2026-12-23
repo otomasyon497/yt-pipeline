@@ -318,9 +318,9 @@ P("P26",
   ask=("Would you want to", ASK["P26"]))
 P("P27",
   signs(0, [sg(**SAND, stamp="In part"), sg(**RICH, stamp="Guilty"), sg(**FOLK, stamp="Cleared"), sg(**ARMY, at="the military goes on", stamp="Guilty", stamp_at="it needs the dark")], T, 2),
-  satm("But in the 1960s", {"view": near(-74.5, 39.73, 0.85), "compare": {"before": "topo:DE_Wilmington_463183_1966_250000", "after": "2024-06-01/2024-10-10", "source": "landsat", "label_after": "2024",
+  satm("But in the 1960s", {"view": near(-74.6, 39.73, 0.72), "compare": {"before": "topo:DE_Wilmington_463183_1966_250000", "after": "2024-06-01/2024-10-10", "source": "landsat", "label_after": "2024",
                                                                         "until": "and these people did", "seconds": 1.8}},
-       step("and these people did", view=near(-74.5, 39.73, 0.85))))
+       step("and these people did", view=near(-74.6, 39.73, 0.72))))  # one Landsat day covers 1.5 x this view, no wider
 # ================================================================== 5. A City for a Quarter of a Million
 PLAN = f("airport_plan", "accent")
 P("P28",

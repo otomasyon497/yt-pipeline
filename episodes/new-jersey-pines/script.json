@@ -2910,9 +2910,9 @@
         "steps": [
          {
           "view": {
-           "lon": -74.5,
+           "lon": -74.6,
            "lat": 39.73,
-           "span": 0.85
+           "span": 0.72
           },
           "compare": {
            "before": "topo:DE_Wilmington_463183_1966_250000",
@@ -2926,9 +2926,9 @@
          {
           "at": "and these people did",
           "view": {
-           "lon": -74.5,
+           "lon": -74.6,
            "lat": 39.73,
-           "span": 0.85
+           "span": 0.72
           }
          }
         ],

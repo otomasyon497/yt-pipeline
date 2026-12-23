@@ -4396,9 +4396,6 @@
          },
          {
           "at": "Everyone who came later,",
-          "highlight": [
-           "file:region.geojson@neutral:quiet"
-          ],
           "places": [
            {
             "name": "San Luis",
@@ -4417,12 +4414,21 @@
             "value": "NO. 1",
             "color": "blue",
             "label": "THE OLDEST CLAIM TO WATER"
+           },
+           {
+            "where": [
+             -105.97,
+             37.8
+            ],
+            "value": "LATER",
+            "color": "white",
+            "label": "EVERYONE ELSE"
            }
           ],
           "view": {
-           "lon": -106.437,
-           "lat": 37.598,
-           "span": 6.926
+           "lon": -105.75,
+           "lat": 37.45,
+           "span": 2.4
           }
          }
         ],

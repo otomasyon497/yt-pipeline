@@ -823,18 +823,29 @@ def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
         part = geo.to_unit(g).intersection(view)
         if part.is_empty:
             continue
-        if painted is not None:
-            rest = part.difference(painted)
-            if rest.area > 0.2 * part.area:  # else the state itself is painted: its name belongs there
-                part = rest
-        poly = max(getattr(part, "geoms", [part]), key=lambda q: q.area)
-        if poly.geom_type != "Polygon":
-            continue
         name = (p.get("name_en") or p.get("name") or "").upper()
-        pb = poly.bounds
-        if (pb[2] - pb[0]) * k < len(name) * 17 * UI_SCALE + 60 or (pb[3] - pb[1]) * k < 70 * UI_SCALE:
-            continue  # too little of it on screen for its name
-        pt = polylabel(poly, tolerance=(x1 - x0) / 400)
+
+        def spot(land):
+            """The middle of the biggest piece of `land`, None when its name does not fit there."""
+            poly = max(getattr(land, "geoms", [land]), key=lambda q: q.area)
+            if poly.geom_type != "Polygon":
+                return None
+            pb = poly.bounds
+            if (pb[2] - pb[0]) * k < len(name) * 17 * UI_SCALE + 60 or (pb[3] - pb[1]) * k < 70 * UI_SCALE:
+                return None  # too little of it on screen for its name
+            return poly, polylabel(poly, tolerance=(x1 - x0) / 400)
+
+        found = spot(part)
+        if found and painted is not None:
+            half_w, half_h = (len(name) * 8.5 + 12) * UI_SCALE / k, 24 * UI_SCALE / k
+            at = found[1]
+            if painted.intersects(shapely.box(at.x - half_w, at.y - half_h, at.x + half_w, at.y + half_h)):
+                rest = part.difference(painted)
+                if rest.area > 0.2 * part.area:  # else the state itself is painted: its name belongs there
+                    found = spot(rest)
+        if found is None:
+            continue
+        poly, pt = found
         out.append((poly.area, name, pt.x, pt.y, a3))
     return sorted(out, reverse=True)[:_state_limit(span)]
 

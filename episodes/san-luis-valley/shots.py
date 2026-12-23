@@ -375,7 +375,8 @@ P("P40",
        step("The first families came", view=near(-105.425, 37.197, 0.036), date=A23, callouts=[call(-105.4325, 37.2020, "1851", "THE FIRST FAMILIES", "gold")])),
   ph("On the tenth of", "ditch_green", "An irrigation ditch in the San Luis Valley"),
   m("In Colorado the oldest", v(near(-105.75, 37.45, 2.4), places=[SANLUIS], callouts=[call(-105.42, 37.40, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")]),
-    step("Everyone who came later,", highlight=[REGQ], places=[SANLUIS], callouts=[call(-105.42, 37.40, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")])))
+    step("Everyone who came later,", places=[SANLUIS], callouts=[call(-105.42, 37.40, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue"),
+                                                                     call(-105.97, 37.80, "LATER", "EVERYONE ELSE", "white")])))
 P("P41",
   satm(0, v(near(-105.448, 37.2005, 0.080), date=A23, routes=[way(LINES["ditch"], "THE PEOPLE'S DITCH", "blue", 2.4)])),
   ph("A narrow strip of", "meadow", "Near San Luis"),

@@ -73,6 +73,10 @@ const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, n
 };
 const INSIDE_PAD = 26 * S; // clear water / land a name needs around it to go inside its region
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
+// An area smaller than one drawing tile (about 288 px high) got pale copies of itself in the tiles above and below: the browser
+// draws small shapes of a mask from a shared store (San Luis Valley 3:18, the valley three times over Colorado and Wyoming,
+// 2026-12-23). A speck far outside the frame makes the shape count as a big one, and it is drawn where it belongs.
+const FAR_SPECK = ' M-20000 -20000h2v2h-2z';
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
 // An image narrower than the frame is a patch, whatever is under it: a close view's image must not sit on a wider view.
@@ -1208,7 +1212,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 								{highlights
 									.filter((h) => h.el.dim || h.el.tint)
 									.map((h) => (
-										<path key={h.i} d={pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true)} fill="#000000" />
+										<path key={h.i} d={pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true) + FAR_SPECK} fill="#000000" />
 									))}
 							</mask>
 						</defs>

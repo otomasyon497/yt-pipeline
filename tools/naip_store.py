@@ -13,6 +13,7 @@ import json
 import re
 import shutil
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -50,12 +51,16 @@ def collect(slug: str) -> dict[str, list[int]]:
 
     def one(job):
         i, (box, day) = job
-        try:
-            return naip.mosaic(box, round(1.5 * maps.WIDTH), tmp / f"{i}.webp", None, window=day)
-        except Exception as exc:  # noqa: BLE001  (named below; the others go on)
-            lon, lat = maps.geo.unmerc((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
-            print(f"  FAILED ({lon:.4f}, {lat:.4f}) {day}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
-            return None
+        for wait in (10, 30, 60, None):  # a break of the line must not cost a picture (one of 50, 2026-12-23)
+            try:
+                return naip.mosaic(box, round(1.5 * maps.WIDTH), tmp / f"{i}.webp", None, window=day)
+            except Exception as exc:  # noqa: BLE001  (named below; the others go on)
+                if wait is not None:
+                    time.sleep(wait)
+                    continue
+                lon, lat = maps.geo.unmerc((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)
+                print(f"  FAILED ({lon:.4f}, {lat:.4f}) {day}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+        return None
     with ThreadPoolExecutor(3) as ex:
         got = list(ex.map(one, enumerate(wants)))
     print(f"{sum(g is not None for g in got)} of {len(wants)} have a photograph")

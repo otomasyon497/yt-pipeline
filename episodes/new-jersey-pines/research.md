@@ -53,7 +53,10 @@ then an airport city nearly came, then a law passed at 3:12 in the morning. Toda
 - W3 1873 first purchases (Wikipedia, from the Pinelands Alliance); 1878 "proposes exporting Pinelands water to Philadelphia" (state timeline), 1884 law; died 1909; 1915 referendum: 1 million dollars refused
   (Press of Atlantic City 27 July 2013, via Wikipedia); Wharton State Forest named 30 December 1954; 1956 second purchase, 96,000 acres in all for 3 million dollars (Pinelands Alliance PDF, via Wikipedia).
   State timeline: "1955, 100,000-acre Wharton Tract". Say: "in the middle of the 1950s". So a failed water plan kept a hundred thousand acres in one piece: the heart of today's forest.
-- K2 1913, James Fielder, acting governor, to a newspaper after a visit to Burlington County: "the state must segregate and sterilize these people" (search text of thesunpapers.com 2 June 2021; NOT on the patch.com page: read the sunpapers page and the Asbury Park Press of 27 March 2014 first); elected
+- W4 The law of 1884: illegal "to convey any state waters beyond the borders of the state" (inquirer.com 27 March 2023, after the historian Arthur Holst); Wharton's plan: canals and lakes, a pipe under the Delaware
+  River. The 1915 vote: Chapter 396 of the Laws of 1915 let the State Water-Supply Commission buy the Wharton land for "potable water" with a 1,000,000 dollar bond, if the voters agreed (NJ State Library, dspace);
+  they did not (Press of Atlantic City 2013). The state's first purchase: 30 December 1954 (nj.gov Wharton 50th proclamation). [ok]
+- K2 1913, James Fielder, acting governor, to a newspaper after a visit to Burlington County: "the state must segregate and sterilize these people" (thesunpapers.com 2 June 2021, after a newspaper interview of 1913, author William J. Lewis; the original paper not found: say "told a newspaper" and name no paper); elected
   governor on 4 Nov 1913 (nga.org). [open]
 - B1 Elizabeth White of Whitesbog paid the people of the pines for wild bushes with the biggest berries; with Frederick Coville of the USDA the first farmed blueberries were sold in 1916 ("Tru-Blu-Berries").
   usda.gov/node/16002; nj.gov whitesbogvillage; npr.org 4 Aug 2015. [ok] She printed flyers, gave each picker a gauge, jars and labels, paid 1 to 3 dollars a marked

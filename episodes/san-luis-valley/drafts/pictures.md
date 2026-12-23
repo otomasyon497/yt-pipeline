@@ -30,3 +30,20 @@ Sheets: build/slv_pics/s1-s3.jpg (names in list.json). Use each once. Captions s
 
 STILL MISSING (search running): alligators (have 2 PD files), potato harvest / field, center pivot from the ground, Denver suburbs, Malcolm Forbes, FTC building, city apartment 1960s-70s,
 water hauling, off-grid home, sheep, firewood, bison, long fence, Colorado Supreme Court, stupa / temple at Crestone, ditch cleaning.
+
+## Found later (2026-12-23, all PD / CC0 / CC BY; "find" = build/slv_pics/list_find.json)
+- P9 pivot: "Center pivot irrigation in Colorado.JPG" CC BY 4.0 (check where it stands) ; "PivotWithDrops.JPG" PD
+- P29 FTC: "Federal Trade Commission Building.jpg" PD (6031x4791) or "ApexBuildingHighsmith.jpg" PD ; P37: category "Interior of the Ralph L. Carr Colorado Judicial Center" (3 usable: Colorado Supreme Court room)
+- P38 bison: "Bison with Calves, Dunes in Background (12658347513).jpg" (Great Sand Dunes; say "bison near the dunes", not the ranch of the case) ; "Bison at South Twin Lake (35466380512).jpg"
+- P20: "Alpenglow on Dunes and Mount Herard (27390082818).jpg"
+
+## Aerial views checked (NAIP 2023, build/slv_pics/aer2.jpg)
+- Circles near Center: -106.02,37.72 span 0.22: hundreds of circles, but brown in September -> take Sentinel-2 of July ("green circles")
+- SAN LUIS, LA VEGA AND THE LONG STRIPS: -105.42,37.185 span 0.07 (town at the top, common meadow in the middle, strips to the south-east): P34, P40 ; strips at San Pablo: -105.40,37.15 span 0.05
+- Highlands Ranch, Douglas County: -104.955,39.54 span 0.05: curved streets FULL of houses = the opposite of the empty streets (P22)
+- -105.8765,37.6885 is a solar farm, NOT the alligator farm
+
+## Shapes ready (geo/): new_jersey_over (true size over the counties), delaware_over (true size on the valley floor), park (NPS), refuge (Baca NWR 92,991 acres = the ranch today), lines.json (rio_valley, rio_full)
+Villages (USGS names): San Luis -105.4239,37.2009 ; San Pablo -105.397,37.1492 ; Chama -105.3749,37.1629 ; Los Fuertes -105.377,37.1335 ; San Acacio -105.5645,37.2139 ; Garcia -105.5372,37.0042 ;
+Center -106.1088,37.7508 ; Mosca -105.8752,37.6488 ; Hooper -105.8777,37.7446 ; Monte Vista -106.1481,37.5792 ; Alamosa -105.877,37.4681 ; Fort Garland -105.4339,37.4289 ; Blanca -105.5075,37.4385 ; Crestone -105.6997,37.9964
+- Alligator farm (OpenStreetMap): -105.8709,37.7052 (9162 Lane 9 North, Mosca) -> from_map place for "Co mosca gator farm1.jpg"

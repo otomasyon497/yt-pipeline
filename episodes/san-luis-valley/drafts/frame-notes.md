@@ -21,4 +21,10 @@ Motif (new): the gold net (`streets`) = what was drawn and sold; the net goes ou
 | 10:03 | P31 800 people | beige, no house to see | photograph of a home out there |
 | 10:27 | P32 "After all this" | beige | photograph |
 
-Sheets c01-c06 (0:00-10:45) looked at; c07-c10 still to do (build/slv_pics/sb/c07.jpg ...).
+| 13:51 | P41 "That little ditch also answers" | dull green-brown aerial, second one of the same town in 10 s | photograph, or stay on the ditch picture |
+| 14:05 | P41 "never find on a lot in the desert" | beige | net (a lot in the desert), or a photograph of an empty lot |
+| 14:32 | P42 | check the names: "THE LAND" may be printed twice | look at the big frame (storyboard_17) |
+| 16:03 | P47 "The next time you see an ad" | beige | net: the opening comes back (callback) |
+
+All ten sheets looked at (0:00-16:21). Everything not in the table is right: places, names, charts, living map, cards.
+Order of work: table -> validate.py + build_script -> `naip_store.py --collect` (new views) -> `run.py names` -> commit + push -> ONE full render.

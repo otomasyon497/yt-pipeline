@@ -13,6 +13,7 @@
  "photo_upscale": true,
  "photo_motion": "kenburns",
  "devices": true,
+ "end_screen_related": "ZWFjF4tT0jM",
  "sources": [
   "episodes/san-luis-valley/research.md and factcheck.md",
   "Counties, people, homes and roads: US Census Bureau; borders and rivers: Natural Earth; weather: NOAA normals 1991-2020; heights: USGS 3DEP; aerial photographs: USDA NAIP; the 1863 promise: Lobato v. Taylor, Colorado Supreme Court 2002"
@@ -34,6 +35,15 @@
        "map": {
         "steps": [
          {
+          "view": {
+           "lon": -105.503,
+           "lat": 37.254,
+           "span": 0.075
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "and you would think",
           "view": {
            "lon": -105.503,
            "lat": 37.253,
@@ -95,7 +105,13 @@
       {
        "type": "photo",
        "at": "This valley has more",
-       "photo": "File:Colorado State Highway 159.JPG"
+       "photo": "File:Colorado State Highway 159.JPG",
+       "photo_crop": [
+        0.035,
+        0,
+        0.965,
+        1
+       ]
       },
       {
        "type": "map",
@@ -422,7 +438,13 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:San Luis Creek (Colorado).JPG"
+       "photo": "File:San Luis Creek (Colorado).JPG",
+       "photo_crop": [
+        0,
+        0.017,
+        1,
+        0.983
+       ]
       },
       {
        "type": "board",
@@ -492,7 +514,13 @@
        "type": "photo",
        "at": "The first piece is",
        "photo": "File:Center, Colorado.JPG",
-       "on_screen_text": "Center, in the middle of the valley"
+       "on_screen_text": "Center, in the middle of the valley",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       }
      ]
     }
@@ -557,7 +585,13 @@
         -105.877,
         37.4681
        ],
-       "on_screen_text": "Alamosa"
+       "on_screen_text": "Alamosa",
+       "photo_crop": [
+        0,
+        0.019,
+        1,
+        0.981
+       ]
       },
       {
        "type": "map",
@@ -671,6 +705,34 @@
           ]
          },
          {
+          "at": "was the coldest place",
+          "places": [
+           {
+            "name": "Alamosa",
+            "lon": -105.877,
+            "lat": 37.4681,
+            "kind": "pin",
+            "label": "Alamosa"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -110.5,
+             36.6
+            ],
+            "value": "COLDEST",
+            "color": "blue",
+            "label": "PLACE IN THE UNITED STATES"
+           }
+          ],
+          "view": {
+           "lon": -104.2,
+           "lat": 39.4,
+           "span": 21.6
+          }
+         },
+         {
           "at": "The thermometer showed",
           "places": [
            {
@@ -710,7 +772,7 @@
       },
       {
        "type": "stat",
-       "at": "because one night in",
+       "at": "it went down to",
        "stat": {
         "value": "-50 °F",
         "label": "Alamosa, 28 January 1948",
@@ -729,28 +791,31 @@
         "steps": [
          {
           "view": {
-           "lon": -106.82,
-           "lat": 37.572,
-           "span": 6.264
-          },
-          "callouts": [
-           {
-            "where": [
-             -105.95,
-             37.72
-            ],
-            "value": "7,500 FT",
-            "color": "white",
-            "label": "THE VALLEY FLOOR"
-           }
-          ]
-         },
+           "lon": -106.38,
+           "lat": 37.588,
+           "span": 5.336
+          }
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The floor of the",
+       "photo": "File:Center city limit sign.JPG",
+       "on_screen_text": "Center: 7,645 feet above the sea"
+      },
+      {
+       "type": "map",
+       "at": "which is already two",
+       "map": {
+        "steps": [
          {
-          "at": "which is already two",
           "view": {
-           "lon": -105.9,
-           "lat": 38.896,
-           "span": 6.921
+           "lon": -105.75,
+           "lat": 38.939,
+           "span": 6.569
           },
           "places": [
            {
@@ -764,8 +829,8 @@
           "callouts": [
            {
             "where": [
-             -105.95,
-             37.72
+             -107.2,
+             38.1
             ],
             "value": "7,500 FT",
             "color": "white",
@@ -773,8 +838,8 @@
            },
            {
             "where": [
-             -103.9,
-             39.4
+             -103.85,
+             39.15
             ],
             "value": "5,280 FT",
             "color": "white",
@@ -790,7 +855,13 @@
        "type": "photo",
        "at": "and mountains stand around",
        "photo": "File:ISS-64 Snow-capped peaks, Rocky Mountains, Colorado.jpg",
-       "on_screen_text": "The San Luis Valley under snow, from the Space Station"
+       "on_screen_text": "The San Luis Valley under snow, from the Space Station",
+       "photo_crop": [
+        0,
+        0.05,
+        0.95,
+        1
+       ]
       },
       {
        "type": "profile",
@@ -917,12 +988,24 @@
       {
        "type": "photo",
        "at": "So if you had",
-       "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 117.jpg"
+       "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 117.jpg",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "photo",
        "at": "or the one that",
-       "photo": "File:Sanchez Reservoir.JPG"
+       "photo": "File:Sanchez Reservoir.JPG",
+       "photo_crop": [
+        0,
+        0.016,
+        1,
+        0.983
+       ]
       }
      ],
      "ask": {
@@ -937,7 +1020,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Co mosca gator farm1.jpg",
-       "on_screen_text": "At an alligator farm in the San Luis Valley"
+       "on_screen_text": "At an alligator farm in the San Luis Valley",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "map",
@@ -978,6 +1067,12 @@
        "from_map": [
         -105.8709,
         37.7052
+       ],
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
        ]
       },
       {
@@ -1115,7 +1210,8 @@
       {
        "type": "photo",
        "at": "and it is round",
-       "photo": "File:Center pivot irrigation in Colorado.JPG"
+       "photo": "File:Center pivot irrigation in Colorado.JPG",
+       "on_screen_text": "A sprinkler arm in Colorado"
       },
       {
        "type": "map",
@@ -1178,7 +1274,13 @@
        "type": "photo",
        "at": "The rest comes from",
        "photo": "File:Rio Grande Canal.JPG",
-       "on_screen_text": "The Rio Grande Canal"
+       "on_screen_text": "The Rio Grande Canal",
+       "photo_crop": [
+        0,
+        0.0,
+        1,
+        0.87
+       ]
       },
       {
        "type": "map",
@@ -1223,7 +1325,13 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:PivotWithDrops.JPG"
+       "photo": "File:PivotWithDrops.JPG",
+       "photo_crop": [
+        0,
+        0.038,
+        1,
+        0.913
+       ]
       },
       {
        "type": "map",
@@ -1232,9 +1340,17 @@
         "steps": [
          {
           "view": {
-           "lon": -106.015,
-           "lat": 37.774,
-           "span": 2.916
+           "lon": -105.99,
+           "lat": 37.784,
+           "span": 3.456
+          }
+         },
+         {
+          "at": "has lost about one",
+          "view": {
+           "lon": -106.15,
+           "lat": 37.72,
+           "span": 2.7
           },
           "callouts": [
            {
@@ -1323,7 +1439,8 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING farmer"
+       "photo": "File:Center Town Hall.JPG",
+       "on_screen_text": "The town hall in Center"
       },
       {
        "type": "map",
@@ -1375,7 +1492,13 @@
       {
        "type": "photo",
        "at": "It helped for a",
-       "photo": "File:Estrella, Colorado.JPG"
+       "photo": "File:2024-05-01 Great Sand Dunes National Park - 001.jpg",
+       "photo_crop": [
+        0,
+        0.0625,
+        1,
+        1
+       ]
       }
      ]
     },
@@ -1406,6 +1529,25 @@
           ]
          },
          {
+          "at": "the state can shut",
+          "callouts": [
+           {
+            "where": [
+             -106.05,
+             38.02
+            ],
+            "value": "BY FORCE",
+            "color": "red",
+            "label": "WELLS SHUT DOWN"
+           }
+          ],
+          "view": {
+           "lon": -106.05,
+           "lat": 37.74,
+           "span": 1.9
+          }
+         },
+         {
           "at": "and a hundred and",
           "callouts": [
            {
@@ -1432,13 +1574,29 @@
        "type": "photo",
        "at": "In the summer of",
        "photo": "File:The low-slung Alamosa County Courthouse in Alamosa, Colorado LCCN2015632594.tif",
-       "on_screen_text": "The county courthouse in Alamosa"
+       "from_map": [
+        -105.8705,
+        37.469
+       ],
+       "on_screen_text": "The county courthouse in Alamosa",
+       "photo_crop": [
+        0,
+        0.032,
+        1,
+        0.968
+       ]
       },
       {
        "type": "photo",
        "at": "over a plan that",
        "photo": "File:Rio Grande in Alamosa, Colorado.JPG",
-       "on_screen_text": "The Rio Grande in Alamosa"
+       "on_screen_text": "The Rio Grande in Alamosa",
+       "photo_crop": [
+        0,
+        0.08,
+        1,
+        0.88
+       ]
       }
      ]
     },
@@ -1446,8 +1604,35 @@
      "text": "On the last day, the judge told them that not everybody would be happy with his decision, and that \"we need to change the things we've been doing.\" When we finished this video, he had not decided yet. If you were that judge, what would you protect first, the farms that are there today, or the water that is left under them?",
      "shots": [
       {
-       "type": "quote",
+       "type": "map",
        "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.8705,
+           "lat": 37.4705,
+           "span": 0.03
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 8,
+          "view": {
+           "lon": -105.8705,
+           "lat": 37.4705,
+           "span": 0.03
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
+      },
+      {
+       "type": "quote",
+       "at": "and that we need",
        "quote": "We need to change the things we've been doing.",
        "author": "The judge, July 2026"
       },
@@ -1499,7 +1684,13 @@
       {
        "type": "photo",
        "at": "or the water that",
-       "photo": "File:Blanca Wetlands and Blanca Peak (29279068390).jpg"
+       "photo": "File:Blanca Wetlands and Blanca Peak (29279068390).jpg",
+       "photo_crop": [
+        0,
+        0.017,
+        1,
+        0.85
+       ]
       }
      ],
      "ask": {
@@ -1800,6 +1991,25 @@
           ]
          },
          {
+          "at": "Ever since, a share",
+          "callouts": [
+           {
+            "where": [
+             -109.6,
+             35.0
+            ],
+            "value": "A SHARE",
+            "color": "blue",
+            "label": "HAS TO FLOW ON"
+           }
+          ],
+          "view": {
+           "lon": -106.0,
+           "lat": 34.833,
+           "span": 23.686
+          }
+         },
+         {
           "at": "and in a very",
           "callouts": [
            {
@@ -1831,7 +2041,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Irrigation ditch in Conejos County, Colorado.JPG",
-       "on_screen_text": "An irrigation ditch in Conejos County"
+       "on_screen_text": "An irrigation ditch in Conejos County",
+       "photo_crop": [
+        0,
+        0.049,
+        1,
+        0.926
+       ]
       },
       {
        "type": "map",
@@ -1916,13 +2132,25 @@
        "type": "photo",
        "at": "and a Canadian businessman",
        "photo": "File:Baca NWR (50098269552).jpg",
-       "on_screen_text": "The land of the ranch, today a wildlife refuge"
+       "on_screen_text": "The land of the ranch, today a wildlife refuge",
+       "photo_crop": [
+        0,
+        0.033,
+        1,
+        0.866
+       ]
       },
       {
        "type": "photo",
        "at": "He talked about growing",
-       "photo": "File:MISSING quinoa",
-       "on_screen_text": "Quinoa"
+       "photo": "File:Quinua.JPG",
+       "on_screen_text": "Quinoa, here in Peru",
+       "photo_crop": [
+        0,
+        0.021,
+        1,
+        0.979
+       ]
       },
       {
        "type": "map",
@@ -2046,6 +2274,26 @@
             "label": "AS THESE FARMS PUMP TODAY"
            }
           ]
+         },
+         {
+          "at": "pump today, all of",
+          "view": {
+           "lon": -106.02,
+           "lat": 37.7,
+           "span": 0.4
+          },
+          "date": "2025-07-01/2025-08-10",
+          "callouts": [
+           {
+            "where": [
+             -106.14,
+             37.77
+            ],
+            "value": "AS MUCH",
+            "color": "gold",
+            "label": "AS THESE FARMS PUMP TODAY"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -2068,6 +2316,25 @@
        "at": 0,
        "photo": "File:Alamosa East, Colorado.JPG",
        "on_screen_text": "Alamosa"
+      },
+      {
+       "type": "map",
+       "at": "So people here were",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -106.012,
+           "lat": 37.712,
+           "span": 6.006
+          },
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ]
+         }
+        ],
+        "cut": true
+       }
       },
       {
        "type": "stat",
@@ -2134,7 +2401,13 @@
        "type": "photo",
        "at": "because its wells would",
        "photo": "File:Sangre de Cristo Creek.JPG",
-       "on_screen_text": "Sangre de Cristo Creek"
+       "on_screen_text": "Sangre de Cristo Creek",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       }
      ]
     },
@@ -2181,7 +2454,13 @@
       {
        "type": "photo",
        "at": "If the land could",
-       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 019.jpg"
+       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 019.jpg",
+       "photo_crop": [
+        0,
+        0.019,
+        1,
+        0.957
+       ]
       }
      ]
     },
@@ -2215,7 +2494,13 @@
         -105.56,
         37.76
        ],
-       "on_screen_text": "Great Sand Dunes"
+       "on_screen_text": "Great Sand Dunes",
+       "photo_crop": [
+        0,
+        0.009,
+        1,
+        0.947
+       ]
       },
       {
        "type": "map",
@@ -2309,12 +2594,24 @@
        "type": "photo",
        "at": 0,
        "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 146.jpg",
-       "on_screen_text": "Medano Creek, Great Sand Dunes"
+       "on_screen_text": "Medano Creek, Great Sand Dunes",
+       "photo_crop": [
+        0,
+        0.019,
+        1,
+        0.957
+       ]
       },
       {
        "type": "photo",
        "at": "you are looking out",
-       "photo": "File:Alpenglow on Dunes and Mount Herard (27390082818).jpg"
+       "photo": "File:Alpenglow on Dunes and Mount Herard (27390082818).jpg",
+       "photo_crop": [
+        0,
+        0.1,
+        1,
+        0.933
+       ]
       }
      ]
     },
@@ -2400,7 +2697,22 @@
            "lat": 39.54,
            "span": 0.05
           },
-          "date": "2023-01-01/2023-12-31"
+          "compare": {
+           "before": "topo:CO_Highlands%20Ranch_233289_1965_24000",
+           "after": "2023-01-01/2023-12-31",
+           "source": "naip",
+           "label_after": "2023",
+           "until": "place just south of",
+           "seconds": 1.6
+          }
+         },
+         {
+          "at": "place just south of",
+          "view": {
+           "lon": -104.955,
+           "lat": 39.54,
+           "span": 0.05
+          }
          },
          {
           "at": "and asked it for",
@@ -2433,9 +2745,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.28,
-           "lat": 37.788,
-           "span": 5.832
+           "lon": -106.38,
+           "lat": 37.717,
+           "span": 5.971
           },
           "highlight": [
            "file:region.geojson@neutral:quiet"
@@ -2469,9 +2781,9 @@
            }
           ],
           "view": {
-           "lon": -106.28,
-           "lat": 37.788,
-           "span": 5.832
+           "lon": -106.38,
+           "lat": 37.717,
+           "span": 5.971
           }
          }
         ],
@@ -2481,7 +2793,13 @@
       {
        "type": "photo",
        "at": "As far as we",
-       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 004.jpg"
+       "photo": "File:2024-05-03 Leaving Great Sand Dunes National Park - 004.jpg",
+       "photo_crop": [
+        0,
+        0.019,
+        1,
+        0.957
+       ]
       }
      ]
     },
@@ -2509,7 +2827,13 @@
       {
        "type": "photo",
        "at": "Somebody offers you more",
-       "photo": "File:Franklin Eddy Canal looking west.JPG"
+       "photo": "File:Franklin Eddy Canal looking west.JPG",
+       "photo_crop": [
+        0,
+        0.026,
+        1,
+        0.974
+       ]
       }
      ],
      "ask": {
@@ -2588,9 +2912,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.38,
-           "lat": 37.588,
-           "span": 5.336
+           "lon": -106.288,
+           "lat": 37.864,
+           "span": 5.152
           }
          },
          {
@@ -2721,14 +3045,20 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:MISSING apartment",
-       "on_screen_text": "New York City, 1970s"
+       "photo": "File:EAST RIVER AND MANHATTAN SKYLINE IN HEAVY SMOG - NARA - 548365 (restored).jpg",
+       "on_screen_text": "New York City, 1973"
       },
       {
        "type": "photo",
        "at": "with five acres of",
        "photo": "File:Trinchera Peak.jpg",
-       "on_screen_text": "Trinchera Peak, Costilla County"
+       "on_screen_text": "Trinchera Peak, Costilla County",
+       "photo_crop": [
+        0.046,
+        0,
+        0.954,
+        1
+       ]
       },
       {
        "type": "map",
@@ -2884,7 +3214,13 @@
       {
        "type": "photo",
        "at": "and if you wanted",
-       "photo": "File:Colorado State Highway 142 - panoramio.jpg"
+       "photo": "File:Colorado State Highway 142 - panoramio.jpg",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       }
      ]
     },
@@ -3072,19 +3408,37 @@
       {
        "type": "photo",
        "at": "They bring their water",
-       "photo": "File:Estrella, Colorado.JPG"
+       "photo": "File:Estrella, Colorado.JPG",
+       "photo_crop": [
+        0,
+        0.067,
+        1,
+        0.971
+       ]
       },
       {
        "type": "photo",
-       "at": "and they go through",
+       "at": "the same winter nights",
        "photo": "File:Moonrise Over Blanca Peak (26569761492).jpg",
-       "on_screen_text": "Moonrise over Blanca Peak"
+       "on_screen_text": "Moonrise over Blanca Peak",
+       "photo_crop": [
+        0,
+        0.032,
+        1,
+        0.968
+       ]
       },
       {
        "type": "photo",
        "at": "Others give up after",
        "photo": "File:Abandoned house 6-mile road san luis valley (16814693105).jpg",
-       "on_screen_text": "An abandoned house in the San Luis Valley"
+       "on_screen_text": "An abandoned house in the San Luis Valley",
+       "photo_crop": [
+        0,
+        0.068,
+        1,
+        0.987
+       ]
       }
      ]
     },
@@ -3122,7 +3476,13 @@
        "type": "photo",
        "at": "But when the first",
        "photo": "File:San Luis, Colorado - panoramio (1).jpg",
-       "on_screen_text": "San Luis, Costilla County"
+       "on_screen_text": "San Luis, Costilla County",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "photo",
@@ -3231,13 +3591,14 @@
             ],
             "value": "1 MILLION",
             "color": "gold",
-            "label": "ACRES, THE GRANT OF 1844"
+            "label": "ACRES, THE GRANT"
            }
           ]
          }
         ],
         "cut": true
-       }
+       },
+       "year": 1844
       },
       {
        "type": "photo",
@@ -3280,8 +3641,23 @@
       {
        "type": "photo",
        "at": "For everything else, the",
-       "photo": "File:Meadow outside San Luis, Colorado - panoramio.jpg",
-       "on_screen_text": "Near San Luis"
+       "photo": "File:FORT GARLAND, COLORADO - NARA - 524022.jpg",
+       "now": {
+        "lon": -105.4339,
+        "lat": 37.4245,
+        "span": 0.08,
+        "at": "a promise in writing,",
+        "then": "1874",
+        "label": "FORT GARLAND",
+        "date": "2024-06-15/2024-09-15"
+       },
+       "on_screen_text": "Fort Garland, on the same land grant, 1874",
+       "photo_crop": [
+        0.02,
+        0.25,
+        0.495,
+        0.78
+       ]
       },
       {
        "type": "quote",
@@ -3291,14 +3667,14 @@
       },
       {
        "type": "map",
-       "at": "So their sheep went",
+       "at": "always taking care that",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.2,
-           "lat": 37.12,
-           "span": 0.22
+           "lon": -105.385,
+           "lat": 37.137,
+           "span": 0.055
           },
           "date": "2023-01-01/2023-12-31"
          }
@@ -3309,8 +3685,20 @@
       },
       {
        "type": "photo",
-       "at": "and their firewood came",
-       "photo": "File:MISSING forest"
+       "at": "So their sheep went",
+       "photo": "File:Counting Sheep (8026481405).jpg",
+       "on_screen_text": "Sheep in the Colorado mountains",
+       "photo_crop": [
+        0,
+        0.019,
+        1,
+        0.955
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "firewood came down from",
+       "photo": "File:South San Juan Wilderness.JPG"
       }
      ]
     },
@@ -3449,7 +3837,14 @@
       {
        "type": "photo",
        "at": "He closed it with",
-       "photo": "File:MISSING fence"
+       "photo": "File:Wire Fence - Grand Teton National Park.jpg",
+       "on_screen_text": "A ranch fence",
+       "photo_crop": [
+        0,
+        0.032,
+        1,
+        0.968
+       ]
       }
      ]
     },
@@ -3524,7 +3919,13 @@
        "type": "photo",
        "at": "Tractors were sending people",
        "photo": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg",
-       "on_screen_text": "Haymaking in the San Luis Valley, 1972"
+       "on_screen_text": "Haymaking in the San Luis Valley, 1972",
+       "photo_crop": [
+        0.03,
+        0.05,
+        0.97,
+        0.93
+       ]
       },
       {
        "type": "map",
@@ -3552,6 +3953,33 @@
             "label": "OUT-MIGRATION IN COLORADO"
            }
           ]
+         },
+         {
+          "at": "because people had lost",
+          "view": {
+           "lon": -105.436,
+           "lat": 37.322,
+           "span": 2.69
+          },
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ]
          }
         ],
         "cut": true
@@ -3566,17 +3994,23 @@
        "type": "photo",
        "at": 0,
        "photo": "File:San Luis, Colorado - panoramio.jpg",
-       "on_screen_text": "San Luis"
+       "on_screen_text": "San Luis",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "photo",
        "at": "It took them until",
-       "photo": "File:Colorado Supreme Court.jpg",
-       "on_screen_text": "The court building in Denver"
+       "photo": "File:Colorado Supreme Court courtroom.JPG",
+       "on_screen_text": "The Colorado Supreme Court"
       },
       {
        "type": "map",
-       "at": "The families may graze",
+       "at": "and decided that the",
        "map": {
         "steps": [
          {
@@ -3617,6 +4051,48 @@
             "value": "2002",
             "color": "teal",
             "label": "THE PROMISE COUNTS"
+           }
+          ]
+         },
+         {
+          "at": "The families may graze",
+          "view": {
+           "lon": -105.29,
+           "lat": 37.15,
+           "span": 0.7
+          },
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           },
+           {
+            "name": "San Pablo",
+            "lon": -105.397,
+            "lat": 37.1492,
+            "kind": "pin",
+            "label": "San Pablo"
+           },
+           {
+            "name": "La Sierra",
+            "lon": -105.185,
+            "lat": 37.13,
+            "kind": "label",
+            "label": "LA SIERRA"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.5,
+             37.27
+            ],
+            "value": "ANIMALS, WOOD",
+            "color": "teal",
+            "label": "ALLOWED ON THE MOUNTAIN"
            }
           ]
          }
@@ -3714,12 +4190,25 @@
        "type": "photo",
        "at": "A study that both",
        "photo": "File:Bison with Calves, Dunes in Background (12658347513).jpg",
-       "on_screen_text": "Bison near the Great Sand Dunes"
+       "on_screen_text": "Bison near the Great Sand Dunes",
+       "photo_crop": [
+        0,
+        0.033,
+        1,
+        0.967
+       ]
       },
       {
        "type": "photo",
        "at": "and that the fence",
-       "photo": "File:MISSING elk"
+       "photo": "File:Elk Herd in front of Dunes (49209422933).jpg",
+       "on_screen_text": "Elk in the San Luis Valley",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       }
      ]
     },
@@ -3760,9 +4249,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.4,
-           "lat": 37.19,
-           "span": 0.75
+           "lon": -105.42,
+           "lat": 37.22,
+           "span": 1.3
           },
           "places": [
            {
@@ -3777,9 +4266,9 @@
          {
           "at": 38,
           "view": {
-           "lon": -105.4,
-           "lat": 37.19,
-           "span": 0.465
+           "lon": -105.42,
+           "lat": 37.22,
+           "span": 0.806
           }
          }
         ],
@@ -3915,18 +4404,9 @@
         "steps": [
          {
           "view": {
-           "lon": -105.392,
-           "lat": 37.15,
-           "span": 0.05
-          },
-          "date": "2023-01-01/2023-12-31"
-         },
-         {
-          "at": 13,
-          "view": {
-           "lon": -105.392,
-           "lat": 37.15,
-           "span": 0.05
+           "lon": -105.4185,
+           "lat": 37.1955,
+           "span": 0.02
           },
           "date": "2023-01-01/2023-12-31"
          }
@@ -3937,9 +4417,27 @@
       },
       {
        "type": "photo",
+       "at": "A narrow strip of",
+       "photo": "File:Meadow outside San Luis, Colorado - panoramio.jpg",
+       "on_screen_text": "Near San Luis",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
+      },
+      {
+       "type": "photo",
        "at": "The ditch only runs",
        "photo": "File:Culebra Peak.jpg",
-       "on_screen_text": "Culebra Peak above San Luis"
+       "on_screen_text": "Culebra Peak above San Luis",
+       "photo_crop": [
+        0,
+        0.15,
+        1,
+        0.983
+       ]
       },
       {
        "type": "map",
@@ -3960,9 +4458,31 @@
        }
       },
       {
-       "type": "photo",
+       "type": "map",
        "at": "Even a judge who",
-       "photo": "File:Sanchez Stabilizing Dam.JPG"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -105.2,
+           "lat": 37.12,
+           "span": 0.24
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": 66,
+          "view": {
+           "lon": -105.2,
+           "lat": 37.12,
+           "span": 0.149
+          },
+          "date": "2023-01-01/2023-12-31"
+         }
+        ],
+        "cut": true,
+        "satellite": true
+       }
       }
      ]
     },
@@ -3976,9 +4496,9 @@
         "steps": [
          {
           "view": {
-           "lon": -106.012,
-           "lat": 37.496,
-           "span": 5.704
+           "lon": -105.828,
+           "lat": 37.68,
+           "span": 5.52
           },
           "places": [
            {
@@ -4012,7 +4532,13 @@
        "type": "photo",
        "at": "When one of them",
        "photo": "File:What's left of the old Ute Cafe in Fort Garland, Colorado LCCN2015632579.tif",
-       "on_screen_text": "Fort Garland, Costilla County"
+       "on_screen_text": "Fort Garland, Costilla County",
+       "photo_crop": [
+        0,
+        0.032,
+        1,
+        0.968
+       ]
       },
       {
        "type": "map",
@@ -4113,18 +4639,20 @@
             "label": "Crestone"
            }
           ]
-         },
-         {
-          "at": 12,
-          "view": {
-           "lon": -105.85,
-           "lat": 37.9,
-           "span": 1.178
-          }
          }
         ],
         "cut": true
        }
+      },
+      {
+       "type": "photo",
+       "at": "At the north end",
+       "photo": "File:GalenaScene.jpg",
+       "from_map": [
+        -105.6997,
+        37.9964
+       ],
+       "on_screen_text": "Crestone, around 1910"
       },
       {
        "type": "map",
@@ -4159,12 +4687,36 @@
        "type": "photo",
        "at": "Hanne Strong, the wife",
        "photo": "File:Welcome to Crestone sign.JPG",
-       "on_screen_text": "Crestone"
+       "on_screen_text": "Crestone today",
+       "photo_crop": [
+        0,
+        0.042,
+        1,
+        0.972
+       ]
       },
       {
        "type": "photo",
        "at": "Today there are more",
-       "photo": "File:MISSING stupa"
+       "photo": "File:Spectacular Spectacle (53719071686).jpg",
+       "on_screen_text": "A Buddhist stupa in Crestone",
+       "photo_crop": [
+        0,
+        0.176,
+        1,
+        1.0
+       ]
+      },
+      {
+       "type": "photo",
+       "at": "and for the people",
+       "photo": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 168.jpg",
+       "photo_crop": [
+        0,
+        0.02,
+        1,
+        0.957
+       ]
       }
      ]
     },
@@ -4326,7 +4878,13 @@
       {
        "type": "photo",
        "at": "Every spring they walk",
-       "photo": "File:Franklin Eddy Canal looking east.JPG"
+       "photo": "File:Franklin Eddy Canal looking east.JPG",
+       "photo_crop": [
+        0,
+        0.025,
+        1,
+        0.941
+       ]
       }
      ]
     },
@@ -4337,12 +4895,24 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Sandhill Cranes (7029882053).jpg",
-       "on_screen_text": "Sandhill cranes near Monte Vista"
+       "on_screen_text": "Sandhill cranes near Monte Vista",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "photo",
-       "at": "They rest here for",
-       "photo": "File:Sandhill Cranes (7029881069).jpg"
+       "at": "in the wet fields",
+       "photo": "File:Sandhill Cranes (7029881069).jpg",
+       "photo_crop": [
+        0,
+        0.024,
+        1,
+        0.902
+       ]
       },
       {
        "type": "photo",
@@ -4351,8 +4921,14 @@
       },
       {
        "type": "photo",
-       "at": "They use the water",
-       "photo": "File:Loafing Cranes (7006903865).jpg"
+       "at": "the water and the",
+       "photo": "File:Loafing Cranes (7006903865).jpg",
+       "photo_crop": [
+        0,
+        0.042,
+        1,
+        0.875
+       ]
       }
      ]
     }
@@ -4372,7 +4948,7 @@
         "steps": [
          {
           "view": {
-           "lon": -106.224,
+           "lon": -106.28,
            "lat": 37.717,
            "span": 5.971
           },
@@ -4388,7 +4964,13 @@
        "type": "photo",
        "at": "The cold is real,",
        "photo": "File:Blanca Peak and Little Bear Peak (53025664960).jpg",
-       "on_screen_text": "Blanca Peak at sunset"
+       "on_screen_text": "Blanca Peak at sunset",
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "map",
@@ -4541,7 +5123,12 @@
        "type": "photo",
        "at": "and then ask where",
        "photo": "File:Monte vista sunset (16605687228).jpg",
-       "on_screen_text": "Evening near Monte Vista"
+       "photo_crop": [
+        0,
+        0.031,
+        1,
+        0.969
+       ]
       },
       {
        "type": "map",
@@ -4616,15 +5203,11 @@
              [
               -106.417,
               35.454
-             ],
-             [
-              -106.698,
-              35.14
              ]
             ],
             "to": [
-             -106.677,
-             34.939
+             -106.698,
+             35.14
             ],
             "mode": "line",
             "label": "RIO GRANDE",

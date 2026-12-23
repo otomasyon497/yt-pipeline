@@ -1,21 +1,51 @@
 {
 "snow_space": {
-"file": "File:ISS-64 Snow-capped peaks, Rocky Mountains, Colorado.jpg"
+"file": "File:ISS-64 Snow-capped peaks, Rocky Mountains, Colorado.jpg",
+"crop": [
+0,
+0.05,
+0.95,
+1
+]
 },
 "center_snow": {
-"file": "File:Center, Colorado.JPG"
+"file": "File:Center, Colorado.JPG",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "alamosa_air": {
-"file": "File:Alamosa, CO.jpg"
+"file": "File:Alamosa, CO.jpg",
+"crop": [
+0,
+0.019,
+1,
+0.981
+]
 },
 "tower_canal": {
 "file": "File:Center, Colorado water tower and irrigation canal.JPG"
 },
 "rg_canal": {
-"file": "File:Rio Grande Canal.JPG"
+"file": "File:Rio Grande Canal.JPG",
+"crop": [
+0,
+0.0,
+1,
+0.87
+]
 },
 "court_alamosa": {
-"file": "File:The low-slung Alamosa County Courthouse in Alamosa, Colorado LCCN2015632594.tif"
+"file": "File:The low-slung Alamosa County Courthouse in Alamosa, Colorado LCCN2015632594.tif",
+"crop": [
+0,
+0.032,
+1,
+0.968
+]
 },
 "river_head": {
 "file": "File:Rio Grande in the Weminuche Wilderness.JPG"
@@ -24,25 +54,61 @@
 "file": "File:Rio Grande River (7395446126).jpg"
 },
 "river_town": {
-"file": "File:Rio Grande in Alamosa, Colorado.JPG"
+"file": "File:Rio Grande in Alamosa, Colorado.JPG",
+"crop": [
+0,
+0.08,
+1,
+0.88
+]
 },
 "dunes_peaks": {
-"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 018.jpg"
+"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 018.jpg",
+"crop": [
+0,
+0.009,
+1,
+0.947
+]
 },
 "dunes_creek": {
-"file": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 146.jpg"
+"file": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 146.jpg",
+"crop": [
+0,
+0.019,
+1,
+0.957
+]
 },
 "dunes_sand": {
-"file": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 117.jpg"
+"file": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 117.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "dunes_glow": {
-"file": "File:Alpenglow on Dunes and Mount Herard (27390082818).jpg"
+"file": "File:Alpenglow on Dunes and Mount Herard (27390082818).jpg",
+"crop": [
+0,
+0.1,
+1,
+0.933
+]
 },
 "forbes_sign": {
 "file": "File:Sangre de Cristo Ranches.JPG"
 },
 "white_house": {
-"file": "File:Abandoned house 6-mile road san luis valley (16814693105).jpg"
+"file": "File:Abandoned house 6-mile road san luis valley (16814693105).jpg",
+"crop": [
+0,
+0.068,
+1,
+0.987
+]
 },
 "adobe_house": {
 "file": "File:Abandoned house monte vista (16767387006).jpg"
@@ -54,55 +120,115 @@
 "file": "File:Culebra Peak closeup.jpg"
 },
 "meadow": {
-"file": "File:Meadow outside San Luis, Colorado - panoramio.jpg"
+"file": "File:Meadow outside San Luis, Colorado - panoramio.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "court_costilla": {
 "file": "File:Costilla County Courthouse.JPG"
 },
 "sanluis_street": {
-"file": "File:San Luis, Colorado - panoramio.jpg"
+"file": "File:San Luis, Colorado - panoramio.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "sanluis_motel": {
-"file": "File:San Luis, Colorado - panoramio (1).jpg"
+"file": "File:San Luis, Colorado - panoramio (1).jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "ditch_green": {
 "file": "File:Irrigation ditch north of Sanford, Colorado.JPG"
 },
 "ditch_gate": {
-"file": "File:Irrigation ditch in Conejos County, Colorado.JPG"
+"file": "File:Irrigation ditch in Conejos County, Colorado.JPG",
+"crop": [
+0,
+0.049,
+1,
+0.926
+]
 },
 "sanchez": {
-"file": "File:Sanchez Reservoir.JPG"
+"file": "File:Sanchez Reservoir.JPG",
+"crop": [
+0,
+0.016,
+1,
+0.983
+]
 },
 "crestone_sign": {
-"file": "File:Welcome to Crestone sign.JPG"
+"file": "File:Welcome to Crestone sign.JPG",
+"crop": [
+0,
+0.042,
+1,
+0.972
+]
 },
 "cranes_many": {
-"file": "File:Sandhill Cranes (7029882053).jpg"
+"file": "File:Sandhill Cranes (7029882053).jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "cranes_fly": {
 "file": "File:SandHillCranes-6.jpg"
 },
 "cranes_snow": {
-"file": "File:Sandhill Cranes (7029881069).jpg"
-},
-"cranes_blanca": {
-"file": "File:SandHill Cranes.jpg"
+"file": "File:Sandhill Cranes (7029881069).jpg",
+"crop": [
+0,
+0.024,
+1,
+0.902
+]
 },
 "blanca_red": {
-"file": "File:Blanca Peak and Little Bear Peak (53025664960).jpg"
+"file": "File:Blanca Peak and Little Bear Peak (53025664960).jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "sunset": {
-"file": "File:Monte vista sunset (16605687228).jpg"
+"file": "File:Monte vista sunset (16605687228).jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "road_blanca": {
-"file": "File:Colorado State Highway 159.JPG"
+"file": "File:Colorado State Highway 159.JPG",
+"crop": [
+0.035,
+0,
+0.965,
+1
+]
 },
 "river_out": {
 "file": "File:Flat Top and the Rio Grande.JPG"
-},
-"lake1874": {
-"file": "File:San Luis Valley and lake, with the Sierra Blanca in the distance. Alamosa County, Colorado. - NARA - 517075.jpg"
 },
 "map1862": {
 "file": "File:Slv1862.jpg"
@@ -111,87 +237,297 @@
 "file": "File:Center pivot irrigation in Colorado.JPG"
 },
 "pivot_drops": {
-"file": "File:PivotWithDrops.JPG"
+"file": "File:PivotWithDrops.JPG",
+"crop": [
+0,
+0.038,
+1,
+0.913
+]
 },
 "ftc": {
 "file": "File:Federal Trade Commission Building.jpg"
 },
 "creek_range": {
-"file": "File:San Luis Creek (Colorado).JPG"
+"file": "File:San Luis Creek (Colorado).JPG",
+"crop": [
+0,
+0.017,
+1,
+0.983
+]
 },
 "lake_blanca": {
 "file": "File:Stabilization Reservoir.JPG"
 },
 "poles": {
-"file": "File:Estrella, Colorado.JPG"
+"file": "File:Estrella, Colorado.JPG",
+"crop": [
+0,
+0.067,
+1,
+0.971
+]
 },
 "creek": {
-"file": "File:Sangre de Cristo Creek.JPG"
-},
-"bridge": {
-"file": "File:Costilla Crossing Bridge 2.JPG"
+"file": "File:Sangre de Cristo Creek.JPG",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "jaroso": {
 "file": "File:Jaroso, Colorado.JPG"
 },
 "bison": {
-"file": "File:Bison with Calves, Dunes in Background (12658347513).jpg"
+"file": "File:Bison with Calves, Dunes in Background (12658347513).jpg",
+"crop": [
+0,
+0.033,
+1,
+0.967
+]
 },
 "gator1": {
-"file": "File:Co mosca gator farm1.jpg"
+"file": "File:Co mosca gator farm1.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "gator2": {
-"file": "File:Co mosca gator farm2.jpg"
+"file": "File:Co mosca gator farm2.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "wetland": {
-"file": "File:Blanca Wetlands and Blanca Peak (29279068390).jpg"
+"file": "File:Blanca Wetlands and Blanca Peak (29279068390).jpg",
+"crop": [
+0,
+0.017,
+1,
+0.85
+]
 },
 "alamosa_east": {
 "file": "File:Alamosa East, Colorado.JPG"
 },
 "massif": {
-"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 019.jpg"
+"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 019.jpg",
+"crop": [
+0,
+0.019,
+1,
+0.957
+]
 },
 "herard": {
-"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 004.jpg"
+"file": "File:2024-05-03 Leaving Great Sand Dunes National Park - 004.jpg",
+"crop": [
+0,
+0.019,
+1,
+0.957
+]
 },
 "canal_west": {
-"file": "File:Franklin Eddy Canal looking west.JPG"
+"file": "File:Franklin Eddy Canal looking west.JPG",
+"crop": [
+0,
+0.026,
+1,
+0.974
+]
 },
 "canal_east": {
-"file": "File:Franklin Eddy Canal looking east.JPG"
+"file": "File:Franklin Eddy Canal looking east.JPG",
+"crop": [
+0,
+0.025,
+1,
+0.941
+]
 },
 "trinchera": {
-"file": "File:Trinchera Peak.jpg"
+"file": "File:Trinchera Peak.jpg",
+"crop": [
+0.046,
+0,
+0.954,
+1
+]
 },
 "moonrise": {
-"file": "File:Moonrise Over Blanca Peak (26569761492).jpg"
+"file": "File:Moonrise Over Blanca Peak (26569761492).jpg",
+"crop": [
+0,
+0.032,
+1,
+0.968
+]
 },
 "culebra3": {
-"file": "File:Culebra Peak.jpg"
+"file": "File:Culebra Peak.jpg",
+"crop": [
+0,
+0.15,
+1,
+0.983
+]
 },
 "ute_cafe": {
-"file": "File:What's left of the old Ute Cafe in Fort Garland, Colorado LCCN2015632579.tif"
+"file": "File:What's left of the old Ute Cafe in Fort Garland, Colorado LCCN2015632579.tif",
+"crop": [
+0,
+0.032,
+1,
+0.968
+]
 },
 "market": {
 "file": "File:San Luis People's Market.JPG"
 },
 "cranes_water": {
-"file": "File:Loafing Cranes (7006903865).jpg"
+"file": "File:Loafing Cranes (7006903865).jpg",
+"crop": [
+0,
+0.042,
+1,
+0.875
+]
 },
 "baca": {
-"file": "File:Baca NWR (50098269552).jpg"
+"file": "File:Baca NWR (50098269552).jpg",
+"crop": [
+0,
+0.033,
+1,
+0.866
+]
 },
 "hay1972": {
-"file": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg"
-},
-"sanchez2": {
-"file": "File:Sanchez Stabilizing Dam.JPG"
+"file": "File:Ranch in the San Luis Valley, 05-1972. (7065744531).jpg",
+"crop": [
+0.03,
+0.05,
+0.97,
+0.93
+]
 },
 "jaroso_road": {
-"file": "File:Colorado State Highway 142 - panoramio.jpg"
+"file": "File:Colorado State Highway 142 - panoramio.jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
 },
 "supreme": {
-"file": "File:Colorado Supreme Court.jpg"
+"file": "File:Colorado Supreme Court courtroom.JPG"
+},
+"elk": {
+"file": "File:Elk Herd in front of Dunes (49209422933).jpg",
+"crop": [
+0,
+0.031,
+1,
+0.969
+]
+},
+"quinoa": {
+"file": "File:Quinua.JPG",
+"crop": [
+0,
+0.021,
+1,
+0.979
+]
+},
+"elk_snow": {
+"file": "File:Elk Herd and Snowy Dunes (49465824707).jpg",
+"crop": [
+0,
+0.028,
+1,
+0.972
+]
+},
+"apartment": {
+"file": "File:EAST RIVER AND MANHATTAN SKYLINE IN HEAVY SMOG - NARA - 548365 (restored).jpg"
+},
+"center_hall": {
+"file": "File:Center Town Hall.JPG"
+},
+"center_sign": {
+"file": "File:Center city limit sign.JPG"
+},
+"fence": {
+"file": "File:Wire Fence - Grand Teton National Park.jpg",
+"crop": [
+0,
+0.032,
+1,
+0.968
+]
+},
+"forest": {
+"file": "File:South San Juan Wilderness.JPG"
+},
+"stupa": {
+"file": "File:Spectacular Spectacle (53719071686).jpg",
+"crop": [
+0,
+0.176,
+1,
+1.0
+]
+},
+"sheep": {
+"file": "File:Counting Sheep (8026481405).jpg",
+"crop": [
+0,
+0.019,
+1,
+0.955
+]
+},
+"fort1874": {
+"file": "File:FORT GARLAND, COLORADO - NARA - 524022.jpg",
+"crop": [
+0.02,
+0.25,
+0.495,
+0.78
+]
+},
+"crestone_old": {
+"file": "File:GalenaScene.jpg"
+},
+"dry_plain": {
+"file": "File:2024-05-01 Great Sand Dunes National Park - 001.jpg",
+"crop": [
+0,
+0.0625,
+1,
+1
+]
+},
+"range_dusk": {
+"file": "File:2025-04-30 Great Sand Dunes National Park Frost and Ice - 168.jpg",
+"crop": [
+0,
+0.02,
+1,
+0.957
+]
 }
 }

@@ -173,6 +173,7 @@ script = {
     "photo_upscale": True,
     "photo_motion": "kenburns",
     "devices": True,
+    "end_screen_related": "ZWFjF4tT0jM",  # new-mexico-empty: the last sentence hands over to it
     "sources": ["episodes/san-luis-valley/research.md and factcheck.md",
                 "Counties, people, homes and roads: US Census Bureau; borders and rivers: Natural Earth; weather: NOAA normals 1991-2020; heights: USGS 3DEP; "
                 "aerial photographs: USDA NAIP; the 1863 promise: Lobato v. Taylor, Colorado Supreme Court 2002"],

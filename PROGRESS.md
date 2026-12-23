@@ -2317,3 +2317,8 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 23 YouTube descriptions: first chapter renamed (build/checks/hook_names.py, names inside), verified: 0 of 45 with Hook, titles, tags, dates unchanged.
 - Salton Sea: audit record made (57 automatic flags: cuts seen as flashes, soft maps), 4K file being written (task b39wii95s). Next: approve, change "00:00 Hook" to "A Lake Bigger Than Tahoe" in its youtube.txt, playlists, upload.
 - New Jersey: full read running (task bqzdm1w2b, 52 paragraphs, about 7,514 credits, 44,810 left before it). factcheck.md: 186 lines still to be filled from the sources in narration.md. Stage-1 script only (shots.py = one plain map per paragraph): never render it.
+- 2026-12-23 11:41 TR: SALTON SEA upload started (4K, 2,490 MB, private, 2027-02-07T23:00:00Z). When it ends: write the video id here, Studio A/B covers + end screen (box 1 = Mojave 0hw0LnFYlWY).
+- NEW JERSEY VOICE DONE and committed (498837e): 52 paragraphs, 17:33, 188 words/min, 37,337 ElevenLabs credits left. Four joins to look at: 1:40, 8:27, 12:17, 14:17. Transcript check on Actions running (temporary release "inputs", deleted by the script).
+- New Jersey map shapes made: episodes/new-jersey-pines/geo/make_regions.py (raw files in .cache/geo/njp, never committed: the Pinelands Commission's own files may not be passed on; our two lines are a simplified drawing of 400 m tolerance).
+  Next: pictures (Commons, LoC, NASA, Air Force), then shots on the recorded words, checks, one render.
+- The user got the path of San Luis Valley's video (asked three times: answers written between tool calls do not reach them: answer in the last message of the turn).

@@ -2275,3 +2275,5 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-23 06:45 TR: Eastern Montana, second full render (run 51228670103) finished OK, being downloaded to Videos\yt-pipeline\eastern-montana (same path as the old one). Live facts checked today: bison case = preliminary
   injunction of 4 Sept 2026 still the last word; San Luis water trial = no ruling yet. Both again just before the upload (14 and 21 Feb).
   San Luis Valley: 50 of 50 aerial views stored (assets/naip), `run.py names` clean (81 maps), storyboard run 51239468142 started 06:38.
+- 2026-12-23 07:20 TR: Eastern Montana render 2 downloaded and checked (OK, 0 still spots, 17:54.8): the user has the path, waits for their "yükle". San Luis storyboard (run 51239468142) is in build/slv_pics/sb (reduced pairs c01-c10.jpg);
+  one device warning: c03p04s02 (Alamosa courthouse) is not born from the map because Alamosa lies outside the frame of the map before it (P12) -> frame it. Looking at the frames now, then the ONE render.

@@ -22,7 +22,16 @@ Status words: [ok] = read in the source's own words in a search result or on the
 
 ## Fire
 - F1 Jones Road fire: from 22 April 2025, 15,300 acres, fully contained 12 May 2025. [ok] NASA Earth Observatory image 154217 (public domain picture)
-- F2 20-21 April 1963, "Black Saturday". [open: acres, deaths, houses]
+- F2 20-21 April 1963: over 183,000 acres in one weekend, seven dead, 186 homes and 197 outbuildings lost (nj.gov/pinelands curriculum: art1-3, pff.htm); the
+  Forest Fire Service calls it the worst wildfire disaster of the state since 1906. Other counts: 193,000 acres, six dead. [ok; say "about" and "seven"]
+
+## The people the city laughed at
+- K1 Elizabeth Kite, "The Pineys", The Survey, 4 Oct 1913 (disabilitymuseum.org id 2181); she did the field work for Goddard's "The Kallikak Family" (1912, gutenberg.org 53958), a book of the
+  eugenics movement; later work shows its central story was wrong (Smith & Wehmeyer, pmc.ncbi.nlm.nih.gov/articles/PMC3987907). [ok] Governor Fielder's words on the Pineys: [open]
+
+## Today
+- T1 2026: still disputes over single building sites (Heritage Minerals tract, Manchester: revised settlement proposal 22 Oct 2026, under review on 30 Nov 2026; affordable-housing sites): Pinelands Commission
+  management report Nov 2026. [ok, LIVE] A section on "building is allowed only at the edges; builders buy credits from the middle" (Pinelands Development Credits). [open: rules in plain words]
 
 ## Still to research
 Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf pines; blueberries (Whitesbog 1916) and cranberries; Hindenburg at Lakehurst (1937); what may be built today; news of 2026; pictures (LoC, NARA, NJ public domain).

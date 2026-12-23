@@ -401,11 +401,49 @@ def picture_rules(script) -> tuple[list[str], list[str]]:
     return problems, notes
 
 
+def _look(img) -> list[bool]:
+    """A picture's shape in 240 signs (is this spot brighter than its right neighbour?): the same photograph gives the same signs."""
+    g = list(img.convert("L").resize((16, 15)).getdata())
+    return [g[y * 16 + x] > g[y * 16 + (x + 1) % 16] for y in range(15) for x in range(16)]
+
+
+def film_stills(script) -> list[str]:
+    """A film shot that stands still: five seconds of a newsreel's title card while the voice spoke of the airship
+    (New Jersey 7:29, 2026-12-23). Looks at the first four seconds of every film from its film_start."""
+    import subprocess
+    import archive_media
+    import commons
+    import nasa_media
+    import nps_media
+    out = []
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for si, s in enumerate(p.shots, 1):
+                if s.type != "film" or s.made or not s.film:
+                    continue
+                low = s.film.lower()
+                source = nasa_media if low.startswith("nasa:") else archive_media if low.startswith("archive:") else nps_media if low.startswith("nps:") else commons
+                try:
+                    path, _ = source.fetch_video(s.film)
+                    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(s.film_start), "-t", "4", "-i", str(path), "-vf", "fps=2,scale=64:36,format=gray",
+                                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+                except Exception as exc:
+                    out.append(f"c{ci:02d}p{pi:02d}s{si:02d}: film could not be read: {str(exc)[:160]}")
+                    continue
+                n = 64 * 36
+                pics = [raw[k * n:(k + 1) * n] for k in range(len(raw) // n)][1:]  # the first one may still be fading in
+                moved = sorted(sum(abs(a - b) for a, b in zip(x, y)) / n for x, y in zip(pics, pics[1:]))
+                dark = sum(v < 30 for x in pics for v in x) / max(1, n * len(pics))  # white words on black: 0.75; every real scene so far: 0.10 at most
+                if not moved or moved[len(moved) // 2] < 0.9 or dark > 0.6:
+                    out.append(f"c{ci:02d}p{pi:02d}s{si:02d}: the film shows a title card or stands still from {s.film_start:g} s: look at it and choose another film_start")
+    return out
+
+
 def photos(script) -> list[str]:
     import commons
     import nasa_media
     from PIL import Image
-    out, seen = [], set()
+    out, seen, looks = [], set(), {}
     for ch in script.chapters:
         for p in ch.paragraphs:
             for s, panels in [(x, len(shot.board.panels) if shot.board else 0) for shot in p.shots
@@ -420,6 +458,11 @@ def photos(script) -> list[str]:
                 try:
                     path, _ = (nasa_media.fetch if s.photo.lower().startswith("nasa:") else commons.fetch)(s.photo)
                     img = Image.open(path).convert("RGB")
+                    if s.photo not in looks:
+                        looks[s.photo] = _look(img)
+                        twin = next((n for n, h in looks.items() if n != s.photo and sum(a != b for a, b in zip(h, looks[s.photo])) <= 12), None)
+                        if twin:
+                            out.append(f"{s.photo[:70]} is the same picture as {twin[:70]} under another name (New Jersey 16:43, 2026-12-23): choose another one")
                     if s.photo_restore:
                         print(f"  photo restore: {s.photo[:60]} {img.width}x{img.height} -> rebuilt on the runner: TEST IT FIRST (tools.yml, photo_probe, e:<slug>)")
                         continue  # judged after the rebuild, in prepare
@@ -596,7 +639,7 @@ def main():
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)
-        problems += photos(script)
+        problems += photos(script) + film_stills(script)
     for pr in problems:
         print("  FIX: " + pr)
     print("OK, ready to render" if not problems else f"{len(problems)} thing(s) to fix before rendering")

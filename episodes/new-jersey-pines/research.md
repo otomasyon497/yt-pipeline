@@ -53,25 +53,30 @@ then an airport city nearly came, then a law passed at 3:12 in the morning. Toda
 - W3 1873 first purchases (Wikipedia, from the Pinelands Alliance); 1878 "proposes exporting Pinelands water to Philadelphia" (state timeline), 1884 law; died 1909; 1915 referendum: 1 million dollars refused
   (Press of Atlantic City 27 July 2013, via Wikipedia); Wharton State Forest named 30 December 1954; 1956 second purchase, 96,000 acres in all for 3 million dollars (Pinelands Alliance PDF, via Wikipedia).
   State timeline: "1955, 100,000-acre Wharton Tract". Say: "in the middle of the 1950s". So a failed water plan kept a hundred thousand acres in one piece: the heart of today's forest.
-- K2 1913, James Fielder, acting governor, to a newspaper after a visit to Burlington County: "the state must segregate and sterilize these people" (patch.com/new-jersey/lacey, after the Asbury Park Press); elected
-  governor on 4 Nov 1913 (nga.org). [one source for the words: read the page before the text]
+- K2 1913, James Fielder, acting governor, to a newspaper after a visit to Burlington County: "the state must segregate and sterilize these people" (search text of thesunpapers.com 2 June 2021; NOT on the patch.com page: read the sunpapers page and the Asbury Park Press of 27 March 2014 first); elected
+  governor on 4 Nov 1913 (nga.org). [open]
 - B1 Elizabeth White of Whitesbog paid the people of the pines for wild bushes with the biggest berries; with Frederick Coville of the USDA the first farmed blueberries were sold in 1916 ("Tru-Blu-Berries").
-  usda.gov/node/16002; nj.gov whitesbogvillage; npr.org 4 Aug 2015. [ok] Were the bushes named after the finders (Rubel = Rube Leek)? [open: njmonthly "Blue Heaven"]
+  usda.gov/node/16002; nj.gov whitesbogvillage; npr.org 4 Aug 2015. [ok] She printed flyers, gave each picker a gauge, jars and labels, paid 1 to 3 dollars a marked
+  bush and again to be led to it; bushes were named for their finders: Sam, Grover, Harding, Haines; the best one was found by Rube Leek: "Rubel" (njmonthly.com "Blue Heaven", 16 June 2016). [ok]
   The turn of the chapter: the people whom the state called feeble-minded found the plants of a whole industry.
 - A1 Space for what nobody wanted near a city: Fort Dix 1917; Lakehurst, Hindenburg 6 May 1937; 7 June 1960: a BOMARC missile with a nuclear warhead burned in shelter 204, plutonium got out, about 218 acres in
   Plumsted Township (Air Force fact sheet 2006, webarchive.library.unt.edu; Wikipedia "BOMARC missile accident site"). [ok; state today: open]
 - J2 The jetport: Herbert Smith Associates' report of November 1963, just west of Stafford, 50 square miles (32,500 acres), 106 million dollars; the new city 11 miles away near Forked River, 100,000 to 250,000
   people; opponents; Governor Cahill (in office from January 1970) wanted nothing to do with it (wobm.com 22 Jan 2021). [ok]
-- S4 McPhee closed the book with the forecast that the pines were headed for extinction (Pinelands Alliance); Byrne, his tennis partner from the mid-1970s, vowed to prove him wrong. [ok]
+- S4 McPhee closed the book with the forecast that the pines were headed for extinction (Pinelands Alliance); Byrne, governor from 1974 and his tennis partner, vowed to prove him wrong; in 2024 McPhee gave all future
+  royalties of the book to the Pinelands Alliance. [ok]
 - S5 28 June 1979 signed; 8 Aug 1980 plan for 368,000 acres in the middle (Preservation Area), 21 Nov 1980 for 556,000 around it (Protection Area). [ok, state timeline]
-- R1 Who may still build in the middle: "cultural housing": a house on 3.2 acres for the owner or close family, the land in the family since before 8 Feb 1979, the person at least 5 years in the Pinelands, the family at
+- R1 Who may still build in the middle: "cultural housing": a house on 3.2 acres for the owner or close family, the land in the family since before 1979, the person at least 5 years in the Pinelands, the family at
   least 20 years (N.J.A.C. 7:50-5.32; Commission's eligibility form). [ok; read the form again before the text]
+  nj.gov/pinelands/cmp/summary/ma: Preservation Area District, 295,000 acres: "No residential development is permitted, except for one-acre lots in designated infill areas" and "special 'cultural housing' exceptions, on
+  minimum 3.2 acre lots for property owned by families prior to 1979"; Forest Area, 257,500 acres: one home per 28 acres on average; Regional Growth Area, 77,500 acres: 2 to 6 homes an acre; seven Pinelands Towns,
+  21,500 acres; military land 47,000 acres. [ok]
 - R2 Credits: owners in the middle sell their right to build, each credit lets a builder put up four more homes at the edge; 55,951 acres protected that way by June 2021. [ok] nj.gov/pinelands/cmp/summary
 - F3 State timeline: 1963 "nearly 190,000 acres", 185 homes, seven people. Prescribed burning by the Fire Service since 1928. [ok]
 - F4 Dwarf forest: over 12,000 acres in four places, grown trees often no taller than six feet (Pinelands brochure), "less than 11 feet" (reserve page). [ok] Cones that open in fire: [open]
 - D1 Jersey Devil: 13th child of Mother Leeds, "1735" (tradition, not a document), first printed 1859 in the Atlantic Monthly (National Geographic); 21 January 1909 drawing in the Philadelphia Evening Bulletin. [ok]
-- T2 2026: Jackson Township wanted to change 477 acres (Pine Barrens Golf Course) for more than 1,400 homes; the Commission: the land "cannot reasonably be considered suitable" (Jackson conservation coalition,
-  Oct 2026). 15 July 2026: a court made the Commission responsible for the region's water (Pinelands Alliance, fall 2026). Data centres: towns act against them. [LIVE, check again before the upload]
+- T2 2026: Jackson Township wanted to change 477 acres (Pine Barrens Golf Course) for more than 1,400 homes; the Commission: the land "cannot reasonably be considered suitable" (letter of the director, told by the
+  Jackson Conservation Coalition, 4 Oct 2026; also about 300 homes at Cassville). 15 July 2026: a court made the Commission responsible for the region's water (Pinelands Alliance, fall 2026). Data centres: towns act against them. [LIVE, check again before the upload]
 
 ## Still to research
 Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf pines; blueberries (Whitesbog 1916) and cranberries; Hindenburg at Lakehurst (1937); what may be built today; news of 2026; pictures (LoC, NARA, NJ public domain).

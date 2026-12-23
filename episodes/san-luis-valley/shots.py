@@ -193,9 +193,9 @@ P("P10",
   ph(0, "pivot_drops", None),
   m("Since 1976, the upper", v(near(-106.15, 37.72, 3.2)),
     step("has lost about one", view=near(-106.15, 37.72, 2.7), callouts=[call(-106.75, 38.15, "-1.4 MILLION", "ACRE-FEET SINCE 1976", "red")]),
-    step("If you could pour", clear=True, highlight=[f("delaware_over", "blue")], callouts=[call(-105.55, 38.12, "DELAWARE", "AT THE SAME SCALE", "blue")]),
-    step("all of it would", highlight=[f("delaware_over", "blue")], callouts=[call(-105.55, 38.12, "OVER 1 FOOT", "DEEP, EVERYWHERE", "blue")]),
-    step("In September 2026, the", callouts=[call(-106.75, 38.15, "LOWEST EVER", "SEPTEMBER 2026", "red")])))
+    step("If you could pour", clear=True, highlight=[f("delaware_over", "blue")], callouts=[call(-105.05, 38.12, "DELAWARE", "AT THE SAME SCALE", "blue")]),
+    step("all of it would", highlight=[f("delaware_over", "blue")], callouts=[call(-105.05, 38.12, "OVER 1 FOOT", "DEEP, EVERYWHERE", "blue")]),
+    step("In September 2026, the", clear=True, callouts=[call(-106.75, 38.15, "LOWEST EVER", "SEPTEMBER 2026", "red")])))
 P("P11",
   ph(0, "center_hall", "The town hall in Center"),
   satm("and within a few", v(near(-106.12, 37.66, 0.17), date=JULY, callouts=[call(-106.165, 37.685, "A THIRD LESS", "WATER PUMPED", "teal")])),
@@ -283,7 +283,7 @@ P("P24",
   m(0, v(near(-106.05, 37.72, 2.2), places=[WATER_L]),
     step("another sale had already", view=near(-105.6, 37.35, 2.4), places=[LAND_L])))
 # ================================================================== 4. Five acres at a time
-COSTI = [f("county_costilla", "red")]
+COSTI = [f("county_costilla", "red", quiet=False)]
 P("P25",
   m(0, v(VAL), step("in Costilla County, in", view=near(-105.42, 37.32, 1.9), highlight=COSTI)),
   {"type": "film", "at": "and this is what", "made": {"kind": "streets", "county": "08023", "view": near(-105.452, 37.32, 1.75)}})
@@ -317,7 +317,7 @@ P("P30",
   ph("and there is always", "sunflowers", "Sunflowers near the Great Sand Dunes"))
 P("P31",
   m(0, v(near(-105.70, 37.45, 3.4), layer="night", places=[ALAMOSA]),
-    step("at least eight hundred", view=near(-105.60, 37.40, 2.6), layer="night", highlight=COSTI, places=[ALAMOSA], callouts=[call(-106.35, 37.05, "800 PEOPLE", "NO POWER LINE, NO WATER PIPE", "white")])),
+    step("at least eight hundred", view=near(-105.60, 37.40, 2.6), layer="night", highlight=COSTI, places=[ALAMOSA], callouts=[call(-106.35, 37.30, "800 PEOPLE", "NO POWER LINE, NO WATER PIPE", "white")])),
   ph("They bring their water", "poles", None),
   ph("the same winter nights", "moonrise", "Moonrise over Blanca Peak"),
   ph("Others give up after", "white_house", "An abandoned house in the San Luis Valley"))
@@ -374,8 +374,8 @@ P("P40",
   satm(0, v(near(-105.425, 37.199, 0.050), date=A23, places=[place("San Luis", -105.4239, 37.2009, "San Luis", "site")]),
        step("The first families came", view=near(-105.425, 37.197, 0.036), date=A23, callouts=[call(-105.4325, 37.2020, "1851", "THE FIRST FAMILIES", "gold")])),
   ph("On the tenth of", "ditch_green", "An irrigation ditch in the San Luis Valley"),
-  m("In Colorado the oldest", v(near(-105.75, 37.40, 2.4), places=[SANLUIS], callouts=[call(-105.80, 37.42, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")]),
-    step("Everyone who came later,", view=near(-105.95, 37.62, 4.2), places=[SANLUIS], callouts=[call(-106.45, 37.95, "LATER", "EVERYONE ELSE", "white")])))
+  m("In Colorado the oldest", v(near(-105.75, 37.45, 2.4), places=[SANLUIS], callouts=[call(-105.42, 37.40, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")]),
+    step("Everyone who came later,", highlight=[REGQ], places=[SANLUIS], callouts=[call(-105.42, 37.40, "NO. 1", "THE OLDEST CLAIM TO WATER", "blue")])))
 P("P41",
   satm(0, v(near(-105.448, 37.2005, 0.080), date=A23, routes=[way(LINES["ditch"], "THE PEOPLE'S DITCH", "blue", 2.4)])),
   ph("A narrow strip of", "meadow", "Near San Luis"),

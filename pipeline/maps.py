@@ -792,10 +792,12 @@ def _state_limit(span: float) -> int:
     return 7 if span <= STATE_SPAN else 6 if span <= 40 else 5
 
 
-def _state_names(c: dict, span: float, k: float) -> list[tuple]:
+def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
     """(area, NAME, x, y, country) for the states in a view, each named at the middle of its visible part.
     2026-12-07 (user): regional maps looked empty, with only one or two of our labels on bare land; the
-    neighbouring states give the viewer the surroundings."""
+    neighbouring states give the viewer the surroundings.
+    painted: the highlighted areas of the stop (lon/lat). A state's name keeps out of a painted part of it, where it would name
+    that part: "COLORADO" stood inside the outline of Costilla County (San Luis Valley, 2026-12-23)."""
     from shapely.ops import polylabel
     x0, y0, x1, y1 = view_box(c, 0.8)
     lon0, lat0, lon1, lat1 = unit_box_to_lonlat((x0, y0, x1, y1))
@@ -821,6 +823,10 @@ def _state_names(c: dict, span: float, k: float) -> list[tuple]:
         part = geo.to_unit(g).intersection(view)
         if part.is_empty:
             continue
+        if painted is not None:
+            rest = part.difference(painted)
+            if rest.area > 0.2 * part.area:  # else the state itself is painted: its name belongs there
+                part = rest
         poly = max(getattr(part, "geoms", [part]), key=lambda q: q.area)
         if poly.geom_type != "Polygon":
             continue
@@ -871,7 +877,9 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
             if (bx[2] - bx[0]) * k < len(name) * 15 * UI_SCALE + 40:
                 continue  # too small on screen for its name
             shown.append(((bx[2] - bx[0]) * (bx[3] - bx[1]), name, lx, ly, code))
-        states = _state_names(c, span, k) if span <= STATE_SPAN_WIDE else []
+        areas = [e.geom for e in story if e.kind == "highlight" and e.geom is not None]
+        painted = shapely.union_all([geo.to_unit(g).buffer(0) for g in areas]) if areas else None
+        states = _state_names(c, span, k, painted) if span <= STATE_SPAN_WIDE else []
         by_country: dict[str, int] = {}
         for _, _, _, _, a3 in states:
             by_country[a3] = by_country.get(a3, 0) + 1

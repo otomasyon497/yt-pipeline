@@ -1374,7 +1374,7 @@
           "callouts": [
            {
             "where": [
-             -105.55,
+             -105.05,
              38.12
             ],
             "value": "DELAWARE",
@@ -1396,7 +1396,7 @@
           "callouts": [
            {
             "where": [
-             -105.55,
+             -105.05,
              38.12
             ],
             "value": "OVER 1 FOOT",
@@ -1412,6 +1412,7 @@
          },
          {
           "at": "In September 2026, the",
+          "clear": true,
           "callouts": [
            {
             "where": [
@@ -2921,7 +2922,7 @@
            "span": 2.69
           },
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ]
          }
         ],
@@ -3072,7 +3073,7 @@
            "span": 2.905
           },
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3089,7 +3090,7 @@
          {
           "at": "it counted about twenty-four",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3120,7 +3121,7 @@
          {
           "at": "and in a third",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3249,13 +3250,13 @@
            "span": 2.69
           },
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ]
          },
          {
           "at": "had to give seventy",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3277,7 +3278,7 @@
          {
           "at": "and about seventy-six hundred",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3408,7 +3409,7 @@
           },
           "layer": "night",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "places": [
            {
@@ -3423,7 +3424,7 @@
            {
             "where": [
              -106.35,
-             37.05
+             37.3
             ],
             "value": "800 PEOPLE",
             "color": "white",
@@ -3879,13 +3880,13 @@
            "span": 3.12
           },
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ]
          },
          {
           "at": "In 1960, about forty-two",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3907,7 +3908,7 @@
          {
           "at": "and ten years later",
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "callouts": [
            {
@@ -3980,7 +3981,7 @@
            "span": 2.69
           },
           "highlight": [
-           "file:county_costilla.geojson@red:quiet"
+           "file:county_costilla.geojson@red"
           ],
           "places": [
            {
@@ -4369,7 +4370,7 @@
          {
           "view": {
            "lon": -105.75,
-           "lat": 37.4,
+           "lat": 37.45,
            "span": 2.4
           },
           "places": [
@@ -4384,8 +4385,8 @@
           "callouts": [
            {
             "where": [
-             -105.8,
-             37.42
+             -105.42,
+             37.4
             ],
             "value": "NO. 1",
             "color": "blue",
@@ -4395,11 +4396,9 @@
          },
          {
           "at": "Everyone who came later,",
-          "view": {
-           "lon": -105.95,
-           "lat": 37.62,
-           "span": 4.2
-          },
+          "highlight": [
+           "file:region.geojson@neutral:quiet"
+          ],
           "places": [
            {
             "name": "San Luis",
@@ -4412,14 +4411,19 @@
           "callouts": [
            {
             "where": [
-             -106.45,
-             37.95
+             -105.42,
+             37.4
             ],
-            "value": "LATER",
-            "color": "white",
-            "label": "EVERYONE ELSE"
+            "value": "NO. 1",
+            "color": "blue",
+            "label": "THE OLDEST CLAIM TO WATER"
            }
-          ]
+          ],
+          "view": {
+           "lon": -106.437,
+           "lat": 37.598,
+           "span": 6.926
+          }
          }
         ],
         "cut": true

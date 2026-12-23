@@ -30,7 +30,7 @@ FONT = ROOT / "tools" / "assets" / "BebasNeue-Regular.ttf"  # the channel's disp
 INK = (11, 15, 26, 235)  # dark outline under every name
 MARGIN = 14  # px (at 2x) names keep from the window's edge
 DOT_CLEAR = 46  # px (at 2x) names keep from the centre dot
-SUBURB = 0.55  # degrees (about 60 km): a city this near to a bigger named one is left out
+CITY_GAP = 50  # px (at 2x; about 250 km) between the two cities named in the home state
 
 
 @lru_cache(maxsize=1)
@@ -49,7 +49,7 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
 
 
 def make(lon: float, lat: float, out: Path) -> None:
-    key = hashlib.sha1(f"{lon:.4f},{lat:.4f},{SPAN},v4".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{lon:.4f},{lat:.4f},{SPAN},v5".encode()).hexdigest()[:16]
     cache = CACHE_DIR / "locator" / f"{key}.png"
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -177,20 +177,20 @@ def _draw(lon: float, lat: float) -> Image.Image:
         sname = p.get("name") or ""
         # its two biggest cities (100k+, clear of the dot and the edge); their dots are reserved before the state's
         # name is placed, so the name never sits on Dallas or Houston
-        towns, chosen = [], []
+        towns = []
         for c, cg in sorted(_cities(), key=lambda t: -(t[0].get("POP_MAX") or 0)):
             if len(towns) == 2 or (c.get("POP_MAX") or 0) < 100_000:
                 break
             if c.get("ADM0_A3") != home_code or c.get("ADM1NAME") != sname or not g.contains(cg):
                 continue
-            # a suburb of the first city says nothing new: "DENVER" and "AURORA" stood on one spot (2026-12-23)
-            if any(math.hypot((cg.x - o.x) * math.cos(math.radians(cg.y)), cg.y - o.y) < SUBURB for o in chosen):
-                continue
             (tx, ty), = px([cg.x], [cg.y])
+            # a second city beside the first says nothing new and takes its room: "DENVER" and "AURORA" stood on one spot,
+            # and Fort Collins pushed Denver's name off the map (2026-12-23)
+            if any(math.hypot(tx - ox, ty - oy) < CITY_GAP for _, ox, oy in towns):
+                continue
             if not (MARGIN + 8 < tx < W - MARGIN - 8 and MARGIN + 8 < ty < H - MARGIN - 8) or \
                     abs(tx - W / 2) < DOT_CLEAR and abs(ty - H / 2) < DOT_CLEAR:
                 continue
-            chosen.append(cg)
             towns.append((" ".join((c.get("NAME_EN") or c.get("NAME") or "").split()).upper(), tx, ty))
             taken.append((tx - 9, ty - 9, tx + 9, ty + 9))
         area_name(g, [p.get("name_en") or p.get("name") or "", p.get("abbrev") or ""], 64, (255, 255, 255, 255), 5, must=True)

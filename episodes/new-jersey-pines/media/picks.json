@@ -1,21 +1,32 @@
 {
  "flooded": {
-  "file": "File:Flooded forest in the Pine Barrens, February 2021.jpg"
+  "file": "File:Flooded forest in the Pine Barrens, February 2021.jpg",
+  "wide": 0.5
  },
  "creek": {
-  "file": "File:LandingCreekNorthFromClarksLandingRd, 2021-10-15.jpg"
+  "file": "File:LandingCreekNorthFromClarksLandingRd, 2021-10-15.jpg",
+  "wide": 0.5
  },
  "river_dusk": {
-  "file": "File:Down Landing Creek from Gloucester Landing, 2021-11-11.jpg"
+  "file": "File:Down Landing Creek from Gloucester Landing, 2021-11-11.jpg",
+  "wide": 0.5
  },
  "pines1914": {
-  "file": "File:PSM V85 D349 Typical pine barrens of pitch pine near lakehurst nj.png"
+  "file": "File:PSM V85 D349 Typical pine barrens of pitch pine near lakehurst nj.png",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.97
+  ]
  },
  "trail1": {
-  "file": "File:Pine Barrens 1.jpg"
+  "file": "File:Pine Barrens 1.jpg",
+  "wide": 0.5
  },
  "trail2": {
-  "file": "File:Pine Barrens 2.jpg"
+  "file": "File:Pine Barrens 2.jpg",
+  "wide": 0.5
  },
  "pine_tree": {
   "file": "File:Pinus rigida Batsto NJ 1.jpg"
@@ -27,7 +38,8 @@
   "file": "File:Pinus rigida Batsto NJ 3.jpg"
  },
  "fire_pines": {
-  "file": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg"
+  "file": "File:Fire Maintains Pitch Pine Habitats (7060826945).jpg",
+  "wide": 0.5
  },
  "cone_closed": {
   "file": "File:Pitch Pine cone.jpg"
@@ -36,22 +48,32 @@
   "file": "File:Pinus rigida foliagecone.jpg"
  },
  "batsto_houses": {
-  "file": "File:Batsto Village NJ - houses.jpg"
+  "file": "File:Batsto Village NJ - houses.jpg",
+  "wide": 0.5
  },
  "batsto_mansion": {
   "file": "File:Batsto Village NJ - mansion.jpg"
  },
  "batsto_barn": {
-  "file": "File:Batsto Village NJ - building.jpg"
+  "file": "File:Batsto Village NJ - building.jpg",
+  "wide": 0.5
  },
  "batsto_row": {
-  "file": "File:Company houses (6312502874).jpg"
+  "file": "File:Company houses (6312502874).jpg",
+  "wide": 0.5
  },
  "batsto_store": {
-  "file": "File:Batso Village NJ - post office.jpg"
+  "file": "File:Batso Village NJ - post office.jpg",
+  "wide": 0.5
  },
  "bog1910": {
-  "file": "File:General view of part of Whites Bog. Brown Mills, N.J. - NARA - 523266.jpg"
+  "file": "File:General view of part of Whites Bog. Brown Mills, N.J. - NARA - 523266.jpg",
+  "crop": [
+   0.03,
+   0.04,
+   0.965,
+   0.95
+  ]
  },
  "girl1910": {
   "file": "File:ChildLabor1910.jpg"
@@ -60,16 +82,35 @@
   "file": "File:Children Picking Cranberries, Pemberton,New Jersey - September (5711495490).jpg"
  },
  "carrier1910": {
-  "file": "File:Jim Waldine, 6 years old, been picking cranberries 2 years. Also Sam Frohue, 9 years old, been picking 2 years, could... - NARA - 523259.jpg"
+  "file": "File:Jim Waldine, 6 years old, been picking cranberries 2 years. Also Sam Frohue, 9 years old, been picking 2 years, could... - NARA - 523259.jpg",
+  "crop": [
+   0.02,
+   0.02,
+   0.96,
+   0.95
+  ]
  },
  "harvest": {
-  "file": "File:Cranberry harvest in New Jersey.jpg"
+  "file": "File:Cranberry harvest in New Jersey.jpg",
+  "wide": 0.5
  },
  "fielder": {
-  "file": "File:FIELDER, J.F. GOVERNOR LCCN2016858783.jpg"
+  "file": "File:FIELDER, J.F. GOVERNOR LCCN2016858783.jpg",
+  "crop": [
+   0.04,
+   0.03,
+   0.96,
+   0.97
+  ]
  },
  "fielder2": {
-  "file": "File:Gov. Fielder LCCN2014701799.jpg"
+  "file": "File:Gov. Fielder LCCN2014701799.jpg",
+  "crop": [
+   0.04,
+   0.05,
+   0.96,
+   0.97
+  ]
  },
  "wharton": {
   "file": "File:Joseph Wharton (1826–1909) portrait.jpg"
@@ -78,22 +119,28 @@
   "file": "File:Blueberries on branch.jpg"
  },
  "blue_pile": {
-  "file": "File:Blueberries (52187526180).jpg"
+  "file": "File:Blueberries (52187526180).jpg",
+  "wide": 0.5
  },
  "blue_hands": {
-  "file": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg"
+  "file": "File:A generous handful of blueberries depicts the rich abundance of berries that may be found in Alaskan areas. (d84880d1-1dd8-b71b-0b3d-6380eca4c663).jpg",
+  "wide": 0.5
  },
  "statehouse": {
-  "file": "File:New Jersey State House - Portico (55141082862).jpg"
+  "file": "File:New Jersey State House - Portico (55141082862).jpg",
+  "wide": 0.5
  },
  "statehouse_dome": {
-  "file": "File:New Jersey State House (55142365455).jpg"
+  "file": "File:New Jersey State House (55142365455).jpg",
+  "wide": 0.5
  },
  "annex": {
-  "file": "File:New Jersey State House - State House Annex (55141976606).jpg"
+  "file": "File:New Jersey State House - State House Annex (55141976606).jpg",
+  "wide": 0.5
  },
  "senate": {
-  "file": "File:New Jersey Senate chamber.jpg"
+  "file": "File:New Jersey Senate chamber.jpg",
+  "wide": 0.5
  },
  "byrne": {
   "file": "File:Brendan Byrne 2011.jpg"
@@ -102,10 +149,17 @@
   "file": "File:New Jersey - Trenton - NARA - 68144737.jpg"
  },
  "hughes": {
-  "file": "File:Richard J. Hughes Justice Complex (55141085347).jpg"
+  "file": "File:Richard J. Hughes Justice Complex (55141085347).jpg",
+  "wide": 0.5
  },
  "hind1": {
-  "file": "File:Hindenburg disaster (1).jpg"
+  "file": "File:Hindenburg disaster (1).jpg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.93
+  ]
  },
  "hind2": {
   "file": "File:Hindenburg burning, 1937.jpg"
@@ -138,10 +192,12 @@
   "file": "File:Warthogs train at Warren Grove Range 120919-F-AL508-077.jpg"
  },
  "a10_c": {
-  "file": "File:Warthogs train at Warren Grove Range 120919-F-AL508-103.jpg"
+  "file": "File:Warthogs train at Warren Grove Range 120919-F-AL508-103.jpg",
+  "wide": 0.5
  },
  "f16_night": {
-  "file": "File:Night Devils 141002-Z-NI803-221.jpg"
+  "file": "File:Night Devils 141002-Z-NI803-221.jpg",
+  "wide": 0.5
  },
  "eod": {
   "file": "File:177th EOD Blows It Up 160429-Z-YH452-017.jpg"
@@ -150,15 +206,190 @@
   "file": "File:F-16 Fighting Falcon releases a flare over Grand Bay Bombing and Gunnery Range at Moody Air Force Base (25854671626).jpg"
  },
  "burn_baker": {
-  "file": "File:Chief Baker Lights Controlled Burn (7060826077).jpg"
+  "file": "File:Chief Baker Lights Controlled Burn (7060826077).jpg",
+  "wide": 0.5
  },
  "burn_shuman": {
-  "file": "File:Shuman Performs Handheld Ignition (milanloiacono-firesensefortstewart-04-2025-2709).jpg"
+  "file": "File:Shuman Performs Handheld Ignition (milanloiacono-firesensefortstewart-04-2025-2709).jpg",
+  "wide": 0.5
  },
  "nasa_fire_wide": {
   "file": "File:New Jersey Pine Barrens Ablaze (154217 - wide oli2 20250423 lrg).jpg"
  },
  "nasa_fire": {
-  "file": "File:New Jersey Pine Barrens Ablaze (154217 - oli2 20250423 lrg).jpg"
+  "file": "File:New Jersey Pine Barrens Ablaze (154217 - oli2 20250423 lrg).jpg",
+  "wide": 0.5
+ },
+ "vineland": {
+  "file": "File:Training School, Vineland, N. J. LCCN2013646506.tif",
+  "wide": 0.8,
+  "crop": [
+   0.0,
+   0.03,
+   1,
+   0.86
+  ]
+ },
+ "family_chart": {
+  "file": "File:Fig 112. Family Chart of a Feeble-Minded Boy in the Training School at Vineland, New Jersey.png",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.8
+  ]
+ },
+ "brick": {
+  "file": "File:John McPhee and Adlai Stevenson memorial bricks - Palmer Square - Princeton, NJ - DSC00892.jpg",
+  "crop": [
+   0.0,
+   0.08,
+   0.46,
+   0.47
+  ]
+ },
+ "phila_air": {
+  "file": "File:Birds eye view of Philadelphia LCCN90711913.jpg",
+  "crop": [
+   0.13,
+   0.16,
+   0.875,
+   0.8
+  ]
+ },
+ "phila_wharf": {
+  "file": "File:Philadelphia and its environs (1876) (14791021443).jpg",
+  "crop": [
+   0.0,
+   0.0,
+   1,
+   0.92
+  ]
+ },
+ "charcoal": {
+  "file": "File:Horno carbon.jpg"
+ },
+ "moss": {
+  "file": "File:Sphagnum moss in Panthertown Valley bog.jpg"
+ },
+ "sandroad": {
+  "file": "File:Typical road to bogs - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-59.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "sandroad2": {
+  "file": "File:Typical road to bogs - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-60.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "dike": {
+  "file": "File:Typical road on dike - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-61.tif",
+  "crop": [
+   0.035,
+   0.06,
+   0.94,
+   0.95
+  ]
+ },
+ "wb_store": {
+  "file": "File:Overview of company store and workers cottages, looking northwest - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-14.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "suningive": {
+  "file": "File:View looking southwest - Whitesbog Village and Cranberry Bog, Suningive House and Garden, 120-34 Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-A-4.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "old_store": {
+  "file": "File:Old general store (35), elevation, looking southwest - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-53.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "wb_street": {
+  "file": "File:View to south from north end of village - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-48.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "wb_cottages": {
+  "file": "File:Workers cottages (9,10,11), looking northeast near barrel factory - Whitesbog Village and Cranberry Bog, Whitesbog Road, Pemberton, Burlington County, NJ HALS NJ-1-12.tif",
+  "crop": [
+   0.035,
+   0.045,
+   0.925,
+   0.95
+  ]
+ },
+ "manor_old": {
+  "file": "File:Historic American Buildings Survey Copy of old print EXTERIOR - SOUTHEAST VIEW - MANOR HOUSE - Manor House, Batsto Village, Batsto, Burlington County, NJ HABS NJ,3-BATO,3-1.tif",
+  "crop": [
+   0.03,
+   0.04,
+   0.93,
+   0.86
+  ]
+ },
+ "workman37": {
+  "file": "File:Historic American Buildings Survey Nathaniel R. Ewan, Photographer May 7, 1937 EXTERIOR - WORKMAN'S HOUSE - Batsto Village, Typical Workman's Cottage, Batsto, Burlington County, NJ HABS NJ,3-BATO,2-1.tif",
+  "crop": [
+   0.03,
+   0.05,
+   0.95,
+   0.95
+  ]
+ },
+ "resorts": {
+  "file": "File:Resorts Casino, Atlantic City, New Jersey LCCN2017710918.tif",
+  "crop": [
+   0.03,
+   0.05,
+   0.97,
+   0.95
+  ]
+ },
+ "ac_sunset": {
+  "file": "File:Skyline sunset, Atlantic City, New Jersey LCCN2017712061.tif",
+  "crop": [
+   0.05,
+   0.08,
+   0.95,
+   0.94
+  ]
+ },
+ "ac_air": {
+  "file": "File:Atlantic City, aerial view.jpg"
+ },
+ "sst_model": {
+  "file": "File:Photocopy of photograph (original in the Langley Research Center Archives, Hampton, VA (LaRC)) (L73-5028) MODEL OF SUPERSONIC TRANSPORT IN FULL-SCALE WIND TUNNEL.tiff",
+  "crop": [
+   0.05,
+   0.05,
+   0.94,
+   0.92
+  ]
  }
 }

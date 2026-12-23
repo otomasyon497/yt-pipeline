@@ -2286,3 +2286,4 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-23 08:30 TR: run 51251590222 cancelled by me after the PC frames showed real faults: locator named Fort Collins instead of Denver (my change of the same morning), "DELAWARE" over the shape's edge, "COLORADO" inside Costilla
   County's outline, "NO. 1" away from San Luis. Fixed in shared code (maps._state_names keeps out of painted areas; locator CITY_GAP) and in shots.py. Names 74/74 clean again. New full render started (next run id below);
   second silent PC test (list3.txt, make_test2.py) checks the same maps meanwhile.
+- 2026-12-23 08:55 TR: the user chose NEW JERSEY (Pine Barrens) for 28 Feb 2027. Salton + Eastern Montana paths given again, waiting for the user's watch. Next: New Jersey plan (gate 1: episodes/new-jersey-pines/plan-tr.md, Turkish), no text before their OK.

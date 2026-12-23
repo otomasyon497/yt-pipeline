@@ -126,28 +126,24 @@
          {
           "view": {
            "lon": -105.735,
-           "lat": 37.06,
-           "span": 0.06
+           "lat": 37.055,
+           "span": 0.15
           },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
-      },
-      {
-       "type": "map",
-       "at": "and most of the",
-       "map": {
-        "steps": [
+          "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:grid_streets.geojson",
+           "seconds": 2.4
+          }
+         },
          {
+          "at": "and most of the",
           "view": {
-           "lon": -105.365,
-           "lat": 37.355,
-           "span": 0.05
+           "lon": -105.735,
+           "lat": 37.055,
+           "span": 0.13
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "clear": true
          }
         ],
         "cut": true,
@@ -1163,7 +1159,7 @@
        "type": "photo",
        "at": "and over the years",
        "photo": "File:Center, Colorado water tower and irrigation canal.JPG",
-       "on_screen_text": "Center, in the middle of the valley"
+       "on_screen_text": "An irrigation canal in Center"
       }
      ]
     }
@@ -1371,6 +1367,7 @@
          },
          {
           "at": "If you could pour",
+          "clear": true,
           "highlight": [
            "file:delaware_over.geojson@blue:quiet"
           ],
@@ -1518,14 +1515,14 @@
          {
           "view": {
            "lon": -106.05,
-           "lat": 37.74,
+           "lat": 37.62,
            "span": 1.9
           },
           "callouts": [
            {
             "where": [
              -106.05,
-             38.02
+             37.9
             ],
             "value": "2031",
             "color": "red",
@@ -1539,7 +1536,7 @@
            {
             "where": [
              -106.05,
-             38.02
+             37.9
             ],
             "value": "BY FORCE",
             "color": "red",
@@ -1548,7 +1545,7 @@
           ],
           "view": {
            "lon": -106.05,
-           "lat": 37.74,
+           "lat": 37.62,
            "span": 1.9
           }
          },
@@ -1558,7 +1555,7 @@
            {
             "where": [
              -106.05,
-             38.02
+             37.9
             ],
             "value": "160,000 ACRES",
             "color": "gold",
@@ -1567,7 +1564,7 @@
           ],
           "view": {
            "lon": -106.05,
-           "lat": 37.74,
+           "lat": 37.62,
            "span": 1.9
           }
          }
@@ -2158,22 +2155,16 @@
        ]
       },
       {
-       "type": "map",
+       "type": "photo",
        "at": "That sounded harmless, until",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.79,
-           "lat": 37.91,
-           "span": 0.26
-          },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
+       "photo": "File:Smith Reservoir.JPG",
+       "on_screen_text": "Smith Reservoir and Blanca Peak",
+       "photo_crop": [
+        0,
+        0.03,
+        1,
+        0.994
+       ]
       }
      ]
     },
@@ -2271,8 +2262,8 @@
           "callouts": [
            {
             "where": [
-             -106.2,
-             37.8
+             -106.14,
+             37.77
             ],
             "value": "AS MUCH",
             "color": "gold",
@@ -2956,31 +2947,17 @@
      "text": "It began in the sixties and seventies, when land companies cut the desert into small pieces, and one of the sellers was famous. Malcolm Forbes, the man who owned Forbes magazine, had bought a huge ranch here, and he turned a part of it into almost eight thousand lots. He advertised them in magazines like The New Yorker.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.52,
-           "lat": 37.49,
-           "span": 0.06
-          },
-          "date": "2023-01-01/2023-12-31"
-         },
-         {
-          "at": 11,
-          "view": {
-           "lon": -105.52,
-           "lat": 37.49,
-           "span": 0.06
-          },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
+       "photo": "File:DESERT REAL ESTATE - NARA - 549039.jpg",
+       "photo_unfade": true,
+       "on_screen_text": "Desert land for sale in California, 1972",
+       "photo_crop": [
+        0.05,
+        0.045,
+        0.95,
+        0.735
+       ]
       },
       {
        "type": "map",
@@ -3019,6 +2996,10 @@
            "span": 0.055
           },
           "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:hills_streets.geojson",
+           "seconds": 2.2
+          },
           "callouts": [
            {
             "where": [
@@ -3066,22 +3047,17 @@
        ]
       },
       {
-       "type": "map",
-       "at": "and other companies were",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.485,
-           "lat": 37.335,
-           "span": 0.06
-          },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
+       "type": "photo",
+       "at": "A lot of people",
+       "photo": "File:San Luis Valley after rain, 05-1972 (7065950125).jpg",
+       "photo_unfade": true,
+       "on_screen_text": "The San Luis Valley, May 1972",
+       "photo_crop": [
+        0.03,
+        0.04,
+        0.97,
+        0.82
+       ]
       },
       {
        "type": "map",
@@ -3181,35 +3157,52 @@
      "text": "What did not come with the five acres was water. There was no pipe to the land, and no right to any of that water under the ground. You had bought a square on a map, and if you wanted to drink something there, you had to bring it with you.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Fish Surveys at Baca National Wildlife Refuge (28379376391).jpg",
+       "on_screen_text": "Sagebrush in the San Luis Valley",
+       "photo_crop": [
+        0,
+        0.12,
+        1,
+        0.963
+       ]
+      },
+      {
+       "type": "map",
+       "at": "There was no pipe",
        "map": {
         "steps": [
          {
           "view": {
-           "lon": -105.655,
-           "lat": 37.415,
-           "span": 0.06
-          },
-          "date": "2023-01-01/2023-12-31"
-         },
-         {
-          "at": 14,
-          "view": {
-           "lon": -105.655,
-           "lat": 37.415,
-           "span": 0.022
+           "lon": -105.495,
+           "lat": 37.262,
+           "span": 0.03
           },
           "date": "2023-01-01/2023-12-31"
          },
          {
           "at": "You had bought a",
           "view": {
-           "lon": -105.655,
-           "lat": 37.415,
+           "lon": -105.495,
+           "lat": 37.262,
            "span": 0.022
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "highlight": [
+           "file:five_acres.geojson@accent"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -105.4995,
+             37.265
+            ],
+            "value": "5 ACRES",
+            "color": "gold",
+            "label": "AT TRUE SCALE"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -3251,19 +3244,24 @@
         "steps": [
          {
           "view": {
-           "lon": -105.7,
-           "lat": 37.075,
-           "span": 0.08
+           "lon": -105.525,
+           "lat": 37.322,
+           "span": 2.69
           },
-          "date": "2023-01-01/2023-12-31"
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ]
          },
          {
           "at": "had to give seventy",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
           "callouts": [
            {
             "where": [
-             -105.718,
-             37.088
+             -106.1,
+             37.5
             ],
             "value": "70 %",
             "color": "teal",
@@ -3271,18 +3269,21 @@
            }
           ],
           "view": {
-           "lon": -105.7,
-           "lat": 37.075,
-           "span": 0.08
+           "lon": -105.525,
+           "lat": 37.322,
+           "span": 2.69
           }
          },
          {
           "at": "and about seventy-six hundred",
+          "highlight": [
+           "file:county_costilla.geojson@red:quiet"
+          ],
           "callouts": [
            {
             "where": [
-             -105.718,
-             37.088
+             -106.1,
+             37.5
             ],
             "value": "7,600",
             "color": "white",
@@ -3290,14 +3291,13 @@
            }
           ],
           "view": {
-           "lon": -105.7,
-           "lat": 37.075,
-           "span": 0.08
+           "lon": -105.525,
+           "lat": 37.322,
+           "span": 2.69
           }
          }
         ],
-        "cut": true,
-        "satellite": true
+        "cut": true
        }
       }
      ]
@@ -3314,16 +3314,29 @@
           "view": {
            "lon": -105.6,
            "lat": 37.4,
-           "span": 0.17
+           "span": 0.15
           },
           "date": "2023-01-01/2023-12-31"
          },
          {
-          "at": 10,
+          "at": "but nobody erased the",
           "view": {
            "lon": -105.6,
            "lat": 37.4,
-           "span": 0.105
+           "span": 0.13
+          },
+          "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:dense_streets.geojson",
+           "seconds": 2.4
+          }
+         },
+         {
+          "at": 12,
+          "view": {
+           "lon": -105.6,
+           "lat": 37.4,
+           "span": 0.081
           },
           "date": "2023-01-01/2023-12-31"
          }
@@ -3339,42 +3352,25 @@
        "on_screen_text": "The county courthouse in San Luis"
       },
       {
-       "type": "map",
-       "at": "these days on the",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.495,
-           "lat": 37.262,
-           "span": 0.03
-          },
-          "date": "2023-01-01/2023-12-31"
-         },
-         {
-          "at": "Five acres cost around",
-          "view": {
-           "lon": -105.495,
-           "lat": 37.262,
-           "span": 0.022
-          },
-          "date": "2023-01-01/2023-12-31",
-          "callouts": [
-           {
-            "where": [
-             -105.4995,
-             37.265
-            ],
-            "value": "$6,000-10,000",
-            "color": "gold",
-            "label": "FIVE ACRES, 2026"
-           }
-          ]
-         }
-        ],
-        "cut": true,
-        "satellite": true
+       "type": "stat",
+       "at": "Five acres cost around",
+       "stat": {
+        "value": "$6,000-10,000",
+        "label": "for five acres today",
+        "source": "landmodo.com listings, 2026"
        }
+      },
+      {
+       "type": "photo",
+       "at": "and there is always",
+       "photo": "File:Prairie Sunflowers, Dunes, and Crestone Peaks (28375745010).jpg",
+       "on_screen_text": "Sunflowers near the Great Sand Dunes",
+       "photo_crop": [
+        0,
+        0.1,
+        1,
+        0.905
+       ]
       }
      ]
     },
@@ -3388,16 +3384,25 @@
         "steps": [
          {
           "view": {
-           "lon": -105.535,
-           "lat": 37.475,
-           "span": 0.035
+           "lon": -105.655,
+           "lat": 37.415,
+           "span": 0.032
+          },
+          "date": "2023-01-01/2023-12-31"
+         },
+         {
+          "at": "at least eight hundred",
+          "view": {
+           "lon": -105.655,
+           "lat": 37.415,
+           "span": 0.02
           },
           "date": "2023-01-01/2023-12-31",
           "callouts": [
            {
             "where": [
-             -105.5425,
-             37.4805
+             -105.659,
+             37.418
             ],
             "value": "800 PEOPLE",
             "color": "red",
@@ -3451,31 +3456,16 @@
      "text": "After all this, it looks as if nobody could live here without a lot of money and a deep well. But when the first ad came out, families had already been living in this county for more than a hundred years, and most of them had neither. To see how they did it, you have to look up, at the mountain.",
      "shots": [
       {
-       "type": "map",
+       "type": "photo",
        "at": 0,
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.45,
-           "lat": 37.31,
-           "span": 0.24
-          },
-          "date": "2023-01-01/2023-12-31"
-         },
-         {
-          "at": 10,
-          "view": {
-           "lon": -105.45,
-           "lat": 37.31,
-           "span": 0.149
-          },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
+       "photo": "File:Piñon Hills.JPG",
+       "on_screen_text": "The Rio Grande and the Piñon Hills",
+       "photo_crop": [
+        0,
+        0.1,
+        1,
+        0.903
+       ]
       },
       {
        "type": "photo",
@@ -4358,16 +4348,24 @@
         "steps": [
          {
           "view": {
-           "lon": -105.415,
-           "lat": 37.19,
-           "span": 0.042
+           "lon": -105.75,
+           "lat": 37.4,
+           "span": 2.4
           },
-          "date": "2023-01-01/2023-12-31",
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           }
+          ],
           "callouts": [
            {
             "where": [
-             -105.424,
-             37.1965
+             -105.8,
+             37.42
             ],
             "value": "NO. 1",
             "color": "blue",
@@ -4378,26 +4376,33 @@
          {
           "at": "Everyone who came later,",
           "view": {
-           "lon": -105.413,
-           "lat": 37.187,
-           "span": 0.055
+           "lon": -105.95,
+           "lat": 37.62,
+           "span": 4.2
           },
-          "date": "2023-01-01/2023-12-31",
+          "places": [
+           {
+            "name": "San Luis",
+            "lon": -105.4239,
+            "lat": 37.2009,
+            "kind": "pin",
+            "label": "San Luis"
+           }
+          ],
           "callouts": [
            {
             "where": [
-             -105.424,
-             37.1965
+             -106.45,
+             37.95
             ],
-            "value": "NO. 1",
-            "color": "blue",
-            "label": "THE OLDEST CLAIM TO WATER"
+            "value": "LATER",
+            "color": "white",
+            "label": "EVERYONE ELSE"
            }
           ]
          }
         ],
-        "cut": true,
-        "satellite": true
+        "cut": true
        }
       }
      ]
@@ -4412,11 +4417,341 @@
         "steps": [
          {
           "view": {
-           "lon": -105.4185,
-           "lat": 37.1955,
-           "span": 0.02
+           "lon": -105.45,
+           "lat": 37.201,
+           "span": 0.12
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "routes": [
+           {
+            "from": [
+             -105.4247,
+             37.1866
+            ],
+            "via": [
+             [
+              -105.4242,
+              37.1879
+             ],
+             [
+              -105.4237,
+              37.189
+             ],
+             [
+              -105.4242,
+              37.1898
+             ],
+             [
+              -105.4248,
+              37.1912
+             ],
+             [
+              -105.428,
+              37.1936
+             ],
+             [
+              -105.4284,
+              37.1941
+             ],
+             [
+              -105.4288,
+              37.1953
+             ],
+             [
+              -105.429,
+              37.1956
+             ],
+             [
+              -105.4294,
+              37.1958
+             ],
+             [
+              -105.4302,
+              37.196
+             ],
+             [
+              -105.4308,
+              37.1966
+             ],
+             [
+              -105.4311,
+              37.1967
+             ],
+             [
+              -105.4315,
+              37.1969
+             ],
+             [
+              -105.4321,
+              37.1979
+             ],
+             [
+              -105.4326,
+              37.1997
+             ],
+             [
+              -105.4329,
+              37.2002
+             ],
+             [
+              -105.4334,
+              37.2006
+             ],
+             [
+              -105.4344,
+              37.2015
+             ],
+             [
+              -105.4349,
+              37.2018
+             ],
+             [
+              -105.4353,
+              37.2019
+             ],
+             [
+              -105.4367,
+              37.2032
+             ],
+             [
+              -105.4405,
+              37.2065
+             ],
+             [
+              -105.4418,
+              37.2072
+             ],
+             [
+              -105.4424,
+              37.2077
+             ],
+             [
+              -105.4434,
+              37.2079
+             ],
+             [
+              -105.4438,
+              37.208
+             ],
+             [
+              -105.444,
+              37.2083
+             ],
+             [
+              -105.4442,
+              37.2088
+             ],
+             [
+              -105.4444,
+              37.2091
+             ],
+             [
+              -105.4455,
+              37.2098
+             ],
+             [
+              -105.448,
+              37.2109
+             ],
+             [
+              -105.4491,
+              37.2112
+             ],
+             [
+              -105.4498,
+              37.2113
+             ],
+             [
+              -105.4502,
+              37.2115
+             ],
+             [
+              -105.4504,
+              37.2116
+             ],
+             [
+              -105.4504,
+              37.2122
+             ],
+             [
+              -105.4505,
+              37.2123
+             ],
+             [
+              -105.4515,
+              37.2119
+             ],
+             [
+              -105.4523,
+              37.212
+             ],
+             [
+              -105.4525,
+              37.2122
+             ],
+             [
+              -105.4524,
+              37.2124
+             ],
+             [
+              -105.4525,
+              37.2124
+             ],
+             [
+              -105.4531,
+              37.2123
+             ],
+             [
+              -105.4537,
+              37.2126
+             ],
+             [
+              -105.4542,
+              37.2126
+             ],
+             [
+              -105.4546,
+              37.2133
+             ],
+             [
+              -105.4554,
+              37.2135
+             ],
+             [
+              -105.4558,
+              37.2138
+             ],
+             [
+              -105.4559,
+              37.2141
+             ],
+             [
+              -105.4557,
+              37.2147
+             ],
+             [
+              -105.4558,
+              37.2148
+             ],
+             [
+              -105.456,
+              37.2148
+             ],
+             [
+              -105.457,
+              37.214
+             ],
+             [
+              -105.4572,
+              37.2139
+             ],
+             [
+              -105.4578,
+              37.214
+             ],
+             [
+              -105.4583,
+              37.2145
+             ],
+             [
+              -105.4585,
+              37.2146
+             ],
+             [
+              -105.4594,
+              37.2143
+             ],
+             [
+              -105.4598,
+              37.2139
+             ],
+             [
+              -105.4601,
+              37.2137
+             ],
+             [
+              -105.4614,
+              37.2139
+             ],
+             [
+              -105.4616,
+              37.2141
+             ],
+             [
+              -105.4618,
+              37.2147
+             ],
+             [
+              -105.4626,
+              37.2148
+             ],
+             [
+              -105.463,
+              37.215
+             ],
+             [
+              -105.463,
+              37.2162
+             ],
+             [
+              -105.4643,
+              37.216
+             ],
+             [
+              -105.4651,
+              37.2156
+             ],
+             [
+              -105.466,
+              37.2156
+             ],
+             [
+              -105.4664,
+              37.2154
+             ],
+             [
+              -105.4681,
+              37.2155
+             ],
+             [
+              -105.4694,
+              37.2148
+             ],
+             [
+              -105.4698,
+              37.2147
+             ],
+             [
+              -105.4707,
+              37.2149
+             ],
+             [
+              -105.4733,
+              37.2145
+             ],
+             [
+              -105.4742,
+              37.2141
+             ],
+             [
+              -105.4752,
+              37.2132
+             ],
+             [
+              -105.4758,
+              37.2125
+             ]
+            ],
+            "to": [
+             -105.4761,
+             37.2124
+            ],
+            "mode": "line",
+            "label": "THE PEOPLE'S DITCH",
+            "color": "blue",
+            "seconds": 2.4
+           }
+          ]
          }
         ],
         "cut": true,
@@ -4448,22 +4783,16 @@
        ]
       },
       {
-       "type": "map",
-       "at": "that you will never",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -105.735,
-           "lat": 37.045,
-           "span": 0.035
-          },
-          "date": "2023-01-01/2023-12-31"
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       }
+       "type": "photo",
+       "at": "and the mountain also",
+       "photo": "File:Golden Aspens, Mosca Pass Trail (36725223263).jpg",
+       "on_screen_text": "Aspens in the Sangre de Cristo Mountains",
+       "photo_crop": [
+        0,
+        0.1,
+        1,
+        0.85
+       ]
       },
       {
        "type": "map",
@@ -5098,29 +5427,33 @@
         "steps": [
          {
           "view": {
-           "lon": -105.51,
-           "lat": 37.255,
-           "span": 0.052
+           "lon": -105.503,
+           "lat": 37.254,
+           "span": 0.06
           },
           "date": "2023-01-01/2023-12-31"
          },
          {
           "at": 10,
           "view": {
-           "lon": -105.507,
-           "lat": 37.2535,
-           "span": 0.038
+           "lon": -105.503,
+           "lat": 37.253,
+           "span": 0.045
           },
           "date": "2023-01-01/2023-12-31"
          },
          {
           "at": "Look for the streets",
           "view": {
-           "lon": -105.507,
-           "lat": 37.2535,
-           "span": 0.038
+           "lon": -105.503,
+           "lat": 37.253,
+           "span": 0.045
           },
-          "date": "2023-01-01/2023-12-31"
+          "date": "2023-01-01/2023-12-31",
+          "streets": {
+           "file": "file:loop_streets.geojson",
+           "seconds": 1.6
+          }
          }
         ],
         "cut": true,

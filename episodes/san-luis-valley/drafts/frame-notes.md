@@ -46,3 +46,6 @@ P28 "What did not come with the five acres was water" (dry ground), P31 800 peop
 - P32: photo pinon (dry land above the Rio Grande's canyon). P40 "NO. 1": relief map that widens on "Everyone who came later".
 - P41 "That little ditch": aerial (-105.448, 37.2005, 0.080) with the People's Ditch drawn in blue (USGS NHD, public domain; geo/lines.json "ditch"); aspens photo on "and the mountain also".
 - Not used: the 1972-73 land-for-sale signs from Oregon and Florida (they name real sellers; must not stand beside the fraud verdict).
+
+Changed again (07:50): P26 first = photo landsale72 (a LAND FOR SALE sign in the empty desert near Blythe, California, May 1972, NARA 549039; no seller's name, phone number cropped away), Forbes aerial with the hills net stays.
+P30: stat card for the price, then photo sunflowers (Crestone Peaks, dunes) on "somebody who sees the picture".

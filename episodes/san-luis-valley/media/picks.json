@@ -587,5 +587,15 @@
 1,
 0.905
 ]
+},
+"landsale72": {
+"file": "File:DESERT REAL ESTATE - NARA - 549039.jpg",
+"crop": [
+0.05,
+0.045,
+0.95,
+0.735
+],
+"unfade": true
 }
 }

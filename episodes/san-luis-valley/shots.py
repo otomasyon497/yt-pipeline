@@ -288,14 +288,14 @@ P("P25",
   m(0, v(VAL), step("in Costilla County, in", view=near(-105.42, 37.32, 1.9), highlight=COSTI)),
   {"type": "film", "at": "and this is what", "made": {"kind": "streets", "county": "08023", "view": near(-105.452, 37.32, 1.75)}})
 P("P26",
-  satm(0, v(near(-105.345, 37.385, 0.055), date=A23, streets={"file": "file:hills_streets.geojson", "seconds": 3.0})),
-  m("Malcolm Forbes, the man", v(near(-105.36, 37.42, 1.3), places=[FTG]),
-       step("and he turned a", view=near(-105.36, 37.42, 1.0), places=[FTG], callouts=[call(-105.62, 37.56, "ALMOST 8,000", "LOTS", "gold")])),
+  ph(0, "landsale72", "Desert land for sale in California, 1972"),
+  m("Malcolm Forbes, the man", v(near(-105.36, 37.42, 1.1), places=[FTG])),
+  satm("and he turned a", v(near(-105.345, 37.385, 0.055), date=A23, streets={"file": "file:hills_streets.geojson", "seconds": 2.2}, callouts=[call(-105.357, 37.393, "ALMOST 8,000", "LOTS", "gold")])),
   ph("He advertised them in", "forbes_sign", "The entrance to Forbes' lots today"))
 P("P27",
   ph(0, "apartment", "New York City, 1973"),
   ph("with five acres of", "trinchera", "Trinchera Peak, Costilla County"),
-  ph("and other companies were", "valley1972", "The San Luis Valley, May 1972"),
+  ph("A lot of people", "valley1972", "The San Luis Valley, May 1972"),
   m("In the end, this", v(COST, highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold")]),
     step("it counted about twenty-four", highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold"), call(-106.05, 37.25, "2,400", "HOMES IN 2020", "white")]),
     step("and in a third", highlight=COSTI, callouts=[call(-106.05, 37.55, "40,000", "LOTS", "gold"), call(-106.05, 37.25, "1 IN 3", "HOMES STOOD EMPTY", "red")])))

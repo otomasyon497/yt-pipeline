@@ -309,7 +309,7 @@ P("P25",
   ph("It was the gun", "f16_day", "An F-16 from Atlantic City, 2015"))
 P("P26",
   ph(0, "f16_flare", "An F-16 drops a flare, Georgia, 2016"),
-  satm("over the same range", {"view": near(-74.26, 39.715, 0.60), "compare": {"before": "2005-09-01/2005-09-15", "after": "2007-05-24/2007-06-10", "source": "landsat", "label_before": "2005",
+  satm("over the same range", {"view": near(-74.26, 39.715, 0.60), "compare": {"before": "2002-05-05/2002-05-15", "after": "2007-05-24/2007-06-10", "source": "landsat", "label_before": "2002",
                                                                                  "label_after": "2007", "until": "and more than seventeen", "seconds": 1.8}},
        step("and more than seventeen", view=near(-74.26, 39.715, 0.60))),
   ph("with four homes in", "fema2007", "Near Warren Grove, May 2007"),

@@ -2821,10 +2821,10 @@
            "span": 0.6
           },
           "compare": {
-           "before": "2005-09-01/2005-09-15",
+           "before": "2002-05-05/2002-05-15",
            "after": "2007-05-24/2007-06-10",
            "source": "landsat",
-           "label_before": "2005",
+           "label_before": "2002",
            "label_after": "2007",
            "until": "and more than seventeen",
            "seconds": 1.8

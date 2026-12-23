@@ -115,3 +115,20 @@ Iron towns (Batsto) and ghost towns; the "Pineys" and the Kallikak study; dwarf 
 - F11 Warren Grove range: 9,400 acres (New Jersey National Guard, ABC News 2024/25), in Bass River Township (Wikipedia), one of our three townships; began in World War II as a weapons research site, New Jersey Air National Guard since the
   early 1960s (108thwing.ang.af.mil); lies in the dwarf forest (DEP guide). [ok]
 
+## Third round, 23 December (for the text; all read at the source or in two independent places)
+- V1 The vote of 1915: "voters nixed the sale in a 1915 referendum" (Philadelphia Magazine); law = Laws of 1915, chapter 396 (State Library; its page now shows a bot check: do not try again). Family's offer 1 million dollars, 96,000 acres = 10.4 dollars an acre;
+  bought by 1956 for 3 million dollars in two deals (Pinelands Alliance PDF "up-close-natural ... human history").
+- V2 Philadelphia: "shamefully high among large American cities in typhoid death rates" in the late 19th century, water from the Schuylkill and Delaware into which the city's waste went (philadelphiaencyclopedia.org ?p=20268). Second biggest city of the country in 1870 (674,022).
+- V3 New York City's water: 1,002 (2024) and 990 (2025) million gallons a day (nyc.gov, Water Conservation Report 2026): 17.7 trillion gallons = 48 years.
+- V4 Fielder after his tour: "Evidently these people are a serious menace to the State of New Jersey" (governors.rutgers.edu/?p=7276, whole passage there). The sentence on sterilizing: William J. Lewis, a local author (Sun Papers; also patch.com/lacey): said as "according to a local author".
+- V5 BOMARC: 56 missiles, each in its own shelter; helium tank; "the state police thought a nuclear warhead had exploded" at first (newspaper quoted by readex.com); warhead destroyed, no nuclear explosion, water from the fire hoses carried it (Air Force narrative, scalar.usc.edu Broken Arrow
+  Project); capped with concrete and asphalt. Site 4.6 miles west of the Hindenburg's place.
+- V6 Hindenburg: 32 to 37 seconds, depending on the source: say "little more than half a minute"; 36 dead (35 of 97 on board, one on the ground).
+- V7 The school: 27 rounds, eight through the roof (Wikipedia, Air & Space Forces, police chief: at least eight): say "the bullets had gone right through the roof", no number. Custodian alone, unhurt.
+- V8 The governor and the law (governors.rutgers.edu/?p=7276): homes approved in Ocean County 4,140 (1970) -> 14,700 (1974); one developer 4,473 built, 15,000 planned; master plan of 1975: room for 400,000 people; tennis group in Princeton; almost everybody in the Attorney General's office
+  thought the order was unconstitutional; the attorney general argued it himself before the Supreme Court and expected to lose badly; the court never decided; Assembly session ended at 3:12 am.
+- V9 The key: Cultural Housing Eligibility Affidavit (nj.gov, revised 17 April 2014): land in the applicant's or the immediate family's hands since 7 February 1979 (one day before Executive Order 71); 5 years in the Pinelands, 20 for the person or the family; one house per 5 years.
+- V10 Jackson: 477 acres, 1,496 homes, 275 of them affordable (Commission's presentation of 30 January 2026); no final decision found on 23 December 2026. LIVE.
+- V11 1980 -> 2025: Washington 808, Woodland 2,285, Bass River 1,344 = 4,437 -> 3,712 (Wikipedia's census tables; part of Woodland's loss is a state institution: say only "have not gained a single one", never why). New Jersey 7,365,011 -> 9,548,215.
+- V12 Inner and outer coastal plain: fertile soils to the west, sandy infertile ones in the pines (nj.gov/dca/njht context essay 2010).
+- V13 97 % of all homes approved between July 2001 and June 2012 went to the growth areas, towns, villages and rural development areas (Commission, plan review, 10 October 2014). Not in the text; spare.

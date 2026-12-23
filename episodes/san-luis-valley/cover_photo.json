@@ -48,6 +48,31 @@
     }
    ],
    "locator": null
+  },
+  {
+   "relief": {
+    "lon": -107.45,
+    "lat": 37.75,
+    "span": 6.8,
+    "file": "episodes/san-luis-valley/geo/region.geojson"
+   },
+   "locator": null,
+   "text_size": 122,
+   "text_at": [
+    0.04,
+    0.06
+   ],
+   "place": "COLORADO, USA",
+   "lines": [
+    {
+     "t": "BIGGER THAN",
+     "color": "white"
+    },
+    {
+     "t": "NEW JERSEY",
+     "color": "yellow"
+    }
+   ]
   }
  ]
 }

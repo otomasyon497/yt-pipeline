@@ -2816,13 +2816,13 @@
         "steps": [
          {
           "view": {
-           "lon": -74.345,
+           "lon": -74.26,
            "lat": 39.715,
-           "span": 0.4
+           "span": 0.6
           },
           "compare": {
-           "before": "2005-06-01/2005-09-30",
-           "after": "2007-05-24/2007-06-20",
+           "before": "2005-09-01/2005-09-15",
+           "after": "2007-05-24/2007-06-10",
            "source": "landsat",
            "label_before": "2005",
            "label_after": "2007",
@@ -2833,9 +2833,9 @@
          {
           "at": "and more than seventeen",
           "view": {
-           "lon": -74.345,
+           "lon": -74.26,
            "lat": 39.715,
-           "span": 0.4
+           "span": 0.6
           }
          }
         ],

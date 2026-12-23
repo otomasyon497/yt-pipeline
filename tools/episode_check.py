@@ -465,6 +465,22 @@ def relief_close_ups(script) -> list[str]:
     return out
 
 
+def _stretched_compare(st, where: str) -> list[str]:
+    """A then-and-now wipe keeps the satellite it names, at any width: the 2007 fire of New Jersey (Landsat, 30 m, at
+    0.40 deg) was stretched 1.5x, passed every check on this PC and stopped the render after 27 minutes (2026-12-23)."""
+    import math
+    import maps
+    from run import NATIVE_M
+    kind = {"landsat": "ls", "modis": "modis", "naip": "naip"}.get(st.compare.source, "s2")
+    mpp = st.view.span / 360 * 40075016.686 * math.cos(math.radians(st.view.lat)) / maps.WIDTH
+    stretch = NATIVE_M[kind] / 1.15 / mpp
+    if stretch <= S2_STRETCH_MAX:
+        return []
+    return [f"then-and-now {where} at ({st.view.lon:.3f}, {st.view.lat:.3f}), {st.view.span:g} deg: {st.compare.source} "
+            f"would be stretched {stretch:.1f}x and the render's map sharpness check can stop the run; widen it to "
+            f"{st.view.span * stretch:.2f} deg or more (its own pixel size) and look at it on a test clip first"]
+
+
 def close_views(script) -> list[str]:
     """Close satellite map steps (push-ins included) that would show Sentinel-2, or Landsat before 2016, stretched past
     S2_STRETCH_MAX. maps.py gives an undated or season-window US view narrower than NAIP_MAX_SPAN NAIP's ~1 m
@@ -481,7 +497,10 @@ def close_views(script) -> list[str]:
         for pi, p in enumerate(ch.paragraphs, 1):
             for si, s in enumerate(p.shots, 1):
                 for st in (s.map.steps if s.type == "map" and s.map else []):
-                    if not st.view or st.compare or st.layer == "night":
+                    if not st.view or st.layer == "night":
+                        continue
+                    if st.compare:
+                        out += _stretched_compare(st, f"c{ci:02d}p{pi:02d}s{si:02d}")
                         continue
                     v, day = st.view, st.date
                     landsat = bool(day) and day.split("/")[-1] < maps.S2_FIRST_DAY

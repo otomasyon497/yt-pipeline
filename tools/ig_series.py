@@ -301,7 +301,135 @@ def northern_pennsylvania(c: Path) -> dict:
                    (wide("county_forest", "night", 1.3), "1 IN 3 WAS AN INMATE", ["FOREST COUNTY", "2020 CENSUS"])])
 
 
-SERIES = {"west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania}
+def far_west_texas(c: Path) -> dict:
+    """factcheck.md rows 1-2, 8-10, 33, 36-38, 43-45, 79, 102, 106, 114, 118."""
+    slug = "far-west-texas"
+    k, pics = Kit(slug, c), free(slug)
+    reg, tx = ["region8"], ["us:Texas"]
+    hook = k.map(k.fit(reg, 0.24, 0.56), red=reg, vivid=True, tags=[(0.5, 0.185, "THIS PLACE", 64, "dark")])
+    bend, art, sky = pics("Big Bend National Park, United States"), pics("An art installation in Marfa"), pics("Distant view of two facilities")
+    church, court, refugees = pics("The community church in tiny Shafter"), pics("Mentone Courthouse"), pics("Mexican crossing to U.S.")
+    theater, boq = pics("An abandoned movie theater"), pics("Gfp-mexico-boquillas-del-carmen-crossing")
+    night = k.map(k.fit(reg, 0.18, 0.82, 0.2, wide=True), "night", red=reg, wide=True)
+    t = {**k.pair(k.fit(tx, 0.20, 0.80, 0.05), reg, tx), **k.reveal(k.fit(tx, 0.26, 0.72, 0.05), reg, tx), "hook_photo": hook,
+         "question": [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "plain"), ("ABOUT 50,000 PEOPLE", "plain"), ("WHERE IS IT?", "box")],
+         "clues": [(bend, ["ONE COUNTY HERE:", "3.5 TIMES AS BIG", "AS HOUSTON'S"]), (art, ["A FAKE PRADA SHOP", "STANDS BESIDE", "ITS HIGHWAY"]),
+                   (sky, ["THE LARGEST", "DARK SKY RESERVE", "IN THE WORLD"])],
+         "answer": "FAR WEST TEXAS", "reveal_labels": ("TEXAS, USA", "TEXAS, USA"), "outline_note": "ABOUT 50,000 OF 32 MILLION TEXANS",
+         "number_hook": [("TEXAS: ALMOST", "plain"), ("32 MILLION PEOPLE", "box")], "number_text": "50,000",
+         "number_caption": [("OF THEM", "plain"), ("LIVE OUT HERE", "box")], "number_bottom": "RED: FAR WEST TEXAS",
+         **k.zoom(-104.3047, 29.8213, DOWN + [(0.12, "air", None), (0.03, "air", None)], "SHAFTER"),
+         "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("EMPTY DESERT", "box")]), (2.6, [("31 MILLION OUNCES", "plain"), ("OF SILVER CAME OUT", "box")])],
+         "zoom_line_words": [("1942:", "plain"), ("THE MINE CLOSED", "box")], "zoom_last_words": [("2000: ELEVEN PEOPLE", "box")], "zoom_card": "WHAT HAPPENED HERE?",
+         "say": {"mystery": ["This place is bigger than South Carolina. Yet only about fifty thousand people live in all of it.",
+                             "Clue one: a single county here is three and a half times as big as Houston's.", "Clue two: a fake Prada shop stands beside its empty highway.",
+                             "Clue three: it has the largest dark sky reserve in the world.", "Can you guess the place?", "It's Far West Texas.",
+                             "Why does almost nobody live there? The full story is on Ink and Orbit."],
+                 "number": ["Texas has almost thirty-two million people.", "Now watch its far west at night.", "Only about fifty thousand of them live out here.",
+                            "Why so few? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like empty desert.", "But from 1883 to 1940, this one spot gave up about thirty-one million ounces of silver.",
+                          "Then the mine closed. In the year 2000, the whole town had eleven people.", "What happened out here? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "box")], [("ABOUT 50,000 PEOPLE", "plain")]),
+                    (bend, [("BREWSTER COUNTY", "box")], [("3.5 TIMES HOUSTON'S COUNTY", "plain"), ("ABOUT 9,500 PEOPLE", "box")]),
+                    (refugees, [("JANUARY 1914", "box")], [("ABOUT 2,000 PEOPLE CROSSED", "plain"), ("FROM A WAR IN MEXICO", "box")]),
+                    (church, [("SHAFTER", "box")], [("31 MILLION OUNCES OF SILVER", "plain"), ("11 PEOPLE IN 2000", "box")]),
+                    (court, [("NEXT DOOR: LOVING COUNTY", "box")], [("64 PEOPLE IN 2020, THE", "plain"), ("FEWEST OF ANY US COUNTY", "box")]),
+                    (sky, [("DARK SKY RESERVE", "box")], [("THE LARGEST", "plain"), ("IN THE WORLD", "box")]),
+                    (theater, [("WHY IS IT SO EMPTY?", "box")], THE_END)],
+         "story": {"open": ["TEXAS: ALMOST", "32 MILLION PEOPLE"], "legend": "RED = FAR WEST TEXAS", "number": "50,000", "caption": ["OF THEM", "LIVE OUT HERE"],
+                   "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 7, "NNiyQ-spd5Q", "2027-01-25", ["WHY ALMOST NOBODY LIVES", "IN FAR WEST TEXAS"], t, ("TEXAS, BUT EMPTY", ["BIGGER THAN", "SOUTH CAROLINA"]),
+                  [(church, "31 MILLION OUNCES", ["OF SILVER. IN 2000 THE", "TOWN HAD 11 PEOPLE"]), (court, "64 PEOPLE", ["THE COUNTY NEXT DOOR", "IN THE 2020 CENSUS"]),
+                   (night, "50,000 OF 32 MILLION", ["FAR WEST TEXAS", "AT NIGHT"]), (sky, "IT GETS REALLY DARK", ["THE LARGEST DARK SKY", "RESERVE IN THE WORLD"]),
+                   (boq, "BOQUILLAS CROSSING", ["CLOSED IN 2002,", "OPEN AGAIN IN 2013"])])
+
+
+def mojave(c: Path) -> dict:
+    """factcheck.md rows 2, 6, 14, 18, 36-37, 83, 93-96, 99-100."""
+    slug = "mojave-desert"
+    k, pics = Kit(slug, c), free(slug)
+    reg = ["mojave"]
+    hook = k.map(k.fit(reg, 0.23, 0.57), red=reg, vivid=True, tags=[(0.5, 0.18, "THIS PLACE", 64, "dark")])
+    bridge, shuttle, mules = pics("London Bridge, Lake Havasu City"), pics("The Space Shuttle Columbia"), pics('"Twenty mule team"')
+    roys, badwater, road = pics("Roy's Motel & Cafe at dusk"), pics("Bad Water and Telescope Peak"), pics("A very long and very brown road")
+    city = (-117.8950, 35.1650)
+    night = k.map(k.fit(reg, 0.10, 0.90, 0.2, wide=True), "night", red=reg, wide=True)
+    t = {**k.pair(k.fit(reg, 0.22, 0.80, 0.06), reg), **k.reveal(k.fit(reg, 0.28, 0.70, 0.08), reg), "hook_photo": hook,
+         "question": [("THE HOTTEST AIR", "plain"), ("ON EARTH WAS", "plain"), ("MEASURED HERE", "plain"), ("WHERE IS IT?", "box")],
+         "clues": [(bridge, ["LONDON BRIDGE", "WAS REBUILT HERE"]), (shuttle, ["THE FIRST", "SPACE SHUTTLE", "LANDED HERE"]),
+                   (k.base((*city, 0.05), "air"), ["A CITY FOR 400,000", "WAS PLANNED HERE", "15,000 CAME"])],
+         "answer": "THE MOJAVE DESERT", "reveal_labels": ("SOUTHWESTERN USA", "SOUTHWESTERN USA"), "outline_note": "134 DEGREES IN JULY 1913",
+         "number_hook": [("3.7 MILLION PEOPLE", "plain"), ("LIVE IN THIS DESERT", "box")], "number_text": "90%",
+         "number_caption": [("LIVE ON A TINY", "plain"), ("SHARE OF THE LAND", "box")], "number_bottom": "RED: THE MOJAVE DESERT", "number_card": "WHY IS THE REST EMPTY?",
+         **k.zoom(*city, DOWN + [(0.13, "air", None), (0.05, "air", None)], "CALIFORNIA CITY"),
+         "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("EMPTY DESERT", "box")]), (2.6, [("LOOK CLOSER:", "plain"), ("THESE ARE STREETS", "box")])],
+         "zoom_line_words": [("PLANNED FOR", "plain"), ("400,000 PEOPLE", "box")], "zoom_last_words": [("2020: ABOUT 15,000", "box")], "zoom_card": "WHERE IS EVERYONE?",
+         "say": {"mystery": ["The hottest air ever officially measured on Earth was here: a hundred and thirty-four degrees.",
+                             "Clue one: London Bridge was taken apart and rebuilt here.", "Clue two: the first space shuttle landed here.",
+                             "Clue three: one man planned a city here for four hundred thousand people. About fifteen thousand live in it.", "Can you guess the place?",
+                             "It's the Mojave Desert.", "Why is most of it so empty? The full story is on Ink and Orbit."],
+                 "number": ["About three point seven million people live in the Mojave Desert.", "Now watch it at night.",
+                            "Ninety percent of them live on a tiny share of the land.", "Why is the rest so empty? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like empty desert.", "But look closer. Someone drew streets here.",
+                          "In 1958, one man planned a city for about four hundred thousand people. In 2020, it had about fifteen thousand.",
+                          "Where is everyone? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("THE HOTTEST AIR", "plain"), ("EVER MEASURED", "box")], [("134 DEGREES, JULY 1913", "plain")]),
+                    (badwater, [("DEATH VALLEY, 2024", "box")], [("A LAKE CAME BACK, AND", "plain"), ("PEOPLE PADDLED KAYAKS", "box")]),
+                    (mules, [("THE 1880s", "box")], [("165 MILES TO THE RAILROAD", "plain"), ("TEN DAYS EACH WAY", "box")]),
+                    (bridge, [("LONDON BRIDGE", "box")], [("BOUGHT IN 1968, REBUILT", "plain"), ("IN THE DESERT IN 1971", "box")]),
+                    (shuttle, [("APRIL 14, 1981", "box")], [("THE FIRST SPACE SHUTTLE", "plain"), ("LANDED HERE", "box")]),
+                    (k.map(k.fit(reg, 0.32, 0.68), "night", red=reg), [("3.7 MILLION PEOPLE", "box")], [("90% LIVE ON A TINY", "plain"), ("SHARE OF THE LAND", "box")]),
+                    (road, [("WHY IS THE REST EMPTY?", "box")], THE_END)],
+         "story": {"open": ["3.7 MILLION PEOPLE", "LIVE IN THIS DESERT"], "legend": "RED = THE MOJAVE DESERT", "number": "90%", "caption": ["LIVE ON A TINY", "SHARE OF THE LAND"],
+                   "cta": ["AND THE REST?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 8, "0hw0LnFYlWY", "2027-02-01", ["WHY ALMOST NOBODY LIVES", "IN THE MOJAVE DESERT"], t, ("134 DEGREES", ["THE HOTTEST AIR", "EVER MEASURED"]),
+                  [(bridge, "LONDON BRIDGE", ["SOLD FOR $2,460,000,", "REBUILT IN THE DESERT"]), (roys, "A TOWN FOR SALE", ["AMBOY: $425,000", "IN CASH, IN 2005"]),
+                   (night, "SMALL PATCHES OF LIGHT", ["THE MOJAVE DESERT", "AT NIGHT"]), (shuttle, "APRIL 14, 1981", ["THE FIRST SPACE", "SHUTTLE LANDED HERE"]),
+                   (k.base((*city, 0.025), "air", True), "STREETS, NO HOUSES", ["PLANNED FOR 400,000,", "HOME TO 15,000"])])
+
+
+def salton_sea(c: Path) -> dict:
+    """factcheck.md rows 1, 3, 6, 10, 19-23, 37, 44, 53-54, 84, 101, 107."""
+    slug = "salton-sea"
+    k, pics = Kit(slug, c), free(slug)
+    lake = ["region"]  # the lake itself (Natural Earth)
+    hook = k.map(k.fit(lake, 0.25, 0.55), red=lake, vivid=True, tags=[(0.5, 0.19, "THIS LAKE", 64, "dark")])
+    air, sound, flats = pics("Salton Sea from Air in 2016 02"), pics("Sounding in Salton Sea"), pics("Salton Sea Alkali Flats")
+    canal, pelicans, fema, mud = pics("Canal congested"), pics("Brown Pelicans at Salton Sea"), pics("FEMA - 43179"), pics("Salton Sea mud volcano")
+    night = k.map(k.fit(lake, 0.12, 0.88, 0.2, 1.3, True), "night", red=lake, wide=True)
+    t = {**k.pair(k.fit(lake, 0.22, 0.80, 0.10, 1.25), lake), **k.reveal(k.fit(lake, 0.28, 0.70, 0.08), lake), "hook_photo": hook,
+         "question": [("BIGGER THAN", "plain"), ("LAKE TAHOE, AND", "plain"), ("NOBODY PLANNED IT", "plain"), ("WHICH LAKE?", "box")],
+         "clues": [(air, ["OVER 200 FEET", "BELOW THE SEA"]), (sound, ["THE FIRST ATOMIC", "BOMB CREW", "PRACTICED HERE"]), (flats, ["MORE THAN TWICE", "AS SALTY AS", "THE OCEAN"])],
+         "answer": "THE SALTON SEA", "reveal_labels": ("CALIFORNIA, USA", "CALIFORNIA, USA"), "outline_note": "MADE BY A FLOOD IN 1905",
+         "number_hook": [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], "number_text": "10,000",
+         "number_caption": [("PEOPLE LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")], "number_bottom": "RED: THE SALTON SEA",
+         **k.zoom(-115.7294, 33.3511, DOWN + [(0.13, "air", None), (0.035, "air", None)], "BOMBAY BEACH"),
+         "zoom_words": [(2.4, [("A BLUE LAKE", "plain"), ("IN THE DESERT", "box")]), (2.6, [("SEPTEMBER 1976:", "plain"), ("A TOWN UNDER WATER", "box")])],
+         "zoom_line_words": [("THEN THE LAKE", "plain"), ("WALKED AWAY", "box")], "zoom_last_words": [("ABOUT 230 PEOPLE LEFT", "box")], "zoom_card": "WHERE DID THE WATER GO?",
+         "say": {"mystery": ["This lake is bigger than Lake Tahoe. And nobody planned it.", "Clue one: its water lies more than two hundred feet below the sea.",
+                             "Clue two: the crew that dropped the first atomic bomb practiced over it.", "Clue three: it's more than twice as salty as the ocean.",
+                             "Can you guess the lake?", "It's the Salton Sea, in California.", "Why does almost nobody live on its shore? The full story is on Ink and Orbit."],
+                 "number": ["This lake is bigger than Lake Tahoe.", "Now watch its shore at night.", "Only about ten thousand people live around all of it.",
+                            "Why so few? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like a blue lake in the desert.", "But in September 1976, a tropical storm put this whole town under water.",
+                          "Then the lake walked away. About two hundred and thirty people are left.", "Where did the water go? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(lake, 0.32, 0.68), red=lake, vivid=True), [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], [("AND NOBODY PLANNED IT", "plain")]),
+                    (canal, [("1905", "box")], [("THE COLORADO RIVER BROKE", "plain"), ("INTO AN EMPTY VALLEY", "box")]),
+                    (sound, [("1944-1945", "box")], [("B-29 CREWS PRACTICED HERE", "plain"), ("FOR THE ATOMIC BOMB", "box")]),
+                    (pelicans, [("ONE AUGUST", "box")], [("ABOUT 7.6 MILLION FISH", "plain"), ("DIED IN THIS LAKE", "box")]),
+                    (fema, [("BOMBAY BEACH", "box")], [("FLOODED IN 1976, NOW", "plain"), ("FAR FROM THE WATER", "box")]),
+                    (k.map(k.fit(lake, 0.32, 0.68, grow=1.2), "night", red=lake), [("ABOUT 10,000 PEOPLE", "box")], [("LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")]),
+                    (flats, [("WHERE DID IT GO?", "box")], THE_END)],
+         "story": {"open": ["BIGGER THAN", "LAKE TAHOE"], "legend": "RED = THE SALTON SEA", "number": "10,000", "caption": ["PEOPLE LIVE AROUND", "THE WHOLE LAKE"],
+                   "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 9, "dd_VZPd2UvM", "2027-02-08", ["WHY ALMOST NOBODY LIVES", "AT THE SALTON SEA"], t, ("NOBODY PLANNED IT", ["A LAKE BIGGER", "THAN LAKE TAHOE"]),
+                  [(canal, "1905", ["A RIVER BROKE OUT", "AND MADE THIS LAKE"]), (sound, "SECRET PRACTICE", ["FOR THE FIRST", "ATOMIC BOMB"]),
+                   (night, "ABOUT 10,000 PEOPLE", ["LIVE AROUND", "THE WHOLE LAKE"]), (mud, "THE MUD MOVES", ["A MUD SPRING CREPT", "TOWARD A RAILROAD"]),
+                   (flats, "SALTIER THAN THE SEA", ["MORE THAN TWICE AS", "SALTY AS THE OCEAN"])])
+
+
+SERIES = {"west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania,
+          "far-west-texas": far_west_texas, "mojave-desert": mojave, "salton-sea": salton_sea}
 
 
 def main() -> None:

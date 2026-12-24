@@ -19,8 +19,56 @@ import ig_reel as ig
 from ig_reel import CYAN, ORANGE, PINK, PURPLE, RED, ROOT, WHITE, YELLOW, Image
 
 VIDEOS = Path.home() / "Videos/yt-pipeline"
+SUMMERS = [f"{y}-06-05/{y}-09-20" for y in (2024, 2023, 2022, 2021, 2020, 2019, 2018)]  # green woods; one clear day has to cover the whole box
 CHANNEL = "https://www.youtube.com/@inkandorbitmaps"
 TINTS = [((0, 70, 170), PURPLE), ((0, 110, 190), CYAN), (ORANGE, PINK), ((0, 90, 110), (0, 190, 160)), (PURPLE, PINK)]
+
+
+def bright(im: Image.Image, want: float = 0.42) -> Image.Image:
+    """Lifts a dark map (forests on NASA's day map are almost black) until its middle tone is `want`; a bright one stays as it is."""
+    import numpy as np
+    a = np.asarray(im, dtype=np.float32) / 255
+    mid = float(np.median(a.max(axis=2)))
+    if mid >= want:
+        return im
+    g = max(0.50, np.log(want) / np.log(max(mid, 0.02)))
+    a = a.mean(axis=2, keepdims=True) * 0.28 + a * 0.72  # lifted woods would turn neon green
+    top = a.max(axis=2, keepdims=True)  # the brightness alone is lifted: the colours keep their tint
+    return Image.fromarray((np.clip(a * np.where(top > 0, np.power(np.maximum(top, 1e-4), g) / np.maximum(top, 1e-4), 1), 0, 1) * 255).astype("uint8"))
+
+
+def crisp(im: Image.Image, much: float = 0.62) -> Image.Image:
+    """Pulls faint lines (empty streets, foundations, old shores) out of a pale air photograph."""
+    from PIL import ImageEnhance, ImageFilter, ImageOps
+    x = ImageOps.autocontrast(im, cutoff=(1, 1), preserve_tone=True)
+    x = x.filter(ImageFilter.UnsharpMask(radius=14, percent=110, threshold=0)).filter(ImageFilter.UnsharpMask(radius=3, percent=80, threshold=2))
+    return Image.blend(im, ImageEnhance.Color(x).enhance(0.75 if much < 0.5 else 0.5), much)
+
+
+def cut(im: Image.Image, cx=0.5, cy=0.5, zoom=1.0, inner=(0.0, 0.0, 1.0, 1.0), shape=4 / 5) -> Image.Image:
+    """The part of a photograph that a slide (4/5) or a reel (9/16) shows, chosen by hand. inner = the picture without its printed border."""
+    im = im.crop((round(inner[0] * im.width), round(inner[1] * im.height), round(inner[2] * im.width), round(inner[3] * im.height)))
+    h = min(im.height, im.width / shape) / zoom
+    w = h * shape
+    x, y = min(max(cx * im.width - w / 2, 0), im.width - w), min(max(cy * im.height - h / 2, 0), im.height - h)
+    return im.crop((round(x), round(y), round(x + w), round(y + h)))
+
+
+def unfade(im: Image.Image) -> Image.Image:
+    """Colour slides of the 1970s have turned red: each colour gets its full range and the same middle again. Other pictures stay as they are."""
+    import numpy as np
+    a = np.asarray(im, dtype=np.float32)
+    r, g, b = (float(a[..., i].mean()) for i in range(3))
+    if min(g, b) <= 0 or r / g < 1.18 or r / b < 1.18:
+        return im
+    lo, hi = np.percentile(a, 0.7, axis=(0, 1)), np.percentile(a, 99.3, axis=(0, 1))
+    a = np.clip((a - lo) / np.maximum(hi - lo, 1), 0, 1)
+    mids = np.median(a, axis=(0, 1))
+    goal = float(mids.mean())
+    for i in range(3):  # 70 % of the way to a neutral middle: the evening light of a real picture survives
+        g = np.log(max(0.05, 0.3 * mids[i] + 0.7 * goal)) / np.log(min(0.95, max(0.05, float(mids[i]))))
+        a[..., i] = np.power(a[..., i], g)
+    return Image.fromarray((a * 255).astype("uint8"))
 
 
 def us_state(name: str) -> Path:
@@ -40,6 +88,16 @@ class Kit:
 
     def __init__(self, slug: str, cache: Path):
         self.g, self.cache = ROOT / "episodes" / slug / "geo", cache
+        self.air = 0.35  # how much crisp() works on air photographs: more for pale desert ground
+        self.spot = 0.50  # how bright the land around the red place stays on a day map (1 = as it is)
+
+    def spotlight(self, im: Image.Image, b, names) -> Image.Image:
+        """The place in full light, everything around it darker: the look of the maps in our videos."""
+        from PIL import ImageFilter
+        mask = Image.new("RGB", im.size)
+        for n in names:
+            mask = ig.fill(mask, b, self.shape(n), WHITE, 255)
+        return Image.composite(im, Image.blend(Image.new("RGB", im.size, (6, 10, 20)), im, self.spot), mask.convert("L").filter(ImageFilter.GaussianBlur(5)))
 
     def shape(self, name: str) -> Path:
         return us_state(name[3:]) if name.startswith("us:") else self.g / f"{name}.geojson"
@@ -66,16 +124,17 @@ class Kit:
         """layer: day / night / modis (GIBS), landsat (one clear day in `when`), air (NAIP photograph)."""
         b, px = self.box(v, wide), 1600 if wide else 1400
         if layer in ("day", "night", "modis"):
-            return ig.raster(layer, b, px, self.cache, when)
+            im = ig.raster(layer, b, px, self.cache, when)
+            return bright(im) if layer == "day" else im
         sys.path.insert(0, str(ROOT / "pipeline"))
         import landsat
         import naip
         out = self.cache / f"{layer}_{'_'.join(f'{x:.6f}' for x in b)}_{(when or '').replace('/', '-')}.webp"
         if not out.exists():
             if layer == "landsat":  # one clear day has to cover the whole box: other years, then the coarser map of the zoom
-                r = next((x for x in (landsat.mosaic(b, px, out, w) for w in ([when] if when else ["2023-05-01/2025-10-31", "2019-05-01/2022-10-31", "2014-05-01/2018-10-31"])) if x), None)
+                r = next((x for x in (landsat.mosaic(b, px, out, w) for w in ([when] if when else SUMMERS)) if x), None)
                 if not r and not when and len(v) == 3 and v[2] >= 1:
-                    return ig.raster("day", b, px, self.cache)
+                    return bright(ig.raster("day", b, px, self.cache))
             else:
                 r = naip.mosaic(b, px, out, window=when)
             if not r:
@@ -83,12 +142,15 @@ class Kit:
         credit = "Landsat imagery: USGS / NASA" if layer == "landsat" else "Aerial photographs: USDA NAIP"
         if credit not in ig.CREDITS:
             ig.CREDITS.append(credit)
-        return Image.open(out).convert("RGB")
+        im = Image.open(out).convert("RGB")
+        return crisp(im, self.air) if layer == "air" else bright(im, 0.34)
 
-    def map(self, v, layer="day", red=(), white=(), fill=(), yellow=(), tags=(), wide=False, when=None, vivid=False, w=9) -> Image.Image:
+    def map(self, v, layer="day", red=(), white=(), fill=(), yellow=(), tags=(), wide=False, when=None, vivid=False, w=10) -> Image.Image:
         b, im = self.box(v, wide), self.base(v, layer, wide, when)
         if vivid or wide:
             im = ig.vivid(im)
+        if vivid and red and layer == "day" and self.spot < 1:
+            im = self.spotlight(im, b, red)
         for n in fill:
             im = ig.fill(im, b, self.shape(n), RED, 175 if wide else 120)
         for names, colour, width in ((white, WHITE, 5), (yellow, YELLOW, 8), (red, RED, w)):
@@ -102,45 +164,47 @@ class Kit:
         return im
 
     def pair(self, v, red, white=(), layer="day", when=None) -> dict:
-        """The number reel's pictures: by day with the outline, by night, by night with the outline. v = where the outline is NOT under the number
-        (words: 0.33 to 0.62 of the height): fit(..., top=0.66, bottom=0.82) for a small shape, a shape wider than the number anywhere."""
+        """The number reel's pictures: by day with the outline, by night, by night with the outline. The number stands at the top (ig.HIGH), so the
+        shape belongs into fit(..., NUM): free of words in the reel and in the story."""
         return {"sat_before": self.map(v, layer, red=red, white=white, when=when, vivid=True), "sat_after": self.map(v, "night", white=white),
                 "sat_after_lined": self.map(v, "night", red=red, white=white), "year_before": "BY DAY", "year_after": "BY NIGHT"}
 
     def reveal(self, v, red, white=()) -> dict:
         """The answer of the mystery: the map without and with the red shape."""
-        return {"reveal_before": self.map(v, white=white, vivid=True), "reveal_after": self.map(v, red=red, white=white, vivid=True, w=11)}
+        return {"reveal_before": self.map(v, white=white, vivid=True), "reveal_after": self.map(v, red=red, white=white, vivid=True, w=12)}
 
     def zoom(self, lon, lat, steps, name="", dot=None) -> dict:
         """From space down to one place: steps = [(degrees high, layer, when)], coarse first; the last one gets the name."""
         levels = [(self.base((lon, lat, s), layer, when=when), self.box((lon, lat, s))) for s, layer, when in steps]
         last, b = levels[-1]
         lined = last.copy()
-        if dot:
-            x, y, _ = ig.ring(lined, b, *dot[:2], dot[2], YELLOW, 7)
-            ig.tag(lined, x, y + dot[3], name, 60)
+        if dot:  # (lon, lat, km, pixels down to the name), or several of them with their own names at the end
+            for d in dot if isinstance(dot, list) else [(*dot, name)]:
+                x, y, _ = ig.ring(lined, b, d[0], d[1], d[2], YELLOW, 7)
+                ig.tag(lined, x, y + d[3], d[4], 60)
         elif name:
             ig.tag(lined, lined.width * 0.5, lined.height * 0.36, name, 66)
         return {"center": (lon, lat), "zoom_levels": levels, "zoom_final_lined": lined}
 
 
 def free(slug: str):
-    """Finds one of the video's own Commons pictures by the first words of its name; only public domain and CC0 ones are given out."""
+    """Finds one of the video's own Commons pictures by the first words of its name ("File:..." in full = any other one); only public domain and CC0."""
     import re
     ep = ROOT / "episodes" / slug
     text = "".join((ep / n).read_text(encoding="utf-8") for n in ("script.json", "cover_photo.json", "cover.json") if (ep / n).exists())
     keys = list(dict.fromkeys(json.loads('"' + x + '"') for x in re.findall(r'"((?:File:|repo:)(?:[^"\\]|\\.)+)"', text)))
 
     def pick(start: str) -> Image.Image:
-        hit = [x for x in keys if x.split(":", 1)[1].startswith(start) or x.endswith("/" + start)]
+        hit = [start] if start.startswith("File:") else [x for x in keys if x.split(":", 1)[1].startswith(start) or x.endswith("/" + start)]
         assert hit, f"{slug}: no picture {start!r}"
         path, credit = ig.commons.fetch(hit[0])
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         assert re.search(r"public domain|CC0|PDM|no restrictions", f"{meta.get('licence', '')} {credit}", re.I), f"{hit[0]}: {credit}"
-        return ig.photo(hit[0])
+        return unfade(ig.photo(hit[0]))
     return pick
 
 
+NUM, HOOK, REVEAL, SLIDE = (0.475, 0.755), (0.20, 0.465), (0.23, 0.655), (0.345, 0.655)  # bands of the frame that are free of words
 DOWN = [(66, "day", None), (20, "day", None), (6, "day", None), (1.5, "landsat", None), (0.42, "landsat", None)]
 THE_END = [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]
 
@@ -149,7 +213,7 @@ def finish(slug: str, n: int, video: str, monday: str, title: list, t: dict, sun
     """Adds what is the same in every series: the name, the YouTube story, and the dates of the daily stories."""
     cover = Image.open(VIDEOS / slug / "cover.jpg").convert("RGB")
     link, first = f"https://youtu.be/{video}", date.fromisoformat(monday)
-    t = {"series": f"MAP MYSTERY #{n}", "hook_y": 0.80, "number_card": "WHY SO FEW?", **t}
+    t = {"series": f"MAP MYSTERY #{n}", "layout": ig.HIGH, "hook_y": 0.66, "number_card": "WHY SO FEW?", **t}
     t["story"] = {"video_id": video, "link": link, "thumb_file": VIDEOS / slug / "cover.jpg", "title": title, "next": "THE LINK IS IN THE NEXT STORY",
                   "badge": "FULL VIDEO ON YOUTUBE", "later": "NOW AT NIGHT...", **t["story"]}
     rows = [{"day": str(first - timedelta(days=1)), "pic": cover, "badge": "NEW VIDEO TONIGHT", "head": sunday[0], "lines": sunday[1], "play": True,
@@ -163,16 +227,16 @@ def west_virginia(c: Path) -> dict:
     """factcheck.md rows 4, 9-10, 73 (mystery), 25 and 3 (number), 59-61 (zoom, dam), 1, 21, 28, 48 (carousel), 40-41 (the Hobet mine)."""
     slug = "west-virginia-coal"
     k = Kit(slug, c)
-    wv, mc = ["us:West Virginia"], k.fit(["county_mcdowell"], 0.66, 0.80, grow=1.5)
-    hook = k.map(k.fit(wv, 0.22, 0.58), red=wv, vivid=True, tags=[(0.5, 0.175, "THIS PLACE", 64, "dark")])
+    wv, mc = ["us:West Virginia"], k.fit(["county_mcdowell"], *NUM, grow=1.25)
+    hook = k.map(k.fit(wv, *HOOK), red=wv, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
     pics = free(slug)
     mine, logan, house = pics("A coal mine in the distressed"), pics("HOUSES PERCHED"), pics("Typical house. Kingston")
     street, homes, matewan = pics("Saturday afternoon street"), pics("Row of homes along"), pics("Matewan West Virginia aerial")
     camp = pics("VIEW OF MINERS' HOMES")
     slag, tipple = pics("SLAG HEAP ON BUFFALO"), pics("Old mining complex")
     wide_night = k.map((-81.65, 37.42, 1.25), "night", red=["county_mcdowell"], wide=True, tags=[(-81.05, 37.88, "McDOWELL COUNTY AT NIGHT", 66, "dark")])
-    hobet = k.map((-81.97, 38.09, 0.14), "landsat", wide=True, when="2014-05-01/2016-10-31")
-    t = {**k.pair(mc, ["county_mcdowell"]), **k.reveal(k.fit(wv, 0.26, 0.70), wv), "hook_photo": hook,
+    hobet = k.map((-81.97, 38.09, 0.14), "landsat", wide=True)
+    t = {**k.pair(mc, ["county_mcdowell"]), **k.reveal(k.fit(wv, *REVEAL), wv), "hook_photo": hook,
          "question": [("THE ONLY US STATE", "plain"), ("WITH FEWER PEOPLE", "plain"), ("THAN IN 1950", "plain"), ("WHICH ONE?", "box")],
          "clues": [(mine, ["ONLY WYOMING", "DIGS MORE", "COAL"]), (street, ["1941: ONE TOWN", "STARTED TO STACK", "ITS CARS"]),
                    (homes, ["MORE PEOPLE", "OVER 65 THAN", "UNDER 18"])],
@@ -191,12 +255,12 @@ def west_virginia(c: Path) -> dict:
                  "zoom": ["From space, this looks like endless green hills.", "But five thousand people lived along one narrow creek here.",
                           "Then, on the morning of February 26, 1972, a dam made of coal waste gave way above them.",
                           "What did the water do? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(wv, 0.30, 0.70), red=wv, vivid=True), [("THE ONLY US STATE", "plain"), ("THAT GOT SMALLER", "box")], [("FEWER PEOPLE THAN IN 1950", "plain")]),
+         "slides": [(k.map(k.fit(wv, *SLIDE), red=wv, vivid=True), [("THE ONLY US STATE", "plain"), ("THAT GOT SMALLER", "box")], [("FEWER PEOPLE THAN IN 1950", "plain")]),
                     (logan, [("ONLY ONE FIFTH", "box")], [("OF THE STATE IS", "plain"), ("ANYWHERE NEAR FLAT", "box")]),
                     (house, [("1922", "box")], [("ALMOST 8 IN 10 MINERS", "plain"), ("LIVED IN COMPANY HOUSES", "box")]),
                     (matewan, [("MATEWAN, MAY 1920", "box")], [("A MINUTE OR TWO OF SHOTS", "plain"), ("TEN PEOPLE DEAD", "box")]),
                     (camp, [("1974", "box")], [("TWO DOZEN OUTSIDE FIRMS OWN", "plain"), ("1/3 OF THE PRIVATE LAND", "box")]),
-                    (k.map(k.fit(["county_mcdowell"], 0.32, 0.68, grow=1.3), "night", red=["county_mcdowell"]), [("McDOWELL COUNTY", "box")], [("1950: ALMOST 100,000", "plain"), ("TODAY: ABOUT 17,000", "box")]),
+                    (k.map(k.fit(["county_mcdowell"], *SLIDE, grow=1.2), "night", red=["county_mcdowell"]), [("McDOWELL COUNTY", "box")], [("1950: ALMOST 100,000", "plain"), ("TODAY: ABOUT 17,000", "box")]),
                     (tipple, [("WHY DID THEY LEAVE?", "box")], THE_END)],
          "story": {"open": ["1950: ALMOST", "100,000 PEOPLE"], "legend": "RED = McDOWELL COUNTY", "number": "17,000", "caption": ["PEOPLE ARE LEFT", "IN THIS COUNTY"],
                    "cta": ["WHAT HAPPENED?", "WATCH THE FULL STORY"]}}
@@ -212,12 +276,12 @@ def northern_california(c: Path) -> dict:
     slug = "northern-california"
     k, pics = Kit(slug, c), free(slug)
     reg, ca = ["region7"], ["us:California"]
-    hook = k.map(k.fit(reg, 0.24, 0.56), red=reg, vivid=True, tags=[(0.5, 0.185, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
     grove, front, marina = pics("Lady Bird Johnson Grove"), pics("front_street.jpg"), pics("Boat marina in Crescent City")
     coast, bridge, fire = pics("Lost Coast Trail, The King Range National Conservation Area (50212489212)"), pics("REMAINS OF DOUGLAS MEMORIAL"), pics("180723-FS-Shasta-BK-004")
     klamath, salmon, home = pics("Klamath River (27693726054)"), pics("Chinook Salmon"), pics("home_half.jpg")
     shasta = pics("Houseboats on Shasta Lake")
-    t = {**k.pair(k.fit(ca, 0.18, 0.80), reg, ca), **k.reveal(k.fit(ca, 0.24, 0.72), reg, ca), "hook_photo": hook,
+    t = {**k.pair(k.fit(reg, 0.46, 0.63, 0.2), reg), **k.reveal(k.fit(ca, *REVEAL), reg, ca), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "plain"), ("ONLY 1% OF ITS STATE", "plain"), ("WHERE IS IT?", "box")],
          "clues": [(grove, ["THE TALLEST TREE", "ON EARTH", "GROWS HERE"]), (klamath, ["1941: MEN STOPPED CARS", "TO ANNOUNCE", "A NEW STATE"]),
                    (front, ["1964: THE OCEAN", "HIT 29 BLOCKS", "OF ONE TOWN"])],
@@ -237,7 +301,7 @@ def northern_california(c: Path) -> dict:
                           "But on March 27, 1964, the strongest earthquake ever recorded in North America struck Alaska.",
                           "That night, this harbor drained until people could see the sea floor in the moonlight.",
                           "What came next? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "box")], [("ONLY 1% OF CALIFORNIANS", "plain")]),
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "box")], [("ONLY 1% OF CALIFORNIANS", "plain")]),
                     (coast, [("KING PEAK", "box")], [("4,000 FEET HIGH, ONLY", "plain"), ("3 MILES FROM THE SURF", "box")]),
                     (grove, [("379 FEET", "box")], [("THE TALLEST KNOWN TREE", "plain"), ("ON THE PLANET", "box")]),
                     (front, [("CRESCENT CITY, 1964", "box")], [("ONE NIGHT, 172 BUSINESSES", "plain"), ("DAMAGED OR DESTROYED", "box")]),
@@ -259,19 +323,17 @@ def northern_pennsylvania(c: Path) -> dict:
     slug = "northern-pennsylvania"
     k, pics = Kit(slug, c), free(slug)
     reg, pa = ["region12"], ["us:Pennsylvania"]
-    dam, kinzua = pics("Austin Dam Disaster"), pics("kinzua_1949.jpg")
-    hook = k.map(k.fit(reg, 0.24, 0.56), red=reg, vivid=True, tags=[(0.5, 0.185, "THIS PLACE", 64, "dark")])
-    pithole, gorge = (-79.5797, 41.5228), (-77.4450, 41.7000)
-    woods, canyon = k.base((*pithole, 0.03), "air"), k.base((*gorge, 0.05), "air")
-    forest = k.base((-77.95, 41.45, 0.7), "landsat")
-    viaduct = k.base((-78.5880, 41.7610, 0.012), "air")
-    t = {**k.pair(k.fit(pa, 0.24, 0.80, 0.05), reg, pa), **k.reveal(k.fit(pa, 0.26, 0.72, 0.05), reg, pa), "hook_photo": hook,
+    dam, pithole = pics("Austin Dam Disaster"), pics("File:McLaurin(1902) pic.104 View of Pithole, PA, in the Fall of 1865.jpg")
+    well, elk = pics("File:UnitedStatesWell-PitholePA.jpg"), pics("File:Bull elk bugling in the gibbon meadow in the yellowstone national park.jpg")
+    bridge, gorge = pics("File:Kinzua Bridge, collapsed.jpg"), pics("File:Pennsylvania’s Grand Canyon (1506532 - pinecreekgorge pho 20091011).jpg")
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    t = {**k.pair(k.fit(pa, *NUM, 0.05), reg, pa), **k.reveal(k.fit(pa, *REVEAL, 0.05), reg, pa), "hook_photo": hook,
          "question": [("ITS STATE DOUBLED", "plain"), ("THIS CORNER HAS FEWER", "plain"), ("PEOPLE THAN IN 1900", "plain"), ("WHERE IS IT?", "box")],
-         "clues": [(kinzua, ["THE OIL AGE", "BEGAN HERE"]), (woods, ["A BOOM TOWN HERE", "WAS SOLD", "FOR $4.37"]), (forest, ["ITS WILD ELK", "CAME BY TRAIN", "FROM YELLOWSTONE"])],
+         "clues": [(well, ["THE OIL AGE", "BEGAN HERE"]), (pithole, ["A BOOM TOWN HERE", "WAS SOLD", "FOR $4.37"]), (elk, ["ITS WILD ELK", "CAME BY TRAIN", "FROM YELLOWSTONE"])],
          "answer": "NORTHERN PENNSYLVANIA", "reveal_labels": ("PENNSYLVANIA, USA", "PENNSYLVANIA, USA"), "outline_note": "FEWER PEOPLE THAN IN 1900",
          "number_hook": [("ALMOST 1/4 OF", "plain"), ("PENNSYLVANIA", "box")], "number_text": "<4%",
          "number_caption": [("OF PENNSYLVANIANS", "plain"), ("LIVE HERE", "box")], "number_bottom": "RED: THE NORTHERN TWELVE COUNTIES",
-         **k.zoom(-78.0905, 41.6440, DOWN + [(0.13, "air", None), (0.045, "air", None)], "AUSTIN", (-78.0894, 41.6328, 0.35, 90)),
+         **k.zoom(-78.0905, 41.6415, DOWN + [(0.13, "air", "2010-01-01/2018-12-31"), (0.052, "air", "2010-01-01/2018-12-31")], "", [(-78.0925, 41.6550, 0.20, 95, "THE DAM"), (-78.0894, 41.6328, 0.35, 125, "AUSTIN")]),
          "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("ENDLESS FOREST", "box")]), (2.6, [("1911: A MILL TOWN", "plain"), ("BELOW A CONCRETE DAM", "box")])],
          "zoom_line_words": [("HALF AN INCH", "plain"), ("FROM THE TOP", "box")], "zoom_last_words": [("SEPTEMBER 30, 1911", "box")], "zoom_card": "WHAT HAPPENED THAT DAY?",
          "say": {"mystery": ["Pennsylvania has doubled since 1900. But this corner of it has fewer people than back then.".replace("Pennsylvania has", "This state has"),
@@ -283,21 +345,21 @@ def northern_pennsylvania(c: Path) -> dict:
                  "zoom": ["From space, this looks like endless forest.", "But in 1911, a few thousand people lived in this narrow valley, below a concrete dam.",
                           "On September 30, a sunny Saturday, the water stood within half an inch of the top.",
                           "What happened that afternoon? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("FEWER PEOPLE", "plain"), ("THAN IN 1900", "box")], [("ALMOST 1/4 OF PENNSYLVANIA", "plain")]),
-                    (kinzua, [("1859", "box")], [("AN OIL WELL AT TITUSVILLE", "plain"), ("STARTED IT ALL", "box")]),
-                    (woods, [("PITHOLE, 1865", "box")], [("ABOUT 15,000 PEOPLE CAME", "plain"), ("1870: 280 WERE LEFT", "box")]),
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("FEWER PEOPLE", "plain"), ("THAN IN 1900", "box")], [("ALMOST 1/4 OF PENNSYLVANIA", "plain")]),
+                    (well, [("THE OIL AGE", "box")], [("IT BEGAN IN THESE HILLS,", "plain"), ("AT TITUSVILLE, IN 1859", "box")]),
+                    (pithole, [("PITHOLE, 1865", "box")], [("ABOUT 15,000 PEOPLE CAME", "plain"), ("1870: 280 WERE LEFT", "box")]),
                     (dam, [("AUSTIN, 1911", "box")], [("THE DAM ABOVE THE TOWN", "plain"), ("BROKE ON A SATURDAY", "box")]),
-                    (canyon, [("PINE CREEK GORGE", "box")], [("47 MILES LONG", "plain"), ("OVER 800 FEET DEEP", "box")]),
-                    (k.map(k.fit(["county_forest"], 0.32, 0.68, grow=1.3), "night", red=["county_forest"]), [("FOREST COUNTY, 2020", "box")],
+                    (gorge, [("PINE CREEK GORGE", "box")], [("47 MILES LONG", "plain"), ("OVER 800 FEET DEEP", "box")]),
+                    (k.map(k.fit(["county_forest"], *SLIDE, grow=1.2), "night", red=["county_forest"]), [("FOREST COUNTY, 2020", "box")],
                      [("MORE THAN 1/3 OF THE PEOPLE", "plain"), ("WERE PRISON INMATES", "box")]),
-                    (forest, [("WHERE DID EVERYONE GO?", "box")], THE_END)],
+                    (bridge, [("WHERE DID EVERYONE GO?", "box")], THE_END)],
          "story": {"open": ["ALMOST 1/4 OF", "PENNSYLVANIA"], "legend": "RED = TWELVE COUNTIES", "number": "<4%", "caption": ["OF ITS PEOPLE", "LIVE HERE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
     wide = lambda name, layer, grow=1.0: k.map(k.fit([name], 0.18, 0.82, 0.2, grow, True), layer, red=[name], wide=True)
     return finish(slug, 6, "MIuwAvRDUgc", "2027-01-18", ["WHY NORTHERN PENNSYLVANIA HAS", "FEWER PEOPLE THAN IN 1900"], t, ("WHERE DID THEY GO?", ["NORTHERN", "PENNSYLVANIA"]),
-                  [(k.base((*pithole, 0.012), "air", True), "SOLD FOR $4.37", ["PITHOLE, ONCE HOME", "TO ABOUT 15,000"]), (dam, "AUSTIN, 1911", ["A DAM BROKE", "ABOVE THE TOWN"]),
+                  [(pithole, "SOLD FOR $4.37", ["PITHOLE, ONCE HOME", "TO ABOUT 15,000"]), (dam, "AUSTIN, 1911", ["A DAM BROKE", "ABOVE THE TOWN"]),
                    (wide("region12", "night"), "ALMOST 1/4 OF THE STATE", ["FEWER THAN 4 IN 100", "OF ITS PEOPLE"]),
-                   (k.base((-78.5880, 41.7610, 0.007), "air", True), "KINZUA VIADUCT", ["A TORNADO TORE DOWN", "ELEVEN TOWERS IN 2003"]),
+                   (bridge, "KINZUA VIADUCT", ["A TORNADO TORE DOWN", "ELEVEN TOWERS IN 2003"]),
                    (wide("county_forest", "night", 1.3), "1 IN 3 WAS AN INMATE", ["FOREST COUNTY", "2020 CENSUS"])])
 
 
@@ -306,14 +368,15 @@ def far_west_texas(c: Path) -> dict:
     slug = "far-west-texas"
     k, pics = Kit(slug, c), free(slug)
     reg, tx = ["region8"], ["us:Texas"]
-    hook = k.map(k.fit(reg, 0.24, 0.56), red=reg, vivid=True, tags=[(0.5, 0.185, "THIS PLACE", 64, "dark")])
-    bend, art, sky = pics("Big Bend National Park, United States"), pics("An art installation in Marfa"), pics("Distant view of two facilities")
-    church, court, refugees = pics("The community church in tiny Shafter"), pics("Mentone Courthouse"), pics("Mexican crossing to U.S.")
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    bend, ranch, sky = pics("Big Bend National Park, United States"), pics("A pitched-metal-roof structure"), pics("Distant view of two facilities")
+    church, court = pics("The community church in tiny Shafter"), pics("Mentone Courthouse")
+    refugees = cut(pics("Mexican crossing to U.S."), 0.66, inner=(0.03, 0.10, 0.905, 0.955))
     theater, boq = pics("An abandoned movie theater"), pics("Gfp-mexico-boquillas-del-carmen-crossing")
     night = k.map(k.fit(reg, 0.18, 0.82, 0.2, wide=True), "night", red=reg, wide=True)
-    t = {**k.pair(k.fit(tx, 0.20, 0.80, 0.05), reg, tx), **k.reveal(k.fit(tx, 0.26, 0.72, 0.05), reg, tx), "hook_photo": hook,
+    t = {**k.pair(k.fit(tx, 0.45, 0.775, 0.05), reg, tx), **k.reveal(k.fit(tx, *REVEAL, 0.05), reg, tx), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "plain"), ("ABOUT 50,000 PEOPLE", "plain"), ("WHERE IS IT?", "box")],
-         "clues": [(bend, ["ONE COUNTY HERE:", "3.5 TIMES AS BIG", "AS HOUSTON'S"]), (art, ["A FAKE PRADA SHOP", "STANDS BESIDE", "ITS HIGHWAY"]),
+         "clues": [(bend, ["ONE COUNTY HERE:", "3.5 TIMES AS BIG", "AS HOUSTON'S"]), (cut(ranch, 0.62, shape=9 / 16), ["A FAKE PRADA SHOP", "STANDS BESIDE", "AN EMPTY HIGHWAY"]),
                    (sky, ["THE LARGEST", "DARK SKY RESERVE", "IN THE WORLD"])],
          "answer": "FAR WEST TEXAS", "reveal_labels": ("TEXAS, USA", "TEXAS, USA"), "outline_note": "ABOUT 50,000 OF 32 MILLION TEXANS",
          "number_hook": [("TEXAS: ALMOST", "plain"), ("32 MILLION PEOPLE", "box")], "number_text": "50,000",
@@ -322,14 +385,14 @@ def far_west_texas(c: Path) -> dict:
          "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("EMPTY DESERT", "box")]), (2.6, [("31 MILLION OUNCES", "plain"), ("OF SILVER CAME OUT", "box")])],
          "zoom_line_words": [("1942:", "plain"), ("THE MINE CLOSED", "box")], "zoom_last_words": [("2000: ELEVEN PEOPLE", "box")], "zoom_card": "WHAT HAPPENED HERE?",
          "say": {"mystery": ["This place is bigger than South Carolina. Yet only about fifty thousand people live in all of it.",
-                             "Clue one: a single county here is three and a half times as big as Houston's.", "Clue two: a fake Prada shop stands beside its empty highway.",
+                             "Clue one: a single county here is three and a half times as big as Houston's.", "Clue two: a fake Prada shop stands beside an empty highway.",
                              "Clue three: it has the largest dark sky reserve in the world.", "Can you guess the place?", "It's Far West Texas.",
                              "Why does almost nobody live there? The full story is on Ink and Orbit."],
                  "number": ["Texas has almost thirty-two million people.", "Now watch its far west at night.", "Only about fifty thousand of them live out here.",
                             "Why so few? The full story is on Ink and Orbit."],
                  "zoom": ["From space, this looks like empty desert.", "But from 1883 to 1940, this one spot gave up about thirty-one million ounces of silver.",
                           "Then the mine closed. In the year 2000, the whole town had eleven people.", "What happened out here? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "box")], [("ABOUT 50,000 PEOPLE", "plain")]),
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "box")], [("ABOUT 50,000 PEOPLE", "plain")]),
                     (bend, [("BREWSTER COUNTY", "box")], [("3.5 TIMES HOUSTON'S COUNTY", "plain"), ("ABOUT 9,500 PEOPLE", "box")]),
                     (refugees, [("JANUARY 1914", "box")], [("ABOUT 2,000 PEOPLE CROSSED", "plain"), ("FROM A WAR IN MEXICO", "box")]),
                     (church, [("SHAFTER", "box")], [("31 MILLION OUNCES OF SILVER", "plain"), ("11 PEOPLE IN 2000", "box")]),
@@ -348,20 +411,22 @@ def mojave(c: Path) -> dict:
     """factcheck.md rows 2, 6, 14, 18, 36-37, 83, 93-96, 99-100."""
     slug = "mojave-desert"
     k, pics = Kit(slug, c), free(slug)
+    k.air = 0.7
     reg = ["mojave"]
-    hook = k.map(k.fit(reg, 0.23, 0.57), red=reg, vivid=True, tags=[(0.5, 0.18, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
     bridge, shuttle, mules = pics("London Bridge, Lake Havasu City"), pics("The Space Shuttle Columbia"), pics('"Twenty mule team"')
-    roys, badwater, road = pics("Roy's Motel & Cafe at dusk"), pics("Bad Water and Telescope Peak"), pics("A very long and very brown road")
-    city = (-117.8950, 35.1650)
+    roys, road = pics("Roy's Motel & Cafe at dusk"), pics("A very long and very brown road")
+    manly = k.base((-116.84, 36.24, 0.62), "landsat", when="2024-02-10/2024-03-20")  # the lake of February 2024
+    city = (-117.7980, 35.1870)  # laid-out streets without houses, inside the city limits (Census TIGERweb)
     night = k.map(k.fit(reg, 0.10, 0.90, 0.2, wide=True), "night", red=reg, wide=True)
-    t = {**k.pair(k.fit(reg, 0.22, 0.80, 0.06), reg), **k.reveal(k.fit(reg, 0.28, 0.70, 0.08), reg), "hook_photo": hook,
+    t = {**k.pair(k.fit(reg, *NUM, 0.06), reg), **k.reveal(k.fit(reg, *REVEAL, 0.08), reg), "hook_photo": hook,
          "question": [("THE HOTTEST AIR", "plain"), ("ON EARTH WAS", "plain"), ("MEASURED HERE", "plain"), ("WHERE IS IT?", "box")],
          "clues": [(bridge, ["LONDON BRIDGE", "WAS REBUILT HERE"]), (shuttle, ["THE FIRST", "SPACE SHUTTLE", "LANDED HERE"]),
-                   (k.base((*city, 0.05), "air"), ["A CITY FOR 400,000", "WAS PLANNED HERE", "15,000 CAME"])],
+                   (k.base((*city, 0.036), "air"), ["A CITY FOR 400,000", "WAS PLANNED HERE", "15,000 CAME"])],
          "answer": "THE MOJAVE DESERT", "reveal_labels": ("SOUTHWESTERN USA", "SOUTHWESTERN USA"), "outline_note": "134 DEGREES IN JULY 1913",
          "number_hook": [("3.7 MILLION PEOPLE", "plain"), ("LIVE IN THIS DESERT", "box")], "number_text": "90%",
          "number_caption": [("LIVE ON A TINY", "plain"), ("SHARE OF THE LAND", "box")], "number_bottom": "RED: THE MOJAVE DESERT", "number_card": "WHY IS THE REST EMPTY?",
-         **k.zoom(*city, DOWN + [(0.13, "air", None), (0.05, "air", None)], "CALIFORNIA CITY"),
+         **k.zoom(*city, DOWN + [(0.13, "air", None), (0.036, "air", None)], "CALIFORNIA CITY"),
          "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("EMPTY DESERT", "box")]), (2.6, [("LOOK CLOSER:", "plain"), ("THESE ARE STREETS", "box")])],
          "zoom_line_words": [("PLANNED FOR", "plain"), ("400,000 PEOPLE", "box")], "zoom_last_words": [("2020: ABOUT 15,000", "box")], "zoom_card": "WHERE IS EVERYONE?",
          "say": {"mystery": ["The hottest air ever officially measured on Earth was here: a hundred and thirty-four degrees.",
@@ -373,31 +438,32 @@ def mojave(c: Path) -> dict:
                  "zoom": ["From space, this looks like empty desert.", "But look closer. Someone drew streets here.",
                           "In 1958, one man planned a city for about four hundred thousand people. In 2020, it had about fifteen thousand.",
                           "Where is everyone? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(reg, 0.32, 0.68), red=reg, vivid=True), [("THE HOTTEST AIR", "plain"), ("EVER MEASURED", "box")], [("134 DEGREES, JULY 1913", "plain")]),
-                    (badwater, [("DEATH VALLEY, 2024", "box")], [("A LAKE CAME BACK, AND", "plain"), ("PEOPLE PADDLED KAYAKS", "box")]),
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("THE HOTTEST AIR", "plain"), ("EVER MEASURED", "box")], [("134 DEGREES, JULY 1913", "plain")]),
+                    (manly, [("DEATH VALLEY, 2024", "box")], [("A LAKE CAME BACK, AND", "plain"), ("PEOPLE PADDLED KAYAKS", "box")]),
                     (mules, [("THE 1880s", "box")], [("165 MILES TO THE RAILROAD", "plain"), ("TEN DAYS EACH WAY", "box")]),
                     (bridge, [("LONDON BRIDGE", "box")], [("BOUGHT IN 1968, REBUILT", "plain"), ("IN THE DESERT IN 1971", "box")]),
                     (shuttle, [("APRIL 14, 1981", "box")], [("THE FIRST SPACE SHUTTLE", "plain"), ("LANDED HERE", "box")]),
-                    (k.map(k.fit(reg, 0.32, 0.68), "night", red=reg), [("3.7 MILLION PEOPLE", "box")], [("90% LIVE ON A TINY", "plain"), ("SHARE OF THE LAND", "box")]),
+                    (k.map(k.fit(reg, *SLIDE), "night", red=reg), [("3.7 MILLION PEOPLE", "box")], [("90% LIVE ON A TINY", "plain"), ("SHARE OF THE LAND", "box")]),
                     (road, [("WHY IS THE REST EMPTY?", "box")], THE_END)],
          "story": {"open": ["3.7 MILLION PEOPLE", "LIVE IN THIS DESERT"], "legend": "RED = THE MOJAVE DESERT", "number": "90%", "caption": ["LIVE ON A TINY", "SHARE OF THE LAND"],
                    "cta": ["AND THE REST?", "WATCH THE FULL STORY"]}}
     return finish(slug, 8, "0hw0LnFYlWY", "2027-02-01", ["WHY ALMOST NOBODY LIVES", "IN THE MOJAVE DESERT"], t, ("134 DEGREES", ["THE HOTTEST AIR", "EVER MEASURED"]),
                   [(bridge, "LONDON BRIDGE", ["SOLD FOR $2,460,000,", "REBUILT IN THE DESERT"]), (roys, "A TOWN FOR SALE", ["AMBOY: $425,000", "IN CASH, IN 2005"]),
                    (night, "SMALL PATCHES OF LIGHT", ["THE MOJAVE DESERT", "AT NIGHT"]), (shuttle, "APRIL 14, 1981", ["THE FIRST SPACE", "SHUTTLE LANDED HERE"]),
-                   (k.base((*city, 0.025), "air", True), "STREETS, NO HOUSES", ["PLANNED FOR 400,000,", "HOME TO 15,000"])])
+                   (k.base((*city, 0.030), "air", True), "STREETS, NO HOUSES", ["PLANNED FOR 400,000,", "HOME TO 15,000"])])
 
 
 def salton_sea(c: Path) -> dict:
     """factcheck.md rows 1, 3, 6, 10, 19-23, 37, 44, 53-54, 84, 101, 107."""
     slug = "salton-sea"
     k, pics = Kit(slug, c), free(slug)
+    k.spot = 1  # the lake is dark itself: the bright shore makes it stand out
     lake = ["region"]  # the lake itself (Natural Earth)
-    hook = k.map(k.fit(lake, 0.25, 0.55), red=lake, vivid=True, tags=[(0.5, 0.19, "THIS LAKE", 64, "dark")])
+    hook = k.map(k.fit(lake, *HOOK), red=lake, vivid=True, tags=[(0.5, 0.155, "THIS LAKE", 64, "dark")])
     air, sound, flats = pics("Salton Sea from Air in 2016 02"), pics("Sounding in Salton Sea"), pics("Salton Sea Alkali Flats")
-    canal, pelicans, fema, mud = pics("Canal congested"), pics("Brown Pelicans at Salton Sea"), pics("FEMA - 43179"), pics("Salton Sea mud volcano")
+    canal, shore, fema, mud = pics("Canal congested"), pics("Salton Sea National Wildlife Refuge"), pics("FEMA - 43179"), pics("Salton Sea mud volcano")
     night = k.map(k.fit(lake, 0.12, 0.88, 0.2, 1.3, True), "night", red=lake, wide=True)
-    t = {**k.pair(k.fit(lake, 0.22, 0.80, 0.10, 1.25), lake), **k.reveal(k.fit(lake, 0.28, 0.70, 0.08), lake), "hook_photo": hook,
+    t = {**k.pair(k.fit(lake, *NUM, 0.10), lake), **k.reveal(k.fit(lake, *REVEAL, 0.08), lake), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("LAKE TAHOE, AND", "plain"), ("NOBODY PLANNED IT", "plain"), ("WHICH LAKE?", "box")],
          "clues": [(air, ["OVER 200 FEET", "BELOW THE SEA"]), (sound, ["THE FIRST ATOMIC", "BOMB CREW", "PRACTICED HERE"]), (flats, ["MORE THAN TWICE", "AS SALTY AS", "THE OCEAN"])],
          "answer": "THE SALTON SEA", "reveal_labels": ("CALIFORNIA, USA", "CALIFORNIA, USA"), "outline_note": "MADE BY A FLOOD IN 1905",
@@ -413,12 +479,12 @@ def salton_sea(c: Path) -> dict:
                             "Why so few? The full story is on Ink and Orbit."],
                  "zoom": ["From space, this looks like a blue lake in the desert.", "But in September 1976, a tropical storm put this whole town under water.",
                           "Then the lake walked away. About two hundred and thirty people are left.", "Where did the water go? The full story is on Ink and Orbit."]},
-         "slides": [(k.map(k.fit(lake, 0.32, 0.68), red=lake, vivid=True), [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], [("AND NOBODY PLANNED IT", "plain")]),
+         "slides": [(k.map(k.fit(lake, *SLIDE), red=lake, vivid=True), [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], [("AND NOBODY PLANNED IT", "plain")]),
                     (canal, [("1905", "box")], [("THE COLORADO RIVER BROKE", "plain"), ("INTO AN EMPTY VALLEY", "box")]),
                     (sound, [("1944-1945", "box")], [("B-29 CREWS PRACTICED HERE", "plain"), ("FOR THE ATOMIC BOMB", "box")]),
-                    (pelicans, [("ONE AUGUST", "box")], [("ABOUT 7.6 MILLION FISH", "plain"), ("DIED IN THIS LAKE", "box")]),
+                    (shore, [("ONE AUGUST", "box")], [("ABOUT 7.6 MILLION FISH", "plain"), ("DIED IN THIS LAKE", "box")]),
                     (fema, [("BOMBAY BEACH", "box")], [("FLOODED IN 1976, NOW", "plain"), ("FAR FROM THE WATER", "box")]),
-                    (k.map(k.fit(lake, 0.32, 0.68, grow=1.2), "night", red=lake), [("ABOUT 10,000 PEOPLE", "box")], [("LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")]),
+                    (k.map(k.fit(lake, *SLIDE), "night", red=lake), [("ABOUT 10,000 PEOPLE", "box")], [("LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")]),
                     (flats, [("WHERE DID IT GO?", "box")], THE_END)],
          "story": {"open": ["BIGGER THAN", "LAKE TAHOE"], "legend": "RED = THE SALTON SEA", "number": "10,000", "caption": ["PEOPLE LIVE AROUND", "THE WHOLE LAKE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
@@ -428,8 +494,145 @@ def salton_sea(c: Path) -> dict:
                    (flats, "SALTIER THAN THE SEA", ["MORE THAN TWICE AS", "SALTY AS THE OCEAN"])])
 
 
+def eastern_montana(c: Path) -> dict:
+    """factcheck.md rows 2, 56, 58, 67 (mystery), 56 (number), 43, 48 (zoom, St. Marie), 1, 7, 9, 33, 39, s1 (carousel)."""
+    slug = "eastern-montana"
+    k, pics = Kit(slug, c), free(slug)
+    reg, mt, gar = ["region"], ["montana"], ["county_garfield"]
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    rex, cattle, shack = pics("Tyrannosaurus Rex Skull (cast)"), pics("Cattle.jpg"), cut(pics("Homesteader's Shack"), 0.30, inner=(0, 0.06, 1, 1), shape=9 / 16)
+    train, town, bison = pics("Oriental Limited 1907"), pics("Thoeny, Montana July 1919"), pics("American Bison with Rainbow")
+    slide = cut(pics("Aerial Fort Peck Dam after"), 0.5, 0.55, inner=(0.03, 0.04, 0.955, 0.955))
+    marie = (-106.5432, 48.4040)
+    night = k.map(k.fit(reg, 0.14, 0.86, 0.2, wide=True), "night", red=reg, wide=True)
+    t = {**k.pair(k.fit(gar, *NUM, grow=1.15), gar), **k.reveal(k.fit(mt, *REVEAL, 0.05), reg, mt), "hook_photo": hook,
+         "question": [("THE WASHINGTON POST", "plain"), ("FOUND THE MIDDLE", "plain"), ("OF NOWHERE HERE", "plain"), ("WHERE IS IT?", "box")],
+         "clues": [(rex, ["THE BONES THAT", "GAVE T. REX ITS NAME", "CAME FROM HERE"]), (cattle, ["ONE COUNTY HERE:", "61 CATTLE FOR", "EVERY PERSON"]),
+                   (shack, ["FEWER PEOPLE", "THAN IN 1920"])],
+         "answer": "EASTERN MONTANA", "reveal_labels": ("MONTANA, USA", "MONTANA, USA"), "outline_note": "BIGGER THAN ENGLAND",
+         "number_hook": [("ONE COUNTY:", "plain"), ("70,000 CATTLE", "box")], "number_text": "61",
+         "number_caption": [("CATTLE FOR", "plain"), ("EVERY PERSON", "box")], "number_bottom": "RED: GARFIELD COUNTY, MONTANA", "number_card": "WHERE DID THE PEOPLE GO?",
+         **k.zoom(*marie, DOWN + [(0.12, "air", None), (0.034, "air", None)], "ST. MARIE"),
+         "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("EMPTY FIELDS", "box")]), (2.6, [("LOOK CLOSER:", "plain"), ("ROWS OF HOUSES", "box")])],
+         "zoom_line_words": [("ONCE HOME TO", "plain"), ("7,000 PEOPLE", "box")], "zoom_last_words": [("2020: 489 PEOPLE", "box")], "zoom_card": "WHY DID THEY LEAVE?",
+         "say": {"mystery": ["In 2018, the Washington Post went looking for the middle of nowhere. It found it here.",
+                             "Clue one: the bones that gave T. rex its name were dug up here.", "Clue two: one county here has sixty-one cattle for every person.",
+                             "Clue three: it has fewer people today than it had in 1920.", "Can you guess the place?", "It's eastern Montana.",
+                             "Where did everyone go? The full story is on Ink and Orbit."],
+                 "number": ["Garfield County, Montana, has about seventy thousand cattle.", "Now watch it at night.",
+                            "That's sixty-one cattle for every person who lives here.", "Where did the people go? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like endless empty fields.", "But look closer. These are houses, row after row of them.",
+                          "More than seven thousand people once lived out here. In 2020, this town had four hundred and eighty-nine.",
+                          "Why did they leave? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("THE MIDDLE", "plain"), ("OF NOWHERE", "box")], [("BIGGER THAN ENGLAND", "plain")]),
+                    (shack, [("1909", "box")], [("320 ACRES OF FREE LAND", "plain"), ("FOR A HOMESTEADER", "box")]),
+                    (train, [("82,000 CAME", "box")], [("WHOLE TRAINS FULL", "plain"), ("OF FAMILIES", "box")]),
+                    (town, [("THEN THE RAIN STOPPED", "box")], [("ABOUT 70,000 WERE GONE", "plain"), ("BEFORE 1925", "box")]),
+                    (slide, [("FORT PECK DAM, 1938", "box")], [("A HUGE PIECE OF IT", "plain"), ("SLID INTO THE LAKE", "box")]),
+                    (k.map(k.fit(gar, *SLIDE, grow=1.1), "night", red=gar), [("GARFIELD COUNTY", "box")], [("61 CATTLE", "plain"), ("FOR EVERY PERSON", "box")]),
+                    (bison, [("WHO COMES NEXT?", "box")], THE_END)],
+         "story": {"open": ["ONE COUNTY:", "70,000 CATTLE"], "legend": "RED = GARFIELD COUNTY", "number": "61", "caption": ["CATTLE FOR", "EVERY PERSON"],
+                   "cta": ["WHERE DID THEY GO?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 10, "mkJ3FwHjoCY", "2027-02-15", ["WHY ALMOST NOBODY LIVES", "IN EASTERN MONTANA"], t, ("MIDDLE OF NOWHERE", ["EASTERN MONTANA,", "BIGGER THAN ENGLAND"]),
+                  [(rex, "DUG UP HERE IN 1902", ["THE BONES THAT GAVE", "T. REX ITS NAME"]), (train, "82,000 CAME", ["FOR FREE LAND. 70,000", "WERE GONE BEFORE 1925"]),
+                   (night, "THE MIDDLE OF NOWHERE", ["THE WASHINGTON POST", "FOUND IT HERE IN 2018"]), (cattle, "61 TO 1", ["CATTLE AND PEOPLE", "IN GARFIELD COUNTY"]),
+                   (k.base((-106.5455, 48.4040, 0.0145), "air", True), "MOST ARE EMPTY", ["ST. MARIE, MONTANA:", "489 PEOPLE IN 2020"])])
+
+
+def san_luis_valley(c: Path) -> dict:
+    """factcheck.md rows 1, 7, 10, 14, 37 (mystery), 50-51 (number), s2-s3 (zoom), 49, 85 (carousel). No seller's name beside the refund case."""
+    slug = "san-luis-valley"
+    k, pics = Kit(slug, c), free(slug)
+    k.air = 0.7
+    reg, co, cos = ["region"], ["colorado"], ["county_costilla"]
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    dunes, gators, snow = pics("Alpenglow on Dunes"), pics("Co mosca gator farm1"), pics("ISS-64")
+    sale, cranes, cafe = pics("landsale72.jpg"), pics("SandHillCranes-6"), pics("What's left of the old Ute")
+    street = (-105.5064, 37.2509)
+    night = k.map(k.fit(cos, 0.14, 0.86, 0.2, wide=True), "night", red=cos, wide=True)
+    t = {**k.pair(k.fit(cos, *NUM, grow=1.15), cos), **k.reveal(k.fit(co, *REVEAL, 0.05), reg, co), "hook_photo": hook,
+         "question": [("MORE LAND THAN", "plain"), ("NEW JERSEY, BUT ONLY", "plain"), ("47,000 PEOPLE", "plain"), ("WHERE IS IT?", "box")],
+         "clues": [(dunes, ["THE TALLEST", "SAND DUNES IN", "NORTH AMERICA"]), (gators, ["ALLIGATORS LIVE HERE,", "7,500 FEET UP"]),
+                   (snow, ["ONE DAY IN 2013:", "THE COLDEST PLACE", "IN THE WHOLE USA"])],
+         "answer": "SAN LUIS VALLEY", "reveal_labels": ("COLORADO, USA", "COLORADO, USA"), "outline_note": "MORE LAND THAN NEW JERSEY",
+         "number_hook": [("ONE COUNTY, CUT INTO", "plain"), ("40,000 LOTS", "box")], "number_text": "2,400",
+         "number_caption": [("HOMES IN 2020,", "plain"), ("1 IN 3 OF THEM EMPTY", "box")], "number_bottom": "RED: COSTILLA COUNTY, COLORADO", "number_card": "WHO BOUGHT IT ALL?",
+         **k.zoom(*street, DOWN + [(0.12, "air", None), (0.026, "air", None)], "ELEVENTH STREET"),
+         "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("A BIG, EMPTY VALLEY", "box")]), (2.6, [("LOOK CLOSER:", "plain"), ("THESE ARE STREETS", "box")])],
+         "zoom_line_words": [("EVEN AN", "plain"), ("ELEVENTH STREET", "box")], "zoom_last_words": [("BUT NO HOUSES", "box")], "zoom_card": "WHO DREW THEM?",
+         "say": {"mystery": ["This place has more land than New Jersey. Yet only about forty-seven thousand people live here.",
+                             "Clue one: the tallest sand dunes in North America stand here.", "Clue two: alligators live here, at seven and a half thousand feet.",
+                             "Clue three: one day in 2013, it was the coldest place in the whole United States.", "Can you guess the place?",
+                             "It's the San Luis Valley, in Colorado.", "Why does almost nobody live there? The full story is on Ink and Orbit."],
+                 "number": ["This one county in Colorado was cut into about forty thousand lots.", "Now watch it at night.",
+                            "In 2020, the census counted about twenty-four hundred homes. In a third of them, nobody was living.",
+                            "Who bought all that land? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like a big, empty valley.", "But look closer. Somebody drew streets here.",
+                          "There are straight streets and neat loops, and even an Eleventh Street. But the houses are missing.",
+                          "Who drew them? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("MORE LAND THAN", "plain"), ("NEW JERSEY", "box")], [("ONLY 47,000 PEOPLE", "plain")]),
+                    (dunes, [("750 FEET OF SAND", "box")], [("THE TALLEST DUNES", "plain"), ("IN NORTH AMERICA", "box")]),
+                    (gators, [("A FISH FARM, 1987", "box")], [("100 YOUNG ALLIGATORS CAME", "plain"), ("TO EAT THE DEAD FISH", "box")]),
+                    (cut(sale, 0.68, inner=(0.02, 0.03, 0.98, 0.97)), [("THE 1970s", "box")], [("LOTS WERE SOLD THROUGH", "plain"), ("MAGAZINE ADS", "box")]),
+                    (k.map(k.fit(cos, *SLIDE, grow=1.1), "night", red=cos), [("40,000 LOTS", "box")], [("2020: ABOUT 2,400 HOMES", "plain"), ("IN THE WHOLE COUNTY", "box")]),
+                    (cut(cranes, 0.48), [("EVERY MARCH", "box")], [("20,000 SANDHILL CRANES", "plain"), ("LAND IN THESE FIELDS", "box")]),
+                    (cafe, [("WHO BOUGHT IT ALL?", "box")], THE_END)],
+         "story": {"open": ["ONE COUNTY:", "40,000 LOTS"], "legend": "RED = COSTILLA COUNTY", "number": "2,400", "caption": ["HOMES IN 2020,", "1 IN 3 OF THEM EMPTY"],
+                   "cta": ["WHO BOUGHT IT?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 11, "BrVYtTEzFZI", "2027-02-22", ["WHY ALMOST NOBODY LIVES", "IN THE SAN LUIS VALLEY"], t, ("STREETS, NO HOUSES", ["MORE LAND THAN", "NEW JERSEY"]),
+                  [(dunes, "750 FEET OF SAND", ["THE TALLEST DUNES", "IN NORTH AMERICA"]), (gators, "NOT IN FLORIDA", ["ALLIGATORS IN COLORADO,", "7,500 FEET UP"]),
+                   (night, "40,000 LOTS", ["2020: ABOUT 2,400 HOMES", "IN THE WHOLE COUNTY"]), (cranes, "EVERY MARCH", ["20,000 CRANES LAND", "IN THESE FIELDS"]),
+                   (k.base((*street, 0.022), "air", True), "WHERE ARE THE HOUSES?", ["EVEN AN ELEVENTH", "STREET IS THERE"])])
+
+
+def new_jersey(c: Path) -> dict:
+    """factcheck.md rows 1 (number), 46, 49-50, 106 (mystery), 55-56 (zoom, the Bomarc site), 10, 101 (carousel), s91 (cranberries)."""
+    slug = "new-jersey-pines"
+    k, pics = Kit(slug, c), free(slug)
+    k.air = 0.45
+    ring, towns, nj = ["hole_ring"], ["towns3"], ["new_jersey"]
+    hook = k.map(k.fit(ring, 0.225, 0.435), "night", red=ring, w=11, tags=[(0.5, 0.155, "THIS DARK HOLE", 64, "dark")])
+    ship, fire, berries = pics("Hindenburg burning, 1937"), pics("Fire Maintains Pitch"), pics("Blueberries (52187526180)")
+    bog, missiles, flood = pics("Cranberry bog.jpg"), pics("CIM-10 Bomarc missile battery"), pics("Flooded forest in the Pine Barrens")
+    site = (-74.4413, 40.0349)
+    night = k.map(k.fit(ring, 0.16, 0.84, 0.2, wide=True), "night", red=ring, wide=True)
+    t = {**k.pair(k.fit(towns, 0.48, 0.66), towns), "reveal_before": k.map(k.fit(nj, *REVEAL), "night", white=nj), "reveal_after": k.map(k.fit(nj, *REVEAL), "night", red=ring, white=nj, w=11),
+         "hook_photo": hook,
+         "question": [("A DARK HOLE", "plain"), ("IN THE MOST CROWDED", "plain"), ("STATE IN AMERICA", "plain"), ("WHAT IS IT?", "box")],
+         "clues": [(ship, ["1937: THE HINDENBURG", "BURNED AT ITS EDGE"]), (fire, ["PINE CONES HERE", "WAIT FOR A FIRE", "TO OPEN"]),
+                   (berries, ["THE FIRST FARMED", "BLUEBERRIES", "CAME FROM HERE"])],
+         "answer": "THE PINE BARRENS", "reveal_labels": ("NEW JERSEY, USA", "NEW JERSEY, USA"), "outline_note": "THE DARK HOLE OF NEW JERSEY",
+         "number_hook": [("NEW JERSEY: THE MOST", "plain"), ("CROWDED STATE", "box")], "number_text": "3,700",
+         "number_caption": [("PEOPLE ON LAND ALMOST", "plain"), ("AS BIG AS NEW YORK CITY", "box")], "number_bottom": "RED: THREE TOWNSHIPS",
+         **k.zoom(*site, DOWN + [(0.12, "air", None), (0.030, "air", None), (0.0105, "air", None)], ""),
+         "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("ENDLESS FOREST", "box")]), (2.6, [("56 SHELTERS FOR", "plain"), ("56 NUCLEAR MISSILES", "box")])],
+         "zoom_line_words": [("JUNE 7, 1960:", "plain"), ("ONE CAUGHT FIRE", "box")], "zoom_last_words": [("IN NEW JERSEY", "box")], "zoom_card": "WHAT HAPPENED HERE?",
+         "say": {"mystery": ["This dark hole lies in the most crowded state in America.", "Clue one: the airship Hindenburg burned at its edge.",
+                             "Clue two: many of the pine cones here wait for a fire to open.", "Clue three: the first farmed blueberries were sold from here.",
+                             "Can you guess the place?", "It's the Pine Barrens of New Jersey.", "Why does almost nobody live there? The full story is on Ink and Orbit."],
+                 "number": ["New Jersey is the most crowded state in America.", "Now watch it at night.",
+                            "In the dark middle, three townships almost as big as New York City have about thirty-seven hundred people.",
+                            "Why so few? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this looks like endless forest.", "But look closer. These are fifty-six concrete shelters, each one built for a nuclear missile.",
+                          "On June 7, 1960, one of the missiles caught fire.", "What happened out here? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(ring, 0.38, 0.62), "night", red=ring, w=11), [("A DARK HOLE", "box")], [("IN AMERICA'S MOST", "plain"), ("CROWDED STATE", "plain")]),
+                    (berries, [("1916", "box")], [("THE FIRST FARMED BLUEBERRIES", "plain"), ("WERE SOLD FROM HERE", "box")]),
+                    (ship, [("MAY 6, 1937", "box")], [("THE HINDENBURG BURNED", "plain"), ("AT THE FOREST'S EDGE", "box")]),
+                    (missiles, [("JUNE 7, 1960", "box")], [("ONE OF 56 NUCLEAR MISSILES", "plain"), ("CAUGHT FIRE", "box")]),
+                    (fire, [("PITCH PINES", "box")], [("MANY CONES STAY SHUT", "plain"), ("UNTIL A FIRE COMES", "box")]),
+                    (flood, [("UNDER THE SAND", "box")], [("MORE THAN 17 TRILLION", "plain"), ("GALLONS OF WATER", "box")]),
+                    (bog, [("WHY IS IT SO EMPTY?", "box")], THE_END)],
+         "story": {"open": ["THE MOST CROWDED", "STATE IN AMERICA"], "legend": "RED = THREE TOWNSHIPS", "number": "3,700", "caption": ["PEOPLE ON LAND ALMOST", "AS BIG AS NEW YORK CITY"],
+                   "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 12, "kdAh1bp8szA", "2027-03-01", ["WHY ALMOST NOBODY LIVES IN", "THE MIDDLE OF NEW JERSEY"], t, ("THE DARK HOLE", ["IN AMERICA'S MOST", "CROWDED STATE"]),
+                  [(berries, "THE FIRST ONES", ["FARMED BLUEBERRIES", "STARTED HERE IN 1916"]), (ship, "MAY 6, 1937", ["THE HINDENBURG BURNED", "AT THE FOREST'S EDGE"]),
+                   (night, "THE DARK HOLE", ["IN AMERICA'S MOST", "CROWDED STATE"]), (k.base((*site, 0.0088), "air", True), "56 MISSILE SHELTERS", ["HIDDEN IN THE WOODS", "OF NEW JERSEY"]),
+                   (bog, "RED IN OCTOBER", ["MILLIONS OF CRANBERRIES", "FLOAT TO THE TOP"])])
+
+
 SERIES = {"west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania,
-          "far-west-texas": far_west_texas, "mojave-desert": mojave, "salton-sea": salton_sea}
+          "far-west-texas": far_west_texas, "mojave-desert": mojave, "salton-sea": salton_sea,
+          "eastern-montana": eastern_montana, "san-luis-valley": san_luis_valley, "new-jersey-pines": new_jersey}
 
 
 def main() -> None:

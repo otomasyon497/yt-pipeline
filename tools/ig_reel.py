@@ -392,13 +392,23 @@ def end_card(bg: Image.Image, line1: str) -> Image.Image:
 
 # ---------------------------------------------------------------------------------------------- formats
 
+# Heights of the words (fractions of the frame). A series may bring its own in t["layout"]; HIGH = the number at the top, so that the map shape in
+# 0.46..0.76 stays free, and nothing under Instagram's own caption and buttons (from about 0.84 down).
+PLACES = {"low": 0.86, "note": 0.75, "clue": 0.80, "number": 0.42, "caption": 0.62, "story_number": 0.40, "story_caption": (0.545, 0.62), "story_legend": 0.215}
+HIGH = {"low": 0.80, "note": 0.725, "clue": 0.71, "number": 0.205, "caption": 0.345, "story_number": 0.262, "story_caption": (0.385, 0.452), "story_legend": 0.80}
+
+
+def _place(t: dict, key: str):
+    return t.get("layout", {}).get(key, PLACES[key])
+
+
 def make_mystery(t: dict, out: Path) -> float:
     r = Reel(out, "tension")
     first = t["hook_photo"]
     r.scene(2.6, lambda u, s: _hook(first, t, u, s), say=t["say"]["mystery"][0])
     for i, (img, words) in enumerate(t["clues"]):
         r.hit("whoosh")
-        r.scene(2.4, lambda u, s, img=img, words=words, i=i: _clue(img, words, i + 1, u, s),
+        r.scene(2.4, lambda u, s, img=img, words=words, i=i: _clue(img, words, i + 1, u, s, _place(t, "clue")),
                 say=t["say"]["mystery"][i + 1])
     dark = Image.blend(cover(t["clues"][-1][0], W, H).filter(ImageFilter.GaussianBlur(16)),
                        Image.new("RGB", (W, H), BLACK), 0.5)
@@ -423,9 +433,9 @@ def make_mystery(t: dict, out: Path) -> float:
         im = Image.blend(cover(before, W, H, 1.0 + 0.04 * u), cover(after, W, H, 1.0 + 0.04 * u), k)
         im = shade(flash(im, s))
         label(im, [(t["answer"], "box")], 0.14, 128, rise=min(1.0, s / 0.3))
-        label(im, [(y_before if k < 0.5 else y_after, "dark")], 0.86, 92)
+        label(im, [(y_before if k < 0.5 else y_after, "dark")], _place(t, "low"), 92)
         if k >= 1.0:
-            label(im, [(t["outline_note"], "plain")], 0.75, 60)
+            label(im, [(t["outline_note"], "plain")], _place(t, "note"), 60)
         return im
     r.hit("whoosh_long", r.t + 1.0)
     r.scene(4.6, reveal, say=t["say"]["mystery"][5])
@@ -442,10 +452,10 @@ def _hook(img: Image.Image, t: dict, u: float, s: float) -> Image.Image:
     return im
 
 
-def _clue(img: Image.Image, words: list[str], n: int, u: float, s: float) -> Image.Image:
+def _clue(img: Image.Image, words: list[str], n: int, u: float, s: float, y: float = 0.80) -> Image.Image:
     im = shade(flash(cover(img, W, H, 1.06 + 0.08 * u), s))
     label(im, [(f"CLUE {n}", "box")], 0.13, 84)
-    label(im, [(w, "plain") for w in words], 0.80, 104, rise=min(1.0, s / 0.25))
+    label(im, [(w, "plain") for w in words], y, 104, rise=min(1.0, s / 0.25))
     return im
 
 
@@ -455,7 +465,7 @@ def make_number(t: dict, out: Path) -> float:
 
     def open_(u, s):
         im = shade(cover(before, W, H, 1.0 + 0.03 * u))
-        label(im, [(t["year_before"], "dark")], 0.86, 96)
+        label(im, [(t["year_before"], "dark")], _place(t, "low"), 96)
         label(im, t["number_hook"], 0.15, 112, rise=min(1.0, s / 0.25))
         return im
     r.scene(1.6, open_, say=t["say"]["number"][0])
@@ -468,7 +478,7 @@ def make_number(t: dict, out: Path) -> float:
         im = shade(im)
         d = ImageDraw.Draw(im)
         d.rectangle((0, edge - 5, W, edge + 5), fill=YELLOW)
-        label(im, [(t["year_after"] if edge > H * 0.5 else t["year_before"], "dark")], 0.86, 96)
+        label(im, [(t["year_after"] if edge > H * 0.5 else t["year_before"], "dark")], _place(t, "low"), 96)
         return im
     r.hit("swoosh")
     r.scene(2.2, swipe, say=t["say"]["number"][1])
@@ -476,12 +486,12 @@ def make_number(t: dict, out: Path) -> float:
     def count(u, s):  # a share counted down from 100 %, or a fixed figure ("2 IN 3") that pops in
         im = shade(cover(lined, W, H, 1.03 + 0.03 * u))
         if t.get("number_text"):
-            label(im, [(t["number_text"], "plain")], 0.42, 300, rise=min(1.0, s / 0.3))
+            label(im, [(t["number_text"], "plain")], _place(t, "number"), 300, rise=min(1.0, s / 0.3))
         else:
             v = round(100 + (t["number_to"] - 100) * ease(s / 1.4))
-            label(im, [(f"{v}%", "plain")], 0.42, 300)
-        label(im, t["number_caption"], 0.62, 84)
-        label(im, [(t.get("number_bottom", t["year_after"]), "dark")], 0.86, 96 if "number_bottom" not in t else 56)
+            label(im, [(f"{v}%", "plain")], _place(t, "number"), 300)
+        label(im, t["number_caption"], _place(t, "caption"), 84)
+        label(im, [(t.get("number_bottom", t["year_after"]), "dark")], _place(t, "low"), 96 if "number_bottom" not in t else 56)
         return im
     r.hit("pop", r.t + (0.05 if t.get("number_text") else 1.4))
     r.scene(3.2, count, say=t["say"]["number"][2])
@@ -795,14 +805,14 @@ def make_story(t: dict, out: Path) -> float:
 
     def count(u, s):
         im = shade(cover(lined, W, H, 1.04 + 0.03 * u))
-        sticker(im, st["legend"], 0.215, 50, RED, WHITE)
+        sticker(im, st["legend"], _place(t, "story_legend"), 50, RED, WHITE)
         if st.get("number"):  # a fixed figure ("2 IN 3") slapped on like the stickers
-            big_number(im, st["number"], 0.40, round(330 * min(1.0, 0.6 + 0.4 * _pop(s / 0.35))), [YELLOW, ORANGE, PINK])
+            big_number(im, st["number"], _place(t, "story_number"), round(330 * min(1.0, 0.6 + 0.4 * _pop(s / 0.35))), [YELLOW, ORANGE, PINK])
         else:
-            big_number(im, f"{round(100 + (st['to'] - 100) * ease(s / 1.4))}%", 0.40, 330, [YELLOW, ORANGE, PINK])
+            big_number(im, f"{round(100 + (st['to'] - 100) * ease(s / 1.4))}%", _place(t, "story_number"), 330, [YELLOW, ORANGE, PINK])
         if s > 1.4:
-            sticker(im, st["caption"][0], 0.545, 84, PURPLE, WHITE, -2, _pop((s - 1.4) / 0.3))
-            sticker(im, st["caption"][1], 0.62, 100, YELLOW, BLACK, 3, _pop((s - 1.6) / 0.3))
+            sticker(im, st["caption"][0], _place(t, "story_caption")[0], 84, PURPLE, WHITE, -2, _pop((s - 1.4) / 0.3))
+            sticker(im, st["caption"][1], _place(t, "story_caption")[1], 100, YELLOW, BLACK, 3, _pop((s - 1.6) / 0.3))
             sparkles(im, glints, s)
         return top(im, s)
     r.hit("pop", r.t + 1.4)

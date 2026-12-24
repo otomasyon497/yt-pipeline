@@ -204,7 +204,7 @@ def free(slug: str):
     return pick
 
 
-NUM, HOOK, REVEAL, SLIDE = (0.475, 0.755), (0.20, 0.465), (0.23, 0.655), (0.345, 0.655)  # bands of the frame that are free of words
+NUM, HOOK, REVEAL, SLIDE = (0.475, 0.755), (0.208, 0.468), (0.23, 0.655), (0.345, 0.655)  # bands of the frame that are free of words
 DOWN = [(66, "day", None), (20, "day", None), (6, "day", None), (1.5, "landsat", None), (0.42, "landsat", None)]
 THE_END = [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]
 
@@ -213,7 +213,7 @@ def finish(slug: str, n: int, video: str, monday: str, title: list, t: dict, sun
     """Adds what is the same in every series: the name, the YouTube story, and the dates of the daily stories."""
     cover = Image.open(VIDEOS / slug / "cover.jpg").convert("RGB")
     link, first = f"https://youtu.be/{video}", date.fromisoformat(monday)
-    t = {"series": f"MAP MYSTERY #{n}", "layout": ig.HIGH, "hook_y": 0.66, "number_card": "WHY SO FEW?", **t}
+    t = {"series": f"MAP MYSTERY #{n}", "layout": ig.HIGH, "hook_y": 0.66, "hook_zoom": 0.04, "number_card": "WHY SO FEW?", **t}
     t["story"] = {"video_id": video, "link": link, "thumb_file": VIDEOS / slug / "cover.jpg", "title": title, "next": "THE LINK IS IN THE NEXT STORY",
                   "badge": "FULL VIDEO ON YOUTUBE", "later": "NOW AT NIGHT...", **t["story"]}
     rows = [{"day": str(first - timedelta(days=1)), "pic": cover, "badge": "NEW VIDEO TONIGHT", "head": sunday[0], "lines": sunday[1], "play": True,
@@ -228,7 +228,7 @@ def west_virginia(c: Path) -> dict:
     slug = "west-virginia-coal"
     k = Kit(slug, c)
     wv, mc = ["us:West Virginia"], k.fit(["county_mcdowell"], *NUM, grow=1.25)
-    hook = k.map(k.fit(wv, *HOOK), red=wv, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(wv, *HOOK), red=wv, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     pics = free(slug)
     mine, logan, house = pics("A coal mine in the distressed"), pics("HOUSES PERCHED"), pics("Typical house. Kingston")
     street, homes, matewan = pics("Saturday afternoon street"), pics("Row of homes along"), pics("Matewan West Virginia aerial")
@@ -276,15 +276,15 @@ def northern_california(c: Path) -> dict:
     slug = "northern-california"
     k, pics = Kit(slug, c), free(slug)
     reg, ca = ["region7"], ["us:California"]
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     grove, front, marina = pics("Lady Bird Johnson Grove"), pics("front_street.jpg"), pics("Boat marina in Crescent City")
-    coast, bridge, fire = pics("Lost Coast Trail, The King Range National Conservation Area (50212489212)"), pics("REMAINS OF DOUGLAS MEMORIAL"), pics("180723-FS-Shasta-BK-004")
+    coast, bridge, fire = pics("Lost Coast Trail, The King Range National Conservation Area (50212489212)"), cut(pics("REMAINS OF DOUGLAS MEMORIAL"), inner=(0.03, 0.05, 0.97, 0.96)), pics("180723-FS-Shasta-BK-004")
     klamath, salmon, home = pics("Klamath River (27693726054)"), pics("Chinook Salmon"), pics("home_half.jpg")
     shasta = pics("Houseboats on Shasta Lake")
     t = {**k.pair(k.fit(reg, 0.46, 0.63, 0.2), reg), **k.reveal(k.fit(ca, *REVEAL), reg, ca), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "plain"), ("ONLY 1% OF ITS STATE", "plain"), ("WHERE IS IT?", "box")],
          "clues": [(grove, ["THE TALLEST TREE", "ON EARTH", "GROWS HERE"]), (klamath, ["1941: MEN STOPPED CARS", "TO ANNOUNCE", "A NEW STATE"]),
-                   (front, ["1964: THE OCEAN", "HIT 29 BLOCKS", "OF ONE TOWN"])],
+                   (cut(marina, 0.42, shape=9 / 16), ["1964: THE OCEAN", "HIT 29 BLOCKS", "OF THIS TOWN"])],
          "answer": "NORTHERN CALIFORNIA", "reveal_labels": ("CALIFORNIA, USA", "CALIFORNIA, USA"), "outline_note": "ONLY 1% OF CALIFORNIANS LIVE HERE",
          "number_hook": [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "box")], "number_text": "1%",
          "number_caption": [("OF CALIFORNIANS", "plain"), ("LIVE HERE", "box")], "number_bottom": "RED: THE FAR NORTH",
@@ -323,20 +323,21 @@ def northern_pennsylvania(c: Path) -> dict:
     slug = "northern-pennsylvania"
     k, pics = Kit(slug, c), free(slug)
     reg, pa = ["region12"], ["us:Pennsylvania"]
-    dam, pithole = pics("Austin Dam Disaster"), pics("File:McLaurin(1902) pic.104 View of Pithole, PA, in the Fall of 1865.jpg")
-    well, elk = pics("File:UnitedStatesWell-PitholePA.jpg"), pics("File:Bull elk bugling in the gibbon meadow in the yellowstone national park.jpg")
+    dam, well = pics("Austin Dam Disaster"), pics("File:First Oil Well.jpg")  # Drake (right) in front of his well at Titusville
+    pithole = cut(pics("File:McLaurin(1902) pic.104 View of Pithole, PA, in the Fall of 1865.jpg"), inner=(0.02, 0.02, 0.985, 0.885), shape=16 / 9.6)
+    elk = cut(pics("File:Bull elk bugling in the gibbon meadow in the yellowstone national park.jpg"), 0.50, shape=9 / 16)
     bridge, gorge = pics("File:Kinzua Bridge, collapsed.jpg"), pics("File:Pennsylvania’s Grand Canyon (1506532 - pinecreekgorge pho 20091011).jpg")
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     t = {**k.pair(k.fit(pa, *NUM, 0.05), reg, pa), **k.reveal(k.fit(pa, *REVEAL, 0.05), reg, pa), "hook_photo": hook,
          "question": [("ITS STATE DOUBLED", "plain"), ("THIS CORNER HAS FEWER", "plain"), ("PEOPLE THAN IN 1900", "plain"), ("WHERE IS IT?", "box")],
          "clues": [(well, ["THE OIL AGE", "BEGAN HERE"]), (pithole, ["A BOOM TOWN HERE", "WAS SOLD", "FOR $4.37"]), (elk, ["ITS WILD ELK", "CAME BY TRAIN", "FROM YELLOWSTONE"])],
          "answer": "NORTHERN PENNSYLVANIA", "reveal_labels": ("PENNSYLVANIA, USA", "PENNSYLVANIA, USA"), "outline_note": "FEWER PEOPLE THAN IN 1900",
          "number_hook": [("ALMOST 1/4 OF", "plain"), ("PENNSYLVANIA", "box")], "number_text": "<4%",
          "number_caption": [("OF PENNSYLVANIANS", "plain"), ("LIVE HERE", "box")], "number_bottom": "RED: THE NORTHERN TWELVE COUNTIES",
-         **k.zoom(-78.0905, 41.6415, DOWN + [(0.13, "air", "2010-01-01/2018-12-31"), (0.052, "air", "2010-01-01/2018-12-31")], "", [(-78.0925, 41.6550, 0.20, 95, "THE DAM"), (-78.0894, 41.6328, 0.35, 125, "AUSTIN")]),
+         **k.zoom(-78.0905, 41.6432, DOWN + [(0.13, "air", "2010-01-01/2018-12-31"), (0.056, "air", "2010-01-01/2018-12-31")], "", [(-78.0925, 41.6550, 0.20, 95, "THE DAM"), (-78.0894, 41.6328, 0.35, 125, "AUSTIN")]),
          "zoom_words": [(2.4, [("FROM SPACE:", "plain"), ("ENDLESS FOREST", "box")]), (2.6, [("1911: A MILL TOWN", "plain"), ("BELOW A CONCRETE DAM", "box")])],
          "zoom_line_words": [("HALF AN INCH", "plain"), ("FROM THE TOP", "box")], "zoom_last_words": [("SEPTEMBER 30, 1911", "box")], "zoom_card": "WHAT HAPPENED THAT DAY?",
-         "say": {"mystery": ["Pennsylvania has doubled since 1900. But this corner of it has fewer people than back then.".replace("Pennsylvania has", "This state has"),
+         "say": {"mystery": ["This state has doubled since 1900. But this corner of it has fewer people than back then.",
                              "Clue one: the oil age began here.", "Clue two: one of its boom towns was sold for four dollars and thirty-seven cents.",
                              "Clue three: its wild elk came back by train, from Yellowstone.", "Can you guess the place?", "It's northern Pennsylvania.",
                              "Where did everyone go? The full story is on Ink and Orbit."],
@@ -352,7 +353,7 @@ def northern_pennsylvania(c: Path) -> dict:
                     (gorge, [("PINE CREEK GORGE", "box")], [("47 MILES LONG", "plain"), ("OVER 800 FEET DEEP", "box")]),
                     (k.map(k.fit(["county_forest"], *SLIDE, grow=1.2), "night", red=["county_forest"]), [("FOREST COUNTY, 2020", "box")],
                      [("MORE THAN 1/3 OF THE PEOPLE", "plain"), ("WERE PRISON INMATES", "box")]),
-                    (bridge, [("WHERE DID EVERYONE GO?", "box")], THE_END)],
+                    (cut(bridge, 0.40), [("WHERE DID EVERYONE GO?", "box")], THE_END)],
          "story": {"open": ["ALMOST 1/4 OF", "PENNSYLVANIA"], "legend": "RED = TWELVE COUNTIES", "number": "<4%", "caption": ["OF ITS PEOPLE", "LIVE HERE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
     wide = lambda name, layer, grow=1.0: k.map(k.fit([name], 0.18, 0.82, 0.2, grow, True), layer, red=[name], wide=True)
@@ -368,7 +369,7 @@ def far_west_texas(c: Path) -> dict:
     slug = "far-west-texas"
     k, pics = Kit(slug, c), free(slug)
     reg, tx = ["region8"], ["us:Texas"]
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     bend, ranch, sky = pics("Big Bend National Park, United States"), pics("A pitched-metal-roof structure"), pics("Distant view of two facilities")
     church, court = pics("The community church in tiny Shafter"), pics("Mentone Courthouse")
     refugees = cut(pics("Mexican crossing to U.S."), 0.66, inner=(0.03, 0.10, 0.905, 0.955))
@@ -413,10 +414,10 @@ def mojave(c: Path) -> dict:
     k, pics = Kit(slug, c), free(slug)
     k.air = 0.7
     reg = ["mojave"]
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     bridge, shuttle, mules = pics("London Bridge, Lake Havasu City"), pics("The Space Shuttle Columbia"), pics('"Twenty mule team"')
     roys, road = pics("Roy's Motel & Cafe at dusk"), pics("A very long and very brown road")
-    manly = k.base((-116.84, 36.24, 0.62), "landsat", when="2024-02-10/2024-03-20")  # the lake of February 2024
+    manly = pics("File:Mountains-reflecting-in-badwater-basin.jpg")  # 13 February 2024
     city = (-117.7980, 35.1870)  # laid-out streets without houses, inside the city limits (Census TIGERweb)
     night = k.map(k.fit(reg, 0.10, 0.90, 0.2, wide=True), "night", red=reg, wide=True)
     t = {**k.pair(k.fit(reg, *NUM, 0.06), reg), **k.reveal(k.fit(reg, *REVEAL, 0.08), reg), "hook_photo": hook,
@@ -459,7 +460,7 @@ def salton_sea(c: Path) -> dict:
     k, pics = Kit(slug, c), free(slug)
     k.spot = 1  # the lake is dark itself: the bright shore makes it stand out
     lake = ["region"]  # the lake itself (Natural Earth)
-    hook = k.map(k.fit(lake, *HOOK), red=lake, vivid=True, tags=[(0.5, 0.155, "THIS LAKE", 64, "dark")])
+    hook = k.map(k.fit(lake, *HOOK), red=lake, vivid=True, tags=[(0.5, 0.163, "THIS LAKE", 64, "dark")])
     air, sound, flats = pics("Salton Sea from Air in 2016 02"), pics("Sounding in Salton Sea"), pics("Salton Sea Alkali Flats")
     canal, shore, fema, mud = pics("Canal congested"), pics("Salton Sea National Wildlife Refuge"), pics("FEMA - 43179"), pics("Salton Sea mud volcano")
     night = k.map(k.fit(lake, 0.12, 0.88, 0.2, 1.3, True), "night", red=lake, wide=True)
@@ -499,7 +500,7 @@ def eastern_montana(c: Path) -> dict:
     slug = "eastern-montana"
     k, pics = Kit(slug, c), free(slug)
     reg, mt, gar = ["region"], ["montana"], ["county_garfield"]
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     rex, cattle, shack = pics("Tyrannosaurus Rex Skull (cast)"), pics("Cattle.jpg"), cut(pics("Homesteader's Shack"), 0.30, inner=(0, 0.06, 1, 1), shape=9 / 16)
     train, town, bison = pics("Oriental Limited 1907"), pics("Thoeny, Montana July 1919"), pics("American Bison with Rainbow")
     slide = cut(pics("Aerial Fort Peck Dam after"), 0.5, 0.55, inner=(0.03, 0.04, 0.955, 0.955))
@@ -545,7 +546,7 @@ def san_luis_valley(c: Path) -> dict:
     k, pics = Kit(slug, c), free(slug)
     k.air = 0.7
     reg, co, cos = ["region"], ["colorado"], ["county_costilla"]
-    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.155, "THIS PLACE", 64, "dark")])
+    hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
     dunes, gators, snow = pics("Alpenglow on Dunes"), pics("Co mosca gator farm1"), pics("ISS-64")
     sale, cranes, cafe = pics("landsale72.jpg"), pics("SandHillCranes-6"), pics("What's left of the old Ute")
     street = (-105.5064, 37.2509)
@@ -591,7 +592,7 @@ def new_jersey(c: Path) -> dict:
     k, pics = Kit(slug, c), free(slug)
     k.air = 0.45
     ring, towns, nj = ["hole_ring"], ["towns3"], ["new_jersey"]
-    hook = k.map(k.fit(ring, 0.225, 0.435), "night", red=ring, w=11, tags=[(0.5, 0.155, "THIS DARK HOLE", 64, "dark")])
+    hook = k.map(k.fit(ring, 0.225, 0.435), "night", red=ring, w=11, tags=[(0.5, 0.163, "THIS DARK HOLE", 64, "dark")])
     ship, fire, berries = pics("Hindenburg burning, 1937"), pics("Fire Maintains Pitch"), pics("Blueberries (52187526180)")
     bog, missiles, flood = pics("Cranberry bog.jpg"), pics("CIM-10 Bomarc missile battery"), pics("Flooded forest in the Pine Barrens")
     site = (-74.4413, 40.0349)

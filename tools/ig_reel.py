@@ -72,9 +72,9 @@ def cover(img: Image.Image, w: int, h: int, zoom: float = 1.0, cx: float = 0.5, 
     iw, ih = img.size
     s = max(w / iw, h / ih) * zoom
     cw, ch = w / s, h / s
-    x0 = min(max(cx * iw - cw / 2, 0), iw - cw)
-    y0 = min(max(cy * ih - ch / 2, 0), ih - ch)
-    return img.resize((w, h), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+    x0 = max(0.0, min(cx * iw - cw / 2, iw - cw))  # 0 last: rounding can leave iw - cw a hair below it
+    y0 = max(0.0, min(cy * ih - ch / 2, ih - ch))
+    return img.resize((w, h), Image.BICUBIC, box=(x0, y0, min(iw, x0 + cw), min(ih, y0 + ch)))
 
 
 def shade(im: Image.Image) -> Image.Image:
@@ -446,7 +446,7 @@ def make_mystery(t: dict, out: Path) -> float:
 
 
 def _hook(img: Image.Image, t: dict, u: float, s: float) -> Image.Image:
-    im = shade(cover(img, W, H, 1.0 + 0.10 * u, *t.get("hook_focus", (0.5, 0.5))))
+    im = shade(cover(img, W, H, 1.0 + t.get("hook_zoom", 0.10) * u, *t.get("hook_focus", (0.5, 0.5))))
     label(im, [(t["series"], "dark")], 0.10, 56)
     label(im, t["question"], t.get("hook_y", 0.47), 124, rise=min(1.0, s / 0.25))  # a map hook keeps its middle free
     return im

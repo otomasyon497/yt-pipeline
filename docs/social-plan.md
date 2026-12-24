@@ -49,3 +49,27 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 **Channel trailer story (user, 2026-12-22: "professional", a related video, a link to the YouTube channel, no 15-second limit):** a three-part set a few
 minutes apart: riddle card with a link sticker, `python tools/ig_channel.py <public long videos>` (38 s, narrated from cached lines), channel_link.jpg with
 the sticker VISIT OUR CHANNEL (a longer text touches the frame). First run 22 Dec 2026, 18:00-18:04 TR. Repeat about once a month with a new number.
+
+## Check of both accounts, 2026-12-24 (the user: "eksik var mı ... sen oradaki işlemleri tamamla")
+Seen in Studio, Business Suite and the API, nothing guessed:
+- YouTube videos: 10 scheduled, 28 Dec to 1 Mar 02:00 TR, all with cover, chapters, tags, 2-3 playlists; no restriction, no held comment. 771 subscribers, New Mexico 185 views (131 in 48 h).
+- YouTube posts: complete to 1 Feb (30 rows in Studio: Wed/Fri posts, release-day quiz and card of every January video). MISSING: quiz + card of 8, 15, 22 Feb and 1 Mar; Wed/Fri posts of February.
+- YouTube: the picture quiz of 23 Dec promises "we'll post the answer tomorrow": answer comment due 24 Dec (then 7, 16, 30 Jan). One viewer comment (5 Nov, Nile dam) without an answer: political, left alone.
+- Instagram: stories daily 18:00 and feed to 2 Jan. MISSING from 3 Jan on: West Virginia week (#4), then Northern California (#5), Northern Pennsylvania (#6). Business Suite takes at most 29 days ahead.
+
+## ORDER of the user, 2026-12-24 ~16:00 TR: everything up to 1 March
+"hepsini 1 marta kadar ayarla. reels hikaye gönderi topluluk gönderileri herşeyi ayarla 1 marta kadar" (before it: "sen oradaki işlemleri tamamla.
+yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trading program waits until this is done).
+- [x] Answer comment under the picture quiz of 23 Dec (Michigan), posted 24 Dec.
+- [ ] YouTube posts of February: quiz (20:00 TR the evening before) + video card (02:30 TR) for Salton Sea dd_VZPd2UvM (7/8 Feb), Eastern Montana mkJ3FwHjoCY
+  (14/15), San Luis Valley BrVYtTEzFZI (21/22), New Jersey kdAh1bp8szA (28 Feb/1 Mar); Wed + Fri 20:00 TR: 3, 5, 10, 12, 17, 19, 24, 26 Feb.
+- [ ] Instagram series #4 West Virginia (3-9 Jan), #5 Northern California (10-16), #6 Northern Pennsylvania (17-23), #7 Far West Texas (24-30), #8 Mojave
+  (31 Jan-6 Feb), #9 Salton Sea (7-13), #10 Eastern Montana (14-20), #11 San Luis Valley (21-27), New Jersey (28 Feb teaser, 1 Mar mystery).
+  Each: Mon mystery reel, Tue carousel, Thu number reel, Sat zoom reel (20:00 TR), a story every day (18:00 TR; Sunday = NEW VIDEO TONIGHT).
+- [ ] The reels' lines go to the user in Turkish, all series in ONE dialog, before any voice (about 370 credits a series).
+- Limit: Business Suite took at most 29 days ahead (seen 2026-12-22); try a later date first, else build all now and schedule the rest when the window opens.
+
+### Series #4, West Virginia (facts: episodes/west-virginia-coal/factcheck.md rows 4, 1, 9-10, 21, 25, 3, 28, 48, 40-41, 73)
+- mystery: only state with fewer people than in 1950 / clue: only Wyoming digs more coal / clue: a town so tight it began stacking its cars in 1941 / clue: more people over 65 than under 18
+- number: McDowell County, almost 100,000 people in 1950, about 17,000 today (day/night) / zoom: the Hobet mine, a small pale patch in 1984, over 10,000 acres in 2015
+- carousel: 1/5 anywhere near flat; Welch's stacked cars; 8 in 10 miners in company houses 1922; Matewan 19 May 1920, ten dead; 1974 two dozen outside companies own a third of the private land

@@ -71,6 +71,12 @@ yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trad
 - VOICE via MCP (the user, 2026-12-24: "bundan sonra seslendirmeyi MCP üzerinden yapar mısın orada %50 indirim varmış ... kontrol ederek ilerleyelim"): ElevenLabs says
   generations through the ElevenCreative MCP are 50 % off until 31 December 2026 (x.com/ElevenCreative/status/2133196308819132433). Address
   https://api.elevenlabs.io/v1/mcp (elevenlabs.io/mcp), sign-in by OAuth in the browser: the user's step. First one short line, compare the credits taken, then the rest.
+  STATE 24 Dec ~16:55: the user has already connected it in claude.ai ("claude.ai Elevenlabs MCP", connected); this long session does not see its tools, a fresh process does:
+  `claude -p "<task>" --model sonnet --allowedTools "mcp__claude_ai_Elevenlabs_MCP__creative_generate_speech" ...` (tested 24 Dec for reading the tool list).
+  Tool creative_generate_speech: prompt, model_id "eleven_v4", voice_id (voices_list_mine; ours UT7AugYlxWsVdrgk7TZr), generations_count MUST be 1 (default 2 = double
+  price), estimate_only true = price without making anything, model_parameters (see creative_get_model_schema: speed?), flow_id to keep all lines in one flow; then
+  creative_get_flow_run_status (flow_id, session_ids) until all_completed -> generation_links (files). Never call generate again as a retry: charged twice.
+  account_get_usage = credits used. No word timestamps from this tool.
 - Limit: Business Suite took at most 29 days ahead (seen 2026-12-22); try a later date first, else build all now and schedule the rest when the window opens.
 
 ### Series #4, West Virginia (facts: episodes/west-virginia-coal/factcheck.md rows 4, 1, 9-10, 21, 25, 3, 28, 48, 40-41, 73)

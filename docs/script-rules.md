@@ -285,6 +285,10 @@ How a photo sits on the screen (2026-12-22):
   (about 15 min for a new episode) and says REFUSED for those it would not take; `e:<slug> c02p06s04,c08p08s02b3` checks only these. The
   render itself now checks all photos before it draws the first map (2026-12-22: seven refused ones were only reported after 97 minutes).
   A soft picture: another scan of the same thing first (poster: 0.61 at NARA, 0.92 at the French National Library), then `restore`.
+- **Is it the place?** (2026-12-24) `python tools/photo_words.py <slug>` before every storyboard and render: it holds the words on the screen against each Commons photograph's own
+  title, description and coordinates (flags FAR, NO-WORD, NAME-ONLY, GONE); look at every flagged picture. The Mojave video showed "Needles, on the Colorado River" over a rock near
+  the Golden Gate, because the file is called "Needles sf.jpg". A year on the screen only when the photograph is of that year.
+- One wrong photograph in a finished render: `tools/swap_photo.py` draws only that shot on this PC and puts it into the approved video (no new render, no new voice).
 
 Maps without the quiet background names (2026-12-23): `"map": {"names": false, ...}` for a night photograph or a map of lights; the shot's own `places` stay.
 An episode's own night photograph (`geo/night_photo.webp` + `.json`: a picture from the Space Station laid on the ground) takes the place of NASA's night map

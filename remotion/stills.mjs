@@ -18,7 +18,8 @@ const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicD
 const composition = await selectComposition({serveUrl, id: 'Episode', inputProps});
 for (const frame of frames) {
 	const t0 = Date.now();
-	const output = path.join(outDir, `frame_${String(frame).padStart(5, '0')}.jpg`);
-	await renderStill({composition, serveUrl, output, frame, inputProps, imageFormat: 'jpeg', jpegQuality: 88, chromiumOptions: {gl: 'swangle'}});
+	const png = process.env.STILL_FORMAT === 'png'; // tools/swap_photo.py: without loss
+	const output = path.join(outDir, `frame_${String(frame).padStart(5, '0')}.${png ? 'png' : 'jpg'}`);
+	await renderStill({composition, serveUrl, output, frame, inputProps, imageFormat: png ? 'png' : 'jpeg', ...(png ? {} : {jpegQuality: 88}), chromiumOptions: {gl: 'swangle'}});
 	console.log(`still ${frame} (${(frame / inputProps.fps).toFixed(1)}s) ${Date.now() - t0} ms`);
 }

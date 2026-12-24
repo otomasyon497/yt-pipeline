@@ -68,7 +68,7 @@ yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trad
 - [ ] Still to schedule: Meta takes dates only 29 days ahead. `python tools/ig_plan.py` = what is open and when its window opens, `... due` = the texts, `... done <id>` after
   it was SEEN in the planner. 23 Jan (story + zoom) from 25 Dec 20:00; #7 Far West Texas 24-30 Jan from 1 Jan; two sittings are enough: **about 21 January** (all up to
   19 Feb) and **about 31 January** (all up to 1 March). Upload copies under 10 MB: `python tools/ig_small.py <slug>`.
-- HOW in Business Suite (one tab, sessionStorage helpers): story composer, photo -> Düzenle -> link sticker (URL, text) -> drag to 455 px -> Uygula -> Planla -> time -> date;
+- HOW in Business Suite (one tab; the helpers and every step with its coordinates: %USERPROFILE%/.yt-pipeline/ig_browser.js, not in this public repo): story composer, photo -> Düzenle -> link sticker (URL, text) -> drag to 455 px -> Uygula -> Planla -> time -> date;
   reels composer: Video ekle, caption, cover (thumb 12 % mystery, 68 % number, 72 % zoom), İleri twice, Planla; post composer: 7 pictures at once, "Tarih ve saat ayarla".
   After a carousel Meta offers paid "Öne Çıkar": always "Belki daha sonra". A price like $4.37 or 7.6 may count as a link: write it out if the warning comes.
 - Picture rules learned today: every picture shows what its words say (a year only if the photo is from that year; a place only if the photo was taken there);

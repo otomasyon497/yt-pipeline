@@ -66,7 +66,8 @@ yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trad
 - [ ] Instagram series #4 West Virginia (3-9 Jan), #5 Northern California (10-16), #6 Northern Pennsylvania (17-23), #7 Far West Texas (24-30), #8 Mojave
   (31 Jan-6 Feb), #9 Salton Sea (7-13), #10 Eastern Montana (14-20), #11 San Luis Valley (21-27), New Jersey (28 Feb teaser, 1 Mar mystery).
   Each: Mon mystery reel, Tue carousel, Thu number reel, Sat zoom reel (20:00 TR), a story every day (18:00 TR; Sunday = NEW VIDEO TONIGHT).
-- [ ] The reels' lines go to the user in Turkish, all series in ONE dialog, before any voice (about 370 credits a series).
+- The user, 2026-12-24 ~16:20: "bana birşey sorma. 1 marta kadar olan planlanması gereken herşeyi yap." = no question about lines, voice (about 370 credits
+  a series) or scheduling for this order; report at the end what was made, scheduled and spent.
 - Limit: Business Suite took at most 29 days ahead (seen 2026-12-22); try a later date first, else build all now and schedule the rest when the window opens.
 
 ### Series #4, West Virginia (facts: episodes/west-virginia-coal/factcheck.md rows 4, 1, 9-10, 21, 25, 3, 28, 48, 40-41, 73)

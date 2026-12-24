@@ -2399,3 +2399,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Pennsylvania MIuwAvRDUgc, box 2 = best for viewer, subscribe) saved and read back after a reload. The user has not watched it (their own choice); PC copy Videos\yt-pipeline\new-jersey-pines\new-jersey-pines.mp4.
   ALL FOUR FEBRUARY VIDEOS ARE UP: Salton dd_VZPd2UvM (8 Feb 02:00 TR), Eastern Montana mkJ3FwHjoCY (15 Feb), San Luis Valley BrVYtTEzFZI (22 Feb), New Jersey kdAh1bp8szA (1 Mar). No new YouTube/Instagram work until the
   user returns to it. Open then: live facts of San Luis, Montana and New Jersey just before each release; release-day quiz + video card (ask first); pinned comments after publishing; next topic candidate Baja California.
+- 2026-12-24 20:20 TR: USER: "duzeltilmisi yukle yanlis fotoluyu sil" (Mojave). Corrected render put in place (`tools/swap_use.py`, old files kept as mojave-desert_old*.mp4), shots.py + script.json corrected
+  (only c04p06s01 differs), youtube.txt has the live first chapter name. STEPS: (1) `tools/upscale_4k.py mojave-desert` (running 20:28); (2) `python tools/yt_upload.py mojave-desert --publish-at 2027-01-31T23:00:00Z --force`
+  (the old title exists: --force); (3) Studio for the new id: A/B test (thumbnails only) covers A, B, C (copies in the scratchpad folder mojave), end screen import from WV iwClMflNnOw, box 1 = Texas NRngddoDztk, 17:39:13 to
+  the end; (4) Salton Sea dd_VZPd2UvM: end screen box 1 = the new Mojave id; (5) community: video card 1 Feb 02:30 TR and quiz 3 Feb 20:00 TR carry the old link: change both; (6) `retire --video 0hw0LnFYlWY` (no schedule, out
+  of the playlists); (7) new id in ig_series.py, instagram-2027.json, playlists.json (the tool does it), social-plan.md, community files, salton-sea build_script/script.json, memory; (8) DELETE the old upload only after the user's
+  yes to the question "kalici silinsin mi, geri alinamaz" (0 views, 0 comments, never public).

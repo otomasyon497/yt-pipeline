@@ -214,7 +214,9 @@ PH_VEGASHWY = ("Aerial view of Las Vegas, Nevada, and the spaghetti-bowl maze of
                "LCCN2011633162.tif")
 PH_STG = "20230831 St George Panorama 7629 1 (53189688199).jpg"
 PH_HELEN = "2009-0727-CA-Helendale.jpg"
-PH_NEEDLES = "Needles sf.jpg"
+# "Needles sf.jpg" (until 2026-12-24) is a sea rock at the Golden Gate, not the town: always read the file page (tools/photo_words.py)
+PH_NEEDLES = ("IRRIGATED BY WATER FROM THE COLORADO RIVER, NEWLY PLANTED COTTON FIELD NEAR NEEDLES WILL PRODUCE FAST RESULTS IN THE... "
+              "- NARA - 548997.jpg")  # public domain, 1972
 
 # ================================================================== Hook
 P("P0",
@@ -320,7 +322,7 @@ P("P14",
   satm("In Baker, one of", v(BAKV, places=[BAKER])),
   stat("and four hundred and", "442", "people in Baker, 2020 (735 in 2010)", "US Census Bureau"))
 P("P15",
-  photo(0, PH_NEEDLES, "Needles, on the Colorado River"),
+  photo(0, PH_NEEDLES, "Cotton field near Needles, on Colorado River water, 1972", crop=(0.012, 0.03, 0.985, 0.975)),
   m("It needs water.", v(MOJV, highlight=[REGN], routes=[line("colorado", "Colorado River", "blue", 2.5, on=MOJV)])))
 
 # ================================================================== 4. The Water Goes Straight Through

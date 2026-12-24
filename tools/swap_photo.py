@@ -5,7 +5,7 @@ and out of its neighbours are kept; every other frame and the sound stay as the 
     venv python tools/swap_photo.py <slug> <shot id> "File:Old.jpg" "File:New.jpg" "On-screen words" [--crop l,t,r,b] [--restore]
 
 Reads %USERPROFILE%\\Videos\\yt-pipeline\\<slug>\\<slug>.mp4 and timeline.json, writes <slug>_swap.mp4 + timeline_swap.json + swap_sheet.jpg next to them.
-Look at the sheet, then put the new files in place of the old ones (keep the old render as <slug>_old.mp4), change script.json / shots.py too, and
+Look at the sheet; after the user's yes `python tools/swap_use.py <slug> "note"` puts the new files in place (the old ones are kept), change script.json / shots.py too, and
 make the 4K file again (tools/upscale_4k.py). --restore: Shot.photo_restore, for a soft old scan. The frames of the old picture are kept for a second run.
 """
 import argparse

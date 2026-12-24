@@ -2256,8 +2256,14 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Needles sf.jpg",
-       "on_screen_text": "Needles, on the Colorado River"
+       "photo": "File:IRRIGATED BY WATER FROM THE COLORADO RIVER, NEWLY PLANTED COTTON FIELD NEAR NEEDLES WILL PRODUCE FAST RESULTS IN THE... - NARA - 548997.jpg",
+       "on_screen_text": "Cotton field near Needles, on Colorado River water, 1972",
+       "photo_crop": [
+        0.012,
+        0.03,
+        0.985,
+        0.975
+       ]
       },
       {
        "type": "map",

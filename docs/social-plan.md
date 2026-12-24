@@ -79,6 +79,13 @@ yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trad
   account_get_usage = credits used. No word timestamps from this tool.
 - Limit: Business Suite took at most 29 days ahead (seen 2026-12-22); try a later date first, else build all now and schedule the rest when the window opens.
 
+### How the eight series are made (24 Dec, going on)
+- tools/ig_series.py (run with the venv python %USERPROFILE%/.yt-pipeline/venv/Scripts/python.exe): one function per video; `<slug> --silent` = version without voice; tools/ig_try.py =
+  only checks that every picture is found; tools/ig_sheet.py <slug> = one sheet to look at (Videos/yt-pipeline/instagram/<slug>/all.jpg).
+- Order: write the functions (done: #4 #5 #6; next #7 far-west-texas, #8 mojave-desert, #9 salton-sea, #10 eastern-montana, #11 san-luis-valley, New Jersey mystery only) -> silent
+  version -> look at the sheet -> voice through the MCP (one take per reel, cut at the pauses, into the cache of ig_reel.say_clip) -> final version -> schedule -> calendar check.
+- Business Suite's calendar really ends at 22 January 2027 today (29 days): #4, #5 and #6 up to 22 Jan now; the rest when the window opens (about 21 Jan: up to 19 Feb; 31 Jan: up to 1 Mar).
+
 ### Series #4, West Virginia (facts: episodes/west-virginia-coal/factcheck.md rows 4, 1, 9-10, 21, 25, 3, 28, 48, 40-41, 73)
 - mystery: only state with fewer people than in 1950 / clue: only Wyoming digs more coal / clue: a town so tight it began stacking its cars in 1941 / clue: more people over 65 than under 18
 - number: McDowell County, almost 100,000 people in 1950, about 17,000 today (day/night) / zoom: the Hobet mine, a small pale patch in 1984, over 10,000 acres in 2015

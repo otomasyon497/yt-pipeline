@@ -1,0 +1,1406 @@
+[
+ {
+  "id": "4-story-01-03",
+  "date": "2027-01-03",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-03.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-04-video",
+  "date": "2027-01-04",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-04-link",
+  "date": "2027-01-04",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-mystery",
+  "date": "2027-01-04",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "west-virginia-coal",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #4 🗺️ Only one US state has fewer people today than it had in 1950.\n\nClue one: only Wyoming digs more coal. Clue two: one of its towns is so tight that in 1941 it started to stack its cars.\n\nWhich state is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: Library of Congress and US National Archives.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-05",
+  "date": "2027-01-05",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-05.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-carousel",
+  "date": "2027-01-05",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "west-virginia-coal",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "The only US state with fewer people than in 1950. 🗺️ Swipe →\n\nIn 1922, almost 8 in 10 of its miners lived in company houses. In 1974, two dozen outside firms owned a third of the private land. And one county went from almost 100,000 people to about 17,000.\n\nSo why did they leave West Virginia? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: Library of Congress, US National Archives, US Army Corps of Engineers.\n\n#WestVirginia #Appalachia #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-06",
+  "date": "2027-01-06",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-06.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-07",
+  "date": "2027-01-07",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-07.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-number",
+  "date": "2027-01-07",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "west-virginia-coal",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "1950: almost 100,000 people. Today: about 17,000. 🌙\n\nThis is McDowell County, West Virginia, by day and at night.\n\nWhat happened here? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#WestVirginia #McDowellCounty #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-08",
+  "date": "2027-01-08",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-08.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-story-01-09",
+  "date": "2027-01-09",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "west-virginia-coal",
+  "files": [
+   "daily_2027-01-09.jpg"
+  ],
+  "link": "https://youtu.be/iwClMflNnOw",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "4-zoom",
+  "date": "2027-01-09",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "west-virginia-coal",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like endless green hills. 🛰️\n\nAbout 5,000 people lived along one narrow creek here. On the morning of February 26, 1972, a dam made of coal waste gave way above them.\n\nWhat did the water do? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#WestVirginia #BuffaloCreek #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-10",
+  "date": "2027-01-10",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-10.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-11-video",
+  "date": "2027-01-11",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-11-link",
+  "date": "2027-01-11",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-mystery",
+  "date": "2027-01-11",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "northern-california",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #5 🗺️ Bigger than West Virginia, but barely 1% of its state's people live here.\n\nClue one: the tallest known tree on Earth grows here. Clue two: in 1941, men on the road here stopped cars to announce a brand-new state.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: Library of Congress and Bureau of Land Management.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-12",
+  "date": "2027-01-12",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-12.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-carousel",
+  "date": "2027-01-12",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "northern-california",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "Bigger than West Virginia, and only 1% of Californians live here. 🌲 Swipe →\n\nA peak 4,000 feet high, 3 miles from the surf. The tallest known tree on the planet. One night in 1964 that damaged or destroyed 172 businesses. And a river that got its salmon back.\n\nWhy is the far north of California so empty? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: Library of Congress, Bureau of Land Management, US Forest Service, US Fish and Wildlife Service, US Navy.\n\n#NorthernCalifornia #California #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-13",
+  "date": "2027-01-13",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-13.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-14",
+  "date": "2027-01-14",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-14.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-number",
+  "date": "2027-01-14",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "northern-california",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "The far north of California is bigger than West Virginia. Now look at it at night. 🌙\n\nOnly 1% of Californians live up here.\n\nWhy so few? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#NorthernCalifornia #California #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-15",
+  "date": "2027-01-15",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-15.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-story-01-16",
+  "date": "2027-01-16",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-california",
+  "files": [
+   "daily_2027-01-16.jpg"
+  ],
+  "link": "https://youtu.be/MJtPXWn3bDU",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "5-zoom",
+  "date": "2027-01-16",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "northern-california",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like a quiet green coast. 🛰️\n\nOn March 27, 1964, the strongest earthquake ever recorded in North America struck Alaska. That night, the harbor of Crescent City, California, drained until people could see the sea floor in the moonlight.\n\nWhat came next? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#CrescentCity #California #Tsunami #History #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-17",
+  "date": "2027-01-17",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-17.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-18-video",
+  "date": "2027-01-18",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-18-link",
+  "date": "2027-01-18",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-mystery",
+  "date": "2027-01-18",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #6 🗺️ This state has doubled since 1900. This corner of it has fewer people than back then.\n\nClue one: the oil age began here. Clue two: one of its boom towns was sold for $4.37.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: US National Park Service and historical collections, public domain.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-19",
+  "date": "2027-01-19",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-19.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-carousel",
+  "date": "2027-01-19",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "A boom town with about 15,000 people. Five years later, 280 were left. 🛢️ Swipe →\n\nThe oil age began in these hills, at Titusville, in 1859. In 1911, the dam above the town of Austin broke on a sunny Saturday. Today, twelve counties cover almost a quarter of Pennsylvania, with fewer people than in 1900.\n\nWhere did everyone go? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: Library of Congress and historical collections, public domain.\n\n#Pennsylvania #OilHistory #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-20",
+  "date": "2027-01-20",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-20.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-21",
+  "date": "2027-01-21",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-21.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-number",
+  "date": "2027-01-21",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "These twelve counties cover almost a quarter of Pennsylvania. Now look at them at night. 🌙\n\nFewer than 4 in every 100 Pennsylvanians live here.\n\nWhy so few? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#Pennsylvania #Geography #Maps #SatelliteImagery #History",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-22",
+  "date": "2027-01-22",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-22.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-story-01-23",
+  "date": "2027-01-23",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "daily_2027-01-23.jpg"
+  ],
+  "link": "https://youtu.be/MIuwAvRDUgc",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "6-zoom",
+  "date": "2027-01-23",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "northern-pennsylvania",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like endless forest. 🛰️\n\nIn 1911, a few thousand people lived in this narrow valley, below a concrete dam. On September 30, a sunny Saturday, the water stood within half an inch of the top.\n\nWhat happened that afternoon? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#Pennsylvania #AustinDam #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-24",
+  "date": "2027-01-24",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-24.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-25-video",
+  "date": "2027-01-25",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-25-link",
+  "date": "2027-01-25",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-mystery",
+  "date": "2027-01-25",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "far-west-texas",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #7 🗺️ Bigger than South Carolina, but only about 50,000 people live here.\n\nClue one: a single county here is three and a half times as big as Houston's. Clue two: a fake Prada shop stands beside an empty highway.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: Library of Congress, Michael Hirsch (CC0), USDA NAIP.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-26",
+  "date": "2027-01-26",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-26.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-carousel",
+  "date": "2027-01-26",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "far-west-texas",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "31 million ounces of silver. Then 11 people. 🌵 Swipe →\n\nIn January 1914, about 2,000 people crossed over here from a war in Mexico. One county is three and a half times as big as Houston's and has about 9,500 people. The county next door had 64 in 2020, the fewest of any US county.\n\nWhy is Far West Texas so empty? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: Library of Congress, Michael Hirsch (CC0), Lothar the Terrible (public domain).\n\n#WestTexas #Texas #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-27",
+  "date": "2027-01-27",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-27.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-28",
+  "date": "2027-01-28",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-28.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-number",
+  "date": "2027-01-28",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "far-west-texas",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "Texas has almost 32 million people. Now look at its far west at night. 🌙\n\nOnly about 50,000 of them live out here.\n\nWhy so few? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#WestTexas #Texas #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-29",
+  "date": "2027-01-29",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-29.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-story-01-30",
+  "date": "2027-01-30",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "far-west-texas",
+  "files": [
+   "daily_2027-01-30.jpg"
+  ],
+  "link": "https://youtu.be/NNiyQ-spd5Q",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "7-zoom",
+  "date": "2027-01-30",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "far-west-texas",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like empty desert. 🛰️\n\nFrom 1883 to 1940, this one spot, Shafter, gave up about 31 million ounces of silver. Then the mine closed. In the year 2000, the whole town had eleven people.\n\nWhat happened out here? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#WestTexas #GhostTown #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-01-31",
+  "date": "2027-01-31",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-01-31.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-01-video",
+  "date": "2027-02-01",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-01-link",
+  "date": "2027-02-01",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-mystery",
+  "date": "2027-02-01",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "mojave-desert",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #8 🗺️ 134 degrees: the hottest air ever officially measured on Earth was here.\n\nClue one: London Bridge was taken apart and rebuilt here. Clue two: the first space shuttle landed here.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: S. Winkvist (CC0) and NASA; aerial photograph USDA NAIP.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-02",
+  "date": "2027-02-02",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-02-02.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-carousel",
+  "date": "2027-02-02",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "mojave-desert",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "In 2024, a lake came back to Death Valley, and people paddled kayaks on it. 🏜️ Swipe →\n\nIn the 1880s, it was 165 miles from here to the railroad, ten days each way. In 1971, London Bridge opened again in the desert. And 90% of the 3.7 million people live on a tiny share of the land.\n\nWhy is the rest of the Mojave empty? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: National Park Service, Library of Congress, NASA, S. Winkvist (CC0).\n\n#MojaveDesert #DeathValley #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-03",
+  "date": "2027-02-03",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-02-03.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-04",
+  "date": "2027-02-04",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-02-04.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-number",
+  "date": "2027-02-04",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "mojave-desert",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "About 3.7 million people live in the Mojave Desert. Now look at it at night. 🌙\n\n90% of them live on a tiny share of the land.\n\nWhy is the rest so empty? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#MojaveDesert #California #Nevada #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-05",
+  "date": "2027-02-05",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-02-05.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-story-02-06",
+  "date": "2027-02-06",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "mojave-desert",
+  "files": [
+   "daily_2027-02-06.jpg"
+  ],
+  "link": "https://youtu.be/0hw0LnFYlWY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "8-zoom",
+  "date": "2027-02-06",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "mojave-desert",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like empty desert. But look closer: someone drew streets here. 🛰️\n\nIn 1958, one man planned a city for about 400,000 people. In 2020, it had about 15,000.\n\nWhere is everyone? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#CaliforniaCity #MojaveDesert #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-07",
+  "date": "2027-02-07",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-07.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-08-video",
+  "date": "2027-02-08",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-08-link",
+  "date": "2027-02-08",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-mystery",
+  "date": "2027-02-08",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "salton-sea",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #9 🗺️ This lake is bigger than Lake Tahoe, and nobody planned it.\n\nClue one: its water lies more than 200 feet below the sea. Clue two: the crew that dropped the first atomic bomb practiced over it.\n\nWhich lake is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: Northwalker (CC0), US Air Force, Bugguyak (public domain).\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-09",
+  "date": "2027-02-09",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-09.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-carousel",
+  "date": "2027-02-09",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "salton-sea",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "In 1905, a river broke loose and filled an empty valley. The lake is bigger than Lake Tahoe. 🌊 Swipe →\n\nB-29 crews practiced here for the atomic bomb. One August, about 7.6 million fish died in its water. And a beach town that was flooded in 1976 now lies far from the shore.\n\nWhere did the Salton Sea go? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: C. C. Pierce, US Air Force, US Fish and Wildlife Service, FEMA, Bugguyak (all public domain).\n\n#SaltonSea #California #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-10",
+  "date": "2027-02-10",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-10.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-11",
+  "date": "2027-02-11",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-11.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-number",
+  "date": "2027-02-11",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "salton-sea",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "This lake is bigger than Lake Tahoe. Now look at its shore at night. 🌙\n\nOnly about 10,000 people live around the whole Salton Sea.\n\nWhy so few? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#SaltonSea #California #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-12",
+  "date": "2027-02-12",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-12.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-story-02-13",
+  "date": "2027-02-13",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "salton-sea",
+  "files": [
+   "daily_2027-02-13.jpg"
+  ],
+  "link": "https://youtu.be/dd_VZPd2UvM",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "9-zoom",
+  "date": "2027-02-13",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "salton-sea",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like a blue lake in the desert. 🛰️\n\nIn September 1976, a tropical storm put a whole town, Bombay Beach, under water. Then the lake walked away. About 230 people are left.\n\nWhere did the water go? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#SaltonSea #BombayBeach #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-14",
+  "date": "2027-02-14",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-14.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-15-video",
+  "date": "2027-02-15",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-15-link",
+  "date": "2027-02-15",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-mystery",
+  "date": "2027-02-15",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "eastern-montana",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #10 🗺️ In 2018, the Washington Post went looking for the middle of nowhere. It found it here.\n\nClue one: the bones that gave T. rex its name were dug up here. Clue two: one county here has 61 cattle for every person.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: @@em_mystery@@.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-16",
+  "date": "2027-02-16",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-16.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-carousel",
+  "date": "2027-02-16",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "eastern-montana",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "320 acres of free land. 82,000 people came. 🌾 Swipe →\n\nThen the rain stopped, and about 70,000 were gone before 1925. Today, one county here has 61 cattle for every person.\n\nWho comes to eastern Montana next? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: @@em_carousel@@.\n\n#Montana #Homesteaders #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-17",
+  "date": "2027-02-17",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-17.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-18",
+  "date": "2027-02-18",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-18.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-number",
+  "date": "2027-02-18",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "eastern-montana",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "Garfield County, Montana, has about 70,000 cattle. Now look at it at night. 🌙\n\nThat is 61 cattle for every person who lives here.\n\nWhere did the people go? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#Montana #GarfieldCounty #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-19",
+  "date": "2027-02-19",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-19.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-story-02-20",
+  "date": "2027-02-20",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "eastern-montana",
+  "files": [
+   "daily_2027-02-20.jpg"
+  ],
+  "link": "https://youtu.be/mkJ3FwHjoCY",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "10-zoom",
+  "date": "2027-02-20",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "eastern-montana",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like endless empty fields. But look closer: these are houses, row after row of them. 🛰️\n\nMore than 7,000 people once lived out here. In 2020, this town had 489.\n\nWhy did they leave? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#Montana #GhostTown #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-21",
+  "date": "2027-02-21",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-21.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-22-video",
+  "date": "2027-02-22",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-22-link",
+  "date": "2027-02-22",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-mystery",
+  "date": "2027-02-22",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "san-luis-valley",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #11 🗺️ More land than New Jersey, but only about 47,000 people live here.\n\nClue one: the tallest sand dunes in North America stand here. Clue two: alligators live here, at 7,500 feet.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: @@sl_mystery@@.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-23",
+  "date": "2027-02-23",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-23.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-carousel",
+  "date": "2027-02-23",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "san-luis-valley",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "Alligators, at 7,500 feet, in Colorado. 🐊 Swipe →\n\nIn 1987, a fish farm got 100 young alligators to eat its dead fish. In the 1970s, land here was sold through magazine ads. One county was cut into about 40,000 lots, and in 2020 it had about 2,400 homes.\n\nWho bought all that land? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: @@sl_carousel@@.\n\n#Colorado #SanLuisValley #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-24",
+  "date": "2027-02-24",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-24.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-25",
+  "date": "2027-02-25",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-25.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-number",
+  "date": "2027-02-25",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "san-luis-valley",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "One county in Colorado was cut into about 40,000 lots. Now look at it at night. 🌙\n\nIn 2020, the census counted about 2,400 homes. In a third of them, nobody was living.\n\nWho bought all that land? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#Colorado #SanLuisValley #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-26",
+  "date": "2027-02-26",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-26.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-story-02-27",
+  "date": "2027-02-27",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "san-luis-valley",
+  "files": [
+   "daily_2027-02-27.jpg"
+  ],
+  "link": "https://youtu.be/BrVYtTEzFZI",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "11-zoom",
+  "date": "2027-02-27",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "san-luis-valley",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like a big, empty valley. But look closer: somebody drew streets here. 🛰️\n\nThere are straight streets and neat loops, and even an Eleventh Street. But the houses are missing.\n\nWho drew them? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#Colorado #SanLuisValley #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-02-28",
+  "date": "2027-02-28",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-02-28.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-01-video",
+  "date": "2027-03-01",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-01-link",
+  "date": "2027-03-01",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-mystery",
+  "date": "2027-03-01",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "new-jersey-pines",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #12 🗺️ This dark hole lies in the most crowded state in America.\n\nClue one: the airship Hindenburg burned at its edge. Clue two: many of the pine cones here wait for a fire to open.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: @@nj_mystery@@.\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-02",
+  "date": "2027-03-02",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-03-02.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-carousel",
+  "date": "2027-03-02",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "new-jersey-pines",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg"
+  ],
+  "caption": "America's most crowded state has a dark hole in the middle. 🌲 Swipe →\n\nThe first farmed blueberries were sold from here. The Hindenburg burned at the forest's edge. And in 1960, one of 56 nuclear missiles caught fire in these woods.\n\nWhy is the middle of New Jersey so empty? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS. Photos: @@nj_carousel@@.\n\n#NewJersey #PineBarrens #History #Geography #Maps",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-03",
+  "date": "2027-03-03",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-03-03.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-04",
+  "date": "2027-03-04",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-03-04.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-number",
+  "date": "2027-03-04",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "new-jersey-pines",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "New Jersey is the most crowded state in America. Now look at it at night. 🌙\n\nIn the dark middle, three townships almost as big as New York City have about 3,700 people.\n\nWhy so few? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#NewJersey #PineBarrens #Geography #Maps #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-05",
+  "date": "2027-03-05",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-03-05.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-story-03-06",
+  "date": "2027-03-06",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "new-jersey-pines",
+  "files": [
+   "daily_2027-03-06.jpg"
+  ],
+  "link": "https://youtu.be/kdAh1bp8szA",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "12-zoom",
+  "date": "2027-03-06",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "new-jersey-pines",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this looks like endless forest. But look closer: 56 concrete shelters, each one built for a nuclear missile. 🛰️\n\nOn June 7, 1960, one of the missiles caught fire.\n\nWhat happened out here? Full story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photographs USDA NAIP.\n\n#NewJersey #PineBarrens #ColdWar #History #Maps",
+  "scheduled": false
+ }
+]

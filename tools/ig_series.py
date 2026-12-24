@@ -257,7 +257,7 @@ def west_virginia(c: Path) -> dict:
                           "What did the water do? The full story is on Ink and Orbit."]},
          "slides": [(k.map(k.fit(wv, *SLIDE), red=wv, vivid=True), [("THE ONLY US STATE", "plain"), ("THAT GOT SMALLER", "box")], [("FEWER PEOPLE THAN IN 1950", "plain")]),
                     (logan, [("ONLY ONE FIFTH", "box")], [("OF THE STATE IS", "plain"), ("ANYWHERE NEAR FLAT", "box")]),
-                    (house, [("1922", "box")], [("ALMOST 8 IN 10 MINERS", "plain"), ("LIVED IN COMPANY HOUSES", "box")]),
+                    (house, [("A COMPANY HOUSE", "box")], [("IN 1922, ALMOST 8 IN 10", "plain"), ("MINERS LIVED IN ONE", "box")]),
                     (matewan, [("MATEWAN, MAY 1920", "box")], [("A MINUTE OR TWO OF SHOTS", "plain"), ("TEN PEOPLE DEAD", "box")]),
                     (camp, [("1974", "box")], [("TWO DOZEN OUTSIDE FIRMS OWN", "plain"), ("1/3 OF THE PRIVATE LAND", "box")]),
                     (k.map(k.fit(["county_mcdowell"], *SLIDE, grow=1.2), "night", red=["county_mcdowell"]), [("McDOWELL COUNTY", "box")], [("1950: ALMOST 100,000", "plain"), ("TODAY: ABOUT 17,000", "box")]),
@@ -306,7 +306,7 @@ def northern_california(c: Path) -> dict:
                     (grove, [("379 FEET", "box")], [("THE TALLEST KNOWN TREE", "plain"), ("ON THE PLANET", "box")]),
                     (front, [("CRESCENT CITY, 1964", "box")], [("ONE NIGHT, 172 BUSINESSES", "plain"), ("DAMAGED OR DESTROYED", "box")]),
                     (fire, [("SINCE THE YEAR 2000", "box")], [("ALMOST 28% OF THE REGION", "plain"), ("HAS BURNED", "box")]),
-                    (salmon, [("KLAMATH RIVER", "box")], [("FOUR DAMS TAKEN OUT", "plain"), ("20,000 SALMON CAME BACK", "box")]),
+                    (salmon, [("CHINOOK SALMON", "box")], [("4 KLAMATH DAMS CAME OUT,", "plain"), ("OVER 20,000 CAME BACK", "box")]),
                     (bridge, [("WHY IS IT SO EMPTY?", "box")], THE_END)],
          "story": {"open": ["BIGGER THAN", "WEST VIRGINIA"], "legend": "RED = THE FAR NORTH", "number": "1%", "caption": ["OF CALIFORNIANS", "LIVE HERE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
@@ -370,14 +370,17 @@ def far_west_texas(c: Path) -> dict:
     k, pics = Kit(slug, c), free(slug)
     reg, tx = ["region8"], ["us:Texas"]
     hook = k.map(k.fit(reg, *HOOK), red=reg, vivid=True, tags=[(0.5, 0.163, "THIS PLACE", 64, "dark")])
-    bend, ranch, sky = pics("Big Bend National Park, United States"), pics("A pitched-metal-roof structure"), pics("Distant view of two facilities")
+    bend, sky = pics("Big Bend National Park, United States"), pics("Distant view of two facilities")
+    shop, view = (-104.51850, 30.60347), (-104.51850, 30.60307, 0.004)  # the fake Prada shop from the air: photographs of the artwork are not free
+    prada = k.base(view, "air").copy()
+    ig.ring(prada, k.box(view), *shop, 0.024, YELLOW, 7)
     church, court = pics("The community church in tiny Shafter"), pics("Mentone Courthouse")
     refugees = cut(pics("Mexican crossing to U.S."), 0.66, inner=(0.03, 0.10, 0.905, 0.955))
     theater, boq = pics("An abandoned movie theater"), pics("Gfp-mexico-boquillas-del-carmen-crossing")
     night = k.map(k.fit(reg, 0.18, 0.82, 0.2, wide=True), "night", red=reg, wide=True)
     t = {**k.pair(k.fit(tx, 0.45, 0.775, 0.05), reg, tx), **k.reveal(k.fit(tx, *REVEAL, 0.05), reg, tx), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("SOUTH CAROLINA", "plain"), ("ABOUT 50,000 PEOPLE", "plain"), ("WHERE IS IT?", "box")],
-         "clues": [(bend, ["ONE COUNTY HERE:", "3.5 TIMES AS BIG", "AS HOUSTON'S"]), (cut(ranch, 0.62, shape=9 / 16), ["A FAKE PRADA SHOP", "STANDS BESIDE", "AN EMPTY HIGHWAY"]),
+         "clues": [(bend, ["ONE COUNTY HERE:", "3.5 TIMES AS BIG", "AS HOUSTON'S"]), (prada, ["A FAKE PRADA SHOP", "STANDS BESIDE", "AN EMPTY HIGHWAY"]),
                    (sky, ["THE LARGEST", "DARK SKY RESERVE", "IN THE WORLD"])],
          "answer": "FAR WEST TEXAS", "reveal_labels": ("TEXAS, USA", "TEXAS, USA"), "outline_note": "ABOUT 50,000 OF 32 MILLION TEXANS",
          "number_hook": [("TEXAS: ALMOST", "plain"), ("32 MILLION PEOPLE", "box")], "number_text": "50,000",
@@ -461,12 +464,12 @@ def salton_sea(c: Path) -> dict:
     k.spot = 1  # the lake is dark itself: the bright shore makes it stand out
     lake = ["region"]  # the lake itself (Natural Earth)
     hook = k.map(k.fit(lake, *HOOK), red=lake, vivid=True, tags=[(0.5, 0.163, "THIS LAKE", 64, "dark")])
-    air, sound, flats = pics("Salton Sea from Air in 2016 02"), pics("Sounding in Salton Sea"), pics("Salton Sea Alkali Flats")
+    air, crew, flats = pics("Salton Sea from Air in 2016 02"), pics("File:Crew of the Enola Gay.jpg"), pics("Salton Sea Alkali Flats")
     canal, shore, fema, mud = pics("Canal congested"), pics("Salton Sea National Wildlife Refuge"), pics("FEMA - 43179"), pics("Salton Sea mud volcano")
     night = k.map(k.fit(lake, 0.12, 0.88, 0.2, 1.3, True), "night", red=lake, wide=True)
     t = {**k.pair(k.fit(lake, *NUM, 0.10), lake), **k.reveal(k.fit(lake, *REVEAL, 0.08), lake), "hook_photo": hook,
          "question": [("BIGGER THAN", "plain"), ("LAKE TAHOE, AND", "plain"), ("NOBODY PLANNED IT", "plain"), ("WHICH LAKE?", "box")],
-         "clues": [(air, ["OVER 200 FEET", "BELOW THE SEA"]), (sound, ["THE FIRST ATOMIC", "BOMB CREW", "PRACTICED HERE"]), (flats, ["MORE THAN TWICE", "AS SALTY AS", "THE OCEAN"])],
+         "clues": [(air, ["OVER 200 FEET", "BELOW THE SEA"]), (cut(crew, 0.47, shape=9 / 16), ["THE FIRST ATOMIC", "BOMB CREW", "PRACTICED HERE"]), (flats, ["MORE THAN TWICE", "AS SALTY AS", "THE OCEAN"])],
          "answer": "THE SALTON SEA", "reveal_labels": ("CALIFORNIA, USA", "CALIFORNIA, USA"), "outline_note": "MADE BY A FLOOD IN 1905",
          "number_hook": [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], "number_text": "10,000",
          "number_caption": [("PEOPLE LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")], "number_bottom": "RED: THE SALTON SEA",
@@ -481,8 +484,8 @@ def salton_sea(c: Path) -> dict:
                  "zoom": ["From space, this looks like a blue lake in the desert.", "But in September 1976, a tropical storm put this whole town under water.",
                           "Then the lake walked away. About two hundred and thirty people are left.", "Where did the water go? The full story is on Ink and Orbit."]},
          "slides": [(k.map(k.fit(lake, *SLIDE), red=lake, vivid=True), [("BIGGER THAN", "plain"), ("LAKE TAHOE", "box")], [("AND NOBODY PLANNED IT", "plain")]),
-                    (canal, [("1905", "box")], [("THE COLORADO RIVER BROKE", "plain"), ("INTO AN EMPTY VALLEY", "box")]),
-                    (sound, [("1944-1945", "box")], [("B-29 CREWS PRACTICED HERE", "plain"), ("FOR THE ATOMIC BOMB", "box")]),
+                    (canal, [("THE COLORADO RIVER", "box")], [("BROKE LOOSE IN 1905 AND", "plain"), ("FILLED AN EMPTY VALLEY", "box")]),
+                    (crew, [("1944-1945", "box")], [("B-29 CREWS PRACTICED HERE", "plain"), ("FOR THE ATOMIC BOMB", "box")]),
                     (shore, [("ONE AUGUST", "box")], [("ABOUT 7.6 MILLION FISH", "plain"), ("DIED IN THIS LAKE", "box")]),
                     (fema, [("BOMBAY BEACH", "box")], [("FLOODED IN 1976, NOW", "plain"), ("FAR FROM THE WATER", "box")]),
                     (k.map(k.fit(lake, *SLIDE), "night", red=lake), [("ABOUT 10,000 PEOPLE", "box")], [("LIVE AROUND", "plain"), ("THE WHOLE LAKE", "box")]),
@@ -490,7 +493,7 @@ def salton_sea(c: Path) -> dict:
          "story": {"open": ["BIGGER THAN", "LAKE TAHOE"], "legend": "RED = THE SALTON SEA", "number": "10,000", "caption": ["PEOPLE LIVE AROUND", "THE WHOLE LAKE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
     return finish(slug, 9, "dd_VZPd2UvM", "2027-02-08", ["WHY ALMOST NOBODY LIVES", "AT THE SALTON SEA"], t, ("NOBODY PLANNED IT", ["A LAKE BIGGER", "THAN LAKE TAHOE"]),
-                  [(canal, "1905", ["A RIVER BROKE OUT", "AND MADE THIS LAKE"]), (sound, "SECRET PRACTICE", ["FOR THE FIRST", "ATOMIC BOMB"]),
+                  [(canal, "HOW IT BEGAN", ["IN 1905 A RIVER BROKE", "OUT AND MADE THIS LAKE"]), (crew, "SECRET PRACTICE", ["FOR THE FIRST", "ATOMIC BOMB"]),
                    (night, "ABOUT 10,000 PEOPLE", ["LIVE AROUND", "THE WHOLE LAKE"]), (mud, "THE MUD MOVES", ["A MUD SPRING CREPT", "TOWARD A RAILROAD"]),
                    (flats, "SALTIER THAN THE SEA", ["MORE THAN TWICE AS", "SALTY AS THE OCEAN"])])
 
@@ -574,7 +577,7 @@ def san_luis_valley(c: Path) -> dict:
          "slides": [(k.map(k.fit(reg, *SLIDE), red=reg, vivid=True), [("MORE LAND THAN", "plain"), ("NEW JERSEY", "box")], [("ONLY 47,000 PEOPLE", "plain")]),
                     (dunes, [("750 FEET OF SAND", "box")], [("THE TALLEST DUNES", "plain"), ("IN NORTH AMERICA", "box")]),
                     (gators, [("A FISH FARM, 1987", "box")], [("100 YOUNG ALLIGATORS CAME", "plain"), ("TO EAT THE DEAD FISH", "box")]),
-                    (cut(sale, 0.68, inner=(0.02, 0.03, 0.98, 0.97)), [("THE 1970s", "box")], [("LOTS WERE SOLD THROUGH", "plain"), ("MAGAZINE ADS", "box")]),
+                    (cut(sale, 0.63, inner=(0.02, 0.03, 0.98, 0.97)), [("THE 1970s", "box")], [("LOTS WERE SOLD THROUGH", "plain"), ("MAGAZINE ADS", "box")]),
                     (k.map(k.fit(cos, *SLIDE, grow=1.1), "night", red=cos), [("40,000 LOTS", "box")], [("2020: ABOUT 2,400 HOMES", "plain"), ("IN THE WHOLE COUNTY", "box")]),
                     (cut(cranes, 0.48), [("EVERY MARCH", "box")], [("20,000 SANDHILL CRANES", "plain"), ("LAND IN THESE FIELDS", "box")]),
                     (cafe, [("WHO BOUGHT IT ALL?", "box")], THE_END)],

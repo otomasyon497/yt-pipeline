@@ -2405,3 +2405,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   the end; (4) Salton Sea dd_VZPd2UvM: end screen box 1 = the new Mojave id; (5) community: video card 1 Feb 02:30 TR and quiz 3 Feb 20:00 TR carry the old link: change both; (6) `retire --video 0hw0LnFYlWY` (no schedule, out
   of the playlists); (7) new id in ig_series.py, instagram-2027.json, playlists.json (the tool does it), social-plan.md, community files, salton-sea build_script/script.json, memory; (8) DELETE the old upload only after the user's
   yes to the question "kalici silinsin mi, geri alinamaz" (0 views, 0 comments, never public).
+- 2026-12-24 21:09 TR: CORRECTED MOJAVE UPLOADED: https://youtu.be/yxJe_19hgQ8 (4K 3,327 MB, private, public 2027-01-31T23:00:00Z, captions, cover A, 2 playlists). Old 0hw0LnFYlWY retired (no schedule, out of the playlists);
+  the new id stands in all lists. The photograph is at 6:51.4-6:57.8 (I had written 7:51). STILL OPEN: Studio for yxJe_19hgQ8 (A/B covers, end screen), Salton Sea end screen box 1, community card 1 Feb + quiz 3 Feb, then the
+  deletion of the old upload after the user's yes.
+- 2026-12-24 21:50 TR: Studio done for the corrected Mojave yxJe_19hgQ8: A/B test (thumbnails only) A, B, C saved; end screen imported from the old upload (Texas, best for viewer, subscribe; 17:39:13-17:48:07), reopened and seen.
+  Salton Sea dd_VZPd2UvM: end screen box 1 = the new Mojave. Community: new video card 1 Feb 02:30 TR and new quiz 3 Feb 20:00 TR scheduled (a planned card's attached video cannot be exchanged, a quiz cannot be edited).
+  WAITING FOR THE USER'S YES: delete for good the old upload 0hw0LnFYlWY and the two old planned posts that carry its link (1 Feb 02:30 and 3 Feb 20:00).

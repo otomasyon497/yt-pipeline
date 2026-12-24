@@ -167,7 +167,7 @@ script = {
     "music": "auto",
     "outro_region": "file:region.geojson@red",
     "outro_sec": 12.0,
-    "end_screen_related": "0hw0LnFYlWY",
+    "end_screen_related": "yxJe_19hgQ8",
     "map_style": "satellite",
     "map_terrain": True,
     "look": "none",

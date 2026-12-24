@@ -451,7 +451,7 @@ def mojave(c: Path) -> dict:
                     (road, [("WHY IS THE REST EMPTY?", "box")], THE_END)],
          "story": {"open": ["3.7 MILLION PEOPLE", "LIVE IN THIS DESERT"], "legend": "RED = THE MOJAVE DESERT", "number": "90%", "caption": ["LIVE ON A TINY", "SHARE OF THE LAND"],
                    "cta": ["AND THE REST?", "WATCH THE FULL STORY"]}}
-    return finish(slug, 8, "0hw0LnFYlWY", "2027-02-01", ["WHY ALMOST NOBODY LIVES", "IN THE MOJAVE DESERT"], t, ("134 DEGREES", ["THE HOTTEST AIR", "EVER MEASURED"]),
+    return finish(slug, 8, "yxJe_19hgQ8", "2027-02-01", ["WHY ALMOST NOBODY LIVES", "IN THE MOJAVE DESERT"], t, ("134 DEGREES", ["THE HOTTEST AIR", "EVER MEASURED"]),
                   [(bridge, "LONDON BRIDGE", ["SOLD FOR $2,460,000,", "REBUILT IN THE DESERT"]), (roys, "A TOWN FOR SALE", ["AMBOY: $425,000", "IN CASH, IN 2005"]),
                    (night, "SMALL PATCHES OF LIGHT", ["THE MOJAVE DESERT", "AT NIGHT"]), (shuttle, "APRIL 14, 1981", ["THE FIRST SPACE", "SHUTTLE LANDED HERE"]),
                    (k.base((*city, 0.030), "air", True), "STREETS, NO HOUSES", ["PLANNED FOR 400,000,", "HOME TO 15,000"])])

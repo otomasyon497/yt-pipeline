@@ -37,7 +37,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 | 11-17 Jan | Northern California (MJtPXWn3bDU) | #5 |
 | 18-24 Jan | Northern Pennsylvania (MIuwAvRDUgc) | #6 |
 | 25-31 Jan | Far West Texas (NNiyQ-spd5Q) | #7 |
-| 1-7 Feb | Mojave (0hw0LnFYlWY) | #8 |
+| 1-7 Feb | Mojave (yxJe_19hgQ8) | #8 |
 | 8-14 Feb | Salton Sea (after the user's OK and upload) | #9 |
 | 15 Feb- | Eastern Montana | #10 |
 

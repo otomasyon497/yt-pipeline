@@ -129,7 +129,7 @@ def free(slug: str):
     import re
     ep = ROOT / "episodes" / slug
     text = "".join((ep / n).read_text(encoding="utf-8") for n in ("script.json", "cover_photo.json", "cover.json") if (ep / n).exists())
-    keys = list(dict.fromkeys(json.loads('"' + x + '"') for x in re.findall(r'"((?:File:|repo:)(?:[^"\\\\]|\\\\.)+)"', text)))
+    keys = list(dict.fromkeys(json.loads('"' + x + '"') for x in re.findall(r'"((?:File:|repo:)(?:[^"\\]|\\.)+)"', text)))
 
     def pick(start: str) -> Image.Image:
         hit = [x for x in keys if x.split(":", 1)[1].startswith(start) or x.endswith("/" + start)]

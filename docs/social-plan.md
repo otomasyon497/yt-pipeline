@@ -63,9 +63,16 @@ yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trad
 - [x] Answer comment under the picture quiz of 23 Dec (Michigan), posted 24 Dec.
 - [x] (24 Dec, all 16 seen in Studio) YouTube posts of February: quiz (20:00 TR the evening before) + video card (02:30 TR) for Salton Sea dd_VZPd2UvM (7/8 Feb), Eastern Montana mkJ3FwHjoCY
   (14/15), San Luis Valley BrVYtTEzFZI (21/22), New Jersey kdAh1bp8szA (28 Feb/1 Mar); Wed + Fri 20:00 TR: 3, 5, 10, 12, 17, 19, 24, 26 Feb.
-- [ ] Instagram series #4 West Virginia (3-9 Jan), #5 Northern California (10-16), #6 Northern Pennsylvania (17-23), #7 Far West Texas (24-30), #8 Mojave
-  (31 Jan-6 Feb), #9 Salton Sea (7-13), #10 Eastern Montana (14-20), #11 San Luis Valley (21-27), New Jersey (28 Feb teaser, 1 Mar mystery).
-  Each: Mon mystery reel, Tue carousel, Thu number reel, Sat zoom reel (20:00 TR), a story every day (18:00 TR; Sunday = NEW VIDEO TONIGHT).
+- [x] (24 Dec) All nine weeks made and voiced; everything up to **22 January** is in Business Suite and was seen in the planner's month view: 23 stories (3-22 Jan)
+  + 11 feed posts (4-21 Jan), series #4, #5 and #6 (without 23 Jan).
+- [ ] Still to schedule: Meta takes dates only 29 days ahead. `python tools/ig_plan.py` = what is open and when its window opens, `... due` = the texts, `... done <id>` after
+  it was SEEN in the planner. 23 Jan (story + zoom) from 25 Dec 20:00; #7 Far West Texas 24-30 Jan from 1 Jan; two sittings are enough: **about 21 January** (all up to
+  19 Feb) and **about 31 January** (all up to 1 March). Upload copies under 10 MB: `python tools/ig_small.py <slug>`.
+- HOW in Business Suite (one tab, sessionStorage helpers): story composer, photo -> Düzenle -> link sticker (URL, text) -> drag to 455 px -> Uygula -> Planla -> time -> date;
+  reels composer: Video ekle, caption, cover (thumb 12 % mystery, 68 % number, 72 % zoom), İleri twice, Planla; post composer: 7 pictures at once, "Tarih ve saat ayarla".
+  After a carousel Meta offers paid "Öne Çıkar": always "Belki daha sonra". A price like $4.37 or 7.6 may count as a link: write it out if the warning comes.
+- Picture rules learned today: every picture shows what its words say (a year only if the photo is from that year; a place only if the photo was taken there);
+  `python tools/photo_words.py <slug>` compares the words with the photograph's own description and place, before every storyboard.
 - The user, 2026-12-24 ~16:20: "bana birşey sorma. 1 marta kadar olan planlanması gereken herşeyi yap." = no question about lines, voice (about 370 credits
   a series) or scheduling for this order; report at the end what was made, scheduled and spent.
 - VOICE via MCP (the user, 2026-12-24: "bundan sonra seslendirmeyi MCP üzerinden yapar mısın orada %50 indirim varmış ... kontrol ederek ilerleyelim"): ElevenLabs says

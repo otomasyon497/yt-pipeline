@@ -282,7 +282,7 @@ def northern_california(c: Path) -> dict:
     klamath, salmon, home = pics("Klamath River (27693726054)"), pics("Chinook Salmon"), pics("home_half.jpg")
     shasta = pics("Houseboats on Shasta Lake")
     t = {**k.pair(k.fit(reg, 0.46, 0.63, 0.2), reg), **k.reveal(k.fit(ca, *REVEAL), reg, ca), "hook_photo": hook,
-         "question": [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "plain"), ("ONLY 1% OF ITS STATE", "plain"), ("WHERE IS IT?", "box")],
+         "question": [("BIGGER THAN", "plain"), ("WEST VIRGINIA", "plain"), ("ONLY 1% OF ITS", "plain"), ("STATE LIVES HERE", "plain"), ("WHERE IS IT?", "box")],
          "clues": [(grove, ["THE TALLEST TREE", "ON EARTH", "GROWS HERE"]), (klamath, ["1941: MEN STOPPED CARS", "TO ANNOUNCE", "A NEW STATE"]),
                    (cut(marina, 0.42, shape=9 / 16), ["1964: THE OCEAN", "HIT 29 BLOCKS", "OF THIS TOWN"])],
          "answer": "NORTHERN CALIFORNIA", "reveal_labels": ("CALIFORNIA, USA", "CALIFORNIA, USA"), "outline_note": "ONLY 1% OF CALIFORNIANS LIVE HERE",
@@ -597,7 +597,8 @@ def new_jersey(c: Path) -> dict:
     ring, towns, nj = ["hole_ring"], ["towns3"], ["new_jersey"]
     hook = k.map(k.fit(ring, 0.225, 0.435), "night", red=ring, w=11, tags=[(0.5, 0.163, "THIS DARK HOLE", 64, "dark")])
     ship, fire, berries = pics("Hindenburg burning, 1937"), pics("Fire Maintains Pitch"), pics("Blueberries (52187526180)")
-    bog, missiles, flood = pics("Cranberry bog.jpg"), pics("CIM-10 Bomarc missile battery"), pics("Flooded forest in the Pine Barrens")
+    missiles, flood = pics("CIM-10 Bomarc missile battery"), pics("Flooded forest in the Pine Barrens")
+    plains, bogs = k.base((-74.430, 39.775, 0.024), "air"), k.base((-74.497, 39.7235, 0.034), "air", True)   # the empty West Plains; cranberry bogs south of Chatsworth
     site = (-74.4413, 40.0349)
     night = k.map(k.fit(ring, 0.16, 0.84, 0.2, wide=True), "night", red=ring, wide=True)
     t = {**k.pair(k.fit(towns, 0.48, 0.66), towns), "reveal_before": k.map(k.fit(nj, *REVEAL), "night", white=nj), "reveal_after": k.map(k.fit(nj, *REVEAL), "night", red=ring, white=nj, w=11),
@@ -625,13 +626,13 @@ def new_jersey(c: Path) -> dict:
                     (missiles, [("JUNE 7, 1960", "box")], [("ONE OF 56 NUCLEAR MISSILES", "plain"), ("CAUGHT FIRE", "box")]),
                     (fire, [("PITCH PINES", "box")], [("MANY CONES STAY SHUT", "plain"), ("UNTIL A FIRE COMES", "box")]),
                     (flood, [("UNDER THE SAND", "box")], [("MORE THAN 17 TRILLION", "plain"), ("GALLONS OF WATER", "box")]),
-                    (bog, [("WHY IS IT SO EMPTY?", "box")], THE_END)],
+                    (plains, [("WHY IS IT SO EMPTY?", "box")], THE_END)],
          "story": {"open": ["THE MOST CROWDED", "STATE IN AMERICA"], "legend": "RED = THREE TOWNSHIPS", "number": "3,700", "caption": ["PEOPLE ON LAND ALMOST", "AS BIG AS NEW YORK CITY"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
     return finish(slug, 12, "kdAh1bp8szA", "2027-03-01", ["WHY ALMOST NOBODY LIVES IN", "THE MIDDLE OF NEW JERSEY"], t, ("THE DARK HOLE", ["IN AMERICA'S MOST", "CROWDED STATE"]),
                   [(berries, "THE FIRST ONES", ["FARMED BLUEBERRIES", "STARTED HERE IN 1916"]), (ship, "MAY 6, 1937", ["THE HINDENBURG BURNED", "AT THE FOREST'S EDGE"]),
                    (night, "THE DARK HOLE", ["IN AMERICA'S MOST", "CROWDED STATE"]), (k.base((*site, 0.0088), "air", True), "56 MISSILE SHELTERS", ["HIDDEN IN THE WOODS", "OF NEW JERSEY"]),
-                   (bog, "RED IN OCTOBER", ["MILLIONS OF CRANBERRIES", "FLOAT TO THE TOP"])])
+                   (bogs, "CRANBERRY BOGS", ["FLOODED FOR THE HARVEST,", "DEEP IN THE PINES"])])
 
 
 SERIES = {"west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania,

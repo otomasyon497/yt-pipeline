@@ -61,13 +61,16 @@ Seen in Studio, Business Suite and the API, nothing guessed:
 "hepsini 1 marta kadar ayarla. reels hikaye gönderi topluluk gönderileri herşeyi ayarla 1 marta kadar" (before it: "sen oradaki işlemleri tamamla.
 yeni gruba girdim işlemler tamamlandıktan sonra uygulamaya döneriz": the trading program waits until this is done).
 - [x] Answer comment under the picture quiz of 23 Dec (Michigan), posted 24 Dec.
-- [ ] YouTube posts of February: quiz (20:00 TR the evening before) + video card (02:30 TR) for Salton Sea dd_VZPd2UvM (7/8 Feb), Eastern Montana mkJ3FwHjoCY
+- [x] (24 Dec, all 16 seen in Studio) YouTube posts of February: quiz (20:00 TR the evening before) + video card (02:30 TR) for Salton Sea dd_VZPd2UvM (7/8 Feb), Eastern Montana mkJ3FwHjoCY
   (14/15), San Luis Valley BrVYtTEzFZI (21/22), New Jersey kdAh1bp8szA (28 Feb/1 Mar); Wed + Fri 20:00 TR: 3, 5, 10, 12, 17, 19, 24, 26 Feb.
 - [ ] Instagram series #4 West Virginia (3-9 Jan), #5 Northern California (10-16), #6 Northern Pennsylvania (17-23), #7 Far West Texas (24-30), #8 Mojave
   (31 Jan-6 Feb), #9 Salton Sea (7-13), #10 Eastern Montana (14-20), #11 San Luis Valley (21-27), New Jersey (28 Feb teaser, 1 Mar mystery).
   Each: Mon mystery reel, Tue carousel, Thu number reel, Sat zoom reel (20:00 TR), a story every day (18:00 TR; Sunday = NEW VIDEO TONIGHT).
 - The user, 2026-12-24 ~16:20: "bana birşey sorma. 1 marta kadar olan planlanması gereken herşeyi yap." = no question about lines, voice (about 370 credits
   a series) or scheduling for this order; report at the end what was made, scheduled and spent.
+- VOICE via MCP (the user, 2026-12-24: "bundan sonra seslendirmeyi MCP üzerinden yapar mısın orada %50 indirim varmış ... kontrol ederek ilerleyelim"): ElevenLabs says
+  generations through the ElevenCreative MCP are 50 % off until 31 December 2026 (x.com/ElevenCreative/status/2133196308819132433). Address
+  https://api.elevenlabs.io/v1/mcp (elevenlabs.io/mcp), sign-in by OAuth in the browser: the user's step. First one short line, compare the credits taken, then the rest.
 - Limit: Business Suite took at most 29 days ahead (seen 2026-12-22); try a later date first, else build all now and schedule the rest when the window opens.
 
 ### Series #4, West Virginia (facts: episodes/west-virginia-coal/factcheck.md rows 4, 1, 9-10, 21, 25, 3, 28, 48, 40-41, 73)

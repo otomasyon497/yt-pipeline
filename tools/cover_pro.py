@@ -19,6 +19,7 @@ spec.json (paths of shapes and cut-outs are relative to episodes/<slug>/):
      "arrow": {"from": [0.7, 0.36], "to": [0.72, 0.6], "bend": 0.3, "color": "white", "width": 30}}
 """
 import argparse
+import functools
 import json
 import math
 import sys
@@ -229,86 +230,92 @@ def burn(img: np.ndarray, mask: np.ndarray, lit: np.ndarray, border: float = 5.0
 
 # ---------------------------------------------------------------- the lifted slab
 
-def warp(a: np.ndarray, m: np.ndarray, size: tuple[int, int], order=1):
-    """Resample a picture through the inverse affine m (2x3, output xy -> input xy)."""
-    mat = np.array([[m[1, 1], m[1, 0]], [m[0, 1], m[0, 0]]])
-    off = np.array([m[1, 2], m[0, 2]])
-    if a.ndim == 2:
-        return ndi.affine_transform(a, mat, off, output_shape=size, order=order, mode="constant")
-    return np.stack([ndi.affine_transform(a[..., k], mat, off, output_shape=size, order=order, mode="nearest") for k in range(a.shape[2])], -1)
+def spread(a: np.ndarray, sigma: float) -> np.ndarray:
+    """A wide blur worked out on a smaller picture: the same to the eye, many times faster."""
+    f = 8 if sigma >= 32 else 4 if sigma >= 12 else 2 if sigma >= 5 else 1
+    h, w = a.shape[:2]
+    if f == 1:
+        return ndi.gaussian_filter(a, (sigma, sigma, 0))
+    small = a[:h // f * f, :w // f * f].reshape(h // f, f, w // f, f, 3).mean((1, 3))
+    small = ndi.gaussian_filter(small, (sigma / f, sigma / f, 0))
+    return np.stack([np.asarray(Image.fromarray(small[..., k]).resize((w, h), Image.BILINEAR)) for k in range(3)], -1)
 
 
-def slab(img: np.ndarray, mask: np.ndarray, lit: np.ndarray, top: np.ndarray, tilt: dict) -> np.ndarray:
-    """The region pulled out of the tilted map as a thick block of rock: strata, and veins of copper that glow in its sides."""
-    h, w = H * SS, W * SS
+@functools.lru_cache(2)
+def rock(depth: int, width: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The block's side as a texture (depth below its top, map x): strata, veins of copper, the sparks in them."""
+    n1, n2, n3 = (noise((depth + 1, width), c * SS, seed, o) for c, seed, o in ((150, 3, 5), (60, 8, 5), (14, 21, 4)))
+    hh = np.linspace(0, 1, depth + 1)[:, None]
+    bands = 0.5 + 0.5 * np.sin((hh * 9 + n1 * 3.2) * math.pi * 2)
+    stone = 0.13 + 0.13 * bands + 0.16 * (n3 - 0.5)
+    ridge = 1 - np.abs(2 * n2 - 1)
+    ridge2 = 1 - np.abs(2 * noise((depth + 1, width), 38 * SS, 33, 4) - 1)
+    keep = smooth(0.02, 0.18, hh) * smooth(1.0, 0.80, hh)
+    vein = np.clip(smooth(0.925, 0.99, ridge) + 0.8 * smooth(0.95, 0.995, ridge2), 0, 1) * (0.55 + 0.75 * smooth(0.35, 0.7, n3)) * keep
+    spark = (smooth(0.975, 0.999, ridge) + smooth(0.985, 1.0, ridge2)) * smooth(0.52, 0.75, n3) * keep
+    return tuple(a.astype(np.float32) for a in (stone, vein, spark))
+
+
+def slab_scene(img: np.ndarray, mask: np.ndarray, top: np.ndarray) -> dict:
+    """What the block is cut from: the dimmed map, the region's own bright surface, its outline and the light around the hole."""
     ys, xs = np.nonzero(mask > 0.5)
-    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    out = ndi.distance_transform_edt(mask <= 0.5) / SS
+    eight = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
+    return {"img": eight(img), "top": eight(top), "mask": eight(mask), "glow": eight(np.exp(-out / 52.0) * (out > 0)),
+            "centre": np.array([(xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2])}
+
+
+def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.ndarray:
+    """The region pulled out of the tilted map as a thick block: strata, and veins of copper that glow in its sides.
+    `rise` 0-1: how far it has come out (tools/slab_film.py lets it rise); `fire`: how strongly the metal glows."""
+    h, w = H * SS, W * SS
     turn, sq, sc = math.radians(tilt.get("turn", 0)), tilt.get("squeeze", 0.72), tilt.get("scale", 1.0)
-    ax, ay = tilt.get("at", (0.5, 0.5))
     fwd = np.array([[sc, 0], [0, sc * sq]]) @ np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]])
     inv = np.linalg.inv(fwd)
-    c = np.array([cx, cy]) - inv @ np.array([ax * w, ay * h])
-    m = np.column_stack([inv, c])
-    base = warp(img, m, (h, w))
-    mk = np.clip(warp(mask, m, (h, w)), 0, 1)
-    tp = warp(top, m, (h, w))
-    lift = int(tilt.get("lift", 120) * SS)
-    # the hole it came from: dark walls and the light of the metal below
-    solid = mk > 0.5
-    out = ndi.distance_transform_edt(~solid) / SS
-    inn = ndi.distance_transform_edt(solid) / SS
-    glow = (np.exp(-out / 60.0) * (out > 0))[..., None]
-    base = base * (1 - 0.25 * glow) + np.asarray((1.0, 0.42, 0.08), np.float32) * glow * 0.75
-    hole = np.asarray((1.0, 0.50, 0.12), np.float32) * (0.35 + 0.65 * np.exp(-inn / 40.0))[..., None]
-    base = base * (1 - mk[..., None]) + hole * mk[..., None]
-    # strata and veins: a texture over (height in the block, x)
-    n1 = noise((lift + 1, w), 150 * SS, 3, 5)
-    n2 = noise((lift + 1, w), 60 * SS, 8, 5)
-    n3 = noise((lift + 1, w), 14 * SS, 21, 4)
-    hh = np.linspace(0, 1, lift + 1)[:, None]
-    bands = 0.5 + 0.5 * np.sin((hh * 9 + n1 * 3.2) * math.pi * 2)
-    rock = 0.13 + 0.13 * bands + 0.16 * (n3 - 0.5)
-    rock = np.stack([rock * 1.05, rock * 0.86, rock * 0.74], -1).astype(np.float32)
-    ridge = 1 - np.abs(2 * n2 - 1)
-    ridge2 = 1 - np.abs(2 * noise((lift + 1, w), 38 * SS, 33, 4) - 1)
-    vein = np.clip(smooth(0.925, 0.99, ridge) + 0.8 * smooth(0.95, 0.995, ridge2), 0, 1) * (0.55 + 0.75 * smooth(0.35, 0.7, n3))
-    keep = smooth(0.02, 0.18, hh) * smooth(1.0, 0.80, hh)
-    vein = vein * keep
-    spark = (smooth(0.975, 0.999, ridge) + smooth(0.985, 1.0, ridge2)) * smooth(0.52, 0.75, n3) * keep
-    soft = ndi.gaussian_filter(mk, 5 * SS)
+    c = scene["centre"] - inv @ (np.array(tilt.get("at", (0.5, 0.5))) * (w, h))
+    m = (inv[0, 0], inv[0, 1], c[0], inv[1, 0], inv[1, 1], c[1])
+    seen = lambda key: np.asarray(scene[key].transform((w, h), Image.AFFINE, m, Image.BICUBIC), np.float32) / 255
+    base, mk, tp, glow = seen("img"), seen("mask"), seen("top"), seen("glow")[..., None]
+    full = int(tilt.get("lift", 120) * SS)
+    lift = max(2, int(full * rise) // 2 * 2)
+    warm, metal = np.asarray((0.9, 0.32, 0.06), np.float32), np.asarray((1.0, 0.50, 0.20), np.float32)
+    canvas = base * (1 - 0.25 * glow) + np.asarray((1.0, 0.42, 0.08), np.float32) * glow * 0.75 * fire
+    # the side: under every point the lowest edge of the region within reach tells how deep in the block the point lies
+    ys, xs = np.nonzero(mk > 0.5)
+    r0, r1, c0, c1 = max(0, ys.min() - lift - 6), min(h, ys.max() + 7), max(0, xs.min() - 6), min(w, xs.max() + 7)
+    own = mk[r0:r1, c0:c1]
+    rows, cols = np.arange(r1 - r0)[:, None], np.arange(c1 - c0)[None, :]
+    last = np.maximum.accumulate(np.where(own > 0.5, rows, -1), axis=0)[np.minimum(rows[:, 0] + lift, r1 - r0 - 1)]
+    k = np.clip(last - rows, 0, lift)
+    side = ndi.maximum_filter1d(own, lift + 1, axis=0, origin=-(lift // 2)) * (last >= rows)
+    stone, vein, spark = rock(full, int(scene["img"].width * sc) + 2)
+    deep = lift - k
+    tx = np.clip(((m[0] * (cols + c0) + m[1] * (last + r0) + m[2]) * sc).astype(int), 0, stone.shape[1] - 1)
+    soft = ndi.gaussian_filter(own, 5 * SS)
     gy, gx = np.gradient(soft)
-    face = np.clip(0.72 + 0.9 * (-gx) / (np.hypot(gx, gy) + 1e-6) * 0.5 + 0.25 * (-gy) / (np.hypot(gx, gy) + 1e-6), 0.35, 1.35)
-    base = base.astype(np.float32)
-    canvas, emit = base, np.zeros_like(base)
-    yy, xx = np.nonzero(mk > 0.01)  # only the rows and columns the block touches
-    r0, r1, c0, c1 = yy.min(), yy.max() + 1, xx.min(), xx.max() + 1
-    m0, f0 = mk[r0:r1, c0:c1, None].astype(np.float32), face[r0:r1, c0:c1, None].astype(np.float32)
-    warm, fire = np.asarray((0.9, 0.32, 0.06), np.float32), np.asarray((1.0, 0.50, 0.20), np.float32)
-    for k in range(0, lift + 1, 2):  # layer k lies k pixels above the hole; two pixels a step is not seen at half size
-        top_row = r0 - k
-        if top_row < 0:
-            break
-        t = k / lift
-        v = vein[lift - k][None, c0:c1, None].astype(np.float32)
-        colour = rock[lift - k][None, c0:c1] * (0.75 + 0.55 * t) * 1.5 * f0 + warm * (math.exp(-t * 4.0) * 0.55)
-        part = (slice(top_row, r1 - k), slice(c0, c1))
-        canvas[part] += (colour * (1 - v) + fire * 1.05 * v - canvas[part]) * m0
-        sp = spark[lift - k][None, c0:c1, None].astype(np.float32)
-        canvas[part] += sp * m0 * np.asarray((0.5, 0.62, 0.50), np.float32)
-        emit[part] += (fire * (v + 0.5 * sp) - emit[part]) * m0
-    lift -= lift % 2
+    n = np.hypot(gx, gy) + 1e-6
+    face = np.clip(0.72 - 0.45 * gx / n - 0.25 * gy / n, 0.35, 1.35)[np.maximum(last, 0), cols]
+    t = (k / full)[..., None].astype(np.float32)
+    v, sp = (vein[deep, tx] * min(1.0, fire))[..., None], (spark[deep, tx] * fire)[..., None]
+    colour = (stone[deep, tx] * face)[..., None] * np.asarray((1.05, 0.86, 0.74), np.float32) * (0.75 + 0.55 * t) * 1.5 + warm * np.exp(-t * 4.0) * 0.55 * fire
+    colour = colour * (1 - v) + metal * 1.05 * v + sp * np.asarray((0.5, 0.62, 0.50), np.float32)
+    part = (slice(r0, r1), slice(c0, c1))
+    canvas[part] += (colour - canvas[part]) * side[..., None]
     a = np.zeros_like(mk)
     a[:h - lift] = mk[lift:]
-    tt = np.zeros_like(tp)
-    tt[:h - lift] = tp[lift:]
-    canvas = canvas * (1 - a[..., None]) + tt * a[..., None]
-    emit *= (1 - a[..., None])
-    bloom = sum(ndi.gaussian_filter(emit, (s * SS, s * SS, 0)) * k for s, k in ((2, 0.8), (9, 0.75), (28, 0.6)))
+    surface = np.zeros_like(tp)
+    surface[:h - lift] = tp[lift:]
+    canvas = canvas * (1 - a[..., None]) + surface * a[..., None]
+    emit = np.zeros_like(canvas)
+    emit[part] = metal * (v + 0.5 * sp) * (side * (1 - a[part]))[..., None] * fire
+    bloom = sum(spread(emit, s * SS) * p for s, p in ((2, 0.8), (9, 0.75), (28, 0.6)))
     canvas = keep_hue(canvas + bloom * np.asarray((1.0, 0.86, 0.60), np.float32))
-    solid = a > 0.5
+    near = (slice(r0, r1), slice(c0, c1))
+    solid = a[near] > 0.5
     out, inn = ndi.distance_transform_edt(~solid) / SS, ndi.distance_transform_edt(solid) / SS
-    edge = (smooth(3.4, 1.8, out) * (out > 0) + smooth(1.8, 0.4, inn) * (inn > 0))[..., None]
-    return canvas * (1 - np.clip(edge, 0, 1)) + np.clip(edge, 0, 1)
+    edge = np.clip(smooth(3.4, 1.8, out) * (out > 0) + smooth(1.8, 0.4, inn) * (inn > 0), 0, 1)[..., None]
+    canvas[near] = canvas[near] * (1 - edge) + edge
+    return canvas
 
 
 # ---------------------------------------------------------------- arrow, words, people
@@ -456,25 +463,44 @@ def people(img: Image.Image, spec: dict, folder: Path) -> None:
 
 # ---------------------------------------------------------------- all together
 
+def scene(slug: str, spec: dict) -> dict:
+    """The ground of a slab cover or film, ready to be cut (see slab)."""
+    cover_map.GEO_DIR = ROOT / "episodes" / slug / "geo"
+    g = ground(spec["view"])
+    bright = paint_ground(g)
+    mask, _ = region(g, spec)
+    full = borders(sink(bright, spec.get("dim", 0.0)), g, 0.4)
+    top = burn(bright, mask, g["lit"], 0.1) if spec.get("top", "red") == "red" else np.clip(bright * np.asarray((1.12, 1.06, 1.15), np.float32), 0, 1)
+    return slab_scene(full, mask, top)
+
+
+def finish(img: np.ndarray, vignette: float = 0.45) -> Image.Image:
+    """Darker corners and a little more contrast."""
+    h, w = img.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = 1 - vignette * smooth(0.55, 1.05, np.hypot((xx / w - 0.5) * 1.5, (yy / h - 0.5) * 1.35))
+    img = np.clip(img * v[..., None], 0, 1)
+    img = img * img * (3 - 2 * img) * 0.35 + img * 0.65
+    return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+
+
 def picture(slug: str, spec: dict, layers: bool = True) -> Image.Image:
     folder = ROOT / "episodes" / slug
     cover_map.GEO_DIR = folder / "geo"
-    g = ground(spec["view"])
-    bright = paint_ground(g)
-    base = sink(bright, spec.get("dim", 0.0))
-    mask, _ = region(g, spec)
     if spec.get("mode", "glow") == "slab":
-        full = borders(base, g, 0.4)
-        top = burn(bright, mask, g["lit"], 0.1) if spec.get("top", "red") == "red" else np.clip(sink(bright, 0.0) * np.asarray((1.12, 1.06, 1.15), np.float32), 0, 1)
-        img = slab(full, mask, g["lit"], top, spec.get("tilt", {}))
+        img = slab(scene(slug, spec), spec.get("tilt", {}))
     else:
-        img = burn(borders(base, g, spec.get("borders", 0.75)), mask, g["lit"], spec.get("border", 5.0))
-    h, w = img.shape[:2]
-    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    v = 1 - spec.get("vignette", 0.45) * smooth(0.55, 1.05, np.hypot((xx / w - 0.5) * 1.5, (yy / h - 0.5) * 1.35))
-    img = np.clip(img * v[..., None], 0, 1)
-    img = img * img * (3 - 2 * img) * 0.35 + img * 0.65
-    out = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+        g = ground(spec["view"])
+        mask, _ = region(g, spec)
+        bright = paint_ground(g)
+        base = borders(sink(bright, spec.get("dim", 0.0)), g, spec.get("borders", 0.75))
+        if spec.get("second"):  # the region it is compared with: in full light, with a thin white line round it
+            other, _ = region(g, {**spec, "subject": spec["second"]})
+            far = np.where(other > 0.5, ndi.distance_transform_edt(other > 0.5), ndi.distance_transform_edt(other <= 0.5)) / SS
+            line = (smooth(2.2, 0.8, far) * 0.9)[..., None]
+            base = (base * (1 - other[..., None]) + bright * other[..., None]) * (1 - line) + line
+        img = burn(base, mask, g["lit"], spec.get("border", 5.0))
+    out = finish(img, spec.get("vignette", 0.45))
     if not layers:
         return out
     if spec.get("people"):
@@ -483,6 +509,8 @@ def picture(slug: str, spec: dict, layers: bool = True) -> Image.Image:
         arrow(out, spec["arrow"])
     if spec.get("words"):
         words(out, spec)
+    for block in spec.get("more", []):  # further words, each with its own place, size and style
+        words(out, block)
     if spec.get("arrow") and spec["arrow"].get("over"):
         arrow(out, spec["arrow"])
     return out
@@ -493,12 +521,17 @@ def main() -> None:
     ap.add_argument("slug")
     ap.add_argument("spec", nargs="+")
     ap.add_argument("--out")
+    ap.add_argument("--media", action="store_true", help="a picture for the video: 2560x1440 into episodes/<slug>/media, with its licence beside it")
     a = ap.parse_args()
     for one in a.spec:
         spec = json.loads((ROOT / "episodes" / a.slug / one).read_text(encoding="utf-8"))
         out = Path(a.out) if a.out else VIDEOS / a.slug / "yeni" / (Path(one).stem + ".jpg")
+        if a.media:
+            out = ROOT / "episodes" / a.slug / "media" / (Path(one).stem + ".jpg")
+            out.with_suffix(".json").write_text(json.dumps({"licence": "Public domain", "credit": "Relief: AWS Terrain Tiles; colours: NASA Blue Marble; drawn by Ink & Orbit"}), encoding="utf-8")
         out.parent.mkdir(parents=True, exist_ok=True)
-        picture(a.slug, spec).resize((W, H), Image.LANCZOS).save(out, "JPEG", quality=93, optimize=True)
+        size = (W * SS, H * SS) if a.media else (W, H)
+        picture(a.slug, spec).resize(size, Image.LANCZOS).save(out, "JPEG", quality=93, optimize=True)
         print(f"cover: {out} ({out.stat().st_size // 1024} KB)")
 
 

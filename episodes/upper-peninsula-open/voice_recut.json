@@ -1,0 +1,57 @@
+{
+ "gap": 0.36,
+ "c01p01": [
+  [
+   "upper-peninsula",
+   "c03p03",
+   0,
+   25
+  ]
+ ],
+ "c01p02": [
+  [
+   "upper-peninsula",
+   "c03p05",
+   0,
+   12
+  ],
+  [
+   "upper-peninsula",
+   "c01p01",
+   32,
+   40
+  ]
+ ],
+ "c01p03": [
+  [
+   "upper-peninsula",
+   "c01p01",
+   41,
+   73
+  ]
+ ],
+ "c01p04": [
+  [
+   "upper-peninsula",
+   "c01p05",
+   21,
+   32
+  ]
+ ],
+ "c02p01": [
+  [
+   "upper-peninsula",
+   "c02p01",
+   0,
+   25
+  ]
+ ],
+ "c02p02": [
+  [
+   "upper-peninsula",
+   "c03p12",
+   0,
+   32
+  ]
+ ]
+}

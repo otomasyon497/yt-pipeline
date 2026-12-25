@@ -1,0 +1,333 @@
+{
+ "title": "Michigan: new opening (joined to the finished video)",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "library/_bed/up_hook.wav",
+ "outro_layer": "night",
+ "end_screen_related": "MaiFqokoUdM",
+ "map_style": "satellite",
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/upper-peninsula/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "Counties: US Census Bureau; states and Lake Superior: Natural Earth (geo/make_regions.py)",
+  "The Toledo Strip and the 1842 cession are drawn from county lines (approximate)",
+  "Routes (the Erie Canal, the ore boats, the Fitzgerald's last trip, the ferry line) drawn through main points (approximate)"
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in Michigan's Upper Peninsula",
+  "title_candidates": [
+   "Why Almost Nobody Lives in Michigan's Upper Peninsula",
+   "Michigan Got This Land for Losing Toledo",
+   "Why Michigan's Upper Peninsula Stopped Growing"
+  ],
+  "description": "Michigan's Upper Peninsula is bigger than nine American states and covers nearly a third of Michigan's land, yet only about 3 percent of Michigan's people live there. In 1910 it was about a ninth, and the winters were just as long. So why does almost nobody live in the U.P.? We follow the copper, the iron and the lake: the Toledo War and the Frostbitten Convention, the Keweenaw copper rush and Calumet and Hecla, the 1913 strike and the Italian Hall disaster, iron ore and the Soo Locks, the white pine cutover, lake-effect snow and the Edmund Fitzgerald, 120 years without a bridge across the Straits of Mackinac, and a population that has held at about 300,000 for a century, up to the 2026 bill to make the peninsula the 51st state.",
+  "tags": [
+   "Upper Peninsula",
+   "Michigan",
+   "why nobody lives in the Upper Peninsula",
+   "Yoopers",
+   "Keweenaw",
+   "Calumet",
+   "Italian Hall",
+   "Edmund Fitzgerald",
+   "Mackinac Bridge",
+   "Lake Superior",
+   "State of Superior",
+   "Michigan history"
+  ],
+  "hashtags": [
+   "UpperPeninsula",
+   "Michigan",
+   "Geography"
+  ],
+  "pinned_comment": "If you could live anywhere in Michigan's Upper Peninsula, would you go for the quiet, the lake and the forests? Or would the winters keep you away?"
+ },
+ "chapters": [
+  {
+   "title": "The Lost Fortune",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "In 1843, a Detroit merchant hauled a single lump of pure copper out of the woods near the Ontonagon River. It weighed about thirty-seven hundred pounds.",
+     "shots": [
+      {
+       "type": "film",
+       "at": 0,
+       "film": "repo:episodes/upper-peninsula-open/media/rise.mp4",
+       "sfx": "whoosh"
+      },
+      {
+       "type": "photo",
+       "at": "a single lump",
+       "photo": "File:Ontonagon Copper Boulder.jpg",
+       "photo_crop": [
+        0.05,
+        0.13,
+        0.95,
+        0.985
+       ],
+       "photo_wide": 0.5
+      },
+      {
+       "type": "map",
+       "at": "out of the woods",
+       "map": {
+        "cut": true,
+        "steps": [
+         {
+          "view": {
+           "lon": -89.25,
+           "lat": 46.72,
+           "span": 2.9
+          },
+          "places": [
+           {
+            "name": "Ontonagon River",
+            "lon": -89.315,
+            "lat": 46.86,
+            "kind": "site",
+            "label": "Ontonagon River",
+            "icon": "water"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "type": "stat",
+       "at": "It weighed about thirty-seven",
+       "stat": {
+        "value": "3,700 LB",
+        "label": "One lump of pure copper, now in the Smithsonian",
+        "source": "Smithsonian Institution"
+       },
+       "backdrop": "File:Ontonagon Copper Boulder.jpg",
+       "backdrop_crop": [
+        0.05,
+        0.13,
+        0.95,
+        0.985
+       ]
+      }
+     ]
+    },
+    {
+     "text": "From 1845 to 1887, no region in the United States produced more copper. Yet only three percent of Michigan's people live there.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Copper for shipment, Houghton, Mich. 1.jpg",
+       "photo_wide": 0.75,
+       "on_screen_text": "Copper ready to ship, Houghton, around 1906"
+      },
+      {
+       "type": "photo",
+       "at": "no region in the",
+       "photo": "repo:episodes/upper-peninsula-open/media/miners.jpg",
+       "photo_wide": 0.5,
+       "on_screen_text": "Calumet, 1906"
+      },
+      {
+       "type": "photo",
+       "at": "Yet only three percent",
+       "photo": "repo:episodes/upper-peninsula-open/media/three.jpg",
+       "photo_wide": 0.5
+      }
+     ]
+    },
+    {
+     "text": "Most people blame the snow. But in 1910 the winters were just as long, and about a ninth of Michigan lived up here. So why does almost nobody live in Michigan's Upper Peninsula?",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Shelldrake Historic Marker & Bldgs.JPG",
+       "photo_wide": 0.75,
+       "photo_crop": [
+        0.335,
+        0.0,
+        1.0,
+        0.8
+       ],
+       "on_screen_text": "Winter in Shelldrake, an old lumber town",
+       "photo_unfade": true
+      },
+      {
+       "type": "photo",
+       "at": "But in 1910 the",
+       "photo": "repo:episodes/upper-peninsula-open/media/crowd.jpg",
+       "photo_wide": 0.5,
+       "on_screen_text": "Calumet, 4 July 1909"
+      },
+      {
+       "type": "photo",
+       "at": "and about a ninth",
+       "photo": "repo:episodes/upper-peninsula-open/media/ninth.jpg",
+       "photo_wide": 0.5
+      },
+      {
+       "type": "photo",
+       "at": "So why does almost",
+       "photo": "File:Copper Country Trail - Abandoned Copper Mine - NARA - 7717790.jpg",
+       "photo_wide": 0.5,
+       "photo_crop": [
+        0.0,
+        0.09,
+        1.0,
+        0.49
+       ],
+       "on_screen_text": "An abandoned copper mine in the Keweenaw"
+      }
+     ]
+    },
+    {
+     "text": "The first reason is that Michigan never wanted this land at all.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "cut": true,
+        "steps": [
+         {
+          "view": {
+           "lon": -86.4,
+           "lat": 45.2,
+           "span": 17.0
+          },
+          "highlight": [
+           "file:lp.geojson@neutral",
+           "file:up.geojson@neutral"
+          ]
+         },
+         {
+          "at": "never wanted this land",
+          "highlight": [
+           "file:lp.geojson@neutral",
+           "file:up.geojson@red"
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Land Michigan Did Not Want",
+   "mood": "curious",
+   "paragraphs": [
+    {
+     "text": "In 1835, Michigan and Ohio nearly went to war over a narrow strip of land along their border. Inside it was the lake port of Toledo.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.673,
+           "lat": 42.164,
+           "span": 32.367
+          },
+          "highlight": [
+           "file:lp.geojson@neutral",
+           "Ohio@alt"
+          ]
+         },
+         {
+          "at": "a narrow strip of",
+          "highlight": [
+           "file:toledo_strip.geojson@red"
+          ]
+         },
+         {
+          "at": "the lake port of",
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1835
+    },
+    {
+     "text": "Then copper got harder to sell. Prices fell after the First World War, and mines in the West chased the same buyers. By 1930, Houghton County was down to about fifty-three thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.5,
+           "lat": 41.2,
+           "span": 44.0
+          },
+          "highlight": [
+           "Montana@alt",
+           "Utah@alt",
+           "Arizona@alt",
+           "file:copper3.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Copper mines in the West: Montana, Utah, Arizona"
+      },
+      {
+       "type": "chart",
+       "at": "By 1930, Houghton County",
+       "chart": {
+        "type": "bar",
+        "title": "Houghton County, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1910",
+          88098
+         ],
+         [
+          "1920",
+          71930
+         ],
+         [
+          "1930",
+          52851
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "legacy_length": true,
+ "auto_outro": false,
+ "end_card": false,
+ "map_terrain": true
+}

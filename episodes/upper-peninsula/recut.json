@@ -1,0 +1,19 @@
+{
+ "final": "upper-peninsula/upper-peninsula.mp4",
+ "parts": [
+  {
+   "video": "build/upper-peninsula-open/video.mp4",
+   "audio": "build/upper-peninsula-open/audio_new.m4a",
+   "from": 0,
+   "to": 921
+  },
+  {
+   "video": "@final",
+   "from": 2063,
+   "to": null,
+   "lead": 17,
+   "fade": 0.2,
+   "curve": "linear"
+  }
+ ]
+}

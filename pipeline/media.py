@@ -96,7 +96,7 @@ def loudness(wav: Path) -> float:
 
 
 def mix_audio(narration_wav: Path, music: Path | None, total_sec: float, out_m4a: Path, sfx_wav: Path | None = None,
-              target_lufs: float = -14.0, music_gain_db: float = -6.9) -> None:
+              target_lufs: float = -14.0, music_gain_db: float = -6.9, music_fade: float = 2.0) -> None:
     """Narration (+ optional music ducked under it, + optional sound effects), fade-out, then one constant gain
     to about -14 LUFS with a -1.5 dBFS limiter (true peak about -1 dBTP after AAC; it was -0.6 at -1 dBFS,
     Texas 2026-12-07). (Single-pass dynamic loudnorm pumped quiet passages up, so
@@ -121,7 +121,7 @@ def mix_audio(narration_wav: Path, music: Path | None, total_sec: float, out_m4a
         m = 2 if sfx_wav is not None else 1
         inputs += ["-stream_loop", "-1", "-i", music]
         parts += [
-            f"[{m}:a]aresample=48000,volume={music_gain_db:.2f}dB,afade=t=in:d=2[m0]",
+            f"[{m}:a]aresample=48000,volume={music_gain_db:.2f}dB,afade=t=in:d={music_fade:g}[m0]",
             "[n0]asplit=2[n][sc]",
             "[m0][sc]sidechaincompress=threshold=0.02:ratio=10:attack=30:release=600[mv]",
         ]

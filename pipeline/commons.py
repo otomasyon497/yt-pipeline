@@ -103,6 +103,8 @@ def fetch(title: str) -> tuple[Path, str]:
 def fetch_video(title: str) -> tuple[Path, str]:
     """Download a Commons video (archival film): same licence rules as images; a transcode of 480-1080 lines
     (720 preferred) when Commons has one, else the original. Returns (local path, credit line)."""
+    if title.startswith("repo:"):  # a film we drew ourselves (tools/slab_film.py), its licence and credit beside it
+        return fetch(title)
     title = title if title.startswith("File:") else f"File:{title}"
     key = hashlib.sha1(title.encode()).hexdigest()
     meta_path = CACHE_DIR / "commons" / f"{key}.video.json"

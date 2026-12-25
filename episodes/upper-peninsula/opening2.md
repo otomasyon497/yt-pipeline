@@ -18,4 +18,12 @@ Music: the Hook bed must end at the track position it has at 1:25.75 in the old 
 **Covers:** tools/cover_pro.py; specs covers-new/kapak_A/B/C.json; the nine miners: covers-new/madenciler.png, cut from
 File:Just Up, Hecla Shaft No. 2, Calumet, Mich (NYPL b12647398-68601).tiff (Detroit Publishing Co., 1906, public domain).
 
-**State 25 Dec 17:20:** the three covers are ready and stand in ~/Videos/yt-pipeline/upper-peninsula/yeni/ (kapak-A-madenciler, kapak-B-dilim, kapak-C-harita, uc-kapak-yan-yana). Next: the opening clip (voice pieces -> local prepare/render as episode `upper-peninsula-open`, then join with the old 4K file), show both to the user; nothing on YouTube before their yes.
+**State 25 Dec 17:35 (how it is made, step by step):**
+1. `tools/voice_recut.py upper-peninsula-open` cuts the voice pieces (voice_recut.json); no credits.
+2. `tools/slab_film.py upper-peninsula-open rise.json` = the first 3 s (the region rises out of the map; mp4 + its rumble as flac); `tools/cover_pro.py upper-peninsula-open three.json ninth.json --media` = the two number maps; `media/photos.py` = miners and crowd.
+3. `pipeline/run.py prepare upper-peninsula-open`, then a local Remotion render (`--gl=angle`, about 2 min) -> build/upper-peninsula-open/video.mp4.
+4. Music = the old Hook track (spaghettification.mp3) from second 47.578 on, so that at the joint it runs on in phase with the finished video; bed file music/library/_bed/up_hook.wav (git-ignored), gain -17.43 dB, rumble 9 dB under the voice, mixed with media.mix_audio(music_fade=0.25) -> audio_new.m4a.
+5. `tools/recut.py episodes/upper-peninsula/recut.json` joins: picture joint new 921 = old 2063 (chapter "The Land Michigan Did Not Want"), sound joint 17 frames earlier in the pause; offset 1142 frames.
+
+**Still to do for the final file (after the user's yes):** leave out old frames 5700-6064 (the lump is told a second time; the text runs on "...The United States took the land, and its copper. | Thousands of prospectors followed."), new picture for old 6064-6119 instead of the boulder
+(File:Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg, public domain; Fort Wilkins, 1844: check the fact), corrected western map: new 1156-1352 = old 9015-9211 (sound from the old file), then 4K, captions, chapters, upload, links.

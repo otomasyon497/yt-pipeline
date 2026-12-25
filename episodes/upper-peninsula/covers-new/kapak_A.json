@@ -27,21 +27,21 @@
  },
  "words": [
   {
-   "t": "WHO GOT",
+   "t": "WHERE'S THE",
    "c": "black"
   },
   {
-   "t": "RICH?",
+   "t": "MONEY?",
    "c": "red",
-   "k": 1.25
+   "k": 1.42
   }
  ],
  "style": "paper",
  "words_at": [
-  0.555,
+  0.55,
   0.025
  ],
- "size": 98,
+ "size": 80,
  "turn": 3,
  "arrow": {
   "from": [
@@ -55,5 +55,6 @@
   "bend": -0.35,
   "color": "white",
   "width": 36
- }
+ },
+ "main": true
 }

@@ -1,0 +1,92 @@
+{
+ "view": {
+  "lon": -87.0,
+  "lat": 44.85,
+  "span": 15.6
+ },
+ "subject": [
+  {
+   "file": "up.geojson"
+  }
+ ],
+ "second": [
+  {
+   "file": "lp.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "dim": 0.6,
+ "border": 4.5,
+ "style": "plain",
+ "turn": 0,
+ "words": [
+  {
+   "t": "3%",
+   "c": "yellow"
+  }
+ ],
+ "words_at": [
+  0.045,
+  0.455
+ ],
+ "size": 225,
+ "arrow": {
+  "from": [
+   0.245,
+   0.5
+  ],
+  "to": [
+   0.4,
+   0.325
+  ],
+  "bend": -0.32,
+  "color": "white",
+  "width": 34
+ },
+ "more": [
+  {
+   "words": [
+    {
+     "t": "TODAY",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.345
+   ],
+   "size": 66
+  },
+  {
+   "words": [
+    {
+     "t": "97%",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.585,
+    0.62
+   ],
+   "size": 104
+  },
+  {
+   "words": [
+    {
+     "t": "OF MICHIGAN'S PEOPLE",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.865
+   ],
+   "size": 42
+  }
+ ],
+ "main": true
+}

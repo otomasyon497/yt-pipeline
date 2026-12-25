@@ -1,3 +1,45 @@
-{"view": {"lon": -86.7, "lat": 45.75, "span": 10.6}, "subject": [{"file": "up.geojson"}], "clip": "land", "mode": "glow",
- "words": [{"t": "WHERE DID", "c": "white"}, {"t": "IT ALL GO?", "c": "white", "box": "red"}], "style": "box", "words_at": [0.03, 0.635], "size": 94, "turn": 0,
- "arrow": {"from": [0.245, 0.635], "to": [0.435, 0.335], "bend": -0.30, "color": "white", "width": 46}}
+{
+ "view": {
+  "lon": -86.7,
+  "lat": 45.75,
+  "span": 10.6
+ },
+ "subject": [
+  {
+   "file": "up.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "words": [
+  {
+   "t": "WHERE DID",
+   "c": "white"
+  },
+  {
+   "t": "IT ALL GO?",
+   "c": "white",
+   "box": "red"
+  }
+ ],
+ "style": "box",
+ "words_at": [
+  0.03,
+  0.635
+ ],
+ "size": 94,
+ "turn": 0,
+ "arrow": {
+  "from": [
+   0.245,
+   0.635
+  ],
+  "to": [
+   0.435,
+   0.335
+  ],
+  "bend": -0.3,
+  "color": "white",
+  "width": 46
+ }
+}

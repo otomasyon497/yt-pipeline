@@ -13,6 +13,7 @@ Everything is decoded once and encoded once; the sound is joined in numpy, sampl
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -37,12 +38,39 @@ def sound(path: Path, a: float, b: float) -> np.ndarray:
     return out
 
 
+def texts(parts: list[dict], final: Path, out: Path) -> None:
+    """Captions, chapter times and a merged timeline (words, chapters) of the new file, from the timelines of its parts."""
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import captions
+    load = lambda path: json.loads(path.read_text(encoding="utf-8"))
+    whole = load(final.with_name("timeline.json"))
+    line = lambda p, own: whole if p["video"] == final or not own else load(p["video"].with_name("timeline.json"))
+    words, chapters = [], []
+    for k, p in enumerate(parts):
+        first = p.get("voice", [p["from"]])[0]
+        begin = p["at"] - (p.get("lead", 0) if k else 0)
+        end = parts[k + 1]["at"] - parts[k + 1].get("lead", 0) if k + 1 < len(parts) else p["at"] + p["to"] - p["from"]
+        shift = p["at"] - first
+        words += [{**w, "start": round(w["start"] + shift), "end": round(w["end"] + shift)} for w in line(p, "voice" not in p)["words"] if begin <= w["start"] + shift < end]
+        if "voice" in p and p["video"] != final:
+            continue  # an exchanged shot: no chapter of its own
+        t = line(p, True)["chapters"]
+        chapters += [{"title": c["title"], "startFrame": c["startFrame"] + p["at"] - p["from"]} for c in t if p["from"] <= c["startFrame"] < p["to"]]
+    seen, chapters = set(), [c for c in sorted(chapters, key=lambda c: c["startFrame"])]
+    chapters = [c for c in chapters if not (c["title"] in seen or seen.add(c["title"]))]
+    out.with_name("captions.en.srt").write_text(captions.srt_from_words(words, FPS), encoding="utf-8")
+    total = parts[-1]["at"] + parts[-1]["to"] - parts[-1]["from"]
+    out.with_name("timeline.json").write_text(json.dumps({"fps": FPS, "totalFrames": total, "words": words, "chapters": chapters, "parts": [{**p, "video": str(p["video"].name), "audio": None} for p in parts]}), encoding="utf-8")
+    print("\n".join(f"{c['startFrame'] // FPS // 60:02d}:{c['startFrame'] // FPS % 60:02d} {c['title']}" for c in chapters))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("--upto", type=float, help="only the first seconds (a sample to watch)")
     ap.add_argument("--4k", dest="big", action="store_true")
     ap.add_argument("--out")
+    ap.add_argument("--texts", action="store_true", help="only captions.en.srt, timeline.json and the chapter times, beside the video")
     a = ap.parse_args()
     spec = json.loads((ROOT / a.spec).read_text(encoding="utf-8"))
     final = VIDEOS / spec["final"]
@@ -58,6 +86,11 @@ def main() -> None:
         if a.upto and at >= a.upto * FPS:
             break
     total = at
+    out = Path(a.out) if a.out else VIDEOS / Path(spec["final"]).parent / "yeni" / (Path(spec["final"]).stem + ("_4k" if a.big else "") + ".mp4")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if a.texts:
+        texts(parts, final, out)
+        return
     track = np.zeros((round(total / FPS * SR), 2), np.float32)
     for k, p in enumerate(parts):
         first = p.get("voice", [p["from"]])[0]
@@ -82,8 +115,6 @@ def main() -> None:
     if a.upto:
         n = round(1.0 * SR)
         track[-n:] *= np.linspace(1, 0, n, dtype=np.float32)[:, None]
-    out = Path(a.out) if a.out else VIDEOS / Path(spec["final"]).parent / "yeni" / (Path(spec["final"]).stem + ("_4k" if a.big else "") + ".mp4")
-    out.parent.mkdir(parents=True, exist_ok=True)
     wav = out.with_suffix(".tmp.wav")
     sf.write(wav, np.clip(track, -1, 1), SR, subtype="PCM_24")
     cmd, graph = ["ffmpeg", "-y", "-loglevel", "error"], []

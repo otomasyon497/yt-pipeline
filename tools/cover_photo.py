@@ -15,6 +15,7 @@ cover_photo.json:
 
 Instead of "photo", "relief": {"lon": -80.2, "lat": 38.9, "span": 8.5, "admin1": "West Virginia"} draws the ground itself
 (USGS 3DEP heights, US only) with that state in red: one of the three A/B covers may be such a map (user, 2026-12-13).
+"map": {...} draws the map of tools/cover_map.py (its fields without "text"; "base": "satellite"), a region in red with the arrow, under the same words.
 """
 import argparse
 import json
@@ -152,7 +153,11 @@ def relief(spec: dict) -> Image.Image:
 
 
 def build(cfg: dict) -> Image.Image:
-    if cfg.get("relief"):
+    if cfg.get("map"):
+        import cover_map
+        cover_map.GEO_DIR = ROOT / "episodes" / cfg["slug"] / "geo"
+        img = cover_map.picture(cfg["map"]).resize((W * SS, H * SS), Image.LANCZOS)
+    elif cfg.get("relief"):
         img = relief(cfg["relief"])
     else:
         path, _ = commons.fetch(cfg["photo"])
@@ -202,6 +207,7 @@ def main() -> None:
     ap.add_argument("--out")
     a = ap.parse_args()
     cfg = json.loads(Path(a.config or ROOT / "episodes" / a.slug / "cover_photo.json").read_text(encoding="utf-8"))
+    cfg["slug"] = a.slug
     out = Path(a.out) if a.out else VIDEOS / a.slug / "cover_photo.jpg"
     out.parent.mkdir(parents=True, exist_ok=True)
     build(cfg).save(out, quality=92)

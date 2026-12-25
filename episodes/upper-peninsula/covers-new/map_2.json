@@ -1,0 +1,1 @@
+{"map": {"view": {"lon": -87.2, "lat": 45.2, "span": 12.0}, "subject": [{"file": "up.geojson"}], "clip": "land", "base": "satellite", "arrow": {"to": [-88.4, 46.35], "from": [0.27, 0.47], "bend": -0.32}}, "lines": [{"t": "MICHIGAN", "color": "white"}, {"t": "DIDN'T WANT IT", "color": "yellow"}], "text_at": [0.03, 0.58], "text_size": 116, "underline": true}

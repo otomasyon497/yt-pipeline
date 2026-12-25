@@ -31,3 +31,21 @@ The user: "190 izlenmeye 8.2 saat izlenmiş ama gösterimde başarılı değiliz
 3. New videos in the middle of the week instead of waiting for March: two tries a week.
 4. The first 30 seconds must answer to the title. The first 5 seconds must be understood without sound (red region on a map, one short question on the screen): new videos first; in the ten finished ones it would need a new render.
 Scripts of the measurement: scratchpad neden_a-f.py (search quota 8 calls, 100 a day).
+
+## New titles offered to the user (2026-12-25, nothing changed yet; each one is told in its video, checked in the scripts)
+| Public (Turkey) | Video | Offered title |
+|---|---|---|
+| 28 Dec | Upper Peninsula | Michigan's Upper Peninsula Is Hiding a Lost Fortune (or: Michigan Didn't Want the Upper Peninsula. It Hid a Fortune) |
+| 4 Jan | West Virginia | West Virginia Is Hiding Who Really Owns It |
+| 11 Jan | Northern California | Far Northern California Is Hiding a State That Never Was |
+| 18 Jan | Northern Pennsylvania | Northern Pennsylvania Is Hiding a City Sold for $4.37 |
+| 25 Jan | Far West Texas | Far West Texas Is Hiding Land You Can Never Buy |
+| 1 Feb | Mojave | The Mojave Is Hiding What Washington Keeps There |
+| 8 Feb | Salton Sea | The Salton Sea Is Hiding Something Under Its Floor |
+| 15 Feb | Eastern Montana | Eastern Montana Is Hiding the Lie That Filled It |
+| 22 Feb | San Luis Valley | Colorado Is Hiding a City Nobody Ever Built |
+| 1 Mar | New Jersey | New Jersey Is Hiding a Dark Hole in the Middle |
+
+Order offered: the first three now, compare them with Texas and New Mexico by mid-January, then decide on the other seven. Studio has experiments for the title too (button "Denemeler" in the title box; the present test of
+the Upper Peninsula is "thumbnail only" and starts when the video is public). Map cover: `"map": {..., "base": "satellite"}` in cover_photo.json (tools/cover_map.py draws NASA's Blue Marble, blue lakes, the region in red);
+samples `episodes/upper-peninsula/covers-new/`, pictures in `~/Videos/yt-pipeline/upper-peninsula/yeni/`.

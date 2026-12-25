@@ -16,7 +16,10 @@ cover.json:
      "text_at": [0.05, 0.56], "text_size": 150,                 # top-left corner in picture fractions; cap height in px at 720p
      "arrow": {"to": [lon, lat], "from": [0.36, 0.7], "bend": 0.28},   # from = picture fraction; omit "arrow" for none
      "labels": [{"t": "NEW ORLEANS", "lon": -90.07, "lat": 29.95}],
-     "outline": [{"country": "Ethiopia"}]}                      # optional: white outline only (a second actor)
+     "outline": [{"country": "Ethiopia"}],                      # optional: white outline only (a second actor)
+     "base": "satellite"}                                       # NASA Blue Marble (public domain) instead of the flat amber land (2026-12-25)
+
+The same map can carry the words of the photo covers: "map": {...these fields, no "text"...} in cover_photo.json.
 """
 import argparse
 import json
@@ -27,7 +30,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 from shapely.geometry import LineString, Point, Polygon, box as shp_box
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,6 +165,18 @@ def _relief(frame: Frame) -> np.ndarray | None:
     return 1.0 + (v - 0.5) * 1.2 * a
 
 
+def _satellite(frame: Frame) -> np.ndarray | None:
+    """NASA's Blue Marble with relief, lifted in colour: bright land, deep water."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "day.webp"
+        if not gibs.backdrop("day", frame.box, frame.w, out, feather=False):
+            return None
+        img = Image.open(out).convert("RGB").resize((frame.w, frame.h), Image.LANCZOS)
+    v = np.asarray(ImageEnhance.Color(img).enhance(1.15), dtype=np.float32) / 255.0
+    v = v ** 0.62 * np.asarray((1.10, 1.02, 0.78), np.float32)  # lifted out of the dark, a little warmer
+    return np.clip(v * 255, 0, 255)
+
+
 def _paint(base: np.ndarray, mask: Image.Image, colour, shade: np.ndarray | None) -> None:
     m = np.asarray(mask, dtype=np.float32)[..., None] / 255.0
     col = np.asarray(colour, dtype=np.float32)[None, None, :] * (shade[..., None] if shade is not None else 1.0)
@@ -237,7 +252,8 @@ def _label(img: Image.Image, text: str, xy) -> None:
     d.text((bx + 8 * SS - l, by + 7 * SS - t), text, font=f, fill=INK)
 
 
-def make(spec: dict, out: Path) -> Path:
+def picture(spec: dict) -> Image.Image:
+    """The finished map, supersampled."""
     frame = Frame(spec["view"])
     yy, xx = np.mgrid[0:frame.h, 0:frame.w].astype(np.float32)
     far = np.clip(np.hypot((xx / frame.w - 0.5) * 1.15, yy / frame.h - 0.5) / 0.62, 0, 1)[..., None]
@@ -249,7 +265,13 @@ def make(spec: dict, out: Path) -> Path:
                                if g.intersects(frame.lonlat) and g.area > (frame.km_per_px * 14 / 111.32) ** 2])
     land = land.difference(lakes) if not lakes.is_empty else land
     land_mask = frame.mask(land)
-    _paint(base, land_mask, LAND, shade)
+    sat = _satellite(frame) if spec.get("base") == "satellite" else None
+    if sat is None:
+        _paint(base, land_mask, LAND, shade)
+    else:
+        light = 1.0 if shade is None else (1.0 + (shade - 1.0) * 1.5)[..., None]
+        water = 1 - np.asarray(land_mask, np.float32)[..., None] / 255.0  # its lakes are nearly black: ours are blue
+        base = np.clip(sat * light, 0, 255) * (1 - water) + base * water
 
     subject = shapely.union_all([shape_of(s, frame) for s in spec["subject"]])
     if spec.get("clip") == "land":
@@ -259,19 +281,20 @@ def make(spec: dict, out: Path) -> Path:
     sub_mask = frame.mask(subject)
     if not np.asarray(sub_mask).any():
         raise SystemExit("cover_map: the subject is outside the view (or empty after clip)")
-    _paint(base, sub_mask, RED, None if shade is None else 1.0 + (shade - 1.0) * 0.55)
+    _paint(base, sub_mask, RED, None if shade is None else 1.0 + (shade - 1.0) * (0.55 if sat is None else 1.6))
 
     img = Image.fromarray(base.astype(np.uint8))
     d = ImageDraw.Draw(img, "RGBA")
     span = spec["view"]["span"]
     for p, g in geo.ne_geoms("ne_10m_admin_0_countries"):  # borders: enough to place the subject, never a second focus
         if g.intersects(frame.lonlat):
-            frame.lines(d, g.boundary, (70, 40, 0, 150), 3 * SS)
+            frame.lines(d, g.boundary if sat is None else g.boundary.intersection(land), (70, 40, 0, 150) if sat is None else (255, 255, 255, 190), 3 * SS)
     if span <= 16:
         for p, g in geo.ne_geoms("ne_10m_admin_1_states_provinces"):
             if g.intersects(frame.lonlat) and p.get("iso_a2") in ("US", "CA", "AU", "IN", "BR", "CN", "RU"):
-                frame.lines(d, g.boundary, (70, 40, 0, 80), 2 * SS)
-    img.paste(Image.new("RGB", img.size, LAND_EDGE), mask=_edge(land_mask, 2 * SS))
+                frame.lines(d, g.boundary if sat is None else g.boundary.intersection(land), (70, 40, 0, 80) if sat is None else (255, 255, 255, 150), 2 * SS)
+    if sat is None:
+        img.paste(Image.new("RGB", img.size, LAND_EDGE), mask=_edge(land_mask, 2 * SS))
     img.paste(Image.new("RGB", img.size, RED_EDGE), mask=_edge(sub_mask, 3 * SS))
     glow = sub_mask.filter(ImageFilter.MaxFilter(6 * SS + 1))
     rim = Image.fromarray(np.clip(np.asarray(glow, np.int16) - np.asarray(sub_mask, np.int16), 0, 255).astype(np.uint8))
@@ -295,7 +318,11 @@ def make(spec: dict, out: Path) -> Path:
     if spec.get("text"):
         _text(img, spec["text"], spec.get("text_at", [0.04, 0.08]), spec.get("text_size", 130))
 
-    img = img.resize((W, H), Image.LANCZOS)
+    return img
+
+
+def make(spec: dict, out: Path) -> Path:
+    img = picture(spec).resize((W, H), Image.LANCZOS)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "JPEG", quality=92, optimize=True)
     return out

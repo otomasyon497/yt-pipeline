@@ -33,7 +33,7 @@ first people to disappear from the middle of the Ozarks."
 | 5 | The Valleys Under the Lakes | Linn Creek 1929-1931, Norfork 1941-1943: about 400 landowners, 26 cemeteries; the reunion of the drowned town's people in 1973 | 400 / 26 | DOCUMERICA 1973: reunion, Bagnell Dam (public domain); Norfork Dam (CC0); Library of Congress map of 1958 | the valley before the lake (old topographic map -> today) |
 | 6 | The Rivers They Saved | the dams that were refused (1950), the river parks of 1964 and 1972: the water stayed free, the people of Boxley and the Current had to choose | 27 August 1964; 1 March 1972 | Current River postcards; NPS pictures | Boxley Valley, Buffalo bluffs |
 | 7 | Why the Edge Grew | Branson and north-west Arkansas: 31,611 -> 332,554 | x 10.5 | own maps, Landsat 1984 -> today | one photo each |
-| 8 | What Came Back | trees, deer, elk; Eminence and Grandin today; the question to the viewer; one line on next Sunday's video | | own maps, NPS elk | elk, sources of the elk return (Missouri 2011, Arkansas 1981) to read |
+| 8 | What Came Back | trees, deer, elk; Eminence and Grandin today; the question to the viewer; one line on next Sunday's video | | own maps, NPS elk | elk sources found 26 Dec (research.md, end): read before writing |
 
 Bridges: every chapter ends with the next taker ("The war took forty families. The next to go was a whole town, and it took its houses along.").
 Two or three then-and-now pictures: Grandin 1922 (Sanborn) -> today; Norfork valley (old map) -> lake; one more after the picture search.

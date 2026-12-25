@@ -83,3 +83,13 @@ HRS = Donald L. Stevens, "A Homeland and a Hinterland: The Current and Jacks For
 - Old Linn Creek cemetery [OK, camdencountymuseum.com/?p=2221]: founded 1843, still there on the hill (not moved). In Erie Cemetery Union Electric put up a stone for Cherokee dead of the Trail of Tears, 1838, when graves were moved for Bagnell Dam: a strong picture if a free photograph exists.
 - Bagnell Dam, people who had to move: no figure in any opened source (sos.mo.gov 403, thelibrary.org 404): do not give one.
 - Bull Shoals [S only]: leave out the count of graves unless a source opens.
+
+## What came back, and the valley that stayed (searched 26 December; numbers from the search summaries: read the pages themselves before the text is written)
+- **Missouri's elk:** the first 34 (and five calves born in the pen) were set free on 1 June 2011 at Peck Ranch, more came in 2012 and 2013, 108 from Kentucky in all; the restoration zone is 346 square miles in Shannon, Carter and Reynolds counties,
+  that is, exactly our emptied middle. Aim: 500 animals. [MDC, "Elk Return to Missouri"](https://mdc.mo.gov/magazines/conservationist/2011-06/elk-return-missouri), [MDC, "History Calling", 2020](https://mdc.mo.gov/magazines/conservationist/2020-09/history-calling),
+  [MDC, landowners](https://mdc.mo.gov/newsroom/landowners-play-key-role-elk-restoration). Herd today: no count of 2025/26 found yet.
+- **Arkansas' elk:** 112 from Colorado and Nebraska, 1981-1985, all let go in Newton County near the Buffalo River; NPS says nearly 500 now, the state agency about 450, a newspaper of 2014 more than 600: say "about 450 to 500".
+  [NPS](https://www.nps.gov/buff/learn/nature/elk.htm), [AGFC](https://agfc.com/education/history-of-elk-in-arkansas), [Encyclopedia of Arkansas](https://encyclopediaofarkansas.net/entries/elk-5824/)
+- **Boxley Valley:** the park bought the farms, meant to keep a living valley, and sold much of it back to the families (late 1980s, 1990s); first rural historic district of a national park with a landscape report (1980); some descendants still farm there.
+  [NPS, Boxley Valley](https://www.nps.gov/articles/000/boxley-valley-500898.htm), [Talk Business](https://talkbusiness.net/?p=269987); to read: Jim Liles, "The Boxley Valley of Buffalo National River: ... in Private Hands", George Wright Forum, 1991 (npshistory.com?).
+  So chapter 6 has a turn of its own: in one valley the people were allowed to come back.

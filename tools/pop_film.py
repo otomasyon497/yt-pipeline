@@ -161,9 +161,20 @@ def ground(slug: str, spec: dict) -> list[Image.Image]:
     return [Image.fromarray(np.clip(base, 0, 255).astype(np.uint8))]
 
 
-def layers(slug: str, spec: dict) -> list[dict]:
-    """Every pop layer once, painted at frame size; words checked against the margin and against each other."""
-    folder, out, boxes, wrong = ROOT / "episodes" / slug, [], [], []
+def region_of(slug: str, spec: dict):
+    """A map film's coloured region as a function of time (it hardly moves): words and stamps stay off it."""
+    if "map" not in spec or not spec["map"].get("subject"):
+        return None
+    cp.cover_map.GEO_DIR = ROOT / "episodes" / slug / "geo"
+    mask, _ = cp.region(cp.ground(spec["map"]["view"]), spec["map"])
+    still = np.asarray(Image.fromarray((np.clip(mask, 0, 1) * 255).astype(np.uint8)).resize(SIZE, Image.BILINEAR)) > 127
+    return lambda t: still
+
+
+def layers(slug: str, spec: dict, region=None) -> list[dict]:
+    """Every pop layer once, painted at frame size; words checked against the margin, against each other, against the arrows and
+    (`region`: second -> mask) against the region the film is about ("over": true on a layer allows it)."""
+    folder, out, boxes, wrong, arrows, said = ROOT / "episodes" / slug, [], [], [], [], []
     for n, layer in enumerate(spec.get("layers", [])):
         if "snow" in layer or "line" in layer:
             out.append({**layer, "flakes": flakes(layer["snow"])} if "snow" in layer else layer)
@@ -181,11 +192,25 @@ def layers(slug: str, spec: dict) -> list[dict]:
                 wrong.append(f"\"{name}\" stands at {tuple(round(v, 3) for v in b)}: outside the safe margin {SAFE}")
             wrong += [f"\"{name}\" lies on \"{other}\"" for c, other in boxes if b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3]]
             boxes.append((b, name))
+            said.append((name, layer, cover > 0.5))
+        if "arrow" in layer:
+            arrows.append(cover > 0.5)
         out.append({"t": layer.get("t", 0), "leave": layer.get("leave"), "at": (int(x0), int(y0)), "grow": layer.get("grow", 0),
                     "colour": colour[y0:y1, x0:x1], "cover": cover[y0:y1, x0:x1]})
+    for name, layer, on in said:
+        wrong += [f"an arrow lies on \"{name}\"" for ar in arrows if (ar & on).sum() > 0.003 * on.sum()]
+        wrong += off_region(name, on, region, (layer.get("t", 0), layer.get("leave") or spec["seconds"]), layer.get("over"))
     if wrong:
         raise SystemExit("not made: " + "; ".join(wrong))
     return out
+
+
+def off_region(name: str, on: np.ndarray, region, times, allowed=False) -> list[str]:
+    """What is wrong when more than 2 % of a word's ink stands on the region the film is about."""
+    if region is None or allowed:
+        return []
+    share = max((region(t) & on).sum() for t in times) / max(1, on.sum())
+    return [f"\"{name}\" lies on the region ({share:.0%}); move one of them, or say \"over\": true"] if share > 0.02 else []
 
 
 def lay(img: np.ndarray, layer: dict, t: float) -> None:
@@ -277,7 +302,7 @@ def main() -> None:
     folder = ROOT / "episodes" / a.slug
     path = folder / a.spec
     spec = json.loads(path.read_text(encoding="utf-8"))
-    state = {"spec": spec, "ground": ground(a.slug, spec), "layers": layers(a.slug, spec),
+    state = {"spec": spec, "ground": ground(a.slug, spec), "layers": layers(a.slug, spec, region_of(a.slug, spec)),
              "lines": [(y, path_of(a.slug, y, spec["map"]["view"])) for y in spec.get("layers", []) if "line" in y]}
     if a.frame:
         begin(state)

@@ -9,6 +9,7 @@ Writes episodes/<slug>/media/<spec name>.mp4 (1920x1080, 24 fps) with <spec name
 "layers": words that pop in when they are spoken (tools/pop_film.py).
 """
 import argparse
+import functools
 import json
 import math
 import os
@@ -46,8 +47,8 @@ def begin(spec: dict, ground: dict, over: tuple, pops: list) -> None:
     STATE.update(spec=spec, ground=ground, over=over, pops=pops)
 
 
-def frame(n: int) -> bytes:
-    spec, t = STATE["spec"], n / FPS
+def camera(spec: dict, t: float) -> tuple[dict, float, float]:
+    """The block's place at second t: its tilt, how far it is out (0-1) and how far it is gone again."""
     a, b = spec["rise"]
     u = ease((t - a) / (b - a))
     gone = ease((t - spec["sink"][0]) / (spec["sink"][1] - spec["sink"][0])) if spec.get("sink") else 0.0
@@ -57,6 +58,12 @@ def frame(n: int) -> bytes:
     mix = lambda key, fall: (1 - u) * np.array(start.get(key, fall), float) + u * np.array(end.get(key, fall), float)
     tilt = {"turn": float(mix("turn", 0)), "squeeze": float(mix("squeeze", 0.72)), "scale": float(mix("scale", 1.0)) * (1 + 0.012 * late + 0.010 * t),
             "at": tuple(mix("at", (0.5, 0.5))), "lift": end.get("lift", 120)}
+    return tilt, u, gone
+
+
+def frame(n: int) -> bytes:
+    spec, t = STATE["spec"], n / FPS
+    tilt, u, gone = camera(spec, t)
     low = spec.get("low", 0.10)
     fire = (0.55 + 0.45 * u + 0.07 * math.sin(t * 5.2)) * (1 - gone) ** 1.4
     img = cp.finish(cp.slab(STATE["ground"], tilt, low + (1 - low) * u, fire), spec.get("vignette", 0.45)).resize(SIZE, Image.LANCZOS)
@@ -108,7 +115,23 @@ def main() -> None:
     sf.write(ROOT / "episodes" / a.slug / "media" / f"{path.stem}.flac", rumble(spec), 48000)
     if a.sound:
         return
-    ground, over, pops = cp.scene(a.slug, spec), overlay(spec), pf.layers(a.slug, spec)
+    ground, over = cp.scene(a.slug, spec), overlay(spec)
+
+    @functools.lru_cache(32)
+    def region(t: float) -> np.ndarray:
+        tilt, u, _ = camera(spec, t)
+        low = spec.get("low", 0.10)
+        return np.asarray(Image.fromarray(cp.block_mask(ground, tilt, low + (1 - low) * u)).resize(SIZE, Image.NEAREST))
+
+    edge = max(cp.ground_ends(ground, camera(spec, t)[0]) for t in (0.0, max(0.0, spec["rise"][1]), spec["seconds"]))
+    if edge > 0:
+        raise SystemExit(f"not made: the map ends inside the picture ({edge:.1%} black); move the view towards the empty side or widen it")
+    pops = pf.layers(a.slug, spec, region)
+    if spec.get("words"):
+        name = " ".join(w["t"] for ln in spec["words"] for w in (ln if isinstance(ln, list) else [ln]))
+        bad = pf.off_region(name, over[1] > 0.5, region, (0.0, max(0.0, spec["rise"][1]), spec["seconds"]), spec.get("over"))
+        if bad:
+            raise SystemExit("not made: " + "; ".join(bad))
     if a.frame:
         begin(spec, ground, over, pops)
         for t in a.frame:

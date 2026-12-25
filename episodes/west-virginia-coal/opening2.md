@@ -17,3 +17,7 @@ second in coal behind Wyoming, 80.8 million tons in 2025 (c01p02).
 5. fifty states, forty-nine turn green, one stays red; 6. Keystone 2015, empty street, the question.
 
 Voice: about 440 characters = about 200 credits (compare MCP and own API price first).
+
+**Samples drawn on 25 December, 22:25** (recipes `episodes/west-virginia-open/films/*.json`, written by build/wv_film.py; stills only, no film yet): rise (WHO OWNS IT?), coal (Gary 1946), owners (10 OWNERS, 76%), deal (Lewis 1938, stamp SIGNED 1950),
+only (THE ONLY STATE), left (Keystone 2015, SO LITTLE LEFT?). Sheet for the user: `Videos\yt-pipeline\west-virginia-coal\yeni\yeni-giris-ornek-kareler.jpg`. The film tools now refuse words under an arrow, words on the region and black corners.
+Next: show text (in Turkish) + sheet after Michigan is accepted; then voice (~200 credits), pop times on the spoken words, films, stills, render.

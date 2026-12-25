@@ -1,0 +1,40 @@
+{
+ "seconds": 6.0,
+ "zoom": [
+  1.0,
+  1.07
+ ],
+ "focus": [
+  0.52,
+  0.4
+ ],
+ "picture": "media/lewis.jpg",
+ "credit": "John L. Lewis at United Mine Workers Convention, 1938 (cropped) - Harris & Ewing, Library of Congress - Public domain - https://commons.wikimedia.org/wiki/File:John_L._Lewis_at_United_Mine_Workers_Convention_LCCN2016878172.tif",
+ "layers": [
+  {
+   "t": 0.3,
+   "words": [
+    {
+     "t": "JOHN L. LEWIS, UNION PRESIDENT, 1938",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.045,
+    0.055
+   ],
+   "size": 30
+  },
+  {
+   "t": 3.4,
+   "stamp": "SIGNED 1950",
+   "at": [
+    0.25,
+    0.74
+   ],
+   "size": 118,
+   "turn": -7
+  }
+ ]
+}

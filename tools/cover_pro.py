@@ -318,6 +318,29 @@ def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.nd
     return canvas
 
 
+def block_mask(scene: dict, tilt: dict, rise: float = 1.0) -> np.ndarray:
+    """Where the block (its surface and its sides) stands in the picture: words must stay clear of it."""
+    h, w = H * SS, W * SS
+    turn, sq, sc = math.radians(tilt.get("turn", 0)), tilt.get("squeeze", 0.72), tilt.get("scale", 1.0)
+    inv = np.linalg.inv(np.array([[sc, 0], [0, sc * sq]]) @ np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]]))
+    c = scene["centre"] - inv @ (np.array(tilt.get("at", (0.5, 0.5))) * (w, h))
+    own = np.asarray(scene["mask"].transform((w, h), Image.AFFINE, (inv[0, 0], inv[0, 1], c[0], inv[1, 0], inv[1, 1], c[1]), Image.BILINEAR)) > 127
+    lift = max(2, int(tilt.get("lift", 120) * SS * rise) // 2 * 2)
+    return ndi.maximum_filter1d(own, lift + 1, axis=0, origin=-(lift // 2))
+
+
+def ground_ends(scene: dict, tilt: dict) -> float:
+    """Share of the picture that lies beyond the drawn map (black corners when the block stands far from the middle)."""
+    h, w = 270, 480
+    turn, sq, sc, k = math.radians(tilt.get("turn", 0)), tilt.get("squeeze", 0.72), tilt.get("scale", 1.0), W * SS / w
+    inv = np.linalg.inv(np.array([[sc, 0], [0, sc * sq]]) @ np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]]))
+    c = scene["centre"] - inv @ (np.array(tilt.get("at", (0.5, 0.5))) * (W * SS, H * SS))
+    yy, xx = np.mgrid[0:h, 0:w] * k
+    x, y = inv[0, 0] * xx + inv[0, 1] * yy + c[0], inv[1, 0] * xx + inv[1, 1] * yy + c[1]
+    gw, gh = scene["img"].size
+    return float(((x < 1) | (y < 1) | (x > gw - 2) | (y > gh - 2)).mean())
+
+
 # ---------------------------------------------------------------- arrow, words, people
 
 def shadowed(img: Image.Image, layer: Image.Image, dx=9, dy=11, blur=9, power=0.75) -> None:

@@ -1,0 +1,45 @@
+{
+ "seconds": 6.0,
+ "zoom": [
+  1.0,
+  1.07
+ ],
+ "focus": [
+  0.35,
+  0.45
+ ],
+ "picture": "media/keystone.jpg",
+ "credit": "Keystone, West Virginia, 2015 (cropped) - Carol M. Highsmith, Library of Congress - Public domain - https://commons.wikimedia.org/wiki/File:Buildings_along_the_railroad_line_through_the_distressed_Appalachian_Mountains_town_of_Keystone_in_southern_West_Virginia_LCCN2015634402.tif",
+ "layers": [
+  {
+   "t": 0.3,
+   "words": [
+    {
+     "t": "KEYSTONE, WEST VIRGINIA, 2015",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.045,
+    0.055
+   ],
+   "size": 30
+  },
+  {
+   "t": 3.9,
+   "words": [
+    {
+     "t": "SO LITTLE LEFT?",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.7
+   ],
+   "size": 120
+  }
+ ]
+}

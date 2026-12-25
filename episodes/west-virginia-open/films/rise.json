@@ -1,0 +1,65 @@
+{
+ "view": {
+  "lon": -80.4,
+  "lat": 39.1,
+  "span": 20.0,
+  "size": [
+   4400,
+   3400
+  ]
+ },
+ "subject": [
+  {
+   "file": "wv.geojson"
+  }
+ ],
+ "clip": "land",
+ "main": true,
+ "mode": "slab",
+ "dim": 0.8,
+ "top": "green",
+ "from": {
+  "squeeze": 0.98,
+  "turn": 0,
+  "scale": 1.0,
+  "at": [
+   0.5,
+   0.605
+  ]
+ },
+ "tilt": {
+  "squeeze": 0.74,
+  "turn": -5,
+  "lift": 138,
+  "at": [
+   0.52,
+   0.705
+  ],
+  "scale": 1.1
+ },
+ "seconds": 2.9,
+ "rise": [
+  0.05,
+  2.0
+ ],
+ "low": 0.1,
+ "words": [
+  [
+   {
+    "t": "WHO OWNS",
+    "c": "white"
+   },
+   {
+    "t": "IT?",
+    "c": "yellow"
+   }
+  ]
+ ],
+ "style": "plain",
+ "words_at": [
+  0.2,
+  0.035
+ ],
+ "size": 122,
+ "turn": 0
+}

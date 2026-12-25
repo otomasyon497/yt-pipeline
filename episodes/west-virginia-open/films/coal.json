@@ -1,0 +1,45 @@
+{
+ "seconds": 3.9,
+ "zoom": [
+  1.0,
+  1.06
+ ],
+ "focus": [
+  0.42,
+  0.5
+ ],
+ "picture": "media/washhouse.jpg",
+ "credit": "Miners at the wash house ready for work, Gary, West Virginia, 1946 (cropped) - Russell Lee, US National Archives 540798 - Public domain - https://commons.wikimedia.org/wiki/File:Miners_at_the_wash_house_ready_for_work._U.S._Coal_and_Coke_Company,_Gary_Mines,_Gary,_McDowell_County,_West_Virginia._-_NARA_-_540798.jpg",
+ "layers": [
+  {
+   "t": 0.25,
+   "words": [
+    {
+     "t": "GARY, WEST VIRGINIA, 1946",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.045,
+    0.055
+   ],
+   "size": 30
+  },
+  {
+   "t": 1.9,
+   "words": [
+    {
+     "t": "COAL",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.6
+   ],
+   "size": 190
+  }
+ ]
+}

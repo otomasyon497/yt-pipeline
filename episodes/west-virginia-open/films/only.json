@@ -1,0 +1,77 @@
+{
+ "seconds": 4.6,
+ "zoom": [
+  1.0,
+  1.05
+ ],
+ "focus": [
+  0.72,
+  0.45
+ ],
+ "credit": "Relief: AWS Terrain Tiles; colours: NASA Blue Marble; borders: US Census Bureau; drawn by Ink & Orbit",
+ "map": {
+  "view": {
+   "lon": -96.0,
+   "lat": 38.2,
+   "span": 66.0
+  },
+  "subject": [
+   {
+    "file": "wv.geojson"
+   }
+  ],
+  "clip": "land",
+  "mode": "glow",
+  "dim": 0.12,
+  "border": 3.0,
+  "main": true
+ },
+ "layers": [
+  {
+   "t": 0.9,
+   "words": [
+    {
+     "t": "THE ONLY STATE",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.045,
+    0.05
+   ],
+   "size": 104
+  },
+  {
+   "t": 2.4,
+   "words": [
+    {
+     "t": "WITH FEWER PEOPLE THAN IN 1950",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.26
+   ],
+   "size": 50
+  },
+  {
+   "t": 1.2,
+   "arrow": {
+    "from": [
+     0.655,
+     0.13
+    ],
+    "to": [
+     0.742,
+     0.44
+    ],
+    "bend": -0.28,
+    "color": "white",
+    "width": 30
+   }
+  }
+ ]
+}

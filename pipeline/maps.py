@@ -1516,7 +1516,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 rasters.append(r)
                 continue
             try:
-                r = sentinel.mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_s2.webp", day,
+                r = sentinel.clear_mosaic(bx, round(1.5 * WIDTH), out_dir / f"{block_id}_{len(rasters) + 1}_s2.webp", day,
                                     gibs._feather,
                                     (lambda b, s: land_mask(b, s, lakes=False)) if span > S2_SEA_SPAN else None)
             except Exception as exc:  # imagery is decoration: fall back to Blue Marble

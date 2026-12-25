@@ -55,3 +55,8 @@ look at every shot again, then the full render.
 - [x] woods of aerial photographs without the blue haze also where it was strong (Seney 8:56, Negaunee 6:53, White Pine 5:50)
 - [x] satellite days keep their own summer colour (no pull to the year's brown median), one light per map
 - [x] 4:21 year chip off, 4:58 funeral card without its border and handwriting, 5:20 one marker, 5:29 shaft house behind 9,300 FEET, 6:28 quiet name, 12:29 both halves right of the title
+
+## Fourth look (stills of run 51826112055, 21:24, all 17 sheets): one fault, mended
+- [x] 8:55 the swamp at Seney pale turquoise: the summer of 2025 lies under haze there; sentinel.clear_mosaic takes the summer before by itself (2 August 2024)
+- [x] 0:38 the chapter's title lay on Ohio: the camera now starts beside the title (maps.beside_title)
+- everything else good: even blue water, no blue woods, single markers, captions under the frames, words gone before the next picture

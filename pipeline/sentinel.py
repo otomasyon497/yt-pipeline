@@ -394,6 +394,39 @@ def _match_overlap(rgb: np.ndarray, ok: np.ndarray, ref: np.ndarray) -> np.ndarr
     return out
 
 
+HAZY = 0.32  # a land picture whose darkest 2 % are still this bright in green lies under smoke or thin cloud (clear: 0.12-0.18)
+
+
+def hazy(path: Path) -> bool:
+    """Smoke or thin cloud over the whole picture: no scene list calls it cloudy (Seney, summer 2025: a pale turquoise map)."""
+    with Image.open(path) as im:
+        a = np.asarray(im.convert("RGB").resize((320, 180), Image.BILINEAR), dtype=np.float32) / 255.0
+    return float(np.percentile(a[..., 1], 2)) > HAZY
+
+
+def clear_mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=None, mask=None) -> dict | None:
+    """mosaic(), but a summer under smoke ("2025-06-01/2025-09-15") gives way to the same weeks of a year before (three tries).
+    A window inside one month, a single day and a winter stay as asked: there the day itself, or its snow, is the subject."""
+    r = mosaic(unit_box, px_width, out, when, feather, mask)
+    a, _, b = (when or "").partition("/")
+    summer = len(b) == 10 and a[:4] == b[:4] and a[5:7] in ("05", "06", "07", "08") and a[5:7] != b[5:7]
+    if not r or not summer or not hazy(out):
+        return r
+    keep = out.read_bytes()
+    for back in (1, 2, 3):
+        y = str(int(a[:4]) - back)
+        try:
+            other = mosaic(unit_box, px_width, out, f"{y}{a[4:]}/{y}{b[4:]}", feather, mask)
+        except Exception:
+            other = None
+        if other and not hazy(out):
+            print(f"  sentinel-2: {when} lies under haze; {y} instead")
+            return other
+    out.write_bytes(keep)
+    print(f"  sentinel-2: FIX: {when} lies under haze and no clear summer was found before it")
+    return r
+
+
 def mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=None, mask=None) -> dict | None:
     """True-colour mosaic for a unit-Mercator box. `when` = "YYYY-MM-DD" for imagery of that day (events),
     "YYYY-MM-DD/YYYY-MM-DD" for the least cloudy scenes in that window (before/after pairs); otherwise the

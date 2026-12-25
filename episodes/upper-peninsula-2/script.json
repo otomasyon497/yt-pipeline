@@ -138,7 +138,12 @@
           "at": "a narrow strip of",
           "highlight": [
            "file:toledo_strip.geojson@red"
-          ]
+          ],
+          "view": {
+           "lon": -84.15,
+           "lat": 41.85,
+           "span": 9.6
+          }
          },
          {
           "at": "the lake port of",
@@ -1270,7 +1275,7 @@
        "type": "photo",
        "at": "In 1920, the company",
        "photo": "File:Copper Country Trail - Quincy Mine Hoist and Shafthouse - NARA - 7717799.jpg",
-       "on_screen_text": "The Quincy hoist house"
+       "on_screen_text": "The shaft house over Quincy No. 2"
       },
       {
        "type": "photo",
@@ -1376,7 +1381,8 @@
            "lon": -88.19,
            "lat": 47.198,
            "span": 0.223
-          }
+          },
+          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true,
@@ -1510,9 +1516,9 @@
          },
          {
           "view": {
-           "lon": -87.66,
-           "lat": 46.194,
-           "span": 3.6
+           "lon": -87.55,
+           "lat": 46.42,
+           "span": 7.6
           },
           "places": [
            {
@@ -1619,25 +1625,23 @@
           ]
          },
          {
-          "at": 26,
+          "at": "watched his compass needle",
           "view": {
-           "lon": -87.62,
+           "lon": -87.58,
            "lat": 46.5,
-           "span": 2.55
-          }
-         },
-         {
-          "at": 39,
-          "view": {
-           "lon": -87.493,
-           "lat": 46.551,
-           "span": 2.754
+           "span": 1.5
           }
          }
         ],
         "cut": true
        },
        "year": 1844
+      },
+      {
+       "type": "photo",
+       "at": "Burt had invented his",
+       "photo": "File:William Burt Solar Compass.jpg",
+       "on_screen_text": "Burt's solar compass"
       },
       {
        "type": "map",
@@ -2859,7 +2863,6 @@
        "type": "photo",
        "at": "In 1995, her bell",
        "photo": "File:Bell from the SS Edmund Fitzgerald (36255067084).jpg",
-       "year": 1995,
        "on_screen_text": "The Fitzgerald's bell, Whitefish Point"
       }
      ]
@@ -3144,18 +3147,32 @@
         "steps": [
          {
           "view": {
-           "lon": -84.727,
-           "lat": 45.817,
-           "span": 0.2
+           "lon": -84.7285,
+           "lat": 45.8185,
+           "span": 0.27
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "measures": [
+           {
+            "from": [
+             -84.7352,
+             45.7868
+            ],
+            "to": [
+             -84.7212,
+             45.8515
+            ],
+            "label": "about 5 miles",
+            "unit": "mi"
+           }
+          ]
          },
          {
-          "at": 32,
+          "at": "and it is still",
           "view": {
-           "lon": -84.727,
-           "lat": 45.817,
-           "span": 0.124
+           "lon": -84.7285,
+           "lat": 45.8185,
+           "span": 0.235
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -3163,8 +3180,7 @@
         "cut": true,
         "satellite": true
        },
-       "year": 1957,
-       "on_screen_text": "The Mackinac Bridge: about five miles long"
+       "on_screen_text": "The Mackinac Bridge from above"
       }
      ]
     },

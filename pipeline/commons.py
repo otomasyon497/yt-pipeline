@@ -243,6 +243,32 @@ def negative(img: Image.Image) -> Image.Image:
     return out
 
 
+RIM_MAX = 0.09  # a scanned negative's black film edge is never wider than this share of the picture
+
+
+def film_rim(img: Image.Image) -> tuple[float, float, float, float] | None:
+    """The part of a scanned negative inside its black film edge (often with a white number on it), as a crop, or None. Only a
+    real rim counts: black from the edge on, then suddenly picture. A dark room or a night sky runs on and is left alone.
+    (West Virginia's NARA negatives stood in our white frame with a black band and "MS-1697-L" under them, 2026-12-25.)"""
+    import numpy as np
+    n = 500
+    a = np.asarray(img.convert("L").resize((n, n), Image.BOX), dtype=np.float32)
+
+    def side(lines) -> int:
+        lit = np.percentile(lines[: int(n * RIM_MAX) + 14], 75, axis=1)
+        black = np.flatnonzero(lit[: int(n * RIM_MAX) + 1] < 52)
+        if len(black) < 2 or black[0] > 6:  # a hair of the scanner's light may lie outside the film
+            return 0
+        k = int(black[-1]) + 1
+        if len(black) < 0.6 * (k - black[0]) or k > n * RIM_MAX or np.median(lit[k + 2:k + 12]) < 80:
+            return 0
+        return k + 3  # the edge itself is soft
+
+    l, r, t, b = side(a.T), side(a.T[::-1]), side(a), side(a[::-1])
+    # one black side alone is a horizon, a night or space (Neptune, the Earth from the station), not a film's edge
+    return (l / n, t / n, 1 - r / n, 1 - b / n) if sum(v > 0 for v in (l, r, t, b)) >= 2 else None
+
+
 def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False, crop: tuple[float, float, float, float] | None = None,
             restore: bool = False, faded: bool = False, plate: bool = False, wide: float | None = None, framed: bool = False,
             drawing: bool = False, min_long: int = MIN_LONG_SIDE) -> Image.Image:
@@ -256,6 +282,10 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
     drawing: Shot.photo_drawing: only its size is checked, because clean black lines on plain paper keep just half of their edges
     when shown twice as wide (0.50 by geometry), however sharp they are."""
     img = Image.open(src).convert("RGB")
+    if crop is None and not plate and not drawing:
+        crop = film_rim(img)
+        if crop:
+            print(f"  photo {ref or src.name}: black film edge cut off ({', '.join(f'{v:.3f}' for v in crop)})")
     if restore:
         import photo_enhance
         l, t, r, b = crop or (0.0, 0.0, 1.0, 1.0)

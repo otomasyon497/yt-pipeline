@@ -9,6 +9,6 @@ Looked at all 16 sheets on 25 December, 22:30. Captions, chapter titles, frames,
 - [x] 16:57 (c09p01s02): a pale patch with a hard edge in the lower right corner (Virginia's flight of another year). Summer satellite day instead.
 - [x] 18:02 (c09p05s01, last step): relief drawn far too close (nothing to recognise). Stay on the wide map, or end on a photograph.
 - [x] 14:45 (c07p05s02, second step): wider than the bright relief (over 34 degrees), the map turns dark for three seconds: narrow it to 32.
-- [ ] old negatives with their black film edge and number (6:00, 6:07, 6:55, 14:03): SHARED: cut the black edge off by itself.
+- [x] old negatives with their black film edge and number (6:00, 6:07, 6:55, 14:03): SHARED: cut the black edge off by itself.
 - [x] aerial photographs of the wooded hills are dull next to the bright maps (5:37, 8:38, 11:14, 17:15, 17:29): lift them a little (SHARED, gibs.daylight for aerial pictures), check on Michigan's woods.
 - [ ] 0:00-0:49: replaced by the new opening (opening2.md) if the user says yes; otherwise 0:15 WELCH and KEYSTONE stand on each other.

@@ -25,3 +25,8 @@ painted the peninsula a second time over Wisconsin).
 Sample: `python opening_one_map.py sample` writes `episodes/upper-peninsula-giris` (local only, never commit); `build/adlar.sh` checks the names;
 `run.py prepare upper-peninsula-giris`, then `build/film_kart.sh upper-peninsula-giris` draws it with the graphics card (~5 min, with sound: build/upper-peninsula-giris/ornek.mp4).
 After the user's yes: `python opening_one_map.py apply`, episode_check, one final render.
+
+## The whole film with this opening (26 December, 01:36)
+Run 51852570877, 18:22.1, -14.1 LUFS, peak -1.1 dBFS, no picture still for 4 s, no hole in the sound, no swallowed phrase. Every map looked at once, the first minute every 2.5 s, the rest every 3 s: clean (the shared map changes of the
+night show nowhere else as a fault). In the user's folder: `upper-peninsula-2.mp4`; the film with the old opening lies in `eski-girisli/` until the user has decided.
+Waiting for: the user's word on the opening. Then upload-plan.md, eleven steps, all by the evening of 27 December.

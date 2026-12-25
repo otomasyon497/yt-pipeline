@@ -40,3 +40,12 @@ All points above are in build_script.py (evening of 25 Dec), checked by episode_
 covers the shot before it and are gone before the next one fades in (components/CardDrift.tsx, CardWords); close satellite pictures in daylight
 (gibs.daylight); long holds split with pictures of the Library of Congress and the National Park Service. Next: stills run with these changes,
 look at every shot again, then the full render.
+
+## Second look (stills of run 51815000446, 20:10): much better; still to mend
+- [x] aerial photographs (NAIP) too blue: 5:48, 6:53, 8:56, 9:40, 10:31, 14:49 -> no water painting there, less blue in the woods
+- [x] Sentinel-2 lake in two colours at 2:33 -> paint water by the WorldCover water mask
+- [x] wide maps still dark satellite: 1:47, 1:58, 12:29, 15:53 -> relief up to ~27 degrees or views of 21.6
+- [x] quiet region names under labels: 3:24, 6:33 (`:quiet`); 6:33 region touches the chapter title; 9:57 title over the peninsula; 2:44 long caption
+- [x] 5:44 year chip "1968" on today's warehouse; 7:04 cut lettering at the postcard's foot; 7:27 locator shows Canada
+- [x] captions on the picture: 12:18 (mast), 14:46, 17:03, 17:26, 17:42 -> framed or shorter; 16:47 purple -> photo_unfade
+- [x] question card and tags must be gone before the next shot fades in (2:32, 16:35) -> renderer

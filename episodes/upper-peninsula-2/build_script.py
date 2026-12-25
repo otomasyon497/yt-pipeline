@@ -148,6 +148,25 @@ s["chapters"][6]["paragraphs"][1]["shots"] = [
 s["chapters"][7]["paragraphs"][4]["shots"] = [
     photo("Colorful aurora borealis (Unsplash).jpg", "Northern lights at Houghton", photo_wide=0.7),
     {**photo("Copper Harbor Michigan-20251123.jpg", "Copper Harbor in November"), "at": "the lake and the"}]
+# Second look (stills of 20:10): names under names, titles over the region, words over a picture.
+shot(3, 4, 2)["map"]["steps"][0]["highlight"] = ["file:copper3.geojson@accent:quiet"]
+shot(4, 1, 1)["map"]["steps"][0]["highlight"] = ["file:iron4.geojson@red:quiet"]
+shot(4, 1, 1)["map"]["steps"][0]["view"].update(lat=45.75, span=7.4)
+shot(3, 1, 1)["on_screen_text"] = "The Copper Country"
+shot(3, 1, 1)["map"]["steps"][0]["view"]["lat"] = 45.75
+shot(5, 1, 1)["on_screen_text"] = "The largest freshwater lake on Earth by area"
+shot(5, 1, 1)["map"]["steps"][0]["view"].update(lat=45.9, span=21.0)
+s["chapters"][2]["paragraphs"][13].pop("year", None)  # 1968 stood on today's picture of the warehouse
+shot(4, 2, 2)["photo_crop"] = [0.0, 0.0, 1.0, 0.93]  # the postcard's own lettering, cut in half by the screen's edge
+del tilden[1:]  # one steady view: the closer one pushed the Empire's pit under the locator window
+for c, p, k in ((5, 11, 2), (7, 2, 3), (8, 1, 6), (8, 4, 1)):
+    shot(c, p, k).pop("photo_wide", None)
+    shot(c, p, k)["photo_framed"] = True
+shot(8, 3, 1)["on_screen_text"] = "Marquette"
+shot(8, 1, 3)["photo_unfade"] = True
+shot(4, 3, 2)["map"]["steps"][1]["view"]["span"] = 0.31  # one kind of picture in both steps (below 0.3: aerial photograph)
+for c, p, k in ((6, 3, 1), (8, 1, 5)):  # the postcard's own lettering stood cut in half at the top edge
+    shot(c, p, k)["photo_crop"] = [0.008, 0.135, 0.992, 0.985]
 # A number on an empty dark ground says less than it could: the fitting photograph behind it, dark and soft (pipeline/backdrop.py).
 for (c, p, k), name, crop in (
         ((3, 3, 2), "Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg", None), ((3, 5, 1), "Calumet and Hecla smelters, Lake Linden, Mich..jpg", None),

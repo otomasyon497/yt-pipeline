@@ -1214,6 +1214,22 @@ def _match_file(r: dict, out_dir: Path) -> None:
     img.save(path, "WEBP", quality=88, method=4)
 
 
+def terrain_spans() -> tuple[float, float]:
+    """(opaque up to, gone at) in degrees of width; the bright look keeps the relief for its wide views too (MapBlock HYPSO)."""
+    return (34.0, 42.0) if bright() else (TERRAIN_FULL_SPAN, TERRAIN_MAX_SPAN)
+
+
+def bright() -> bool:
+    return os.environ.get("MAP_LIGHT") == "bright"
+
+
+def _daylight_file(r: dict, out_dir: Path) -> None:
+    """gibs.daylight on a saved close picture in place (script.map_light "bright")."""
+    path, aerial = out_dir / r["src"], r.get("source") == "naip"
+    water = None if aerial else worldcover.water_mask((r["x0"], r["y0"], r["x1"], r["y1"]))
+    gibs.daylight(Image.open(path), water, aerial).save(path, "WEBP", quality=88, method=4)
+
+
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
                 episode_dir: Path | None = None, pictures: bool = True) -> dict:
     """pictures=False leaves out every image (run.py names: only the names' places are looked at).
@@ -1328,7 +1344,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
     if relief_on_satellite:
         layers_used.append("relief")
     # Under the terrain picture (opaque up to TERRAIN_FULL_SPAN) satellite close-ups would never show: not fetched.
-    under_terrain = (lambda c: terrain_on and c["w"] * 360 <= TERRAIN_FULL_SPAN)
+    under_terrain = (lambda c: terrain_on and c["w"] * 360 <= terrain_spans()[0])
     wc = _composites(plan, frames, block_id, out_dir, rasters) if pictures and style == "satellite" and not terrain_on else []
     for layer in layers_used if pictures else []:
         world_name = f"world_{layer}.webp"
@@ -1496,10 +1512,10 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 plan.warnings.append(f"globe texture failed ({exc}); vector globe instead")
         globe["land"] = encode_lonlat_land()
 
-    if os.environ.get("MAP_LIGHT") == "bright":
+    if bright():
         for r in rasters:
             if r["layer"] == "s2":  # every close picture of the block, after they were matched to each other
-                gibs.daylight(Image.open(out_dir / r["src"])).save(out_dir / r["src"], "WEBP", quality=88, method=4)
+                _daylight_file(r, out_dir)
 
     safe_bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
     data = {
@@ -1531,7 +1547,7 @@ def _relief(plan: Plan, cams: list[dict], source, block_id: str, out_dir: Path, 
     name = source.__name__
     done: list[dict] = []
     for c in cams:
-        if c["w"] * 360 > TERRAIN_MAX_SPAN:
+        if c["w"] * 360 > terrain_spans()[1]:
             continue
         bx = view_box(c, 1.6)
         need = (1.6 if c["start"] >= 0 else 1.2) * WIDTH * 1.1 / (bx[2] - bx[0])  # pixels per unit width

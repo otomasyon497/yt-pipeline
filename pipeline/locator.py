@@ -49,7 +49,7 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
 
 
 def make(lon: float, lat: float, out: Path) -> None:
-    key = hashlib.sha1(f"{lon:.4f},{lat:.4f},{SPAN},v5".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{lon:.4f},{lat:.4f},{SPAN},v6".encode()).hexdigest()[:16]
     cache = CACHE_DIR / "locator" / f"{key}.png"
     if not cache.exists():
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -83,13 +83,17 @@ def _draw(lon: float, lat: float) -> Image.Image:
     home, home_code = None, None
     countries = geo.country_geoms("50m")
     pt = Point(lon, lat)
+    # One home country: beside a border both sides reach the point (the Soo Locks came out as "Canada", 2026-12-25);
+    # the channel tells of American places, so the United States win there.
+    near = [code for code, g in countries.items() if g.buffer(0.05).contains(pt)]
+    chosen = "USA" if "USA" in near else (near[-1] if near else None)
     others = []  # (code, clipped geometry) of the neighbour countries, for their names
     for code, g in countries.items():
         if not g.intersects(window):
             continue
         g = g.intersection(window)
         polys = polys_of(g)
-        inside = g.buffer(0.05).contains(pt)
+        inside = code == chosen
         for p in polys:
             ring = px(*p.exterior.xy)
             if len(ring) > 2:
@@ -108,10 +112,11 @@ def _draw(lon: float, lat: float) -> Image.Image:
             g = g.intersection(window)
             if g.is_empty:
                 continue
-            if home_state is None and g.buffer(0.02).contains(pt):
-                home_state = (p, g)
-            else:
-                states.append((p, g))
+            states.append((p, g))
+        close = min(states, key=lambda s: s[1].distance(pt), default=None)  # in a border river: the nearest state
+        if close and close[1].distance(pt) < 0.1:
+            home_state = close
+            states = [s for s in states if s is not close]
         if home_state:
             for p in polys_of(home_state[1]):
                 ring = px(*p.exterior.xy)

@@ -78,10 +78,11 @@ def _bright(img: Image.Image, land: np.ndarray | None) -> Image.Image:
     return Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), "RGB")
 
 
-def daylight(img: Image.Image) -> Image.Image:
+def daylight(img: Image.Image, water: Image.Image | None = None, aerial: bool = False) -> Image.Image:
     """Close satellite and aerial pictures of the bright look (script.map_light): one fixed curve for all of them, so a zoom
-    never changes its light. Dark woods are lifted and lose their neon green, dark water becomes a clear blue, bright
-    ground hardly changes. Alpha stays."""
+    never changes its light. Dark woods are lifted and lose their neon green, water (mask `water`, white = water) becomes one
+    clear blue, bright ground hardly changes. aerial: a NAIP photograph, whose woods carry a blue cast (White Pine looked
+    like a lake, 2026-12-25); its lakes were already evened out (worldcover.even_water). Alpha stays."""
     rgba = img.convert("RGBA")
     a = np.asarray(rgba, dtype=np.float32)[..., :3] / 255.0
     r, g, b = a[..., 0:1], a[..., 1:2], a[..., 2:3]
@@ -91,11 +92,19 @@ def daylight(img: Image.Image) -> Image.Image:
     grey = out.mean(axis=2, keepdims=True)
     neon = np.clip((g - np.maximum(r, b)) / np.maximum(g, 1e-3) * 1.6 - 0.35, 0, 1)  # how far green stands alone
     out = grey + (out - grey) * (1.1 - 0.5 * neon) + np.array([0.05, 0.02, 0.0], dtype=np.float32) * neon
-    water = np.clip((b - g - 0.02) / 0.05, 0, 1) * np.clip((b - r) / 0.06, 0, 1) * np.clip((0.5 - lum) / 0.15, 0, 1)
-    wet = Image.fromarray((water[..., 0] * 255).astype(np.uint8), "L").filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
-    water = np.asarray(wet, dtype=np.float32)[..., None] / 255.0  # no single specks inside a lake's haze
-    clear = np.array([0.07, 0.24, 0.44], dtype=np.float32) + lum * np.array([0.8, 1.1, 1.2], dtype=np.float32)
-    out = out * (1 - water) + (0.25 * out + 0.75 * clear) * water
+    if aerial:  # the haze's blue leaves the woods, the same green on every flight; judged on a soft copy, so that the
+        # shadows between the trees go with the wood, while lakes and pit water (hardly any red) keep their colour
+        s = np.asarray(rgba.convert("RGB").filter(ImageFilter.GaussianBlur(3)), dtype=np.float32) / 255.0
+        sr, sg, sb = s[..., 0:1], np.maximum(s[..., 1:2], 1e-3), s[..., 2:3]
+        wood = np.clip((sr / sg - 0.43) / 0.06, 0, 1) * np.clip((1.03 - sr / sg) / 0.08, 0, 1) * np.clip((1.2 - sb / sg) / 0.1, 0, 1)
+        og = out[..., 1:2]
+        out[..., 2:3] += wood * 0.85 * (np.minimum(out[..., 2:3], 0.7 * og) - out[..., 2:3])
+        out[..., 0:1] += wood * 0.5 * (np.maximum(out[..., 0:1], 0.72 * og) - out[..., 0:1])
+    elif water is not None:
+        wet = water.convert("L").resize(rgba.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.5))
+        wet = np.asarray(wet, dtype=np.float32)[..., None] / 255.0
+        clear = np.array([0.07, 0.24, 0.44], dtype=np.float32) + lum * np.array([0.6, 1.0, 1.1], dtype=np.float32)
+        out = out * (1 - wet) + (0.22 * out + 0.78 * clear) * wet
     done = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB").convert("RGBA")
     done.putalpha(rgba.getchannel("A"))
     return done

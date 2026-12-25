@@ -984,7 +984,8 @@
         "value": "4 LEVELS",
         "label": "Welch's parking garage, said to be the first one a US city owned and ran",
         "source": "National Register of Historic Places nomination"
-       }
+       },
+       "backdrop": "File:Downtown Welch WV 1915.jpg"
       },
       {
        "type": "map",
@@ -2155,7 +2156,8 @@
         "value": "10 DEAD",
         "label": "Seven detectives, two miners and the mayor. Matewan, May 19, 1920",
         "source": "e-WV, the West Virginia Encyclopedia"
-       }
+       },
+       "backdrop": "File:Matewan West Virginia aerial view.jpg"
       }
      ],
      "year": 1920
@@ -2369,7 +2371,14 @@
         "value": "MORE THAN HALF",
         "label": "of West Virginia's miners lost their jobs during the 1950s",
         "source": "e-WV, the West Virginia Encyclopedia"
-       }
+       },
+       "backdrop": "File:Machine used in Gary W. Va. mine that digs the coal and loads it on the car. With it 3 men can do the work of 50 in the old way. Yet they use boys to drive and trap. LOC nclc.01050.jpg",
+       "backdrop_crop": [
+        0.02,
+        0.03,
+        0.98,
+        0.97
+       ]
       },
       {
        "type": "photo",
@@ -2839,7 +2848,8 @@
         "value": "13,342",
         "label": "coal mining jobs in West Virginia, 2025",
         "source": "US Energy Information Administration"
-       }
+       },
+       "backdrop": "File:A coal mine in the distressed Appalachian Mountains city of Welch, West Virginia LCCN2015634407.tif"
       },
       {
        "type": "photo",
@@ -3052,7 +3062,8 @@
         "value": "UNDER 25¢",
         "label": "an acre: the yearly property tax most mineral owners paid",
         "source": "Appalachian Land Ownership Task Force, 1981"
-       }
+       },
+       "backdrop": "File:VIEW OF MINERS' HOMES IN A COAL COMPANY TOWN NEAR LOGAN WEST VIRGINIA. NEXT TO THE RAILROAD TRACKS. THEY ARE ACROSS... - NARA - 556434.jpg"
       },
       {
        "type": "photo",
@@ -3180,7 +3191,8 @@
         "value": "500,366 ACRES",
         "label": "owned by one timber investment fund, in 31 of 55 counties",
         "source": "WV Center on Budget and Policy / AFSC, 2013"
-       }
+       },
+       "backdrop": "File:New River Gorge National Park - 53010440727.jpg"
       }
      ]
     },
@@ -4031,7 +4043,8 @@
         "value": "125 DEAD",
         "label": "4,000 of the 5,000 people along the creek lost their homes",
         "source": "e-WV, the West Virginia Encyclopedia"
-       }
+       },
+       "backdrop": "File:SLAG HEAP ON BUFFALO CREEK NEAR MAN AND LOGAN, WEST VIRGINIA. AN EARTHEN DAM GAVE WAY ON THIS STREAM IN THE EARLY... - NARA - 556432.jpg"
       }
      ],
      "year": 1972
@@ -5149,7 +5162,8 @@
         "value": "65+ > UNDER 18",
         "label": "More older adults than children, one of 11 such states",
         "source": "US Census Bureau, 2025"
-       }
+       },
+       "backdrop": "File:Buildings along the railroad line through the distressed Appalachian Mountains town of Keystone in southern West Virginia LCCN2015634402.tif"
       }
      ]
     },
@@ -5356,7 +5370,8 @@
         "value": "$12,000",
         "label": "for remote workers who move to West Virginia (Ascend West Virginia)",
         "source": "NPR, July 2026"
-       }
+       },
+       "backdrop": "File:View of New River Gorge Bridge.jpg"
       },
       {
        "type": "map",
@@ -5527,7 +5542,8 @@
         "value": "1.96 MILLION",
         "label": "visits to the New River Gorge in 2025, a record",
         "source": "National Park Service"
-       }
+       },
+       "backdrop": "File:In addition to spectacular scenery, the overlook at Diamond Point is a great place to view whitewater rafters nearly 900 feet (23517764-412f-4a93-8605-524a17c25df3).JPG"
       },
       {
        "type": "map",

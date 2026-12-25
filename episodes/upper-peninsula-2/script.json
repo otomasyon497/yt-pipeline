@@ -710,7 +710,7 @@
          {
           "view": {
            "lon": -87.674,
-           "lat": 46.348,
+           "lat": 45.75,
            "span": 16.893
           },
           "highlight": [
@@ -721,7 +721,7 @@
         ],
         "cut": true
        },
-       "on_screen_text": "The Copper Country: Keweenaw, Houghton and Ontonagon counties"
+       "on_screen_text": "The Copper Country"
       },
       {
        "at": "that geologist, Douglass Houghton,",
@@ -824,7 +824,7 @@
            "span": 5.6
           },
           "highlight": [
-           "file:copper3.geojson@accent"
+           "file:copper3.geojson@accent:quiet"
           ],
           "places": [
            {
@@ -1330,8 +1330,7 @@
        },
        "on_screen_text": "White Pine: the last of the big old copper mines"
       }
-     ],
-     "year": 1968
+     ]
     },
     {
      "text": "From space, you can still see what the boom left behind. At Gay, on the shore of Lake Superior, black sand from the old stamp mills has drifted about five miles down the coast, toward a reef where lake trout spawn.",
@@ -1558,11 +1557,11 @@
          {
           "view": {
            "lon": -88.767,
-           "lat": 45.95,
-           "span": 7.2
+           "lat": 45.75,
+           "span": 7.4
           },
           "highlight": [
-           "file:iron4.geojson@red"
+           "file:iron4.geojson@red:quiet"
           ],
           "places": [
            {
@@ -1734,7 +1733,13 @@
        "type": "photo",
        "at": "Over the following decades,",
        "photo": "File:Ironwood-mining05-1910.jpg",
-       "on_screen_text": "Iron mining on the Gogebic Range, Ironwood, 1910"
+       "on_screen_text": "Iron mining on the Gogebic Range, Ironwood, 1910",
+       "photo_crop": [
+        0.0,
+        0.0,
+        1.0,
+        0.93
+       ]
       },
       {
        "type": "photo",
@@ -1822,7 +1827,7 @@
           "view": {
            "lon": -84.351,
            "lat": 46.488,
-           "span": 0.248
+           "span": 0.31
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -2373,15 +2378,6 @@
             "label": "Empire: idle"
            }
           ]
-         },
-         {
-          "at": "is still digging.",
-          "view": {
-           "lon": -87.634,
-           "lat": 46.45,
-           "span": 0.1
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ]
        }
@@ -2422,8 +2418,8 @@
          {
           "view": {
            "lon": -87.794,
-           "lat": 47.064,
-           "span": 18.648
+           "lat": 45.9,
+           "span": 21.0
           },
           "highlight": [
            "file:superior.geojson@blue",
@@ -2433,7 +2429,7 @@
         ],
         "cut": true
        },
-       "on_screen_text": "Lake Superior: the largest freshwater lake on Earth by area"
+       "on_screen_text": "The largest freshwater lake on Earth by area"
       },
       {
        "type": "stat",
@@ -2884,7 +2880,7 @@
        "at": "for months every year,",
        "photo": "File:ICE BREAKER DVIDS1076399.jpg",
        "on_screen_text": "Cutting a path through the ice, St. Marys River, 2004",
-       "photo_wide": 0.5
+       "photo_framed": true
       }
      ]
     },
@@ -3073,7 +3069,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:The Vacationland, Michigan State Ferry, Hiawatha Card Co. Postcard.png",
-       "on_screen_text": "The Vacationland, Michigan's newest state ferry (postcard)"
+       "on_screen_text": "The Vacationland, Michigan's newest state ferry (postcard)",
+       "photo_crop": [
+        0.008,
+        0.135,
+        0.992,
+        0.985
+       ]
       },
       {
        "type": "photo",
@@ -3522,8 +3524,8 @@
        "at": "The peninsula gained people",
        "photo": "File:Historic Walking Tour of Downtown Calumet with a Ranger (f7ccb134-1dd8-b71b-0b13-a83c26c7c683).jpg",
        "on_screen_text": "Downtown Calumet",
-       "photo_wide": 0.5,
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_framed": true
       }
      ]
     },
@@ -3919,7 +3921,8 @@
        "photo": "File:STEEL PLANT. (FROM THE SITES EXHIBITION. FOR OTHER IMAGES IN THIS ASSIGNMENT, SEE FICHE NUMBERS 76, 77, 78, 79.) - NARA - 553891.jpg",
        "on_screen_text": "Steel works at Gary, Indiana, 1973",
        "photo_wide": 0.5,
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_unfade": true
       },
       {
        "type": "photo",
@@ -3931,14 +3934,20 @@
        "type": "photo",
        "at": "Because for a hundred",
        "photo": "File:The Vacationland, Michigan State Ferry, Hiawatha Card Co. Postcard.png",
-       "on_screen_text": "The Vacationland ferry (postcard)"
+       "on_screen_text": "The Vacationland ferry (postcard)",
+       "photo_crop": [
+        0.008,
+        0.135,
+        0.992,
+        0.985
+       ]
       },
       {
        "at": "And because the young",
        "type": "photo",
        "photo": "File:The Barsotti's store on Fifth Street in Calumet is now Bucko's Party Store. (776e03c7-1dd8-b71b-0bf5-d6821f4a3688).jpg",
        "on_screen_text": "Fifth Street, Calumet",
-       "photo_wide": 0.55
+       "photo_framed": true
       }
      ]
     },
@@ -4063,7 +4072,7 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Marquette Harbor Lighthouse in January 2025.jpg",
-       "on_screen_text": "Marquette, on Lake Superior"
+       "on_screen_text": "Marquette"
       },
       {
        "type": "stat",
@@ -4089,7 +4098,8 @@
        "at": 0,
        "type": "photo",
        "photo": "File:Beside Calumet's Michigan House is a small parking lot bordering Ash Lane (the alley). It's hard to fathom that two structures (3d60ead5-1dd8-b71b-0b37-d3bcf0706134).jpg",
-       "on_screen_text": "Calumet: the old house and sledge laid over today's snow"
+       "on_screen_text": "Calumet: the old house and sledge laid over today's snow",
+       "photo_framed": true
       }
      ]
     },

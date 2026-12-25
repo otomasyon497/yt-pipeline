@@ -243,6 +243,17 @@ def mosaic(unit_box, px_width: int, out: Path, layer: str, feather=None, mask=No
     return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": layer, "px": width, "source": "worldcover"}
 
 
+def water_mask(unit_box, width: int = 1280) -> Image.Image | None:
+    """White = open water, by the composite (near infrared darker than green); None without data. For the bright look (gibs.daylight)."""
+    got = render(unit_box, width, finest=1, bands=(2, 4, 4), raw=True)
+    if got is None:
+        return None
+    refl, share = got
+    g, n = refl[..., 0], refl[..., 1]
+    water = ((g - n) / (g + n + 1e-6) > 0.12) & (share > 0.5)
+    return Image.fromarray((water * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+
+
 def even_water(img: Image.Image, unit_box) -> Image.Image:
     """An aerial mosaic (RGBA) with its open water in one colour: the photographs' own at the shore, deep blue-green
     further out. NAIP is flown at different angles and hours, so a lake came out as a patchwork of green, black and

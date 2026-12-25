@@ -123,26 +123,29 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	// The locator inset: the whole shot, or (map shots) only while the camera is close (where.windows, run.py).
 	const where = shot.where;
 	const locs = (where ? (where.windows?.length ? where.windows : [{src: where.src, from: 0, to: shot.durationFrames}]) : [])
-		.map((w) => ({src: w.src, delay: Math.max(w.from, tin + 8), until: Math.min(w.to, shot.durationFrames - 6)}))
+		.map((w) => ({src: w.src, delay: Math.max(w.from, tin + 8), until: Math.min(w.to, shot.durationFrames - (next?.transitionIn ?? 0) - 6)}))
 		.filter((w) => w.until - w.delay > 24);
 	const stack: TopRightStack = {loc: locs.map((w) => ({from: w.delay - 2, to: w.until + 14})), bottom: locBottom(where?.label)};
 	const now = shot.now;
+	// Words never stand over the next picture (user 2026-12-25): a card, tag or title that began at `from` ends in time.
+	const leave = shot.durationFrames - (next?.transitionIn ?? 0);
+	const until = (from: number, hold: number, fade = 10) => Math.max(1, Math.min(hold, leave - from - fade));
 	// A framed print's words stand beside or under it, never over it (components/printLayout, user 2026-12-18).
 	const L = printLayoutOf(shot, W, H);
 	const tags: {from: number; hold: number; text: string; kicker?: string; foot?: boolean}[] = shot.texts
 		.filter((t) => t.kind === 'year')
-		.map((t) => ({from: t.from, hold: t.hold ?? 90, text: t.text}));
+		.map((t) => ({from: t.from, hold: until(t.from, t.hold ?? 90, 16), text: t.text}));
 	// An old film's own year, as long as it runs: at the foot of the column beside a framed film (the question card has the
 	// top); on a full-screen film in the corner, unless the question card needs that corner.
 	const film = shot.texts.find((t) => t.kind === 'film');
 	if (film && (L?.column || !shot.texts.some((t) => t.kind === 'question'))) {
-		tags.push({from: film.from, hold: shot.durationFrames, text: film.text, kicker: 'FILM', foot: !!L?.column});
+		tags.push({from: film.from, hold: until(film.from, shot.durationFrames, 16), text: film.text, kicker: 'FILM', foot: !!L?.column});
 	}
 	if (now) {
 		const thenFrom = tin + 6;
 		const swap = now.at + Math.round(now.wipe / 2); // THEN goes as the wipe passes the middle, NOW follows it
 		if (now.then) tags.push({from: thenFrom, hold: Math.max(24, swap - thenFrom), text: now.then, kicker: 'THEN'});
-		tags.push({from: swap + (now.then ? 14 : 0), hold: Math.max(24, shot.durationFrames - swap - 40), text: now.year, kicker: 'NOW'});
+		tags.push({from: swap + (now.then ? 14 : 0), hold: until(swap + (now.then ? 14 : 0), Math.max(24, shot.durationFrames - swap - 40), 16), text: now.year, kicker: 'NOW'});
 	}
 	const body = FOOTAGE.has(shot.visual) && LOOKS[look] ? (
 		<AbsoluteFill style={{filter: LOOKS[look]}}>
@@ -155,7 +158,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	// The top-right corner, one stacking rule (CornerTag): below the locator while it is up.
 	const tagTops = tags.map((t) => (L?.column ? (t.foot ? L.column.bottom - FILM_TAG_H : L.column.top) : belowLocator(stack, t.from, t.from + t.hold + 16, LOC_TOP)));
 	// The title box (OnScreenText, top left): map labels keep clear of it too (2026-12-10: ring names on close-ups).
-	const titles = (H < W ? shot.texts.flatMap((t, k) => (t.kind ? [] : [{t, hold: titleHold(shot, k, now)}])).filter((x) => x.hold > 20) : [])
+	const titles = (H < W ? shot.texts.flatMap((t, k) => (t.kind ? [] : [{t, hold: until(t.from, titleHold(shot, k, now))}])).filter((x) => x.hold > 20) : [])
 		.map((x) => ({...x, box: [80, 70, 104 + 40 + textWidth(x.t.text, 48, 1) + 40, 190] as [number, number, number, number]}));
 	// A long title reaches across to the question card (New Jersey 14:28, 2026-12-23): the card then stands below it.
 	const questions = shot.texts
@@ -214,7 +217,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 				if (t.kind === 'question') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">
-							<QuestionCard text={t.text} hold={t.hold ?? 120} top={questions.find((q) => q.t === t)?.top} at={L?.column ?? null} />
+							<QuestionCard text={t.text} hold={until(t.from, t.hold ?? 120)} top={questions.find((q) => q.t === t)?.top} at={L?.column ?? null} />
 						</Sequence>
 					);
 				}
@@ -222,11 +225,11 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 				if (t.kind === 'chapter') {
 					return (
 						<Sequence key={k} from={t.from} layout="none">
-							<ChapterTag text={t.text} n={t.n} hold={t.hold ?? 84} at={L?.chapter ?? null} />
+							<ChapterTag text={t.text} n={t.n} hold={until(t.from, t.hold ?? 84, 12)} at={L?.chapter ?? null} />
 						</Sequence>
 					);
 				}
-				const hold = titleHold(shot, k, now);
+				const hold = until(t.from, titleHold(shot, k, now));
 				return hold > 20 ? (
 					<Sequence key={k} from={t.from} layout="none">
 						<OnScreenText text={t.text} countUp={t.countUp} delay={0} hold={hold} instant={t.instant} at={L?.caption ? {...L.caption, font: CAPTION_FONT} : null} />

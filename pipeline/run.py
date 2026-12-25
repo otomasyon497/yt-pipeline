@@ -258,10 +258,14 @@ def now_view(uid: str, now) -> tuple[dict | None, str | None]:
             r = None
         if r:
             maps._match_file(r, PUBLIC_MEDIA)
+            if maps.bright():
+                maps._daylight_file(r, PUBLIC_MEDIA)
             return {"src": r["src"], "year": str(max(r["years"])), "credit": naip.CREDIT}, None
     r = sentinel.mosaic(box, 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
     if r is None:
         return None, f"no clear Sentinel-2 view for 'now' at {now.lon}, {now.lat}"
+    if maps.bright():
+        maps._daylight_file(r, PUBLIC_MEDIA)
     years = sorted({d[:4] for d in r.get("dates", [])})
     label = years[-1] if len(years) < 2 else f"{years[0]}-{years[-1][2:]}"
     return {"src": r["src"], "year": label}, None

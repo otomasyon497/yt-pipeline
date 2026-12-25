@@ -1,0 +1,59 @@
+{
+ "view": {
+  "lon": -90.3,
+  "lat": 47.35,
+  "span": 14.2
+ },
+ "subject": [
+  {
+   "file": "up.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "dim": 0.35,
+ "border": 4.5,
+ "people": {
+  "file": "covers-new/madenciler.png",
+  "height": 712,
+  "at": [
+   -14,
+   26
+  ],
+  "gamma": 0.66,
+  "colour": 1.5,
+  "warm": 0.6,
+  "grain": 0.9
+ },
+ "words": [
+  {
+   "t": "WHO GOT",
+   "c": "black"
+  },
+  {
+   "t": "RICH?",
+   "c": "red",
+   "k": 1.25
+  }
+ ],
+ "style": "paper",
+ "words_at": [
+  0.555,
+  0.025
+ ],
+ "size": 98,
+ "turn": 3,
+ "arrow": {
+  "from": [
+   0.945,
+   0.33
+  ],
+  "to": [
+   0.815,
+   0.655
+  ],
+  "bend": -0.35,
+  "color": "white",
+  "width": 36
+ }
+}

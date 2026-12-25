@@ -2408,6 +2408,8 @@ comment. Audio of the long render was never checked. No further work planned unl
 - 2026-12-24 21:09 TR: CORRECTED MOJAVE UPLOADED: https://youtu.be/yxJe_19hgQ8 (4K 3,327 MB, private, public 2027-01-31T23:00:00Z, captions, cover A, 2 playlists). Old 0hw0LnFYlWY retired (no schedule, out of the playlists);
   the new id stands in all lists. The photograph is at 6:51.4-6:57.8 (I had written 7:51). STILL OPEN: Studio for yxJe_19hgQ8 (A/B covers, end screen), Salton Sea end screen box 1, community card 1 Feb + quiz 3 Feb, then the
   deletion of the old upload after the user's yes.
-- 2026-12-24 21:50 TR: Studio done for the corrected Mojave yxJe_19hgQ8: A/B test (thumbnails only) A, B, C saved; end screen imported from the old upload (Texas, best for viewer, subscribe; 17:39:13-17:48:07), reopened and seen.
+- 2026-12-24 21:18 TR: Studio done for the corrected Mojave yxJe_19hgQ8: A/B test (thumbnails only) A, B, C saved; end screen imported from the old upload (Texas, best for viewer, subscribe; 17:39:13-17:48:07), reopened and seen.
   Salton Sea dd_VZPd2UvM: end screen box 1 = the new Mojave. Community: new video card 1 Feb 02:30 TR and new quiz 3 Feb 20:00 TR scheduled (a planned card's attached video cannot be exchanged, a quiz cannot be edited).
   WAITING FOR THE USER'S YES: delete for good the old upload 0hw0LnFYlWY and the two old planned posts that carry its link (1 Feb 02:30 and 3 Feb 20:00).
+- 2026-12-25 05:45 TR: USER (dialog): "Evet, kalici sil". Old Mojave upload 0hw0LnFYlWY DELETED from YouTube (0 views, private; local copies mojave-desert_old.mp4 and _old_4k.mp4 kept) and the two old planned posts deleted;
+  39 planned community posts left (25 Dec to 1 Mar), 1 Feb 02:30 and 3 Feb 20:00 carry yxJe_19hgQ8. MOJAVE CORRECTION COMPLETE.

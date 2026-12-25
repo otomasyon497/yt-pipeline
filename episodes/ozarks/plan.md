@@ -39,3 +39,17 @@ Bridges: every chapter ends with the next taker ("The war took forty families. T
 Two or three then-and-now pictures: Grandin 1922 (Sanborn) -> today; Norfork valley (old map) -> lake; one more after the picture search.
 Questions to the viewer (2-3): "Would you have sold your farm for the lake?" (5), "Edge or middle: where would you live?" (8).
 Careful: illness at West Plains (no number), people moved for Bagnell Dam (no number), "vanished without a trace" (tourism talk), "logging filled the rivers" (wrong as told).
+
+## Free pictures found (Wikimedia Commons, 25 December; list of all folders in build/ozark_klasor.txt) - enough for the video: YES
+| Chapter | Picture (Commons name, shortened) | Licence |
+|---|---|---|
+| 2 | Pinus echinata Rocky Creek; Rocky Creek (5175738004); Views at Ozark National Scenic Riverways (2) | CC BY / public domain |
+| 3 | Sanborn map Grandin 1922; Virgin Pine Forest on Highway 19 (79275); Hazel Owens House and Sixth Street, Grandin (folders) | public domain |
+| 4 | Destitute family, Ozark Mountains area, October 1935, 8a16384; tenant farmer's family 8a16361 (both Ben Shahn); Estella and Aldo Leopold (5442279900), Leopold on the Rio Gavilan (another place: say so) | public domain |
+| 5 | "Bagnell Dam under construction ... October 10, 1930" (NARA 551339); the Linn Creek reunion of June 1973 (six pictures); "The Strip" at dusk 1973; Norfork dam and reservoir, map of 1958 (Library of Congress); AR 177 atop Norfork Dam (CC0); Bull Shoals dam and reservoir, map; Peel Ferry (CC0) | public domain / CC0 |
+| 6 | Proposed Buffalo National River, boundary map, December 1967 (Library of Congress); Buffalo River & Big Bluff; Goat Bluff Overlook; Erbie church before and after the restoration (then-and-now!); old mercantile; Alley Spring mill (postcard 78314 + photo of 2009: then-and-now); Power Mill Ferry (79267) | public domain, one CC BY |
+| 7 | "Cars and lights on the Strip at dusk" 1973; Branson and Bentonville folders | public domain |
+| 8 | A herd of elk at Steel Creek in winter (66003542); Elk in Boxley valley 2012 (CC BY 2.0) | public domain / CC BY |
+| (karst, if used) | Grand Gulf 1-5 | public domain |
+
+Still missing: the mill or the log train at Grandin (State Historical Society of Missouri only?), a portrait of Hogan big enough (three small files on Commons), Boxley Valley farms, burned woods of the 1920s (Forest History Society / National Archives).

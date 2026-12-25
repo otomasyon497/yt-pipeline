@@ -1,0 +1,53 @@
+{
+ "final": "upper-peninsula/upper-peninsula.mp4",
+ "_note": "whole video: new opening, the lump not told twice, Fort Wilkins for the boulder, right western map; X = first frame of the Fort Wilkins shot in the clip (fill in after its render)",
+ "parts": [
+  {
+   "video": "build/upper-peninsula-open/video.mp4",
+   "audio": "build/upper-peninsula-open/audio_new.m4a",
+   "from": 0,
+   "to": 921
+  },
+  {
+   "video": "@final",
+   "from": 2063,
+   "to": 5700,
+   "lead": 17,
+   "fade": 0.2,
+   "curve": "linear"
+  },
+  {
+   "video": "build/upper-peninsula-open/video.mp4",
+   "from": "X",
+   "to": "X+63",
+   "voice": [
+    6064
+   ],
+   "fade": 0.1
+  },
+  {
+   "video": "@final",
+   "from": 6127,
+   "to": 9015,
+   "fade": 0.04,
+   "curve": "linear"
+  },
+  {
+   "video": "build/upper-peninsula-open/video.mp4",
+   "from": 1156,
+   "to": 1352,
+   "voice": [
+    9015
+   ],
+   "fade": 0.04,
+   "curve": "linear"
+  },
+  {
+   "video": "@final",
+   "from": 9211,
+   "to": null,
+   "fade": 0.04,
+   "curve": "linear"
+  }
+ ]
+}

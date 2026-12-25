@@ -27,3 +27,5 @@ File:Just Up, Hecla Shaft No. 2, Calumet, Mich (NYPL b12647398-68601).tiff (Detr
 
 **Still to do for the final file (after the user's yes):** leave out old frames 5700-6064 (the lump is told a second time; the text runs on "...The United States took the land, and its copper. | Thousands of prospectors followed."), new picture for old 6064-6119 instead of the boulder
 (File:Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg, public domain; Fort Wilkins, 1844: check the fact), corrected western map: new 1156-1352 = old 9015-9211 (sound from the old file), then 4K, captions, chapters, upload, links.
+Second clip for the whole video (keep the first one as it is): paragraphs c02p01, "Thousands of prospectors followed." (Fort Wilkins photo, "Fort Wilkins, built in 1844 for the copper rush"; checked: Michigan History Center, NPS), old c03p11 with its funeral photo (so that the western map comes in from the same picture), old c03p12 with
+`file:up.geojson@red` instead of copper3 (its long label ran across Montana). Then new map shot start..start+196 = old 9015-9211. Joints for the whole file: episodes/upper-peninsula/recut_whole.json.

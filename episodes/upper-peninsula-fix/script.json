@@ -1,0 +1,192 @@
+{
+ "title": "Michigan: exchanged shots (joined into the finished video)",
+ "voice": "eleven:UT7AugYlxWsVdrgk7TZr",
+ "voice_speed": 1.25,
+ "voice_tempo": 1.0,
+ "captions": false,
+ "music": "none",
+ "outro_layer": "night",
+ "end_screen_related": "MaiFqokoUdM",
+ "map_style": "satellite",
+ "look": "none",
+ "photo_upscale": true,
+ "photo_motion": "kenburns",
+ "devices": true,
+ "sources": [
+  "episodes/upper-peninsula/research.md and factcheck.md",
+  "Contains modified Copernicus Sentinel data 2025",
+  "Counties: US Census Bureau; states and Lake Superior: Natural Earth (geo/make_regions.py)",
+  "The Toledo Strip and the 1842 cession are drawn from county lines (approximate)",
+  "Routes (the Erie Canal, the ore boats, the Fitzgerald's last trip, the ferry line) drawn through main points (approximate)"
+ ],
+ "youtube": {
+  "title": "Why Almost Nobody Lives in Michigan's Upper Peninsula",
+  "title_candidates": [
+   "Why Almost Nobody Lives in Michigan's Upper Peninsula",
+   "Michigan Got This Land for Losing Toledo",
+   "Why Michigan's Upper Peninsula Stopped Growing"
+  ],
+  "description": "Michigan's Upper Peninsula is bigger than nine American states and covers nearly a third of Michigan's land, yet only about 3 percent of Michigan's people live there. In 1910 it was about a ninth, and the winters were just as long. So why does almost nobody live in the U.P.? We follow the copper, the iron and the lake: the Toledo War and the Frostbitten Convention, the Keweenaw copper rush and Calumet and Hecla, the 1913 strike and the Italian Hall disaster, iron ore and the Soo Locks, the white pine cutover, lake-effect snow and the Edmund Fitzgerald, 120 years without a bridge across the Straits of Mackinac, and a population that has held at about 300,000 for a century, up to the 2026 bill to make the peninsula the 51st state.",
+  "tags": [
+   "Upper Peninsula",
+   "Michigan",
+   "why nobody lives in the Upper Peninsula",
+   "Yoopers",
+   "Keweenaw",
+   "Calumet",
+   "Italian Hall",
+   "Edmund Fitzgerald",
+   "Mackinac Bridge",
+   "Lake Superior",
+   "State of Superior",
+   "Michigan history"
+  ],
+  "hashtags": [
+   "UpperPeninsula",
+   "Michigan",
+   "Geography"
+  ],
+  "pinned_comment": "If you could live anywhere in Michigan's Upper Peninsula, would you go for the quiet, the lake and the forests? Or would the winters keep you away?"
+ },
+ "legacy_length": true,
+ "auto_outro": false,
+ "end_card": false,
+ "map_terrain": false,
+ "chapters": [
+  {
+   "title": "The Copper Boom",
+   "mood": "tension",
+   "paragraphs": [
+    {
+     "text": "In 1835, Michigan and Ohio nearly went to war over a narrow strip of land along their border. Inside it was the lake port of Toledo.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.673,
+           "lat": 42.164,
+           "span": 32.367
+          },
+          "highlight": [
+           "file:lp.geojson@neutral",
+           "Ohio@alt"
+          ]
+         },
+         {
+          "at": "a narrow strip of",
+          "highlight": [
+           "file:toledo_strip.geojson@red"
+          ]
+         },
+         {
+          "at": "the lake port of",
+          "places": [
+           {
+            "name": "Toledo",
+            "lon": -83.555,
+            "lat": 41.654,
+            "kind": "city",
+            "label": "Toledo"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
+      }
+     ],
+     "year": 1835
+    },
+    {
+     "text": "Thousands of prospectors followed.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 0,
+       "photo": "File:Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg",
+       "photo_wide": 0.55,
+       "on_screen_text": "Fort Wilkins, built in 1844 for the copper rush"
+      }
+     ]
+    },
+    {
+     "text": "No one ever found out who shouted. The strike ended in April 1914. By 1920, Houghton County had lost about sixteen thousand people.",
+     "shots": [
+      {
+       "type": "photo",
+       "at": 5,
+       "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1378).jpg",
+       "on_screen_text": "Funeral for the Italian Hall victims, Calumet"
+      },
+      {
+       "type": "stat",
+       "at": "By 1920, Houghton County",
+       "stat": {
+        "value": "−16,168",
+        "label": "Houghton County's people, 1910 → 1920",
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
+       }
+      }
+     ]
+    },
+    {
+     "text": "Then copper got harder to sell. Prices fell after the First World War, and mines in the West chased the same buyers. By 1930, Houghton County was down to about fifty-three thousand people.",
+     "shots": [
+      {
+       "type": "map",
+       "at": 0,
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -101.5,
+           "lat": 41.2,
+           "span": 44.0
+          },
+          "highlight": [
+           "Montana@alt",
+           "Utah@alt",
+           "Arizona@alt",
+           "file:up.geojson@red"
+          ]
+         }
+        ],
+        "cut": true
+       },
+       "on_screen_text": "Copper mines in the West: Montana, Utah, Arizona"
+      },
+      {
+       "type": "chart",
+       "at": "By 1930, Houghton County",
+       "chart": {
+        "type": "bar",
+        "title": "Houghton County, people (census)",
+        "unit": "people",
+        "data": [
+         [
+          "1910",
+          88098
+         ],
+         [
+          "1920",
+          71930
+         ],
+         [
+          "1930",
+          52851
+         ]
+        ],
+        "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
+        "highlight": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

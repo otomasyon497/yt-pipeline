@@ -6,6 +6,8 @@ The user: "190 izlenmeye 8.2 saat izlenmiş ama gösterimde başarılı değiliz
 - 7,980 impressions, 217 clicks = 2.7 %. By place: suggested 5,024 at 1.85 %; home + subscriptions feed 2,178 at 4.55 %; search 532 at 3.38 %. TV 2,671 at 1.87 %, computer 2,859 at 2.45 %, phone 2,189 at 4.11 %.
 - Suggested is spread over 4,282 different videos, about one showing each, next to the right ones (Namibia, Kalahari, Geography By Geoff): YouTube knows what we are about, there is no penalty.
 - New Mexico: 113 of 120 views from the US, 41 % watched there: the right people come and stay.
+- **Views are not viewers:** New Mexico 120 views, but only 39 "engaged views" (past the first seconds): home + feed 23 of 102, suggested 14 of 16. The averages YouTube shows (7:07, 37 %) are of the 39; 298 minutes / 120 views = 2.5 min.
+  28 days: 938 views, 359 engaged. Most of the lost ones are probably silent previews on the home page. Of the 39: 67 % still there at 3 % of the length, 51 % at 10 %, 31 % at half.
 - Subscribers: 7 of the last 28 days' 938 views. The 771 came with Shorts. Every video starts from zero.
 
 ## Small channels with the same kind of title (search by date, 20 Oct-15 Dec, under 5,000 subscribers, at least 10 days old: 148 videos, 113 channels)
@@ -27,5 +29,5 @@ The user: "190 izlenmeye 8.2 saat izlenmiş ama gösterimde başarılı değiliz
 1. New titles for the ten scheduled videos before they go public, starting with Michigan (28 Dec): a concrete hidden thing that the video really shows, never an empty promise.
 2. A map cover (region in red, arrow, 2-3 words) as one of the three in YouTube's own test. The user had rejected map covers on 2026-11-19: show a sample first.
 3. New videos in the middle of the week instead of waiting for March: two tries a week.
-4. The first 30 seconds must answer to the title.
+4. The first 30 seconds must answer to the title. The first 5 seconds must be understood without sound (red region on a map, one short question on the screen): new videos first; in the ten finished ones it would need a new render.
 Scripts of the measurement: scratchpad neden_a-f.py (search quota 8 calls, 100 a day).

@@ -198,7 +198,8 @@
            }
           ]
          }
-        ]
+        ],
+        "satellite": true
        }
       }
      ]
@@ -517,7 +518,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -590,7 +592,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -944,7 +947,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -1029,7 +1033,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -1150,7 +1155,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -1247,7 +1253,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -2189,7 +2196,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -2471,7 +2479,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -2639,7 +2648,7 @@
           "view": {
            "lon": -81.95,
            "lat": 38.08,
-           "span": 0.3
+           "span": 0.58
           },
           "compare": {
            "before": "1984-09-17",
@@ -3638,7 +3647,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -4058,7 +4068,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -4905,7 +4916,7 @@
         "lon": -81.5364,
         "lat": 37.3614,
         "span": 0.1,
-        "at": "tore down some of",
+        "at": "of Welch, tore down",
         "label": "GARY",
         "then": "1946"
        },
@@ -4987,7 +4998,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ],
@@ -5096,7 +5108,7 @@
           "view": {
            "lon": -76.869,
            "lat": 40.284,
-           "span": 25.928
+           "span": 21.6
           },
           "highlight": [
            "West Virginia@red"
@@ -5251,7 +5263,7 @@
       },
       {
        "type": "map",
-       "at": "In the south, McDowell",
+       "at": "the south, McDowell has",
        "map": {
         "steps": [
          {
@@ -5665,7 +5677,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -5990,7 +6003,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -6026,7 +6040,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -6094,7 +6109,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -6126,7 +6142,7 @@
           "view": {
            "lon": -86.279,
            "lat": 45.041,
-           "span": 30.217
+           "span": 21.6
           },
           "highlight": [
            "Michigan@red"
@@ -6182,5 +6198,6 @@
    "Geography"
   ],
   "pinned_comment": "If good jobs came back to West Virginia's coal valleys tomorrow, would people come back with them, or has the land already made its choice?"
- }
+ },
+ "map_light": "bright"
 }

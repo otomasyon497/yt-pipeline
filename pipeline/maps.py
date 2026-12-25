@@ -1496,6 +1496,11 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                 plan.warnings.append(f"globe texture failed ({exc}); vector globe instead")
         globe["land"] = encode_lonlat_land()
 
+    if os.environ.get("MAP_LIGHT") == "bright":
+        for r in rasters:
+            if r["layer"] == "s2":  # every close picture of the block, after they were matched to each other
+                gibs.daylight(Image.open(out_dir / r["src"])).save(out_dir / r["src"], "WEBP", quality=88, method=4)
+
     safe_bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
     data = {
         "style": style, "light": os.environ.get("MAP_LIGHT") or "normal", "frames": frames, "fps": FPS, "drift": MAP_DRIFT, "rho": RHO, "q": Q,

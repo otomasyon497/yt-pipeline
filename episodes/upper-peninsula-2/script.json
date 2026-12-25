@@ -652,8 +652,8 @@
         "steps": [
          {
           "view": {
-           "lon": -88.0,
-           "lat": 47.42,
+           "lon": -87.95,
+           "lat": 47.455,
            "span": 0.6
           },
           "date": "2025-06-01/2025-09-15",
@@ -670,8 +670,8 @@
          {
           "at": 10,
           "view": {
-           "lon": -88.0,
-           "lat": 47.42,
+           "lon": -87.95,
+           "lat": 47.455,
            "span": 0.372
           },
           "date": "2025-06-01/2025-09-15"
@@ -679,8 +679,8 @@
          {
           "at": 20,
           "view": {
-           "lon": -88.0,
-           "lat": 47.42,
+           "lon": -87.95,
+           "lat": 47.455,
            "span": 0.595
           },
           "date": "2025-06-01/2025-09-15"
@@ -724,9 +724,9 @@
        "on_screen_text": "The Copper Country: Keweenaw, Houghton and Ontonagon counties"
       },
       {
-       "type": "photo",
        "at": "that geologist, Douglass Houghton,",
-       "photo": "File:Douglass Houghton 2.jpg",
+       "type": "photo",
+       "photo": "File:Douglass houghton from bentley.jpg",
        "on_screen_text": "Douglass Houghton, state geologist"
       }
      ]
@@ -770,6 +770,12 @@
         "cut": true
        },
        "on_screen_text": "Ceded in 1842 (approximate)"
+      },
+      {
+       "type": "photo",
+       "at": "The United States took",
+       "photo": "File:Loading copper, Houghton, Michigan, c1905.jpg",
+       "on_screen_text": "Loading copper at Houghton, around 1905"
       }
      ],
      "year": 1842
@@ -791,7 +797,8 @@
         "value": "6 YEARS EARLIER",
         "label": "The Keweenaw copper rush began six years before the California gold rush",
         "source": "National Park Service, Keweenaw National Historical Park"
-       }
+       },
+       "backdrop": "File:Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg"
       }
      ]
     },
@@ -899,7 +906,8 @@
         "value": "~HALF",
         "label": "of all US copper came from Calumet and Hecla's mines in the 1870s",
         "source": "National Park Service, Keweenaw National Historical Park"
-       }
+       },
+       "backdrop": "File:Calumet and Hecla smelters, Lake Linden, Mich..jpg"
       }
      ]
     },
@@ -1004,16 +1012,22 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Calumet and Hecla stamp mill, Lake Linden, Mich..jpg",
-       "now": {
-        "lon": -88.403,
-        "lat": 47.19,
-        "span": 0.1,
-        "at": "a hospital and a",
-        "label": "LAKE LINDEN",
-        "then": "EARLY 1900S",
-        "date": "2025-06-01/2025-09-15"
-       },
        "on_screen_text": "Calumet and Hecla's stamp mill, Lake Linden"
+      },
+      {
+       "type": "photo",
+       "at": "it had put up",
+       "photo": "repo:episodes/upper-peninsula-2/media/calumet1900.jpg",
+       "on_screen_text": "Calumet, around 1900",
+       "now": {
+        "lon": -88.452,
+        "lat": 47.247,
+        "span": 0.045,
+        "at": "a hospital and a",
+        "label": "CALUMET",
+        "then": "C. 1900",
+        "date": "2025-06-01/2025-09-15"
+       }
       }
      ]
     },
@@ -1021,8 +1035,14 @@
      "text": "The work was dangerous. In 1911 alone, sixty-three men died in the Copper Country's mines, more than one a week. In July 1913, thousands of miners walked off the job. They wanted an eight-hour day, better pay, and an end to a new drill that one man had to run alone, where two men had worked before.",
      "shots": [
       {
-       "type": "stat",
+       "type": "photo",
        "at": 0,
+       "photo": "File:Calumet and hecla no 2.jpg",
+       "on_screen_text": "Miners at Calumet and Hecla's No. 2 shaft, around 1906"
+      },
+      {
+       "type": "stat",
+       "at": "sixty-three men died in",
        "stat": {
         "value": "63 DEATHS",
         "label": "in Copper Country mines in 1911: more than one a week",
@@ -1054,7 +1074,8 @@
        "type": "photo",
        "at": 0,
        "photo": "File:\"Chief Wawatam\" car ferry, crossing the Straits of Mackinaw in 1913, with Michigan National Guard troops and their troop train, en route to the Keweenaw copper district to quell the miners' strike..jpg",
-       "on_screen_text": "National Guard troops on the ferry Chief Wawatam, 1913"
+       "on_screen_text": "National Guard troops on the ferry Chief Wawatam, 1913",
+       "photo_framed": true
       }
      ]
     },
@@ -1098,7 +1119,13 @@
        "type": "photo",
        "at": "Someone shouted fire.",
        "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1450).jpg",
-       "on_screen_text": "Funeral for the Italian Hall victims, Calumet, 1913"
+       "on_screen_text": "Funeral for the Italian Hall victims, Calumet, 1913",
+       "photo_crop": [
+        0.025,
+        0.06,
+        0.965,
+        0.785
+       ]
       },
       {
        "type": "stat",
@@ -1127,7 +1154,8 @@
         "value": "−16,168",
         "label": "Houghton County's people, 1910 → 1920",
         "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
-       }
+       },
+       "backdrop": "repo:episodes/upper-peninsula-2/media/calumet1900.jpg"
       }
      ]
     },
@@ -1237,7 +1265,8 @@
         "value": "9,300 FEET",
         "label": "Quincy's No. 2 shaft, following the copper down at a slant",
         "source": "ASME landmark no. 96"
-       }
+       },
+       "backdrop": "File:Quincy 2 Shaft-Rockhouse Interior (32968de5-e6cb-45ec-a970-2e5100f4e6b7).jpg"
       },
       {
        "type": "photo",
@@ -1257,10 +1286,11 @@
      "text": "Calumet and Hecla held on until a strike in 1968. Its mines never reopened. White Pine, the last of the big old copper mines, closed its underground workings in 1997.",
      "shots": [
       {
-       "type": "photo",
        "at": 0,
-       "photo": "File:Tamarack no. 5, Calumet, Mich. c1900-1910.jpg",
-       "on_screen_text": "A Calumet mine shaft house"
+       "type": "photo",
+       "photo": "File:Copper Country Trail - Calumet & Hecla Warehouse Number 1 - NARA - 7717778.jpg",
+       "on_screen_text": "Calumet and Hecla's warehouse, still standing",
+       "photo_wide": 0.5
       },
       {
        "type": "map",
@@ -1528,8 +1558,8 @@
          {
           "view": {
            "lon": -88.767,
-           "lat": 46.311,
-           "span": 5.563
+           "lat": 45.95,
+           "span": 7.2
           },
           "highlight": [
            "file:iron4.geojson@red"
@@ -1773,7 +1803,7 @@
          {
           "view": {
            "lon": -84.351,
-           "lat": 46.503,
+           "lat": 46.488,
            "span": 0.4
           },
           "date": "2025-06-01/2025-09-15",
@@ -1791,7 +1821,7 @@
           "at": 41,
           "view": {
            "lon": -84.351,
-           "lat": 46.503,
+           "lat": 46.488,
            "span": 0.248
           },
           "date": "2025-06-01/2025-09-15"
@@ -1814,7 +1844,8 @@
         "value": "3 BILLION TONS",
         "label": "of iron ore through the Soo Locks in their first hundred years",
         "source": "National Museum of the Great Lakes (1955)"
-       }
+       },
+       "backdrop": "File:Lower Harbor Ore Dock, 2025.jpg"
       }
      ]
     },
@@ -1985,10 +2016,12 @@
        }
       },
       {
-       "type": "photo",
        "at": "The furnaces, the factories,",
-       "photo": "File:View of Steel Mills, Gary, Indiana (63385).jpg",
-       "on_screen_text": "Steel mills, Gary, Indiana"
+       "type": "photo",
+       "photo": "File:Baseballspieler vor einem Stahlwerk in Cleveland 07-1973.jpg",
+       "on_screen_text": "Cleveland, July 1973",
+       "photo_wide": 0.55,
+       "photo_restore": true
       }
      ]
     },
@@ -2053,7 +2086,8 @@
         "value": "1867 → 1891",
         "label": "Fayette's furnaces: the trees ran out, the demand for iron fell",
         "source": "Michigan DNR, Fayette Historic Townsite"
-       }
+       },
+       "backdrop": "File:Fayette Blast Furnace Complex.jpg"
       },
       {
        "type": "map",
@@ -2146,35 +2180,14 @@
         "value": "~2,000",
         "label": "people lost their homes in the Ontonagon fire, August 1896",
         "source": "Michigan Tech Archives; MiGenWeb"
-       }
+       },
+       "backdrop": "File:Diamond Match is America's oldest operating match company. It was active in Ontonagon County for many years, by 1883 employing (3c038899-1dd8-b71b-0b43-ccae52fdf596).jpg"
       },
       {
-       "type": "map",
        "at": "and the match company",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -89.314,
-           "lat": 46.872,
-           "span": 0.25
-          },
-          "date": "2025-06-01/2025-09-15",
-          "places": [
-           {
-            "name": "Ontonagon",
-            "lon": -89.314,
-            "lat": 46.871,
-            "kind": "city",
-            "label": "Ontonagon"
-           }
-          ]
-         }
-        ],
-        "cut": true,
-        "satellite": true
-       },
-       "on_screen_text": "Ontonagon today"
+       "type": "photo",
+       "photo": "File:Diamond Match is America's oldest operating match company. It was active in Ontonagon County for many years, by 1883 employing (3c038899-1dd8-b71b-0b43-ccae52fdf596).jpg",
+       "on_screen_text": "Burned in 1896: the match company's store, laid over today's street"
       }
      ],
      "year": 1896
@@ -2314,7 +2327,8 @@
         "value": "35 %",
         "label": "of the Upper Peninsula is public forest, national and state (our count)",
         "source": "USFS; MSU Extension; own sum"
-       }
+       },
+       "backdrop": "File:North Country Scenic Trail Hiawatha National Forest.jpg"
       }
      ]
     },
@@ -2337,18 +2351,35 @@
         "steps": [
          {
           "view": {
-           "lon": -87.655,
-           "lat": 46.485,
-           "span": 0.14
+           "lon": -87.622,
+           "lat": 46.452,
+           "span": 0.125
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Tilden",
+            "lon": -87.642,
+            "lat": 46.4473,
+            "kind": "site",
+            "label": "Tilden",
+            "icon": "mine"
+           },
+           {
+            "name": "Empire",
+            "lon": -87.606,
+            "lat": 46.4567,
+            "kind": "site",
+            "label": "Empire: idle"
+           }
+          ]
          },
          {
           "at": "is still digging.",
           "view": {
-           "lon": -87.655,
-           "lat": 46.485,
-           "span": 0.11
+           "lon": -87.634,
+           "lat": 46.45,
+           "span": 0.1
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -2411,7 +2442,8 @@
         "value": "~10 %",
         "label": "of the fresh water in all the world's lakes and rivers",
         "source": "National Park Service; Minnesota Sea Grant"
-       }
+       },
+       "backdrop": "File:Lake Superior - Whitefish Point (15437931986).jpg"
       },
       {
        "type": "photo",
@@ -2478,7 +2510,8 @@
         "value": "200+ INCHES",
         "label": "of snow in a normal Keweenaw winter",
         "source": "National Weather Service Marquette"
-       }
+       },
+       "backdrop": "File:Churches of Oak and Seventh Streets (3a432ea8-1dd8-b71b-0b82-b6fee0fbfe04).jpg"
       }
      ]
     },
@@ -2493,7 +2526,13 @@
         "value": "390 INCHES",
         "label": "of snow on the Keweenaw in the winter of 1978-79 (unofficial gauge)",
         "source": "Keweenaw County"
-       }
+       },
+       "backdrop_crop": [
+        0.112,
+        0.42,
+        0.486,
+        0.8
+       ]
       },
       {
        "type": "map",
@@ -2516,21 +2555,19 @@
             "label": "Mohawk: the snow sign"
            }
           ]
-         },
-         {
-          "at": 26,
-          "view": {
-           "lon": -88.358,
-           "lat": 47.304,
-           "span": 0.08
-          },
-          "date": "2025-06-01/2025-09-15"
          }
         ],
         "cut": true,
         "satellite": true
        },
-       "on_screen_text": "Mohawk: the snow sign shows 390.4 inches, over 32 feet"
+       "on_screen_text": "Mohawk, on the Keweenaw"
+      },
+      {
+       "type": "photo",
+       "at": "shows that much snow",
+       "photo": "File:Copper Country Trail - Snow Chart - NARA - 7717791.jpg",
+       "on_screen_text": "The snow sign: more than 32 feet",
+       "photo_restore": true
       }
      ]
     },
@@ -2550,7 +2587,8 @@
         "value": "JAN 15 → MAR 25",
         "label": "The Soo Locks close every winter",
         "source": "US Army Corps of Engineers, Detroit District"
-       }
+       },
+       "backdrop": "File:Soo Locks 2020-09-06.jpg"
       }
      ]
     },
@@ -2602,10 +2640,10 @@
      "text": "Could you live through a winter when thirty-two feet of snow fell? Or would one season be enough?",
      "shots": [
       {
-       "type": "photo",
        "at": 0,
-       "photo": "File:Marquette Harbor Lighthouse in January 2025.jpg",
-       "on_screen_text": "Marquette, January 2025"
+       "type": "photo",
+       "photo": "File:Copper Country Limited (24173081762).jpg",
+       "on_screen_text": "Calumet, January 1967"
       }
      ],
      "ask": {
@@ -2836,19 +2874,17 @@
      "text": "For the peninsula, the lake was the road for everything it sold. And for months every year, that road was frozen, closed, or dangerous.",
      "shots": [
       {
-       "type": "photo",
        "at": 0,
-       "photo": "File:The Harbor, Marquette Michigan, c1908.jpg",
-       "now": {
-        "lon": -87.392,
-        "lat": 46.543,
-        "span": 0.08,
-        "at": "for months every year,",
-        "label": "MARQUETTE HARBOR",
-        "then": "C. 1908",
-        "date": "2025-06-01/2025-09-15"
-       },
+       "type": "photo",
+       "photo": "repo:episodes/upper-peninsula-2/media/harbor1908.jpg",
        "on_screen_text": "Marquette's ore docks, around 1908"
+      },
+      {
+       "type": "photo",
+       "at": "for months every year,",
+       "photo": "File:ICE BREAKER DVIDS1076399.jpg",
+       "on_screen_text": "Cutting a path through the ice, St. Marys River, 2004",
+       "photo_wide": 0.5
       }
      ]
     },
@@ -3363,7 +3399,8 @@
         "value": "21,325",
         "label": "people in Marquette, the Upper Peninsula's biggest city",
         "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
-       }
+       },
+       "backdrop": "File:Marquette Harbor Lighthouse in January 2025.jpg"
       }
      ]
     },
@@ -3371,10 +3408,19 @@
      "text": "By the time the bridge opened, most of the old copper mines had already closed. The peninsula had settled into the shape it has today.",
      "shots": [
       {
-       "type": "photo",
        "at": 0,
-       "photo": "File:2009-0617-downtown-Ironwood.jpg",
-       "on_screen_text": "Ironwood"
+       "type": "photo",
+       "photo": "File:SheldenAve-HoughtonMich-1906.jpg",
+       "now": {
+        "lon": -88.569,
+        "lat": 47.121,
+        "span": 0.08,
+        "at": "copper mines had already",
+        "label": "HOUGHTON",
+        "then": "1906",
+        "date": "2025-06-01/2025-09-15"
+       },
+       "on_screen_text": "Shelden Avenue, Houghton, 1906"
       }
      ]
     }
@@ -3395,7 +3441,7 @@
          {
           "view": {
            "lon": -87.383,
-           "lat": 47.222,
+           "lat": 45.3,
            "span": 16.311
           },
           "highlight": [
@@ -3458,17 +3504,26 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:SheldenAve-HoughtonMich-1906.jpg",
-       "now": {
-        "lon": -88.569,
-        "lat": 47.121,
-        "span": 0.08,
-        "at": "about six thousand more",
-        "label": "HOUGHTON",
-        "then": "1906",
-        "date": "2025-06-01/2025-09-15"
-       },
-       "on_screen_text": "Shelden Avenue, Houghton, 1906"
+       "photo": "File:Michigan Technological University - Michigan Tech (29562610467).jpg",
+       "on_screen_text": "Michigan Tech, Houghton",
+       "photo_wide": 0.4
+      },
+      {
+       "type": "stat",
+       "at": "about six thousand more",
+       "stat": {
+        "value": "6,000",
+        "label": "more people aged 25 to 34 left than came, every decade",
+        "source": "Michigan Tech"
+       }
+      },
+      {
+       "type": "photo",
+       "at": "The peninsula gained people",
+       "photo": "File:Historic Walking Tour of Downtown Calumet with a Ranger (f7ccb134-1dd8-b71b-0b13-a83c26c7c683).jpg",
+       "on_screen_text": "Downtown Calumet",
+       "photo_wide": 0.5,
+       "photo_restore": true
       }
      ]
     },
@@ -3521,7 +3576,8 @@
         "value": "~5,000 JOBS",
         "label": "went when the Air Force closed K.I. Sawyer, 1995",
         "source": "Federal Reserve Bank of Minneapolis (1998)"
-       }
+       },
+       "backdrop": "File:B-52H Nemesis Nose Art.jpeg"
       }
      ]
     },
@@ -3642,7 +3698,8 @@
         "value": "303,960",
         "label": "people in the Upper Peninsula, 2025 (2020 census: 301,608)",
         "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)"
-       }
+       },
+       "backdrop": "File:Portage Lake on the Keweenaw Waterway, Michigan.jpg"
       },
       {
        "type": "photo",
@@ -3668,7 +3725,8 @@
         "value": "910,939",
         "label": "visits to Pictured Rocks in 2023",
         "source": "National Park Service"
-       }
+       },
+       "backdrop": "File:Pictured Rocks National Lakeshore, Michigan.jpg"
       }
      ]
     },
@@ -3737,7 +3795,8 @@
         "value": "SB 1248",
         "label": "Senate Bill 1248, December 2026: the Upper Peninsula as the 51st state",
         "source": "Bridge Michigan / Michigan Public, 2026-12-09"
-       }
+       },
+       "backdrop": "File:Michigan State Capitol Building.jpg"
       },
       {
        "type": "map",
@@ -3822,7 +3881,7 @@
          {
           "view": {
            "lon": -87.965,
-           "lat": 46.639,
+           "lat": 45.4,
            "span": 15.146
           },
           "highlight": [
@@ -3855,10 +3914,12 @@
        }
       },
       {
-       "type": "photo",
        "at": "Because its copper, iron",
-       "photo": "File:View of Steel Mills, Gary, Indiana (63385).jpg",
-       "on_screen_text": "Steel mills, Gary, Indiana"
+       "type": "photo",
+       "photo": "File:STEEL PLANT. (FROM THE SITES EXHIBITION. FOR OTHER IMAGES IN THIS ASSIGNMENT, SEE FICHE NUMBERS 76, 77, 78, 79.) - NARA - 553891.jpg",
+       "on_screen_text": "Steel works at Gary, Indiana, 1973",
+       "photo_wide": 0.5,
+       "photo_restore": true
       },
       {
        "type": "photo",
@@ -3873,10 +3934,11 @@
        "on_screen_text": "The Vacationland ferry (postcard)"
       },
       {
-       "type": "photo",
        "at": "And because the young",
-       "photo": "File:2009-0617-downtown-Ironwood.jpg",
-       "on_screen_text": "Ironwood"
+       "type": "photo",
+       "photo": "File:The Barsotti's store on Fifth Street in Calumet is now Bucko's Party Store. (776e03c7-1dd8-b71b-0bf5-d6821f4a3688).jpg",
+       "on_screen_text": "Fifth Street, Calumet",
+       "photo_wide": 0.55
       }
      ]
     },
@@ -4024,11 +4086,10 @@
      "text": "In 1910, their winters were just as long. What changed was everything the peninsula had to sell.",
      "shots": [
       {
-       "type": "photo",
        "at": 0,
-       "photo": "File:Calumet, Michigan panorama c1900.jpg",
-       "year": 1910,
-       "on_screen_text": "Calumet, around 1900"
+       "type": "photo",
+       "photo": "File:Beside Calumet's Michigan House is a small parking lot bordering Ash Lane (the alley). It's hard to fathom that two structures (3d60ead5-1dd8-b71b-0b37-d3bcf0706134).jpg",
+       "on_screen_text": "Calumet: the old house and sledge laid over today's snow"
       }
      ]
     },
@@ -4038,8 +4099,15 @@
       {
        "type": "photo",
        "at": 0,
+       "photo": "File:Colorful aurora borealis (Unsplash).jpg",
+       "on_screen_text": "Northern lights at Houghton",
+       "photo_wide": 0.7
+      },
+      {
+       "type": "photo",
+       "at": "the lake and the",
        "photo": "File:Copper Harbor Michigan-20251123.jpg",
-       "on_screen_text": "Copper Harbor"
+       "on_screen_text": "Copper Harbor in November"
       }
      ]
     },

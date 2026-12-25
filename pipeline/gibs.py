@@ -78,6 +78,29 @@ def _bright(img: Image.Image, land: np.ndarray | None) -> Image.Image:
     return Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), "RGB")
 
 
+def daylight(img: Image.Image) -> Image.Image:
+    """Close satellite and aerial pictures of the bright look (script.map_light): one fixed curve for all of them, so a zoom
+    never changes its light. Dark woods are lifted and lose their neon green, dark water becomes a clear blue, bright
+    ground hardly changes. Alpha stays."""
+    rgba = img.convert("RGBA")
+    a = np.asarray(rgba, dtype=np.float32)[..., :3] / 255.0
+    r, g, b = a[..., 0:1], a[..., 1:2], a[..., 2:3]
+    lum = r * 0.3 + g * 0.59 + b * 0.11
+    up = np.minimum(lum ** 0.62 * 1.04, 1 - (1 - lum) * 0.92)
+    out = a * (up / np.maximum(lum, 1e-3))
+    grey = out.mean(axis=2, keepdims=True)
+    neon = np.clip((g - np.maximum(r, b)) / np.maximum(g, 1e-3) * 1.6 - 0.35, 0, 1)  # how far green stands alone
+    out = grey + (out - grey) * (1.1 - 0.5 * neon) + np.array([0.05, 0.02, 0.0], dtype=np.float32) * neon
+    water = np.clip((b - g - 0.02) / 0.05, 0, 1) * np.clip((b - r) / 0.06, 0, 1) * np.clip((0.5 - lum) / 0.15, 0, 1)
+    wet = Image.fromarray((water[..., 0] * 255).astype(np.uint8), "L").filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(1.2))
+    water = np.asarray(wet, dtype=np.float32)[..., None] / 255.0  # no single specks inside a lake's haze
+    clear = np.array([0.07, 0.24, 0.44], dtype=np.float32) + lum * np.array([0.8, 1.1, 1.2], dtype=np.float32)
+    out = out * (1 - water) + (0.25 * out + 0.75 * clear) * water
+    done = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB").convert("RGBA")
+    done.putalpha(rgba.getchannel("A"))
+    return done
+
+
 def _relief(img: Image.Image) -> Image.Image:
     """Greyscale hillshade: stretch contrast around flat ground, make water (flat constant grey) transparent."""
     g = np.asarray(img.convert("L"), dtype=np.float32)

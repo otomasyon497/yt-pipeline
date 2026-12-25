@@ -20,6 +20,7 @@ import {ImageScene} from './scenes/ImageScene';
 import {BoardScene} from './scenes/BoardScene';
 import {ClockScene} from './scenes/ClockScene';
 import {SignsScene} from './scenes/SignsScene';
+import {CardWords} from './components/CardDrift';
 import {PhotoScene, PrintFade} from './scenes/PhotoScene';
 import {ProfileScene} from './scenes/ProfileScene';
 import {Terrain3DScene} from './scenes/Terrain3DScene';
@@ -173,6 +174,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 	];
 	// Two framed prints in a row: the prints fade out and in one after the other (PhotoScene), not both at once.
 	const printFade = {tin: index > 0 && framedPhoto(shot) && framedPhoto(prev) ? tin : 0, tout: framedPhoto(shot) && framedPhoto(next) ? next!.transitionIn : 0};
+	const cardWords = useMemo(() => ({tin: index > 0 ? tin : 0, tout: next?.transitionIn ?? 0, dur: shot.durationFrames}), [shot, next, index, tin]);
 	// The map shot under a photo born from it: the card's place, so the labels it covers fade (MapBlock).
 	const bornNext = useMemo(
 		() => (shot.visual === 'map' && next?.born ? {born: next.born, from: shot.durationFrames - next.transitionIn, tin: next.transitionIn, fill: !!next.depth} : null),
@@ -190,6 +192,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 		<TopRight.Provider value={stack}>
 		<BornNext.Provider value={bornNext}>
 		<PrintFade.Provider value={printFade}>
+		<CardWords.Provider value={cardWords}>
 		<MapNeighbours.Provider value={neighbours}>
 		<AbsoluteFill style={{opacity: p, transform: scale !== 1 ? `scale(${scale})` : undefined, backgroundColor: born && frame < tin ? undefined : colors.bg}}>
 			{born ? (
@@ -232,6 +235,7 @@ const ShotFrame: React.FC<{shot: ShotData; index: number; look: string; prev?: S
 			})}
 		</AbsoluteFill>
 		</MapNeighbours.Provider>
+		</CardWords.Provider>
 		</PrintFade.Provider>
 		</BornNext.Provider>
 		</TopRight.Provider>

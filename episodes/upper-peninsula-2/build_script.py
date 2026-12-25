@@ -90,6 +90,82 @@ s["chapters"][6]["paragraphs"][0]["shots"].append(counties)
 s["chapters"][3]["paragraphs"][10]["shots"].append({"type": "map", "at": "Only the Tilden, near", "on_screen_text": "The Tilden mine today", "map": {"cut": True, "satellite": True, "steps": [
     {"view": {"lon": -87.655, "lat": 46.485, "span": 0.14}, "date": "2025-06-01/2025-09-15"}, {"at": "is still digging.", "view": {"lon": -87.655, "lat": 46.485, "span": 0.11}, "date": "2025-06-01/2025-09-15"}]}})
 
+# Every shot looked at on the evening of 25 Dec (review.md): wrong or dull pictures replaced, words clear of the picture under them.
+photo = lambda name, words, **more: {"type": "photo", "at": 0, "photo": "File:" + name, "on_screen_text": words, **more}
+def put(c, p, k, x):  # another picture at the same moment of the text
+    q = s["chapters"][c - 1]["paragraphs"][p - 1]["shots"]
+    q[k - 1] = {**{key: v for key, v in q[k - 1].items() if key in ("at", "question")}, **{key: v for key, v in x.items() if key != "at"}}
+MATCH = "Diamond Match is America's oldest operating match company. It was active in Ontonagon County for many years, by 1883 employing (3c038899-1dd8-b71b-0b43-ccae52fdf596).jpg"
+CHURCHES = 'Churches of Oak and Seventh Streets (3a432ea8-1dd8-b71b-0b82-b6fee0fbfe04).jpg'
+HOTEL = "Beside Calumet's Michigan House is a small parking lot bordering Ash Lane (the alley). It's hard to fathom that two structures (3d60ead5-1dd8-b71b-0b37-d3bcf0706134).jpg"
+put(3, 1, 2, photo("Douglass houghton from bentley.jpg", "Douglass Houghton, state geologist"))  # a steamer of the same name stood here
+put(3, 14, 1, photo("Copper Country Trail - Calumet & Hecla Warehouse Number 1 - NARA - 7717778.jpg", "Calumet and Hecla's warehouse, still standing", photo_wide=0.5))
+put(4, 5, 2, photo("Baseballspieler vor einem Stahlwerk in Cleveland 07-1973.jpg", "Cleveland, July 1973", photo_wide=0.55, photo_restore=True))
+put(8, 1, 3, photo('STEEL PLANT. (FROM THE SITES EXHIBITION. FOR OTHER IMAGES IN THIS ASSIGNMENT, SEE FICHE NUMBERS 76, 77, 78, 79.) - NARA - 553891.jpg', "Steel works at Gary, Indiana, 1973", photo_wide=0.5, photo_restore=True))
+put(4, 8, 3, photo(MATCH, "Burned in 1896: the match company's store, laid over today's street"))
+put(5, 6, 1, photo("Copper Country Limited (24173081762).jpg", "Calumet, January 1967"))
+put(5, 11, 1, {**photo("", "Marquette's ore docks, around 1908"), "photo": MEDIA + "harbor1908.jpg"})  # cut from the original: media/panoramas.py
+s["chapters"][4]["paragraphs"][10]["shots"].append({**photo("ICE BREAKER DVIDS1076399.jpg", "Cutting a path through the ice, St. Marys River, 2004", photo_wide=0.5), "at": "for months every year,"})
+put(8, 1, 6, photo("The Barsotti's store on Fifth Street in Calumet is now Bucko's Party Store. (776e03c7-1dd8-b71b-0bf5-d6821f4a3688).jpg", "Fifth Street, Calumet", photo_wide=0.55))
+put(8, 4, 1, photo(HOTEL, "Calumet: the old house and sledge laid over today's snow"))
+shot(3, 9, 1)["photo_framed"] = True  # the caption lay across the ship's decks
+shot(3, 10, 2)["photo_crop"] = [0.025, 0.06, 0.965, 0.785]  # the writing on the print counts 74 dead; the memorial counts 73
+# The snow sign at Mohawk has a photograph of its own: the map says where, the picture shows it.
+sign = shot(5, 3, 2)
+sign["map"]["steps"] = sign["map"]["steps"][:1]
+sign["on_screen_text"] = "Mohawk, on the Keweenaw"
+s["chapters"][4]["paragraphs"][2]["shots"].append({**photo("Copper Country Trail - Snow Chart - NARA - 7717791.jpg", "The snow sign: more than 32 feet", photo_restore=True), "at": "shows that much snow"})
+# Views: the chapter titles (lower left) and the locator window (top right) clear of the names and the coloured region.
+shot(4, 1, 1)["map"]["steps"][0]["view"].update(lat=45.95, span=7.2)
+shot(7, 1, 1)["map"]["steps"][0]["view"].update(lat=45.3)
+shot(8, 1, 1)["map"]["steps"][0]["view"].update(lat=45.4)
+for st in shot(2, 8, 1)["map"]["steps"]:
+    st["view"].update(lat=47.455, lon=-87.95)
+for st in shot(4, 3, 2)["map"]["steps"]:
+    st["view"]["lat"] = 46.488  # the locator showed Ontario
+# The Tilden pit itself (the first view showed the town of Ishpeming): south of Tilden Lake (USGS names), the Empire's flooded pits east of it.
+tilden = shot(4, 11, 2)["map"]["steps"]
+tilden[0].update(view={"lon": -87.622, "lat": 46.452, "span": 0.125}, places=[
+    {"name": "Tilden", "lon": -87.642, "lat": 46.4473, "kind": "site", "label": "Tilden", "icon": "mine"}, {"name": "Empire", "lon": -87.606, "lat": 46.4567, "kind": "site", "label": "Empire: idle"}])
+tilden[1]["view"] = {"lon": -87.634, "lat": 46.450, "span": 0.1}
+# Long pictures get a second one on its word.
+def more(c, p, at, x, k=None):  # one more picture of the paragraph, from the words `at` on (k: its place in the row, else at the end)
+    q = s["chapters"][c - 1]["paragraphs"][p - 1]["shots"]
+    q.insert(len(q) if k is None else k - 1, {**x, "at": at})
+more(3, 2, "The United States took", photo("Loading copper, Houghton, Michigan, c1905.jpg", "Loading copper at Houghton, around 1905"))
+del shot(3, 7, 1)["now"]  # then and now: the workers' houses, not the stamp mill
+more(3, 7, "it had put up", {**photo("", "Calumet, around 1900"), "photo": MEDIA + "calumet1900.jpg", "now": {
+    "lon": -88.452, "lat": 47.247, "span": 0.045, "at": "a hospital and a", "label": "CALUMET", "then": "C. 1900", "date": "2025-06-01/2025-09-15"}})
+shot(3, 8, 1)["at"] = "sixty-three men died in"
+more(3, 8, 0, photo("Calumet and hecla no 2.jpg", "Miners at Calumet and Hecla's No. 2 shaft, around 1906"), 1)
+street = shot(7, 2, 1)  # Houghton's main street in 1906 and today: "the shape it has today"
+street["now"]["at"] = "copper mines had already"
+put(6, 8, 1, street)
+s["chapters"][6]["paragraphs"][1]["shots"] = [
+    photo("Michigan Technological University - Michigan Tech (29562610467).jpg", "Michigan Tech, Houghton", photo_wide=0.4),
+    {"type": "stat", "at": "about six thousand more", "stat": {"value": "6,000", "label": "more people aged 25 to 34 left than came, every decade", "source": "Michigan Tech"}},
+    {**photo('Historic Walking Tour of Downtown Calumet with a Ranger (f7ccb134-1dd8-b71b-0b13-a83c26c7c683).jpg', "Downtown Calumet", photo_wide=0.5, photo_restore=True), "at": "The peninsula gained people"}]
+s["chapters"][7]["paragraphs"][4]["shots"] = [
+    photo("Colorful aurora borealis (Unsplash).jpg", "Northern lights at Houghton", photo_wide=0.7),
+    {**photo("Copper Harbor Michigan-20251123.jpg", "Copper Harbor in November"), "at": "the lake and the"}]
+# A number on an empty dark ground says less than it could: the fitting photograph behind it, dark and soft (pipeline/backdrop.py).
+for (c, p, k), name, crop in (
+        ((3, 3, 2), "Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg", None), ((3, 5, 1), "Calumet and Hecla smelters, Lake Linden, Mich..jpg", None),
+        ((3, 11, 2), MEDIA + "calumet1900.jpg", None), ((3, 13, 3), "Quincy 2 Shaft-Rockhouse Interior (32968de5-e6cb-45ec-a970-2e5100f4e6b7).jpg", None),
+        ((4, 4, 1), "Lower Harbor Ore Dock, 2025.jpg", None), ((4, 6, 3), "Fayette Blast Furnace Complex.jpg", None), ((4, 8, 2), MATCH, None),
+        ((4, 10, 3), "North Country Scenic Trail Hiawatha National Forest.jpg", None), ((5, 1, 2), "Lake Superior - Whitefish Point (15437931986).jpg", None),
+        ((5, 2, 2), CHURCHES, None), ((5, 3, 1), None, [0.112, 0.42, 0.486, 0.80]), ((5, 4, 2), "Soo Locks 2020-09-06.jpg", None),
+        ((6, 7, 2), "Marquette Harbor Lighthouse in January 2025.jpg", None), ((7, 3, 2), "B-52H Nemesis Nose Art.jpeg", None),
+        ((7, 6, 1), "Portage Lake on the Keweenaw Waterway, Michigan.jpg", None), ((7, 7, 2), "Pictured Rocks National Lakeshore, Michigan.jpg", None),
+        ((7, 9, 1), "Michigan State Capitol Building.jpg", None)):
+    x = shot(c, p, k)
+    if x["type"] != "stat":  # the numbering of the opening of a paragraph changed above: the paragraph's own number card
+        x = next(y for y in s["chapters"][c - 1]["paragraphs"][p - 1]["shots"] if y["type"] == "stat")
+    if name:
+        x["backdrop"] = name if name.startswith("repo:") else "File:" + name
+    if crop:
+        x["backdrop_crop"] = crop
+
 s["youtube"].update(title=s["title"], title_candidates=[s["title"], "Why Almost Nobody Lives in Michigan's Upper Peninsula", "Where Did Michigan's Copper Fortune Go?"], description=(
     "In 1843 a single lump of pure copper, about 3,700 pounds, came out of the woods of Michigan's Upper Peninsula. From 1845 to 1887, no region in the United "
     "States produced more copper. Today only about 3 percent of Michigan's people live there. In 1910 it was about a ninth, and the winters were just as long. So "

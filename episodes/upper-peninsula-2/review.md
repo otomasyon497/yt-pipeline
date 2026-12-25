@@ -49,3 +49,9 @@ look at every shot again, then the full render.
 - [x] 5:44 year chip "1968" on today's warehouse; 7:04 cut lettering at the postcard's foot; 7:27 locator shows Canada
 - [x] captions on the picture: 12:18 (mast), 14:46, 17:03, 17:26, 17:42 -> framed or shorter; 16:47 purple -> photo_unfade
 - [x] question card and tags must be gone before the next shot fades in (2:32, 16:35) -> renderer
+
+## Third look (stills of run 51822536694, 20:57): mended
+- [x] water of close pictures one even blue by the water map (Fayette 8:16, Mackinac Bridge 13:28 with a green rim, Houghton canal), pits keep their turquoise
+- [x] woods of aerial photographs without the blue haze also where it was strong (Seney 8:56, Negaunee 6:53, White Pine 5:50)
+- [x] satellite days keep their own summer colour (no pull to the year's brown median), one light per map
+- [x] 4:21 year chip off, 4:58 funeral card without its border and handwriting, 5:20 one marker, 5:29 shaft house behind 9,300 FEET, 6:28 quiet name, 12:29 both halves right of the title

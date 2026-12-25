@@ -1053,7 +1053,6 @@
        "type": "photo",
        "at": "In July 1913, thousands",
        "photo": "File:Tamarack no. 5, Calumet, Mich. c1900-1910.jpg",
-       "year": 1913,
        "on_screen_text": "Tamarack mine, shaft no. 5, Calumet"
       },
       {
@@ -1145,7 +1144,13 @@
        "type": "photo",
        "at": 0,
        "photo": "File:Funeral for victims of the Italian Hall Disaster, Calumet, Michigan, December 24, 1913 (NBY 1378).jpg",
-       "on_screen_text": "Funeral for the Italian Hall victims, Calumet"
+       "on_screen_text": "Funeral for the Italian Hall victims, Calumet",
+       "photo_crop": [
+        0.025,
+        0.04,
+        0.975,
+        0.8
+       ]
       },
       {
        "type": "stat",
@@ -1234,13 +1239,6 @@
             "kind": "site",
             "label": "Quincy Mine",
             "icon": "mine"
-           },
-           {
-            "name": "Houghton",
-            "lon": -88.569,
-            "lat": 47.122,
-            "kind": "city",
-            "label": "Houghton"
            }
           ]
          }
@@ -1266,7 +1264,7 @@
         "label": "Quincy's No. 2 shaft, following the copper down at a slant",
         "source": "ASME landmark no. 96"
        },
-       "backdrop": "File:Quincy 2 Shaft-Rockhouse Interior (32968de5-e6cb-45ec-a970-2e5100f4e6b7).jpg"
+       "backdrop": "File:Shaft No. 2, Quincy Copper Mine, Hancock, Mich..jpg"
       },
       {
        "type": "photo",
@@ -1507,7 +1505,7 @@
            "span": 12.512
           },
           "highlight": [
-           "file:copper3.geojson@red"
+           "file:copper3.geojson@red:quiet"
           ]
          },
          {
@@ -2911,7 +2909,7 @@
         "steps": [
          {
           "view": {
-           "lon": -87.899,
+           "lon": -89.7,
            "lat": 44.388,
            "span": 21.6
           },

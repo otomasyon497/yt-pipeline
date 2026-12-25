@@ -13,6 +13,8 @@ import os
 import time
 from pathlib import Path
 
+import math
+
 import numpy as np
 import requests
 from PIL import Image, ImageEnhance, ImageFilter
@@ -78,33 +80,76 @@ def _bright(img: Image.Image, land: np.ndarray | None) -> Image.Image:
     return Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), "RGB")
 
 
-def daylight(img: Image.Image, water: Image.Image | None = None, aerial: bool = False) -> Image.Image:
-    """Close satellite and aerial pictures of the bright look (script.map_light): one fixed curve for all of them, so a zoom
-    never changes its light. Dark woods are lifted and lose their neon green, water (mask `water`, white = water) becomes one
-    clear blue, bright ground hardly changes. aerial: a NAIP photograph, whose woods carry a blue cast (White Pine looked
-    like a lake, 2026-12-25); its lakes were already evened out (worldcover.even_water). Alpha stays."""
+DAY_LIGHT = 0.30  # brightness (0..1) the middle of a close satellite picture gets in the bright look
+
+
+def daylight_lift(img: Image.Image) -> float:
+    """The strength of daylight() that brings this picture's middle brightness to DAY_LIGHT. Taken once per map, from its
+    widest picture, so that a zoom never changes its light."""
+    small = np.asarray(img.convert("RGBA").resize((320, 180), Image.BILINEAR), dtype=np.float32) / 255.0
+    lum = (small[..., 0] * 0.3 + small[..., 1] * 0.59 + small[..., 2] * 0.11)[small[..., 3] > 0.9]
+    mid = float(np.median(lum)) if lum.size > 500 else 0.25
+    return float(np.clip(math.log(1 - DAY_LIGHT) / math.log(1 - min(max(mid, 0.02), 0.6)), 1.0, 2.6))
+
+
+def daylight(img: Image.Image, water: Image.Image | None = None, aerial: bool = False, lift: float | None = None,
+             plants: Image.Image | None = None) -> Image.Image:
+    """Close satellite and aerial pictures of the bright look (script.map_light). `lift` (daylight_lift) raises the light,
+    dark parts more than bright ones, the colours keep their hue; dark woods lose their neon green; water (mask `water`,
+    white = water) becomes one clear blue. aerial: a NAIP photograph, whose woods carry a blue cast (White Pine looked like a
+    lake, 2026-12-25); its lakes were already evened out (worldcover.even_water). plants: only for the year's median
+    (WorldCover), where a wood that is bare half the year came out reddish brown (West Virginia, 2026-12-25): summer green
+    again. Alpha stays."""
     rgba = img.convert("RGBA")
     a = np.asarray(rgba, dtype=np.float32)[..., :3] / 255.0
     r, g, b = a[..., 0:1], a[..., 1:2], a[..., 2:3]
     lum = r * 0.3 + g * 0.59 + b * 0.11
-    up = np.minimum(lum ** 0.62 * 1.04, 1 - (1 - lum) * 0.92)
+    if aerial or lift is None:
+        up = np.minimum(lum ** 0.62 * 1.04, 1 - (1 - lum) * 0.92)
+    else:
+        up = 1 - (1 - lum) ** lift
     out = a * (up / np.maximum(lum, 1e-3))
     grey = out.mean(axis=2, keepdims=True)
     neon = np.clip((g - np.maximum(r, b)) / np.maximum(g, 1e-3) * 1.6 - 0.35, 0, 1)  # how far green stands alone
     out = grey + (out - grey) * (1.1 - 0.5 * neon) + np.array([0.05, 0.02, 0.0], dtype=np.float32) * neon
+    full = lambda m, blur: np.asarray(m.convert("L").resize(rgba.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur)),
+                                      dtype=np.float32)[..., None] / 255.0
+    if water is not None:  # gaps of the map inside a lake (a cloud, a glint): filled where the picture shows water, never an island
+        from scipy.ndimage import binary_fill_holes
+        m = np.asarray(water.convert("L")) > 127
+        gap = binary_fill_holes(m) & ~m
+        if gap.any() and m.any():
+            q = np.asarray(rgba.convert("RGB").resize(water.size, Image.BILINEAR), dtype=np.float32) / 255.0
+            like = (np.abs(q - np.median(q[m], axis=0)).max(axis=2) < 0.14) & (q[..., 2] > 0.92 * q[..., 1])
+            water = Image.fromarray(((m | (gap & like)) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))
+    paint = water
     if aerial:  # the haze's blue leaves the woods, the same green on every flight; judged on a soft copy, so that the
-        # shadows between the trees go with the wood, while lakes and pit water (hardly any red) keep their colour
+        # shadows between the trees go with the wood. Water is known from the map (mask), not guessed from its colour.
         s = np.asarray(rgba.convert("RGB").filter(ImageFilter.GaussianBlur(3)), dtype=np.float32) / 255.0
-        sr, sg, sb = s[..., 0:1], np.maximum(s[..., 1:2], 1e-3), s[..., 2:3]
-        wood = np.clip((sr / sg - 0.43) / 0.06, 0, 1) * np.clip((1.03 - sr / sg) / 0.08, 0, 1) * np.clip((1.2 - sb / sg) / 0.1, 0, 1)
+        wood = np.clip((0.99 - s[..., 0:1] / np.maximum(s[..., 1:2], 1e-3)) / 0.06, 0, 1)
+        if water is not None:
+            wood = wood * (1 - full(water.filter(ImageFilter.MaxFilter(9)), 2.0))  # no green rim along a shore
+            big = water.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(11))
+            paint = big if np.asarray(big).mean() > 25 else None  # a tenth of the view: a lake; mine pits keep their turquoise
         og = out[..., 1:2]
         out[..., 2:3] += wood * 0.85 * (np.minimum(out[..., 2:3], 0.7 * og) - out[..., 2:3])
         out[..., 0:1] += wood * 0.5 * (np.maximum(out[..., 0:1], 0.72 * og) - out[..., 0:1])
-    elif water is not None:
-        wet = water.convert("L").resize(rgba.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(1.5))
-        wet = np.asarray(wet, dtype=np.float32)[..., None] / 255.0
-        clear = np.array([0.07, 0.24, 0.44], dtype=np.float32) + lum * np.array([0.6, 1.0, 1.1], dtype=np.float32)
-        out = out * (1 - wet) + (0.22 * out + 0.78 * clear) * wet
+    elif plants is not None:
+        p, l2 = full(plants, 1.0), out[..., 0:1] * 0.3 + out[..., 1:2] * 0.59 + out[..., 2:3] * 0.11
+        out = out * (1 - 0.8 * p) + l2 * np.array([0.78, 1.17, 0.62], dtype=np.float32) * 0.8 * p
+    if paint is not None:
+        wet = full(paint, 1.5)
+        core = wet[..., 0] > 0.9
+        if core.any():  # one even blue: the days' and flights' different water comes together, a bridge or a boat stays bright
+            mid = min(float(np.median(lum[core])), 0.3)
+            d = lum - mid
+            calm = mid + 0.3 * d + 0.7 * np.maximum(d - 0.16, 0)
+            clear = np.array([0.07, 0.24, 0.44], dtype=np.float32) + calm * np.array([0.6, 1.0, 1.1], dtype=np.float32)
+            out = out * (1 - wet) + (0.12 * out + 0.88 * clear) * wet
+    # bare ground beside deep green woods reads pink: a red-blue cast (green the weakest) goes to a sandy tone
+    cast = np.clip((np.minimum(out[..., 0:1], out[..., 2:3] * 1.12) - out[..., 1:2]) / 0.05, 0, 1)
+    out[..., 1:2] += cast * 0.75 * (out[..., 0:1] * 0.9 - out[..., 1:2])
+    out[..., 2:3] += cast * 0.75 * (out[..., 0:1] * 0.74 - out[..., 2:3])
     done = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB").convert("RGBA")
     done.putalpha(rgba.getchannel("A"))
     return done

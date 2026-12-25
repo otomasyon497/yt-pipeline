@@ -167,10 +167,22 @@ shot(8, 1, 3)["photo_unfade"] = True
 shot(4, 3, 2)["map"]["steps"][1]["view"]["span"] = 0.31  # one kind of picture in both steps (below 0.3: aerial photograph)
 for c, p, k in ((6, 3, 1), (8, 1, 5)):  # the postcard's own lettering stood cut in half at the top edge
     shot(c, p, k)["photo_crop"] = [0.008, 0.135, 0.992, 0.985]
+# Third look (stills of 20:57)
+shot(3, 8, 3).pop("year", None)  # the photograph is of 1900-1910, the strike of 1913
+shot(3, 11, 1)["photo_crop"] = [0.025, 0.04, 0.975, 0.80]  # without the card's torn edge and its handwriting (74 victims, today 73)
+quincy = shot(3, 13, 1)["map"]["steps"][0]
+quincy["places"] = [x for x in quincy["places"] if x["name"] != "Houghton"]  # two markers on one spot
+for q in s["chapters"][2]["paragraphs"][16:]:  # the counties' long name stood across the map
+    for x in q["shots"]:
+        for st in (x.get("map") or {}).get("steps", []):
+            st["highlight"] = [h + ":quiet" if h.startswith("file:copper3") and not h.endswith(":quiet") else h for h in st.get("highlight", [])] or None
+            if st["highlight"] is None:
+                st.pop("highlight")
+shot(6, 1, 1)["map"]["steps"][0]["view"]["lon"] = -89.7  # both halves right of the chapter's title
 # A number on an empty dark ground says less than it could: the fitting photograph behind it, dark and soft (pipeline/backdrop.py).
 for (c, p, k), name, crop in (
         ((3, 3, 2), "Gfp-michigan-fort-wilkens-state-park-row-of-houses.jpg", None), ((3, 5, 1), "Calumet and Hecla smelters, Lake Linden, Mich..jpg", None),
-        ((3, 11, 2), MEDIA + "calumet1900.jpg", None), ((3, 13, 3), "Quincy 2 Shaft-Rockhouse Interior (32968de5-e6cb-45ec-a970-2e5100f4e6b7).jpg", None),
+        ((3, 11, 2), MEDIA + "calumet1900.jpg", None), ((3, 13, 3), "Shaft No. 2, Quincy Copper Mine, Hancock, Mich..jpg", None),
         ((4, 4, 1), "Lower Harbor Ore Dock, 2025.jpg", None), ((4, 6, 3), "Fayette Blast Furnace Complex.jpg", None), ((4, 8, 2), MATCH, None),
         ((4, 10, 3), "North Country Scenic Trail Hiawatha National Forest.jpg", None), ((5, 1, 2), "Lake Superior - Whitefish Point (15437931986).jpg", None),
         ((5, 2, 2), CHURCHES, None), ((5, 3, 1), None, [0.112, 0.42, 0.486, 0.80]), ((5, 4, 2), "Soo Locks 2020-09-06.jpg", None),

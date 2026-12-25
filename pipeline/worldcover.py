@@ -243,15 +243,18 @@ def mosaic(unit_box, px_width: int, out: Path, layer: str, feather=None, mask=No
     return {"src": out.name, "x0": x0, "y0": y0, "x1": x1, "y1": y1, "layer": layer, "px": width, "source": "worldcover"}
 
 
-def water_mask(unit_box, width: int = 1280) -> Image.Image | None:
-    """White = open water, by the composite (near infrared darker than green); None without data. For the bright look (gibs.daylight)."""
-    got = render(unit_box, width, finest=1, bands=(2, 4, 4), raw=True)
+def masks(unit_box, width: int = 1280) -> tuple[Image.Image | None, Image.Image | None]:
+    """(open water, plants), white = yes, by the composite's bands (green / near infrared / red); None without data.
+    For the bright look (gibs.daylight)."""
+    got = render(unit_box, width, finest=1, bands=(1, 2, 4), raw=True)
     if got is None:
-        return None
+        return None, None
     refl, share = got
-    g, n = refl[..., 0], refl[..., 1]
+    r, g, n = refl[..., 0], refl[..., 1], refl[..., 2]
     water = ((g - n) / (g + n + 1e-6) > 0.12) & (share > 0.5)
-    return Image.fromarray((water * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+    plants = np.clip(((n - r) / (n + r + 1e-6) - 0.35) / 0.2, 0, 1) * (share > 0.5) * ~water
+    soft = lambda m: Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5))
+    return soft(water), soft(plants)
 
 
 def even_water(img: Image.Image, unit_box) -> Image.Image:

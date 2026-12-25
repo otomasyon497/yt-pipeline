@@ -1209,7 +1209,7 @@ def _match_file(r: dict, out_dir: Path) -> None:
     path = out_dir / r["src"]
     box = (r["x0"], r["y0"], r["x1"], r["y1"])
     img = worldcover.match(Image.open(path).convert("RGBA"), box, WC_MATCH)
-    if r.get("source") == "naip":
+    if r.get("source") == "naip" and not bright():  # the bright look paints its lakes itself (gibs.daylight)
         img = worldcover.even_water(img, box)
     img.save(path, "WEBP", quality=88, method=4)
 
@@ -1223,11 +1223,14 @@ def bright() -> bool:
     return os.environ.get("MAP_LIGHT") == "bright"
 
 
-def _daylight_file(r: dict, out_dir: Path) -> None:
-    """gibs.daylight on a saved close picture in place (script.map_light "bright")."""
+def _daylight_file(r: dict, out_dir: Path, lift: float | None = None, painted: bool = True) -> None:
+    """gibs.daylight on a saved close picture in place (script.map_light "bright"). lift: the light of its map (daylight_lift
+    of the widest picture); painted=False leaves the water as it is (an old Landsat day: its lakes were others)."""
     path, aerial = out_dir / r["src"], r.get("source") == "naip"
-    water = None if aerial else worldcover.water_mask((r["x0"], r["y0"], r["x1"], r["y1"]))
-    gibs.daylight(Image.open(path), water, aerial).save(path, "WEBP", quality=88, method=4)
+    img = Image.open(path)
+    water, plants = worldcover.masks((r["x0"], r["y0"], r["x1"], r["y1"])) if painted else (None, None)
+    gibs.daylight(img, water, aerial, lift if lift else gibs.daylight_lift(img),
+                  plants if r.get("source") == "worldcover" else None).save(path, "WEBP", quality=88, method=4)
 
 
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
@@ -1481,7 +1484,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                                          f"date window 'YYYY-MM-DD/YYYY-MM-DD'")
                 if c["start"] >= 0 and day and "/" in day and len(r.get("dates", [])) == 1:
                     stop_day.setdefault(day, r["dates"][0])
-                if in_wc and (_season_or_recent(day) or c["start"] < 0 and day and day.split("/")[0] == day.split("/")[-1]):
+                if in_wc and not bright() and (_season_or_recent(day) or c["start"] < 0 and day and day.split("/")[0] == day.split("/")[-1]):
                     _match_file(r, out_dir)  # in the composite's light: no change of colour as it fades in
                 rasters.append(r)
         # The renderer draws narrower images on top. A composite above a Sentinel-2 day (or a NAIP photo) that already
@@ -1513,9 +1516,11 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
         globe["land"] = encode_lonlat_land()
 
     if bright():
-        for r in rasters:
-            if r["layer"] == "s2":  # every close picture of the block, after they were matched to each other
-                _daylight_file(r, out_dir)
+        close = [r for r in rasters if r["layer"] == "s2"]
+        far = max((r for r in close if r.get("source") != "naip"), key=lambda r: r["x1"] - r["x0"], default=None)
+        lift = gibs.daylight_lift(Image.open(out_dir / far["src"])) if far else None
+        for r in close:  # one light for the whole map
+            _daylight_file(r, out_dir, lift)
 
     safe_bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
     data = {
@@ -1617,6 +1622,7 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
     """Fetch the before/after images of a compare element (same box; Sentinel-2 mosaics share one tone curve)."""
     bx = view_box(item.pop("cam"), 1.5)
     source = item.get("source", "sentinel-2")  # kept in the JSON: the sharpness check reads it (run.py mapcheck)
+    sheet = any(str(item[side]).startswith("topo:") for side in ("before", "after"))  # an old map keeps its paper
     for side, label in (("before", "labelBefore"), ("after", "labelAfter")):
         out = out_dir / f"{block_id}_cmp{n}_{side}.webp"
         r, error = None, ""
@@ -1655,6 +1661,10 @@ def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan
             raise RuntimeError(f"compare: no usable {source} image for {item[side]} in {block_id}{why}")
         item[label] = item[label] or _month_label(r.pop("dates", []))
         item[side] = r
+    if bright() and source in ("landsat", "sentinel-2") and not sheet:
+        lift = gibs.daylight_lift(Image.open(out_dir / item["before"]["src"]))
+        for side in ("before", "after"):  # the same light on both sides: only the ground may differ
+            _daylight_file(item[side], out_dir, lift, painted=False)
     return True
 
 

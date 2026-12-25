@@ -261,7 +261,7 @@ def now_view(uid: str, now) -> tuple[dict | None, str | None]:
             if maps.bright():
                 maps._daylight_file(r, PUBLIC_MEDIA)
             return {"src": r["src"], "year": str(max(r["years"])), "credit": naip.CREDIT}, None
-    r = sentinel.mosaic(box, 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
+    r = sentinel.clear_mosaic(box, 2048, PUBLIC_MEDIA / f"{uid}_now.webp", now.date)
     if r is None:
         return None, f"no clear Sentinel-2 view for 'now' at {now.lon}, {now.lat}"
     if maps.bright():

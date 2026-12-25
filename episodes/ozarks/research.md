@@ -66,3 +66,17 @@ HRS = Donald L. Stevens, "A Homeland and a Hinterland: The Current and Jacks For
 ## 6. Still to look up
 - Lead: Viburnum Trend share of US lead. Picher, Oklahoma. Bald Knobbers. "The Shepherd of the Hills" 1907 -> Branson. Dogpatch USA.
 - North-west Arkansas is growing fast: the honest frame is "the middle is empty, the edges boom".
+
+## Opened on 25 December, 21:40 (these replace the [S] marks above)
+- Missouri Lumber and Mining Company [OK, en.wikipedia.org/wiki/Missouri_Lumber_and_Mining_Company]: incorporated 1880; Grandin from about 1888 (railroad June 1888); 2,500-3,000 people at the peak; just under 66 million board feet in 1901 (capacity 75 million);
+  "largest in the world by capacity in 1900 and 1901" is a cited ranking there, "largest in the country" a newspaper's own claim of 1894. Say it with the source's words: "ranked as". About 100,000 acres in Carter County. Mill gone about 1909-1910. Grandin in 2020: 226 people.
+- The gravel [OK, mdc.mo.gov/magazines/conservationist/1996-08/gravel-river, Alex Primm]: USGS researcher Robb Jacobson, report of 1994 with the Missouri Department of Conservation: open-range grazing until the 1950s was "primarily responsible"; logging and burning only as background; the worst until about 1950, recovering since.
+- Irish Wilderness [OK, en.wikipedia.org/wiki/Irish_Wilderness + John_Joseph_Hogan]: founded 1858 by Father John Joseph Hogan, mostly Irish people from St. Louis, about forty families by the spring of 1859; between both armies and bandits in the Civil War; by the end of 1863 destroyed, all fled or dead; how many died is not known.
+  Wilderness by law since 21 May 1984 (Public Law 98-289); the page gives both 16,227 and 16,277 acres: say "about 16,000 acres".
+- Grand Gulf [OK, en.wikipedia.org/wiki/Grand_Gulf_State_Park_(Missouri), source Beveridge 1980]: a cave whose roof fell in, almost a mile long, up to 130 feet deep; dye put in there comes out 1 to 4 days later at Mammoth Spring, Arkansas, nine miles away. The school project of 1968: still only [S] (mostateparks.com 403, hmdb.org 403): leave it out unless a source opens.
+- Mammoth Spring [OK, en.wikipedia.org/wiki/Mammoth_Spring_State_Park]: 9.78 million gallons an hour, 58 degrees Fahrenheit all year.
+- Buffalo [OK, encyclopediaofarkansas.net/entries/buffalo-national-river-7]: first national river of the country, 1 March 1972 (Public Law 92-237); residents could stay up to 25 years; easements in Boxley and Richland Valleys; 94,293 acres (2022), 135 of 150 miles.
+- Bagnell Dam [OK, en.wikipedia.org/wiki/Lake_of_the_Ozarks + Linn_Creek,_Missouri]: begun 8 August 1929, finished April 1931, Union Electric of St. Louis; 54,000 acres, 1,150 miles of shore; Linn Creek, county seat since 1855, taken down and drowned, the seat went to the new town of Camdenton (1931).
+  How many people had to move: not on the page. "More than 20 towns" is a legend, about eight is nearer the truth.
+- Scenic Riverways [OK, en.wikipedia.org/wiki/Ozark_National_Scenic_Riverways]: Act of Congress, 27 August 1964, 80,000 acres.
+- NOT opened: encyclopediaofarkansas.net pages on Norfork and Bull Shoals (404). Next try: swl.usace.army.mil (Little Rock District), nps/npshistory, the Baxter County Historical Society.

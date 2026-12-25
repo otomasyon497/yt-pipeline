@@ -1,0 +1,143 @@
+{
+ "text": "By the time the bridge opened, most of the old copper mines had already closed. The peninsula had settled into the shape it has today.",
+ "text_hash": "328db40d2c1a0326",
+ "words": [
+  [
+   "By",
+   0.0,
+   0.16
+  ],
+  [
+   "the",
+   0.24,
+   0.32
+  ],
+  [
+   "time",
+   0.44,
+   0.56
+  ],
+  [
+   "the",
+   0.6,
+   0.64
+  ],
+  [
+   "bridge",
+   0.72,
+   0.96
+  ],
+  [
+   "opened,",
+   1.04,
+   1.68
+  ],
+  [
+   "most",
+   1.8,
+   1.92
+  ],
+  [
+   "of",
+   2.0,
+   2.04
+  ],
+  [
+   "the",
+   2.08,
+   2.16
+  ],
+  [
+   "old",
+   2.24,
+   2.32
+  ],
+  [
+   "copper",
+   2.4,
+   2.72
+  ],
+  [
+   "mines",
+   2.8,
+   3.04
+  ],
+  [
+   "had",
+   3.12,
+   3.28
+  ],
+  [
+   "already",
+   3.44,
+   3.6
+  ],
+  [
+   "closed.",
+   3.68,
+   4.36
+  ],
+  [
+   "The",
+   4.56,
+   4.64
+  ],
+  [
+   "peninsula",
+   4.72,
+   5.2
+  ],
+  [
+   "had",
+   5.28,
+   5.44
+  ],
+  [
+   "settled",
+   5.52,
+   5.76
+  ],
+  [
+   "into",
+   5.84,
+   6.0
+  ],
+  [
+   "the",
+   6.04,
+   6.08
+  ],
+  [
+   "shape",
+   6.24,
+   6.48
+  ],
+  [
+   "it",
+   6.52,
+   6.56
+  ],
+  [
+   "has",
+   6.64,
+   6.8
+  ],
+  [
+   "today.",
+   6.88,
+   7.36
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.36,
+ "request_id": "BWSKW9iTn7FhxHKD3k0b",
+ "made": 1797104016
+}

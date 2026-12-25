@@ -124,7 +124,7 @@ def main() -> None:
         graph.append(f"[{k}:v]trim=start_frame={p['from'] - early}:end_frame={p['to'] - early},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[v{k}]")
     tail = "scale=3840:2160:flags=lanczos" if a.big else "null"
     graph.append("".join(f"[v{k}]" for k in range(len(parts))) + f"concat=n={len(parts)}:v=1:a=0,fps={FPS},{tail}[v]")
-    code = ["-c:v", "hevc_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-tag:v", "hvc1"] if a.big else ["-c:v", "libx264", "-preset", "medium", "-crf", "16"]
+    code = ["-c:v", "hevc_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-tag:v", "hvc1"] if a.big else (["-c:v", "libx264", "-preset", "medium", "-crf", "16"] if total < 3000 else ["-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "15", "-b:v", "0", "-bf", "2"])
     subprocess.run([*cmd, "-i", str(wav), "-filter_complex", ";".join(graph), "-map", "[v]", "-map", f"{len(parts)}:a", *code, "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(out)], check=True)
     wav.unlink()

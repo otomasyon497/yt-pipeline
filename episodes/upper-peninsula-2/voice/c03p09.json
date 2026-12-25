@@ -1,0 +1,133 @@
+{
+ "text": "The governor sent in the entire Michigan National Guard, more than two thousand five hundred soldiers. The strike dragged on into the winter.",
+ "text_hash": "60f30030b4cdb97b",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "governor",
+   0.2,
+   0.56
+  ],
+  [
+   "sent",
+   0.64,
+   0.88
+  ],
+  [
+   "in",
+   0.96,
+   1.04
+  ],
+  [
+   "the",
+   1.08,
+   1.12
+  ],
+  [
+   "entire",
+   1.2,
+   1.76
+  ],
+  [
+   "Michigan",
+   1.84,
+   2.24
+  ],
+  [
+   "National",
+   2.32,
+   2.72
+  ],
+  [
+   "Guard,",
+   2.8,
+   3.44
+  ],
+  [
+   "more",
+   3.52,
+   3.6
+  ],
+  [
+   "than",
+   3.68,
+   3.92
+  ],
+  [
+   "two",
+   4.0,
+   4.08
+  ],
+  [
+   "thousand",
+   4.24,
+   4.64
+  ],
+  [
+   "five",
+   4.8,
+   5.04
+  ],
+  [
+   "hundred",
+   5.12,
+   5.52
+  ],
+  [
+   "soldiers.",
+   5.6,
+   6.44
+  ],
+  [
+   "The",
+   6.72,
+   6.8
+  ],
+  [
+   "strike",
+   6.88,
+   7.2
+  ],
+  [
+   "dragged",
+   7.36,
+   7.76
+  ],
+  [
+   "on",
+   7.84,
+   8.08
+  ],
+  [
+   "into",
+   8.16,
+   8.32
+  ],
+  [
+   "the",
+   8.4,
+   8.44
+  ],
+  [
+   "winter.",
+   8.48,
+   9.12
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.12,
+ "request_id": "YYdOStdwIOkw7ocJYyJq",
+ "made": 1797103840
+}

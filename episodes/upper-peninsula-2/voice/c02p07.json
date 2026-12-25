@@ -1,0 +1,133 @@
+{
+ "text": "So put yourself in 1836. Would you rather have the busy harbor at Toledo, or a huge, wild peninsula far to the north?",
+ "text_hash": "bf4611f6a620988b",
+ "words": [
+  [
+   "So",
+   0.0,
+   0.24
+  ],
+  [
+   "put",
+   0.32,
+   0.4
+  ],
+  [
+   "yourself",
+   0.52,
+   0.88
+  ],
+  [
+   "in",
+   0.96,
+   1.12
+  ],
+  [
+   "1836.",
+   1.2,
+   2.88
+  ],
+  [
+   "Would",
+   2.96,
+   3.04
+  ],
+  [
+   "you",
+   3.08,
+   3.12
+  ],
+  [
+   "rather",
+   3.2,
+   3.44
+  ],
+  [
+   "have",
+   3.52,
+   3.68
+  ],
+  [
+   "the",
+   3.76,
+   3.92
+  ],
+  [
+   "busy",
+   4.08,
+   4.24
+  ],
+  [
+   "harbor",
+   4.32,
+   4.64
+  ],
+  [
+   "at",
+   4.72,
+   4.8
+  ],
+  [
+   "Toledo,",
+   4.88,
+   5.6
+  ],
+  [
+   "or",
+   5.64,
+   5.68
+  ],
+  [
+   "a",
+   5.76,
+   5.92
+  ],
+  [
+   "huge,",
+   6.0,
+   6.56
+  ],
+  [
+   "wild",
+   6.64,
+   6.96
+  ],
+  [
+   "peninsula",
+   7.08,
+   7.6
+  ],
+  [
+   "far",
+   7.76,
+   8.0
+  ],
+  [
+   "to",
+   8.08,
+   8.16
+  ],
+  [
+   "the",
+   8.2,
+   8.24
+  ],
+  [
+   "north?",
+   8.32,
+   8.8
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.8,
+ "request_id": "nBMGTG5U8R9Ge981ksgh",
+ "made": 1797103797
+}

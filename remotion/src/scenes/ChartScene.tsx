@@ -40,7 +40,8 @@ const num = (v: number, dec = 0, keep = false) => {
 	const d = Math.abs(v) >= 1000 && !keep ? 0 : dec;
 	return (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 };
-const fmt = (v: number, unit: string, dec = 0, keep = false) => `${num(v, dec, keep)}${unit}`;
+// A unit that is a word or a measure stands apart from its number ("88,098 people", "12 km²"); % and the like do not.
+const fmt = (v: number, unit: string, dec = 0, keep = false) => `${num(v, dec, keep)}${/^[\p{L}\d]/u.test(unit) ? ' ' : ''}${unit}`;
 
 // ---- Label layout. Close years on a true time axis (2020 and 2025 out of 1900-2025) used to print over each other,
 // and values over each other and under the line (user, Far West Texas 2026-12-19). tools/chart_check.py shows every chart.

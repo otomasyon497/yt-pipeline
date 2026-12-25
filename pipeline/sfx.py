@@ -28,6 +28,7 @@ BASE_DB = {"whoosh": -1.0, "whoosh_long": 0.0, "swoosh": -4.0, "pop": -5.0, "thu
 MIN_GAP = {"sting": 60.0, "pop": 0.12, "whoosh": 0.5, "swoosh": 0.4, "thump": 0.3, "hit": 1.0, "whoosh_long": 1.0, "ticks": 0.5,
            "air": 5.0, "paper": 3.0, "wind": 10.0}
 # Device sounds: loudness of the sound's body (RMS of its louder half) in dB relative to the narration's LUFS.
+FILM_DB = -9.0  # the sound of a film of our own, under the voice
 DEVICE_DB = {"air": -28.0, "paper": -30.0, "wind": -31.0}
 
 
@@ -203,6 +204,11 @@ def _body_db(kind: str) -> float:
 def sound(kind: str) -> np.ndarray:
     if kind == "sting":
         return _sting()
+    if kind.startswith("file:"):  # a film of our own that brings its sound along (tools/slab_film.py)
+        x, rate = sf.read(kind[5:], dtype="float64")
+        if rate != SR:
+            raise ValueError(f"{kind[5:]}: {rate} Hz, needs {SR}")
+        return x
     if kind == "air":  # the devices' soft whoosh: lower, slower and smoother than the flight whoosh
         return _whoosh(1.3, 0.5, 200, 1000, 360, seed=41, width=1.2)
     if kind == "paper":
@@ -265,10 +271,13 @@ def build_track(events: list[tuple[float, str, float]], total_sec: float, out_wa
             continue
         last[kind] = t
         db = SFX_LEVEL_DB + BASE_DB.get(kind, 0.0) + gain + shift
-        if kind in DEVICE_DB:  # by loudness against the measured narration
-            s = sound(kind) * 10 ** ((voice_lufs + DEVICE_DB[kind] + gain - _body_db(kind)) / 20)
-            if stereo:
+        level = FILM_DB if kind.startswith("file:") else DEVICE_DB.get(kind)
+        if level is not None:  # by loudness against the measured narration
+            s = sound(kind) * 10 ** ((voice_lufs + level + gain - _body_db(kind)) / 20)
+            if stereo and s.ndim == 1:
                 s = np.stack([s, s], axis=1)
+            elif not stereo and s.ndim == 2:
+                s = s.mean(axis=1)
         elif stereo and kind in EARSHOT:
             ids, offset = EARSHOT[kind]
             k = uses.get(kind, 0)

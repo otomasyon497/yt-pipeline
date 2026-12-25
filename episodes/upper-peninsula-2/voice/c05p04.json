@@ -1,0 +1,118 @@
+{
+ "text": "The lake also closes. Every winter, the Soo Locks shut from mid-January to late March, and the ore boats stop.",
+ "text_hash": "0cccf0358b5fc18e",
+ "words": [
+  [
+   "The",
+   0.0,
+   0.16
+  ],
+  [
+   "lake",
+   0.24,
+   0.56
+  ],
+  [
+   "also",
+   0.64,
+   0.96
+  ],
+  [
+   "closes.",
+   1.12,
+   1.84
+  ],
+  [
+   "Every",
+   2.08,
+   2.32
+  ],
+  [
+   "winter,",
+   2.4,
+   2.88
+  ],
+  [
+   "the",
+   2.92,
+   2.96
+  ],
+  [
+   "Soo",
+   3.04,
+   3.2
+  ],
+  [
+   "Locks",
+   3.28,
+   3.6
+  ],
+  [
+   "shut",
+   3.68,
+   3.92
+  ],
+  [
+   "from",
+   4.0,
+   4.16
+  ],
+  [
+   "mid-January",
+   4.24,
+   5.04
+  ],
+  [
+   "to",
+   5.12,
+   5.2
+  ],
+  [
+   "late",
+   5.28,
+   5.44
+  ],
+  [
+   "March,",
+   5.6,
+   6.16
+  ],
+  [
+   "and",
+   6.2,
+   6.24
+  ],
+  [
+   "the",
+   6.32,
+   6.4
+  ],
+  [
+   "ore",
+   6.48,
+   6.64
+  ],
+  [
+   "boats",
+   6.8,
+   6.96
+  ],
+  [
+   "stop.",
+   7.12,
+   7.68
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 7.68,
+ "request_id": "vyjzyCFWAD4szgAa75j4",
+ "made": 1797103952
+}

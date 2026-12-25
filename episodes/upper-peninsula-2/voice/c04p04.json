@@ -1,0 +1,98 @@
+{
+ "text": "In the locks' first hundred years, more than three billion tons of iron ore passed through.",
+ "text_hash": "d1db8de98eddf074",
+ "words": [
+  [
+   "In",
+   0.0,
+   0.16
+  ],
+  [
+   "the",
+   0.187,
+   0.213
+  ],
+  [
+   "locks'",
+   0.24,
+   0.64
+  ],
+  [
+   "first",
+   0.8,
+   0.96
+  ],
+  [
+   "hundred",
+   1.04,
+   1.36
+  ],
+  [
+   "years,",
+   1.52,
+   2.0
+  ],
+  [
+   "more",
+   2.08,
+   2.16
+  ],
+  [
+   "than",
+   2.24,
+   2.48
+  ],
+  [
+   "three",
+   2.56,
+   2.8
+  ],
+  [
+   "billion",
+   3.12,
+   3.52
+  ],
+  [
+   "tons",
+   3.6,
+   3.92
+  ],
+  [
+   "of",
+   4.0,
+   4.08
+  ],
+  [
+   "iron",
+   4.16,
+   4.4
+  ],
+  [
+   "ore",
+   4.48,
+   4.72
+  ],
+  [
+   "passed",
+   4.88,
+   5.04
+  ],
+  [
+   "through.",
+   5.2,
+   5.76
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 5.76,
+ "request_id": "bEGwMyxxVDHeSsZ0XjAY",
+ "made": 1797103897
+}

@@ -1,0 +1,133 @@
+{
+ "text": "Keweenaw County, at the very tip of the peninsula, had more than seven thousand people in 1910. Today it has about two thousand.",
+ "text_hash": "cd296475f2d40f64",
+ "words": [
+  [
+   "KEE-wuh-naw",
+   0.0,
+   0.56
+  ],
+  [
+   "County,",
+   0.76,
+   1.12
+  ],
+  [
+   "at",
+   1.2,
+   1.28
+  ],
+  [
+   "the",
+   1.4,
+   1.52
+  ],
+  [
+   "very",
+   1.68,
+   1.84
+  ],
+  [
+   "tip",
+   1.92,
+   2.08
+  ],
+  [
+   "of",
+   2.12,
+   2.16
+  ],
+  [
+   "the",
+   2.24,
+   2.32
+  ],
+  [
+   "peninsula,",
+   2.4,
+   3.04
+  ],
+  [
+   "had",
+   3.12,
+   3.2
+  ],
+  [
+   "more",
+   3.28,
+   3.36
+  ],
+  [
+   "than",
+   3.48,
+   3.6
+  ],
+  [
+   "seven",
+   3.68,
+   3.92
+  ],
+  [
+   "thousand",
+   4.08,
+   4.48
+  ],
+  [
+   "people",
+   4.56,
+   4.88
+  ],
+  [
+   "in",
+   4.92,
+   4.96
+  ],
+  [
+   "1910.",
+   5.04,
+   6.24
+  ],
+  [
+   "Today",
+   6.32,
+   6.8
+  ],
+  [
+   "it",
+   6.84,
+   6.88
+  ],
+  [
+   "has",
+   6.96,
+   7.04
+  ],
+  [
+   "about",
+   7.12,
+   7.44
+  ],
+  [
+   "two",
+   7.48,
+   7.52
+  ],
+  [
+   "thousand.",
+   7.68,
+   8.56
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 8.56,
+ "request_id": "Lffqs3HmRTMqhkbMBMey",
+ "made": 1797103871
+}

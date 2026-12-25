@@ -546,6 +546,9 @@ def prepare(slug: str, names_only: bool = False) -> None:
                                 else nps_media.fetch_video if src.film.lower().startswith("nps:")
                                 else commons.fetch_video)(src.film)
                 media_files[u["id"]] = f"{u['id']}.mp4"
+                own = path.with_suffix(".flac")
+                if own.exists():  # drawn by us, with its own sound beside it
+                    sfx_events.append((u["startFrame"] / FPS, f"file:{own}", 0.0))
                 crop = src.photo_crop
                 size = media.film_size(path, crop)  # a 4:3 film: whole, in a frame (user, 2026-12-22)
                 if size and not crop:

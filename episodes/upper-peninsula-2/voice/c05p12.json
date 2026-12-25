@@ -1,0 +1,103 @@
+{
+ "text": "But even in summer, simply getting to the Upper Peninsula took more patience than most people had.",
+ "text_hash": "f2a3877bfe13b285",
+ "words": [
+  [
+   "But",
+   0.0,
+   0.24
+  ],
+  [
+   "even",
+   0.32,
+   0.56
+  ],
+  [
+   "in",
+   0.64,
+   0.72
+  ],
+  [
+   "summer,",
+   0.8,
+   1.44
+  ],
+  [
+   "simply",
+   1.52,
+   2.0
+  ],
+  [
+   "getting",
+   2.16,
+   2.32
+  ],
+  [
+   "to",
+   2.36,
+   2.4
+  ],
+  [
+   "the",
+   2.48,
+   2.56
+  ],
+  [
+   "Upper",
+   2.64,
+   2.72
+  ],
+  [
+   "Peninsula",
+   2.8,
+   3.36
+  ],
+  [
+   "took",
+   3.48,
+   3.6
+  ],
+  [
+   "more",
+   3.76,
+   4.0
+  ],
+  [
+   "patience",
+   4.12,
+   4.48
+  ],
+  [
+   "than",
+   4.6,
+   4.72
+  ],
+  [
+   "most",
+   4.84,
+   4.96
+  ],
+  [
+   "people",
+   5.12,
+   5.28
+  ],
+  [
+   "had.",
+   5.36,
+   6.0
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.0,
+ "request_id": "Oa3L5d8QTJfI9S4WIWb2",
+ "made": 1797103984
+}

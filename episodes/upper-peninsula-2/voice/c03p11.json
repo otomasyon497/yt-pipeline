@@ -1,0 +1,133 @@
+{
+ "text": "No one ever found out who shouted. The strike ended in April 1914. By 1920, Houghton County had lost about sixteen thousand people.",
+ "text_hash": "2e198bc9cd0e6579",
+ "words": [
+  [
+   "No",
+   0.0,
+   0.24
+  ],
+  [
+   "one",
+   0.36,
+   0.48
+  ],
+  [
+   "ever",
+   0.56,
+   0.8
+  ],
+  [
+   "found",
+   0.88,
+   1.12
+  ],
+  [
+   "out",
+   1.2,
+   1.36
+  ],
+  [
+   "who",
+   1.44,
+   1.52
+  ],
+  [
+   "shouted.",
+   1.6,
+   2.4
+  ],
+  [
+   "The",
+   2.48,
+   2.56
+  ],
+  [
+   "strike",
+   2.76,
+   2.96
+  ],
+  [
+   "ended",
+   3.04,
+   3.36
+  ],
+  [
+   "in",
+   3.48,
+   3.6
+  ],
+  [
+   "April",
+   3.76,
+   3.92
+  ],
+  [
+   "1914.",
+   4.0,
+   5.44
+  ],
+  [
+   "By",
+   5.52,
+   5.6
+  ],
+  [
+   "1920,",
+   5.68,
+   6.64
+  ],
+  [
+   "HOH-tun",
+   6.72,
+   7.12
+  ],
+  [
+   "County",
+   7.2,
+   7.52
+  ],
+  [
+   "had",
+   7.6,
+   7.68
+  ],
+  [
+   "lost",
+   7.76,
+   8.0
+  ],
+  [
+   "about",
+   8.2,
+   8.4
+  ],
+  [
+   "sixteen",
+   8.56,
+   8.88
+  ],
+  [
+   "thousand",
+   9.12,
+   9.6
+  ],
+  [
+   "people.",
+   9.8,
+   10.4
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.4,
+ "request_id": "5id09yFbbaIQ8iD13JWw",
+ "made": 1797103849
+}

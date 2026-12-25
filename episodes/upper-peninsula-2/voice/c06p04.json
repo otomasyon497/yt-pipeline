@@ -1,0 +1,118 @@
+{
+ "text": "Back then, would you have waited eighteen hours in that line, or turned around and taken your vacation somewhere else?",
+ "text_hash": "f714fda04353d18b",
+ "words": [
+  [
+   "Back",
+   0.0,
+   0.32
+  ],
+  [
+   "then,",
+   0.4,
+   0.88
+  ],
+  [
+   "would",
+   0.96,
+   1.04
+  ],
+  [
+   "you",
+   1.12,
+   1.2
+  ],
+  [
+   "have",
+   1.28,
+   1.36
+  ],
+  [
+   "waited",
+   1.44,
+   1.76
+  ],
+  [
+   "eighteen",
+   1.92,
+   2.16
+  ],
+  [
+   "hours",
+   2.32,
+   2.64
+  ],
+  [
+   "in",
+   2.68,
+   2.72
+  ],
+  [
+   "that",
+   2.8,
+   2.88
+  ],
+  [
+   "line,",
+   2.96,
+   3.52
+  ],
+  [
+   "or",
+   3.64,
+   3.76
+  ],
+  [
+   "turned",
+   3.92,
+   4.16
+  ],
+  [
+   "around",
+   4.32,
+   4.48
+  ],
+  [
+   "and",
+   4.56,
+   4.64
+  ],
+  [
+   "taken",
+   4.76,
+   4.88
+  ],
+  [
+   "your",
+   4.96,
+   5.04
+  ],
+  [
+   "vacation",
+   5.12,
+   5.52
+  ],
+  [
+   "somewhere",
+   5.6,
+   5.92
+  ],
+  [
+   "else?",
+   6.08,
+   6.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.48,
+ "request_id": "d9nUif2VGW3q2J2KVXXz",
+ "made": 1797103999
+}

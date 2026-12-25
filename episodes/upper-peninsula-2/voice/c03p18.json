@@ -1,0 +1,108 @@
+{
+ "text": "Copper built the northern tip of the peninsula. Farther south, two other riches were already leaving by ship.",
+ "text_hash": "8409f2230d942d13",
+ "words": [
+  [
+   "Copper",
+   0.0,
+   0.32
+  ],
+  [
+   "built",
+   0.4,
+   0.64
+  ],
+  [
+   "the",
+   0.68,
+   0.72
+  ],
+  [
+   "northern",
+   0.88,
+   1.2
+  ],
+  [
+   "tip",
+   1.28,
+   1.44
+  ],
+  [
+   "of",
+   1.48,
+   1.52
+  ],
+  [
+   "the",
+   1.6,
+   1.64
+  ],
+  [
+   "peninsula.",
+   1.68,
+   2.44
+  ],
+  [
+   "Farther",
+   2.64,
+   2.96
+  ],
+  [
+   "south,",
+   3.04,
+   3.6
+  ],
+  [
+   "two",
+   3.72,
+   3.84
+  ],
+  [
+   "other",
+   3.92,
+   4.16
+  ],
+  [
+   "riches",
+   4.24,
+   4.56
+  ],
+  [
+   "were",
+   4.68,
+   4.8
+  ],
+  [
+   "already",
+   4.88,
+   5.28
+  ],
+  [
+   "leaving",
+   5.36,
+   5.68
+  ],
+  [
+   "by",
+   5.76,
+   5.84
+  ],
+  [
+   "ship.",
+   5.92,
+   6.4
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 6.4,
+ "request_id": "BRTcTnMiqXm0KQAusICJ",
+ "made": 1797103877
+}

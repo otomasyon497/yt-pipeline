@@ -1,0 +1,158 @@
+{
+ "text": "Iron mining goes on, but it is down to a single big mine. The Empire Mine went idle in 2016. Only the Tilden, near Ishpeming, is still digging.",
+ "text_hash": "5adc6e5d1e930b7d",
+ "words": [
+  [
+   "Iron",
+   0.0,
+   0.32
+  ],
+  [
+   "mining",
+   0.4,
+   0.72
+  ],
+  [
+   "goes",
+   0.76,
+   0.96
+  ],
+  [
+   "on,",
+   1.04,
+   1.52
+  ],
+  [
+   "but",
+   1.6,
+   1.84
+  ],
+  [
+   "it",
+   1.92,
+   2.0
+  ],
+  [
+   "is",
+   2.08,
+   2.16
+  ],
+  [
+   "down",
+   2.28,
+   2.4
+  ],
+  [
+   "to",
+   2.44,
+   2.48
+  ],
+  [
+   "a",
+   2.56,
+   2.72
+  ],
+  [
+   "single",
+   2.8,
+   3.12
+  ],
+  [
+   "big",
+   3.28,
+   3.44
+  ],
+  [
+   "mine.",
+   3.52,
+   4.12
+  ],
+  [
+   "The",
+   4.32,
+   4.48
+  ],
+  [
+   "Empire",
+   4.56,
+   4.96
+  ],
+  [
+   "Mine",
+   5.04,
+   5.28
+  ],
+  [
+   "went",
+   5.4,
+   5.52
+  ],
+  [
+   "idle",
+   5.6,
+   5.92
+  ],
+  [
+   "in",
+   6.0,
+   6.08
+  ],
+  [
+   "2016.",
+   6.2,
+   7.36
+  ],
+  [
+   "Only",
+   7.44,
+   7.68
+  ],
+  [
+   "the",
+   7.72,
+   7.76
+  ],
+  [
+   "Tilden,",
+   7.92,
+   8.48
+  ],
+  [
+   "near",
+   8.6,
+   8.72
+  ],
+  [
+   "ISH-puh-ming,",
+   8.84,
+   9.44
+  ],
+  [
+   "is",
+   9.52,
+   9.6
+  ],
+  [
+   "still",
+   9.72,
+   9.84
+  ],
+  [
+   "digging.",
+   9.92,
+   10.48
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 10.48,
+ "request_id": "D9DHjkFKqPUJslJjrprY",
+ "made": 1797103933
+}

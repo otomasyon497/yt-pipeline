@@ -4,7 +4,7 @@
 
 voice_recut.json: {"c01p01": [["upper-peninsula", "c03p03", 0, 24]], "c01p02": [[..., first word, last word], [...]], "gap": 0.34}
 Every piece is [episode, paragraph, first word, last word] (word numbers of that recording, both kept). A cut lies in the quietest
-10 ms between two words; pieces inside one paragraph are joined with `gap` seconds of silence, like a full stop of this voice.
+10 ms between two words; a paragraph that is not listed keeps its recording; pieces inside one paragraph are joined with `gap` seconds of silence, like a full stop of this voice.
 """
 import hashlib
 import json
@@ -49,6 +49,8 @@ def main(slug: str) -> None:
     for c, ch in enumerate(script["chapters"], 1):
         for p, para in enumerate(ch["paragraphs"], 1):
             pid = f"c{c:02d}p{p:02d}"
+            if pid not in spec:  # its recording stays as it is
+                continue
             sound, words, at = [], [], 0.0
             for k, src in enumerate(spec[pid]):
                 y, ws, rate = piece(*src)

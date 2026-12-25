@@ -80,6 +80,7 @@ def _bright(img: Image.Image, land: np.ndarray | None) -> Image.Image:
     return Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), "RGB")
 
 
+AERIAL_AIR, AERIAL_COLOUR, AERIAL_OLIVE = 0.89, 1.28, 0.82  # an aerial photograph's haze left, its colour strength, red of its woods (share of the green)
 DAY_LIGHT = 0.30  # brightness (0..1) the middle of a close satellite picture gets in the bright look
 
 
@@ -105,13 +106,13 @@ def daylight(img: Image.Image, water: Image.Image | None = None, aerial: bool = 
     r, g, b = a[..., 0:1], a[..., 1:2], a[..., 2:3]
     lum = r * 0.3 + g * 0.59 + b * 0.11
     if aerial or lift is None:
-        up = np.minimum(lum ** 0.62 * 1.04, 1 - (1 - lum) * 0.92)
+        up = np.minimum(lum ** 0.62 * 1.04, 1 - (1 - lum) * AERIAL_AIR)
     else:
         up = 1 - (1 - lum) ** lift
     out = a * (up / np.maximum(lum, 1e-3))
     grey = out.mean(axis=2, keepdims=True)
     neon = np.clip((g - np.maximum(r, b)) / np.maximum(g, 1e-3) * 1.6 - 0.35, 0, 1)  # how far green stands alone
-    out = grey + (out - grey) * (1.1 - 0.5 * neon) + np.array([0.05, 0.02, 0.0], dtype=np.float32) * neon
+    out = grey + (out - grey) * ((AERIAL_COLOUR if aerial else 1.1) - 0.5 * neon) + np.array([0.05, 0.02, 0.0], dtype=np.float32) * neon
     full = lambda m, blur: np.asarray(m.convert("L").resize(rgba.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(blur)),
                                       dtype=np.float32)[..., None] / 255.0
     if water is not None:  # gaps of the map inside a lake (a cloud, a glint): filled where the picture shows water, never an island
@@ -134,6 +135,7 @@ def daylight(img: Image.Image, water: Image.Image | None = None, aerial: bool = 
         og = out[..., 1:2]
         out[..., 2:3] += wood * 0.85 * (np.minimum(out[..., 2:3], 0.7 * og) - out[..., 2:3])
         out[..., 0:1] += wood * 0.5 * (np.maximum(out[..., 0:1], 0.72 * og) - out[..., 0:1])
+        out[..., 0:1] += wood * 0.6 * (np.minimum(out[..., 0:1], AERIAL_OLIVE * og) - out[..., 0:1])  # olive woods: summer green
     elif plants is not None:
         p, l2 = full(plants, 1.0), out[..., 0:1] * 0.3 + out[..., 1:2] * 0.59 + out[..., 2:3] * 0.11
         out = out * (1 - 0.8 * p) + l2 * np.array([0.78, 1.17, 0.62], dtype=np.float32) * 0.8 * p

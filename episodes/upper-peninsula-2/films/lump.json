@@ -1,0 +1,59 @@
+{
+ "seconds": 2.5,
+ "zoom": [
+  1.0,
+  1.1
+ ],
+ "stage": {
+  "at": [
+   0.5,
+   0.46
+  ],
+  "colour": [
+   226,
+   104,
+   34
+  ],
+  "power": 0.62,
+  "reach": 0.5
+ },
+ "licence": "CC0",
+ "credit": "Ontonagon Copper Boulder (cut out, warmer light) - Ian Shackleford - CC0 - https://commons.wikimedia.org/wiki/File:Ontonagon_Copper_Boulder.jpg",
+ "layers": [
+  {
+   "image": "media/lump.png",
+   "at": [
+    0.5,
+    0.43
+   ],
+   "width": 0.66,
+   "glow": [
+    255,
+    122,
+    44
+   ],
+   "grow": 0.035
+  },
+  {
+   "t": 1.2,
+   "words": [
+    [
+     {
+      "t": "PURE",
+      "c": "white"
+     },
+     {
+      "t": "COPPER",
+      "c": "yellow"
+     }
+    ]
+   ],
+   "style": "plain",
+   "words_at": [
+    0.262,
+    0.795
+   ],
+   "size": 92
+  }
+ ]
+}

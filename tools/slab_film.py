@@ -5,6 +5,8 @@
 The spec is a slab cover's (tools/cover_pro.py) plus "from" (the tilt at the start), "seconds" and "rise" [start, end] in seconds.
 Writes episodes/<slug>/media/<spec name>.mp4 (1920x1080, 24 fps) with <spec name>.json and its sound <spec name>.flac beside it, for a shot
 {"type": "film", "film": "repo:episodes/<slug>/media/<spec name>.mp4"}. The words stand still while the map moves.
+"sink": [start, end] lets the block go down again and its fire go out, the colours fade with it (the question at the end of an opening);
+"layers": words that pop in when they are spoken (tools/pop_film.py).
 """
 import argparse
 import json
@@ -21,6 +23,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cover_pro as cp  # noqa: E402
+import pop_film as pf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS, SIZE = 24, (1920, 1080)
@@ -33,35 +36,38 @@ def ease(x: float) -> float:
 
 
 def overlay(spec: dict) -> tuple[np.ndarray, np.ndarray]:
-    """The words as colour and cover (0-1), found by drawing them once on black and once on white."""
-    both = []
-    for shade in (0, 255):
-        img = Image.new("RGB", (cp.W * cp.SS, cp.H * cp.SS), (shade,) * 3)
-        if spec.get("words"):
-            cp.words(img, spec)
-        both.append(np.asarray(img.resize(SIZE, Image.LANCZOS), np.float32))
-    cover = np.clip(1 - (both[1] - both[0]).mean(-1, keepdims=True) / 255, 0, 1)
-    return both[0], cover
+    """The words that stand there from the first frame on."""
+    if not spec.get("words"):
+        return np.zeros((SIZE[1], SIZE[0], 3), np.float32), np.zeros((SIZE[1], SIZE[0]), np.float32)
+    return pf.on_both(lambda img: cp.words(img, spec))
 
 
-def begin(spec: dict, ground: dict, over: tuple) -> None:
-    STATE.update(spec=spec, ground=ground, over=over)
+def begin(spec: dict, ground: dict, over: tuple, pops: list) -> None:
+    STATE.update(spec=spec, ground=ground, over=over, pops=pops)
 
 
 def frame(n: int) -> bytes:
     spec, t = STATE["spec"], n / FPS
     a, b = spec["rise"]
     u = ease((t - a) / (b - a))
-    late = max(0.0, t - b) / 1.0  # afterwards the camera goes on closing in, slowly
+    gone = ease((t - spec["sink"][0]) / (spec["sink"][1] - spec["sink"][0])) if spec.get("sink") else 0.0
+    u *= 1 - gone
+    late = max(0.0, t - max(b, 0.0)) / 1.0  # afterwards the camera goes on closing in, slowly
     end, start = spec["tilt"], spec["from"]
     mix = lambda key, fall: (1 - u) * np.array(start.get(key, fall), float) + u * np.array(end.get(key, fall), float)
     tilt = {"turn": float(mix("turn", 0)), "squeeze": float(mix("squeeze", 0.72)), "scale": float(mix("scale", 1.0)) * (1 + 0.012 * late + 0.010 * t),
             "at": tuple(mix("at", (0.5, 0.5))), "lift": end.get("lift", 120)}
     low = spec.get("low", 0.10)
-    fire = 0.55 + 0.45 * u + 0.07 * math.sin(t * 5.2)
+    fire = (0.55 + 0.45 * u + 0.07 * math.sin(t * 5.2)) * (1 - gone) ** 1.4
     img = cp.finish(cp.slab(STATE["ground"], tilt, low + (1 - low) * u, fire), spec.get("vignette", 0.45)).resize(SIZE, Image.LANCZOS)
     colour, cover = STATE["over"]
-    return np.clip(np.asarray(img, np.float32) * (1 - cover) + colour, 0, 255).astype(np.uint8).tobytes()
+    img = np.asarray(img, np.float32)
+    if gone:  # cold: grey and darker
+        img = (img + (img.mean(-1, keepdims=True) * np.array([0.90, 0.98, 1.12], np.float32) - img) * 0.72 * gone) * (1 - 0.30 * gone)
+    img = img * (1 - cover[..., None]) + colour
+    for layer in STATE["pops"]:
+        pf.lay(img, layer, t)
+    return np.clip(img, 0, 255).astype(np.uint8).tobytes()
 
 
 def rumble(spec: dict, rate: int = 48000) -> np.ndarray:
@@ -75,6 +81,11 @@ def rumble(spec: dict, rate: int = 48000) -> np.ndarray:
     low = np.fft.irfft(spectrum * np.exp(-0.5 * (np.log2(np.maximum(f, 1) / 62) / 0.75) ** 2), n)
     grit = np.fft.irfft(spectrum[::-1] * np.exp(-0.5 * (np.log2(np.maximum(f, 1) / 420) / 0.9) ** 2), n)
     low, grit = low / np.abs(low).max(), grit / np.abs(grit).max()
+    if spec.get("sink"):  # it goes down: the rumble starts strong and sinks with it
+        a, b = spec["sink"]
+        x = (low * 0.9 + grit * 0.10) * np.clip((t - a) / 0.35, 0, 1) * (1 - 0.65 * np.clip((t - a) / (b - a), 0, 1)) * np.where(t < b, 1, np.exp(-(t - b) / 0.25))
+        x[:, -rate // 5:] *= np.linspace(1, 0, rate // 5)
+        return (x / np.abs(x).max() * 0.55).T.astype(np.float32) + pf.thumps(spec) * 0.6
     swell = np.clip((t + 0.12) / 0.35, 0, 1) * (0.45 + 0.55 * np.clip((t - a) / (b - a), 0, 1) ** 1.5) * np.where(t < b, 1, np.exp(-(t - b) / 0.28))
     shake = 0.75 + 0.25 * np.sin(2 * math.pi * 9.0 * t + 2 * np.sin(2 * math.pi * 1.7 * t))
     thud = np.where(t >= b - 0.05, np.sin(2 * math.pi * 48 * (t - b) * (1 + 0.5 * np.exp(-np.maximum(t - b, 0) / 0.05))) * np.exp(-np.maximum(t - b + 0.05, 0) / 0.22), 0)
@@ -97,9 +108,9 @@ def main() -> None:
     sf.write(ROOT / "episodes" / a.slug / "media" / f"{path.stem}.flac", rumble(spec), 48000)
     if a.sound:
         return
-    ground, over = cp.scene(a.slug, spec), overlay(spec)
+    ground, over, pops = cp.scene(a.slug, spec), overlay(spec), pf.layers(a.slug, spec)
     if a.frame:
-        begin(spec, ground, over)
+        begin(spec, ground, over, pops)
         for t in a.frame:
             out = Path(a.out or ".") / f"{path.stem}_{t:.2f}.jpg"
             Image.frombytes("RGB", SIZE, frame(round(t * FPS))).save(out, quality=90)
@@ -111,7 +122,7 @@ def main() -> None:
     ff = subprocess.Popen([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % SIZE, "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-preset", "slow", "-crf", "13", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                            "-vf", "scale=out_color_matrix=bt709", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
-    with ProcessPoolExecutor(a.workers, initializer=begin, initargs=(spec, ground, over)) as pool:
+    with ProcessPoolExecutor(a.workers, initializer=begin, initargs=(spec, ground, over, pops)) as pool:
         for data in pool.map(frame, range(count)):
             ff.stdin.write(data)
     ff.stdin.close()

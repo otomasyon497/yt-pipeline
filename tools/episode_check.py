@@ -188,6 +188,15 @@ def repeats(lay: dict) -> list[str]:
     return out
 
 
+def own_drawing(film: str | None) -> bool:
+    """A film drawn by us (tools/pop_film.py, slab_film.py: its plan lies in films/<name>.json): a moving map, picture or
+    number, not footage."""
+    if not (film or "").startswith("repo:"):
+        return False
+    clip = Path(__file__).resolve().parent.parent / film[5:]
+    return (clip.parent.parent / "films" / f"{clip.stem}.json").exists()
+
+
 def moving_kinds(lay: dict, slug: str) -> tuple[list[str], list[str]]:
     """Old film, satellite years, storms, living maps and old-map wipes: their data, their time on screen, their dose."""
     import moving
@@ -198,7 +207,7 @@ def moving_kinds(lay: dict, slug: str) -> tuple[list[str], list[str]]:
         src, sid = s["src"], s["id"]
         end = shots[i + 1]["start"] if i + 1 < len(shots) else lay["total_frames"] / FPS
         seconds = end - s["start"]
-        run = run + 1 if src.type == "film" and src.film else 0
+        run = run + 1 if src.type == "film" and src.film and not own_drawing(src.film) else 0
         if run == FILM_RUN + 1:
             problems.append(f"{sid}: more than {FILM_RUN} film shots in a row (put a map or a photo between them)")
         if src.type == "film" and src.film:
@@ -434,7 +443,8 @@ def film_stills(script) -> list[str]:
                 pics = [raw[k * n:(k + 1) * n] for k in range(len(raw) // n)][1:]  # the first one may still be fading in
                 moved = sorted(sum(abs(a - b) for a, b in zip(x, y)) / n for x, y in zip(pics, pics[1:]))
                 dark = sum(v < 30 for x in pics for v in x) / max(1, n * len(pics))  # white words on black: 0.75; every real scene so far: 0.10 at most
-                if not moved or moved[len(moved) // 2] < 0.9 or dark > 0.6:
+                drawn = own_drawing(s.film)  # dark on purpose (a lit thing on a stage); but it has to move as well
+                if not moved or moved[len(moved) // 2] < (0.35 if drawn else 0.9) or (dark > 0.6 and not drawn):
                     out.append(f"c{ci:02d}p{pi:02d}s{si:02d}: the film shows a title card or stands still from {s.film_start:g} s: look at it and choose another film_start")
     return out
 

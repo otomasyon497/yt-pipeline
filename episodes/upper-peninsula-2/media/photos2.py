@@ -88,11 +88,16 @@ def develop(img, box, gamma, colour, grain, size=(2560, 1440)):
 
 
 wide = lambda im, x0, x1, y0: (x0, y0, x1, y0 + (x1 - x0) * im.width * 9 / 16 / im.height)
-# 3. the miners, moved to the left: words stand at the right, where the ladder goes into the dark
-v = develop(miners, wide(miners, 0.165, 0.872, 0.392), 0.72, 1.3, 1.2)
-xx = np.linspace(0, 1, v.shape[1])
-v *= (1 - 0.80 * smooth(0.60, 0.80, xx))[None, :, None]
-Image.fromarray((v * 255 + 0.5).astype(np.uint8)).save(HERE / "miners.jpg", quality=93)
+# 3. the miners on the left four fifths, the picture runs into the dark at the right: words stand there and touch nobody
+part = 0.80
+W0, H0 = miners.size
+x0, x1, y0 = 0.150, 0.872, 0.385
+high = (x1 - x0) * W0 / part * 9 / 16 / H0
+v = np.zeros((1440, 2560, 3))
+v[:, :round(2560 * part)] = develop(miners, (x0, y0, x1, y0 + high), 0.72, 1.3, 1.2, (round(2560 * part), 1440))
+xx = np.linspace(0, 1, 2560)
+v = v * (1 - smooth(0.585, 0.755, xx))[None, :, None] + np.array([0.045, 0.040, 0.022]) * smooth(0.585, 0.755, xx)[None, :, None]
+Image.fromarray((np.clip(v, 0, 1) * 255 + 0.5).astype(np.uint8)).save(HERE / "miners.jpg", quality=93)
 # 4. the winter picture, lighter
 v = develop(winter, wide(winter, 0.336, 1.0, 0.285), 0.66, 1.0, 0.0)
 v = np.clip(v * np.array([1.0, 1.01, 1.03]), 0, 1)

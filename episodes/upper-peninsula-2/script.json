@@ -35,62 +35,22 @@
       {
        "type": "film",
        "at": 0,
-       "film": "repo:episodes/upper-peninsula-open/media/rise.mp4",
-       "sfx": "whoosh"
+       "film": "repo:episodes/upper-peninsula-2/media/rise.mp4"
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "a single lump",
-       "photo": "File:Ontonagon Copper Boulder.jpg",
-       "photo_crop": [
-        0.05,
-        0.13,
-        0.95,
-        0.985
-       ],
-       "photo_wide": 0.5
+       "film": "repo:episodes/upper-peninsula-2/media/lump.mp4"
       },
       {
-       "type": "map",
+       "type": "film",
        "at": "out of the woods",
-       "map": {
-        "cut": true,
-        "steps": [
-         {
-          "view": {
-           "lon": -89.25,
-           "lat": 46.72,
-           "span": 2.9
-          },
-          "places": [
-           {
-            "name": "Ontonagon River",
-            "lon": -89.315,
-            "lat": 46.86,
-            "kind": "site",
-            "label": "Ontonagon River",
-            "icon": "water"
-           }
-          ]
-         }
-        ]
-       }
+       "film": "repo:episodes/upper-peninsula-2/media/river.mp4"
       },
       {
-       "type": "stat",
+       "type": "film",
        "at": "It weighed about thirty-seven",
-       "stat": {
-        "value": "3,700 LB",
-        "label": "One lump of pure copper, now in the Smithsonian",
-        "source": "Smithsonian Institution"
-       },
-       "backdrop": "File:Ontonagon Copper Boulder.jpg",
-       "backdrop_crop": [
-        0.05,
-        0.13,
-        0.95,
-        0.985
-       ]
+       "film": "repo:episodes/upper-peninsula-2/media/weight.mp4"
       }
      ]
     },
@@ -100,22 +60,19 @@
       {
        "type": "photo",
        "at": 0,
-       "photo": "File:Copper for shipment, Houghton, Mich. 1.jpg",
-       "photo_wide": 0.75,
-       "on_screen_text": "Copper ready to ship, Houghton, around 1906"
-      },
-      {
-       "type": "photo",
-       "at": "no region in the",
-       "photo": "repo:episodes/upper-peninsula-open/media/miners.jpg",
-       "photo_wide": 0.5,
-       "on_screen_text": "Calumet, 1906"
-      },
-      {
-       "type": "photo",
-       "at": "Yet only three percent",
-       "photo": "repo:episodes/upper-peninsula-open/media/three.jpg",
+       "photo": "repo:episodes/upper-peninsula-2/media/bars.jpg",
+       "on_screen_text": "Copper bars, Houghton, around 1906 (coloured)",
        "photo_wide": 0.5
+      },
+      {
+       "type": "film",
+       "at": "no region in the",
+       "film": "repo:episodes/upper-peninsula-2/media/no1.mp4"
+      },
+      {
+       "type": "film",
+       "at": "Yet only three percent",
+       "film": "repo:episodes/upper-peninsula-2/media/three.mp4"
       }
      ]
     },
@@ -123,44 +80,24 @@
      "text": "Most people blame the snow. But in 1910 the winters were just as long, and about a ninth of Michigan lived up here. So why does almost nobody live in Michigan's Upper Peninsula?",
      "shots": [
       {
-       "type": "photo",
+       "type": "film",
        "at": 0,
-       "photo": "File:Shelldrake Historic Marker & Bldgs.JPG",
-       "photo_wide": 0.75,
-       "photo_crop": [
-        0.335,
-        0.0,
-        1.0,
-        0.8
-       ],
-       "on_screen_text": "Winter in Shelldrake, an old lumber town",
-       "photo_unfade": true
+       "film": "repo:episodes/upper-peninsula-2/media/snow.mp4"
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "But in 1910 the",
-       "photo": "repo:episodes/upper-peninsula-open/media/crowd.jpg",
-       "photo_wide": 0.5,
-       "on_screen_text": "Calumet, 4 July 1909"
+       "film": "repo:episodes/upper-peninsula-2/media/crowd.mp4"
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "and about a ninth",
-       "photo": "repo:episodes/upper-peninsula-open/media/ninth.jpg",
-       "photo_wide": 0.5
+       "film": "repo:episodes/upper-peninsula-2/media/ninth.mp4"
       },
       {
-       "type": "photo",
+       "type": "film",
        "at": "So why does almost",
-       "photo": "File:Copper Country Trail - Abandoned Copper Mine - NARA - 7717790.jpg",
-       "photo_wide": 0.5,
-       "photo_crop": [
-        0.0,
-        0.09,
-        1.0,
-        0.49
-       ],
-       "on_screen_text": "An abandoned copper mine in the Keweenaw"
+       "film": "repo:episodes/upper-peninsula-2/media/sink.mp4"
       }
      ]
     },
@@ -168,31 +105,9 @@
      "text": "The first reason is that Michigan never wanted this land at all.",
      "shots": [
       {
-       "type": "map",
+       "type": "film",
        "at": 0,
-       "map": {
-        "cut": true,
-        "steps": [
-         {
-          "view": {
-           "lon": -86.4,
-           "lat": 45.2,
-           "span": 17.0
-          },
-          "highlight": [
-           "file:lp.geojson@neutral",
-           "file:up.geojson@neutral"
-          ]
-         },
-         {
-          "at": "never wanted this land",
-          "highlight": [
-           "file:lp.geojson@neutral",
-           "file:up.geojson@red"
-          ]
-         }
-        ]
-       }
+       "film": "repo:episodes/upper-peninsula-2/media/unwanted.mp4"
       }
      ]
     }
@@ -212,7 +127,7 @@
         "steps": [
          {
           "view": {
-           "lon": -83.673,
+           "lon": -86.8,
            "lat": 42.164,
            "span": 29.9
           },
@@ -2523,10 +2438,14 @@
      "text": "In the winter of 1978 to 1979, an unofficial gauge there recorded three hundred and ninety inches. A painted sign beside the highway at Mohawk shows that much snow stacked up: more than thirty-two feet.",
      "shots": [
       {
-       "type": "photo",
+       "type": "stat",
        "at": 0,
-       "photo": "File:Winter scenery on Keweenaw Point, \"Hotel de Flap-Jack.\" (NYPL NYPG90-F397-G90F397 062F).tiff",
-       "on_screen_text": "Winter 1978-79: 390 inches of snow on the Keweenaw (unofficial gauge)"
+       "backdrop": "File:Winter scenery on Keweenaw Point, \"Hotel de Flap-Jack.\" (NYPL NYPG90-F397-G90F397 062F).tiff",
+       "stat": {
+        "value": "390 INCHES",
+        "label": "of snow on the Keweenaw in the winter of 1978-79 (unofficial gauge)",
+        "source": "Keweenaw County"
+       }
       },
       {
        "type": "map",
@@ -3471,8 +3390,8 @@
          {
           "view": {
            "lon": -87.383,
-           "lat": 47.222,
-           "span": 16.311
+           "lat": 46.4,
+           "span": 11.4
           },
           "highlight": [
            "file:up.geojson@red"

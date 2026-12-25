@@ -1,0 +1,96 @@
+{
+ "seconds": 3.0,
+ "zoom": [
+  1.0,
+  1.045
+ ],
+ "focus": [
+  0.55,
+  0.3
+ ],
+ "map": {
+  "view": {
+   "lon": -87.0,
+   "lat": 44.85,
+   "span": 15.6
+  },
+  "subject": [
+   {
+    "file": "up.geojson"
+   }
+  ],
+  "second": [
+   {
+    "file": "lp.geojson"
+   }
+  ],
+  "clip": "land",
+  "mode": "glow",
+  "dim": 0.6,
+  "border": 4.5,
+  "main": true
+ },
+ "layers": [
+  {
+   "t": 0.1,
+   "words": [
+    {
+     "t": "1910",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.375
+   ],
+   "size": 82
+  },
+  {
+   "t": 0.38,
+   "arrow": {
+    "from": [
+     0.235,
+     0.53
+    ],
+    "to": [
+     0.4,
+     0.325
+    ],
+    "bend": -0.32,
+    "color": "white",
+    "width": 34
+   }
+  },
+  {
+   "t": 0.62,
+   "words": [
+    {
+     "t": "1 IN 9",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.045,
+    0.555
+   ],
+   "size": 148
+  },
+  {
+   "t": 1.2,
+   "words": [
+    {
+     "t": "OF MICHIGAN'S PEOPLE",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.05,
+    0.855
+   ],
+   "size": 40
+  }
+ ]
+}

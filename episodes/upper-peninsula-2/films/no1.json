@@ -1,0 +1,64 @@
+{
+ "seconds": 4.0,
+ "zoom": [
+  1.0,
+  1.05
+ ],
+ "focus": [
+  0.36,
+  0.42
+ ],
+ "picture": "media/miners.jpg",
+ "credit": "Just Up, Hecla Shaft No. 2, Calumet, Mich. (cropped) - Detroit Publishing Co., 1906; scan: New York Public Library - Public domain - https://commons.wikimedia.org/wiki/File:Just_Up,_Hecla_Shaft_No._2,_Calumet,_Mich_(NYPL_b12647398-68601).tiff",
+ "layers": [
+  {
+   "t": 0.35,
+   "words": [
+    {
+     "t": "NO. 1",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.69,
+    0.16
+   ],
+   "size": 128
+  },
+  {
+   "t": 1.05,
+   "words": [
+    {
+     "t": "COPPER REGION",
+     "c": "white"
+    },
+    {
+     "t": "IN THE U.S.",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.697,
+    0.45
+   ],
+   "size": 47
+  },
+  {
+   "t": 1.9,
+   "words": [
+    {
+     "t": "1845-1887",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.697,
+    0.7
+   ],
+   "size": 56
+  }
+ ]
+}

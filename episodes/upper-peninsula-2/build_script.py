@@ -5,6 +5,7 @@ captions across the frame of a painting, "88,098PEOPLE"), so it is not patched b
     python episodes/upper-peninsula-2/build_script.py    # writes script.json and voice_recut.json
 """
 import json
+import shutil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -14,7 +15,20 @@ load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 s, first = load(OLD / "script.json"), load(OPEN / "script.json")
 s["title"] = "Michigan's Upper Peninsula Is Hiding a Lost Fortune"
 s["map_terrain"] = True
-s["chapters"][0] = first["chapters"][0]
+s["chapters"][0] = first = json.loads(json.dumps(first["chapters"][0]))
+
+# The opening's pictures (evening of 25 Dec, after the user's look at the first version): every word pops in when it is spoken and
+# stands inside the frame, clear of faces and signs (films/*.json, tools/pop_film.py and slab_film.py); the copper has its colour.
+MEDIA = "repo:episodes/upper-peninsula-2/media/"
+film = lambda at, name: {"type": "film", "at": at, "film": MEDIA + name + ".mp4"}
+for q, shots in zip(first["paragraphs"], (
+        [film(0, "rise"), film("a single lump", "lump"), film("out of the woods", "river"), film("It weighed about thirty-seven", "weight")],
+        [{"type": "photo", "at": 0, "photo": MEDIA + "bars.jpg", "on_screen_text": "Copper bars, Houghton, around 1906 (coloured)", "photo_wide": 0.5},
+         film("no region in the", "no1"), film("Yet only three percent", "three")],
+        [film(0, "snow"), film("But in 1910 the", "crowd"),
+         film("and about a ninth", "ninth"), film("So why does almost", "sink")],
+        [film(0, "unwanted")])):
+    q["shots"] = shots
 
 # The lump of copper is told in the opening now: chapter 3 goes on with the men who followed it.
 p = s["chapters"][2]["paragraphs"][2]
@@ -47,12 +61,17 @@ for ch in s["chapters"][1:]:
             for v in views:
                 v["span"] = 29.9 if 29.9 < v["span"] < 37 else v["span"]
 shot(3, 3, 2)["at"] = "six years before the"
+shot(2, 1, 1)["map"]["steps"][0]["view"]["lon"] = -86.8  # the chapter's title stands at the lower left: Ohio clear of it
 shot(3, 13, 3)["at"] = "for almost nine thousand"
 shot(5, 11, 1)["now"]["at"] = "for months every year,"
+# The old winter photograph (1870s) stood under the words "Winter 1978-79": now the number stands there, the photograph is only its ground.
+s["chapters"][4]["paragraphs"][2]["shots"][0] = {"type": "stat", "at": 0, "backdrop": shot(5, 3, 1)["photo"], "stat": {
+    "value": "390 INCHES", "label": "of snow on the Keweenaw in the winter of 1978-79 (unofficial gauge)", "source": "Keweenaw County"}}
 shot(8, 3, 3).update(photo="File:Traditional Yooper pasty, Munising, Michigan, June 2009.jpg", on_screen_text="A Yooper pasty, Munising: the Cornish miners' meat pie")
 counties = json.loads(json.dumps(shot(7, 1, 1)))
 del shot(7, 1, 1)["on_screen_text"]
 counties["at"] = "All fifteen of its"
+counties["map"]["steps"][0]["view"].update(span=11.4, lat=46.4)
 chart = shot(7, 1, 2)["chart"]
 chart.update(data=[["Deaths", 19427], ["Births", 12176]], highlight=0, reveal=["twelve thousand births."])
 s["chapters"][6]["paragraphs"][0]["shots"].append(counties)
@@ -70,5 +89,18 @@ recut = {k: v for k, v in recut.items() if k == "gap" or k in ("c01p01", "c01p02
 recut["c03p03"] = [["upper-peninsula", "c03p03", 39, words - 1]]
 recut["c03p05"] = [["upper-peninsula", "c03p05", 13, said - 1]]
 (HERE / "voice_recut.json").write_text(json.dumps(recut, indent=1), encoding="utf-8")
+# The first minute alone, to watch before the whole video is rendered (kept out of git): pipeline/run.py prepare upper-peninsula-minute
+clip = json.loads(json.dumps({**s, "chapters": [s["chapters"][0], {**s["chapters"][1], "paragraphs": s["chapters"][1]["paragraphs"][:2]}]}))
+clip.update(title="Michigan: the first minute", legacy_length=True, auto_outro=False, end_card=False)
+[clip.pop(k, None) for k in ("outro_region", "outro_sec")]
+minute = HERE.parent / "upper-peninsula-minute"
+shutil.rmtree(minute, ignore_errors=True)
+shutil.copytree(HERE / "geo", minute / "geo")
+(minute / "voice").mkdir()
+for pid in ("c01p01", "c01p02", "c01p03", "c01p04", "c02p01", "c02p02"):
+    for end in (".flac", ".json"):
+        if (HERE / "voice" / (pid + end)).exists():
+            shutil.copy(HERE / "voice" / (pid + end), minute / "voice")
+(minute / "script.json").write_text(json.dumps(clip, ensure_ascii=False, indent=1), encoding="utf-8")
 (HERE / "script.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 print(sum(len(c["paragraphs"]) for c in s["chapters"]), "paragraphs,", sum(len(q["shots"]) for c in s["chapters"] for q in c["paragraphs"]), "shots")

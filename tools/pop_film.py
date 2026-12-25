@@ -8,7 +8,8 @@ spec: {"seconds": 3.6, "zoom": [1.0, 1.05], "focus": [0.5, 0.45], "layers": [...
   "picture": "media/x.jpg"  (16:9)      "stage": {"at": [0.4, 0.5], "colour": [210, 105, 40]}  (dark, a warm light behind the object)
 layers, drawn in order, "t" = second of the pop (0 or missing: there from the start):
   {"t": 0.8, "words": [...], "words_at": [x, y], "size": 200, "style": "plain"}        {"t": 1.0, "arrow": {...}}   as on a cover
-  {"image": "media/x.png", "at": [cx, cy], "width": 0.5, "glow": [230, 120, 50]}       a cut-out with a light round it
+  {"image": "media/x.png", "at": [cx, cy], "width": 0.5, "glow": [230, 120, 50], "grow": 0.02}   a cut-out with a light round it that
+                                                                                       comes nearer by so much of its size a second
   {"t": 2.1, "stamp": "NOT WANTED", "at": [cx, cy], "size": 150, "turn": -8}           {"snow": 500}   falling flakes
   {"t": 0.4, "line": "geo/river.geojson", "seconds": 1.3, "colour": [120, 215, 255]}   a line of the map that lights up along its way
 Every word must stand inside the safe margin and clear of the other words, otherwise nothing is made.
@@ -64,12 +65,12 @@ def stamp(img: Image.Image, layer: dict) -> None:
     d = ImageDraw.Draw(m)
     d.rounded_rectangle((line // 2, line // 2, m.width - line // 2 - 1, m.height - line // 2 - 1), radius=pad // 2, outline=255, width=line)
     d.text((pad + line - l, pad + line - t), layer["stamp"], font=f, fill=255)
-    worn = np.clip((cp.noise((m.height, m.width), 5 * k, 3, 3) - 0.24) * 9, 0, 1)
+    worn = np.clip((cp.noise((m.height, m.width), 5 * k, 3, 3) - 0.18) * 9, 0, 1)
     m = Image.fromarray((np.asarray(m, np.float32) * (0.25 + 0.75 * worn)).astype(np.uint8)).rotate(layer.get("turn", -8), Image.BICUBIC, expand=True)
     x, y = round(layer["at"][0] * img.width - m.width / 2), round(layer["at"][1] * img.height - m.height / 2)
     dark = m.filter(ImageFilter.MaxFilter(2 * round(3 * k) + 1)).filter(ImageFilter.GaussianBlur(5 * k))
-    img.paste(Image.new("RGB", m.size, (12, 4, 4)), (x + round(3 * k), y + round(5 * k)), dark.point(lambda v: round(v * 0.85)))
-    img.paste(Image.new("RGB", m.size, tuple(layer.get("colour", (232, 34, 28)))), (x, y), m)
+    img.paste(Image.new("RGB", m.size, (12, 4, 4)), (x + round(3 * k), y + round(5 * k)), dark.point(lambda v: round(v * 0.5)))
+    img.paste(Image.new("RGB", m.size, tuple(layer.get("colour", (255, 62, 46)))), (x, y), m)
 
 
 def cutout(img: Image.Image, layer: dict, folder: Path) -> None:
@@ -180,7 +181,7 @@ def layers(slug: str, spec: dict) -> list[dict]:
                 wrong.append(f"\"{name}\" stands at {tuple(round(v, 3) for v in b)}: outside the safe margin {SAFE}")
             wrong += [f"\"{name}\" lies on \"{other}\"" for c, other in boxes if b[0] < c[2] and c[0] < b[2] and b[1] < c[3] and c[1] < b[3]]
             boxes.append((b, name))
-        out.append({"t": layer.get("t", 0), "leave": layer.get("leave"), "at": (int(x0), int(y0)), "still": "image" in layer and not layer.get("t"),
+        out.append({"t": layer.get("t", 0), "leave": layer.get("leave"), "at": (int(x0), int(y0)), "grow": layer.get("grow", 0),
                     "colour": colour[y0:y1, x0:x1], "cover": cover[y0:y1, x0:x1]})
     if wrong:
         raise SystemExit("not made: " + "; ".join(wrong))
@@ -199,7 +200,14 @@ def lay(img: np.ndarray, layer: dict, t: float) -> None:
         if alpha <= 0:
             return
     scale = 1.0 if not layer["t"] or age * FPS >= 8 else 0.62 + 0.38 * pop((age * FPS + 1) / 8)
-    if abs(scale - 1) > 1e-3:
+    if layer["grow"]:  # smooth, in fractions of a pixel
+        s = scale * (1 + layer["grow"] * max(0.0, age))
+        h, w = cover.shape
+        m = round(0.5 * max(0.0, s - 1) * max(h, w)) + 2
+        way = ((w + 2 * m, h + 2 * m), Image.AFFINE, (1 / s, 0, w / 2 - (w / 2 + m) / s, 0, 1 / s, h / 2 - (h / 2 + m) / s), Image.BICUBIC)
+        out = [np.asarray(Image.fromarray(c).transform(*way)) for c in (*np.moveaxis(colour, -1, 0).astype(np.float32).copy(), cover.astype(np.float32))]  # not in 8 bits: rings in the glow
+        colour, cover, x, y = np.stack(out[:3], -1), np.clip(out[3], 0, 1), x - m, y - m
+    elif abs(scale - 1) > 1e-3:
         h, w = cover.shape
         nw, nh = max(2, round(w * scale)), max(2, round(h * scale))
         both = np.dstack([colour, cover * 255]).clip(0, 255).astype(np.uint8)

@@ -502,7 +502,7 @@ def picture(slug: str, spec: dict, layers: bool = True) -> Image.Image:
         if spec.get("mode") in ("lit", "grey"):  # not burning: in full light, or drained of its colour, inside a white border
             far = np.where(mask > 0.5, ndi.distance_transform_edt(mask > 0.5), ndi.distance_transform_edt(mask <= 0.5)) / SS
             line = (smooth(spec.get("border", 5.0) * 0.5 + 0.8, spec.get("border", 5.0) * 0.5 - 0.6, far) * 0.95)[..., None]
-            own = bright if spec["mode"] == "lit" else bright.mean(-1, keepdims=True) * np.array([0.60, 0.62, 0.66])
+            own = bright if spec["mode"] == "lit" else bright.mean(-1, keepdims=True) * np.array([0.92, 0.95, 1.0])
             img = (base * (1 - mask[..., None]) + own * mask[..., None]) * (1 - line) + line
         else:
             img = burn(base, mask, g["lit"], spec.get("border", 5.0))

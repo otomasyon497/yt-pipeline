@@ -1,0 +1,65 @@
+{
+ "view": {
+  "lon": -87.0,
+  "lat": 47.4,
+  "span": 17.4,
+  "size": [
+   3840,
+   2880
+  ]
+ },
+ "subject": [
+  {
+   "file": "up.geojson"
+  }
+ ],
+ "clip": "land",
+ "main": true,
+ "mode": "slab",
+ "dim": 0.8,
+ "top": "green",
+ "from": {
+  "squeeze": 0.98,
+  "turn": 0,
+  "scale": 1.06,
+  "at": [
+   0.5,
+   0.585
+  ]
+ },
+ "tilt": {
+  "squeeze": 0.72,
+  "turn": -6,
+  "lift": 138,
+  "at": [
+   0.505,
+   0.7
+  ],
+  "scale": 1.19
+ },
+ "seconds": 3.6,
+ "rise": [
+  0.05,
+  2.35
+ ],
+ "low": 0.1,
+ "words": [
+  [
+   {
+    "t": "WHAT'S",
+    "c": "white"
+   },
+   {
+    "t": "INSIDE?",
+    "c": "yellow"
+   }
+  ]
+ ],
+ "style": "plain",
+ "words_at": [
+  0.155,
+  0.035
+ ],
+ "size": 122,
+ "turn": 0
+}

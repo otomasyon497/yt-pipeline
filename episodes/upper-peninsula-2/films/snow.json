@@ -1,0 +1,33 @@
+{
+ "seconds": 2.4,
+ "zoom": [
+  1.02,
+  1.07
+ ],
+ "focus": [
+  0.5,
+  0.6
+ ],
+ "picture": "media/winter.jpg",
+ "credit": "Shelldrake Historic Marker & Bldgs (cropped, lighter; falling flakes drawn) - Wpwatchdog - Public domain - https://commons.wikimedia.org/wiki/File:Shelldrake_Historic_Marker_%26_Bldgs.JPG",
+ "layers": [
+  {
+   "snow": 1500
+  },
+  {
+   "t": 1.15,
+   "words": [
+    {
+     "t": "SNOW?",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.055,
+    0.6
+   ],
+   "size": 170
+  }
+ ]
+}

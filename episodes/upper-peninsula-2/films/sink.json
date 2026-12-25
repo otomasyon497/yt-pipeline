@@ -1,0 +1,88 @@
+{
+ "view": {
+  "lon": -87.0,
+  "lat": 47.4,
+  "span": 17.4,
+  "size": [
+   3840,
+   2880
+  ]
+ },
+ "subject": [
+  {
+   "file": "up.geojson"
+  }
+ ],
+ "clip": "land",
+ "main": true,
+ "mode": "slab",
+ "dim": 0.8,
+ "top": "green",
+ "from": {
+  "squeeze": 0.98,
+  "turn": 0,
+  "scale": 1.06,
+  "at": [
+   0.5,
+   0.64
+  ]
+ },
+ "tilt": {
+  "squeeze": 0.72,
+  "turn": -6,
+  "lift": 138,
+  "at": [
+   0.505,
+   0.745
+  ],
+  "scale": 1.19
+ },
+ "seconds": 4.5,
+ "rise": [
+  -3.0,
+  -0.5
+ ],
+ "low": 0.1,
+ "sink": [
+  0.35,
+  3.7
+ ],
+ "layers": [
+  {
+   "t": 0.55,
+   "words": [
+    {
+     "t": "WHY DOES ALMOST",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.286,
+    0.045
+   ],
+   "size": 72
+  },
+  {
+   "t": 1.4,
+   "words": [
+    [
+     {
+      "t": "NOBODY",
+      "c": "yellow"
+     },
+     {
+      "t": "LIVE HERE?",
+      "c": "white"
+     }
+    ]
+   ],
+   "style": "plain",
+   "words_at": [
+    0.16,
+    0.165
+   ],
+   "size": 102
+  }
+ ]
+}

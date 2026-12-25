@@ -1,0 +1,98 @@
+{
+ "seconds": 3.9,
+ "zoom": [
+  1.0,
+  1.12
+ ],
+ "stage": {
+  "at": [
+   0.28,
+   0.5
+  ],
+  "colour": [
+   226,
+   104,
+   34
+  ],
+  "power": 0.55,
+  "reach": 0.4
+ },
+ "licence": "CC0",
+ "credit": "Ontonagon Copper Boulder (cut out, warmer light) - Ian Shackleford - CC0 - https://commons.wikimedia.org/wiki/File:Ontonagon_Copper_Boulder.jpg; car: drawn by Ink & Orbit",
+ "layers": [
+  {
+   "image": "media/lump.png",
+   "at": [
+    0.268,
+    0.585
+   ],
+   "width": 0.42,
+   "glow": [
+    255,
+    122,
+    44
+   ],
+   "grow": 0.022
+  },
+  {
+   "t": 0.92,
+   "words": [
+    {
+     "t": "3,700 LB",
+     "c": "yellow"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.075,
+    0.09
+   ],
+   "size": 134
+  },
+  {
+   "t": 2.1,
+   "words": [
+    {
+     "t": "=",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.492,
+    0.515
+   ],
+   "size": 130
+  },
+  {
+   "t": 2.25,
+   "image": "media/car.png",
+   "at": [
+    0.782,
+    0.62
+   ],
+   "width": 0.35,
+   "glow": [
+    120,
+    170,
+    235
+   ],
+   "grow": 0.018
+  },
+  {
+   "t": 2.6,
+   "words": [
+    {
+     "t": "ABOUT ONE CAR",
+     "c": "white"
+    }
+   ],
+   "style": "plain",
+   "words_at": [
+    0.647,
+    0.235
+   ],
+   "size": 60
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "final": "upper-peninsula/upper-peninsula.mp4",
- "_note": "whole video: new opening, the lump not told twice (old 5702-6064 left out in a pause), Fort Wilkins instead of the boulder, right western map",
+ "_note": "whole video: new opening, the lump not told twice (old 5702-6064 left out in a pause), Fort Wilkins instead of the boulder, right western map with the card before and the chart after it from the same new render (cards grow slowly since 22 Dec, so a joint inside one shows)",
  "parts": [
   {
    "video": "build/upper-peninsula-open/video.mp4",
@@ -19,7 +19,7 @@
   {
    "video": "build/upper-peninsula-fix/video.mp4",
    "from": 263,
-   "to": 326,
+   "to": 327,
    "voice": [
     6062.35
    ],
@@ -28,30 +28,30 @@
   },
   {
    "video": "@final",
-   "from": 6126,
-   "to": 9015,
+   "from": 6127,
+   "to": 8897,
    "voice": [
-    6125.35
+    6126.35
    ],
    "fade": 0.04,
    "curve": "linear"
   },
   {
    "video": "build/upper-peninsula-fix/video.mp4",
-   "from": 573,
-   "to": 769,
+   "from": 455,
+   "to": 907,
    "voice": [
-    9014.35
+    8896.35
    ],
    "fade": 0.04,
    "curve": "linear"
   },
   {
    "video": "@final",
-   "from": 9211,
+   "from": 9349,
    "to": null,
    "voice": [
-    9210.35
+    9348.35
    ],
    "fade": 0.04,
    "curve": "linear"

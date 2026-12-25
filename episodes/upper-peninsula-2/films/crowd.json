@@ -1,0 +1,30 @@
+{
+ "seconds": 3.4,
+ "zoom": [
+  1.0,
+  1.07
+ ],
+ "focus": [
+  0.45,
+  0.55
+ ],
+ "picture": "media/crowd.jpg",
+ "credit": "Independence Day, Calumet, 1909 (cropped) - Keweenaw National Historical Park - Public domain - https://commons.wikimedia.org/wiki/File:Independence_Day,_Keweenaw_National_Historical_Park,_1909._(97146159a2764afeb269acd23576f9bf).jpg",
+ "layers": [
+  {
+   "t": 0.3,
+   "words": [
+    {
+     "t": "CALUMET, JULY 4, 1909",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.045,
+    0.055
+   ],
+   "size": 34
+  }
+ ]
+}

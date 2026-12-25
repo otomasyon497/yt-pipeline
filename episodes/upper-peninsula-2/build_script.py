@@ -43,20 +43,21 @@ for ch in s["chapters"][1:]:
         for x in q["shots"]:
             views = [st["view"] for st in x["map"]["steps"] if "view" in st] if x["type"] == "map" else []
             if any(v["span"] < 0.5 for v in views):
-                x["satellite"] = True
+                x["map"]["satellite"] = True
             for v in views:
                 v["span"] = 29.9 if 29.9 < v["span"] < 37 else v["span"]
 shot(3, 3, 2)["at"] = "six years before the"
 shot(3, 13, 3)["at"] = "for almost nine thousand"
 shot(5, 11, 1)["now"]["at"] = "for months every year,"
+shot(8, 3, 3).update(photo="File:Traditional Yooper pasty, Munising, Michigan, June 2009.jpg", on_screen_text="A Yooper pasty, Munising: the Cornish miners' meat pie")
 counties = json.loads(json.dumps(shot(7, 1, 1)))
 del shot(7, 1, 1)["on_screen_text"]
 counties["at"] = "All fifteen of its"
 chart = shot(7, 1, 2)["chart"]
-chart.update(data=[["Deaths", 19427], ["Births", 12176]], highlight=0, reveal=["nineteen thousand deaths and", "twelve thousand births."])
+chart.update(data=[["Deaths", 19427], ["Births", 12176]], highlight=0, reveal=["twelve thousand births."])
 s["chapters"][6]["paragraphs"][0]["shots"].append(counties)
-s["chapters"][3]["paragraphs"][10]["shots"].append({"type": "map", "at": "Only the Tilden, near", "satellite": True, "on_screen_text": "The Tilden mine today", "map": {"cut": True, "steps": [
-    {"view": {"lon": -87.655, "lat": 46.485, "span": 0.14}, "date": "2025-06-01/2025-09-15"}, {"at": 20, "view": {"lon": -87.655, "lat": 46.485, "span": 0.11}, "date": "2025-06-01/2025-09-15"}]}})
+s["chapters"][3]["paragraphs"][10]["shots"].append({"type": "map", "at": "Only the Tilden, near", "on_screen_text": "The Tilden mine today", "map": {"cut": True, "satellite": True, "steps": [
+    {"view": {"lon": -87.655, "lat": 46.485, "span": 0.14}, "date": "2025-06-01/2025-09-15"}, {"at": "is still digging.", "view": {"lon": -87.655, "lat": 46.485, "span": 0.11}, "date": "2025-06-01/2025-09-15"}]}})
 
 s["youtube"].update(title=s["title"], title_candidates=[s["title"], "Why Almost Nobody Lives in Michigan's Upper Peninsula", "Where Did Michigan's Copper Fortune Go?"], description=(
     "In 1843 a single lump of pure copper, about 3,700 pounds, came out of the woods of Michigan's Upper Peninsula. From 1845 to 1887, no region in the United "

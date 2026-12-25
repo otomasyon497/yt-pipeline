@@ -759,10 +759,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "The Keweenaw's rock, on Lake Superior",
-       "satellite": true
+       "on_screen_text": "The Keweenaw's rock, on Lake Superior"
       }
      ]
     }
@@ -1332,10 +1332,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "White Pine: the last of the big old copper mines",
-       "satellite": true
+       "on_screen_text": "White Pine: the last of the big old copper mines"
       }
      ],
      "year": 1968
@@ -1389,10 +1389,10 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Black stamp sand at Gay, on Lake Superior",
-       "satellite": true
+       "on_screen_text": "Black stamp sand at Gay, on Lake Superior"
       }
      ]
     },
@@ -1680,10 +1680,10 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Negaunee: the iron country today",
-       "satellite": true
+       "on_screen_text": "Negaunee: the iron country today"
       }
      ]
     },
@@ -1834,10 +1834,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "The Soo Locks today",
-       "satellite": true
+       "on_screen_text": "The Soo Locks today"
       }
      ]
     },
@@ -2115,10 +2115,10 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Fayette Historic State Park today",
-       "satellite": true
+       "on_screen_text": "Fayette Historic State Park today"
       }
      ]
     },
@@ -2208,10 +2208,10 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Ontonagon today",
-       "satellite": true
+       "on_screen_text": "Ontonagon today"
       }
      ],
      "year": 1896
@@ -2284,10 +2284,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "The Great Manistique Swamp at Seney",
-       "satellite": true
+       "on_screen_text": "The Great Manistique Swamp at Seney"
       },
       {
        "type": "photo",
@@ -2367,10 +2367,10 @@
       {
        "type": "map",
        "at": "Only the Tilden, near",
-       "satellite": true,
        "on_screen_text": "The Tilden mine today",
        "map": {
         "cut": true,
+        "satellite": true,
         "steps": [
          {
           "view": {
@@ -2381,7 +2381,7 @@
           "date": "2025-06-01/2025-09-15"
          },
          {
-          "at": 20,
+          "at": "is still digging.",
           "view": {
            "lon": -87.655,
            "lat": 46.485,
@@ -2560,10 +2560,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Mohawk: the snow sign shows 390.4 inches, over 32 feet",
-       "satellite": true
+       "on_screen_text": "Mohawk: the snow sign shows 390.4 inches, over 32 feet"
       }
      ]
     },
@@ -3157,11 +3157,11 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
        "year": 1957,
-       "on_screen_text": "The Mackinac Bridge: about five miles long",
-       "satellite": true
+       "on_screen_text": "The Mackinac Bridge: about five miles long"
       }
      ]
     },
@@ -3459,7 +3459,6 @@
         "source": "US Census Bureau (census; Vintage 2025 estimates; ACS 2020-24)",
         "highlight": 0,
         "reveal": [
-         "nineteen thousand deaths and",
          "twelve thousand births."
         ]
        }
@@ -3542,11 +3541,11 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
        "year": 1995,
-       "on_screen_text": "K.I. Sawyer, the former bomber base near Marquette",
-       "satellite": true
+       "on_screen_text": "K.I. Sawyer, the former bomber base near Marquette"
       },
       {
        "type": "stat",
@@ -4021,10 +4020,10 @@
           "date": "2025-06-01/2025-09-15"
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        },
-       "on_screen_text": "Calumet: the Italian Hall once stood here",
-       "satellite": true
+       "on_screen_text": "Calumet: the Italian Hall once stood here"
       }
      ]
     },
@@ -4049,8 +4048,8 @@
       {
        "type": "photo",
        "at": "And their pasties, the",
-       "photo": "File:Cornish pasties at Cornish Pasty Shop, Brighton 2023-06-19.jpg",
-       "on_screen_text": "Pasties: the Cornish miners' meat pie"
+       "photo": "File:Traditional Yooper pasty, Munising, Michigan, June 2009.jpg",
+       "on_screen_text": "A Yooper pasty, Munising: the Cornish miners' meat pie"
       }
      ]
     },

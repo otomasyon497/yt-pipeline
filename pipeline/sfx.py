@@ -196,6 +196,8 @@ def _body_db(kind: str) -> float:
     x = x.mean(axis=1) if x.ndim == 2 else x
     m = int(0.01 * SR)
     frames = (x[: len(x) // m * m].reshape(-1, m) ** 2).mean(axis=1)
+    if kind.startswith("file:"):  # mostly silence between the hits of a film: only what sounds counts
+        frames = frames[frames > frames.max() * 10 ** -2.5]
     top = np.sort(frames)[len(frames) // 2:]
     return float(10 * np.log10(top.mean() + 1e-12))
 

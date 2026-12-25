@@ -1506,6 +1506,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
                     rasters.append(r)
                     plan.credits.add(naip.CREDIT)
                     continue
+            if not day and bright() and (bx[1] + bx[3]) / 2 < 0.42:
+                day = sentinel.last_summer()  # north of ~28 degrees: no autumn-red or winter-brown day by chance (West Virginia 3:06)
             if day and day.split("/")[-1] < S2_FIRST_DAY:
                 # Sentinel-2 has nothing this early: the view fell back to Blue Marble's 500 m pixels and showed a
                 # blurred blob for seconds (Langtang 2014 and October 2015 views). Landsat reaches back to 1982.

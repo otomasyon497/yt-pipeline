@@ -404,6 +404,13 @@ def hazy(path: Path) -> bool:
     return float(np.percentile(a[..., 1], 2)) > HAZY
 
 
+def last_summer() -> str:
+    """The latest finished summer of the north, as a window."""
+    now = time.gmtime()
+    y = now.tm_year if now.tm_mon >= 10 else now.tm_year - 1
+    return f"{y}-06-01/{y}-09-15"
+
+
 def clear_mosaic(unit_box, px_width: int, out: Path, when: str | None = None, feather=None, mask=None) -> dict | None:
     """mosaic(), but a summer under smoke ("2025-06-01/2025-09-15") gives way to the same weeks of a year before (three tries).
     A window inside one month, a single day and a winter stay as asked: there the day itself, or its snow, is the subject."""

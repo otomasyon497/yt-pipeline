@@ -5,7 +5,7 @@
  "voice_tempo": 1.0,
  "captions": false,
  "music": "auto",
- "outro_region": "West Virginia@red",
+ "outro_region": "file:wv_state.geojson@red",
  "outro_sec": 12.0,
  "end_screen_related": "fHSIFTVqUKg",
  "map_style": "satellite",
@@ -2763,7 +2763,7 @@
           "view": {
            "lon": -81.93,
            "lat": 38.1,
-           "span": 0.24
+           "span": 0.36
           },
           "date": "2025-06-01/2025-09-15",
           "places": [
@@ -2782,7 +2782,7 @@
           "view": {
            "lon": -81.93,
            "lat": 38.1,
-           "span": 0.149
+           "span": 0.31
           },
           "date": "2025-06-01/2025-09-15"
          }
@@ -3369,7 +3369,7 @@
           "view": {
            "lon": -81.5,
            "lat": 37.42,
-           "span": 0.3
+           "span": 0.32
           }
          },
          {
@@ -5166,7 +5166,7 @@
           "view": {
            "lon": -74.516,
            "lat": 42.842,
-           "span": 41.606
+           "span": 32.0
           }
          }
         ],
@@ -5698,7 +5698,7 @@
           "view": {
            "lon": -81.455,
            "lat": 37.413,
-           "span": 0.28
+           "span": 0.33
           },
           "places": [
            {

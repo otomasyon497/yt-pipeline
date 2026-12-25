@@ -858,7 +858,8 @@ class Script(BaseModel):
         if self.format == "long" and self.outro is None and self.auto_outro:
             first = next((sh for ch in self.chapters for pa in ch.paragraphs for sh in pa.shots
                           if sh.type == "map" and sh.map is not None and sh.map.steps
-                          and getattr(sh.map.steps[0], "view", None) is not None), None)
+                          and getattr(sh.map.steps[0], "view", None) is not None
+                          and sh.map.steps[0].view.span >= 1.0), None)  # never a valley from close by (West Virginia's end, 2026-12-25)
             if first is not None:
                 v = first.map.steps[0].view
                 vd = v.model_dump(exclude_none=True) if hasattr(v, "model_dump") else v

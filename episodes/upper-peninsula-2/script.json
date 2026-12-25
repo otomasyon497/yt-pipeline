@@ -33,24 +33,790 @@
      "text": "In 1843, a Detroit merchant hauled a single lump of pure copper out of the woods near the Ontonagon River. It weighed about thirty-seven hundred pounds.",
      "shots": [
       {
-       "type": "film",
+       "type": "map",
        "at": 0,
-       "film": "repo:episodes/upper-peninsula-2/media/rise.mp4"
-      },
-      {
-       "type": "film",
-       "at": "a single lump",
-       "film": "repo:episodes/upper-peninsula-2/media/lump.mp4"
-      },
-      {
-       "type": "film",
-       "at": "out of the woods",
-       "film": "repo:episodes/upper-peninsula-2/media/river.mp4"
-      },
-      {
-       "type": "film",
-       "at": "It weighed about thirty-seven",
-       "film": "repo:episodes/upper-peninsula-2/media/weight.mp4"
+       "year": 1843,
+       "map": {
+        "cut": true,
+        "steps": [
+         {
+          "view": {
+           "lon": -86.4,
+           "lat": 44.95,
+           "span": 18.4
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Detroit",
+            "lon": -83.0458,
+            "lat": 42.3314,
+            "kind": "city",
+            "label": "Detroit"
+           }
+          ]
+         },
+         {
+          "at": "a Detroit merchant",
+          "arrows": [
+           {
+            "from": [
+             -83.0458,
+             42.3314
+            ],
+            "to": [
+             -89.31,
+             46.7
+            ],
+            "color": "accent",
+            "bend": 0.18
+           }
+          ]
+         },
+         {
+          "at": "a single lump of",
+          "clear": [
+           "arrow"
+          ],
+          "view": {
+           "lon": -89.05,
+           "lat": 46.86,
+           "span": 5.0
+          },
+          "cards": [
+           {
+            "photo": "File:Ontonagon Copper Boulder.jpg",
+            "at": [
+             -89.31,
+             46.7
+            ],
+            "where": [
+             -90.25,
+             47.24
+            ],
+            "width": 0.33,
+            "crop": [
+             0.14,
+             0.15,
+             0.83,
+             0.77
+            ],
+            "caption": "The Ontonagon Boulder",
+            "keep": true
+           }
+          ]
+         },
+         {
+          "at": "out of the woods",
+          "routes": [
+           {
+            "from": [
+             -89.1569,
+             46.6988
+            ],
+            "via": [
+             [
+              -89.1716,
+              46.6964
+             ],
+             [
+              -89.1818,
+              46.7011
+             ],
+             [
+              -89.1834,
+              46.7088
+             ],
+             [
+              -89.1991,
+              46.7106
+             ],
+             [
+              -89.2028,
+              46.7189
+             ],
+             [
+              -89.2151,
+              46.7174
+             ],
+             [
+              -89.2255,
+              46.727
+             ],
+             [
+              -89.2135,
+              46.7332
+             ],
+             [
+              -89.2403,
+              46.743
+             ],
+             [
+              -89.2377,
+              46.7508
+             ],
+             [
+              -89.2552,
+              46.7517
+             ],
+             [
+              -89.2572,
+              46.7609
+             ],
+             [
+              -89.293,
+              46.7735
+             ],
+             [
+              -89.2814,
+              46.7844
+             ],
+             [
+              -89.2898,
+              46.7865
+             ],
+             [
+              -89.2859,
+              46.7917
+             ],
+             [
+              -89.2981,
+              46.8074
+             ],
+             [
+              -89.3236,
+              46.8159
+             ],
+             [
+              -89.3127,
+              46.823
+             ],
+             [
+              -89.3207,
+              46.8232
+             ],
+             [
+              -89.3244,
+              46.8272
+             ],
+             [
+              -89.3182,
+              46.8318
+             ],
+             [
+              -89.3327,
+              46.8409
+             ],
+             [
+              -89.3208,
+              46.8422
+             ],
+             [
+              -89.3233,
+              46.8508
+             ],
+             [
+              -89.3169,
+              46.8618
+             ]
+            ],
+            "to": [
+             -89.3266,
+             46.8765
+            ],
+            "mode": "river",
+            "label": "Ontonagon River",
+            "color": "blue",
+            "seconds": 1.2
+           },
+           {
+            "from": [
+             -89.5517,
+             46.4095
+            ],
+            "via": [
+             [
+              -89.5427,
+              46.4199
+             ],
+             [
+              -89.5417,
+              46.4453
+             ],
+             [
+              -89.5482,
+              46.4632
+             ],
+             [
+              -89.6119,
+              46.5556
+             ],
+             [
+              -89.6057,
+              46.5691
+             ],
+             [
+              -89.5819,
+              46.5827
+             ],
+             [
+              -89.5338,
+              46.5857
+             ],
+             [
+              -89.508,
+              46.6022
+             ],
+             [
+              -89.4946,
+              46.6024
+             ],
+             [
+              -89.4981,
+              46.6106
+             ],
+             [
+              -89.4731,
+              46.6187
+             ],
+             [
+              -89.4684,
+              46.6324
+             ],
+             [
+              -89.4558,
+              46.6326
+             ],
+             [
+              -89.4457,
+              46.6505
+             ],
+             [
+              -89.4349,
+              46.6461
+             ],
+             [
+              -89.4113,
+              46.658
+             ],
+             [
+              -89.4116,
+              46.6528
+             ],
+             [
+              -89.3825,
+              46.6567
+             ],
+             [
+              -89.3811,
+              46.6519
+             ],
+             [
+              -89.3625,
+              46.6522
+             ],
+             [
+              -89.3568,
+              46.6611
+             ],
+             [
+              -89.3234,
+              46.6597
+             ],
+             [
+              -89.3242,
+              46.6644
+             ],
+             [
+              -89.3086,
+              46.6672
+             ],
+             [
+              -89.299,
+              46.6769
+             ],
+             [
+              -89.282,
+              46.6692
+             ],
+             [
+              -89.2628,
+              46.6742
+             ],
+             [
+              -89.2629,
+              46.6697
+             ],
+             [
+              -89.2516,
+              46.6689
+             ],
+             [
+              -89.2336,
+              46.686
+             ]
+            ],
+            "to": [
+             -89.1837,
+             46.7036
+            ],
+            "mode": "river",
+            "label": "",
+            "color": "blue",
+            "seconds": 1.5
+           },
+           {
+            "from": [
+             -89.3211,
+             46.4611
+            ],
+            "via": [
+             [
+              -89.2997,
+              46.4509
+             ],
+             [
+              -89.2854,
+              46.4578
+             ],
+             [
+              -89.2938,
+              46.4697
+             ],
+             [
+              -89.2794,
+              46.4872
+             ],
+             [
+              -89.2931,
+              46.5007
+             ],
+             [
+              -89.2759,
+              46.5386
+             ],
+             [
+              -89.2912,
+              46.5634
+             ],
+             [
+              -89.2822,
+              46.5712
+             ],
+             [
+              -89.2875,
+              46.5777
+             ],
+             [
+              -89.2832,
+              46.5848
+             ],
+             [
+              -89.3088,
+              46.582
+             ],
+             [
+              -89.3039,
+              46.5982
+             ],
+             [
+              -89.2931,
+              46.6083
+             ],
+             [
+              -89.3231,
+              46.6216
+             ],
+             [
+              -89.3146,
+              46.6315
+             ],
+             [
+              -89.3266,
+              46.6287
+             ],
+             [
+              -89.3347,
+              46.641
+             ],
+             [
+              -89.3267,
+              46.6432
+             ],
+             [
+              -89.3332,
+              46.6461
+             ],
+             [
+              -89.3243,
+              46.6476
+             ],
+             [
+              -89.3257,
+              46.6542
+             ],
+             [
+              -89.3166,
+              46.651
+             ],
+             [
+              -89.3195,
+              46.6583
+             ]
+            ],
+            "to": [
+             -89.3131,
+             46.6653
+            ],
+            "mode": "river",
+            "label": "",
+            "color": "blue",
+            "seconds": 1.5
+           },
+           {
+            "from": [
+             -89.2923,
+             46.2465
+            ],
+            "via": [
+             [
+              -89.2985,
+              46.2529
+             ],
+             [
+              -89.291,
+              46.265
+             ],
+             [
+              -89.3094,
+              46.2772
+             ],
+             [
+              -89.2979,
+              46.2839
+             ],
+             [
+              -89.2731,
+              46.2801
+             ],
+             [
+              -89.258,
+              46.2869
+             ],
+             [
+              -89.2552,
+              46.2801
+             ],
+             [
+              -89.2405,
+              46.2768
+             ],
+             [
+              -89.1784,
+              46.2746
+             ],
+             [
+              -89.1086,
+              46.2981
+             ],
+             [
+              -89.1003,
+              46.3064
+             ],
+             [
+              -89.0669,
+              46.2948
+             ],
+             [
+              -89.0498,
+              46.3054
+             ],
+             [
+              -89.0549,
+              46.3264
+             ],
+             [
+              -89.0652,
+              46.334
+             ],
+             [
+              -89.0589,
+              46.3421
+             ],
+             [
+              -89.0663,
+              46.3492
+             ],
+             [
+              -89.062,
+              46.3568
+             ],
+             [
+              -89.0848,
+              46.3611
+             ],
+             [
+              -89.0846,
+              46.3696
+             ],
+             [
+              -89.0968,
+              46.3731
+             ],
+             [
+              -89.1058,
+              46.3939
+             ],
+             [
+              -89.1326,
+              46.4094
+             ],
+             [
+              -89.1266,
+              46.4218
+             ],
+             [
+              -89.1324,
+              46.4313
+             ],
+             [
+              -89.1289,
+              46.4419
+             ],
+             [
+              -89.0975,
+              46.476
+             ],
+             [
+              -89.0902,
+              46.4754
+             ],
+             [
+              -89.0902,
+              46.4838
+             ],
+             [
+              -89.0825,
+              46.4858
+             ],
+             [
+              -89.0674,
+              46.5124
+             ],
+             [
+              -89.0977,
+              46.5638
+             ],
+             [
+              -89.0932,
+              46.5715
+             ],
+             [
+              -89.1038,
+              46.5828
+             ],
+             [
+              -89.1105,
+              46.5813
+             ],
+             [
+              -89.1251,
+              46.6005
+             ],
+             [
+              -89.1138,
+              46.6116
+             ],
+             [
+              -89.1159,
+              46.6417
+             ],
+             [
+              -89.1436,
+              46.6713
+             ],
+             [
+              -89.1419,
+              46.6787
+             ],
+             [
+              -89.1518,
+              46.6936
+             ],
+             [
+              -89.1586,
+              46.6931
+             ]
+            ],
+            "to": [
+             -89.1569,
+             46.6988
+            ],
+            "mode": "river",
+            "label": "",
+            "color": "blue",
+            "seconds": 1.5
+           },
+           {
+            "from": [
+             -88.734,
+             46.4012
+            ],
+            "via": [
+             [
+              -88.7208,
+              46.4043
+             ],
+             [
+              -88.7206,
+              46.4123
+             ],
+             [
+              -88.7297,
+              46.4132
+             ],
+             [
+              -88.7406,
+              46.4282
+             ],
+             [
+              -88.7594,
+              46.4305
+             ],
+             [
+              -88.7636,
+              46.445
+             ],
+             [
+              -88.7936,
+              46.4593
+             ],
+             [
+              -88.8049,
+              46.481
+             ],
+             [
+              -88.8172,
+              46.4862
+             ],
+             [
+              -88.822,
+              46.4814
+             ],
+             [
+              -88.8666,
+              46.4798
+             ],
+             [
+              -88.8794,
+              46.4866
+             ],
+             [
+              -88.9247,
+              46.4901
+             ],
+             [
+              -88.9777,
+              46.5257
+             ],
+             [
+              -88.9808,
+              46.5338
+             ],
+             [
+              -88.9697,
+              46.5449
+             ],
+             [
+              -88.9835,
+              46.5674
+             ],
+             [
+              -89.0084,
+              46.5764
+             ],
+             [
+              -89.0164,
+              46.5895
+             ],
+             [
+              -89.0369,
+              46.6019
+             ],
+             [
+              -89.0409,
+              46.6115
+             ],
+             [
+              -89.0365,
+              46.6157
+             ],
+             [
+              -89.0487,
+              46.6404
+             ],
+             [
+              -89.0456,
+              46.6738
+             ],
+             [
+              -89.0654,
+              46.6909
+             ],
+             [
+              -89.0822,
+              46.6841
+             ],
+             [
+              -89.0833,
+              46.6908
+             ],
+             [
+              -89.1267,
+              46.7046
+             ],
+             [
+              -89.1335,
+              46.7009
+             ],
+             [
+              -89.1443,
+              46.7054
+             ],
+             [
+              -89.1456,
+              46.6999
+             ]
+            ],
+            "to": [
+             -89.1569,
+             46.6988
+            ],
+            "mode": "river",
+            "label": "",
+            "color": "blue",
+            "seconds": 1.5
+           }
+          ]
+         },
+         {
+          "at": "about thirty-seven hundred",
+          "callouts": [
+           {
+            "where": [
+             -87.75,
+             46.38
+            ],
+            "value": "3,700 LB",
+            "label": "ONE PIECE OF PURE COPPER",
+            "color": "gold"
+           }
+          ]
+         }
+        ]
+       }
       }
      ]
     },
@@ -58,19 +824,92 @@
      "text": "From 1845 to 1887, no region in the United States produced more copper. Yet only three percent of Michigan's people live there.",
      "shots": [
       {
-       "type": "film",
+       "type": "map",
        "at": 0,
-       "film": "repo:episodes/upper-peninsula-2/media/bars.mp4"
-      },
-      {
-       "type": "film",
-       "at": "no region in the",
-       "film": "repo:episodes/upper-peninsula-2/media/no1.mp4"
-      },
-      {
-       "type": "film",
-       "at": "Yet only three percent",
-       "film": "repo:episodes/upper-peninsula-2/media/three.mp4"
+       "map": {
+        "names": false,
+        "steps": [
+         {
+          "clear": true,
+          "view": {
+           "lon": -88.35,
+           "lat": 47.12,
+           "span": 5.9
+          },
+          "highlight": [
+           "file:copper3.geojson@accent:quiet"
+          ],
+          "cards": [
+           {
+            "photo": "File:Copper for shipment, Houghton, Mich. 1.jpg",
+            "at": [
+             -88.569,
+             47.122
+            ],
+            "where": [
+             -87.0,
+             47.33
+            ],
+            "width": 0.35,
+            "crop": [
+             0.03,
+             0.17,
+             0.97,
+             0.94
+            ],
+            "caption": "Copper bars at Houghton, around 1906",
+            "keep": true
+           }
+          ]
+         },
+         {
+          "at": "no region in the",
+          "callouts": [
+           {
+            "where": [
+             -90.0,
+             47.55
+            ],
+            "value": "NO. 1",
+            "label": "IN U.S. COPPER, 1845-1887",
+            "color": "gold"
+           }
+          ]
+         },
+         {
+          "at": "Yet only three percent",
+          "clear": true,
+          "view": {
+           "lon": -86.35,
+           "lat": 45.0,
+           "span": 16.2
+          },
+          "highlight": [
+           "file:up.geojson@red",
+           "file:lp.geojson@neutral:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -86.0,
+             47.75
+            ],
+            "value": "3%",
+            "label": "LIVE UP HERE",
+            "color": "red"
+           },
+           {
+            "where": [
+             -84.35,
+             42.95
+            ],
+            "value": "97%",
+            "label": "LIVE DOWN HERE"
+           }
+          ]
+         }
+        ]
+       }
       }
      ]
     },
@@ -78,24 +917,130 @@
      "text": "Most people blame the snow. But in 1910 the winters were just as long, and about a ninth of Michigan lived up here. So why does almost nobody live in Michigan's Upper Peninsula?",
      "shots": [
       {
-       "type": "film",
+       "type": "map",
        "at": 0,
-       "film": "repo:episodes/upper-peninsula-2/media/snow.mp4"
+       "map": {
+        "names": false,
+        "steps": [
+         {
+          "view": {
+           "lon": -87.0,
+           "lat": 46.5,
+           "span": 9.4
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ],
+          "cards": [
+           {
+            "photo": "File:Ice along Lake Superior (1c79e9e3-cee2-42c8-9ca3-d4300b9991a8).JPG",
+            "at": [
+             -86.46,
+             46.56
+            ],
+            "where": [
+             -85.55,
+             47.35
+            ],
+            "width": 0.34,
+            "crop": [
+             0.0,
+             0.06,
+             1.0,
+             0.9
+            ],
+            "caption": "Winter on Lake Superior, at Pictured Rocks",
+            "keep": true
+           }
+          ]
+         },
+         {
+          "at": "and about a ninth",
+          "clear": [
+           "card"
+          ],
+          "cards": [
+           {
+            "photo": "File:Independence Day, Keweenaw National Historical Park, 1909. (97146159a2764afeb269acd23576f9bf).jpg",
+            "at": [
+             -88.454,
+             47.2466
+            ],
+            "where": [
+             -85.75,
+             47.32
+            ],
+            "width": 0.34,
+            "crop": [
+             0.03,
+             0.1,
+             0.97,
+             0.94
+            ],
+            "caption": "Calumet, July 4, 1909",
+            "keep": true
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -90.55,
+             47.38
+            ],
+            "value": "1 IN 9",
+            "label": "LIVED UP HERE IN 1910",
+            "color": "gold"
+           }
+          ]
+         }
+        ]
+       }
       },
       {
-       "type": "film",
-       "at": "But in 1910 the",
-       "film": "repo:episodes/upper-peninsula-2/media/crowd.mp4"
-      },
-      {
-       "type": "film",
-       "at": "and about a ninth",
-       "film": "repo:episodes/upper-peninsula-2/media/ninth.mp4"
-      },
-      {
-       "type": "film",
+       "type": "map",
        "at": "So why does almost",
-       "film": "repo:episodes/upper-peninsula-2/media/sink.mp4"
+       "map": {
+        "steps": [
+         {
+          "clear": true,
+          "layer": "night",
+          "view": {
+           "lon": -86.0,
+           "lat": 44.75,
+           "span": 15.5
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ],
+          "places": [
+           {
+            "name": "Detroit",
+            "lon": -83.0458,
+            "lat": 42.3314,
+            "kind": "city",
+            "label": "Detroit"
+           },
+           {
+            "name": "Chicago",
+            "lon": -87.6298,
+            "lat": 41.8781,
+            "kind": "city",
+            "label": "Chicago"
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -85.2,
+             48.1
+            ],
+            "value": "WHY?",
+            "label": "ALMOST NOBODY LIVES HERE"
+           }
+          ]
+         }
+        ]
+       }
       }
      ]
     },
@@ -103,9 +1048,35 @@
      "text": "The first reason is that Michigan never wanted this land at all.",
      "shots": [
       {
-       "type": "film",
+       "type": "map",
        "at": 0,
-       "film": "repo:episodes/upper-peninsula-2/media/unwanted.mp4"
+       "map": {
+        "steps": [
+         {
+          "clear": true,
+          "layer": "day",
+          "view": {
+           "lon": -86.2,
+           "lat": 44.95,
+           "span": 15.0
+          },
+          "highlight": [
+           "file:up.geojson@red"
+          ]
+         },
+         {
+          "at": "Michigan never wanted this",
+          "highlight": [
+           "file:lp.geojson@neutral"
+          ],
+          "view": {
+           "lon": -86.4,
+           "lat": 44.4,
+           "span": 16.5
+          }
+         }
+        ]
+       }
       }
      ]
     }
@@ -157,8 +1128,7 @@
            }
           ]
          }
-        ],
-        "cut": true
+        ]
        }
       }
      ],

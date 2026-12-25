@@ -164,7 +164,8 @@ class Route(BaseModel):
     to: Optional[PlaceRef] = None
     path: Optional[str] = None  # a curated line from pipeline/lines.json instead of from/to (e.g. "Suez Canal")
     via: list[PlaceRef] = Field(default_factory=list)
-    mode: Literal["sea", "air", "line"] = "sea"  # sea: shipping lanes; air: great circle; line: straight segments
+    # sea: shipping lanes; air: great circle; line: straight segments; river: the same without the dot at its end
+    mode: Literal["sea", "air", "line", "river"] = "sea"
     avoid: list[SeaPassage] = Field(default_factory=list)  # sea passages the route must not use
     label: Optional[str] = None
     color: Tint = "accent"
@@ -223,6 +224,21 @@ class Callout(BaseModel):
     label: Optional[str] = Field(None, max_length=34)  # one small line under the value, e.g. "NEARLY FLAT LAND"
     count_from: Optional[float] = None
     color: CalloutColor = "white"
+
+
+class MapCard(BaseModel):
+    """A photograph in our frame lying ON the map beside its place (2026-12-25, the opening on one map: the user wants it lively but in the
+    video's own look). A ring marks the place, a thin line leads to the print, its caption hangs under it as under every framed photograph.
+    It grows out of its place, moves with the map, and goes back into its place when the next step begins (`keep`: with the next `clear`)."""
+    photo: str  # as on a photo shot: "File:...", "nasa:...", "repo:..."
+    at: PlaceRef  # the place it belongs to: gazetteer name or [lon, lat]
+    where: PlaceRef  # the middle of the print
+    width: float = Field(0.34, ge=0.16, le=0.6)  # its share of the frame's width
+    caption: str = Field(max_length=60)  # what, where, when: words that belong to this very picture
+    crop: Optional[tuple[float, float, float, float]] = None  # as Shot.photo_crop: left, top, right, bottom (fractions)
+    restore: bool = False  # as Shot.photo_restore
+    unfade: bool = False  # as Shot.photo_unfade
+    keep: bool = False
 
 
 class Measure(BaseModel):
@@ -343,6 +359,7 @@ class MapStep(BaseModel):
     choropleth: Optional[Choropleth] = None
     true_size: Optional[TrueSize] = None
     callouts: list[Callout] = Field(default_factory=list)  # numbers / words written on the map
+    cards: list[MapCard] = Field(default_factory=list)  # photographs lying on the map beside their places
     measures: list[Measure] = Field(default_factory=list)  # measuring lines with their length
     streets: Optional[Streets] = None  # the streets of a close view as a net of light (needs the step's view)
     # night = VIIRS city lights; rain = normal yearly rain and snow in seven classes with a legend (rain.py; the 48 states)
@@ -353,7 +370,9 @@ class MapStep(BaseModel):
     compare: Optional[Compare] = None  # Sentinel-2 before/after wipe over this view
     living: Optional[Living] = None  # areas that change colour through the years, with the year and a curve
     year: Optional[int] = None  # a later step of a living map: its year reaches this one on this step's word
-    clear: bool = False  # remove everything shown earlier in this shot first
+    # remove everything shown earlier in this shot first; a list takes away only these kinds (2026-12-25: a close view beside an
+    # outline that stays: clear the arrow, whose tail would run out of the frame, and leave the outline standing)
+    clear: bool | list[Literal["arrow", "route", "place", "callout", "card", "highlight", "measure"]] = False
 
     @model_validator(mode="after")
     def _camera(self):

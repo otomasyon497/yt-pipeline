@@ -52,4 +52,6 @@ Careful: illness at West Plains (no number), people moved for Bagnell Dam (no nu
 | 8 | A herd of elk at Steel Creek in winter (66003542); Elk in Boxley valley 2012 (CC BY 2.0) | public domain / CC BY |
 | (karst, if used) | Grand Gulf 1-5 | public domain |
 
-Still missing: the mill or the log train at Grandin (State Historical Society of Missouri only?), a portrait of Hogan big enough (three small files on Commons), Boxley Valley farms, burned woods of the 1920s (Forest History Society / National Archives).
+Found later (25 December, 23:00): portrait of Hogan "John Joseph Hogan.jpg" (1903, 950 x 1469, public domain: big enough); the man behind the mill, "Photo of John Barber White (1916).jpg" (1436 x 2349) and White with R. A. Long, 1914 (Library of Congress, 10145 px); "MLM Grandin mill.jpg" 1903, "MLM train-1910.jpg", "MLM houses-1910.jpg" (public domain, but only 450-533 px: one of a board of three, never full screen); Forest Service 1939, "193910XX-FS-Mark Twain-LJP-389169 / 389171" (2048 px); Collier Homestead overlook; "Firefighters are briefed ..." (Buffalo River).
+
+Still missing before that search: the mill or the log train at Grandin (State Historical Society of Missouri only?), a portrait of Hogan big enough (three small files on Commons), Boxley Valley farms, burned woods of the 1920s (Forest History Society / National Archives).

@@ -1,4 +1,4 @@
-import React, {useEffect, useId, useMemo, useState} from 'react';
+import React, {useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {AbsoluteFill, Img, cancelRender, continueRender, delayRender, getInputProps, staticFile, useCurrentFrame} from 'remotion';
 import {body, bodyItalic, display, easeOut} from '../theme';
 import {easeInOut, makeCamera, type View} from './camera';
@@ -28,9 +28,10 @@ import {ChapterWindow} from '../components/ChapterTag';
 import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
 import {LivingAreas, LivingPanel, livingBox} from './Living';
+import {CARD_IN, PrintOnMap, cardFrame} from './PrintOnMap';
 import {apart, boxOf, lineHitsBox, lineHolds, linesCross, overlaps, placeLabels, textWidth, type Blocked, type Box, type LabelLine, type LabelReq, type Placement, type Span} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
-import type {ArrowEl, CalloutEl, CamKey, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, StreetsEl, TrueSizeEl} from './types';
+import type {ArrowEl, CalloutEl, CamKey, CardEl, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, StreetsEl, TrueSizeEl} from './types';
 
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
 const smooth = (a: number, b: number, t: number) => {
@@ -73,10 +74,26 @@ const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, n
 };
 const INSIDE_PAD = 26 * S; // clear water / land a name needs around it to go inside its region
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
-// An area smaller than one drawing tile (about 288 px high) got pale copies of itself in the tiles above and below: the browser
-// draws small shapes of a mask from a shared store (San Luis Valley 3:18, the valley three times over Colorado and Wyoming,
-// 2026-12-23). A speck far outside the frame makes the shape count as a big one, and it is drawn where it belongs.
-const FAR_SPECK = ' M-20000 -20000h2v2h-2z';
+// The darkening round the marked areas. As an SVG mask the browser painted pale copies of an area one drawing tile (about 288 px)
+// further up or down: it keeps the shapes of a mask in a shared store (San Luis Valley 3:18, the valley three times over Colorado
+// and Wyoming, 2026-12-23; a speck far outside cured that one, but Michigan's opening had the Upper Peninsula a second time over
+// Wisconsin, 2026-12-25). A canvas drawn by the processor has no such store: the shape is cut out where it belongs.
+const DimAround: React.FC<{holes: string[]; fill: string; opacity: number}> = ({holes, fill, opacity}) => {
+	const ref = useRef<HTMLCanvasElement>(null);
+	const shapes = holes.join('|');
+	useLayoutEffect(() => {
+		const g = ref.current?.getContext('2d', {willReadFrequently: true}); // = never on the graphics path
+		if (!g) return;
+		g.globalCompositeOperation = 'source-over';
+		g.clearRect(0, 0, W, H);
+		g.fillStyle = fill;
+		g.fillRect(0, 0, W, H);
+		g.globalCompositeOperation = 'destination-out';
+		g.fillStyle = '#000000';
+		for (const d of shapes.split('|')) if (d) g.fill(new Path2D(d));
+	}, [shapes, fill]);
+	return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity}} />;
+};
 // Sentinel-2 images are 1.5 x the view they were fetched for, with feathered edges (gibs._feather, 7 %).
 const S2_FEATHER = 0.07;
 // An image narrower than the frame is a patch, whatever is under it: a close view's image must not sit on a wider view.
@@ -147,6 +164,21 @@ const onScreenOf = (r: Raster, xf: Xf) => {
 	const [x0, y0] = toScreen(xf, r.x0, r.y0);
 	const [x1, y1] = toScreen(xf, r.x1, r.y1);
 	return x1 > 0 && x0 < W && y1 > 0 && y0 < H;
+};
+// A map with ten camera stops carries over twenty pictures, and every one of them was painted in every frame, also those lying whole under
+// a nearer one: 2.6 frames a second, and the drawing took so much memory that the computer stopped it (Michigan's opening, 2026-12-26). Now a
+// layer paints its narrowest picture that covers the view with its solid part, and what lies above that one: 4 times faster, and the pictures
+// are the same (at most a 0.01 % of the points differs by more than 12 of 255). Sentinel-2 and MODIS keep all theirs: they fade one by one and have gaps.
+const EDGE_SOFT = 0.08; // the pictures' soft edges (gibs._feather, 7 %)
+const paintedOf = (imgs: Raster[], xf: Xf) => {
+	let from = 0;
+	imgs.forEach((r, i) => {
+		const [x0, y0] = toScreen(xf, r.x0, r.y0);
+		const [x1, y1] = toScreen(xf, r.x1, r.y1);
+		const [fx, fy] = r.x1 - r.x0 >= 0.999 ? [0, 0] : [(x1 - x0) * EDGE_SOFT, (y1 - y0) * EDGE_SOFT]; // the world picture has none
+		if (x0 + fx <= 0 && y0 + fy <= 0 && x1 - fx >= W && y1 - fy >= H) from = i;
+	});
+	return imgs.slice(from);
 };
 const PlacedImg: React.FC<{r: Raster; xf: Xf; filter?: string}> = ({r, xf, filter}) => (
 	<Img src={staticFile(`media/${r.src}`)} style={{...placeStyle(r, xf), filter}} />
@@ -687,7 +719,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			for (const k of data.cams) if (f > k.start && f < k.start + k.frames) return k.start + k.frames;
 			return f;
 		};
-		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in)])).sort((a, b) => a - b);
+		const frames = Array.from(new Set([0, ...camera.arrivals, ...labelEls.map((l) => l.el.in), ...data.elements.filter((el) => el.kind === 'card').map((el) => el.in)])).sort((a, b) => a - b);
 		const labelReport = !!(getInputProps() as {labelReport?: boolean}).labelReport;
 		let prev = new Map<string, Placement>();
 		let prevHl = new Map<string, HlLayout>();
@@ -709,6 +741,10 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			data.elements.forEach((el) => {
 				if (el.in >= until || el.out <= f + 4) return;
 				if (el.kind === 'callout') blocked.push({box: calloutBox(el, ...calloutXY(el, xf, box)), t: when(el)});
+				else if (el.kind === 'card') {
+					const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), 1);
+					blocked.push({box: c.box, t: when(el)}, {box: [c.pin[0] - 18 * S, c.pin[1] - 18 * S, c.pin[0] + 18 * S, c.pin[1] + 18 * S], t: when(el)});
+				}
 				else if (el.kind === 'place' && el.marker === 'pin') blocked.push({box: pinBox(el, ...toScreen(xf, el.x, el.y)), t: when(el)});
 			});
 			const hl = new Map<string, HlLayout>();
@@ -725,6 +761,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				}
 				routePts.set(i, pts);
 				lines.push({id: `line${i}`, pts, t: when(el)});
+			});
+			// The thin line from a photograph on the map to its place.
+			data.elements.forEach((el, i) => {
+				if (el.kind !== 'card' || !here(el)) return;
+				const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), 1);
+				lines.push({id: `leader${i}`, pts: [c.pin[0], c.pin[1], c.end[0], c.end[1]], t: when(el)});
 			});
 			// Region outlines too: a name or a line label should not sit across a shape's edge.
 			data.elements.forEach((el, i) => {
@@ -883,7 +925,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			if (labelReport) {
 				const both = (a: {in: number; out: number}, b: {in: number; out: number}) => a.in < b.out - 6 && b.in < a.out - 6;
 				const calls = data.elements.flatMap((el) => {
-					if (el.kind !== 'callout' || el.in >= until || el.out <= f + 4) return [];
+					if (el.kind !== 'callout' || el.in >= until || el.out <= f + 10) return []; // a number that leaves as the camera sets off is not judged in the next view
 					const [x0, y0, x1, y1] = calloutBox(el, ...calloutXY(el, xf, box));
 					// Both ends of the small line: a border that touches the two of them runs through the words like a strike-through; one that
 					// only crosses it (a state line from north to south) does not hurt.
@@ -946,6 +988,29 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				for (let m = r[0]; m <= r[1]; m++) list[m].placements.set(l.id, {...list[m].placements.get(l.id)!, visible: false});
 			}
 		}
+		// Any other name that would hop to a new spot only to leave it within 1.25 s leaves from the old one (Michigan's one-map opening,
+		// 0:03 and 0:35: UPPER PENINSULA flew to the other side for a quarter of a second as the camera set off; 2026-12-26).
+		for (const l of labelEls) {
+			if (l.el.kind === 'context') continue;
+			for (let k = 1; k < list.length; k++) {
+				const [a, b] = [list[k - 1].placements.get(l.id), list[k].placements.get(l.id)];
+				if (!a?.visible || !b?.visible) continue;
+				const [la, lb] = [list[k - 1].hl.get(l.id), list[k].hl.get(l.id)];
+				let hop = Math.hypot(a.dx - b.dx, a.dy - b.dy) > 6 || a.anchor !== b.anchor;
+				if (la && lb) {
+					const x = xfOf(camera.at(arrivalOf(list[k].f)));
+					const [p, q] = [toScreen(x, la.cx, la.cy), toScreen(x, lb.cx, lb.cy)];
+					hop = hop || la.mode !== lb.mode || la.side !== lb.side || Math.hypot(p[0] - q[0], p[1] - q[1]) > 6;
+				}
+				let j = k;
+				while (j + 1 < list.length && list[j + 1].placements.get(l.id)?.visible) j++;
+				if (!hop || Math.min(at(j + 1), l.el.out) - list[k].f >= 30) continue;
+				for (let m = k; m <= j; m++) {
+					list[m].placements.set(l.id, {...a, visible: false});
+					if (la) list[m].hl.set(l.id, la);
+				}
+			}
+		}
 		if (labelReport) {
 			// remotion/labels.mjs: where every name stands at every placement (names that hop, vanish or never show).
 			const report = list.map((e) => {
@@ -1006,7 +1071,8 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		return undefined;
 	};
 	// Where a label is drawn now. When the camera arrives and a label takes another spot, the old spot fades out
-	// while the new one fades in (8 frames): before, the label jumped across in one frame ("the labels slide").
+	// and then the new one fades in (8 frames together): before, the label jumped across in one frame ("the labels slide").
+	// One after the other, not both at once: two spots close together showed the name twice, one over the other (2026-12-26).
 	const placementsOf = (id: string, isHl: boolean): {p: Placement; lay?: HlLayout; a: number}[] => {
 		const e = epochs[epochIdx];
 		const cur = e?.placements.get(id);
@@ -1023,10 +1089,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				const [bx, by] = toScreen(xf, prevLay.cx, prevLay.cy);
 				moved = moved || curLay.mode !== prevLay.mode || curLay.side !== prevLay.side || Math.hypot(ax - bx, ay - by) > 6;
 			}
-			if (moved) return [{p: prev, lay: prevLay, a: 1 - blend}, {p: cur, lay: curLay, a: blend}];
+			if (moved) return [{p: prev, lay: prevLay, a: clamp01(1 - 2 * blend)}, {p: cur, lay: curLay, a: clamp01(2 * blend - 1)}];
 		}
-		const p = cur ?? prev;
-		return p ? [{p, lay: curLay ?? prevLay, a: before + (now - before) * blend}] : [];
+		const leaving = !now && !!prev?.visible; // it fades where it stood
+		const p = leaving ? prev : cur ?? prev;
+		return p ? [{p, lay: leaving ? prevLay ?? curLay : curLay ?? prevLay, a: before + (now - before) * blend}] : [];
 	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
 	const stopMi = (scaleMi.filter((m) => m.k.start <= frame).pop() ?? scaleMi[0])?.mi ?? 0;
@@ -1051,6 +1118,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	const bornNext = React.useContext(BornNext);
 	const bornLay = useMemo(() => (bornNext ? bornLayout(bornNext.born, data, camera, bornNext.fill) : null), [bornNext, data, camera]);
 	const card = bornNext && bornLay && frame >= bornNext.from - 1 ? bornFrame(bornNext.born, bornLay, camera, Math.max(0, frame - bornNext.from), bornNext.tin) : null;
+	// Photographs lying on the map (PrintOnMap): names under one step aside while it is there.
+	const prints = data.elements.filter((el): el is CardEl => el.kind === 'card');
+	const printZoom = (el: CardEl) => camera.at(Math.min(el.in + CARD_IN + 3, data.frames)).w / cam.w;
 	const inBand = (x0: number, y0: number, x1: number, y1: number) => {
 		let hide = chapterOn > 0 && x0 < BAND[2] && x1 > BAND[0] && y0 < BAND[3] && y1 > BAND[1] ? chapterOn : 0;
 		for (const c of corner) {
@@ -1061,6 +1131,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			const [c0, c1, c2, c3] = card.card;
 			const on = clamp01((frame - bornNext!.from + 2) / 6);
 			if (on > hide && x0 < c2 + 10 && x1 > c0 - 10 && y0 < c3 + 10 && y1 > c1 - 10) hide = on;
+		}
+		for (const el of prints) {
+			if (frame < el.in || frame >= el.out) continue;
+			const c = cardFrame(el, xf, frame, printZoom(el));
+			if (c.g > hide && x0 < c.box[2] + 8 && x1 > c.box[0] - 8 && y0 < c.box[3] + 8 && y1 > c.box[1] - 8) hide = c.g;
 		}
 		return hide;
 	};
@@ -1198,7 +1273,8 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				// s2 = Sentinel-2 10 m imagery over the Blue Marble 'day' layer on close views (s2Fade above).
 				const layerOpacity =
 					layer === 'night' ? night : layer === 'rain' ? rain : layer === 's2' ? s2Fade : layer === 'hypso' ? hypsoFade : layer === 'day' || layer === 'modis' ? 1 : data.reliefOpacity ?? style.reliefOpacity;
-				const imgs = rasters.filter((r) => r.layer === layer);
+				const ofLayer = rasters.filter((r) => r.layer === layer);
+				const imgs = layer === 's2' || layer === 'modis' ? ofLayer : paintedOf(ofLayer, xf);
 				if (!imgs.length) return null;
 				return (
 					<AbsoluteFill key={layer} style={{opacity: layerOpacity, mixBlendMode: layer === 'relief' ? 'soft-light' : 'normal'}}>
@@ -1247,21 +1323,15 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						<LivingAreas key={i} el={el} items={(decoded[i] as {items: {v: number[]; rings: Ring[]}[]}).items} xf={xf} offsets={offsets} frame={frame} fade={visible[i]} s={S} />
 					) : null,
 				)}
-				{dimLevel > 0 ? (
-					<>
-						<defs>
-							<mask id={`${uid}spot`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
-								<rect x={0} y={0} width={W} height={H} fill="#ffffff" />
-								{highlights
-									.filter((h) => h.el.dim || h.el.tint)
-									.map((h) => (
-										<path key={h.i} d={pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true) + FAR_SPECK} fill="#000000" />
-									))}
-							</mask>
-						</defs>
-						<rect x={0} y={0} width={W} height={H} fill={style.dim} opacity={dimLevel} mask={`url(#${uid}spot)`} />
-					</>
-				) : null}
+			</svg>
+			{dimLevel > 0 ? (
+				<DimAround
+					holes={highlights.filter((h) => h.el.dim || h.el.tint).map((h) => pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true))}
+					fill={style.dim}
+					opacity={dimLevel * overlay}
+				/>
+			) : null}
+			<svg width={W} height={H} style={{position: 'absolute', opacity: overlay}}>
 				{highlights.map(({el, i}) => {
 					// A region that fills the whole frame (close-ups) gets a lighter wash so the imagery shows.
 					const big = clamp01(((el.bb[2] - el.bb[0]) * xf.k) / W / 0.8 - 0.9 / 0.8);
@@ -1540,6 +1610,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					return <Callout key={i} el={el} x={cx} y={cy} frame={frame} fade={visible[i] * away * (1 - inBand(...calloutBox(el, cx, cy)))} />;
 				})}
 			</svg>
+			{prints.map((el, i) => (frame >= el.in && frame < el.out ? <PrintOnMap key={`print${i}`} el={el} xf={xf} frame={frame} zoom={printZoom(el)} fade={overlay} /> : null))}
 			{H < W && span > 0.1 && stopMi > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
 					<ScaleBar
@@ -1804,7 +1875,7 @@ const Route: React.FC<{el: RouteEl; line: {line: Float64Array; cum: Float64Array
 			<path d={d} fill="none" stroke={color} strokeOpacity={0.24} strokeWidth={17 * S} strokeLinecap="round" strokeLinejoin="round" />
 			<path d={d} fill="none" stroke={color} strokeWidth={5 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
 			<path d={d} fill="none" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1.6 * S} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={dash} />
-			<circle cx={hx} cy={hy} r={(p < 1 ? 9 : 8) * S} fill={color} stroke="#ffffff" strokeWidth={3} />
+			{el.mode === 'river' ? null : <circle cx={hx} cy={hy} r={(p < 1 ? 9 : 8) * S} fill={color} stroke="#ffffff" strokeWidth={3} />}
 		</g>
 	);
 };

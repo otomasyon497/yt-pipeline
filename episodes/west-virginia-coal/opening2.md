@@ -12,12 +12,17 @@ New title offered: "West Virginia Is Hiding Who Really Owns It": the opening has
 Facts, all already in the script and checked there: Wyoming County 76 per cent, 2013 (c05p04); Mechanization Agreement 1950 and more than half of the miners' jobs in the 1950s (c04p01, c04p02); only state below its 1950 population (c01p02);
 second in coal behind Wyoming, 80.8 million tons in 2025 (c01p02).
 
-**Pictures, one for each sentence (own films, tools/slab_film.py and tools/pop_film.py; words leave before the next picture):**
-1. the state rises out of the map, question on it; 2. miners at the wash house (public domain), the word COAL pops in; 3. Wyoming County as a slab, three quarters of it in one colour, ten pins; 4. John L. Lewis, 1938, a contract stamp "1950";
-5. fifty states, forty-nine turn green, one stays red; 6. Keystone 2015, empty street, the question.
+**Pictures: on one map, in the video's own look** (user, 25 December, 23:10: the collage openings do not fit our videos; the six slab and cut-out samples drawn that evening are not to be used or shown).
+One map block without a cut into chapter 1, devices as in episodes/upper-peninsula-2/opening_one_map.py (outline that draws itself, `cards`, numbers as callouts, the question on the night map):
+
+| words | on the map |
+|---|---|
+| Who really owns West Virginia? | the state's outline draws itself between its neighbours |
+| Most people know it for one thing: coal. | the coal counties light up; miners at the wash house in Gary, 1946, grow out of McDowell County |
+| in one of its counties, ten owners held three quarters | the camera goes down to Wyoming County; 76% / HELD BY TEN OWNERS |
+| The deal that let machines take the miners' jobs | John L. Lewis, 1938, from Washington; no words across him |
+| of all fifty states, this is the only one with fewer people | out to the whole country, one state red; THE ONLY ONE / SMALLER THAN IN 1950 |
+| So how does a state that digs more coal than any other but Wyoming end up with so little left? | the same map at night, WHY? |
 
 Voice: about 440 characters = about 200 credits (compare MCP and own API price first).
-
-**Samples drawn on 25 December, 22:25** (recipes `episodes/west-virginia-open/films/*.json`, written by build/wv_film.py; stills only, no film yet): rise (WHO OWNS IT?), coal (Gary 1946), owners (10 OWNERS, 76%), deal (Lewis 1938, stamp SIGNED 1950),
-only (THE ONLY STATE), left (Keystone 2015, SO LITTLE LEFT?). Sheet for the user: `Videos\yt-pipeline\west-virginia-coal\yeni\yeni-giris-ornek-kareler.jpg`. The film tools now refuse words under an arrow, words on the region and black corners.
-Next: show text (in Turkish) + sheet after Michigan is accepted; then voice (~200 credits), pop times on the spoken words, films, stills, render.
+Next: only after the user has said yes to Michigan's opening on one map: this text (in Turkish) and a silent sample, then the voice, then the render.

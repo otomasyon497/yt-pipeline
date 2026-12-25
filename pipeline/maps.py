@@ -6,6 +6,8 @@ per level of detail, highlights, places, routes, arrows, choropleths and true-si
 """
 import calendar
 from datetime import date
+from functools import lru_cache
+import hashlib
 import json
 import os
 import math
@@ -23,10 +25,12 @@ from shapely import affinity
 from shapely.geometry import shape
 
 import bathy
+import commons
 import geo
 import gibs
 import landsat
 import naip
+import nasa_media
 import sentinel
 import rain
 import terrain
@@ -458,10 +462,11 @@ class Plan:
     def view(self):
         return self.cams[-1] if self.cams else None
 
-    def clear(self, at: int, sub: int | None = None, grace: int = 0) -> None:
-        """End overlays at frame `at`; with `grace`, anything that appeared less than `grace` frames ago stays a bit longer."""
+    def clear(self, at: int, sub: int | None = None, grace: int = 0, kinds=None) -> None:
+        """End overlays at frame `at` (all, or only these `kinds`); with `grace`, anything that appeared less than `grace` frames
+        ago stays a bit longer."""
         for e in self.elements:
-            if e.end > at and (sub is None or e.sub == sub):
+            if e.end > at and (sub is None or e.sub == sub) and (kinds is None or e.kind in kinds):
                 e.end = max(at, e.start + grace)
 
     def add(self, el: "Element") -> bool:
@@ -566,7 +571,7 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
           first: bool = False, title: tuple[str, int] | None = None) -> None:
     """title: (words, last frame) of a chapter's title that stands over this step."""
     if step.clear:
-        plan.clear(f, sub)
+        plan.clear(*((f, sub) if step.clear is True else (f, None, 0, step.clear)))  # named kinds: also those an earlier shot left standing
 
     # Everything this step shows, resolved to geometry (used for auto-framing too).
     frame_items = []
@@ -803,6 +808,14 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
                 e.end = max(e.start + 1, start - 2)
         if plan.add(Element("callout", c, start, sub=sub, bounds=(c["x"], c["y"], c["x"], c["y"]))):
             plan.events.append((start, "pop", SFX_GAIN["pop"]))
+    for j, c in enumerate(step.cards):  # photographs lying on the map: each goes back into its place when the next step begins
+        (x, y), (cx, cy) = (unit_pt(*resolve_point(p)[:2]) for p in (c.at, c.where))
+        start = max(f, min(appear, f + round(0.35 * FPS))) + 9 * j  # it may grow out of its place while the camera is still arriving
+        end = 10 ** 9 if c.keep or next_f is None else next_f + 4
+        if end - start < 2.2 * FPS:
+            plan.warnings.append(f"FIX: the photograph '{c.caption}' lies on the map for only {(end - start) / FPS:.1f} s (2.2 s at least): start it on an earlier word or keep it")
+        if plan.add(Element("card", {"x": x, "y": y, "cx": cx, "cy": cy, "share": c.width, "caption": c.caption, "spec": c}, start, end, sub=sub)):
+            plan.events.append((start, "pop", SFX_GAIN["pop"] - 2))
     if step.choropleth:
         plan.elements.append(Element("choropleth", {"spec": step.choropleth}, appear, sub=sub))
         plan.events.append((appear, "swoosh", SFX_GAIN["swoosh"] - 1))
@@ -862,6 +875,13 @@ def _state_limit(span: float) -> int:
     return 7 if span <= STATE_SPAN else 6 if span <= 40 else 5
 
 
+@lru_cache(maxsize=1)
+def _big_lakes():
+    """The big lakes as one shape (unit coordinates). A state owns its share of the Great Lakes, but its name stands on its land
+    (Michigan, 2026-12-25: MINNESOTA and WISCONSIN stood on Lake Superior)."""
+    return shapely.union_all([geo.to_unit(g).buffer(0) for _, g in geo.ne_geoms("ne_10m_lakes") if g.area > 0.3])
+
+
 def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
     """(area, NAME, x, y, country) for the states in a view, each named at the middle of its visible part.
     2026-12-07 (user): regional maps looked empty, with only one or two of our labels on bare land; the
@@ -905,7 +925,10 @@ def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
                 return None  # too little of it on screen for its name
             return poly, polylabel(poly, tolerance=(x1 - x0) / 400)
 
-        found = spot(part)
+        land = part.difference(_big_lakes()) if part.intersects(_big_lakes()) else part
+        if land.is_empty:
+            continue  # only its water is in the picture
+        found = spot(land)
         # An area that covers (nearly) the whole of the state is the state itself, not a part of it.
         mine = [g for g in painted or [] if g.intersection(part).area < 0.8 * part.area]
         if found and mine:
@@ -913,7 +936,7 @@ def _state_names(c: dict, span: float, k: float, painted=None) -> list[tuple]:
             at = found[1]
             name_box = shapely.box(at.x - half_w, at.y - half_h, at.x + half_w, at.y + half_h)
             if any(g.intersects(name_box) for g in mine):
-                rest = part.difference(shapely.union_all(mine))
+                rest = land.difference(shapely.union_all(mine))
                 found = spot(rest) if rest.area > 0.2 * part.area else found
         if found is None:
             continue
@@ -1355,6 +1378,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             simple = e.geom.simplify(0.05)
             item["rings"] = [np.round(np.asarray(r.coords)[:, :2], 3).ravel().tolist()
                              for p in getattr(simple, "geoms", [simple]) for r in [p.exterior]]
+        elif e.kind == "card":
+            item.update(_card_picture(e.data["spec"], out_dir, plan))
         elif e.kind == "compare":
             if not pictures or not _compare_images(item, block_id, len(out_elements), out_dir, plan):
                 continue
@@ -1672,6 +1697,25 @@ def _month_label(dates: list[str]) -> str:
     months = [d[:7] for d in dates]
     y, m = max(set(months), key=months.count).split("-")
     return f"{calendar.month_name[int(m)].upper()} {y}"
+
+
+def _card_picture(c, out_dir: Path, plan: Plan) -> dict:
+    """The photograph of a MapCard, cleaned like every photo and made as large as it is ever shown."""
+    path, credit = (nasa_media.fetch if c.photo.lower().startswith("nasa:") else commons.fetch)(c.photo)
+    wide = round(c.width * WIDTH * 1.35)
+    img = commons.picture(path, c.photo, strict=False, crop=c.crop, restore=c.restore, faded=c.unfade, min_long=wide)
+    shown = round(c.width * WIDTH)
+    if img.width < shown:
+        raise ValueError(f"{c.photo}: {img.width} px wide, but its card on the map is {shown} px")
+    if (detail := commons.quality(img, at=shown)["detail"]) < commons.MIN_DETAIL:  # judged at the size it is shown, not at the scan's
+        raise ValueError(f"{c.photo}: soft at {shown} px (detail {detail:.2f} < {commons.MIN_DETAIL}): a smaller card or a sharper file")
+    if img.width > wide:
+        img = img.resize((wide, round(wide * img.height / img.width)), Image.LANCZOS)
+    name = f"card_{hashlib.sha1(json.dumps([c.photo, c.crop, c.restore, c.unfade, wide]).encode()).hexdigest()[:12]}.jpg"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    img.save(out_dir / name, "JPEG", quality=91)
+    plan.credits.add(f"{credit} (cropped)" if c.crop else credit)
+    return {"src": name, "aspect": round(img.width / img.height, 4)}
 
 
 def _compare_images(item: dict, block_id: str, n: int, out_dir: Path, plan: Plan) -> bool:

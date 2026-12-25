@@ -24,3 +24,15 @@ Analytics API, ten public long videos with 60+ views (29-81 viewers each past th
 3. Covers: the first map sample (flat red, "What's under it?") was NOT liked by the user (25 Dec). They want covers modelled on the rivals' pictures, more eye-catching. Of the 12 biggest, 6 show a person looking or pointing at you (3 of 20 failures).
    Three directions: (A) a real face from an old public-domain photograph of the place + the red region; (B) the region cut out of the map as a thick glowing slice; (C) bright relief, big glowing region, huge arrow, words in a red-black box.
 Titles: the user agreed to new titles (25 Dec); first three, with the implementation.
+
+## What the rivals SHOW in those seconds (looked at in Chrome, evening of 25 December; until then only their words had been read)
+| Video | views | first half minute |
+|---|---|---|
+| Coordinate X, YIM4rJRD0FA | 561 k | one map for 35 s; every sentence adds a layer |
+| Big Bad Moose, 5Fl8xsIzUNM | 246 k | one map for about 33 s |
+| Geo State, ErJdFb9wb0Q | ~257 k | the same photographs and maps as the rest, a new picture about every 3 s |
+| Ryan Geography, V-wUq9xHS-o | 208 k | the same presenter and maps as the rest |
+| Walter Collins, _b2vjcwWNZM | 268 k | the same photographs as the rest, a new picture about every 3 s |
+
+All five open lively, and all five open with the very material of the rest of the video. Our first new opening for Michigan did not: huge yellow words, cut-outs, arrows and black grounds are the language of our covers.
+The user saw it at once ("giriş bizim video karakterine uygun değil", 25 Dec, 23:10). So: lively, but made of the video's own map, frames and lettering (episodes/upper-peninsula-2/opening-one-map.md).

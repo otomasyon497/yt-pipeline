@@ -169,8 +169,9 @@ HAZY = 26
 NEARLY = 0.03
 
 
-def quality(img: Image.Image) -> dict:
-    """{"long": px, "detail": fine/coarse edge ratio, "contrast": luminance spread} of a picture."""
+def quality(img: Image.Image, at: int | None = None) -> dict:
+    """{"long": px, "detail": fine/coarse edge ratio, "contrast": luminance spread} of a picture. `at`: the width it is shown at,
+    when that is not a full frame (a photograph lying on the map)."""
     g = img.convert("L")
 
     def edges(w: int) -> float:
@@ -180,7 +181,7 @@ def quality(img: Image.Image) -> dict:
     # Detail at 1600 px (a wide photo fills the frame), or at the width a narrower one is shown at, whichever is better: a
     # 4:5 portrait stands about 720 px wide in the 16:9 picture, and measured at 1600 only a sharp one read as blurry (2026-12-14).
     shown = max(400, min(1600, round(900 * g.width / g.height)))
-    detail = max((edges(w) / c if (c := edges(w // 2)) > 0 else 0.0) for w in {1600, shown})
+    detail = max((edges(w) / c if (c := edges(w // 2)) > 0 else 0.0) for w in ({at} if at else {1600, shown}))
     small = g.resize((400, max(1, round(g.height * 400 / g.width))))
     return {"long": max(img.size), "detail": detail,
             "contrast": ImageStat.Stat(small).stddev[0]}

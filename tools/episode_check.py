@@ -127,6 +127,7 @@ def _picture_keys(shot) -> list[tuple]:
                 keys.append(("view", round(st.view.lon, 2), round(st.view.lat, 2), round(st.view.span, 2)))
             elif st.focus:
                 keys.append(("focus", tuple(sorted(str(f) for f in st.focus))))
+            keys += [("photo", c.photo) for c in st.cards]  # photographs lying on the map
         return keys
     return []
 
@@ -137,10 +138,15 @@ def repeats(lay: dict) -> list[str]:
     crop back within a minute, the same view held 10-23 s over several shots, a 1.5-s stat card."""
     out, last_seen, count = [], {}, {}
     shots = [s for s in lay["shots"] if s["src"] is not None]
+    before: list[tuple] = []
     for s in shots:
         name = s["src"].photo or s["src"].film or "map view"
         keys = _picture_keys(s["src"])
-        for key in [k for i, k in enumerate(keys) if i == 0 or k != keys[i - 1]]:  # a held camera is one picture
+        held = set()  # a map that runs on (keep): its last view and the photographs still lying on it are one picture with it
+        if s["src"].map and s["src"].map.keep:
+            held = {k for k in before if k[0] == "photo"} | set([k for k in before if k[0] != "photo"][-1:])
+        before = keys
+        for key in [k for i, k in enumerate(keys) if (i == 0 or k != keys[i - 1]) and k not in held]:  # a held camera is one picture
             t = s["start"]
             count[key] = count.get(key, 0) + 1
             if key in last_seen and last_seen[key][1] != s["id"] and t - last_seen[key][0] < REPEAT_GAP:

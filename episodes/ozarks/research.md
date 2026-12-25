@@ -79,4 +79,7 @@ HRS = Donald L. Stevens, "A Homeland and a Hinterland: The Current and Jacks For
 - Bagnell Dam [OK, en.wikipedia.org/wiki/Lake_of_the_Ozarks + Linn_Creek,_Missouri]: begun 8 August 1929, finished April 1931, Union Electric of St. Louis; 54,000 acres, 1,150 miles of shore; Linn Creek, county seat since 1855, taken down and drowned, the seat went to the new town of Camdenton (1931).
   How many people had to move: not on the page. "More than 20 towns" is a legend, about eight is nearer the truth.
 - Scenic Riverways [OK, en.wikipedia.org/wiki/Ozark_National_Scenic_Riverways]: Act of Congress, 27 August 1964, 80,000 acres.
-- NOT opened: encyclopediaofarkansas.net pages on Norfork and Bull Shoals (404). Next try: swl.usace.army.mil (Little Rock District), nps/npshistory, the Baxter County Historical Society.
+- Norfork Dam [OK, encyclopediaofarkansas.net/entries/norfork-dam-and-lake-3529]: begun in the spring of 1941, the lake filling by 1 February 1943, power by 1944; around Henderson (Baxter County) about 400 landowners had to move, some twenty-six cemeteries were moved; farmland at Henderson and at Bakersfield, Missouri, drowned.
+- Old Linn Creek cemetery [OK, camdencountymuseum.com/?p=2221]: founded 1843, still there on the hill (not moved). In Erie Cemetery Union Electric put up a stone for Cherokee dead of the Trail of Tears, 1838, when graves were moved for Bagnell Dam: a strong picture if a free photograph exists.
+- Bagnell Dam, people who had to move: no figure in any opened source (sos.mo.gov 403, thelibrary.org 404): do not give one.
+- Bull Shoals [S only]: leave out the count of graves unless a source opens.

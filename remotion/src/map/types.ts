@@ -104,6 +104,7 @@ export type GlobeSpec = {
 };
 
 export type MapBlockData = {
+	light?: string; // script.map_light: 'bright' = less darkness round a highlighted region
 	style: 'satellite' | 'atlas' | 'midnight';
 	frames: number;
 	fps: number;

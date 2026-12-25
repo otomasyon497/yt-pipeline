@@ -873,6 +873,9 @@ class Script(BaseModel):
     # Height-coloured shaded relief from USGS 3DEP (US only) as the picture of map views up to ~16 degrees wide, fading
     # back to satellite imagery on wider views (2026-12-13 style study, pipeline/terrain.py)
     map_terrain: bool = False
+    # "bright" (Michigan, 2026-12-25: after the vivid opening the maps looked like dusk): fresh greens by height, blue water, a
+    # lighter satellite picture under it and half the darkness round a highlighted region
+    map_light: Literal["normal", "bright"] = "normal"
     # A device / style test clip (user 2026-12-13): any length, SILENT (Kokoro only times the pictures, nothing is
     # heard), no music, sound effects, outro or end card. Never uploaded.
     test_clip: bool = False

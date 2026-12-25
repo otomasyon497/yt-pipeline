@@ -15,6 +15,15 @@ def run(cmd: list) -> None:
 FRAMED_BELOW = 1.55  # width / height: a narrower film (4:3, the old films) is shown whole in a frame, never cropped to 16:9
 
 
+def own_drawing(film: str | None) -> bool:
+    """A film drawn by us (tools/pop_film.py, slab_film.py: its plan lies in films/<name>.json): a moving map, picture or
+    number, not footage."""
+    if not (film or "").startswith("repo:"):
+        return False
+    clip = Path(__file__).resolve().parent.parent / film[5:]
+    return (clip.parent.parent / "films" / f"{clip.stem}.json").exists()
+
+
 def film_size(src: Path, crop=None) -> tuple[int, int] | None:
     """(width, height) of a film that is shown whole in a frame, or None when it fills the screen."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,sample_aspect_ratio",

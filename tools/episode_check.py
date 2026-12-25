@@ -188,18 +188,10 @@ def repeats(lay: dict) -> list[str]:
     return out
 
 
-def own_drawing(film: str | None) -> bool:
-    """A film drawn by us (tools/pop_film.py, slab_film.py: its plan lies in films/<name>.json): a moving map, picture or
-    number, not footage."""
-    if not (film or "").startswith("repo:"):
-        return False
-    clip = Path(__file__).resolve().parent.parent / film[5:]
-    return (clip.parent.parent / "films" / f"{clip.stem}.json").exists()
-
-
 def moving_kinds(lay: dict, slug: str) -> tuple[list[str], list[str]]:
     """Old film, satellite years, storms, living maps and old-map wipes: their data, their time on screen, their dose."""
     import moving
+    from media import own_drawing
     problems, notes, seen, films = [], [], [], []
     shots = [s for s in lay["shots"] if s["src"] is not None]
     run = 0
@@ -424,6 +416,7 @@ def film_stills(script) -> list[str]:
     import commons
     import nasa_media
     import nps_media
+    from media import own_drawing
     out = []
     for ci, ch in enumerate(script.chapters, 1):
         for pi, p in enumerate(ch.paragraphs, 1):

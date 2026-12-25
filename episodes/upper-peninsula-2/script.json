@@ -58,11 +58,9 @@
      "text": "From 1845 to 1887, no region in the United States produced more copper. Yet only three percent of Michigan's people live there.",
      "shots": [
       {
-       "type": "photo",
+       "type": "film",
        "at": 0,
-       "photo": "repo:episodes/upper-peninsula-2/media/bars.jpg",
-       "on_screen_text": "Copper bars, Houghton, around 1906 (coloured)",
-       "photo_wide": 0.5
+       "film": "repo:episodes/upper-peninsula-2/media/bars.mp4"
       },
       {
        "type": "film",
@@ -129,7 +127,7 @@
           "view": {
            "lon": -86.8,
            "lat": 42.164,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:lp.geojson@neutral",
@@ -178,8 +176,8 @@
          {
           "view": {
            "lon": -83.76,
-           "lat": 41.906,
-           "span": 3.024
+           "lat": 41.648,
+           "span": 4.358
           },
           "highlight": [
            "file:toledo_strip.geojson@red"
@@ -225,12 +223,7 @@
             "label": "Ohio militia",
             "bend": -0.15
            }
-          ],
-          "view": {
-           "lon": -83.76,
-           "lat": 41.648,
-           "span": 4.358
-          }
+          ]
          }
         ],
         "cut": true
@@ -243,6 +236,25 @@
         "value": "1 STABBED",
         "label": "The Toledo War's only real casualty: a Michigan deputy. He survived.",
         "source": "Michigan DMVA; Toledo War histories"
+       }
+      },
+      {
+       "type": "map",
+       "at": "in a Toledo tavern",
+       "on_screen_text": "Toledo, Ohio, today",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -83.535,
+           "lat": 41.65,
+           "span": 0.13
+          },
+          "date": "2025-06-01/2025-09-15"
+         }
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -265,7 +277,7 @@
           "view": {
            "lon": -82.219,
            "lat": 42.164,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "Ohio@alt",
@@ -320,7 +332,7 @@
           "view": {
            "lon": -85.309,
            "lat": 44.981,
-           "span": 29.667
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -406,7 +418,7 @@
           "view": {
            "lon": -84.933,
            "lat": 45.574,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -512,7 +524,7 @@
           "view": {
            "lon": -84.682,
            "lat": 44.981,
-           "span": 29.667
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -603,7 +615,7 @@
           "view": {
            "lon": -86.409,
            "lat": 44.944,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -791,6 +803,36 @@
        "at": 0,
        "photo": "File:Copper and silver (Mesoproterozoic, 1.05-1.06 Ga; Calumet and Hecla Mine, Calumet, Upper Peninsula of Michigan, USA) 1 (16691610774).jpg",
        "on_screen_text": "Native copper from a Keweenaw mine"
+      },
+      {
+       "type": "map",
+       "at": "on the Keweenaw for thousands",
+       "on_screen_text": "Dug by hand for thousands of years",
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -88.3,
+           "lat": 47.12,
+           "span": 5.6
+          },
+          "highlight": [
+           "file:copper3.geojson@accent"
+          ],
+          "places": [
+           {
+            "name": "Keweenaw",
+            "lon": -88.12,
+            "lat": 47.36,
+            "kind": "site",
+            "label": "Keweenaw Peninsula",
+            "icon": "mine"
+           }
+          ]
+         }
+        ],
+        "cut": true
+       }
       },
       {
        "type": "map",
@@ -1202,6 +1244,12 @@
        "at": "In 1920, the company",
        "photo": "File:Copper Country Trail - Quincy Mine Hoist and Shafthouse - NARA - 7717799.jpg",
        "on_screen_text": "The Quincy hoist house"
+      },
+      {
+       "type": "photo",
+       "at": "In 1931, in the",
+       "on_screen_text": "Quincy No. 8: the old shaft house laid over today's field",
+       "photo": "File:Quincy Number 8 Shaft-Rockhouse (3dd3925c-1dd8-b71b-0bf4-3f9f8303833b).jpg"
       }
      ]
     },
@@ -1371,7 +1419,7 @@
           "view": {
            "lon": -85.55,
            "lat": 44.8,
-           "span": 22.379
+           "span": 21.6
           },
           "places": [
            {
@@ -1929,7 +1977,7 @@
           "view": {
            "lon": -84.734,
            "lat": 44.216,
-           "span": 24.343
+           "span": 21.6
           }
          }
         ],
@@ -2833,7 +2881,7 @@
           "view": {
            "lon": -87.899,
            "lat": 44.388,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -3011,7 +3059,7 @@
           "view": {
            "lon": -85.526,
            "lat": 43.794,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -3095,8 +3143,8 @@
          {
           "view": {
            "lon": -87.828,
-           "lat": 44.593,
-           "span": 16.88
+           "lat": 42.75,
+           "span": 24.0
           },
           "places": [
            {
@@ -3185,7 +3233,7 @@
           "view": {
            "lon": -83.604,
            "lat": 42.732,
-           "span": 29.9
+           "span": 21.6
           },
           "places": [
            {
@@ -3636,7 +3684,7 @@
           "view": {
            "lon": -85.884,
            "lat": 44.981,
-           "span": 29.667
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -3794,7 +3842,7 @@
           "view": {
            "lon": -86.416,
            "lat": 44.944,
-           "span": 29.9
+           "span": 21.6
           },
           "highlight": [
            "file:up.geojson@red",
@@ -4068,5 +4116,6 @@
   ],
   "pinned_comment": "If you could live anywhere in Michigan's Upper Peninsula, would you go for the quiet, the lake and the forests? Or would the winters keep you away?"
  },
- "map_terrain": true
+ "map_terrain": true,
+ "map_light": "bright"
 }

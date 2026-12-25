@@ -1,3 +1,23 @@
+# Michigan is made whole again as `upper-peninsula-2` (state of 25 December 2026, evening)
+
+The user watched the first new opening (joined onto the old render) and found a caption lying across a photograph's frame at 0:50.
+The old part was rendered on 13 December, the caption rule was mended on 18 December. So nothing is joined any more: the whole
+video is drawn anew with today's tools (`episodes/upper-peninsula-2/build_script.py` writes script.json from the old text, the
+voice is cut from the recordings, no credits). The first minute alone: `upper-peninsula-minute` (kept out of git).
+
+- Opening: nine films of our own, plans in `episodes/upper-peninsula-2/films/*.json` (tools/pop_film.py, tools/slab_film.py):
+  words pop in when they are spoken, stand inside the frame and touch no face, sign or frame line.
+- Wrong label mended: "Winter 1978-79: 390 inches" stood over a photograph of the 1870s; now the number itself on a card.
+- After the user's yes: 4K, upload for 28 December 02:00 TR, new title, covers A/B/C in YouTube's cover test, end screen, captions,
+  pinned comment; change the link in posts, stories, end screens and playlists; the old upload fHSIFTVqUKg goes only after a clear yes.
+- Other scheduled videos, looked at on 25 December: **West Virginia** (public 4 January, rendered 14 December) has the same
+  caption fault on about 30 framed photographs and 30 points that today's check refuses; Northern California onwards is right.
+  Small blemish in bar charts with a worded unit ("379FEET"): Northern California 3:31, Northern Pennsylvania 15:12 and 16:03.
+
+---
+
+(Notes of the first way, joining a new opening onto the old render: given up.)
+
 # Michigan: a new opening and two wrong maps (2026-12-25, before the video goes public on 28 December 02:00 TR)
 
 **Found in the uploaded video fHSIFTVqUKg (rendered 13 Dec, before the name lookup was fixed on 22 Dec):**

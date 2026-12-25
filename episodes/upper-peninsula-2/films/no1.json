@@ -49,16 +49,31 @@
    "t": 1.9,
    "words": [
     {
-     "t": "1845-1887",
+     "t": "FOR 42 YEARS",
      "c": "yellow"
     }
    ],
    "style": "plain",
    "words_at": [
     0.697,
-    0.7
+    0.665
    ],
-   "size": 56
+   "size": 50
+  },
+  {
+   "t": 0.35,
+   "words": [
+    {
+     "t": "MINERS IN CALUMET, 1906",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.697,
+    0.885
+   ],
+   "size": 26
   }
  ]
 }

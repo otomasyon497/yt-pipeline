@@ -589,7 +589,10 @@ const arcPts = (el: ArrowEl, xf: Xf, n = 24): number[] | null => {
 const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; file?: string}> = ({data: raw, overlayFade, file = ''}) => {
 	const frame = useCurrentFrame();
 	const data = useMemo(() => tidy(raw), [raw]);
-	const style: MapStyle = STYLES[data.style] ?? STYLES.satellite;
+	const style: MapStyle = useMemo(() => {
+		const base = STYLES[data.style] ?? STYLES.satellite;
+		return data.light === 'bright' ? {...base, dim: 'rgba(2,8,20,0.4)', vignette: 0.12} : base; // script.map_light
+	}, [data]);
 	const q = data.q;
 	const camera = useMemo(() => makeCamera(data.cams, data.rho, data.drift, data.fps), [data]);
 

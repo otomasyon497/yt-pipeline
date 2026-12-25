@@ -10,6 +10,7 @@ OUTRO_GAP = 0.6  # seconds between the last word and the closing shot
 from config import (CARD_SEC, CARD_TRANSITION_FRAMES, CHAPTER_PAUSE, CUT_LEAD, END_PAD, FPS, HEIGHT, LEAD_IN,
                     MIN_SHOT, PARA_PAUSE, SHORT, TRANSITION_FRAMES, TTS_SAMPLE_RATE, UI_SCALE, WIDTH)
 import devices
+from media import own_drawing
 
 # Deterministic Ken Burns variations: (zoom_from, zoom_to, pan_x_from, pan_x_to, pan_y_from, pan_y_to) in % of frame.
 # A picture zoomed by z hangs over the frame by (z - 1) / 2 on each side; a pan further than that shows a black strip
@@ -215,6 +216,10 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
     for i, u in enumerate(units):
         u["frames"] = (units[i + 1]["startFrame"] if i + 1 < len(units) else total_frames) - u["startFrame"]
         u["transitionIn"] = 0 if i == 0 else CARD_TRANSITION_FRAMES if u["kind"] == "chapter_card" else TRANSITION_FRAMES
+        # Our own drawn films carry large words: in a cross-fade the old words lay over the next picture for a third of a second
+        # (Michigan 0:11 and 0:18, 2026-12-25). They cut hard, on their sound.
+        if i and any(v["kind"] == "film" and own_drawing(v["subs"][0]["src"].film) for v in (units[i - 1], u)):
+            u["transitionIn"] = 0
         # A photo born from the map grows out of the map shot before it (devices.BORN_FRAMES; the map stays drawn).
         if i and u["kind"] == "photo" and u["subs"][0]["src"].from_map is not None and units[i - 1]["kind"] == "map":
             u["transitionIn"], u["born"] = devices.BORN_FRAMES, True

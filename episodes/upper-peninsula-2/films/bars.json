@@ -1,0 +1,30 @@
+{
+ "seconds": 3.5,
+ "zoom": [
+  1.0,
+  1.07
+ ],
+ "focus": [
+  0.55,
+  0.62
+ ],
+ "picture": "media/bars.jpg",
+ "credit": "Copper for shipment, Houghton, Mich. (the copper coloured) - Detroit Publishing Co., around 1906 - Public domain - https://commons.wikimedia.org/wiki/File:Copper_for_shipment,_Houghton,_Mich._1.jpg",
+ "layers": [
+  {
+   "t": 0.3,
+   "words": [
+    {
+     "t": "HOUGHTON, AROUND 1906 (COLORIZED)",
+     "c": "white"
+    }
+   ],
+   "style": "box",
+   "words_at": [
+    0.605,
+    0.055
+   ],
+   "size": 26
+  }
+ ]
+}

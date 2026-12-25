@@ -453,6 +453,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
                          "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
                 os.environ["MAP_RELIEF"] = "1" if script.map_relief else "0"
+                os.environ["MAP_LIGHT"] = script.map_light
                 sat = {s["src"].map.satellite for s in u["subs"] if s["src"] is not None and s["src"].map is not None}
                 if len(sat) > 1:
                     raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")

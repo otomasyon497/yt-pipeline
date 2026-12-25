@@ -15,6 +15,7 @@ load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 s, first = load(OLD / "script.json"), load(OPEN / "script.json")
 s["title"] = "Michigan's Upper Peninsula Is Hiding a Lost Fortune"
 s["map_terrain"] = True
+s["map_light"] = "bright"
 s["chapters"][0] = first = json.loads(json.dumps(first["chapters"][0]))
 
 # The opening's pictures (evening of 25 Dec, after the user's look at the first version): every word pops in when it is spoken and
@@ -23,7 +24,7 @@ MEDIA = "repo:episodes/upper-peninsula-2/media/"
 film = lambda at, name: {"type": "film", "at": at, "film": MEDIA + name + ".mp4"}
 for q, shots in zip(first["paragraphs"], (
         [film(0, "rise"), film("a single lump", "lump"), film("out of the woods", "river"), film("It weighed about thirty-seven", "weight")],
-        [{"type": "photo", "at": 0, "photo": MEDIA + "bars.jpg", "on_screen_text": "Copper bars, Houghton, around 1906 (coloured)", "photo_wide": 0.5},
+        [film(0, "bars"),
          film("no region in the", "no1"), film("Yet only three percent", "three")],
         [film(0, "snow"), film("But in 1910 the", "crowd"),
          film("and about a ninth", "ninth"), film("So why does almost", "sink")],
@@ -59,11 +60,22 @@ for ch in s["chapters"][1:]:
             if any(v["span"] < 0.5 for v in views):
                 x["map"]["satellite"] = True
             for v in views:
-                v["span"] = 29.9 if 29.9 < v["span"] < 37 else v["span"]
+                v["span"] = 21.6 if 21.6 < v["span"] < 37 else v["span"]  # up to 22 degrees the bright relief is the picture
 shot(3, 3, 2)["at"] = "six years before the"
+toledo = shot(2, 2, 2)["map"]["steps"]
+toledo[0]["view"] = dict(toledo[1].pop("view"))  # one view for both armies: the town's name keeps its place
+s["chapters"][1]["paragraphs"][1]["shots"].append({"type": "map", "at": "in a Toledo tavern", "on_screen_text": "Toledo, Ohio, today", "map": {"steps": [
+    {"view": {"lon": -83.535, "lat": 41.650, "span": 0.13}, "date": "2025-06-01/2025-09-15"}], "cut": True, "satellite": True}})
+shot(6, 6, 1)["map"]["steps"][0]["view"].update(span=24.0, lat=42.75)  # Ironwood and Washington both clear of the edge
 shot(2, 1, 1)["map"]["steps"][0]["view"]["lon"] = -86.8  # the chapter's title stands at the lower left: Ohio clear of it
 shot(3, 13, 3)["at"] = "for almost nine thousand"
 shot(5, 11, 1)["now"]["at"] = "for months every year,"
+# Two pictures that stood for ten seconds get a second one on its word.
+s["chapters"][2]["paragraphs"][3]["shots"].insert(1, {"type": "map", "at": "on the Keweenaw for thousands", "on_screen_text": "Dug by hand for thousands of years", "map": {
+    "steps": [{"view": {"lon": -88.3, "lat": 47.12, "span": 5.6}, "highlight": ["file:copper3.geojson@accent"],
+               "places": [{"name": "Keweenaw", "lon": -88.12, "lat": 47.36, "kind": "site", "label": "Keweenaw Peninsula", "icon": "mine"}]}], "cut": True}})
+s["chapters"][2]["paragraphs"][12]["shots"].append({"type": "photo", "at": "In 1931, in the", "on_screen_text": "Quincy No. 8: the old shaft house laid over today's field",
+    "photo": "File:Quincy Number 8 Shaft-Rockhouse (3dd3925c-1dd8-b71b-0bf4-3f9f8303833b).jpg"})
 # The old winter photograph (1870s) stood under the words "Winter 1978-79": now the number stands there, the photograph is only its ground.
 s["chapters"][4]["paragraphs"][2]["shots"][0] = {"type": "stat", "at": 0, "backdrop": shot(5, 3, 1)["photo"], "stat": {
     "value": "390 INCHES", "label": "of snow on the Keweenaw in the winter of 1978-79 (unofficial gauge)", "source": "Keweenaw County"}}

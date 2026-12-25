@@ -9,6 +9,7 @@ Requests are cached by URL in CACHE_DIR/gibs, so re-renders do not hit NASA agai
 """
 import hashlib
 import io
+import os
 import time
 from pathlib import Path
 
@@ -54,6 +55,29 @@ def _get(url: str) -> Image.Image:
     return Image.open(io.BytesIO(cache.read_bytes())).convert("RGB")
 
 
+def water(land: np.ndarray) -> np.ndarray:
+    """Seas and lakes of the bright look (script.map_light): clear blue, lighter along the shore. land 0..1 -> RGB 0..255."""
+    H, W = land.shape
+    small = Image.fromarray((land * 255).astype(np.uint8), "L").resize((max(2, W // 4), max(2, H // 4)), Image.BILINEAR)
+    near = np.asarray(small.filter(ImageFilter.GaussianBlur(max(1.0, W * 0.013 / 4))).resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
+    near = np.clip(near * 1.9, 0, 1)[..., None] ** 1.4
+    return np.array([12, 42, 98], dtype=np.float32) * (1 - near) + np.array([40, 112, 178], dtype=np.float32) * near
+
+
+def _bright(img: Image.Image, land: np.ndarray | None) -> Image.Image:
+    """Blue Marble in daylight (script.map_light "bright"): the dark half lifted, greens fuller, water a clear blue."""
+    a = np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
+    black = a.max(axis=2) < 4 / 255  # no data stays black (made transparent below)
+    a = a ** 0.66 * 1.06
+    grey = a.mean(axis=2, keepdims=True)
+    a = np.clip(grey + (a - grey) * 1.28, 0, 1) * 255
+    if land is not None:
+        a = a * land[..., None] + water(land) * (1 - land[..., None])
+        black &= land > 0.5
+    a[black] = 0.0
+    return Image.fromarray((a + 0.5).clip(0, 255).astype(np.uint8), "RGB")
+
+
 def _relief(img: Image.Image) -> Image.Image:
     """Greyscale hillshade: stretch contrast around flat ground, make water (flat constant grey) transparent."""
     g = np.asarray(img.convert("L"), dtype=np.float32)
@@ -80,7 +104,7 @@ def _feather(img: Image.Image, frac: float = 0.07) -> Image.Image:
 
 
 def backdrop(layer: str, box: tuple[float, float, float, float], px_width: int, out: Path, feather: bool = True,
-             mask=None, when: str | None = None) -> dict | None:
+             mask=None, water_of=None, when: str | None = None) -> dict | None:
     """Fetch `layer` for a unit-Mercator box (x0, y0, x1, y1), save as WebP, return its placement.
 
     `mask(box, (w, h))` may return an L image; its values scale the alpha (e.g. land only for relief).
@@ -103,6 +127,8 @@ def backdrop(layer: str, box: tuple[float, float, float, float], px_width: int, 
     img = _get(url)
     if layer == "day":  # baked-in grade (cheaper than a CSS filter on every frame); 0.8 -> 0.92 on 2026-11-13: episodes read too dark
         img = ImageEnhance.Color(ImageEnhance.Contrast(ImageEnhance.Brightness(img).enhance(0.92)).enhance(1.06)).enhance(1.0)
+        if os.environ.get("MAP_LIGHT") == "bright":
+            img = _bright(img, np.asarray(water_of((x0, y0, x1, y1), img.size), dtype=np.float32) / 255.0 if water_of else None)
     img = _relief(img) if layer == "relief" else img.convert("RGBA")
     if layer in ("day", "modis", "night"):
         # GIBS returns pure black where it has no data: Blue Marble past ~170 E in close 3857 requests (Russia's Far

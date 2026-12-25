@@ -914,7 +914,11 @@ def _context_labels(plan: Plan, frames: int) -> list[dict]:
         by_country: dict[str, int] = {}
         for _, _, _, _, a3 in states:
             by_country[a3] = by_country.get(a3, 0) + 1
+        # Michigan 0:38 (2026-12-25): OHIO stood in the middle of the state and again at the end of its highlight's line
+        said = {_town_key(e.data.get("name") or "") for e in story if e.kind == "highlight"}
         for _, name, lx, ly, a3 in states:
+            if _town_key(name) in said:
+                continue
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(lx, 7), "y": round(ly, 7),
                         "level": "state", **({"small": True} if span > STATE_SPAN else {})})
         shown = [s_ for s_ in shown if by_country.get(s_[4], 0) < 2]  # its states are named: no country name across them
@@ -1308,7 +1312,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             rasters.append(r)
             return r
         try:
-            r = gibs.backdrop(layer, bx, px, out_dir / name, feather, land_mask if layer == "relief" else None)
+            r = gibs.backdrop(layer, bx, px, out_dir / name, feather, land_mask if layer == "relief" else None,
+                              water_of=land_mask if layer == "day" else None)
         except Exception as exc:  # imagery is decoration: a failed fetch must not stop the render
             plan.warnings.append(f"GIBS {layer} image failed ({exc}); map continues without it")
             return None
@@ -1493,7 +1498,7 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
 
     safe_bottom = MAP_SAFE["bottom"] if captions else MAP_SAFE["top"]
     data = {
-        "style": style, "frames": frames, "fps": FPS, "drift": MAP_DRIFT, "rho": RHO, "q": Q,
+        "style": style, "light": os.environ.get("MAP_LIGHT") or "normal", "frames": frames, "fps": FPS, "drift": MAP_DRIFT, "rho": RHO, "q": Q,
         "safeBottom": safe_bottom,
         # screen box map labels must stay inside (clear of captions, and in a Short of the hook line and YouTube's buttons)
         "labelBox": [LABEL_INSET["left"], LABEL_INSET["top"], WIDTH - LABEL_INSET["right"],

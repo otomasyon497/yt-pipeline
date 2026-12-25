@@ -9,6 +9,7 @@ image(box, px_width, out)   one WebP for a unit-Mercator box -> its raster place
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,13 +23,18 @@ CREDIT = "Elevation: USGS 3D Elevation Program (public domain)."
 RAMP = [(-60, (34, 66, 50)), (120, (44, 86, 57)), (260, (80, 113, 64)), (420, (132, 137, 82)), (620, (172, 153, 102)),
         (860, (194, 170, 126)), (1150, (213, 197, 165)), (1600, (233, 225, 207)), (2600, (246, 243, 235)),
         (4500, (255, 255, 255))]
+# script.map_light "bright": the same steps in fresh colours (as the painted maps of an opening, tools/cover_pro.py).
+RAMP_BRIGHT = [(-60, (54, 118, 60)), (120, (66, 140, 54)), (260, (96, 164, 54)), (420, (142, 180, 66)), (620, (184, 188, 88)),
+               (860, (206, 190, 124)), (1150, (222, 206, 166)), (1600, (238, 229, 210)), (2600, (248, 245, 238)),
+               (4500, (255, 255, 255))]
 LIGHT_AZ, LIGHT_ALT = 315.0, 45.0  # sun from the north-west, the cartographers' convention (hills read raised)
 MAX_PX = 4096
 
 
 def colour(z: np.ndarray) -> np.ndarray:
-    stops = np.array([h for h, _ in RAMP], dtype=np.float32)
-    rgb = np.array([c for _, c in RAMP], dtype=np.float32)
+    ramp = RAMP_BRIGHT if os.environ.get("MAP_LIGHT") == "bright" else RAMP
+    stops = np.array([h for h, _ in ramp], dtype=np.float32)
+    rgb = np.array([c for _, c in ramp], dtype=np.float32)
     zz = np.nan_to_num(z, nan=0.0)
     return np.stack([np.interp(zz, stops, rgb[:, k]) for k in range(3)], axis=-1)
 
@@ -78,7 +84,11 @@ def image(box, px_width: int, out: Path, mask=None, paint=None, layer: str = "hy
     rgb = np.nan_to_num(rgb) * (0.45 + 0.55 * light)[..., None]
     a = np.where(ok, 255.0, 0.0)
     if mask is not None:
-        a = a * np.asarray(mask((x0, y0, x1, y1), (W, H)), dtype=np.float32) / 255.0
+        land = np.asarray(mask((x0, y0, x1, y1), (W, H)), dtype=np.float32) / 255.0
+        a = a * land
+        if paint is None and os.environ.get("MAP_LIGHT") == "bright":  # the water is painted too, as sharp as the coast
+            rgb = rgb * land[..., None] + gibs.water(land) * (1 - land[..., None])
+            a = np.maximum(a, 255.0 * (1 - land))
     alpha = Image.fromarray(a.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(1.5))
     img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
     img.putalpha(alpha)

@@ -166,10 +166,16 @@
             "color": "red"
            }
           ]
-         },
+         }
+        ]
+       }
+      },
+      {
+       "type": "map",
+       "at": "so why build",
+       "map": {
+        "steps": [
          {
-          "at": "so why build",
-          "clear": true,
           "view": {
            "lon": -81.4545,
            "lat": 37.4125,
@@ -199,7 +205,8 @@
           ]
          }
         ],
-        "satellite": true
+        "satellite": true,
+        "cut": true
        }
       }
      ]
@@ -327,9 +334,9 @@
         "steps": [
          {
           "view": {
-           "lon": -81.661,
-           "lat": 37.492,
-           "span": 2.399
+           "lon": -81.6,
+           "lat": 37.496,
+           "span": 1.75
           },
           "highlight": [
            "file:county_mcdowell.geojson@red",
@@ -338,19 +345,19 @@
           "callouts": [
            {
             "where": [
-             -81.52,
-             37.66
+             -81.56,
+             37.63
             ],
             "value": "76%",
-            "label": "PRIVATE LAND, TOP 10 OWNERS"
+            "label": "OWNED BY TOP 10"
            },
            {
             "where": [
-             -81.8,
-             37.29
+             -81.66,
+             37.4
             ],
             "value": "63%",
-            "label": "PRIVATE LAND, TOP 10 OWNERS"
+            "label": "OWNED BY TOP 10"
            }
           ]
          }
@@ -1165,7 +1172,8 @@
        "at": "So picture the choice",
        "photo": "File:HOUSES PERCHED ON A HILLSIDE AT LOGAN, WEST VIRGINIA. MANY HOMES ARE BUILT THIS WAY BECAUSE LEVEL LAND IS AT A... - NARA - 556438.jpg",
        "on_screen_text": "Logan, West Virginia, 1974",
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_unfade": true
       }
      ],
      "ask": {
@@ -1207,14 +1215,22 @@
           "highlight": [
            "file:coalfields.geojson@red"
           ]
-         },
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Look at the southern",
+       "map": {
+        "steps": [
          {
           "view": {
            "lon": -81.35,
            "lat": 37.33,
            "span": 0.9
           },
-          "clear": true,
           "places": [
            {
             "name": "Pocahontas",
@@ -1223,8 +1239,7 @@
             "kind": "pin",
             "label": "Pocahontas"
            }
-          ],
-          "at": "Look at the southern"
+          ]
          },
          {
           "at": "In the 1870s, a",
@@ -3070,7 +3085,8 @@
        "at": "The study found that",
        "photo": "File:VIEW OF MINERS' HOMES IN A COAL COMPANY TOWN NEAR LOGAN WEST VIRGINIA. NEXT TO THE RAILROAD TRACKS. THEY ARE ACROSS... - NARA - 556434.jpg",
        "on_screen_text": "Miners' homes near Logan, 1974",
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_unfade": true
       }
      ]
     },
@@ -4034,7 +4050,8 @@
        "at": "and in three hours",
        "photo": "File:SLAG HEAP ON BUFFALO CREEK NEAR MAN AND LOGAN, WEST VIRGINIA. AN EARTHEN DAM GAVE WAY ON THIS STREAM IN THE EARLY... - NARA - 556432.jpg",
        "on_screen_text": "Buffalo Creek, two years after the flood, 1974",
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_unfade": true
       },
       {
        "type": "stat",
@@ -4057,7 +4074,8 @@
        "at": 0,
        "photo": "File:COAL SLAG HEAP BURNS ABOVE COMPANY HOUSES NEAR HUTCHINSON WEST VIRGINIA, NEAR LOGAN, IN THE SOUTHERN PART OF THE... - NARA - 556416.jpg",
        "on_screen_text": "Mine waste above company houses, Hutchinson, 1974",
-       "photo_restore": true
+       "photo_restore": true,
+       "photo_unfade": true
       },
       {
        "type": "map",
@@ -6156,12 +6174,12 @@
         "steps": [
          {
           "view": {
-           "lon": -86.279,
-           "lat": 45.041,
-           "span": 21.6
+           "lon": -87.0,
+           "lat": 45.4,
+           "span": 17.0
           },
           "highlight": [
-           "Michigan@red"
+           "file:up.geojson@red"
           ]
          },
          {
@@ -6173,7 +6191,7 @@
            "span": 55.0
           },
           "highlight": [
-           "Michigan@red",
+           "file:up.geojson@red",
            "West Virginia@red"
           ]
          }

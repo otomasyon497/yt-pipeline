@@ -447,6 +447,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
     with step("media"):
         now_errors = []
         last_cam = None  # the camera a map unit ends on, while the next unit is a map too
+        titled = {c["first_id"]: c["title"] for c in lay["chapters"][1:] if c.get("first_id") and not c.get("card")}
         for u in lay["units"]:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
             if u["kind"] != "map":
@@ -455,7 +456,8 @@ def prepare(slug: str, names_only: bool = False) -> None:
                     continue
             if u["kind"] == "map":
                 subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
-                         "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]]} for s in u["subs"]]
+                         "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]], "title": titled.get(s["id"])}
+                        for s in u["subs"]]
                 os.environ["MAP_RELIEF"] = "1" if script.map_relief else "0"
                 os.environ["MAP_LIGHT"] = script.map_light
                 sat = {s["src"].map.satellite for s in u["subs"] if s["src"] is not None and s["src"].map is not None}

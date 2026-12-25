@@ -110,6 +110,45 @@ def fit(bounds, captions: bool | None, min_span: float = 2.0) -> dict:
     return {"x": (x0 + x1) / 2 - (sx - WIDTH / 2) * w / WIDTH, "y": (y0 + y1) / 2 - (sy - HEIGHT / 2) * w / WIDTH, "w": w}
 
 
+TITLE_BAND = (650, 890)  # px: the dark band behind a chapter's title, bottom left (components/ChapterTag.tsx)
+TITLE_COVERS = 0.03  # a title over more than this share of the coloured area moves the camera
+TITLE_FRAMES = 112  # its cross-fade in, its 84 frames and its way out (timeline.CHAPTER_TAG_FRAMES)
+
+
+def title_box(title: str) -> tuple[float, float, float, float]:
+    """Screen box (px) of a chapter's title with the dark part of its band (its words as chapterBox in ChapterTag.tsx)."""
+    words = 96 + 8 + 26 + len(title) * 70 * 0.43 + max(0, len(title) - 1) * 2 + 36
+    return 0.0, TITLE_BAND[0], max(words, 900.0), TITLE_BAND[1]
+
+
+def title_covers(title: str, view: dict, items) -> float:
+    """Share of what the step shows (areas by their surface in the frame, else marks by number) that the title hides."""
+    b, k = title_box(title), view["w"] / WIDTH
+    box = shapely.box(view["x"] + (b[0] - WIDTH / 2) * k, view["y"] + (b[1] - HEIGHT / 2) * k,
+                      view["x"] + (b[2] - WIDTH / 2) * k, view["y"] + (b[3] - HEIGHT / 2) * k)
+    areas = [geo.to_unit(g).buffer(0) for kind, g in items if kind == "geom"]
+    if areas:
+        seen = shapely.union_all(areas).intersection(shapely.box(*view_box(view)))
+        return seen.intersection(box).area / seen.area if seen.area else 0.0
+    marks = [shapely.Point(g[0], g[1]) for kind, g in items if kind == "pt"]
+    return sum(box.contains(m) for m in marks) / len(marks) if marks else 0.0
+
+
+def beside_title(title: str, bounds, captions: bool | None, min_span: float) -> dict:
+    """Camera that shows `bounds` clear of the chapter's title: above its band or right of it, whichever shows it larger."""
+    x0, y0, x1, y1 = bounds
+    top, bottom = _margins(captions)
+    b, right, best = title_box(title), WIDTH - MAP_SAFE["right"], None
+    for l, t, r, d in ((MAP_SAFE["left"], top, right, b[1] - 20), (b[2] + 30, top, right, HEIGHT - bottom)):
+        if r - l < 400:
+            continue
+        w = min(max((x1 - x0) * WIDTH / (r - l) * 1.08, (y1 - y0) * WIDTH / (d - t) * 1.08, min_span / 360.0), 1.0)
+        if best is None or w < best["w"] * 0.97:
+            best = {"x": (x0 + x1) / 2 - ((l + r) / 2 - WIDTH / 2) * w / WIDTH,
+                    "y": (y0 + y1) / 2 - ((t + d) / 2 - HEIGHT / 2) * w / WIDTH, "w": w}
+    return best
+
+
 def flight_length(a: dict, b: dict) -> float:
     """Length S of the smooth zoom-and-pan path (same formula as remotion/src/map/camera.ts)."""
     dx, dy = b["x"] - a["x"], b["y"] - a["y"]
@@ -524,7 +563,8 @@ def _street_net(spec, view: dict, episode_dir: Path) -> dict:
 
 
 def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f: int | None = None,
-          first: bool = False) -> None:
+          first: bool = False, title: tuple[str, int] | None = None) -> None:
+    """title: (words, last frame) of a chapter's title that stands over this step."""
     if step.clear:
         plan.clear(f, sub)
 
@@ -645,6 +685,16 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
                  and e.bounds[1] < cur[3] and cur[1] < e.bounds[3]]
         target = fit(union_box([_bounds_of(frame_items), *still]), plan.room, _span_for(frame_items))
 
+    # A chapter's title lies over the bottom left of its first map and hid the very area it spoke of (West Virginia: all
+    # eight chapters, 2026-12-25): the camera starts with the area beside the title and glides home when that has left.
+    home = None
+    if title and target is not None and not globe and not SHORT and not step.compare and not step.world and frame_items \
+            and title_covers(title[0], target, frame_items) > TITLE_COVERS:
+        aside = beside_title(title[0], _bounds_of(frame_items), plan.room, target["w"] * 360 * 0.8)
+        if aside["w"] <= target["w"] * 2.2:
+            home, target = (dict(target) if not step.date else None), aside
+        else:
+            plan.warnings.append(f"FIX: the chapter's title '{title[0]}' covers the subject of its first map; give the step a view with it above or right of the title")
     if target is not None and step.date:
         target["date"] = step.date  # imagery of that day around this view (events)
     appear = f
@@ -671,6 +721,8 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
         appear = f + g_frames - 4
     elif target is not None:
         appear = plan.move_to(target, f)
+        if home and min(next_f if next_f is not None else sub_end, sub_end) - title[1] >= 3 * FPS:
+            plan.move_to(home, title[1])
 
     if step.compare:  # before/after wipe over the view the camera now holds
         c, cam = step.compare, plan.view
@@ -1236,7 +1288,8 @@ def _daylight_file(r: dict, out_dir: Path, lift: float | None = None, painted: b
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
                 episode_dir: Path | None = None, pictures: bool = True) -> dict:
     """pictures=False leaves out every image (run.py names: only the names' places are looked at).
-    subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame]}].
+    subs: [{"shot": Shot, "startFrame": block-relative int, "frames": int, "steps": [block-relative step frame],
+    "title": the chapter's title that stands over the shot's start, if any}].
 
     Returns {"file", "events": [(block frame, kind, gain_db)], "credits": set, "warnings": list,
     "flights": [(block frame, flight length)]}.
@@ -1254,7 +1307,8 @@ def build_block(block_id: str, subs: list[dict], style: str, captions: bool, fra
             nxt = sub["steps"][j + 1] if j + 1 < len(sub["steps"]) else None
             if step.compare and step.compare.until is not None:  # 'before' holds through the steps up to that one
                 nxt = next(sub["steps"][k] for k in range(j + 1, len(spec.steps)) if spec.steps[k].at == step.compare.until)
-            _step(plan, step, f, si, sub_end, globe=(si == 0 and j == 0 and spec.globe), next_f=nxt, first=(si == 0 and j == 0))
+            _step(plan, step, f, si, sub_end, globe=(si == 0 and j == 0 and spec.globe), next_f=nxt, first=(si == 0 and j == 0),
+                  title=(sub["title"], sub["startFrame"] + TITLE_FRAMES) if j == 0 and sub.get("title") else None)
     if not plan.cams:
         plan.move_to(dict(WORLD), 0, instant=True)
 

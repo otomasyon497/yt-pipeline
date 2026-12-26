@@ -338,5 +338,6 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 - `clear` takes a list of kinds (["highlight", "callout"]). The same overlay added again within 1.5 s after clearing goes on without being drawn anew.
 - A number about a whole state goes onto the sea beside it (West Virginia: view -78.6, 38.6, 15 degrees; number at -73.4, 36.7): inside the state its caption crosses the outline.
 - When the number's caption names the county, the highlight gets `:quiet`, or the name stands there twice.
+- Highlight colours: `@accent`, `@alt`, `@red`, `@blue`, `@green` (since the Ozarks: a forest, a park; "everything in dark green"), `@neutral`. One meaning per colour in a film.
 - `pipeline/run.py names <slug>` before every sample and every render, not only before the render (26 December 2026: "THE ONLY ONE" touched the coast in a sample). It follows the whole camera move, so a number that stands alone
   at the end may still be marked: look at one still of the end position. Words over a wide map stand clear of the coast by their own height.

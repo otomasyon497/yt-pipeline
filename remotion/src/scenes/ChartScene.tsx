@@ -193,7 +193,7 @@ const StackedBars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}
 };
 
 const Bars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
-	if (chart.data.length <= 3 && !chart.ref && Math.max(...chart.data.map(([label]) => label.length)) > 24) {
+	if (!chart.ref && (chart.data.length <= 2 || (chart.data.length === 3 && Math.max(...chart.data.map(([label]) => label.length)) > 24))) {
 		return <StackedBars chart={chart} frame={frame} />;
 	}
 	const refV = chart.ref ? chart.ref[0] : 0;

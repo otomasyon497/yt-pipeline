@@ -79,3 +79,8 @@ Nothing is left to do before the user's yes.
 1,500 against 47,920 as two bars over Lewisburg (charts can now stand on a photograph: `backdrop` on a chart shot), a closer view for 1.77M. Stills seen, right. `episode_check`: OK, ready to render. `names`: only the old opening and closing maps.
 A storyboard of the whole film (old opening) was started on GitHub at 12:00 as a last check of the body with today's pipeline code; delete its artifact after the download.
 
+## 26 December, afternoon: the user's yes ("evet, seslendir ve batı virginia filmini baştan çizdir", 12:31)
+- `opening_one_map.py apply` ran; c01p01, c01p02 and c09p05 read by our own key (the MCP connection was not there; it had been the dearer way), c01p03 cut from the old recording. 700 characters.
+- GitHub's storyboard of the whole film (run 51924836095) was looked at: `eleventh_look.py` put photographs of their own subject behind the fifteen cards and charts that stood on an empty ground and moved
+  the number of 1950 off the coast. Charts with two bars use the full width (`ChartScene.tsx`).
+- `names` and `episode_check`: nothing left but the notes about the wide maps and the two marks in the opening that were agreed in the sample.

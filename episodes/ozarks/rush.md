@@ -66,3 +66,11 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - 15:40: West Virginia's film started as well: film.yml run 51948778244 (its own asset store `assets-west-virginia-coal-...`). Old caches deleted; after both runs have restored theirs, `assets-51946458207` may go too (10 GB limit).
 - film.yml since b822edd: asset store per film (`assets-<slug>-`), then `assets-5...`, then any.
 - 15:45: ready for the hour after the upload: `python build/oz_swap.py <id> --write` (all links, West Virginia's end screen, social plan), "ozarks" stands in docs/playlists.json, tools/join_check.py (every join against a fresh drawing; venv python), plan file updated.
+
+## State 26 December, 16:07 (Turkish time)
+- Stills seen (all photographs, cards, charts; maps of chapters 0-2 and 6). Found: 54 of 54 maps were satellite pictures (dark, clouds, pink fields), the Michigan film the user liked had 57 relief + 13 satellite. Now `satm()` in helpers.py
+  decides by the narrowest view (RELIEF_FROM 0.5 degrees): 43 relief, 12 satellite (aerials, the forest of P5, Linn Creek). Also: cave card lower right, the living map moves clear of its panel for "10 TIMES", the three patches are red at once,
+  no caption over the book page, "400 LANDOWNERS" off the lake, 3D block says miles.
+- film.yml run 51951916565 (commit 5c6cb9b) = first whole film with these maps; run 51948626720 cancelled. Local prepare: build/oz_prepare3.txt -> then stills of all maps (still to be looked at: relief maps, chapters 3-9).
+- West Virginia: run 51948778244 is drawing (10 machines).
+- Wish: a colour picture of the Lake of the Ozarks for the first card (dragon = pale black and white); Commons search was "too busy" at 16:03.

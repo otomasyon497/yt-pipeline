@@ -13,6 +13,7 @@ Exit code 1 when anything must change before rendering.
 import argparse
 import datetime as dt
 import json
+import math
 import re
 import subprocess
 import sys
@@ -563,6 +564,54 @@ def empty_maps(lay: dict) -> list[str]:
     return out
 
 
+SCALE_BAR = (48, 904, 448, 968)  # MapBlock.tsx scaleBox at 1920 x 1080
+
+
+def card_places(script) -> list[str]:
+    """A photograph on a map keeps off the scale bar, and its caption stays inside the frame (Ozarks, 2026-12-26: the theater of 0:07 lay
+    on "0 - 100 mi", the caption of 0:14 ran to the right edge). Sizes from the picture itself; a caption is about 14 px a letter."""
+    import commons
+    import nasa_media
+    from PIL import Image
+    merc = lambda lat: 0.5 - math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) / (2 * math.pi)
+    out = []
+    for ci, ch in enumerate(script.chapters):
+        for pi, par in enumerate(ch.paragraphs):
+            for si, sh in enumerate(par.shots):
+                if sh.type != "map" or not sh.map:
+                    continue
+                view, lying = None, []
+                for st in sh.map.steps:
+                    if st.clear is True or (isinstance(st.clear, list) and "card" in st.clear):
+                        lying = []
+                    view = st.view or view
+                    lying = [c for c in lying if c.keep] + list(st.cards)
+                    if not view:
+                        continue
+                    for c in lying:
+                        try:
+                            iw, ih = Image.open((nasa_media.fetch if c.photo.lower().startswith("nasa:") else commons.fetch)(c.photo)[0]).size
+                        except OSError:  # not reachable now: photos() has already said so
+                            continue
+                        x0, y0, x1, y1 = c.crop or (0, 0, 1, 1)
+                        w = c.width * 1920
+                        h = w * (ih * (y1 - y0)) / (iw * (x1 - x0))
+                        unit = 1920 / (view.span / 360)
+                        px = 960 + (c.where[0] - view.lon) / 360 * unit
+                        py = 540 + (merc(c.where[1]) - merc(view.lat)) * unit
+                        px, py = min(max(px, 40 + w / 2), 1880 - w / 2), min(max(py, 40 + h / 2), 1040 - 62 - h / 2)  # PrintOnMap.tsx keeps it inside
+                        left, top, right, low = px - w / 2, py - h / 2, px + w / 2, py + h / 2
+                        if c.caption:
+                            low, right = low + 62, max(right, left + 14.2 * len(c.caption) + 40)
+                        where, what = f"c{ci + 1:02d}p{pi + 1:02d}s{si + 1:02d}", c.caption or c.photo
+                        if right > 1900:
+                            out.append(f"{where}: the caption \"{what}\" runs to {right:.0f} px (the frame ends at 1920): move its card to the left")
+                        a = SCALE_BAR
+                        if view.span > 0.1 and left < a[2] and right > a[0] and top < a[3] and low > a[1]:
+                            out.append(f"{where}: the card \"{what}\" lies on the scale bar (ends at {low:.0f} px, the bar begins at {a[1]})")
+    return sorted(set(out), key=out.index)
+
+
 def _stretched_compare(st, where: str) -> list[str]:
     """A then-and-now wipe keeps the satellite it names, at any width: the 2007 fire of New Jersey (Landsat, 30 m, at
     0.40 deg) was stretched 1.5x, passed every check on this PC and stopped the render after 27 minutes (2026-12-23)."""
@@ -695,7 +744,7 @@ def main():
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)
-        problems += photos(script) + film_stills(script)
+        problems += photos(script) + film_stills(script) + card_places(script)
     for pr in problems:
         print("  FIX: " + pr)
     print("OK, ready to render" if not problems else f"{len(problems)} thing(s) to fix before rendering")

@@ -1446,7 +1446,7 @@
              16273
             ]
            },
-           "title": "The eleven red counties",
+           "title": "The 11 counties in the middle",
            "total": [
             136638,
             138103,
@@ -2250,7 +2250,7 @@
        "at": "His settlement was",
        "photo": "repo:episodes/ozarks/media/book_page.jpg",
        "photo_drawing": true,
-       "on_screen_text": "On the Mission in Missouri, 1892, page 95"
+       "on_screen_text": "On the Mission in Missouri, 1892, page 96"
       },
       {
        "type": "photo",
@@ -2909,7 +2909,7 @@
              -90.72,
              37.12
             ],
-            "value": "THE HOUSES",
+            "value": "MANY HOUSES",
             "color": "gold",
             "label": "WENT ALONG"
            }
@@ -3030,7 +3030,7 @@
        "at": "And every spring, they",
        "photo": "File:Prescribed burning at Buffalo National River (44e15c03-2ade-4f5e-8846-e0ffbdebb3ec).jpg",
        "photo_wide": 0.6,
-       "on_screen_text": "A controlled fire on the Buffalo River today"
+       "on_screen_text": "A controlled fire on the Buffalo River, 2005"
       }
      ]
     }
@@ -5015,7 +5015,7 @@
        "type": "stat",
        "at": "in the whole state",
        "stat": {
-        "value": "400",
+        "value": "ABOUT 400",
         "label": "deer left in all of Missouri, 1925",
         "source": "Missouri Department of Conservation"
        },
@@ -5030,7 +5030,7 @@
        "type": "photo",
        "at": 0,
        "photo": "repo:episodes/ozarks/media/gravel_bar_horses.jpg",
-       "on_screen_text": "A gravel bar on the Current River",
+       "on_screen_text": "A gravel bar in the Current River park",
        "photo_crop": [
         0,
         0,
@@ -5099,7 +5099,7 @@
             ],
             "value": "1933",
             "color": "red",
-            "label": "MOST PEOPLE ON RELIEF"
+            "label": "MOST RELIEF IN RURAL MISSOURI"
            }
           ],
           "view": {
@@ -5152,7 +5152,7 @@
          },
          {
           "icon": "government",
-          "label": "A forest for the state",
+          "label": "A national forest",
           "at": "This one had more"
          }
         ],
@@ -5222,7 +5222,7 @@
             ],
             "value": "3 MILLION",
             "color": "gold",
-            "label": "ACRES INSIDE ITS BORDERS"
+            "label": "ACRES IN MISSOURI, BY 1935"
            }
           ],
           "view": {
@@ -5251,7 +5251,7 @@
             ],
             "value": "44%",
             "color": "white",
-            "label": "OF THE COUNTY"
+            "label": "OF CARTER COUNTY, 1935"
            }
           ]
          }
@@ -5281,7 +5281,7 @@
         "unit": "%",
         "data": [
          [
-          "Before the forest",
+          "Before the national forest",
           33
          ],
          [
@@ -5647,7 +5647,7 @@
          },
          {
           "icon": "government",
-          "label": "A forest for the state",
+          "label": "A national forest",
           "at": "the government with its"
          },
          {
@@ -5762,7 +5762,7 @@
       },
       {
        "type": "map",
-       "at": "two new ones, up",
+       "at": "up on dry land.",
        "map": {
         "steps": [
          {
@@ -6502,7 +6502,7 @@
              18447
             ]
            },
-           "title": "The eleven red counties",
+           "title": "The 11 counties in the middle",
            "total": [
             105600,
             83451,
@@ -6558,11 +6558,12 @@
       {
        "type": "photo",
        "at": "and the town got",
-       "photo": "File:Dixie Stampede.jpg"
+       "photo": "File:Dixie Stampede.jpg",
+       "on_screen_text": "A Branson dinner show in 2014"
       },
       {
        "type": "map",
-       "at": "And on that western",
+       "at": "that western edge, in",
        "map": {
         "steps": [
          {
@@ -8627,7 +8628,7 @@
        "at": "were allowed to stay",
        "stat": {
         "value": "25 YEARS",
-        "label": "the longest that a family was allowed to stay",
+        "label": "how long some families could stay on",
         "source": "Encyclopedia of Arkansas"
        },
        "backdrop": "repo:episodes/ozarks/media/erbie_after.jpg"
@@ -8924,8 +8925,8 @@
        "type": "stat",
        "at": "Now there are about",
        "stat": {
-        "value": "450",
-        "label": "elk in Arkansas today",
+        "value": "ABOUT 450",
+        "label": "elk in Arkansas",
         "source": "Arkansas Game and Fish Commission"
        },
        "backdrop": "repo:episodes/ozarks/media/elk_winter.jpg"

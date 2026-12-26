@@ -466,7 +466,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 if len(sat) > 1:
                     raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")
                 os.environ["MAP_TERRAIN"] = "1" if script.map_terrain and True not in sat else "0"
-                res = maps.build_block(u["id"], subs, style, script.captions, u["drawFrames"], pub,
+                res = maps.cached_block(u["id"], subs, style, script.captions, u["drawFrames"], pub,
                                        ROOT / "episodes" / slug, pictures=not names_only)
                 media_files[u["id"]] = res["file"]
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]

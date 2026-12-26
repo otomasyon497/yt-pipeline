@@ -4,6 +4,7 @@ build_block() writes remotion/public/media/<block>.json (+ imagery) with everyth
 Mercator coordinates (see geo.py) and frames relative to the block start: camera keyframes, vector layers
 per level of detail, highlights, places, routes, arrows, choropleths and true-size outlines.
 """
+import ast
 import calendar
 from datetime import date
 from functools import lru_cache
@@ -12,6 +13,7 @@ import json
 import os
 import math
 import re
+import shutil
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -36,7 +38,7 @@ import rain
 import terrain
 import topo
 import worldcover
-from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, SHORT, UI_SCALE, WIDTH
+from config import CACHE_DIR, FPS, HEIGHT, LABEL_INSET, MAP_DRIFT, MAP_SAFE, ROOT, SHORT, UI_SCALE, WIDTH
 
 Q = 10_000_000  # unit Mercator -> int quantisation (0.07 px at a 1-degree view)
 RHO = 1.25  # flight curvature (van Wijk & Nuij); sqrt(2) is d3's default, lower = less zoom-out mid-flight
@@ -1307,6 +1309,72 @@ def _daylight_file(r: dict, out_dir: Path, lift: float | None = None, painted: b
     water, plants = worldcover.masks((r["x0"], r["y0"], r["x1"], r["y1"])) if painted else (None, None)
     gibs.daylight(img, water, aerial, lift if lift else gibs.daylight_lift(img),
                   plants if r.get("source") == "worldcover" else None).save(path, "WEBP", quality=88, method=4)
+
+
+BLOCKS = CACHE_DIR / "blocks"
+_NAME = re.compile(r"^[\w.-]+\.(webp|jpg|jpeg|png|json)$")
+
+
+@lru_cache(maxsize=1)
+def _code_key() -> str:
+    """The code a map block is made by: this module and every pipeline module it imports, directly or not."""
+    here, seen, todo = Path(__file__).resolve().parent, set(), ["maps"]
+    while todo:
+        m = todo.pop()
+        f = here / f"{m}.py"
+        if m in seen or not f.is_file():
+            continue
+        seen.add(m)
+        for node in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            todo += [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+    h = hashlib.sha256()
+    for m in sorted(seen):
+        h.update(m.encode() + b"\0" + (here / f"{m}.py").read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
+def _names_in(x) -> set:
+    if isinstance(x, str):
+        return {x} if _NAME.match(x) else set()
+    return set().union(*map(_names_in, x.values() if isinstance(x, dict) else x)) if isinstance(x, (dict, list)) and x else set()
+
+
+def cached_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,
+                 episode_dir: Path | None = None, pictures: bool = True) -> dict:
+    """build_block, or the block of an earlier run when nothing it is made of has changed (2026-12-26: after a repair only the changed map is
+    made again, not all fifty). The key holds the shots, their times, the code, the settings and the content of the shapes and own pictures they
+    name. Finished files lie once each in .cache/blocks/files, named by their content (the world picture is shared by every block)."""
+    if not pictures:
+        return build_block(block_id, subs, style, captions, frames, out_dir, episode_dir, pictures)
+    spec = json.dumps([{**{k: v for k, v in s.items() if k != "shot"}, "shot": s["shot"].model_dump(mode="json")} for s in subs], sort_keys=True)
+    named = [p for p in sorted((episode_dir / "geo").glob("*")) if p.is_file() and p.stem in spec] if episode_dir else []
+    named += [q for q in (ROOT / m for m in sorted(set(re.findall(r'repo:([^"]+)', spec)))) if q.is_file()]
+    env = [os.environ.get(k) or "" for k in ("MAP_RELIEF", "MAP_LIGHT", "MAP_TERRAIN", "YTP_PREVIEW")]
+    parts = [block_id, style, captions, frames, WIDTH, HEIGHT, FPS, env, _code_key(), spec, [[p.name, hashlib.sha256(p.read_bytes()).hexdigest()] for p in named]]
+    note = BLOCKS / f"{hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:32]}.json"
+    if note.is_file():
+        old = json.loads(note.read_text(encoding="utf-8"))
+        kept = {name: BLOCKS / "files" / sha for name, sha in old["files"].items()}
+        if all(p.is_file() for p in kept.values()):
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for name, p in kept.items():
+                shutil.copyfile(p, out_dir / name)
+                os.utime(p)  # tools/trim_cache.py takes the oldest files first
+            os.utime(note)
+            print(f"  {block_id}: unchanged, taken from the store")
+            return {**old["result"], "credits": set(old["result"]["credits"])}
+    res = build_block(block_id, subs, style, captions, frames, out_dir, episode_dir, pictures)
+    names = {res["file"]} | {n for n in _names_in(json.loads((out_dir / res["file"]).read_text(encoding="utf-8"))) if (out_dir / n).is_file()}
+    (BLOCKS / "files").mkdir(parents=True, exist_ok=True)
+    files = {}
+    for n in sorted(names):
+        data = (out_dir / n).read_bytes()
+        files[n] = f"{hashlib.sha256(data).hexdigest()[:32]}{Path(n).suffix}"
+        if not (BLOCKS / "files" / files[n]).is_file():
+            (BLOCKS / "files" / files[n]).write_bytes(data)
+    if not any("failed" in w for w in res["warnings"]):  # a picture that could not be fetched today is tried again next time
+        note.write_text(json.dumps({"files": files, "result": {**res, "credits": sorted(res["credits"])}}), encoding="utf-8")
+    return res
 
 
 def build_block(block_id: str, subs: list[dict], style: str, captions: bool, frames: int, out_dir: Path,

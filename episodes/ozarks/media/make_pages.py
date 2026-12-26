@@ -1,5 +1,5 @@
 """Two pages of the priest's own book (John J. Hogan, On the Mission in Missouri, 1892, public domain; Internet Archive onthemissionmiss00hogauoft, leaves 8 and 102):
-the first page, and page 95 with the narrator's words marked.   python make_pages.py <folder with big_n8.jpg and big_n102.jpg>"""
+the first page, and page 96 (its number stands at the foot) with the narrator's words marked.   python make_pages.py <folder with big_n8.jpg and big_n102.jpg>"""
 import json
 import sys
 from pathlib import Path

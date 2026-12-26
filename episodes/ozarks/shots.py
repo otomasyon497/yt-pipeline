@@ -52,9 +52,9 @@ P("P0",
        step("for their lakes,", view=WIDE(15.4), highlight=[REGQ, CORE, LAKES], places=NAME, cards=[card("lake_dam", (-92.6247, 38.2036), (-97.3, 39.3), 0.23, "The Lake of the Ozarks, Missouri")]),
        step("their caves and", view=WIDE(15.1), places=NAME, cards=[card("cave_color", (-92.18, 35.96), (-87.6, 35.45), 0.22, "Blanchard Springs Caverns, Arkansas")]),
        step("their music shows.", view=WIDE(14.8), places=NAME, cards=[card("show", BRANSON, (-97.3, 35.55), 0.23, "A show theater in Branson, Missouri")]),
-       step("But in 1909, a", clear=True, view=near(-91.08, 36.99, 1.75), places=[GRANDIN], callouts=[call(-90.52, 36.94, "1909", "THE TOWN IS PACKED UP")]),
+       step("1909, a company here", clear=True, view=near(-91.08, 36.99, 1.75), places=[GRANDIN], callouts=[call(-90.52, 36.94, "1909", "THE TOWN IS PACKED UP")]),
        step("up its sawmill, took", places=[GRANDIN], cards=[card("mill", GR, (-91.655, 36.92), 0.26, "The company's mill in Grandin, 1903")]),
-       step("took many of the", places=[GRANDIN, WEST_EM], routes=[way(MOVED, "", "accent", 3.0)], cards=[card("houses", GR, (-90.53, 37.215), 0.23, "Company houses in Grandin, about 1910")]),
+       step("took many of the", places=[GRANDIN, WEST_EM], routes=[way(MOVED, "", "accent", 3.0)], cards=[card("houses", GR, (-90.60, 37.215), 0.23, "Company houses in Grandin, about 1910")]),
        step("Fifty years before that,", clear=True, view=near(-91.13, 36.745, 0.8), highlight=[IRISH], callouts=[call(-90.90, 36.80, "40 FAMILIES", "FROM IRELAND, 1859")]),
        step("every one of them", clear=["callout"], highlight=[IRISH], callouts=[call(-90.90, 36.80, "GONE", "A FEW YEARS LATER", "red")]),
        step("And before one of", clear=True, view=near(-92.13, 36.405, 1.05)),
@@ -89,8 +89,7 @@ P("P4",
   signs("So somebody must have", [sg(**WAR, at="The first time, it")], T, 4))
 # ================================================================== 2. Forty Families from Ireland
 P("P5",
-  satm(0, {"view": near(-91.35, 36.98, 3.3), "highlight": [f("core_river")]},  # out of the hole of chapter 1 down into the forest
-       step("called the Irish Wilderness,", view=near(-91.19, 36.74, 0.95), highlight=[f("core_river"), IRISH])),
+  satm(0, {"view": near(-91.36, 36.70, 1.3)}, step("southern Missouri is called", highlight=[IRISH])),  # to the right of the chapter's title
   ph("and the name is", "pine_rocky", None),
   ph("a young priest named", "hogan", "John Hogan, in later years"),
   ph("His church was full", "stlouis", "St. Louis, Front Street, an old print"),

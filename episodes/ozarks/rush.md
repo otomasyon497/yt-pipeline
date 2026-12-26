@@ -94,3 +94,9 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - New rule `empty_maps` in tools/episode_check.py (old film: exactly the 3 faults; new one: 0). West Virginia has three such places (3:14, 7:41, 12:19: 3.7-9.7 s with one number on rich relief): only worth mending if its film is drawn again anyway.
 - Second Ozarks run 51957359639 started 16:55 (all pieces new because DocumentScene changed). While it runs: local prepare again (`YTP_PREVIEW=1 run.py prepare ozarks`, only new maps), stills of the changed maps: 5, 11, 14, 28, 33, 130, 187, 335, 622-630, 680-692, 706, 783, 812, 886-905, 924.
 - GitHub keeps 10 GB: the store of a finished film is deleted after the next run has read it (build/depo.sh), otherwise the new store is thrown out (happened to the first Ozarks run).
+
+## State 26 December, 17:35 (Turkish time)
+- Stills of all changed maps seen (build/oz_r1|r2|r3.jpg): good (the lake comes and goes, Osage River stays, cards of Grandin, documents on photographs). Two more repairs: card "Company houses" away from the right edge, Irish Wilderness (2:10) to the right of the chapter's title, third card of the opening longer (flight starts on "1909").
+- Second run 51957359639 still prepares (started 16:55, cold store). Let it finish: it fills the store and the pieces. THEN start film.yml ozarks once more (third run: only the two changed maps' pieces are drawn, about 15-20 min) and fetch THAT film.
+- The user was told at 17:00: West Virginia is ready to watch (question: upload it with cover A in place of the old film of 4 January? unanswered), Ozarks being drawn a second time.
+- Idea for later: maps of a cold prepare in parallel on the runner (811 s of 981 s are maps, one after another).

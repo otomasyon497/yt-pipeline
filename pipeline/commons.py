@@ -8,6 +8,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -282,6 +283,7 @@ def picture(src: Path, ref: str = "", strict: bool = True, upscale: bool = False
     faded: Shot.photo_unfade. plate: Shot.photo_negative. wide: Shot.photo_wide. framed: Shot.photo_framed (see prepare). min_long: smallest long side allowed (px).
     drawing: Shot.photo_drawing: only its size is checked, because clean black lines on plain paper keep just half of their edges
     when shown twice as wide (0.50 by geometry), however sharp they are."""
+    strict = strict and os.environ.get("YTP_PREVIEW") != "1"  # stills on a PC without torch: a soft picture is only noted
     img = Image.open(src).convert("RGB")
     if crop is None and not plate and not drawing:
         crop = film_rim(img)

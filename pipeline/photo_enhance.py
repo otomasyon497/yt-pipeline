@@ -8,7 +8,9 @@ depth(): a depth map from Depth Anything V2 Small (Apache-2.0; the Base / Large 
 Both cache their results in CACHE_DIR by the source file's hash, so re-renders cost nothing.
 """
 import hashlib
+import os
 from functools import lru_cache
+from importlib.util import find_spec
 from pathlib import Path
 
 import numpy as np
@@ -45,11 +47,24 @@ def _esrgan():
 RESTORE_LONG = (900, 720, 560)  # px: about the real resolution of the soft large scans (DOCUMERICA, old postcards)
 
 
+PREVIEW = os.environ.get("YTP_PREVIEW") == "1"
+
+
 def upscale(src: Path, shrink: int | None = None) -> Path:
     """4x Real-ESRGAN copy of `src` (cached); tiles of 256 px with a 16-px overlap keep CPU memory small.
     shrink: first reduce the long side to this many px (Shot.photo_restore: grain and blur go, edges are rebuilt)."""
     out = CACHE_DIR / "upscaled" / f"{_key(src)}{f'_r{shrink}' if shrink else ''}.jpg"
     if out.exists():
+        return out
+    if PREVIEW and find_spec("torch") is None:  # stills on a PC without torch (YTP_PREVIEW=1): plainly enlarged, kept apart, never for a film
+        out = CACHE_DIR / "preview" / out.name
+        if not out.exists():
+            big = Image.open(src).convert("RGB")
+            if shrink:
+                big.thumbnail((shrink, shrink), Image.LANCZOS)
+            k = 2400 / max(big.size)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            big.resize((round(big.width * k), round(big.height * k)), Image.LANCZOS).save(out, "JPEG", quality=92)
         return out
     import torch
     model = _esrgan()

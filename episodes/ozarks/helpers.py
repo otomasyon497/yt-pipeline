@@ -206,6 +206,11 @@ def arrow(a, b, color="blue", label=None, bend=0.2):
 
 def satm(at, *steps, names=False, **kw):
     """Satellite map; names=False: without the quiet names of states and towns in the background."""
+    cur = None
+    for st in steps:  # an aerial photograph belongs to its view: a step that only adds marks to it keeps both
+        cur = st.get("view") or cur
+        if st.get("date") and not st.get("view"):
+            st["view"] = dict(cur)
     s = m(at, *steps, **kw)
     s["map"]["satellite"] = True
     if not names:

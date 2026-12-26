@@ -37,3 +37,9 @@ Open in shots.py (first draft): pictures without an entry yet: `mill`, `houses` 
 picture, take another one), `elk_colorado` (P35 board: a public-domain elk from Colorado, else swap). build_script.py is still to be written (pattern: episodes/new-jersey-pines/build_script.py: prefit_views, hold_views, push-ins, script fields).
 The user was told at 13:50: shares of the week are exchanged for the Ozarks at the same hours, first story Sunday 18:00, upload before that; question asked: may Michigan's 12 planned Instagram pieces be deleted for good (answer pending; only after the
 Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.3.3.exe, sha a9fc995a...): tell the user its place.
+
+## State 26 December, 15:00 (Turkish time)
+- build_script.py runs with the VENV python; episode_check + names are clean (see git log). Pictures were widened: Boxley Valley elk (CC BY 2.0), old Forest Service pictures, postcards of the river, two real pages of Hogan's book (media/make_pages.py).
+- NEW, shared: `YTP_PREVIEW=1` lets the PC prepare stills without Real-ESRGAN (soft pictures are plainly enlarged, only for looking). `pipeline/pieces.py` + `remotion/pieces.mjs`: the film drawn in pieces
+  (plan / join / keys); proved on west-virginia-fix: two pieces joined = 568 of 568 frames, no visible seam. Still to write: .github/workflows/film.yml (jobs prepare -> draw x8 -> join; cache `parts-<slug>-`).
+- Next: `YTP_PREVIEW=1 run.py prepare ozarks` -> stills (build/kare_ciz.sh) -> fixes -> chart_check, photo_words, claim_log -> commit + push -> film.yml.

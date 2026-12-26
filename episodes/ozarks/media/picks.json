@@ -9,7 +9,9 @@
    0.03,
    0.97,
    0.88
-  ]
+  ],
+  "restore": true,
+  "unfade": true
  },
  "embrace": {
   "file": "File:OLD FRIENDS EMBRACE AT LINN CREEK'S SECOND REUNION. LINN CREEK PROSPERED UNTIL THE LATE 1920'S WHEN THE BAGNELL DAM... - NARA - 551334.jpg",
@@ -27,7 +29,8 @@
    0.035,
    0.975,
    0.965
-  ]
+  ],
+  "restore": true
  },
  "foodline": {
   "file": "File:FOOD LINE AT LINN CREEK REUNION IN GYMNASIUM OF NEW LINN CREEK SCHOOL. LINN CREEK CAME TO AN END WHEN THE BUILDING OF... - NARA - 551336.jpg",
@@ -45,7 +48,8 @@
    0.035,
    0.975,
    0.965
-  ]
+  ],
+  "restore": true
  },
  "wall": {
   "file": "File:WORLD WAR I PHOTOS DECORATE NEW LINN CREEK SCHOOLHOUSE WALL FOR SECOND REUNION OF FORMER RESIDENTS OF LINN CREEK. OLD... - NARA - 551340.jpg",
@@ -123,7 +127,8 @@
    0.015,
    0.975,
    0.94
-  ]
+  ],
+  "restore": true
  },
  "onsr_creek": {
   "file": "File:Views at Ozark National Scenic Riverways, Missouri (213e2651-643e-4ca0-8ba7-0d19dde7f89a).jpg",
@@ -132,7 +137,8 @@
    0.015,
    0.97,
    0.92
-  ]
+  ],
+  "restore": true
  },
  "fall_wide": {
   "file": "File:181104-FS-Mark Twain-DSR-003 (31927492338).jpg"
@@ -168,10 +174,12 @@
   ]
  },
  "shahn_kids": {
-  "file": "File:Children of destitute Ozark mountaineer, Arkansas, 8a16213a.jpg"
+  "file": "File:Children of destitute Ozark mountaineer, Arkansas, 8a16213a.jpg",
+  "restore": true
  },
  "shahn_family": {
-  "file": "File:Family of rehabilitation client, Boone County, Arkansas, 8a16227.jpg"
+  "file": "File:Family of rehabilitation client, Boone County, Arkansas, 8a16227.jpg",
+  "restore": true
  },
  "shahn_sam": {
   "file": "File:Sam Nichols, tenant farmer, Boone County, Arkansas, 8a16238.jpg"
@@ -300,13 +308,8 @@
   "file": "repo:episodes/ozarks/media/erbie_after.jpg"
  },
  "rush_store": {
-  "file": "repo:episodes/ozarks/media/rush_store.jpg"
- },
- "night_fire": {
-  "file": "repo:episodes/ozarks/media/night_fire.jpg"
- },
- "smoke": {
-  "file": "repo:episodes/ozarks/media/smoke.jpg"
+  "file": "repo:episodes/ozarks/media/rush_store.jpg",
+  "restore": true
  },
  "villines_house": {
   "file": "repo:episodes/ozarks/media/villines_house.jpg"
@@ -322,5 +325,148 @@
    1,
    0.85
   ]
+ },
+ "mill": {
+  "file": "repo:episodes/ozarks/media/mill.jpg"
+ },
+ "houses": {
+  "file": "repo:episodes/ozarks/media/houses.jpg"
+ },
+ "train": {
+  "file": "repo:episodes/ozarks/media/train.jpg"
+ },
+ "elk_colorado": {
+  "file": "File:Elk in Rocky Mountain National Park.jpg"
+ },
+ "elk_hero": {
+  "file": "File:Elk in boxley valley.jpg"
+ },
+ "elk_field": {
+  "file": "File:Elk Boxley Valley.jpg"
+ },
+ "sunrise": {
+  "file": "File:Autumn Sunrise over Lower Buffalo Wilderness (25359b15-6637-480f-a6c6-14241303fd39).JPG"
+ },
+ "crag": {
+  "file": "File:Kentucky Township, AR, USA - panoramio.jpg"
+ },
+ "canoes_ponca": {
+  "file": "File:Boats and people at Ponca low water bridge. (35fa9bd8-fcd5-4407-9ad7-fde7721315fc).jpg"
+ },
+ "grass_fire": {
+  "file": "File:Prescribed burning at Buffalo National River (44e15c03-2ade-4f5e-8846-e0ffbdebb3ec).jpg",
+  "wide": 0.6
+ },
+ "pine_fire": {
+  "file": "File:National Interagency Prescribed Fire Training Center prescribed fire in Arkansas (54266328223).jpg",
+  "wide": 0.5
+ },
+ "camp": {
+  "file": "File:Photograph of Current River Float Breaking Camp - NARA - 2127899.jpg",
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.93
+  ],
+  "restore": true
+ },
+ "horses": {
+  "file": "File:Photograph of Semi-Wild Horses - NARA - 2127881.jpg",
+  "crop": [
+   0.01,
+   0.02,
+   0.99,
+   0.9
+  ]
+ },
+ "foundation": {
+  "file": "File:A historic housing foundation in the Mark Twain National Forest in Washington County, Missouri (d9365efb-1664-4c20-96a4-b49edca692d7).JPG"
+ },
+ "junction": {
+  "file": "File:Junction of Jacks Fork and Current River near Eminence, Missouri (79271).jpg",
+  "crop": [
+   0.015,
+   0.15,
+   0.985,
+   0.975
+  ]
+ },
+ "ferry": {
+  "file": "File:Power Mill Ferry between Eminence and Ellington, Missouri (79267).jpg",
+  "crop": [
+   0.015,
+   0.13,
+   0.985,
+   0.975
+  ]
+ },
+ "pines1944": {
+  "file": "File:Timber Management- Types - Missouri - DPLA - a30338f19e4f1d0677282d0e1e9bae47.jpg",
+  "crop": [
+   0.31,
+   0.28,
+   0.7,
+   0.62
+  ]
+ },
+ "turners": {
+  "file": "File:Historical Forest Service Photos (19410605-FS-Clark-WHS-409383).png",
+  "crop": [
+   0.01,
+   0.01,
+   0.99,
+   0.93
+  ],
+  "restore": true
+ },
+ "echo": {
+  "file": "File:Echo Bluff (48111506598).jpg"
+ },
+ "river1961": {
+  "file": "File:River Scenes - Missouri - DPLA - 2d756a8e94867b918014fc12aa221445.jpg",
+  "crop": [
+   0.165,
+   0.185,
+   0.815,
+   0.8
+  ]
+ },
+ "foggy_woods": {
+  "file": "File:Mark Twain National Forest (30723840722).jpg"
+ },
+ "fog_lake": {
+  "file": "File:Mark Twain National Forest (30723841942).jpg"
+ },
+ "bare_woods": {
+  "file": "File:Mark Twain National Forest (30195674503).jpg"
+ },
+ "skyline": {
+  "file": "File:MTNF 10032014 Skyline Dr (15458240991).jpg",
+  "wide": 0.45,
+  "restore": true
+ },
+ "truchas": {
+  "file": "File:Truchas (31363590488).jpg"
+ },
+ "catron": {
+  "file": "File:CATRON, THOMAS BENTON. DELEGATE FROM NEW MEXICO, 1885-1897; SENATOR, 1912-1917. WALKING LCCN2016864451.jpg",
+  "crop": [
+   0.0,
+   0.02,
+   1.0,
+   0.62
+  ]
+ },
+ "book_first": {
+  "file": "repo:episodes/ozarks/media/book_first.jpg",
+  "drawing": true
+ },
+ "book_page": {
+  "file": "repo:episodes/ozarks/media/book_page.jpg",
+  "drawing": true
+ },
+ "deer_fog": {
+  "file": "File:White-tailed buck in foggy morning at Shenandoah National Park.jpeg"
  }
 }

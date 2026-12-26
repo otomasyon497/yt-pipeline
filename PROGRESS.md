@@ -2419,4 +2419,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   cover and its Studio test stay). Community card 28 Dec 02:30 TR and the seven Instagram stories (27 Dec to 2 Jan) planned anew with the new link; the old ones moved away, NOT deleted: card to 30 Jun 2027,
   stories to Sat 23 Jan 2027 18:00 -> they must be deleted before that day, after the user's yes (list in episodes/upper-peninsula/instagram.md). Steps: episodes/upper-peninsula-2/upload-plan.md.
   OPEN: Mon 28 Dec morning (cron 08:47): public?, pinned comment, end screen on the watch page. Then West Virginia: new one-map opening before 4 Jan (text -> the user's yes -> voice -> render -> new upload).
-
+- 2026-12-26 20:15 TR: THE OZARKS TAKE MONDAY'S SLOT (user 13:09-13:36). Text, voice, film and shares in one day. https://youtu.be/vOGUWz8hLGA "The Ozarks Are Hiding a Town That Was Taken Away", 17:11, 4K, public Mon 28 Dec 02:00 TR; covers test A/B/C, end screen
+  (New Mexico, best for viewer, subscribe), English captions, two playlists. Michigan 99a8bZviW_8 -> Mon 8 March 2027 02:00 TR; all other dates unchanged (eleven planned films read back). This week's four YouTube posts and twelve Instagram pieces are the Ozarks' now;
+  Michigan's YouTube posts stand on 7, 8 and 10 March, its twelve Instagram pieces are PARKED on 23 Jan 2027, 23:48-23:59 TR (delete after the user's yes, else move again before that evening; plan them anew from ~7 Feb for 8-14 March).
+  NEW TOOL: films are drawn in pieces on GitHub (film.yml): a repair takes ~20 minutes instead of a whole render. Steps and state: episodes/ozarks/rush.md.
+  OPEN: West Virginia's new film (17:59, audited, 4K copy ready) waits for the user's yes; the planned old one hands over to Michigan, which is closed until 8 March.

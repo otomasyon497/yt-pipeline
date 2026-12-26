@@ -1082,8 +1082,8 @@
            },
            {
             "where": [
-             -80.6,
-             38.4
+             -74.2,
+             37.0
             ],
             "value": "19%",
             "label": "GENTLE LAND",
@@ -2705,9 +2705,9 @@
         "steps": [
          {
           "view": {
-           "lon": -80.817,
-           "lat": 38.68,
-           "span": 16.222
+           "lon": -78.6,
+           "lat": 38.6,
+           "span": 15.0
           },
           "highlight": [
            "West Virginia@red"
@@ -2727,8 +2727,8 @@
           "callouts": [
            {
             "where": [
-             -78.0,
-             36.2
+             -73.4,
+             36.7
             ],
             "value": "2,300 SQ MI",
             "label": "CLEARED FOR COAL SINCE THE 1970S",
@@ -2736,9 +2736,9 @@
            }
           ],
           "view": {
-           "lon": -80.817,
-           "lat": 38.68,
-           "span": 16.222
+           "lon": -78.6,
+           "lat": 38.6,
+           "span": 15.0
           }
          }
         ],
@@ -2940,8 +2940,8 @@
           "callouts": [
            {
             "where": [
-             -81.75,
-             37.6
+             -83.0,
+             37.45
             ],
             "value": "COAL + TIMBER",
             "label": "RIGHTS BOUGHT UP",
@@ -3129,70 +3129,70 @@
           "at": "In Wyoming County, the",
           "clear": true,
           "highlight": [
-           "file:county_wyoming.geojson@red"
+           "file:county_wyoming.geojson@red:quiet"
           ],
           "callouts": [
            {
             "where": [
-             -81.52,
-             37.62
+             -81.55,
+             37.61
             ],
             "value": "76%",
-            "label": "TOP 10 OWNERS"
+            "label": "WYOMING"
            }
           ],
           "view": {
-           "lon": -81.803,
-           "lat": 37.541,
-           "span": 3.894
+           "lon": -81.71,
+           "lat": 37.613,
+           "span": 2.3
           }
          },
          {
           "at": "In McDowell they held",
           "highlight": [
-           "file:county_mcdowell.geojson@red"
+           "file:county_mcdowell.geojson@red:quiet"
           ],
           "callouts": [
            {
             "where": [
-             -81.65,
-             37.36
+             -81.69,
+             37.355
             ],
             "value": "63%",
-            "label": "TOP 10 OWNERS"
+            "label": "McDOWELL"
            }
           ],
           "view": {
-           "lon": -81.803,
-           "lat": 37.541,
-           "span": 3.894
+           "lon": -81.71,
+           "lat": 37.613,
+           "span": 2.3
           }
          },
          {
           "at": "and in Logan, sixty-one.",
           "highlight": [
-           "file:county_logan.geojson@red"
+           "file:county_logan.geojson@red:quiet"
           ],
           "callouts": [
            {
             "where": [
-             -81.93,
-             37.86
+             -81.94,
+             37.84
             ],
             "value": "61%",
-            "label": "TOP 10 OWNERS"
+            "label": "LOGAN"
            }
           ],
           "view": {
-           "lon": -81.803,
-           "lat": 37.541,
-           "span": 3.894
+           "lon": -81.71,
+           "lat": 37.613,
+           "span": 2.3
           }
          }
         ],
         "cut": true
        },
-       "on_screen_text": "Share of all private land, 2013"
+       "on_screen_text": "Private land held by ten owners, 2013"
       }
      ]
     },
@@ -5064,8 +5064,8 @@
           "callouts": [
            {
             "where": [
-             -80.6,
-             38.7
+             -73.6,
+             36.7
             ],
             "value": "+22,451",
             "label": "MOVED IN, NET, 2020-25",
@@ -5087,8 +5087,8 @@
           "callouts": [
            {
             "where": [
-             -82.6,
-             39.9
+             -73.6,
+             37.7
             ],
             "value": "132,923",
             "label": "DEATHS, 2020-25",
@@ -5106,8 +5106,8 @@
           "callouts": [
            {
             "where": [
-             -78.6,
-             37.6
+             -73.6,
+             35.7
             ],
             "value": "85,003",
             "label": "BIRTHS, 2020-25",
@@ -5932,9 +5932,9 @@
         "steps": [
          {
           "view": {
-           "lon": -81.663,
-           "lat": 37.484,
-           "span": 3.596
+           "lon": -81.87,
+           "lat": 37.613,
+           "span": 2.4
           },
           "highlight": [
            "file:county_mcdowell.geojson@red:quiet"
@@ -5943,7 +5943,7 @@
            {
             "where": [
              -81.65,
-             37.36
+             37.385
             ],
             "value": "−83%",
             "label": "McDOWELL",
@@ -5960,7 +5960,7 @@
            {
             "where": [
              -81.93,
-             37.86
+             37.85
             ],
             "value": "−61%",
             "label": "LOGAN",
@@ -5968,9 +5968,9 @@
            }
           ],
           "view": {
-           "lon": -81.663,
-           "lat": 37.588,
-           "span": 3.516
+           "lon": -81.87,
+           "lat": 37.613,
+           "span": 2.4
           }
          },
          {
@@ -5981,7 +5981,7 @@
           "callouts": [
            {
             "where": [
-             -82.2,
+             -82.64,
              37.72
             ],
             "value": "−55%",
@@ -5990,9 +5990,9 @@
            }
           ],
           "view": {
-           "lon": -81.663,
-           "lat": 37.588,
-           "span": 3.516
+           "lon": -81.87,
+           "lat": 37.613,
+           "span": 2.4
           }
          }
         ],

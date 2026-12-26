@@ -63,3 +63,5 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - film.yml run 51948626720 (commit d65c7be) = the first whole film; the two runs before it were cancelled on purpose (their rebuilt photos are in the asset cache).
 - The user was told at 15:20: film expected this evening, three covers, 0.3.3, the week's shares ready; question about Michigan's 12 Instagram pieces asked again (no answer yet).
 - Next: local prepare ends (build/oz_prepare.txt) -> stills with build/kare_ciz.sh (all shots, three lists) -> repairs -> second film.yml run (only changed pieces) -> join check (24 frames around every join) -> fetch, tell the user the place and the measured time.
+- 15:40: West Virginia's film started as well: film.yml run 51948778244 (its own asset store `assets-west-virginia-coal-...`). Old caches deleted; after both runs have restored theirs, `assets-51946458207` may go too (10 GB limit).
+- film.yml since b822edd: asset store per film (`assets-<slug>-`), then `assets-5...`, then any.

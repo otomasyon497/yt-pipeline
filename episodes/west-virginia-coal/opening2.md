@@ -65,3 +65,9 @@ network here, GitHub had it right). e. c06p01 "HIGH": caption hard to read on th
 26 December, 10:55: `eighth_look.py` has run (a-f done: pictures wider than 60 degrees come whole from the AWS tiles, `dem.WORLD_SPAN`; a missing bright relief stops the run; living map of the 55 counties, panel left).
 The helper episode west-virginia-fix is being prepared again (build/wv_fix_hazir.txt); then stills of: arcs from Europe, march, both crops, HIGH, living map (panel off the state, 4.6x, Washington).
 
+**State of 26 December, 11:07.** Body: seventh, eighth and ninth_look.py have run (script.json pushed). `run.py names west-virginia-coal` marks nothing in chapters 2-8 any more (only the old opening and the old last map, both replaced by `apply`).
+Seen and right: numbers on the sea, living map of the 55 counties (red / green, panel left, 4.6x), arcs from Europe on the bright world map (Greenland mended in dem.py), march arrow, both crops.
+Being prepared for a last look: helper west-virginia-fix (19 % / 80 %, 2,300 sq mi, coal + timber, ten owners in three counties, deaths / births, -83 / -61 / -55, McDowell 1900-1950); then stills.
+WAITING FOR THE USER'S YES (asked 09:05): voice the opening + closing line (696 characters, about 310 credits), render the whole film. The closing line now says "It lasted less than two weeks" (exact: 27 Nov - 7 Dec 1941); the user
+was told "yalnızca birkaç gün": tell them about the change. Then `upload-plan.md`.
+

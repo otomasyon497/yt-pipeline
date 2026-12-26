@@ -74,3 +74,9 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - film.yml run 51951916565 (commit 5c6cb9b) = first whole film with these maps; run 51948626720 cancelled. Local prepare: build/oz_prepare3.txt -> then stills of all maps (still to be looked at: relief maps, chapters 3-9).
 - West Virginia: run 51948778244 is drawing (10 machines).
 - Wish: a colour picture of the Lake of the Ozarks for the first card (dragon = pale black and white); Commons search was "too busy" at 16:03.
+
+## State 26 December, 16:27 (Turkish time)
+- FIRST FILM IN PIECES: West Virginia, run 51948778244: 40.6 min in all = prepare 24.4 (cold), drawing 8.5 (10 machines, before: 30-44 min in one go), joining 7.2. 25 pieces, 24 joins checked in the film: no jump (build/wv_joins.py). Fetched; opening, closing and
+  both map sheets seen: good, bright relief. One fault: 0.5 s of dead silence at 1:02.5 (the track's own rest under the ducking) -> pipeline/music.py `_rests` (rests ring out). Second run 51954060996 started 16:25 with it (and "miles" on the 3D block).
+  The user has NOT been told the place yet: tell them after the second run (Videos\yt-pipeline\west-virginia-coal\west-virginia-coal.mp4); they watch, choose the cover (yeni\kapak_A|B|C.jpg), then upload-plan.md.
+- Ozarks: run 51951916565 (commit 5c6cb9b) in prepare; local prepare build/oz_prepare3.txt at chapter 4 of 9 (16:24). Later repairs so far: picks.json (3 slides unfaded), music rests.

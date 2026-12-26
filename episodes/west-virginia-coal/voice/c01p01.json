@@ -1,366 +1,251 @@
 {
- "text": "Only a fifth of West Virginia is anywhere near flat, and its average slope is four times steeper than Ohio's, just across the river. Now look where the coal country squeezed in anyway: these thin valley floors at the bottom of the map, where McDowell County once held nearly a hundred thousand people. Today about seventeen thousand remain, so why build a society in valleys this narrow, and why did it empty?",
- "text_hash": "a5b4e72781ffcfb2",
+ "text": "Who really owns West Virginia? Most people know it for one thing: coal. But in one of its counties, ten owners held three quarters of all the private land at the last count. The deal that let machines take the miners' jobs was signed by the miners' own union.",
+ "text_hash": "8d667a137d623ee1",
  "words": [
   [
-   "Only",
+   "Who",
    0.0,
-   0.32
+   0.2
   ],
   [
-   "a",
-   0.44,
-   0.56
+   "really",
+   0.24,
+   0.733
   ],
   [
-   "fifth",
-   0.64,
-   0.88
-  ],
-  [
-   "of",
-   0.96,
-   1.04
+   "owns",
+   0.8,
+   1.2
   ],
   [
    "West",
-   1.12,
-   1.28
+   1.28,
+   1.44
   ],
   [
-   "Virginia",
+   "Virginia?",
    1.52,
-   1.76
+   2.4
   ],
   [
-   "is",
-   1.84,
-   2.08
-  ],
-  [
-   "anywhere",
-   2.16,
-   2.64
-  ],
-  [
-   "near",
+   "Most",
    2.72,
-   2.96
+   2.88
   ],
   [
-   "flat,",
-   3.04,
-   3.6
+   "people",
+   2.96,
+   3.2
   ],
   [
-   "and",
-   3.64,
+   "know",
+   3.28,
+   3.36
+  ],
+  [
+   "it",
+   3.44,
+   3.52
+  ],
+  [
+   "for",
+   3.6,
    3.68
   ],
   [
-   "its",
-   3.8,
+   "one",
+   3.76,
    3.92
   ],
   [
-   "average",
+   "thing:",
    4.0,
-   4.32
+   4.52
   ],
   [
-   "slope",
-   4.48,
-   4.64
-  ],
-  [
-   "is",
+   "coal.",
    4.72,
-   4.96
+   5.2
   ],
   [
-   "four",
-   5.04,
-   5.28
-  ],
-  [
-   "times",
-   5.48,
+   "But",
+   5.6,
    5.68
   ],
   [
-   "steeper",
+   "in",
    5.76,
+   5.84
+  ],
+  [
+   "one",
+   5.92,
+   6.0
+  ],
+  [
+   "of",
+   6.04,
    6.08
   ],
   [
-   "than",
-   6.16,
-   6.24
+   "its",
+   6.2,
+   6.32
   ],
   [
-   "Ohio's,",
-   6.48,
-   7.12
+   "counties,",
+   6.44,
+   7.04
   ],
   [
-   "just",
+   "ten",
    7.2,
-   7.28
+   7.36
   ],
   [
-   "across",
-   7.36,
-   7.6
+   "owners",
+   7.52,
+   7.92
   ],
   [
-   "the",
-   7.68,
-   7.76
+   "held",
+   8.08,
+   8.24
   ],
   [
-   "river.",
-   8.2,
-   8.68
+   "three",
+   8.4,
+   8.56
   ],
   [
-   "Now",
+   "quarters",
    8.72,
-   8.96
-  ],
-  [
-   "look",
-   9.04,
    9.12
   ],
   [
-   "where",
-   9.16,
-   9.2
-  ],
-  [
-   "the",
-   9.28,
+   "of",
+   9.24,
    9.36
   ],
   [
-   "coal",
+   "all",
    9.44,
    9.6
   ],
   [
-   "country",
-   9.68,
+   "the",
+   9.64,
+   9.68
+  ],
+  [
+   "private",
+   9.76,
    10.08
   ],
   [
-   "squeezed",
-   10.12,
+   "land",
+   10.16,
+   10.4
+  ],
+  [
+   "at",
+   10.44,
    10.48
   ],
   [
-   "in",
+   "the",
    10.52,
    10.56
   ],
   [
-   "anyway:",
+   "last",
    10.64,
-   11.627
+   10.8
   ],
   [
-   "these",
-   11.733,
+   "count.",
+   10.88,
+   11.48
+  ],
+  [
+   "The",
+   11.76,
    11.84
   ],
   [
-   "thin",
-   11.92,
+   "deal",
+   11.96,
+   12.08
+  ],
+  [
+   "that",
+   12.16,
    12.24
   ],
   [
-   "valley",
+   "let",
    12.32,
-   12.64
+   12.4
   ],
   [
-   "floors",
-   12.72,
+   "machines",
+   12.52,
    12.96
   ],
   [
-   "at",
-   13.0,
-   13.04
+   "take",
+   13.04,
+   13.12
   ],
   [
    "the",
-   13.12,
-   13.28
+   13.2,
+   13.24
   ],
   [
-   "bottom",
-   13.4,
-   13.52
-  ],
-  [
-   "of",
-   13.6,
+   "miners'",
+   13.28,
    13.68
   ],
   [
+   "jobs",
+   13.88,
+   14.08
+  ],
+  [
+   "was",
+   14.24,
+   14.4
+  ],
+  [
+   "signed",
+   14.48,
+   14.72
+  ],
+  [
+   "by",
+   14.8,
+   14.88
+  ],
+  [
    "the",
-   13.76,
-   13.84
-  ],
-  [
-   "map,",
-   14.08,
-   14.373
-  ],
-  [
-   "where",
-   14.427,
-   14.48
-  ],
-  [
-   "McDowell",
-   14.56,
+   14.92,
    14.96
   ],
   [
-   "County",
-   15.16,
-   15.36
+   "miners'",
+   15.12,
+   15.52
   ],
   [
-   "once",
-   15.44,
-   15.6
-  ],
-  [
-   "held",
-   15.68,
+   "own",
+   15.6,
    15.84
   ],
   [
-   "nearly",
-   15.92,
-   16.16
-  ],
-  [
-   "a",
-   16.28,
-   16.4
-  ],
-  [
-   "hundred",
-   16.44,
-   16.8
-  ],
-  [
-   "thousand",
-   16.88,
-   17.28
-  ],
-  [
-   "people.",
-   17.36,
-   18.12
-  ],
-  [
-   "Today",
-   18.16,
-   18.64
-  ],
-  [
-   "about",
-   18.72,
-   19.04
-  ],
-  [
-   "seventeen",
-   19.12,
-   19.68
-  ],
-  [
-   "thousand",
-   19.72,
-   20.0
-  ],
-  [
-   "remain,",
-   20.08,
-   20.92
-  ],
-  [
-   "so",
-   20.96,
-   21.28
-  ],
-  [
-   "why",
-   21.36,
-   21.6
-  ],
-  [
-   "build",
-   21.68,
-   21.76
-  ],
-  [
-   "a",
-   21.8,
-   21.84
-  ],
-  [
-   "society",
-   21.92,
-   22.48
-  ],
-  [
-   "in",
-   22.56,
-   22.64
-  ],
-  [
-   "valleys",
-   22.72,
-   23.12
-  ],
-  [
-   "this",
-   23.2,
-   23.44
-  ],
-  [
-   "narrow,",
-   23.52,
-   24.2
-  ],
-  [
-   "and",
-   24.24,
-   24.64
-  ],
-  [
-   "why",
-   24.72,
-   24.8
-  ],
-  [
-   "did",
-   24.88,
-   24.96
-  ],
-  [
-   "it",
-   25.04,
-   25.12
-  ],
-  [
-   "empty?",
-   25.52,
-   26.0
+   "union.",
+   16.0,
+   16.56
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -372,7 +257,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 25.92,
- "request_id": "ohZhue2wPBasdekdOKPN",
- "made": 1797217453
+ "seconds": 16.56,
+ "request_id": "jlExBvhiUheoH9BrfhpF",
+ "made": 1798277670
 }

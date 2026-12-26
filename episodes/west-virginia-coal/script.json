@@ -29,190 +29,183 @@
    "mood": "curious",
    "paragraphs": [
     {
-     "text": "Only a fifth of West Virginia is anywhere near flat, and its average slope is four times steeper than Ohio's, just across the river. Now look where the coal country squeezed in anyway: these thin valley floors at the bottom of the map, where McDowell County once held nearly a hundred thousand people. Today about seventeen thousand remain, so why build a society in valleys this narrow, and why did it empty?",
+     "text": "Who really owns West Virginia? Most people know it for one thing: coal. But in one of its counties, ten owners held three quarters of all the private land at the last count. The deal that let machines take the miners' jobs was signed by the miners' own union.",
      "shots": [
       {
        "type": "map",
        "at": 0,
        "map": {
+        "cut": true,
         "steps": [
          {
-          "focus": [
-           "West Virginia",
-           "Ohio"
-          ],
-          "highlight": [
-           "West Virginia@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -81.0,
-             37.95
-            ],
-            "value": "19%",
-            "label": "NEARLY FLAT LAND"
-           }
-          ]
-         },
-         {
-          "at": "four times",
-          "clear": true,
-          "highlight": [
-           "West Virginia@red",
-           "Ohio@neutral"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -81.0,
-             37.95
-            ],
-            "value": "11.9°",
-            "label": "AVERAGE SLOPE",
-            "color": "gold"
-           },
-           {
-            "where": [
-             -83.4,
-             40.75
-            ],
-            "value": "2.8°",
-            "label": "AVERAGE SLOPE",
-            "color": "gold"
-           }
-          ]
-         },
-         {
-          "at": "Now look",
-          "clear": true,
           "view": {
-           "lon": -81.6,
+           "lon": -80.4,
+           "lat": 38.85,
+           "span": 13.0
+          },
+          "highlight": [
+           "file:wv_state.geojson@red"
+          ]
+         },
+         {
+          "at": "Most people know it",
+          "view": {
+           "lon": -82.6,
+           "lat": 38.2,
+           "span": 8.2
+          },
+          "cards": [
+           {
+            "photo": "File:Miners going into lamp house to get their safety lamps. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell... - NARA - 540799.jpg",
+            "at": [
+             -81.5364,
+             37.3614
+            ],
+            "where": [
+             -84.95,
+             38.78
+            ],
+            "width": 0.36,
+            "crop": [
+             0.03,
+             0.16,
+             0.955,
+             0.9
+            ],
+            "caption": "Miners going for their lamps, Gary, August 1946",
+            "keep": true
+           }
+          ]
+         },
+         {
+          "at": "But in one of its",
+          "clear": [
+           "card"
+          ],
+          "view": {
+           "lon": -81.3,
            "lat": 37.62,
-           "span": 2.4
-          }
-         },
-         {
-          "at": "these thin",
-          "places": [
+           "span": 2.0
+          },
+          "highlight": [
+           "file:county_wyoming.geojson@accent"
+          ],
+          "callouts": [
            {
-            "name": "Welch",
-            "lon": -81.5847,
-            "lat": 37.4333,
-            "kind": "pin",
-            "label": "Welch"
-           },
-           {
-            "name": "Keystone",
-            "lon": -81.4515,
-            "lat": 37.4151,
-            "kind": "pin",
-            "label": "Keystone"
+            "where": [
+             -80.78,
+             37.72
+            ],
+            "value": "76%",
+            "label": "HELD BY TEN OWNERS, 2013",
+            "color": "gold"
            }
           ]
          },
          {
-          "at": "McDowell County",
-          "highlight": [
-           "file:county_mcdowell.geojson@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -81.8,
-             37.29
-            ],
-            "value": "98,887",
-            "label": "PEOPLE IN 1950"
-           }
-          ],
-          "view": {
-           "lon": -81.6,
-           "lat": 37.513,
-           "span": 2.572
-          }
-         },
-         {
-          "at": "Today about",
+          "at": "The deal that let",
           "clear": true,
+          "view": {
+           "lon": -78.7,
+           "lat": 37.95,
+           "span": 11.5
+          },
           "highlight": [
-           "file:county_mcdowell.geojson@red"
+           "file:wv_state.geojson@red"
           ],
-          "places": [
+          "cards": [
            {
-            "name": "Welch",
-            "lon": -81.5847,
-            "lat": 37.4333,
-            "kind": "pin",
-            "label": "Welch"
-           },
-           {
-            "name": "Keystone",
-            "lon": -81.4515,
-            "lat": 37.4151,
-            "kind": "pin",
-            "label": "Keystone"
-           }
-          ],
-          "callouts": [
-           {
-            "where": [
-             -81.8,
-             37.29
+            "photo": "File:Cameramen set stage for John L. Lewis before senate committee. Washington, D.C., Nov. 30. Amid the flashes of cameramen and while Senators listened attentively, CIO head John L. Lewis today LCCN2016874446.jpg",
+            "at": [
+             -77.0369,
+             38.9072
             ],
-            "value": "16,878",
-            "label": "PEOPLE IN 2025",
-            "count_from": 98887,
-            "color": "red"
+            "where": [
+             -75.15,
+             36.95
+            ],
+            "width": 0.34,
+            "crop": [
+             0.1,
+             0.06,
+             0.9,
+             0.7
+            ],
+            "caption": "John L. Lewis, the miners' union president, 1938",
+            "keep": true
            }
           ]
          }
         ]
        }
-      },
+      }
+     ]
+    },
+    {
+     "text": "And of all fifty states, this is the only one with fewer people today than in 1950. So how does a state that digs more coal than any other but Wyoming end up with so little left?",
+     "shots": [
       {
        "type": "map",
-       "at": "so why build",
+       "at": 0,
        "map": {
+        "names": false,
         "steps": [
          {
+          "clear": true,
           "view": {
-           "lon": -81.4545,
-           "lat": 37.4125,
-           "span": 0.05
+           "lon": -96.0,
+           "lat": 38.6,
+           "span": 58.0
           },
-          "places": [
-           {
-            "name": "Keystone",
-            "lon": -81.4515,
-            "lat": 37.4151,
-            "kind": "pin",
-            "label": "Keystone"
-           }
+          "highlight": [
+           "file:states_grew.geojson@blue:quiet",
+           "file:wv_state.geojson@red"
           ],
-          "measures": [
+          "callouts": [
            {
-            "from": [
-             -81.45519,
-             37.41107
+            "where": [
+             -65.0,
+             31.2
             ],
-            "to": [
-             -81.45599,
-             37.41216
+            "value": "THE ONLY ONE",
+            "label": "SMALLER THAN IN 1950",
+            "color": "red"
+           }
+          ]
+         },
+         {
+          "at": "So how does a",
+          "clear": [
+           "highlight",
+           "callout"
+          ],
+          "layer": "night",
+          "view": {
+           "lon": -78.6,
+           "lat": 38.6,
+           "span": 15.0
+          },
+          "highlight": [
+           "file:wv_state.geojson@red:quiet"
+          ],
+          "callouts": [
+           {
+            "where": [
+             -73.4,
+             36.7
             ],
-            "label": "VALLEY FLOOR {d}"
+            "value": "WHY?",
+            "label": "SO MUCH COAL, SO LITTLE LEFT"
            }
           ]
          }
-        ],
-        "satellite": true,
-        "cut": true
+        ]
        }
       }
      ]
     },
     {
-     "text": "West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. Today on Ink & Orbit, we will slice through one of these mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union signed after the war. The first reason is the one you can see from space: the shape of the land.",
+     "text": "The first reason is the one you can see from space: the shape of the land.",
      "shots": [
       {
        "type": "map",
@@ -220,172 +213,18 @@
        "map": {
         "steps": [
          {
+          "clear": true,
+          "layer": "day",
           "view": {
-           "lon": -96.5,
-           "lat": 38.8,
-           "span": 60.0
+           "lon": -80.6,
+           "lat": 38.75,
+           "span": 9.0
           },
           "highlight": [
-           "West Virginia@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.5,
-             36.4
-            ],
-            "value": "1 OF 50",
-            "label": "BELOW ITS 1950 POPULATION",
-            "color": "red"
-           }
-          ]
-         },
-         {
-          "at": "yet only Wyoming",
-          "clear": true,
-          "highlight": [
-           "West Virginia@red",
-           "Wyoming@blue"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -107.5,
-             39.4
-            ],
-            "value": "211.7M",
-            "label": "TONS OF COAL (2025)",
-            "color": "blue"
-           },
-           {
-            "where": [
-             -73.5,
-             36.4
-            ],
-            "value": "80.8M",
-            "label": "TONS OF COAL (2025)",
-            "color": "red"
-           }
-          ],
-          "view": {
-           "lon": -96.5,
-           "lat": 38.8,
-           "span": 60.0
-          }
-         },
-         {
-          "at": "and lately",
-          "clear": true,
-          "highlight": [
-           "West Virginia@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.5,
-             36.4
-            ],
-            "value": "+22,451",
-            "label": "NET MOVE-INS, 2020-25",
-            "color": "teal"
-           }
-          ],
-          "view": {
-           "lon": -96.5,
-           "lat": 38.8,
-           "span": 60.0
-          }
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
-       "type": "profile",
-       "at": "we will slice",
-       "profile": {
-        "from": [
-         -81.43541,
-         37.38387
-        ],
-        "to": [
-         -81.47499,
-         37.43833
-        ],
-        "title": "A slice through McDowell County",
-        "label_from": "South",
-        "label_to": "North",
-        "marks": [
-         {
-          "text": "Keystone",
-          "where": [
-           -81.4552,
-           37.4111
+           "file:wv_state.geojson@red"
           ]
          }
-        ],
-        "seconds": 3.4
-       }
-      },
-      {
-       "type": "map",
-       "at": "open the property list",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -81.6,
-           "lat": 37.496,
-           "span": 1.75
-          },
-          "highlight": [
-           "file:county_mcdowell.geojson@red",
-           "file:county_wyoming.geojson@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -81.56,
-             37.63
-            ],
-            "value": "76%",
-            "label": "OWNED BY TOP 10"
-           },
-           {
-            "where": [
-             -81.66,
-             37.4
-            ],
-            "value": "63%",
-            "label": "OWNED BY TOP 10"
-           }
-          ]
-         }
-        ],
-        "cut": true
-       }
-      },
-      {
-       "type": "photo",
-       "at": "and read the deal",
-       "photo": "File:John L. Lewis at United Mine Workers Convention LCCN2016878172.tif",
-       "on_screen_text": "The miners' union president, John L. Lewis, 1938"
-      },
-      {
-       "type": "map",
-       "at": "The first reason",
-       "map": {
-        "steps": [
-         {
-          "focus": [
-           "West Virginia"
-          ],
-          "highlight": [
-           "West Virginia@red"
-          ]
-         }
-        ],
-        "cut": true
+        ]
        }
       }
      ]
@@ -426,8 +265,7 @@
            "West Virginia@red"
           ]
          }
-        ],
-        "cut": true
+        ]
        }
       },
       {
@@ -6798,7 +6636,7 @@
      }
     },
     {
-     "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And every Sunday, we draw one more place where almost nobody lives.",
+     "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And next Sunday, we go to the far north of California, where people once announced a state of their own. It lasted less than two weeks.",
      "shots": [
       {
        "type": "map",
@@ -6816,16 +6654,16 @@
           ]
          },
          {
-          "at": "And every Sunday, we",
+          "at": "And next Sunday, we",
           "clear": true,
           "view": {
-           "lon": -92.0,
-           "lat": 42.0,
-           "span": 55.0
+           "lon": -102.0,
+           "lat": 39.5,
+           "span": 57.0
           },
           "highlight": [
-           "file:up.geojson@red",
-           "West Virginia@red"
+           "file:wv_state.geojson@red:quiet",
+           "file:north_california.geojson@accent"
           ]
          }
         ],

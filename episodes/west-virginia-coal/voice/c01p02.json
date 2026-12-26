@@ -1,416 +1,191 @@
 {
- "text": "West Virginia is now the only state with fewer people than it had in 1950, yet only Wyoming digs more coal, and lately more people move in than move away. Today on Ink & Orbit, we will slice through one of these mountains, open the property list that shows who really owns these hills, and read the deal the miners' own union signed after the war. The first reason is the one you can see from space: the shape of the land.",
- "text_hash": "7585af8631e79846",
+ "text": "And of all fifty states, this is the only one with fewer people today than in 1950. So how does a state that digs more coal than any other but Wyoming end up with so little left?",
+ "text_hash": "3d517d1e9a400c93",
  "words": [
   [
-   "West",
+   "And",
    0.0,
+   0.16
+  ],
+  [
+   "of",
+   0.24,
    0.32
   ],
   [
-   "Virginia",
-   0.6,
-   0.88
+   "all",
+   0.4,
+   0.56
   ],
   [
-   "is",
-   0.96,
-   1.04
+   "fifty",
+   0.72,
+   0.96
   ],
   [
-   "now",
+   "states,",
    1.12,
-   1.28
+   1.76
   ],
   [
-   "the",
-   1.4,
-   1.52
-  ],
-  [
-   "only",
-   1.6,
+   "this",
+   1.84,
    1.92
   ],
   [
-   "state",
-   2.08,
-   2.24
+   "is",
+   2.0,
+   2.08
   ],
   [
-   "with",
-   2.32,
-   2.48
-  ],
-  [
-   "fewer",
-   2.56,
-   2.88
-  ],
-  [
-   "people",
-   3.04,
-   3.2
-  ],
-  [
-   "than",
-   3.24,
-   3.28
-  ],
-  [
-   "it",
-   3.36,
-   3.44
-  ],
-  [
-   "had",
-   3.6,
-   3.76
-  ],
-  [
-   "in",
-   3.84,
-   3.92
-  ],
-  [
-   "1950,",
-   4.0,
-   5.387
-  ],
-  [
-   "yet",
-   5.493,
-   5.6
+   "the",
+   2.2,
+   2.32
   ],
   [
    "only",
-   5.68,
-   5.92
+   2.4,
+   2.64
   ],
   [
-   "Wyoming",
-   6.04,
-   6.56
+   "one",
+   2.8,
+   2.96
   ],
   [
-   "digs",
-   6.64,
-   6.8
+   "with",
+   3.04,
+   3.12
   ],
   [
-   "more",
-   6.92,
-   7.04
-  ],
-  [
-   "coal,",
-   7.36,
-   7.813
-  ],
-  [
-   "and",
-   7.947,
-   8.08
-  ],
-  [
-   "lately",
-   8.12,
-   8.56
-  ],
-  [
-   "more",
-   8.68,
-   8.8
+   "fewer",
+   3.28,
+   3.52
   ],
   [
    "people",
-   8.96,
-   9.12
+   3.6,
+   3.84
   ],
   [
-   "move",
-   9.24,
-   9.36
+   "today",
+   3.92,
+   4.4
+  ],
+  [
+   "than",
+   4.48,
+   4.64
   ],
   [
    "in",
+   4.68,
+   4.72
+  ],
+  [
+   "1950.",
+   4.8,
+   6.16
+  ],
+  [
+   "So",
+   6.28,
+   6.4
+  ],
+  [
+   "how",
+   6.64,
+   6.72
+  ],
+  [
+   "does",
+   6.8,
+   6.88
+  ],
+  [
+   "a",
+   6.96,
+   7.04
+  ],
+  [
+   "state",
+   7.2,
+   7.36
+  ],
+  [
+   "that",
+   7.44,
+   7.52
+  ],
+  [
+   "digs",
+   7.6,
+   7.76
+  ],
+  [
+   "more",
+   7.92,
+   8.16
+  ],
+  [
+   "coal",
+   8.24,
+   8.48
+  ],
+  [
+   "than",
+   8.6,
+   8.72
+  ],
+  [
+   "any",
+   8.8,
+   9.04
+  ],
+  [
+   "other",
+   9.16,
+   9.28
+  ],
+  [
+   "but",
    9.44,
    9.6
   ],
   [
-   "than",
+   "Wyoming",
    9.68,
-   9.76
+   10.32
   ],
   [
-   "move",
-   9.84,
-   9.92
+   "end",
+   10.4,
+   10.56
   ],
   [
-   "away.",
-   10.0,
-   11.093
+   "up",
+   10.64,
+   10.72
   ],
   [
-   "Today",
-   11.227,
-   11.36
+   "with",
+   10.84,
+   10.96
   ],
   [
-   "on",
-   11.44,
-   11.6
+   "so",
+   11.04,
+   11.12
   ],
   [
-   "Ink",
-   11.68,
-   11.84
+   "little",
+   11.28,
+   11.44
   ],
   [
-   "&",
-   11.88,
-   11.92
-  ],
-  [
-   "Orbit,",
-   12.0,
-   12.52
-  ],
-  [
-   "we",
-   12.56,
-   12.64
-  ],
-  [
-   "will",
-   12.76,
-   12.88
-  ],
-  [
-   "slice",
-   12.96,
-   13.36
-  ],
-  [
-   "through",
-   13.48,
-   13.6
-  ],
-  [
-   "one",
-   13.68,
-   13.72
-  ],
-  [
-   "of",
-   13.76,
-   13.84
-  ],
-  [
-   "these",
-   13.92,
-   14.0
-  ],
-  [
-   "mountains,",
-   14.08,
-   14.76
-  ],
-  [
-   "open",
-   14.8,
-   14.96
-  ],
-  [
-   "the",
-   15.04,
-   15.12
-  ],
-  [
-   "property",
-   15.32,
-   15.52
-  ],
-  [
-   "list",
-   15.64,
-   15.76
-  ],
-  [
-   "that",
-   15.84,
-   15.92
-  ],
-  [
-   "shows",
-   16.0,
-   16.24
-  ],
-  [
-   "who",
-   16.4,
-   16.56
-  ],
-  [
-   "really",
-   16.64,
-   16.96
-  ],
-  [
-   "owns",
-   17.08,
-   17.2
-  ],
-  [
-   "these",
-   17.28,
-   17.44
-  ],
-  [
-   "hills,",
-   17.48,
-   18.16
-  ],
-  [
-   "and",
-   18.24,
-   18.32
-  ],
-  [
-   "read",
-   18.48,
-   18.64
-  ],
-  [
-   "the",
-   18.72,
-   18.8
-  ],
-  [
-   "deal",
-   18.92,
-   19.04
-  ],
-  [
-   "the",
-   19.12,
-   19.2
-  ],
-  [
-   "miners'",
-   19.28,
-   19.68
-  ],
-  [
-   "own",
-   19.76,
-   20.0
-  ],
-  [
-   "union",
-   20.08,
-   20.48
-  ],
-  [
-   "signed",
-   20.68,
-   20.88
-  ],
-  [
-   "after",
-   20.96,
-   21.2
-  ],
-  [
-   "the",
-   21.24,
-   21.28
-  ],
-  [
-   "war.",
-   21.36,
-   22.2
-  ],
-  [
-   "The",
-   22.24,
-   22.4
-  ],
-  [
-   "first",
-   22.52,
-   22.64
-  ],
-  [
-   "reason",
-   22.72,
-   23.12
-  ],
-  [
-   "is",
-   23.16,
-   23.2
-  ],
-  [
-   "the",
-   23.28,
-   23.36
-  ],
-  [
-   "one",
-   23.44,
-   23.6
-  ],
-  [
-   "you",
-   23.64,
-   23.68
-  ],
-  [
-   "can",
-   23.8,
-   23.92
-  ],
-  [
-   "see",
-   24.04,
-   24.16
-  ],
-  [
-   "from",
-   24.28,
-   24.4
-  ],
-  [
-   "space:",
-   24.48,
-   25.333
-  ],
-  [
-   "the",
-   25.387,
-   25.44
-  ],
-  [
-   "shape",
-   25.52,
-   25.76
-  ],
-  [
-   "of",
-   25.84,
-   25.92
-  ],
-  [
-   "the",
-   25.96,
-   26.0
-  ],
-  [
-   "land.",
-   26.08,
-   26.96
+   "left?",
+   11.52,
+   12.0
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -422,7 +197,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 26.88,
- "request_id": "D8kkbo49YWsOKQwDOZmn",
- "made": 1797217462
+ "seconds": 12.0,
+ "request_id": "Rh1TojeRBV6Rv59kNddi",
+ "made": 1798277676
 }

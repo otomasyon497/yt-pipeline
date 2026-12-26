@@ -1,6 +1,6 @@
 {
- "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And every Sunday, we draw one more place where almost nobody lives.",
- "text_hash": "02df2a8e8ea919cd",
+ "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And next Sunday, we go to the far north of California, where people once announced a state of their own. It lasted less than two weeks.",
+ "text_hash": "cbd39eddb427941b",
  "words": [
   [
    "If",
@@ -14,12 +14,12 @@
   ],
   [
    "story",
-   0.52,
+   0.4,
    0.72
   ],
   [
    "stayed",
-   0.76,
+   0.8,
    1.04
   ],
   [
@@ -29,67 +29,67 @@
   ],
   [
    "you,",
-   1.28,
-   1.6
+   1.4,
+   1.68
   ],
   [
    "Michigan's",
-   1.68,
+   1.88,
    2.24
   ],
   [
    "Upper",
-   2.36,
+   2.32,
    2.48
   ],
   [
    "Peninsula",
    2.56,
-   3.12
+   3.2
   ],
   [
    "is",
-   3.2,
-   3.28
+   3.28,
+   3.36
   ],
   [
    "the",
-   3.4,
-   3.52
+   3.48,
+   3.6
   ],
   [
    "same",
-   3.6,
-   3.84
+   3.76,
+   3.92
   ],
   [
    "story",
-   3.92,
-   4.32
+   4.0,
+   4.4
   ],
   [
    "written",
-   4.4,
-   4.64
+   4.48,
+   4.72
   ],
   [
    "in",
-   4.72,
-   4.8
+   4.8,
+   4.88
   ],
   [
    "copper,",
-   4.88,
-   5.52
+   4.96,
+   5.64
   ],
   [
    "and",
-   5.64,
-   5.76
+   5.68,
+   5.84
   ],
   [
    "it",
-   5.88,
+   5.92,
    6.0
   ],
   [
@@ -99,17 +99,17 @@
   ],
   [
    "the",
-   6.28,
-   6.4
+   6.24,
+   6.32
   ],
   [
    "one",
-   6.52,
-   6.64
+   6.4,
+   6.56
   ],
   [
    "to",
-   6.72,
+   6.64,
    6.8
   ],
   [
@@ -119,68 +119,138 @@
   ],
   [
    "next.",
-   7.32,
-   7.84
+   7.2,
+   8.2
   ],
   [
    "And",
-   7.92,
-   8.0
+   8.24,
+   8.32
   ],
   [
-   "every",
-   8.12,
-   8.24
+   "next",
+   8.4,
+   8.56
   ],
   [
    "Sunday,",
-   8.32,
-   8.8
+   8.64,
+   9.16
   ],
   [
    "we",
-   8.88,
-   8.96
-  ],
-  [
-   "draw",
-   9.12,
+   9.2,
    9.28
   ],
   [
-   "one",
+   "go",
    9.36,
+   9.44
+  ],
+  [
+   "to",
+   9.48,
    9.52
   ],
   [
-   "more",
-   9.6,
+   "the",
+   9.64,
    9.76
   ],
   [
-   "place",
-   9.84,
-   10.16
+   "far",
+   9.92,
+   10.08
+  ],
+  [
+   "north",
+   10.2,
+   10.32
+  ],
+  [
+   "of",
+   10.4,
+   10.48
+  ],
+  [
+   "California,",
+   10.56,
+   11.573
   ],
   [
    "where",
-   10.28,
-   10.4
+   11.627,
+   11.68
   ],
   [
-   "almost",
-   10.6,
-   10.8
-  ],
-  [
-   "nobody",
-   10.96,
-   11.36
-  ],
-  [
-   "lives.",
-   11.44,
+   "people",
+   11.88,
    12.08
+  ],
+  [
+   "once",
+   12.16,
+   12.32
+  ],
+  [
+   "announced",
+   12.4,
+   12.8
+  ],
+  [
+   "a",
+   12.96,
+   13.04
+  ],
+  [
+   "state",
+   13.12,
+   13.28
+  ],
+  [
+   "of",
+   13.32,
+   13.36
+  ],
+  [
+   "their",
+   13.44,
+   13.6
+  ],
+  [
+   "own.",
+   13.96,
+   14.36
+  ],
+  [
+   "It",
+   14.4,
+   14.56
+  ],
+  [
+   "lasted",
+   14.72,
+   15.12
+  ],
+  [
+   "less",
+   15.24,
+   15.36
+  ],
+  [
+   "than",
+   15.48,
+   15.6
+  ],
+  [
+   "two",
+   15.68,
+   15.76
+  ],
+  [
+   "weeks.",
+   15.84,
+   16.64
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -192,7 +262,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 12.0,
- "request_id": "EUKmZIe3BqSJPEq9Rixa",
- "made": 1797217807
+ "seconds": 16.56,
+ "request_id": "M31lUj0ITPZZHabNc086",
+ "made": 1798277684
 }

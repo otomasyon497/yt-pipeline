@@ -108,3 +108,8 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - New: `pipeline/mapworkers.py` (f0c891a): four maps at a time on the runner. Proved on the PC: 51 maps and timeline the same as before; a map needs up to 2.2 GB.
 - AFTER the upload of the Ozarks (it makes every kept map new): `python build/par/dem_slow_patch.py --write` = a slow server of heights (over 25 s a picture) counts as a down one, for all processes; tried with `build/par/dem_try.py`.
 - Instagram files of the week lie ready for the browser in the scratchpad folder `ig-ozarks`.
+
+## State 26 December, 18:22 (Turkish time)
+- Second film (run 51957359639) fetched and looked at: all maps good, 0 still places, 0 holes, -14.1 LUFS. Missing: names on the close views from above -> added (e03b7c1; stills build/oz_r6.jpg seen: good). West Eminence's place corrected (USGS: 37.1403, not 37.1503). New rule `nameless_aerials`.
+- Third run 51964007922 (d6c4426): only 5 of 10 jobs had something to draw; prepare 9 min, drawing 4 min. **The film to show = fourth run 51967307061 (e03b7c1)**: fetch, render_check, `tools/join_check.py ozarks <film> --sheet build/oz_joins.jpg` (the local prepare is of the same commit), opening, then tell the user the place.
+- 31 of the 57 minutes of the second preparing were the enlarging of nine photographs (store thrown out by GitHub): they have a small store of their own now (`upscaled-...`). The user was first told the server of heights was the cause; corrected at 18:12.

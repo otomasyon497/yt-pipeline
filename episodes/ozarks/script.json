@@ -93,10 +93,10 @@
           ],
           "cards": [
            {
-            "photo": "File:Aerial of the Lake of the Ozarks, \"Missouri Dragon\".jpg",
+            "photo": "File:UserKTrimble-AP of Bagnell Dam MO 2011-03-01.jpg",
             "at": [
-             -92.72,
-             38.12
+             -92.6247,
+             38.2036
             ],
             "where": [
              -97.3,
@@ -126,7 +126,7 @@
           ],
           "cards": [
            {
-            "photo": "File:XXXXXXXX-FS-Ozark-XX-512984 (49942057083).png",
+            "photo": "File:Blanchard Springs Caverns by D.L.H. - panoramio - Dameon Hudson.jpg",
             "at": [
              -92.18,
              35.96
@@ -135,13 +135,13 @@
              -87.6,
              35.45
             ],
-            "width": 0.2,
-            "caption": "A cave in the Ozark National Forest",
+            "width": 0.22,
+            "caption": "Blanchard Springs Caverns, Arkansas",
             "keep": true,
             "crop": [
-             0.07,
-             0.03,
-             0.96,
+             0.12,
+             0.06,
+             0.8,
              0.92
             ]
            }

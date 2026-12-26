@@ -39,7 +39,7 @@ def opening() -> list[list[dict]]:
     two = [{"type": "map", "at": 0, "map": {"names": False, "steps": [
         # every state that grew turns blue, one stays red: the sentence can be seen
         {"clear": True, "view": view(-96.0, 38.6, 58.0), "highlight": [f"{GREW}@blue:quiet", red],
-         "callouts": [{"where": [-64.5, 34.2], "value": "THE ONLY ONE", "label": "SMALLER THAN IN 1950", "color": "red"}]},
+         "callouts": [{"where": [-65.0, 31.2], "value": "THE ONLY ONE", "label": "SMALLER THAN IN 1950", "color": "red"}]},
         # a list of kinds also clears what an earlier shot left standing (the outline with its name)
         {"at": "So how does a", "clear": ["highlight", "callout"], "layer": "night", "view": view(-78.6, 38.6, 15.0), "highlight": [f"{red}:quiet"],  # its name would stand on the lights of Washington
          "callouts": [{"where": [-73.4, 36.7], "value": "WHY?", "label": "SO MUCH COAL, SO LITTLE LEFT"}]},

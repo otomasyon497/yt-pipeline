@@ -71,3 +71,7 @@ Being prepared for a last look: helper west-virginia-fix (19 % / 80 %, 2,300 sq 
 WAITING FOR THE USER'S YES (asked 09:05): voice the opening + closing line (696 characters, about 310 credits), render the whole film. The closing line now says "It lasted less than two weeks" (exact: 27 Nov - 7 Dec 1941); the user
 was told "yalnızca birkaç gün": tell them about the change. Then `upload-plan.md`.
 
+26 December, 11:30: stills of the third round seen, all right (19 % / 80 %, 2,300 sq mi, coal + timber, 76 / 63 / 61 %, deaths, McDowell 1900-1950, -83 / -61 / -55 %: the last one stands 1.7 s with the real voice).
+In the opening "THE ONLY ONE" touched the coast of Carolina: moved to [-65.0, 31.2] in opening_one_map.py (the sample film shown to the user still has the old place).
+Nothing is left to do before the user's yes.
+

@@ -1,0 +1,20 @@
+# Exchange of the West Virginia upload (only after the user has watched the new film and said yes)
+
+Old upload: iwClMflNnOw (private, public 2027-01-03T23:00:00Z = Mon 4 Jan 02:00 TR). Everything has to be done by the evening of 3 January.
+Same slug as before, so FIRST keep the old files: move `west-virginia-coal.mp4`, `_4k.mp4`, `cover*.jpg`, `youtube.txt`, `captions.en.srt`, `timeline.json` in
+`Videos\yt-pipeline\west-virginia-coal\` into a folder `eski\` (nothing is deleted).
+
+0. After the yes: `opening_one_map.py apply` (venv python, once) -> compare the voice price (MCP / own API) -> read c01p01, c01p02 and the last paragraph -> `tools/eleven_voice.py seams` -> `python tools/chart_check.py` + `tools/episode_check.py` -> push -> one render.
+1. `tools/upscale_4k.py`; look at three frames. The user watches the 1080p file.
+2. `youtube.txt`: title "West Virginia Is Hiding Who Really Owns It", chapter times of the NEW timeline, captions of the new render.
+3. Covers: the user's choice of `yeni\kapak_A/B/C.jpg` (specs covers-new/), main cover = cover.jpg.
+4. Audit, then `python tools/yt_upload.py west-virginia-coal --publish-at 2027-01-03T23:00:00Z --force` (the old title exists).
+5. Studio, NEW: own test with covers A, B, C (thumbnails only); end screen: import from 99a8bZviW_8, box 1 = Michigan 99a8bZviW_8 (the film's last sentences name it), times of the new ending; reopen and read back.
+6. Northern Pennsylvania MIuwAvRDUgc: end screen box 1 = NEW (its script.json and build_script.py `end_screen_related` too).
+7. Community: card of 4 Jan 02:30 TR anew with NEW, the old card far away (30 Jun 2027). The quiz of 3 Jan 20:00 TR has no link: it stays.
+8. Instagram, six stories with the old link: 4 Jan 18:02 (link card, still with the old title: `tools/ig_series.py` line 267 has the new title already, draw it anew), 5, 6, 7, 8, 9 Jan 18:00 TR (docs/instagram-2027.json, ids 4-story-01-04-link ... 01-09):
+   plan them anew with NEW, then move the old ones 28 days ahead (they cannot be edited).
+9. `python tools/yt_upload.py retire --video iwClMflNnOw` right after NEW is seen as private + scheduled.
+10. The new id in: docs/playlists.json, docs/social-plan.md, docs/instagram-2027.json (6), community.md, tools/ig_series.py:267, pipeline/endcard.py (template), docs/script-rules.md:121 (template: use Michigan 99a8bZviW_8 there), northern-pennsylvania, memory.
+11. Mon 4 Jan morning: public?, pinned comment, end screen on the watch page.
+12. Permanent deletion of iwClMflNnOw and the old posts: only after a clear yes.

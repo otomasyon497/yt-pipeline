@@ -48,13 +48,14 @@ const HYPSO_MAX = 30;
 const CALLOUT_TINT: Record<string, string> = {white: '#ffffff', red: '#ff5a52', blue: '#62b0ff', gold: '#ffc23d', teal: '#3fd6d0'};
 const CALLOUT_SIZE = 92; // value font size (px at uiScale 1), Bebas Neue ~0.42 em per glyph
 const CALLOUT_LABEL = 23;
+const captionDrop = (value: string) => (/[,;]/.test(value) ? 1.8 : 1.45); // caption's baseline under the number's, in caption sizes: a comma hangs down and touched it ("18,747")
 const PIN_UP = 64; // a pin's line from the dot up to its name
 // Screen box of a callout (value + label), centred on its anchor, for keeping other names off it.
 const calloutBox = (el: CalloutEl, sx: number, sy: number): [number, number, number, number] => {
 	const vw = el.value.length * 0.43 * CALLOUT_SIZE * S;
 	const lw = el.label ? textWidth(el.label, CALLOUT_LABEL * S, 2.4 * S, true) : 0;
 	const w = Math.max(vw, lw);
-	const h = (CALLOUT_SIZE * 0.84 + (el.label ? CALLOUT_LABEL * 1.5 : 0)) * S;
+	const h = (CALLOUT_SIZE * 0.84 + (el.label ? CALLOUT_LABEL * (captionDrop(el.value) + 0.05) : 0)) * S;
 	return [sx - w / 2 - 10, sy - h / 2 - 8, sx + w / 2 + 10, sy + h / 2 + 8];
 };
 // Where a callout is drawn: at its place, moved inside the labels' box with CALLOUT_MARGIN to spare (user 2026-12-13:
@@ -1793,7 +1794,7 @@ const Callout: React.FC<{el: CalloutEl; x: number; y: number; frame: number; fad
 			{el.label ? (
 				<text
 					x={0}
-					y={vy + CALLOUT_SIZE * 0.32 + CALLOUT_LABEL * 1.45}
+					y={vy + CALLOUT_SIZE * 0.32 + CALLOUT_LABEL * captionDrop(el.value)}
 					textAnchor="middle"
 					fontFamily={body}
 					fontWeight={700}

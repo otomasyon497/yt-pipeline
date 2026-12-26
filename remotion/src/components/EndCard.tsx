@@ -58,9 +58,9 @@ export const EndCard: React.FC<{card: EndCardData}> = ({card}) => {
 	return (
 		<AbsoluteFill>
 			{/* blurred as well as darker: map names half hidden behind the frames read as clutter (test clip, 2026-12-12) */}
-			<AbsoluteFill style={{backdropFilter: `blur(${9 * dim}px)`}} />
-			<AbsoluteFill style={{background: `rgba(3, 8, 20, ${0.56 * dim})`}} />
-			<AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,${0.45 * dim}) 100%)`}} />
+			{card.clear ? null : <AbsoluteFill style={{backdropFilter: `blur(${9 * dim}px)`}} />}
+			<AbsoluteFill style={{background: `rgba(3, 8, 20, ${(card.clear ? 0.08 : 0.56) * dim})`}} />
+			<AbsoluteFill style={{background: `radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,${(card.clear ? 0.2 : 0.45) * dim}) 100%)`}} />
 			<Frame box={card.video1} f={f} label="WATCH NEXT" />
 			<Frame box={card.video2} f={f - 5} label="FOR YOU" />
 			<div style={{position: 'absolute', left: cx - d / 2, top: cy - d / 2, width: d, height: d, borderRadius: '50%',

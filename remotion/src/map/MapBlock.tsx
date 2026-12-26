@@ -29,6 +29,7 @@ import {CornerWindow, TopRight, belowLocator} from '../components/CornerTag';
 import {ICONS} from './icons';
 import {LivingAreas, LivingPanel, livingBox} from './Living';
 import {CARD_IN, PrintOnMap, cardFrame} from './PrintOnMap';
+import {DetailOnMap} from './Detail';
 import {apart, boxOf, lineHitsBox, lineHolds, linesCross, overlaps, placeLabels, textWidth, type Blocked, type Box, type LabelLine, type LabelReq, type Placement, type Span} from './labels';
 import {STYLES, rampColor, type MapStyle} from './styles';
 import type {ArrowEl, CalloutEl, CamKey, CardEl, ChoroplethEl, CompareEl, ContextEl, HighlightEl, MapBlockData, MapElement, MeasureEl, PlaceEl, Raster, RouteEl, StreetsEl, TrueSizeEl} from './types';
@@ -752,7 +753,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				if (el.in >= until || el.out <= f + 4) return;
 				if (el.kind === 'callout') blocked.push({box: calloutBox(el, ...calloutXY(el, xf, box)), t: when(el)});
 				else if (el.kind === 'card') {
-					const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), 1);
+					const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), xfOf(camera.at(Math.min(el.in + CARD_IN + 3, data.frames))));
 					blocked.push({box: c.box, t: when(el)}, {box: [c.pin[0] - 18 * S, c.pin[1] - 18 * S, c.pin[0] + 18 * S, c.pin[1] + 18 * S], t: when(el)});
 				}
 				else if (el.kind === 'place' && el.marker === 'pin') blocked.push({box: pinBox(el, ...toScreen(xf, el.x, el.y)), t: when(el)});
@@ -775,7 +776,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			// The thin line from a photograph on the map to its place.
 			data.elements.forEach((el, i) => {
 				if (el.kind !== 'card' || !here(el)) return;
-				const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), 1);
+				const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), xfOf(camera.at(Math.min(el.in + CARD_IN + 3, data.frames))));
 				lines.push({id: `leader${i}`, pts: [c.pin[0], c.pin[1], c.end[0], c.end[1]], t: when(el)});
 			});
 			// Region outlines too: a name or a line label should not sit across a shape's edge.
@@ -1130,7 +1131,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	const card = bornNext && bornLay && frame >= bornNext.from - 1 ? bornFrame(bornNext.born, bornLay, camera, Math.max(0, frame - bornNext.from), bornNext.tin) : null;
 	// Photographs lying on the map (PrintOnMap): names under one step aside while it is there.
 	const prints = data.elements.filter((el): el is CardEl => el.kind === 'card');
-	const printZoom = (el: CardEl) => camera.at(Math.min(el.in + CARD_IN + 3, data.frames)).w / cam.w;
+	const homeOf = (el: CardEl) => xfOf(camera.at(Math.min(el.in + CARD_IN + 3, data.frames)));
 	const inBand = (x0: number, y0: number, x1: number, y1: number) => {
 		let hide = chapterOn > 0 && x0 < BAND[2] && x1 > BAND[0] && y0 < BAND[3] && y1 > BAND[1] ? chapterOn : 0;
 		for (const c of corner) {
@@ -1144,7 +1145,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		}
 		for (const el of prints) {
 			if (frame < el.in || frame >= el.out) continue;
-			const c = cardFrame(el, xf, frame, printZoom(el));
+			const c = cardFrame(el, xf, frame, homeOf(el));
 			if (c.g > hide && x0 < c.box[2] + 8 && x1 > c.box[0] - 8 && y0 < c.box[3] + 8 && y1 > c.box[1] - 8) hide = c.g;
 		}
 		return hide;
@@ -1318,6 +1319,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					<path d={pathOf(lod.riversR, xf, offsets, false)} fill="none" stroke="#6fb8f0" strokeWidth={2.2 * S} strokeLinejoin="round" strokeLinecap="round" />
 				</svg>
 			) : null}
+			{data.detail ? <DetailOnMap d={data.detail} q={data.q} xf={xf} span={span} offsets={offsets} frame={frame} place={placeStyle} bottom={data.safeBottom + 34} quiet={0} /> : null}
 			{data.elements.map((el, i) =>
 				el.kind === 'compare' && visible[i] > 0 ? (
 					<Compare key={`cmp${i}`} el={el} xf={xf} frame={frame} fade={visible[i]} filter={style.rasterFilter === 'none' ? undefined : style.rasterFilter} />
@@ -1627,14 +1629,14 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					return <Callout key={i} el={el} x={cx} y={cy} frame={frame} fade={visible[i] * away * (1 - inBand(...calloutBox(el, cx, cy)))} />;
 				})}
 			</svg>
-			{prints.map((el, i) => (frame >= el.in && frame < el.out ? <PrintOnMap key={`print${i}`} el={el} xf={xf} frame={frame} zoom={printZoom(el)} fade={overlay} /> : null))}
+			{prints.map((el, i) => (frame >= el.in && frame < el.out ? <PrintOnMap key={`print${i}`} el={el} xf={xf} frame={frame} home={homeOf(el)} fade={overlay} /> : null))}
 			{H < W && span > 0.1 && stopMi > 0 ? (
 				<svg width={W} height={H} style={{position: 'absolute'}}>
 					<ScaleBar
 						cam={cam}
 						mi={stopMi}
 						style={style}
-						opacity={0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay * (1 - Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' ? visible[i] : 0))))}
+						opacity={(0.9 * clamp01((frame - 10) / 12) * still * (1 - smooth(data.frames - 16, data.frames - 6, frame)) * (1 - globeFade) * (1 - chapterOn) * overlay * (1 - Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' ? visible[i] : 0))))) * (data.detail?.until === undefined ? 1 : Math.min(1, Math.max(0, (data.detail.until + 4 - frame) / 8)))}
 					/>
 				</svg>
 			) : null}

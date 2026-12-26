@@ -1,6 +1,6 @@
 export type Visual = 'stock' | 'film' | 'ai_image' | 'photo' | 'chart' | 'map' | 'title_card' | 'quote' | 'chapter_card' | 'stat' | 'document' | 'profile' | 'terrain3d' | 'board' | 'signs' | 'clock';
 // Two or three pictures side by side, each from its own shot frame; from `leave` on they go out and their frames stay empty.
-export type BoardSpec = {panels: {src: string; label: string; from: number}[]; size: [number, number]; leave: number | null};
+export type BoardSpec = {panels: {src: string; label: string; from: number; size?: [number, number]}[]; size: [number, number]; leave: number | null};
 // A row of signs (pipeline/timeline.py signs_spec): from / stampFrom = shot frames, null = there from the start.
 export type SignsSpec = {
 	title: string | null;
@@ -157,4 +157,5 @@ export type EndCardData = {
 	video1: [number, number, number, number]; // x, y, w, h in px: YouTube's first video box (the related video)
 	video2: [number, number, number, number]; // the second video box (YouTube's pick for the viewer)
 	subscribe: [number, number, number]; // centre x, centre y, diameter of the subscribe circle
+	clear?: boolean; // the map under it is a night of lights without names: it stays sharp
 };

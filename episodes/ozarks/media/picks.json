@@ -212,7 +212,8 @@
   "file": "File:Dixie Stampede.jpg"
  },
  "catfish": {
-  "file": "File:Channel Catfish (Ictalurus punctatus).jpg"
+  "file": "File:Channel Catfish (Ictalurus punctatus).jpg",
+  "aspect": 2.06
  },
  "harvest": {
   "file": "File:Harvesting Catfish (5089430223).jpg"
@@ -342,7 +343,8 @@
   "file": "File:Elk in Rocky Mountain National Park.jpg"
  },
  "elk_hero": {
-  "file": "File:Elk in boxley valley.jpg"
+  "file": "File:Elk in boxley valley.jpg",
+  "aspect": 1.12
  },
  "elk_field": {
   "file": "File:Elk Boxley Valley.jpg"

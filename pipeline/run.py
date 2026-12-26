@@ -31,6 +31,7 @@ import captions
 import cf_images
 import commons
 import credits
+import detail
 import devices
 import documents
 import endcard
@@ -207,17 +208,27 @@ def photos_first(script, units: list[dict]) -> tuple[dict, dict]:
             except ValueError as exc:
                 refused.append(f"{uid}: {exc}")
             continue
-        size = commons.BOARD_PANEL[len(src.board.panels)]
+        sizes = board_sizes(src.board.panels)
         for k, p in enumerate(src.board.panels):
             path, credit = fetch(p.photo)
             credits.setdefault(uid, []).append(f"{credit} (cropped)")
             try:
-                commons.panel(path, PUBLIC_MEDIA / f"{uid}_p{k + 1}.jpg", size, ref=p.photo, **commons.options(p, script.photo_upscale))
+                commons.panel(path, PUBLIC_MEDIA / f"{uid}_p{k + 1}.jpg", sizes[k], ref=p.photo, **commons.options(p, script.photo_upscale))
             except ValueError as exc:
                 refused.append(f"{uid} panel {k + 1}: {exc}")
     if refused:
         raise ValueError(f"{len(refused)} photo(s) refused: " + " | ".join(refused))
     return fits, credits
+
+
+def board_sizes(panels) -> list[tuple[int, int]]:
+    """The px of every picture on a board: the same for all, or by their own shapes at one height when they have an `aspect` (a fish seen whole).
+    Here and not in commons.py: maps.py imports that one, and its code is part of the key of every kept map."""
+    if not any(p.aspect for p in panels):
+        return [commons.BOARD_PANEL[len(panels)]] * len(panels)
+    shapes = [p.aspect or 1.2 for p in panels]
+    h = min(680.0, (1920 - 2 * 92 - 46 * (len(panels) - 1)) / sum(shapes))
+    return [(round(h * a), round(h)) for a in shapes]
 
 
 def born_from_map(prev: dict, u: dict, src, block: Path, photo: Path, fit: str) -> tuple[dict | None, str | None]:
@@ -477,6 +488,9 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 os.environ.update(env)
                 res = maps.cached_block(*args, pictures=not names_only)
                 media_files[u["id"]] = res["file"]
+                if (more := script.map_details.get(u["subs"][0]["id"])) and not names_only:
+                    detail.add(pub / res["file"], more, ROOT / "episodes" / slug, [round(x * FPS) - u["startFrame"] for s in u["subs"] for x in s["steps"]], pub, u["id"],
+                               until=u["frames"] - round(endcard.SECONDS * FPS) if u["subs"][0]["id"] == "outro" and script.end_card and not SHORT else None)
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]
                 flights += [((u["startFrame"] + f) / FPS, size) for f, size in res.get("flights", [])]
                 block_cams = sorted(json.loads((pub / res["file"]).read_text(encoding="utf-8")).get("cams") or [],
@@ -544,12 +558,12 @@ def prepare(slug: str, names_only: bool = False) -> None:
                     else:
                         now_errors.append(f"{u['id']}: {why}")
             elif src.type == "board":  # two or three pictures side by side, each on its word (steps: the later panels, then `leave`)
-                size = commons.BOARD_PANEL[len(src.board.panels)]
+                sizes = board_sizes(src.board.panels)
                 steps = [round(x * FPS) - u["startFrame"] for x in u["subs"][0]["steps"]]
-                panels = [{"src": f"{u['id']}_p{k + 1}.jpg", "label": p.label, "from": steps[k - 1] if k else 0}
+                panels = [{"src": f"{u['id']}_p{k + 1}.jpg", "label": p.label, "from": steps[k - 1] if k else 0, **({"size": list(sizes[k])} if p.aspect else {})}
                           for k, p in enumerate(src.board.panels)]
                 photo_credits += credit_of[u["id"]]
-                extra.setdefault(u["id"], {})["board"] = {"panels": panels, "size": list(size),
+                extra.setdefault(u["id"], {})["board"] = {"panels": panels, "size": list(sizes[0]),
                                                           "leave": steps[-1] if src.board.leave is not None else None}
             elif src.made:  # a film shot made from satellite pictures (years from space, a storm)
                 clip = PUBLIC_MEDIA / f"{u['id']}.mp4"
@@ -619,7 +633,7 @@ def prepare(slug: str, names_only: bool = False) -> None:
     with step("timeline+audio"):
         timeline = tl.to_timeline(lay, script, media_files, style, photo_fit, locs, card_bg, docs, photo_depth, extra)
         if not SHORT and script.end_card and script.outro is not None:  # neon frames around YouTube's end screen
-            timeline["endCard"] = endcard.spec(timeline["totalFrames"], FPS, WIDTH, HEIGHT)
+            timeline["endCard"] = endcard.spec(timeline["totalFrames"], FPS, WIDTH, HEIGHT, clear=bool((last := script.map_details.get("outro")) and last.nights))
             print(f"  end screen: Studio elements from {endcard.studio_time(timeline['endCard'], FPS)} to the end")
         for pr in devices.problems(lay, script):  # tools/episode_check.py reports these as FIX lines
             print(f"  device note: {pr}")

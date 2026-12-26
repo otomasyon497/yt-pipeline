@@ -4,11 +4,12 @@ import {body, clamp01, colors} from '../theme';
 import {H, S, W, toScreen, type Xf} from './geometry';
 import type {CardEl} from './types';
 
-// A photograph in our frame lying on the map beside its place (2026-12-25, the opening on one map): a ring marks the place, the
-// print grows out of it on a thin line, moves with the map and goes back into it. Frame, shadow and caption are those of the framed
+// A photograph in our frame lying on the map beside its place (2026-12-25, the opening on one map): a ring marks the place, a thin
+// line leads to the print. It appears where it stays, at the size it keeps, and stands still while the map moves under it (the user,
+// 27 Dec 2026, Ozarks 0:46 and 4:39: photographs that grow out of a map or come closer do not look good). Frame, shadow and caption are those of the framed
 // photographs of the rest of the video (PhotoScene, OnScreenText), so an opening made of them looks like the video it opens.
-export const CARD_IN = 14; // frames the print takes to grow out of its place
-export const CARD_OUT = 9; // ... and to go back
+export const CARD_IN = 9; // frames the print takes to appear
+export const CARD_OUT = 8; // ... and to go
 const BORDER = 5;
 const FONT = 27;
 const CAPTION_H = Math.round(FONT * 1.2) + 2 * 9;
@@ -16,36 +17,28 @@ const GAP = 12; // print edge to its caption
 const MARGIN = 44; // to the frame's edge
 const RING = 11;
 
-const soft = (t: number) => {
-	const u = clamp01(t);
-	return 1 - Math.pow(1 - u, 3) * (1 + 0.6 * u); // arrives quickly, settles without a bounce
-};
-
 // end: where the line from the ring meets the print
 export type CardFrame = {g: number; box: [number, number, number, number]; pin: [number, number]; end: [number, number]; w: number; h: number; cx: number; cy: number};
 
-// Where the print is now. `zoom`: how much closer the camera is than when the print arrived: it lies on the map and grows with it.
-export const cardFrame = (el: CardEl, xf: Xf, frame: number, zoom: number): CardFrame => {
-	const g = soft((frame - el.in - 3) / CARD_IN) * soft((el.out - frame) / CARD_OUT);
-	const w = el.share * W * Math.min(1.2, Math.max(0.85, zoom));
+// Where the print is: `home` is the map as it lay when the print had arrived, so the print keeps its place on the screen. g: how much of it is there.
+export const cardFrame = (el: CardEl, xf: Xf, frame: number, home: Xf): CardFrame => {
+	const g = clamp01((frame - el.in - 2) / CARD_IN) * clamp01((el.out - frame) / CARD_OUT);
+	const w = el.share * W;
 	const h = w / el.aspect;
 	const pin = toScreen(xf, el.x, el.y);
-	const at = toScreen(xf, el.cx, el.cy);
+	const at = toScreen(home, el.cx, el.cy);
 	const low = GAP + CAPTION_H * S;
 	const cx = Math.min(Math.max(at[0], MARGIN + w / 2), W - MARGIN - w / 2);
 	const cy = Math.min(Math.max(at[1], MARGIN + h / 2), H - MARGIN - low - h / 2);
-	const s = 0.05 + 0.95 * g;
-	const x = pin[0] + (cx - pin[0]) * g;
-	const y = pin[1] + (cy - pin[1]) * g;
 	const b = BORDER * S;
-	const [x0, y0, x1, y1] = [x - (w / 2) * s - b, y - (h / 2) * s - b, x + (w / 2) * s + b, y + (h / 2) * s + b];
+	const [x0, y0, x1, y1] = [cx - w / 2 - b, cy - h / 2 - b, cx + w / 2 + b, cy + h / 2 + b];
 	const end: [number, number] = [Math.min(Math.max(pin[0], x0 + 14), x1 - 14), Math.min(Math.max(pin[1], y0 + 14), y1 - 14)];
-	return {g, box: [x0, y0, x1, y1 + (g > 0.9 ? low : 0)], pin, end, w: w * s, h: h * s, cx: x, cy: y};
+	return {g, box: [x0, y0, x1, y1 + low], pin, end, w, h, cx, cy};
 };
 
-export const PrintOnMap: React.FC<{el: CardEl; xf: Xf; frame: number; zoom: number; fade: number}> = ({el, xf, frame, zoom, fade}) => {
+export const PrintOnMap: React.FC<{el: CardEl; xf: Xf; frame: number; home: Xf; fade: number}> = ({el, xf, frame, home, fade}) => {
 	if (frame < el.in || frame >= el.out) return null;
-	const {g, pin, end, w, h, cx, cy} = cardFrame(el, xf, frame, zoom);
+	const {g, pin, end, w, h, cx, cy} = cardFrame(el, xf, frame, home);
 	const [px, py] = pin;
 	const b = BORDER * S;
 	const ring = clamp01((frame - el.in) / 5) * clamp01((el.out - frame) / 4);
@@ -56,8 +49,7 @@ export const PrintOnMap: React.FC<{el: CardEl; xf: Xf; frame: number; zoom: numb
 	const d = Math.hypot(ex - px, ey - py) || 1;
 	const r = RING * S;
 	const words = clamp01((frame - el.in - 3 - CARD_IN * 0.75) / 8) * clamp01((el.out - frame - CARD_OUT * 0.55) / 4);
-	const life = clamp01((frame - el.in) / Math.max(1, el.out - el.in));
-	const show = fade * clamp01(g * 4);
+	const show = fade * g;
 	return (
 		<div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
 			{inside ? null : (
@@ -86,7 +78,7 @@ export const PrintOnMap: React.FC<{el: CardEl; xf: Xf; frame: number; zoom: numb
 					opacity: show,
 				}}
 			>
-				<Img src={staticFile(`media/${el.src}`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${(1.01 + 0.05 * life).toFixed(4)})`}} />
+				<Img src={staticFile(`media/${el.src}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 			</div>
 			{words > 0 ? (
 				<div

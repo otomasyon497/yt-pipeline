@@ -170,6 +170,17 @@ script = {
     "map_style": "satellite",
     "map_terrain": True,
     "map_light": "bright",
+    # roads, towns and golden lights (one for every hundred people) on single maps: pipeline/detail.py; the numbers are the steps of the block
+    "map_details": {
+        "c01p01s01": {"towns": 13, "also": ["Springfield, MO", "Branson, MO", "Fayetteville, AR", "West Plains, MO", "Poplar Bluff, MO", "Little Rock, AR", "Joplin, MO", "Rolla, MO"], "without": ["Clarksville, TN"],
+                      "nights": [{"lights": {"region": 0}, "start": 0, "end": 2, "lead": 0.9, "end_lead": 1.1, "seconds": 2.0}]},
+        "c02p01s01": {"towns": 11, "also": ["Springfield, MO", "Branson, MO", "Fayetteville, AR", "West Plains, MO"],
+                      "without": ["Overland Park, KS", "Clarksville, TN", "Owensboro, KY", "Bowling Green, KY", "Evansville, IN"],  # they would lie under Massachusetts
+                      "nights": [{"lights": {"core": 5, "mass": 6}, "start": 5, "lead": 0.2, "seconds": 1.8, "note_top": True}]},
+        "c03p02s01": {"towns": 14, "also": ["Springfield, MO", "West Plains, MO"], "without": ["Oklahoma City, OK", "Tulsa, OK"]},  # 1859: before both
+        "c03p02s04": {"towns": 11}, "c05p02s03": {"towns": 9},
+        "outro": {"towns": 9, "nights": [{"lights": {"region": 0}, "start": 0, "lead": -0.9, "seconds": 1.8, "note": ""}]},
+    },
     "look": "none",
     "photo_upscale": True,
     "photo_motion": "kenburns",

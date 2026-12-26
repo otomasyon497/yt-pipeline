@@ -164,7 +164,7 @@ def board(at, *panels, leave=None):
     for key, label, *word in panels:
         q = PICKS.get(key) or MISSING.append(key) or {"file": "File:MISSING " + key}
         crop = q.get("panel") or q.get("crop")
-        out.append({"photo": q["file"], "label": label, **({"photo_crop": crop} if crop else {}), **({"at": word[0]} if word else {}),
+        out.append({"photo": q["file"], "label": label, **({"photo_crop": crop} if crop else {}), **({"at": word[0]} if word else {}), **({"aspect": q["aspect"]} if q.get("aspect") else {}),
                     **{f"photo_{k}": True for k in ("restore", "unfade") if q.get(k)}})
     return {"type": "board", "at": at, "board": {"panels": out, **({"leave": leave} if leave else {})}}
 

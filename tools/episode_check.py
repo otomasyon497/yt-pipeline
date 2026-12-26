@@ -48,6 +48,7 @@ PHOTO_PLAIN_MIN_SEC = 2.4  # a photo without a title has nothing to read: a plai
 # photograph). Gay at 0.20 deg (1.1x) passed with 0.63.
 S2_STRETCH_MAX = 1.2
 # Moving picture kinds (user, 2026-12-22: "all six, each where the story asks for it, never piled up").
+LIVING_EVEN = 1.5  # a living map's years run evenly: its fastest stretch at most this many times its slowest one
 KIND_MAX = 2  # satellite years, storms, living maps and old-map wipes: at most this many of each per video
 KIND_GAP = 25.0  # seconds between two of them
 FILM_MAX, FILM_RUN = 14, 4  # film shots per video, and in a row
@@ -235,6 +236,14 @@ def moving_kinds(lay: dict, slug: str) -> tuple[list[str], list[str]]:
                 seen.append((at, "living map", sid))
                 if end - at < LIVING_MIN_SEC:
                     problems.append(f"{sid}: the living map has {end - at:.1f}s for {st.living.years[0]}-{st.living.years[-1]} (min {LIVING_MIN_SEC:.0f}s)")
+                # the years: moved, stood still, then ran (Ozarks 0:50; the user, 2026-12-27)
+                keys = [(at + 0.7, st.living.years[0])] + [(s["steps"][n], x.year) for n, x in enumerate(src.map.steps) if n > k and x.year is not None]
+                if keys[-1][1] < st.living.years[-1]:
+                    keys.append((end - 0.5, st.living.years[-1]))
+                pace = [(b - a) / max(t - u, 0.1) for (u, a), (t, b) in zip(keys, keys[1:])]
+                if pace and max(pace) > LIVING_EVEN * max(min(pace), 0.01):
+                    problems.append(f"{sid}: the living map's years run unevenly ({', '.join(f'{p:.1f}' for p in pace)} years a second): "
+                                    f"fewer steps with 'year', on words that keep one pace")
             if st.compare and "topo:" in st.compare.before + st.compare.after:
                 seen.append((at, "old map", sid))
     if len(films) > FILM_MAX:

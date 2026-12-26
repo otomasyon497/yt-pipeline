@@ -10,6 +10,95 @@
  "map_style": "satellite",
  "map_terrain": true,
  "map_light": "bright",
+ "map_details": {
+  "c01p01s01": {
+   "towns": 13,
+   "also": [
+    "Springfield, MO",
+    "Branson, MO",
+    "Fayetteville, AR",
+    "West Plains, MO",
+    "Poplar Bluff, MO",
+    "Little Rock, AR",
+    "Joplin, MO",
+    "Rolla, MO"
+   ],
+   "without": [
+    "Clarksville, TN"
+   ],
+   "nights": [
+    {
+     "lights": {
+      "region": 0
+     },
+     "start": 0,
+     "end": 2,
+     "lead": 0.9,
+     "end_lead": 1.1,
+     "seconds": 2.0
+    }
+   ]
+  },
+  "c02p01s01": {
+   "towns": 11,
+   "also": [
+    "Springfield, MO",
+    "Branson, MO",
+    "Fayetteville, AR",
+    "West Plains, MO"
+   ],
+   "without": [
+    "Overland Park, KS",
+    "Clarksville, TN",
+    "Owensboro, KY",
+    "Bowling Green, KY",
+    "Evansville, IN"
+   ],
+   "nights": [
+    {
+     "lights": {
+      "core": 5,
+      "mass": 6
+     },
+     "start": 5,
+     "lead": 0.2,
+     "seconds": 1.8,
+     "note_top": true
+    }
+   ]
+  },
+  "c03p02s01": {
+   "towns": 14,
+   "also": [
+    "Springfield, MO",
+    "West Plains, MO"
+   ],
+   "without": [
+    "Oklahoma City, OK",
+    "Tulsa, OK"
+   ]
+  },
+  "c03p02s04": {
+   "towns": 11
+  },
+  "c05p02s03": {
+   "towns": 9
+  },
+  "outro": {
+   "towns": 9,
+   "nights": [
+    {
+     "lights": {
+      "region": 0
+     },
+     "start": 0,
+     "lead": -0.9,
+     "seconds": 1.8,
+     "note": ""
+    }
+   ]
+  }
+ },
  "look": "none",
  "photo_upscale": true,
  "photo_motion": "kenburns",
@@ -39,7 +128,7 @@
           "view": {
            "lon": -92.3,
            "lat": 37.1,
-           "span": 16.2
+           "span": 15.9
           },
           "highlight": [
            "file:ozark_region.geojson@accent:quiet"
@@ -59,7 +148,7 @@
           "view": {
            "lon": -92.3,
            "lat": 37.1,
-           "span": 15.7
+           "span": 15.6
           },
           "highlight": [
            "file:ozark_region.geojson@accent:quiet",
@@ -80,7 +169,7 @@
           "view": {
            "lon": -92.3,
            "lat": 37.1,
-           "span": 15.4
+           "span": 15.35
           },
           "highlight": [
            "file:ozark_region.geojson@accent:quiet",
@@ -323,7 +412,7 @@
           "view": {
            "lon": -91.13,
            "lat": 36.745,
-           "span": 0.8
+           "span": 1.06
           },
           "highlight": [
            "file:irish_wilderness.geojson@accent"
@@ -331,8 +420,8 @@
           "callouts": [
            {
             "where": [
-             -90.9,
-             36.8
+             -90.86,
+             36.85
             ],
             "value": "40 FAMILIES",
             "color": "white",
@@ -351,8 +440,8 @@
           "callouts": [
            {
             "where": [
-             -90.9,
-             36.8
+             -90.86,
+             36.85
             ],
             "value": "GONE",
             "color": "red",
@@ -362,7 +451,7 @@
           "view": {
            "lon": -91.13,
            "lat": 36.745,
-           "span": 0.8
+           "span": 1.06
           }
          },
          {
@@ -408,7 +497,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -456,17 +546,14 @@
            "span": 11.8
           }
          }
-        ]
+        ],
+        "satellite": true
        }
       },
       {
        "type": "photo",
        "at": "Today on Ink &",
-       "photo": "File:Kentucky Township, AR, USA - panoramio.jpg",
-       "from_map": [
-        -93.4439,
-        35.8927
-       ]
+       "photo": "File:Kentucky Township, AR, USA - panoramio.jpg"
       },
       {
        "type": "board",
@@ -475,12 +562,14 @@
         "panels": [
          {
           "photo": "File:Channel Catfish (Ictalurus punctatus).jpg",
-          "label": "CATFISH"
+          "label": "CATFISH",
+          "aspect": 2.06
          },
          {
           "photo": "File:Elk in boxley valley.jpg",
           "label": "FOR ELK",
-          "at": "for elk."
+          "at": "for elk.",
+          "aspect": 1.12
          }
         ]
        }
@@ -1540,35 +1629,8 @@
           }
          },
          {
-          "at": "For a long time,",
-          "year": 1902,
-          "view": {
-           "lon": -90.62,
-           "lat": 36.95,
-           "span": 10.2
-          }
-         },
-         {
           "at": "and by 1960, it",
           "year": 1960,
-          "view": {
-           "lon": -90.62,
-           "lat": 36.95,
-           "span": 10.2
-          }
-         },
-         {
-          "at": "and one county after",
-          "year": 1985,
-          "view": {
-           "lon": -90.62,
-           "lat": 36.95,
-           "span": 10.2
-          }
-         },
-         {
-          "at": "until over here on",
-          "year": 2010,
           "view": {
            "lon": -90.62,
            "lat": 36.95,
@@ -1596,7 +1658,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -1646,30 +1709,27 @@
            "lat": 37.0,
            "span": 10.6
           }
-         }
-        ]
-       }
-      },
-      {
-       "type": "map",
-       "at": "Together, those eleven are",
-       "map": {
-        "steps": [
+         },
          {
+          "at": "Together, those eleven are",
           "view": {
-           "lon": -89.48,
-           "lat": 36.938,
-           "span": 10.152
+           "lon": -89.95,
+           "lat": 36.75,
+           "span": 9.4
           },
           "highlight": [
-           "file:ozark_core.geojson@red:quiet",
+           "file:core_ar.geojson@red:quiet",
+           "file:core_mo.geojson@red:quiet",
+           "file:core_river.geojson@red:quiet",
            "file:mass_here.geojson@neutral"
           ]
          },
          {
           "at": "where seven million people",
           "highlight": [
-           "file:ozark_core.geojson@red:quiet",
+           "file:core_ar.geojson@red:quiet",
+           "file:core_mo.geojson@red:quiet",
+           "file:core_river.geojson@red:quiet",
            "file:mass_here.geojson@neutral"
           ],
           "callouts": [
@@ -1684,15 +1744,17 @@
            }
           ],
           "view": {
-           "lon": -89.48,
-           "lat": 36.938,
-           "span": 10.152
+           "lon": -89.95,
+           "lat": 36.75,
+           "span": 9.4
           }
          },
          {
           "at": "In here, there are",
           "highlight": [
-           "file:ozark_core.geojson@red:quiet",
+           "file:core_ar.geojson@red:quiet",
+           "file:core_mo.geojson@red:quiet",
+           "file:core_river.geojson@red:quiet",
            "file:mass_here.geojson@neutral"
           ],
           "callouts": [
@@ -1716,13 +1778,13 @@
            }
           ],
           "view": {
-           "lon": -89.48,
-           "lat": 36.938,
-           "span": 10.152
+           "lon": -89.95,
+           "lat": 36.75,
+           "span": 9.4
           }
          }
         ],
-        "cut": true
+        "satellite": true
        }
       },
       {
@@ -2095,7 +2157,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -2120,43 +2183,239 @@
         "steps": [
          {
           "view": {
-           "lon": -91.185,
-           "lat": 36.735,
-           "span": 0.12
+           "lon": -91.13,
+           "lat": 36.79,
+           "span": 1.9
           },
-          "date": "2022-01-01/2022-12-31",
-          "places": [
+          "highlight": [
+           "file:irish_wilderness.geojson@accent"
+          ],
+          "routes": [
            {
-            "name": "Irish Wilderness",
-            "lon": -91.17,
-            "lat": 36.728,
-            "kind": "label",
-            "label": "IRISH WILDERNESS"
+            "from": [
+             -91.0593,
+             37.0493
+            ],
+            "via": [
+             [
+              -91.0586,
+              37.0363
+             ],
+             [
+              -91.0458,
+              37.0323
+             ],
+             [
+              -91.0297,
+              37.0187
+             ],
+             [
+              -91.0288,
+              37.0104
+             ],
+             [
+              -91.0185,
+              37.007
+             ],
+             [
+              -91.0192,
+              36.9914
+             ],
+             [
+              -91.0102,
+              36.9909
+             ],
+             [
+              -90.9861,
+              36.9791
+             ],
+             [
+              -90.9797,
+              36.9707
+             ],
+             [
+              -90.9778,
+              36.9643
+             ],
+             [
+              -90.989,
+              36.9579
+             ],
+             [
+              -90.9868,
+              36.9463
+             ],
+             [
+              -90.9722,
+              36.9466
+             ],
+             [
+              -90.9615,
+              36.9398
+             ],
+             [
+              -90.9422,
+              36.931
+             ],
+             [
+              -90.934,
+              36.9308
+             ],
+             [
+              -90.9274,
+              36.926
+             ],
+             [
+              -90.9078,
+              36.9297
+             ],
+             [
+              -90.8999,
+              36.9177
+             ],
+             [
+              -90.9042,
+              36.9057
+             ],
+             [
+              -90.906,
+              36.8995
+             ],
+             [
+              -90.9092,
+              36.8941
+             ],
+             [
+              -90.9201,
+              36.8821
+             ],
+             [
+              -90.9227,
+              36.8756
+             ],
+             [
+              -90.9356,
+              36.866
+             ],
+             [
+              -90.9287,
+              36.8514
+             ],
+             [
+              -90.9232,
+              36.8415
+             ],
+             [
+              -90.9434,
+              36.8319
+             ],
+             [
+              -90.9433,
+              36.8242
+             ],
+             [
+              -90.9463,
+              36.8201
+             ],
+             [
+              -90.9557,
+              36.807
+             ],
+             [
+              -90.9496,
+              36.7892
+             ],
+             [
+              -90.9448,
+              36.7692
+             ],
+             [
+              -90.9395,
+              36.7631
+             ],
+             [
+              -90.9282,
+              36.7589
+             ],
+             [
+              -90.9258,
+              36.7527
+             ],
+             [
+              -90.917,
+              36.7422
+             ],
+             [
+              -90.9187,
+              36.7217
+             ],
+             [
+              -90.912,
+              36.7113
+             ],
+             [
+              -90.8944,
+              36.7062
+             ],
+             [
+              -90.889,
+              36.7037
+             ],
+             [
+              -90.875,
+              36.6983
+             ],
+             [
+              -90.8814,
+              36.6858
+             ],
+             [
+              -90.8896,
+              36.6758
+             ],
+             [
+              -90.8893,
+              36.6697
+             ],
+             [
+              -90.86,
+              36.6542
+             ],
+             [
+              -90.8456,
+              36.6412
+             ],
+             [
+              -90.8555,
+              36.6331
+             ]
+            ],
+            "to": [
+             -90.8374,
+             36.6158
+            ],
+            "mode": "line",
+            "label": "CURRENT RIVER",
+            "color": "blue",
+            "seconds": 2.0
            }
           ]
          },
          {
           "at": "about forty families had",
           "view": {
-           "lon": -91.185,
-           "lat": 36.735,
-           "span": 0.085
+           "lon": -91.13,
+           "lat": 36.78,
+           "span": 1.55
           },
-          "date": "2022-01-01/2022-12-31",
-          "places": [
-           {
-            "name": "Irish Wilderness",
-            "lon": -91.17,
-            "lat": 36.728,
-            "kind": "label",
-            "label": "IRISH WILDERNESS"
-           }
+          "highlight": [
+           "file:irish_wilderness.geojson@accent"
           ],
           "callouts": [
            {
             "where": [
-             -91.185,
-             36.7475
+             -91.62,
+             36.66
             ],
             "value": "40 FAMILIES",
             "color": "white",
@@ -2166,8 +2425,7 @@
          }
         ],
         "cut": true,
-        "satellite": true,
-        "names": false
+        "satellite": true
        }
       }
      ]
@@ -5127,7 +5385,7 @@
             "mode": "line",
             "label": "TEN DAYS",
             "color": "blue",
-            "seconds": 4.0
+            "seconds": 2.2
            }
           ],
           "view": {
@@ -5142,13 +5400,9 @@
       },
       {
        "type": "photo",
-       "at": "for ten days, they",
+       "at": "they hunted for quail",
        "photo": "File:Photograph of Current River Float Breaking Camp - NARA - 2127899.jpg",
        "photo_restore": true,
-       "from_map": [
-        -90.9434,
-        36.8319
-       ],
        "on_screen_text": "Breaking camp on the Current River, 1937",
        "photo_crop": [
         0.01,
@@ -5159,7 +5413,7 @@
       },
       {
        "type": "photo",
-       "at": "They did find a",
+       "at": "a fair number of",
        "photo": "File:Wild turkey.jpg",
        "on_screen_text": "A wild turkey"
       },
@@ -5748,10 +6002,6 @@
        "type": "photo",
        "at": "They grew corn and",
        "photo": "repo:episodes/ozarks/media/collier_beans.jpg",
-       "from_map": [
-        -92.769,
-        35.9865
-       ],
        "on_screen_text": "Beans on the Collier farm"
       },
       {
@@ -6323,7 +6573,7 @@
           "view": {
            "lon": -92.72,
            "lat": 38.04,
-           "span": 0.3
+           "span": 0.31
           },
           "places": [
            {
@@ -6361,9 +6611,44 @@
      "text": "You would think that a town is forgotten after that. But in June of 1973, more than forty years later, the people of old Linn Creek met in the gym of a school. They shared a meal, they hugged each other, and they looked at the old photographs. Then somebody began to read out a list, with the names of everyone from the old town who had died since they last met, only four years before. There were eighty-three. For each one of them, the closest relative in the room lit a candle, and it took more than an hour, and it was so hot in there that the candles began to bend.",
      "shots": [
       {
-       "type": "photo",
+       "type": "map",
        "at": 0,
-       "photo": "File:Bagnell Dam, Missouri.jpg"
+       "map": {
+        "steps": [
+         {
+          "view": {
+           "lon": -92.72,
+           "lat": 38.04,
+           "span": 0.28
+          },
+          "places": [
+           {
+            "name": "Old Linn Creek",
+            "lon": -92.745,
+            "lat": 38.065,
+            "kind": "pin",
+            "label": "Old Linn Creek"
+           },
+           {
+            "name": "Linn Creek",
+            "lon": -92.7113,
+            "lat": 38.0378,
+            "kind": "pin",
+            "label": "Linn Creek"
+           },
+           {
+            "name": "Camdenton",
+            "lon": -92.7446,
+            "lat": 38.0081,
+            "kind": "pin",
+            "label": "Camdenton"
+           }
+          ]
+         }
+        ],
+        "satellite": true,
+        "names": false
+       }
       },
       {
        "type": "photo",
@@ -6536,11 +6821,7 @@
       {
        "type": "photo",
        "at": "If they had wanted",
-       "photo": "File:Lake Norfork at Sycamore Spring, AR.jpg",
-       "from_map": [
-        -92.24,
-        36.34
-       ]
+       "photo": "File:Lake Norfork at Sycamore Spring, AR.jpg"
       }
      ],
      "ask": {
@@ -7077,15 +7358,6 @@
             82598,
             100975
            ]
-          }
-         },
-         {
-          "at": "of the map turned",
-          "year": 1955,
-          "view": {
-           "lon": -90.55,
-           "lat": 36.9,
-           "span": 10.5
           }
          },
          {

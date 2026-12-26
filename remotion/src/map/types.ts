@@ -68,6 +68,14 @@ export type TrueSizeEl = Base & {kind: 'truesize'; from: [number, number]; to: [
 export type CompareEl = Base & {kind: 'compare'; before: Raster; after: Raster; labelBefore: string; labelAfter: string; hold: number; wipe: number; big?: boolean};
 // Quiet orientation labels (neighbouring countries, big cities) placed after every story label.
 // small: a state name on a country-wide view (maps.STATE_SPAN_WIDE), drawn smaller.
+// pipeline/detail.py: roads and towns on a finished map, and golden lights at night (one light = so many people).
+export type NightSpec = {from: number; to: number | null; note: string; noteAt: number; top?: boolean; sets: {src: string[]; box: [number, number, number, number]; px: number; from: number; step: number}[]};
+export type DetailData = {
+	roads?: {wide: {c: 'I' | 'U' | 'S'; p: number[]}[]; close: {c: 'I' | 'U' | 'S'; p: number[]}[]};
+	dots?: [number, number, number, number][]; // x, y, radius, 1 = only on a close view
+	nights?: NightSpec[];
+	until?: number; // the neon end card comes over the map: names and the scale bar go
+};
 export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'; small?: boolean};
 // A number / word written on the map (2026-12-13): big value, small label under it; `from` = count from this number.
 export type CalloutEl = Base & {kind: 'callout'; x: number; y: number; value: string; label: string | null; from: number | null; tint: 'white' | 'red' | 'blue' | 'gold' | 'teal'};
@@ -106,6 +114,7 @@ export type GlobeSpec = {
 };
 
 export type MapBlockData = {
+	detail?: DetailData;
 	light?: string; // script.map_light: 'bright' = less darkness round a highlighted region
 	style: 'satellite' | 'atlas' | 'midnight';
 	frames: number;

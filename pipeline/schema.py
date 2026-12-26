@@ -394,6 +394,28 @@ class MapStep(BaseModel):
         return self
 
 
+class MapNight(BaseModel):
+    """Night on a map: golden lights come on, one for every hundred people (pipeline/detail.py, 2026-12-27). start / end: the numbers of the
+    map block's steps (0 = the first) with which night falls and the day comes back; end None = it stays night."""
+    lights: dict[str, int]  # name of geo/lights_<name>.npz -> the step with which these lights begin to come on
+    start: int = 0
+    end: Optional[int] = None
+    lead: float = 0.0  # seconds the night and its lights begin before their step
+    end_lead: float = 0.0
+    seconds: float = Field(2.0, ge=0.5, le=8)  # until every light is on
+    note: str = Field("EACH LIGHT = 100 PEOPLE", max_length=40)
+    note_top: bool = False  # in the upper left corner instead of over the scale bar (something is marked down there)
+
+
+class MapDetail(BaseModel):
+    """What one finished map gets on top (Script.map_details): roads, towns and nights."""
+    roads: bool = True
+    towns: int = Field(14, ge=0, le=30)  # names per view, the biggest first
+    also: list[str] = Field(default_factory=list)  # "Branson, MO": named before all others
+    without: list[str] = Field(default_factory=list)
+    nights: list[MapNight] = Field(default_factory=list)
+
+
 class MapSpec(BaseModel):
     globe: bool = False  # open on a spinning globe that dives into the first view
     keep: bool = False  # keep the previous map shot's overlays instead of clearing them
@@ -565,6 +587,9 @@ class BoardPanel(BaseModel):
     photo_restore: bool = False
     photo_unfade: bool = False
     photo_negative: bool = False
+    # the panel's own width : height, when the picture must be seen whole (a catfish lost head and tail in the usual 1.2, Ozarks 0:46,
+    # 2026-12-27); give it to every panel of the board. Such a picture stands still.
+    aspect: Optional[float] = Field(None, ge=0.6, le=2.4)
     label: str = Field(max_length=22)
     at: Optional[Union[int, str]] = None  # the word it appears on (the first panel comes with the shot)
 
@@ -896,6 +921,9 @@ class Script(BaseModel):
     # "bright" (Michigan, 2026-12-25: after the vivid opening the maps looked like dusk): fresh greens by height, blue water, a
     # lighter satellite picture under it and half the darkness round a highlighted region
     map_light: Literal["normal", "bright"] = "normal"
+    # Roads, towns and golden lights on single maps, by the id of the block's first shot ("c01p01s01", "outro"); not a field of the map itself:
+    # that would change the key of every kept map (pipeline/detail.py)
+    map_details: dict[str, MapDetail] = Field(default_factory=dict)
     # A device / style test clip (user 2026-12-13): any length, SILENT (Kokoro only times the pictures, nothing is
     # heard), no music, sound effects, outro or end card. Never uploaded.
     test_clip: bool = False

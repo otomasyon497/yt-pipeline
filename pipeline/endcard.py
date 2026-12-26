@@ -23,13 +23,14 @@ LAYOUT = {
     "video2": (0.5798, 0.1476, 0.3228, 0.3228),
     "subscribe": (0.5005, 0.7101, 0.1544),
 }
-def spec(total_frames: int, fps: int, width: int, height: int) -> dict:
-    """Timeline props (Remotion EndCardData): when the tubes light up and YouTube's boxes in pixels."""
+def spec(total_frames: int, fps: int, width: int, height: int, clear: bool = False) -> dict:
+    """Timeline props (Remotion EndCardData): when the tubes light up and YouTube's boxes in pixels. clear: the map under it is a night of golden
+    lights without names (pipeline/detail.py) and stays sharp behind the frames (the user, 2026-12-27: "gece haritası olarak bitiriyordun")."""
     def box(b):
         return [round(b[0] * width), round(b[1] * height), round(b[2] * width), round(b[3] * height)]
     cx, cy, d = LAYOUT["subscribe"]
     return {"from": total_frames - round(SECONDS * fps), "video1": box(LAYOUT["video1"]), "video2": box(LAYOUT["video2"]),
-            "subscribe": [round(cx * width), round(cy * height), round(d * width)]}
+            "subscribe": [round(cx * width), round(cy * height), round(d * width)], **({"clear": True} if clear else {})}
 
 
 def studio_time(card: dict, fps: int) -> str:

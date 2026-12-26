@@ -12,20 +12,24 @@ const TOP = 150;
 
 export const BoardScene: React.FC<{board: BoardSpec; durationFrames: number}> = ({board, durationFrames}) => {
 	const frame = useCurrentFrame();
-	const [w, h] = board.size;
+	// one size for all, or every picture its own width at one height (`aspect`: seen whole, and then it stands still)
+	const sizes = board.panels.map((p) => p.size ?? board.size);
 	const n = board.panels.length;
-	const x0 = (1920 - n * w - (n - 1) * GAP) / 2;
+	const whole = sizes.reduce((a, s) => a + s[0], (n - 1) * GAP);
+	const lefts = sizes.map((_, i) => (1920 - whole) / 2 + sizes.slice(0, i).reduce((a, s) => a + s[0] + GAP, 0));
 	return (
 		<AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #151d33 0%, ${colors.bg} 75%)`}}>
 			{board.panels.map((p, i) => {
+				const [w, h] = sizes[i];
+				const top = TOP + (680 - h) / 2;
 				const come = easeOut((frame - p.from) / 14);
 				const waits = 0.3 * clamp01((frame - 4 - i * 4) / 12) * (1 - come);
 				const gone = board.leave === null ? 0 : clamp01((frame - board.leave - i * 7) / 16);
-				const z = 1 + 0.08 * clamp01((frame - p.from) / Math.max(1, durationFrames - p.from));
+				const z = p.size ? 1 : 1 + 0.08 * clamp01((frame - p.from) / Math.max(1, durationFrames - p.from));
 				return (
 					<React.Fragment key={p.src}>
-					{waits > 0 ? <div style={{position: 'absolute', left: x0 + i * (w + GAP), top: TOP, width: w, height: h, boxSizing: 'border-box', border: `${PRINT_BORDER}px solid rgba(244,241,234,${waits.toFixed(3)})`}} /> : null}
-					<div style={{position: 'absolute', left: x0 + i * (w + GAP), top: TOP + 46 * (1 - come), width: w, opacity: clamp01((frame - p.from) / 9)}}>
+					{waits > 0 ? <div style={{position: 'absolute', left: lefts[i], top: top, width: w, height: h, boxSizing: 'border-box', border: `${PRINT_BORDER}px solid rgba(244,241,234,${waits.toFixed(3)})`}} /> : null}
+					<div style={{position: 'absolute', left: lefts[i], top: top + 46 * (1 - come), width: w, opacity: clamp01((frame - p.from) / 9)}}>
 						<div
 							style={{
 								width: w,

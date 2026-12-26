@@ -335,6 +335,7 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
   `highlight: ["file:lake_x.geojson@blue"]`, a river as a blue route; outlines from USGS (copy `episodes/ozarks/geo/make_lakes.py`, `make_osage.py`). A lake made by a dam can come on its word and go again, so that the old river stays.
   `tools/episode_check.py` stops a close relief view (< 3 degrees) that stands longer than 3 s without an outline, a line, a photograph or three names.
 - Wide views (0.5 degrees and more) are bright relief, satellite pictures only for close ones (town, mine, lake, forest): `satm()` in `episodes/ozarks/helpers.py` decides by itself; use it in the next episode.
+  **Not in low, green country** (second Ozarks look, 27 Dec 2026, see the next section): without high mountains the relief is one green field.
 - A year never stands as a stamp on an aerial photograph of another year (5:33: "1909" on a picture of 2022): write the event as a number on the map or show an old photograph.
 - Everything a step lists (highlight, places, routes, arrows, callouts, measures) has to fit into its view, or the camera opens by itself. For a close view do NOT list the state again: it stays from the
   earlier step as long as nothing clears it.
@@ -346,3 +347,22 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 - Highlight colours: `@accent`, `@alt`, `@red`, `@blue`, `@green` (since the Ozarks: a forest, a park; "everything in dark green"), `@neutral`. One meaning per colour in a film.
 - `pipeline/run.py names <slug>` before every sample and every render, not only before the render (26 December 2026: "THE ONLY ONE" touched the coast in a sample). It follows the whole camera move, so a number that stands alone
   at the end may still be marked: look at one still of the end position. Words over a wide map stand clear of the coast by their own height.
+
+## Maps that say something (the user on the Ozarks film, 27 December 2026)
+A map has to show where we are: a clear ground with towns, roads and names, not a green field.
+- **The first three minutes have no plain green relief.** `satm(..., sat=True, names=True)`: the clear satellite ground. It is ESA's composite (forest dark, fields brown, cities grey, lakes blue) only when
+  NO view of the map block, the first one too, is wider than **16 degrees** (`maps.WC_MAX_SPAN`); at 16.2 the whole map fell back to Blue Marble's flat green. Open with 15.9.
+- **Roads, towns and names** on a map: script.json `map_details` (`pipeline/detail.py`), by the id of the block's first shot: `"c01p01s01": {"towns": 13, "also": ["Branson, MO"], "without": [...]}`.
+  Data once per episode: `tools/map_details.py` (Natural Earth, TIGER, Census: public domain) -> `geo/detail.json.gz`. The biggest towns of every camera stop are named, never on a mark of the story.
+- **Golden lights, once in every film** (the user missed them): `"nights": [{"lights": {"region": 0}, "start": 0, "end": 2}]`: night falls on the map and every light is 100 people. Data: `tools/census_blocks.py MO AR ...`,
+  then `tools/census_lights.py <slug> <name> --states ... [--counties ...] [--move ...]`. Best as the opening's question ("who emptied the middle?": the middle stays dark) and for comparing two areas.
+  At most two in a film; the ending may have one as well (`"outro"`: the outline is drawn by day, then night, and the lights stay clear behind the neon frames).
+- The green relief may come now and then, later in the film, where the hills are the point. It is not the ground of everything.
+- **Photographs that open from a map stand still**: they fade in at their size and place, no growing, no zoom inside (`PrintOnMap.tsx`; `from_map` is switched off: `devices.BORN`). Full-screen photographs may keep their slow movement.
+- **What is drawn stays.** A second map of about the same place is not a new map: `cut=False`, the outlines that are already there are listed again (they go on), the camera slides and only the new place is drawn.
+- **The line first, then the photograph** (7:15): a river or road is drawn to its end before the next picture comes. Count: word of the line + `draw` seconds + about 0.5 s.
+- **A map needs four seconds** to be read (10:42 had 1.8). When its sentence is short it runs on into the next one: the following paragraph begins with the same view, `cut=False`.
+- **A living map's years run evenly**: few `year` steps, on words that keep one pace (`episode_check` stops anything beyond 1.5 times).
+- **An animal or a thing is seen whole**: a wide picture on a board gets `"aspect"` in picks.json (width : height); then every panel has its own width and stands still.
+- Never touch `commons.py`, `geo.py`, `gibs.py`, `worldcover.py` and the other modules that `maps.py` imports for something small: they are part of the key of every kept map (all of them are made anew, about 20 minutes).
+- Never two `prepare` runs at once: they empty each other's folder (27 Dec 2026).

@@ -220,8 +220,8 @@ def group_units(shots: list[dict], total_frames: int, beats: list[int] | None = 
         # (Michigan 0:11 and 0:18, 2026-12-25). They cut hard, on their sound.
         if i and any(v["kind"] == "film" and own_drawing(v["subs"][0]["src"].film) for v in (units[i - 1], u)):
             u["transitionIn"] = 0
-        # A photo born from the map grows out of the map shot before it (devices.BORN_FRAMES; the map stays drawn).
-        if i and u["kind"] == "photo" and u["subs"][0]["src"].from_map is not None and units[i - 1]["kind"] == "map":
+        # A photo born from the map grows out of the map shot before it (off since 2026-12-27: devices.BORN).
+        if devices.BORN and i and u["kind"] == "photo" and u["subs"][0]["src"].from_map is not None and units[i - 1]["kind"] == "map":
             u["transitionIn"], u["born"] = devices.BORN_FRAMES, True
     long_holds = 0
     for i, u in enumerate(units):

@@ -11,6 +11,8 @@ from config import FPS, LONG_MIN_SEC
 
 # Photo born from the map: the card pops in at its place (frames 0-8), holds, and grows to fill the screen by
 # BORN_FRAMES (the photo shot's transitionIn; the map underneath is drawn that much longer).
+BORN = False  # switched off since 2026-12-27: the user does not like photographs that open from a map and come closer ("onlar efektsiz kalsinlar");
+# `from_map` of an older script is read and its photograph comes as any other
 BORN_FRAMES = 42
 BORN_GAP = 60.0  # seconds between two photos born from the map
 BORN_RANGE = (4, 8)  # per long video
@@ -128,7 +130,7 @@ def problems(lay: dict, script) -> list[str]:
     for i, u, src in _photo_units(lay):
         sid, t = u["subs"][0]["id"], u["startFrame"] / FPS
         seconds = u["frames"] / FPS
-        if src.from_map is not None:
+        if BORN and src.from_map is not None:
             prev = units[i - 1] if i else None
             if not u.get("born"):
                 out.append(f"{sid}: from_map needs a map shot right before the photo (the card is pinned on that map)")
@@ -156,7 +158,8 @@ def problems(lay: dict, script) -> list[str]:
             nows.append((t + a, sid))
     gaps("photo born from the map", born, BORN_GAP, "spread through the video")
     gaps("then-and-now", nows, NOW_GAP, "spread through the video")
-    count("photos born from the map", len(born), BORN_RANGE, "from_map")
+    if BORN:
+        count("photos born from the map", len(born), BORN_RANGE, "from_map")
     # An old map or picture that wipes to today's view on a map shot (MapStep.compare) is a then-and-now for the viewer too.
     wipes = [s["id"] for s in lay["shots"] if s["src"] is not None and s["src"].map is not None
              for st in s["src"].map.steps if st.compare is not None and st.compare.before.startswith("topo:")]

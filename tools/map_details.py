@@ -16,10 +16,21 @@ import shapefile
 from shapely.geometry import LineString, MultiLineString, box
 from shapely.ops import linemerge
 
+from census_blocks import fetch
+
 ROOT = Path(__file__).resolve().parents[1]
 ROADS, CENSUS = ROOT / ".cache" / "roads", ROOT / ".cache" / "census"
-FIPS = {"AL": "01", "AR": "05", "IL": "17", "IN": "18", "IA": "19", "KS": "20", "KY": "21", "LA": "22", "MI": "26", "MS": "28", "MO": "29", "NE": "31", "NJ": "34", "OH": "39", "OK": "40",
-        "PA": "42", "TN": "47", "TX": "48", "VA": "51", "WV": "54", "MD": "24", "CA": "06", "CO": "08", "MT": "30"}
+FIPS = {"AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08", "CT": "09", "DE": "10", "DC": "11", "FL": "12", "GA": "13", "HI": "15", "ID": "16",
+        "IL": "17", "IN": "18", "IA": "19", "KS": "20", "KY": "21", "LA": "22", "ME": "23", "MD": "24", "MA": "25", "MI": "26", "MN": "27", "MS": "28", "MO": "29",
+        "MT": "30", "NE": "31", "NV": "32", "NH": "33", "NJ": "34", "NM": "35", "NY": "36", "NC": "37", "ND": "38", "OH": "39", "OK": "40", "OR": "41", "PA": "42",
+        "RI": "44", "SC": "45", "SD": "46", "TN": "47", "TX": "48", "UT": "49", "VT": "50", "VA": "51", "WA": "53", "WV": "54", "WI": "55", "WY": "56"}
+
+
+def roads(name: str, url: str) -> Path:
+    if not (ROADS / name).exists():
+        ROADS.mkdir(parents=True, exist_ok=True)
+        fetch(f"{url}/{name}", ROADS / name)
+    return ROADS / name
 
 
 def spoken(name: str) -> str:
@@ -56,7 +67,7 @@ def main() -> None:
     a = a.parse_args()
     wide, close = box(*a.wide), box(*a.close)
     found: dict = {}
-    r = shapefile.Reader(str(ROADS / "ne_10m_roads_north_america.zip"), encoding="latin-1")
+    r = shapefile.Reader(str(roads("ne_10m_roads_north_america.zip", "https://naciscdn.org/naturalearth/10m/cultural")), encoding="latin-1")
     names = [f[0] for f in r.fields[1:]]
     for sr in r.iterShapeRecords():
         rec = dict(zip(names, sr.record))
@@ -68,7 +79,7 @@ def main() -> None:
     out = {"wide": lines(found, wide, 0.004, 0.05)}
     found = {}
     for st in a.states:
-        r = shapefile.Reader(str(ROADS / f"tl_2024_{FIPS[st]}_prisecroads.zip"), encoding="latin-1")
+        r = shapefile.Reader(str(roads(f"tl_2024_{FIPS[st]}_prisecroads.zip", "https://www2.census.gov/geo/tiger/TIGER2024/PRISECROADS")), encoding="latin-1")
         names = [f[0] for f in r.fields[1:]]
         for sr in r.iterShapeRecords():
             cls = dict(zip(names, sr.record)).get("RTTYP")

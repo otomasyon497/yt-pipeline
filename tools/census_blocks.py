@@ -18,9 +18,13 @@ import requests
 
 OUT = Path(__file__).resolve().parents[1] / ".cache" / "census"
 BASE = "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171"
-NAMES = {"MO": "Missouri", "AR": "Arkansas", "OK": "Oklahoma", "KS": "Kansas", "IL": "Illinois", "KY": "Kentucky", "TN": "Tennessee", "MS": "Mississippi", "IA": "Iowa", "IN": "Indiana",
-         "TX": "Texas", "LA": "Louisiana", "AL": "Alabama", "NE": "Nebraska", "GA": "Georgia", "OH": "Ohio", "WV": "West_Virginia", "VA": "Virginia", "PA": "Pennsylvania", "MD": "Maryland",
-         "MI": "Michigan", "WI": "Wisconsin", "MN": "Minnesota", "CO": "Colorado", "NM": "New_Mexico", "MT": "Montana", "WY": "Wyoming", "NC": "North_Carolina", "SC": "South_Carolina", "MA": "Massachusetts"}
+NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+         "DC": "District_of_Columbia", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa",
+         "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+         "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada", "NH": "New_Hampshire", "NJ": "New_Jersey", "NM": "New_Mexico",
+         "NY": "New_York", "NC": "North_Carolina", "ND": "North_Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode_Island",
+         "SC": "South_Carolina", "SD": "South_Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington",
+         "WV": "West_Virginia", "WI": "Wisconsin", "WY": "Wyoming"}
 
 
 def fetch(url: str, target: Path) -> None:

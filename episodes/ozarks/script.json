@@ -5783,6 +5783,7 @@
        "type": "photo",
        "at": "But in June of",
        "photo": "File:SAILBOAT ON LAKE OZARK PASSES EXPENSIVE VACATION HOME - NARA - 551270.jpg",
+       "photo_unfade": true,
        "year": 1973,
        "photo_crop": [
         0.025,
@@ -5795,6 +5796,7 @@
        "type": "photo",
        "at": "the people of old",
        "photo": "File:FOOD LINE AT LINN CREEK REUNION IN GYMNASIUM OF NEW LINN CREEK SCHOOL. LINN CREEK CAME TO AN END WHEN THE BUILDING OF... - NARA - 551336.jpg",
+       "photo_unfade": true,
        "on_screen_text": "The reunion of old Linn Creek",
        "photo_crop": [
         0.035,
@@ -5845,6 +5847,7 @@
        "type": "photo",
        "at": "For each one of",
        "photo": "File:AT THE SECOND REUNION OF RESIDENT AND FRIENDS OF OLD LINN CREEK, A ROLL WAS CALLED OFF ALL THOSE WHO HAD BEEN NATIVES... - NARA - 551341.jpg",
+       "photo_unfade": true,
        "photo_crop": [
         0.035,
         0.025,
@@ -6046,6 +6049,7 @@
        "type": "photo",
        "at": "The water drove out",
        "photo": "File:SAILBOAT ON LAKE OZARK PASSES EXPENSIVE VACATION HOME - NARA - 551270.jpg",
+       "photo_unfade": true,
        "on_screen_text": "The Lake of the Ozarks, 1973",
        "photo_crop": [
         0.025,

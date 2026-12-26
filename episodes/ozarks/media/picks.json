@@ -39,7 +39,8 @@
    0.025,
    0.965,
    0.975
-  ]
+  ],
+  "unfade": true
  },
  "lena": {
   "file": "File:AT THE SECOND REUNION OF INHABITANTS OF OLD LINN CREEK, MRS LENA HALL, RETIRED SCHOOL TEACHER, LOOKS AT PHOTOGRAPHS... - NARA - 551337.jpg",
@@ -67,7 +68,8 @@
    0.025,
    0.965,
    0.975
-  ]
+  ],
+  "unfade": true
  },
  "sailboat": {
   "file": "File:SAILBOAT ON LAKE OZARK PASSES EXPENSIVE VACATION HOME - NARA - 551270.jpg",
@@ -76,7 +78,8 @@
    0.035,
    0.975,
    0.965
-  ]
+  ],
+  "unfade": true
  },
  "walton": {
   "file": "File:Downtown Bentonville at Blue Hour.jpg"

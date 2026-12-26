@@ -564,6 +564,39 @@ def empty_maps(lay: dict) -> list[str]:
     return out
 
 
+AERIAL_SPAN = 0.3  # degrees: closer than this a satellite or aerial picture is roofs, fields and trees
+NAMELESS_SEC = 3.0
+
+
+def nameless_aerials(lay: dict) -> list[str]:
+    """A bare close view from above bores ("only a bird's-eye view, nothing pointed out", the user on Texas, 2026-12-07), and green hills
+    without a name say nothing (Ozarks, 2026-12-26: West Eminence, the Current River, Boxley Valley). So a close aerial view never stands
+    longer than NAMELESS_SEC with no name, number, outline or photograph on it."""
+    out = []
+    shots = [s for s in lay["shots"] if s["src"] is not None]
+    for i, s in enumerate(shots):
+        m = s["src"].map if s["src"].type == "map" else None
+        if not m or not m.satellite:
+            continue
+        end = shots[i + 1]["start"] if i + 1 < len(shots) else lay["total_frames"] / FPS
+        marks, span, since = set(), None, None
+        for k, st in enumerate(m.steps):
+            at = s["steps"][k] if k < len(s["steps"]) else s["start"]
+            till = s["steps"][k + 1] if k + 1 < len(s["steps"]) else end
+            marks = set() if st.clear is True else marks - set(st.clear if isinstance(st.clear, list) else [])
+            marks |= {"place"} if any(p.label != "" for p in st.places) else set()
+            marks |= {"callout"} if st.callouts else set()
+            marks |= {kind for field, kind in DRAWN.items() if getattr(st, field)}
+            marks |= {"layer"} if st.compare or st.choropleth or st.true_size or st.streets or st.living else set()
+            span = st.view.span if st.view else span
+            bare = span is not None and span < AERIAL_SPAN and not marks
+            since = (at if since is None else since) if bare else None
+            if bare and till - since > NAMELESS_SEC and (k + 1 == len(m.steps) or till == end or (k + 1 < len(m.steps) and m.steps[k + 1].places)):
+                out.append(f"{s['id']}: a close view from above stands {till - since:.1f}s from {int(since // 60)}:{since % 60:04.1f} without a name on it "
+                           f"(max {NAMELESS_SEC:.0f}s): name the town, the river or the valley")
+    return out
+
+
 SCALE_BAR = (48, 904, 448, 968)  # MapBlock.tsx scaleBox at 1920 x 1080
 
 
@@ -740,7 +773,7 @@ def main():
     problems += compares(script)
     problems += route_ends(script)
     problems += relief_close_ups(script)
-    problems += empty_maps(lay)
+    problems += empty_maps(lay) + nameless_aerials(lay)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)

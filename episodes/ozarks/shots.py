@@ -29,11 +29,14 @@ def card(key, at, where, width, caption):
 A22 = "2022-01-01/2022-12-31"  # aerial photographs (USDA NAIP)
 CEN, HRS = "US Census Bureau", "National Park Service, A Homeland and a Hinterland, 1991"
 # ------------------------------------------------------------------ places
-GR, WE, EM, DO, VB = (-90.8232, 36.8292), (-91.3732, 37.1503), (-91.3576, 37.1506), (-90.8235, 36.6209), (-91.0146, 36.9956)
+GR, WE, EM, DO, VB = (-90.8232, 36.8292), (-91.3746, 37.1403), (-91.3576, 37.1506), (-90.8235, 36.6209), (-91.0146, 36.9956)
 STL, KC, BRANSON, ROGERS, BLAIR = (-90.1994, 38.627), (-94.5786, 39.0997), (-93.2185, 36.6437), (-94.1185, 36.332), (-91.2061, 37.18)
 LAKE, NORFORK, TABLE = (-92.72, 38.12), (-92.2385, 36.2489), (-93.3103, 36.5953)
 GRANDIN, WEST_EM, EMINENCE, DONIPHAN, VAN_BUREN = pin("Grandin", *GR), pin("West Eminence", *WE), pin("Eminence", *EM), pin("Doniphan", *DO), pin("Van Buren", *VB)
 SAINT_LOUIS = pin("St. Louis", *STL)
+# names on the close aerial views (USGS place names): green hills without a name say nothing
+FOREST_NAME, OWLS, CURRENT = word("Irish Wilderness", -91.170, 36.728), pin("Owls Bend", -91.1868, 37.187), word("Current River", -91.1585, 37.1745)
+BUFFALO, BOXLEY, BOXLEY_S = word("Buffalo River", -93.385, 35.9655), pin("Boxley Valley", -93.4021, 35.9768), word("Boxley Valley", -93.3847, 35.9505)
 REG, REGQ, CORE = f("ozark_region", "accent", False), f("ozark_region", "accent"), f("ozark_core")
 IRISH, IRISHQ = f("irish_wilderness", "accent", False), f("irish_wilderness", "accent")
 LAKES, NORF, LOZ = f("ozark_lakes", "blue"), f("lake_norfork", "blue"), f("lake_ozarks", "blue")  # made by dams: on the height relief a lake is only there when it is drawn
@@ -105,16 +108,16 @@ P("P6",
   clip("They cut down trees,", "cutting down trees, splitting rails, burning brushwood, making fences, grubbing roots and stumps, building houses, digging wells, opening roads",
        "cutting down trees, splitting rails", "John Hogan, On the Mission in Missouri, 1892"),
   ph("and in the middle", "villines_house", "A log house in Boxley Valley, Arkansas"),
-  satm("By the spring of", v(near(-91.185, 36.735, 0.12), date=A22),
-       step("about forty families had", view=near(-91.185, 36.735, 0.085), date=A22, callouts=[call(-91.185, 36.7475, "40 FAMILIES", "SPRING 1859")])))
+  satm("By the spring of", v(near(-91.185, 36.735, 0.12), date=A22, places=[FOREST_NAME]),
+       step("about forty families had", view=near(-91.185, 36.735, 0.085), date=A22, places=[FOREST_NAME], callouts=[call(-91.185, 36.7475, "40 FAMILIES", "SPRING 1859")])))
 P("P7", ph(0, "skyline", None), ph("Would you go, or", "fall_wide", None), ask=("Would you go, or", "Would you go, or stay in the city?"))
 P("P8",
   satm(0, v(near(-90.95, 36.9, 3.6), highlight=[IRISHQ]),
        step("and Ripley County, right", highlight=[f("county_ripley", "accent", False), IRISHQ]),
        step("Both armies marched in", highlight=[f("county_ripley", "accent", False), IRISHQ], arrows=[arrow((-90.62, 37.62), (-90.80, 36.90), "blue", "THE NORTH", -0.15), arrow((-91.0, 35.98), (-90.88, 36.43), "red", "THE SOUTH", 0.15)])),
   ph("and behind them came", "jesse", "A Missouri bushwhacker: Jesse James at about 16"),
-  satm("In Doniphan, the county", v(near(-90.8237, 36.6205, 0.034), date=A22),
-       step("two or three buildings", view=near(-90.8237, 36.6205, 0.022), date=A22, callouts=[call(-90.8237, 36.6235, "2 OR 3", "BUILDINGS LEFT IN DONIPHAN")])))
+  satm("In Doniphan, the county", v(near(-90.8237, 36.6205, 0.034), date=A22, places=[DONIPHAN]),
+       step("two or three buildings", view=near(-90.8237, 36.6205, 0.022), date=A22, places=[DONIPHAN], callouts=[call(-90.8237, 36.6235, "2 OR 3", "BUILDINGS LEFT IN DONIPHAN")])))
 P("P9",
   ph(0, "foggy_woods", None),
   ph("But their priest wrote", "hogan", "John Hogan, the bishop of Kansas City"),
@@ -127,9 +130,9 @@ P("P10",
   signs("The war had taken", [sg(**WAR, stamp="40 families"), sg(**MILL, at="This one took a", stamp="1 town", stamp_at="and many of its")], T, 3))
 # ================================================================== 3. The Town That Was Packed Up
 P("P11",
-  satm(0, v(near(*GR, 0.05), date=A22),
-       step("because there are only", view=near(*GR, 0.026), date=A22),
-       step("two hundred and twenty-six", date=A22, callouts=[call(GR[0], GR[1] + 0.0035, "226", "PEOPLE")]),
+  satm(0, v(near(*GR, 0.05), date=A22, places=[GRANDIN]),
+       step("because there are only", view=near(*GR, 0.026), date=A22, places=[GRANDIN]),
+       step("two hundred and twenty-six", date=A22, places=[GRANDIN], callouts=[call(GR[0], GR[1] + 0.0035, "226", "PEOPLE")]),
        step("But around 1900, that", clear=True, view=near(*GR, 0.044), date=A22, cards=[card("mill", (GR[0] - 0.004, GR[1]), (GR[0] + 0.0085, GR[1] + 0.001), 0.27, "The company's mill in Grandin, 1903")]),
        step("The company owned all", clear=["card"], date=A22, cards=[card("houses", (GR[0] + 0.003, GR[1] + 0.002), (GR[0] - 0.0085, GR[1] + 0.001), 0.23, "Company houses in Grandin, about 1910")]),
        step("and it even planted", view=near(GR[0] + 0.002, GR[1] - 0.001, 0.022), date=A22)),
@@ -157,7 +160,8 @@ P("P14",
   chart("A few months later,", "People in Carter County", "", [("1900", one("Carter, MO", 1900)), ("1910", one("Carter, MO", 1910))], CEN, reveal=["and they counted almost"], highlight=1),
   ask=("Would you have followed", "Follow your house, or stay?"))
 P("P15",
-  satm(0, v(near(WE[0], WE[1], 0.05), date=A22), step("Then the company sold", view=near(WE[0], WE[1], 0.03), date=A22)),
+  satm(0, v(near(-91.3690, 37.1460, 0.05), date=A22, places=[WEST_EM, EMINENCE]),
+       step("Then the company sold", view=near(-91.3735, 37.1425, 0.032), date=A22, places=[WEST_EM])),
   ph("What stayed behind were", "horses", "Half-wild horses on a Missouri hillside, 1937"),
   ph("And every spring, they", "grass_fire", "A controlled fire on the Buffalo River, 2005"))
 # ================================================================== 4. Ten Days Without a Turkey
@@ -289,15 +293,15 @@ P("P32",
   ph("Eight years later, the", "bigbluff", "The Buffalo River, Arkansas"))
 P("P33",
   ph(0, "junction", "Where the Jacks Fork meets the Current River", now={"lon": -91.2775, "lat": 37.19, "span": 0.08, "then": "POSTCARD", "label": "STILL A RIVER", "at": "and it is true,"}),
-  satm("and many of the", v(near(-91.1735, 37.1815, 0.075), date=A22)),
+  satm("and many of the", v(near(-91.1735, 37.1815, 0.075), date=A22, places=[OWLS, CURRENT])),
   ph("Along the Buffalo, families", "erbie_before", "The old church of Erbie, on the Buffalo River"),
   over(stat("were allowed to stay", "25 YEARS", "how long some families could stay on", "Encyclopedia of Arkansas"), "erbie_after"))
 P("P34",
-  satm(0, v(near(-93.403, 35.978, 0.13), date=A22),
-       step("Boxley Valley was full", view=near(-93.403, 35.968, 0.085), date=A22)),
+  satm(0, v(near(-93.403, 35.978, 0.13), date=A22, places=[BUFFALO]),
+       step("Boxley Valley was full", view=near(-93.403, 35.968, 0.085), date=A22, places=[BUFFALO, BOXLEY])),
   ph("and with so many", "boxley_mill_1959", "The mill of Boxley Valley, 1959"),
-  satm("So from 1983 on,", v(near(-93.396, 35.951, 0.075), date=A22),
-       step("It began to sell", view=near(-93.396, 35.949, 0.05), date=A22, callouts=[call(-93.396, 35.9585, "SOLD BACK", "FROM 1983 ON", "gold")])),
+  satm("So from 1983 on,", v(near(-93.396, 35.951, 0.075), date=A22, places=[BOXLEY_S]),
+       step("It began to sell", view=near(-93.396, 35.949, 0.05), date=A22, places=[BOXLEY_S], callouts=[call(-93.396, 35.9585, "SOLD BACK", "FROM 1983 ON", "gold")])),
   ph("If you drive through", "boxley_mill", "The same mill today"),
   ph("something much bigger comes", "elk_field", None))
 # ================================================================== 8. Catfish for Elk

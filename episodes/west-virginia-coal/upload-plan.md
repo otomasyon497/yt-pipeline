@@ -18,3 +18,8 @@ Same slug as before, so FIRST keep the old files: move `west-virginia-coal.mp4`,
 10. The new id in: docs/playlists.json, docs/social-plan.md, docs/instagram-2027.json (6), community.md, tools/ig_series.py:267, pipeline/endcard.py (template), docs/script-rules.md:121 (template: use Michigan 99a8bZviW_8 there), northern-pennsylvania, memory.
 11. Mon 4 Jan morning: public?, pinned comment, end screen on the watch page.
 12. Permanent deletion of iwClMflNnOw and the old posts: only after a clear yes.
+
+## If the film is drawn once more anyway (wishes of the user after watching)
+- Names on the close views from above: 10:52 (c05p07s01, 9.9 s), 12:11 (c06p03s03, 7 s), 17:09 (c09p03s01, 3.9 s): rule `nameless_aerials` of tools/episode_check.py (26 December 2026).
+- Something drawn on the nearly empty maps at 3:14, 7:41, 12:19 (rule `empty_maps`).
+- Its big store on GitHub is gone: the preparing starts cold (about 25 min).

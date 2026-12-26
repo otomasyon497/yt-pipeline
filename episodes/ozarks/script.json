@@ -259,8 +259,8 @@
            },
            {
             "name": "West Eminence",
-            "lon": -91.3732,
-            "lat": 37.1503,
+            "lon": -91.3746,
+            "lat": 37.1403,
             "kind": "pin",
             "label": "West Eminence"
            }
@@ -286,8 +286,8 @@
              ]
             ],
             "to": [
-             -91.3732,
-             37.1503
+             -91.3746,
+             37.1403
             ],
             "mode": "line",
             "label": "",
@@ -2124,7 +2124,16 @@
            "lat": 36.735,
            "span": 0.12
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Irish Wilderness",
+            "lon": -91.17,
+            "lat": 36.728,
+            "kind": "label",
+            "label": "IRISH WILDERNESS"
+           }
+          ]
          },
          {
           "at": "about forty families had",
@@ -2134,6 +2143,15 @@
            "span": 0.085
           },
           "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Irish Wilderness",
+            "lon": -91.17,
+            "lat": 36.728,
+            "kind": "label",
+            "label": "IRISH WILDERNESS"
+           }
+          ],
           "callouts": [
            {
             "where": [
@@ -2272,7 +2290,16 @@
            "lat": 36.6205,
            "span": 0.034
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Doniphan",
+            "lon": -90.8235,
+            "lat": 36.6209,
+            "kind": "pin",
+            "label": "Doniphan"
+           }
+          ]
          },
          {
           "at": "two or three buildings",
@@ -2282,6 +2309,15 @@
            "span": 0.022
           },
           "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Doniphan",
+            "lon": -90.8235,
+            "lat": 36.6209,
+            "kind": "pin",
+            "label": "Doniphan"
+           }
+          ],
           "callouts": [
            {
             "where": [
@@ -2418,7 +2454,16 @@
            "lat": 36.8292,
            "span": 0.05
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Grandin",
+            "lon": -90.8232,
+            "lat": 36.8292,
+            "kind": "pin",
+            "label": "Grandin"
+           }
+          ]
          },
          {
           "at": "because there are only",
@@ -2427,11 +2472,29 @@
            "lat": 36.8292,
            "span": 0.026
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Grandin",
+            "lon": -90.8232,
+            "lat": 36.8292,
+            "kind": "pin",
+            "label": "Grandin"
+           }
+          ]
          },
          {
           "at": "two hundred and twenty-six",
           "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Grandin",
+            "lon": -90.8232,
+            "lat": 36.8292,
+            "kind": "pin",
+            "label": "Grandin"
+           }
+          ],
           "callouts": [
            {
             "where": [
@@ -2827,8 +2890,8 @@
            },
            {
             "name": "West Eminence",
-            "lon": -91.3732,
-            "lat": 37.1503,
+            "lon": -91.3746,
+            "lat": 37.1403,
             "kind": "pin",
             "label": "West Eminence"
            }
@@ -2854,8 +2917,8 @@
              ]
             ],
             "to": [
-             -91.3732,
-             37.1503
+             -91.3746,
+             37.1403
             ],
             "mode": "line",
             "label": "",
@@ -2876,8 +2939,8 @@
            },
            {
             "name": "West Eminence",
-            "lon": -91.3732,
-            "lat": 37.1503,
+            "lon": -91.3746,
+            "lat": 37.1403,
             "kind": "pin",
             "label": "West Eminence"
            }
@@ -2903,8 +2966,8 @@
              ]
             ],
             "to": [
-             -91.3732,
-             37.1503
+             -91.3746,
+             37.1403
             ],
             "mode": "line",
             "label": "",
@@ -2944,8 +3007,8 @@
            },
            {
             "name": "West Eminence",
-            "lon": -91.3732,
-            "lat": 37.1503,
+            "lon": -91.3746,
+            "lat": 37.1403,
             "kind": "pin",
             "label": "West Eminence"
            }
@@ -2971,8 +3034,8 @@
              ]
             ],
             "to": [
-             -91.3732,
-             37.1503
+             -91.3746,
+             37.1403
             ],
             "mode": "line",
             "label": "",
@@ -3058,27 +3121,52 @@
         "steps": [
          {
           "view": {
-           "lon": -91.3732,
-           "lat": 37.1503,
+           "lon": -91.369,
+           "lat": 37.146,
            "span": 0.05
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "West Eminence",
+            "lon": -91.3746,
+            "lat": 37.1403,
+            "kind": "pin",
+            "label": "West Eminence"
+           },
+           {
+            "name": "Eminence",
+            "lon": -91.3576,
+            "lat": 37.1506,
+            "kind": "pin",
+            "label": "Eminence"
+           }
+          ]
          },
          {
           "at": "Then the company sold",
           "view": {
-           "lon": -91.3732,
-           "lat": 37.1503,
-           "span": 0.03
+           "lon": -91.3735,
+           "lat": 37.1425,
+           "span": 0.032
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "West Eminence",
+            "lon": -91.3746,
+            "lat": 37.1403,
+            "kind": "pin",
+            "label": "West Eminence"
+           }
+          ]
          },
          {
           "at": 19,
           "view": {
-           "lon": -91.3732,
-           "lat": 37.1503,
-           "span": 0.03
+           "lon": -91.3735,
+           "lat": 37.1425,
+           "span": 0.032
           },
           "date": "2022-01-01/2022-12-31"
          }
@@ -10211,7 +10299,23 @@
            "lat": 37.1815,
            "span": 0.075
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Owls Bend",
+            "lon": -91.1868,
+            "lat": 37.187,
+            "kind": "pin",
+            "label": "Owls Bend"
+           },
+           {
+            "name": "Current River",
+            "lon": -91.1585,
+            "lat": 37.1745,
+            "kind": "label",
+            "label": "CURRENT RIVER"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -10251,7 +10355,16 @@
            "lat": 35.978,
            "span": 0.13
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Buffalo River",
+            "lon": -93.385,
+            "lat": 35.9655,
+            "kind": "label",
+            "label": "BUFFALO RIVER"
+           }
+          ]
          },
          {
           "at": "Boxley Valley was full",
@@ -10260,7 +10373,23 @@
            "lat": 35.968,
            "span": 0.085
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Buffalo River",
+            "lon": -93.385,
+            "lat": 35.9655,
+            "kind": "label",
+            "label": "BUFFALO RIVER"
+           },
+           {
+            "name": "Boxley Valley",
+            "lon": -93.4021,
+            "lat": 35.9768,
+            "kind": "pin",
+            "label": "Boxley Valley"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -10285,7 +10414,16 @@
            "lat": 35.951,
            "span": 0.075
           },
-          "date": "2022-01-01/2022-12-31"
+          "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Boxley Valley",
+            "lon": -93.3847,
+            "lat": 35.9505,
+            "kind": "label",
+            "label": "BOXLEY VALLEY"
+           }
+          ]
          },
          {
           "at": "It began to sell",
@@ -10295,6 +10433,15 @@
            "span": 0.05
           },
           "date": "2022-01-01/2022-12-31",
+          "places": [
+           {
+            "name": "Boxley Valley",
+            "lon": -93.3847,
+            "lat": 35.9505,
+            "kind": "label",
+            "label": "BOXLEY VALLEY"
+           }
+          ],
           "callouts": [
            {
             "where": [

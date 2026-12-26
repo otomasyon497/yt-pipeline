@@ -188,10 +188,12 @@ def photos_first(script, units: list[dict]) -> tuple[dict, dict]:
     for u in units:
         src, uid = u["subs"][0]["src"], u["id"]
         if src is not None and src.backdrop:  # the picture behind a text card
-            if src.type not in ("stat", "quote", "document"):
-                raise ValueError(f"{uid}: backdrop is for stat, quote and document cards, not for {src.type}")
+            if src.type not in ("stat", "quote", "document", "chart"):
+                raise ValueError(f"{uid}: backdrop is for stat, quote and document cards and charts, not for {src.type}")
             path, credit = fetch(src.backdrop)
             fits[uid], credits[uid] = backdrop.make(path, PUBLIC_MEDIA / f"{uid}_back.jpg", src.backdrop_crop), [f"{credit} (cropped, darkened)"]
+            if src.type == "chart" and fits[uid] == "side":
+                raise ValueError(f"{uid}: a chart needs the whole width: take a landscape picture as its backdrop, or crop it")
             continue
         if src is None or u["kind"] == "map" or src.type not in ("photo", "board"):
             continue

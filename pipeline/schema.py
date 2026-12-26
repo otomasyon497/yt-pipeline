@@ -646,7 +646,7 @@ class Shot(BaseModel):
     photo_wide: Optional[float] = Field(None, ge=0, le=1)
     # photo: shown whole, in a frame, although its shape would fill the screen: an old card or print whose own words the screen's edge would cut.
     photo_framed: bool = False
-    # stat, quote, document: the photograph behind the card (pipeline/backdrop.py), "File:..." or "nasa:..." like `photo`. A portrait
+    # stat, quote, document, chart (landscape only): the photograph behind the card (pipeline/backdrop.py), "File:..." or "nasa:..." like `photo`. A portrait
     # stands at the right beside the text, any other picture fills the screen, dark and soft. `backdrop_crop` as photo_crop.
     backdrop: Optional[str] = None
     backdrop_crop: Optional[list[float]] = Field(None, min_length=4, max_length=4)

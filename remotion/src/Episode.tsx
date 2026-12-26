@@ -41,7 +41,7 @@ const ShotBody: React.FC<{shot: ShotData}> = ({shot}) => {
 		case 'photo':
 			return <PhotoScene scene={shot} />;
 		case 'chart':
-			return <ChartScene chart={shot.chart!} />;
+			return <ChartScene chart={shot.chart!} backdrop={shot.backdrop} />;
 		case 'map':
 			return <MapBlock file={shot.media!} />;
 		case 'title_card':

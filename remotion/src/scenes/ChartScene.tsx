@@ -1,9 +1,9 @@
 import {CardDrift} from '../components/CardDrift';
-import {Graticule} from '../components/Graticule';
+import {CardGround} from '../components/Backdrop';
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, interpolateColors} from 'remotion';
 import {body, clamp01, colors, display, easeOut} from '../theme';
-import type {ChartSpec} from '../types';
+import type {BackdropSpec, ChartSpec} from '../types';
 
 const W = 1920;
 const H = 1080;
@@ -153,7 +153,49 @@ const placeValues = (
 	return out;
 };
 
+// Two or three bars whose labels are half a sentence: the label stands above its bar and the bar takes the whole width. Beside the bars
+// such labels left them a third of the screen, thin, over an empty lower half (West Virginia, 2026-12-26).
+const StackedBars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
+	const max = Math.max(...chart.data.map((d) => d[1]), 1e-9);
+	const n = chart.data.length;
+	const rowH = Math.min(270, 620 / n);
+	const barH = rowH * 0.4;
+	const valueSize = Math.min(112, rowH * 0.42);
+	const dec = decimalsOf(chart);
+	const keep = keepsDecimals(chart);
+	const longest = Math.max(...chart.data.map(([, v]) => fmt(v, chart.unit, dec, keep).length));
+	const barMax = W - 150 - 120 - 30 - longest * valueSize * 0.5;
+	const top = 285 + (590 - rowH * n) / 2;
+	const hi = chart.highlight ?? 0;
+	const reveal = chart.reveal ?? [];
+	const n0 = n - reveal.length;
+	const t0 = (i: number) => (i < n0 ? 22 + i * 10 : reveal[i - n0]);
+	return (
+		<>
+			{chart.data.map(([label, value], i) => {
+				const p = easeOut((frame - t0(i)) / (i < n0 ? 36 : 28));
+				const w = (value / max) * barMax * p;
+				const y = top + i * rowH;
+				return (
+					<g key={`${label}${i}`} opacity={clamp01((frame - t0(i) + 6) / 10)}>
+						<text x={150} y={y + 44} fontFamily={body} fontWeight={700} fontSize={46} fill={colors.text}>
+							{label}
+						</text>
+						<rect x={150} y={y + 70} width={w} height={barH} fill={i === hi ? colors.accent : '#8fa0c8'} />
+						<text x={150 + w + 30} y={y + 70 + barH * 0.5 + valueSize * 0.36} fontFamily={display} fontSize={valueSize} fill={colors.text} opacity={clamp01((p - 0.6) / 0.3)}>
+							{fmt(value, chart.unit, dec, keep)}
+						</text>
+					</g>
+				);
+			})}
+		</>
+	);
+};
+
 const Bars: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) => {
+	if (chart.data.length <= 3 && !chart.ref && Math.max(...chart.data.map(([label]) => label.length)) > 24) {
+		return <StackedBars chart={chart} frame={frame} />;
+	}
 	const refV = chart.ref ? chart.ref[0] : 0;
 	const max = Math.max(...chart.data.map((d) => d[1]), refV, 1e-9);
 	const n = chart.data.length;
@@ -455,12 +497,11 @@ const TwoLines: React.FC<{chart: ChartSpec; frame: number}> = ({chart, frame}) =
 	);
 };
 
-export const ChartScene: React.FC<{chart: ChartSpec}> = ({chart}) => {
+export const ChartScene: React.FC<{chart: ChartSpec; backdrop?: BackdropSpec | null}> = ({chart, backdrop}) => {
 	const frame = useCurrentFrame();
 	return (
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
-			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 30% 20%, rgba(245,166,35,0.07), transparent 60%)'}} />
-			<Graticule />
+			<CardGround backdrop={backdrop} glow="radial-gradient(ellipse at 30% 20%, rgba(245,166,35,0.07), transparent 60%)" />
 			<CardDrift>
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
 				<Title text={chart.title} p={easeOut((frame - 4) / 18)} />

@@ -2706,8 +2706,8 @@
          {
           "view": {
            "lon": -79.6,
-           "lat": 37.3,
-           "span": 15.4
+           "lat": 37.6,
+           "span": 17.0
           },
           "highlight": [
            "West Virginia@red"
@@ -2727,8 +2727,8 @@
           "callouts": [
            {
             "where": [
-             -73.5,
-             36.2
+             -72.35,
+             35.75
             ],
             "value": "2,300 SQ MI",
             "label": "CLEARED FOR COAL",
@@ -2737,8 +2737,8 @@
           ],
           "view": {
            "lon": -79.6,
-           "lat": 37.3,
-           "span": 15.4
+           "lat": 37.6,
+           "span": 17.0
           }
          }
         ],
@@ -4791,46 +4791,57 @@
         "steps": [
          {
           "view": {
-           "lon": -78.9,
-           "lat": 38.9,
-           "span": 9.0
+           "lon": -77.6,
+           "lat": 38.7,
+           "span": 11.2
           },
           "highlight": [
-           "West Virginia@red"
+           "West Virginia@red",
+           "Virginia@neutral",
+           "Maryland@neutral"
           ],
           "arrows": [
            {
             "from": [
-             -77.45,
-             37.55
+             -77.9,
+             37.35
             ],
             "to": [
-             -80.3,
-             38.35
+             -80.45,
+             38.3
             ],
             "color": "alt",
-            "bend": 0.2,
-            "label": "Virginia +2,414"
+            "bend": 0.2
            },
            {
             "from": [
-             -76.6,
-             39.3
+             -76.75,
+             39.5
             ],
             "to": [
-             -79.35,
-             39.2
+             -79.75,
+             39.05
             ],
             "color": "alt",
-            "bend": 0.2,
-            "label": "Maryland +1,839"
+            "bend": 0.2
+           }
+          ],
+          "callouts": [
+           {
+            "where": [
+             -73.7,
+             37.2
+            ],
+            "value": "+4,705",
+            "label": "MORE IN THAN OUT, 2023-24",
+            "color": "teal"
            }
           ]
          }
         ],
         "cut": true
        },
-       "on_screen_text": "Moved in minus moved out, 2023-24 (IRS)"
+       "on_screen_text": "Where the newcomers come from (IRS)"
       }
      ]
     }
@@ -6063,7 +6074,8 @@
         "reveal": [
          "deaths outnumbered births by"
         ]
-       }
+       },
+       "backdrop": "File:Lewisburg, West Virginia.jpg"
       }
      ]
     },

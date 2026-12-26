@@ -27,9 +27,13 @@ One map block without a cut into chapter 1, devices as in episodes/upper-peninsu
 Voice: about 440 characters = about 200 credits (compare MCP and own API price first).
 Next: only after the user has said yes to Michigan's opening on one map: this text (in Turkish) and a silent sample, then the voice, then the render.
 
-**State 26 Dec 2026, 07:30:** the user accepted Michigan's one-map opening (its video was exchanged), so this one goes on. `opening_one_map.py sample` writes the silent sample episode `west-virginia-giris`
-(never committed; `test_clip`: timed at 2.9 words/s without a voice); then `run.py prepare west-virginia-giris`, `bash build/film_kart.sh west-virginia-giris`, contact sheet beside one of the video's body.
-Stopped at the card of John L. Lewis: File:John L. Lewis at United Mine Workers Convention is too soft for a card (0.57 < 0.65) and `restore` needs torch, which this PC does not have. Take a sharper one from
-Commons "Category:John L. Lewis" (Harris & Ewing, public domain, 8000-10000 px; e.g. "Congratulations. Washington D.C., March 8 ..." 1937, or "Baby Senator quizzes labor leader ... June 7 ... Rush D. Holt, West
-Virginia"), look at it, write its real date into the caption. Then: Turkish text + silent sample to the user -> yes -> voice (about 200 credits) -> one render -> user watches -> new upload before 4 Jan 02:00 TR.
-
+**State 26 Dec 2026, 08:05:** the user accepted Michigan's one-map opening (its video was exchanged), so this one goes on. `opening_one_map.py sample` writes the silent sample episode `west-virginia-giris`
+(never committed; `test_clip`: timed at 2.9 words/s without a voice); then `run.py prepare west-virginia-giris` (10-15 min), `build/kare_ciz.sh` (stills), `ES=3 bash build/film_kart.sh west-virginia-giris`,
+contact sheet beside one of the video's body.
+- Photographs: miners in the lamp line at Gary, 16 August 1946 (NARA 540799), John L. Lewis before a Senate committee, 30 November 1938 (LCCN 2016874446). Neither is used elsewhere in the film.
+- First sample (07:54): the camera did not go down to Wyoming County (a step's own shapes have to fit into its view: the state must not be listed again there), Lewis's line ran across the state, WHY? stood on
+  city lights. Second sample: state only in the first step, Lewis's print on the Atlantic side by Washington, 49 states that grew in blue (geo/make_states.py), WHY? on the dark sea.
+- Three covers for the new title, in Michigan's new style: `covers-new/kapak_A.json` (miner of Wyoming County, 1946, NARA 540667: WHO OWNS THE HILLS?), `kapak_B.json` (the state as a block with coal seams: WHOSE COAL?),
+  `kapak_C.json` (Wyoming County: 10 OWNERS HELD 76%); pictures in Videos\yt-pipeline\west-virginia-coal\yeni\. Cut-outs: tools/cut_out.py.
+Next: Turkish text + silent sample + covers to the user -> yes -> voice c01p01, c01p02 (about 200 credits; c01p03 = the last 16 words of the old c01p02 by tools/voice_recut.py, before the new c01p02 is read)
+-> one render -> user watches -> new upload before 4 Jan 02:00 TR, exchanged as Michigan (upload-plan.md there).

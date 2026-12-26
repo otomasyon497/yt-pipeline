@@ -1,12 +1,12 @@
 # Ozarks: message to the user for 27 December 2026 (Turkish, draft; living map sample beside it)
 
-**Konu:** Missouri ile Arkansas'taki Ozark tepeleri. **Soru:** Ozarkların ortasını kim boşalttı? Kenardaki ilçeler 1900'den beri büyüdü (Benton ilçesi on katına çıktı), ortadaki 16 ilçede ise bugün 1900'dekinden az insan yaşıyor (205.511 -> 160.553).
+**Konu:** Missouri ile Arkansas'taki Ozark tepeleri. **Soru:** Ozarkların ortasını kim boşalttı? Kenardaki ilçeler 1900'den beri büyüdü (Benton ilçesi on katına çıktı), ortada yan yana duran 10 ilçede ise bugün 1900'dekinden az insan yaşıyor (125.029 -> 93.555). Bölgenin geri kalanı aynı sürede 948 binden 2,5 milyona çıktı.
 **Film nasıl ilerliyor:** her bölümde insanları başka bir şey götürüyor: savaş, bir kereste şirketi, yangın ve otlatma, baraj gölü, millî park. Sonda her şey geri dönüyor: ağaçlar, geyikler. Bir tek insanlar dönmüyor.
 
 **Üç açılış (biri seçilecek):**
 - **A. Toplanıp götürülen kasaba (önerim):** "Ozarkların ortasını kim boşalttı? Çoğu insan bu tepeleri göllerinden, mağaralarından ve müzik gösterilerinden tanır. Ama 1909'da bir şirket burada bıçkı fabrikasını söktü, işçi evlerinin birçoğunu da yanına aldı ve kendi
   kasabasını geride bıraktı. Başka bir ormanda kırk İrlandalı aile yeni bir yuva kurmuştu. Beş yıl sonra hepsi ya ölmüş ya da gitmişti. O güzel göllerden biri dolmadan önce de yirmi altı mezarlığın taşınması gerekti. Peki Ozarkların ortasını kim boşalttı?"
-- **B. Harita:** "Burası Ozarklar. Yeşile dönen her ilçede bugün 1900'dekinden çok insan yaşıyor. Birinde on katı. Şimdi ortaya bakın. Bu on altı ilçede, arabaların ve elektriğin olmadığı 1900'dekinden az insan var. Tek bir felaket değildi. Art arda beş taneydi ve her biri
+- **B. Harita:** "Burası Ozarklar. Yeşile dönen her ilçede bugün 1900'dekinden çok insan yaşıyor. Birinde on katı. Şimdi ortaya bakın. Bu on ilçede, arabaların ve elektriğin olmadığı 1900'dekinden az insan var. Tek bir felaket değildi. Art arda beş taneydi ve her biri
   başka insanları götürdü. İlk gidenler İrlanda'dan gelmişti."
 - **C. Kırk aile:** "1859'da Missouri'nin güneyindeki bir ormanda kırk İrlandalı aile yaşıyordu. Genç bir rahiple St. Louis'ten gelmişlerdi, sonunda kendi toprakları olacaktı. 1863'ün sonunda hepsi ya ölmüş ya da gitmişti. Orman hâlâ onların adını taşıyor. Ve onlar,
   Ozarkların ortasından kaybolan insanların yalnızca ilkiydi."

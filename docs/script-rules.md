@@ -329,3 +329,12 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
   The opening needs one as well: it is never on the picture, but YouTube's chapter list begins with it ("00:00 Hook" in 23 of our 45 videos, seen 2026-12-23).
   Name what the first picture shows: "Streets Without Houses", "The Dark Hole". run.py and yt_upload.py both refuse Hook.
 
+## Map steps: what the camera does by itself (learned on 2026-12-26)
+- New films say `"map_light": "bright"` in script.json: the bright relief is then the picture of every view up to the whole world, water painted, holes of 3DEP filled from the AWS tiles.
+- Everything a step lists (highlight, places, routes, arrows, callouts, measures) has to fit into its view, or the camera opens by itself. For a close view do NOT list the state again: it stays from the
+  earlier step as long as nothing clears it.
+- Photographs on the map (`cards`) are not part of that check: work out by hand that they lie inside the frame and off the marked shape.
+- A small region that comes later inside a larger one (a county in its state) is lit alone; the larger one keeps its outline.
+- `clear` takes a list of kinds (["highlight", "callout"]). The same overlay added again within 1.5 s after clearing goes on without being drawn anew.
+- A number about a whole state goes onto the sea beside it (West Virginia: view -78.6, 38.6, 15 degrees; number at -73.4, 36.7): inside the state its caption crosses the outline.
+- When the number's caption names the county, the highlight gets `:quiet`, or the name stands there twice.

@@ -120,4 +120,13 @@ These rules replace rule 3 (three teasers) and the list form of rules 5 and 16 w
     - Maps, stat cards and charts keep moving slowly. A chart starts on its own words and shows its points while they are spoken.
     - Look at the still of second 2 before every render (render.yml, `stills` input).
 
+28. **The opening stays on ONE map, in the film's own look** (user, 2026-12-25/26: a collage of huge yellow words and cut-outs was rejected, the one-map opening of Michigan accepted).
+    - Cover language (slab words, cut-outs, arrows, black grounds) stays on covers. The opening uses what the film uses: the bright relief map, the outline drawing itself,
+      small white labels, numbers in our lettering on the map, photographs in our frame that come from their place on the map.
+    - The camera never stands still and never leaves the map: state -> one county -> state -> whole country -> night map for the question -> day map for the first reason.
+    - One thing per sentence: a photograph, or a number, or a change of the map. First change by 3 s. About 36 s for some 95 words (examples: `episodes/upper-peninsula-2/opening_one_map.py`,
+      `episodes/west-virginia-coal/opening_one_map.py`; both write a silent sample first).
+    - The question stands on the dark sea of the night map ("WHY? / SO MUCH COAL, SO LITTLE LEFT"), never on city lights.
+    - Before it is shown to the user: its contact sheet beside one of the film's body; both must look like one film.
+
 Checked by tools/hook_check.py (NO LIST) and tools/episode_check.py (flow_rules: roadmap list, reason one, chapter openings, first change).

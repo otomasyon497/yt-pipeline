@@ -80,3 +80,9 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
   both map sheets seen: good, bright relief. One fault: 0.5 s of dead silence at 1:02.5 (the track's own rest under the ducking) -> pipeline/music.py `_rests` (rests ring out). Second run 51954060996 started 16:25 with it (and "miles" on the 3D block).
   The user has NOT been told the place yet: tell them after the second run (Videos\yt-pipeline\west-virginia-coal\west-virginia-coal.mp4); they watch, choose the cover (yeni\kapak_A|B|C.jpg), then upload-plan.md.
 - Ozarks: run 51951916565 (commit 5c6cb9b) in prepare; local prepare build/oz_prepare3.txt at chapter 4 of 9 (16:24). Later repairs so far: picks.json (3 slides unfaded), music rests.
+- 16:32: first cards in colour (lake_dam CC0, cave_color CC BY 3.0), committed; a second film.yml run for the Ozarks is needed anyway (picks, music, cards): start it when the maps have been looked at.
+
+## State 26 December, 16:45 (Turkish time)
+- User 16:38: "tamam, bitince haber ver, videoların yerini söyle" (= tell the places of BOTH films, Ozarks and West Virginia, when finished). They were told the measured times (41 min instead of 50-68; drawing 8.5 instead of 30-44).
+- FIRST WHOLE OZARKS FILM: run 51951916565 (commit 5c6cb9b), fetched to Videos\yt-pipeline\ozarks\ozarks.mp4 (first draft, to be drawn once more: colour cards, 3 unfaded slides, music rests + whatever the map sheets show: Videos\yt-pipeline\ozarks\check\maps_*.jpg).
+- West Virginia run 51954060996 (second, with the sound repair) is drawing since 16:33.

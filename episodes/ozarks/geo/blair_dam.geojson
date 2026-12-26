@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "The planned dam", "credit": "own calculation from USGS 3DEP heights"}, "geometry": {"type": "LineString", "coordinates": [[-91.2045119564567, 37.17924204808247], [-91.21726356122062, 37.18571778681092]]}}]}

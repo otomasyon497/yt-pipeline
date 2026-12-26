@@ -1,0 +1,163 @@
+{
+ "text": "Which leaves one strange question. If a lake can help to fill up a county like that, why did nobody ever build one on the Current River? Somebody tried.",
+ "text_hash": "0bbe68e25c7321e8",
+ "words": [
+  [
+   "Which",
+   0.0,
+   0.24
+  ],
+  [
+   "leaves",
+   0.32,
+   0.64
+  ],
+  [
+   "one",
+   0.8,
+   1.04
+  ],
+  [
+   "strange",
+   1.2,
+   1.68
+  ],
+  [
+   "question.",
+   1.76,
+   2.48
+  ],
+  [
+   "If",
+   2.72,
+   2.88
+  ],
+  [
+   "a",
+   2.92,
+   2.96
+  ],
+  [
+   "lake",
+   3.04,
+   3.28
+  ],
+  [
+   "can",
+   3.36,
+   3.44
+  ],
+  [
+   "help",
+   3.52,
+   3.6
+  ],
+  [
+   "to",
+   3.68,
+   3.76
+  ],
+  [
+   "fill",
+   3.84,
+   3.92
+  ],
+  [
+   "up",
+   4.0,
+   4.08
+  ],
+  [
+   "a",
+   4.12,
+   4.16
+  ],
+  [
+   "county",
+   4.24,
+   4.56
+  ],
+  [
+   "like",
+   4.64,
+   4.8
+  ],
+  [
+   "that,",
+   4.92,
+   5.36
+  ],
+  [
+   "why",
+   5.44,
+   5.6
+  ],
+  [
+   "did",
+   5.68,
+   5.76
+  ],
+  [
+   "nobody",
+   5.84,
+   6.08
+  ],
+  [
+   "ever",
+   6.24,
+   6.4
+  ],
+  [
+   "build",
+   6.56,
+   6.72
+  ],
+  [
+   "one",
+   6.8,
+   6.88
+  ],
+  [
+   "on",
+   6.92,
+   6.96
+  ],
+  [
+   "the",
+   7.04,
+   7.12
+  ],
+  [
+   "Current",
+   7.2,
+   7.44
+  ],
+  [
+   "River?",
+   7.52,
+   7.84
+  ],
+  [
+   "Somebody",
+   8.56,
+   8.96
+  ],
+  [
+   "tried.",
+   9.04,
+   9.6
+  ]
+ ],
+ "voice_id": "UT7AugYlxWsVdrgk7TZr",
+ "model_id": "eleven_v4",
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "style": 0.0,
+  "use_speaker_boost": true,
+  "speed": 1.08
+ },
+ "seconds": 9.6,
+ "request_id": "nmlb5wfsvjtzrffydSuG",
+ "made": 1798282511
+}

@@ -1,6 +1,6 @@
 {
- "text": "If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And next Sunday, we go to the far north of California, where people once announced a state of their own. It lasted less than two weeks.",
- "text_hash": "cbd39eddb427941b",
+ "text": "If this story stayed with you, the one to watch next is about the Ozarks, where a company once packed up its own town and moved it into the next forest. And next Sunday, we go to the far north of California, where people once announced a state of their own. It lasted less than two weeks.",
+ "text_hash": "710a73fb27e282c7",
  "words": [
   [
    "If",
@@ -30,227 +30,262 @@
   [
    "you,",
    1.4,
-   1.68
-  ],
-  [
-   "Michigan's",
-   1.88,
-   2.24
-  ],
-  [
-   "Upper",
-   2.32,
-   2.48
-  ],
-  [
-   "Peninsula",
-   2.56,
-   3.2
-  ],
-  [
-   "is",
-   3.28,
-   3.36
+   1.64
   ],
   [
    "the",
-   3.48,
-   3.6
+   1.68,
+   1.76
   ],
   [
-   "same",
-   3.76,
-   3.92
+   "one",
+   1.84,
+   1.92
   ],
   [
-   "story",
-   4.0,
+   "to",
+   1.96,
+   2.0
+  ],
+  [
+   "watch",
+   2.08,
+   2.32
+  ],
+  [
+   "next",
+   2.4,
+   2.72
+  ],
+  [
+   "is",
+   2.8,
+   2.88
+  ],
+  [
+   "about",
+   2.96,
+   3.12
+  ],
+  [
+   "the",
+   3.2,
+   3.36
+  ],
+  [
+   "Ozarks,",
+   3.44,
+   4.2
+  ],
+  [
+   "where",
+   4.24,
+   4.32
+  ],
+  [
+   "a",
+   4.36,
    4.4
   ],
   [
-   "written",
+   "company",
    4.48,
-   4.72
-  ],
-  [
-   "in",
-   4.8,
    4.88
   ],
   [
-   "copper,",
+   "once",
    4.96,
-   5.64
+   5.2
   ],
   [
-   "and",
+   "packed",
+   5.28,
+   5.52
+  ],
+  [
+   "up",
+   5.56,
+   5.6
+  ],
+  [
+   "its",
    5.68,
    5.84
   ],
   [
-   "it",
+   "own",
    5.92,
-   6.0
-  ],
-  [
-   "is",
-   6.08,
    6.16
   ],
   [
+   "town",
+   6.44,
+   6.72
+  ],
+  [
+   "and",
+   6.8,
+   6.96
+  ],
+  [
+   "moved",
+   7.04,
+   7.28
+  ],
+  [
+   "it",
+   7.36,
+   7.44
+  ],
+  [
+   "into",
+   7.56,
+   7.68
+  ],
+  [
    "the",
-   6.24,
-   6.32
-  ],
-  [
-   "one",
-   6.4,
-   6.56
-  ],
-  [
-   "to",
-   6.64,
-   6.8
-  ],
-  [
-   "watch",
-   6.96,
-   7.12
-  ],
-  [
-   "next.",
-   7.2,
-   8.2
-  ],
-  [
-   "And",
-   8.24,
-   8.32
+   7.76,
+   7.84
   ],
   [
    "next",
-   8.4,
-   8.56
+   8.0,
+   8.16
   ],
   [
-   "Sunday,",
-   8.64,
-   9.16
+   "forest.",
+   8.24,
+   9.173
   ],
   [
-   "we",
-   9.2,
+   "And",
+   9.227,
    9.28
   ],
   [
-   "go",
-   9.36,
-   9.44
-  ],
-  [
-   "to",
-   9.48,
+   "next",
+   9.4,
    9.52
   ],
   [
+   "Sunday,",
+   9.8,
+   10.133
+  ],
+  [
+   "we",
+   10.187,
+   10.24
+  ],
+  [
+   "go",
+   10.32,
+   10.4
+  ],
+  [
+   "to",
+   10.48,
+   10.56
+  ],
+  [
    "the",
-   9.64,
-   9.76
+   10.68,
+   10.8
   ],
   [
    "far",
-   9.92,
-   10.08
+   10.96,
+   11.12
   ],
   [
    "north",
-   10.2,
-   10.32
+   11.2,
+   11.44
   ],
   [
    "of",
-   10.4,
-   10.48
+   11.52,
+   11.6
   ],
   [
    "California,",
-   10.56,
-   11.573
+   12.04,
+   12.533
   ],
   [
    "where",
-   11.627,
-   11.68
+   12.587,
+   12.64
   ],
   [
    "people",
-   11.88,
-   12.08
-  ],
-  [
-   "once",
-   12.16,
-   12.32
-  ],
-  [
-   "announced",
-   12.4,
-   12.8
-  ],
-  [
-   "a",
-   12.96,
+   12.72,
    13.04
   ],
   [
-   "state",
+   "once",
    13.12,
    13.28
   ],
   [
+   "announced",
+   13.36,
+   13.76
+  ],
+  [
+   "a",
+   13.88,
+   14.0
+  ],
+  [
+   "state",
+   14.16,
+   14.32
+  ],
+  [
    "of",
-   13.32,
-   13.36
+   14.4,
+   14.48
   ],
   [
    "their",
-   13.44,
-   13.6
+   14.56,
+   14.64
   ],
   [
    "own.",
-   13.96,
-   14.36
+   14.72,
+   15.4
   ],
   [
    "It",
-   14.4,
-   14.56
+   15.44,
+   15.52
   ],
   [
    "lasted",
-   14.72,
-   15.12
+   15.6,
+   16.08
   ],
   [
    "less",
-   15.24,
-   15.36
+   16.2,
+   16.32
   ],
   [
    "than",
-   15.48,
-   15.6
+   16.4,
+   16.48
   ],
   [
    "two",
-   15.68,
-   15.76
+   16.56,
+   16.72
   ],
   [
    "weeks.",
-   15.84,
-   16.64
+   16.88,
+   17.52
   ]
  ],
  "voice_id": "UT7AugYlxWsVdrgk7TZr",
@@ -262,7 +297,7 @@
   "use_speaker_boost": true,
   "speed": 1.08
  },
- "seconds": 16.56,
- "request_id": "M31lUj0ITPZZHabNc086",
- "made": 1798277684
+ "seconds": 17.44,
+ "request_id": "aMkhR7tDjkG2Ua7SRv3Y",
+ "made": 1798282651
 }

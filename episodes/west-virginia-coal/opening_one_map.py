@@ -49,8 +49,8 @@ def opening() -> list[list[dict]]:
 
 
 # the ending names next Sunday's film (accepted by the user, 25 Dec); facts as in episodes/northern-california: roadblock and proclamation 27 November 1941, governor 4 December, over with Pearl Harbor on 7 December
-CLOSE = ("If this story stayed with you, Michigan's Upper Peninsula is the same story written in copper, and it is the one to watch next. And next Sunday, we go to the far north of California, "
-         "where people once announced a state of their own. It lasted less than two weeks.")
+CLOSE = ("If this story stayed with you, the one to watch next is about the Ozarks, where a company once packed up its own town and moved it into the next forest. "
+         "And next Sunday, we go to the far north of California, where people once announced a state of their own. It lasted less than two weeks.")
 
 
 def script(s: dict) -> dict:

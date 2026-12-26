@@ -9,8 +9,13 @@ import {openBrowser, renderMedia, selectComposition} from '@remotion/renderer';
 const [propsPath, planPath, job, outDir] = process.argv.slice(2);
 const inputProps = JSON.parse(fs.readFileSync(propsPath, 'utf8'));
 const plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));
-const todo = job === 'all' ? plan.jobs.flat() : (plan.jobs[Number(job)] ?? []);
 fs.mkdirSync(outDir, {recursive: true});
+// A finished piece carries its final name, so one that is already there (an earlier attempt of the same job) is left alone.
+const todo = (job === 'all' ? plan.jobs.flat() : (plan.jobs[Number(job)] ?? [])).filter((p) => !fs.existsSync(path.join(outDir, `${p.key}.mp4`)));
+if (todo.length === 0) {
+	console.log('nothing left to draw');
+	process.exit(0);
+}
 const chromiumOptions = {gl: process.env.GL ?? 'swangle'};
 const t0 = Date.now();
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});

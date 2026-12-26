@@ -3,6 +3,7 @@
     python pipeline/pieces.py plan <slug> [--jobs 8] [--have parts]   -> build/<slug>/pieces.json, prints the job list for GitHub
     python pipeline/pieces.py join <slug> [--parts parts]             -> build/<slug>/video.mp4 from the pieces, checked frame by frame
     python pipeline/pieces.py keys <slug>                             -> the pieces and their keys (compare two timelines)
+    python pipeline/pieces.py prune <slug> [--parts parts]            -> old pieces leave the store once it is over STORE_GB
 
 A piece is a run of whole shots of about PIECE_SEC seconds inside one chapter. Its key is a hash of everything its frames depend on:
 the drawing code, the frame settings, its own shots, their neighbours (cross-fades, words that leave in time) and the CONTENT of every media
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REMOTION = ROOT / "remotion"
 MEDIA = REMOTION / "public" / "media"
 PIECE_SEC = 45.0
+STORE_GB = 1.6  # a film is about 0.7 GB: the one being worked on and most of the version before it
 OPTIONS = {"codec": "h264", "crf": 20, "x264Preset": "veryfast", "imageFormat": "jpeg", "jpegQuality": 88, "muted": True, "gl": "swangle"}
 CARDS = {"document", "stat", "quote", "chart", "title_card", "signs", "clock"}  # Episode.tsx: a chapter title moves off these to a later picture
 _FILE = re.compile(r"^[\w.-]+\.(json|jpg|jpeg|png|webp|mp4|webm|gif|svg|bin|f32)$", re.I)
@@ -157,9 +159,27 @@ def join(slug: str, store: Path) -> None:
     print(f"joined {len(ps)} pieces: {got} frames, {out.stat().st_size / 1e6:.0f} MB")
 
 
+def prune(slug: str, store: Path) -> None:
+    """The pieces of this film always stay; of the others the oldest go first, until the store is under STORE_GB."""
+    mine = {p["key"] for p in pieces(load(slug))}
+    for f in store.glob("*.part.mp4"):
+        f.unlink()  # a piece whose drawing was cut off
+    files = sorted(store.glob("*.mp4"), key=lambda f: f.stat().st_mtime)
+    total = sum(f.stat().st_size for f in files)
+    gone = 0
+    for f in files:
+        if total <= STORE_GB * 1e9:
+            break
+        if f.stem not in mine:
+            total -= f.stat().st_size
+            f.unlink()
+            gone += 1
+    print(f"store: {len(files) - gone} pieces, {total / 1e9:.2f} GB ({gone} old ones removed)")
+
+
 def main() -> None:
     a = argparse.ArgumentParser()
-    a.add_argument("what", choices=("plan", "join", "keys"))
+    a.add_argument("what", choices=("plan", "join", "keys", "prune"))
     a.add_argument("slug")
     a.add_argument("--jobs", type=int, default=8)
     a.add_argument("--parts", default=str(ROOT / "parts"))
@@ -168,6 +188,8 @@ def main() -> None:
         plan(o.slug, o.jobs, Path(o.parts))
     elif o.what == "join":
         join(o.slug, Path(o.parts))
+    elif o.what == "prune":
+        prune(o.slug, Path(o.parts))
     else:
         for p in pieces(load(o.slug)):
             print(p["key"], p["from"], p["to"], p["shots"])

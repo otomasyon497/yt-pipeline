@@ -1,0 +1,302 @@
+# A film drawn in pieces on several runners at once (user, 2026-12-26). render.yml stays for storyboards and stills.
+#   prepare  pictures, maps, sound, timeline, the checks; pipeline/pieces.py plans the pieces that are not in the store yet
+#   draw     each runner draws its pieces; a runner that breaks costs only its own pieces ("Re-run failed jobs" repeats just that one)
+#   join     puts the finished pieces into the store, joins them, adds the sound, checks it, publishes the release
+# The store is a cache (parts-<slug>-...): after a repair only the pieces whose pictures changed are drawn again.
+name: Film in pieces
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Episode folder name under episodes/"
+        required: true
+      runners:
+        description: "How many runners draw at the same time"
+        required: false
+        default: "10"
+
+concurrency:
+  group: film-${{ inputs.slug }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  SLUG: ${{ inputs.slug }}
+  PYTHONUNBUFFERED: "1"
+  YTP_CACHE_DIR: ${{ github.workspace }}/.cache
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      work: ${{ steps.plan.outputs.work }}
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_IMAGE_MODEL: "@cf/black-forest-labs/flux-1-schnell"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/tools
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Node dependencies
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+
+      - name: Restore asset cache
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: assets-${{ github.run_id }}
+          restore-keys: assets-
+
+      - name: Restore model cache (Kokoro + Whisper)
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v1
+
+      - name: Music library (decrypt; the repo is public, so tracks are stored encrypted)
+        env:
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+        run: |
+          if [ -n "$MUSIC_KEY" ] && [ -d music/library-enc ]; then
+            find music/library-enc -name '*.enc' | while read -r f; do
+              out="music/library/${f#music/library-enc/}"; out="${out%.enc}"
+              mkdir -p "$(dirname "$out")"
+              openssl enc -d -aes-256-cbc -pbkdf2 -pass env:MUSIC_KEY -in "$f" -out "$out"
+            done
+            echo "music library: $(find music/library -type f | wc -l) track(s)"
+          else
+            echo "music library: none (procedural beds)"
+          fi
+
+      - name: Prepare (voice, media, sound, timeline)
+        run: python pipeline/run.py prepare "$SLUG"
+
+      - name: Map sharpness check (stills of close satellite stops; stops the run if one is blurry)
+        run: |
+          python pipeline/run.py mapcheck "$SLUG"
+          if [ -s "build/$SLUG/mapcheck_frames.txt" ]; then
+            (cd remotion && node stills.mjs "../build/$SLUG/timeline.json" "../build/$SLUG/mapcheck" "$(cat ../build/$SLUG/mapcheck_frames.txt)")
+          fi
+          python tools/map_sharpness.py "build/$SLUG/mapcheck.json" "build/$SLUG/mapcheck"
+
+      - name: Names check (map names that hop, vanish or never show; never blocks)
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          (cd remotion && node labels.mjs "../build/$SLUG/timeline.json") 2>&1 | tee "build/$SLUG/labels.txt" || true
+          { echo "### Map names"; echo '```'; tail -40 "build/$SLUG/labels.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore the store of finished pieces
+        uses: actions/cache/restore@v6
+        with:
+          path: parts
+          key: parts-${{ inputs.slug }}-none
+          restore-keys: parts-${{ inputs.slug }}-
+
+      - name: Plan the pieces
+        id: plan
+        run: |
+          mkdir -p parts
+          python pipeline/pieces.py plan "$SLUG" --jobs "${{ inputs.runners }}" --parts parts > jobs.json 2> plan.txt || { cat plan.txt; exit 1; }
+          cat plan.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "jobs=$(tail -1 jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "work=work-$SLUG-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Hand the work folder to the other runners
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            build/${{ inputs.slug }}
+            remotion/public/media
+          key: ${{ steps.plan.outputs.work }}
+
+      - name: Trim asset cache (GitHub keeps 10 GB for all caches of the repository together)
+        if: always()
+        continue-on-error: true
+        run: python tools/trim_cache.py .cache
+
+      - name: Save asset cache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: .cache
+          key: assets-${{ github.run_id }}
+
+  draw:
+    needs: prepare
+    if: needs.prepare.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJson(needs.prepare.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+
+      - name: Node dependencies
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+
+      - name: Work folder
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            build/${{ inputs.slug }}
+            remotion/public/media
+          key: ${{ needs.prepare.outputs.work }}
+          fail-on-cache-miss: true
+
+      - name: Pieces this job finished in an earlier attempt
+        if: github.run_attempt != '1'
+        run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n "part-${{ matrix.job }}" -D parts || true
+
+      - name: Draw
+        working-directory: remotion
+        run: node pieces.mjs "../build/$SLUG/timeline.json" "../build/$SLUG/pieces.json" "${{ matrix.job }}" ../parts
+
+      - name: Keep what is finished
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.job }}
+          path: |
+            parts/*.mp4
+            !parts/*.part.mp4
+          overwrite: true
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: ignore
+
+  join:
+    needs: [prepare, draw]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write  # the finished film as a release (the PC downloads and deletes it)
+      actions: write   # deletes the pieces' artifacts and old stores
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/tools
+
+      - name: Work folder
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            build/${{ inputs.slug }}
+            remotion/public/media
+          key: ${{ needs.prepare.outputs.work }}
+          fail-on-cache-miss: true
+
+      - name: Pieces from the store
+        uses: actions/cache/restore@v6
+        with:
+          path: parts
+          key: parts-${{ inputs.slug }}-none
+          restore-keys: parts-${{ inputs.slug }}-
+
+      - name: Pieces drawn now
+        if: needs.prepare.outputs.jobs != '[]'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+
+      - name: Take out pieces no film uses any more
+        run: mkdir -p parts && python pipeline/pieces.py prune "$SLUG" --parts parts
+
+      - name: Save the store
+        id: store
+        uses: actions/cache/save@v6
+        with:
+          path: parts
+          key: parts-${{ inputs.slug }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Join the pieces
+        run: python pipeline/pieces.py join "$SLUG" --parts parts
+
+      - name: Finalize (add the sound, collect outputs)
+        run: python pipeline/run.py finalize "$SLUG"
+
+      - name: Restore earshot model cache
+        id: earshot_cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.cache/earshot
+          key: earshot-0.4.1-v1
+
+      - name: Sound check (earshot, runner CPU; never blocks the release)
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          EARSHOT_THREADS: "4"
+        run: |
+          OUT="out/$SLUG"
+          earshot measure "$OUT/final.mp4" --out "$OUT/sound_measure.json" | tee "$OUT/sound_measure.txt"
+          earshot timeline "$OUT/final.mp4" --out "$OUT/sound_timeline.json" > "$OUT/sound_timeline.txt"
+          earshot sheet "$OUT/final.mp4" -o "$OUT/sound_sheet.png"
+          head -c 3000 "$OUT/sound_timeline.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save earshot model cache
+        if: always() && steps.earshot_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.cache/earshot
+          key: earshot-0.4.1-v1
+
+      - name: Publish the release (the PC downloads it from there)
+        run: |
+          TAG="ep-$SLUG-$GITHUB_RUN_ID"
+          OUT="out/$SLUG"
+          cp "$OUT/final.mp4" "$OUT/$SLUG.mp4"
+          START=$(date -d "$(gh run view "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --json createdAt -q .createdAt)" +%s)
+          MIN=$(( ( $(date +%s) - START ) / 60 + 1 ))
+          SIZE=$(du -m "$OUT/final.mp4" | cut -f1)
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT/final.mp4" | cut -d. -f1)
+          {
+            echo "Episode: $SLUG"
+            echo "Video: ${DUR} s, ${SIZE} MB. Time from start to publish: about ${MIN} min."
+          } > notes.md
+          cp "build/$SLUG/timeline.json" "$OUT/timeline.json"
+          cp "build/$SLUG/labels.txt" "$OUT/labels.txt" 2>/dev/null || true
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" "$OUT/$SLUG.mp4" "$OUT/youtube.txt" "$OUT/credits.txt" "$OUT/timeline.json" $(ls "$OUT"/captions.en.srt "$OUT"/sound_* "$OUT"/labels.txt 2>/dev/null) --prerelease --title "$SLUG $(date -u +%F)" --notes-file notes.md
+          echo "Release: $TAG (${DUR} s, ${SIZE} MB, ${MIN} min)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Delete the pieces' artifacts, the work folder and older stores (public repository, 10 GB of caches)
+        continue-on-error: true
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --paginate -q '.artifacts[].id' | while read -r id; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+          gh cache list -R "$GITHUB_REPOSITORY" --key "work-$SLUG-" --limit 50 --json id -q '.[].id' | while read -r id; do gh cache delete "$id" -R "$GITHUB_REPOSITORY"; done
+          gh cache list -R "$GITHUB_REPOSITORY" --key "parts-$SLUG-" --limit 50 --sort created_at --order desc --json id -q '.[1:][].id' | while read -r id; do gh cache delete "$id" -R "$GITHUB_REPOSITORY"; done

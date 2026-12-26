@@ -1,0 +1,69 @@
+{
+ "view": {
+  "lon": -82.25,
+  "lat": 38.92,
+  "span": 9.6
+ },
+ "subject": [
+  {
+   "file": "county_wyoming.geojson"
+  }
+ ],
+ "second": [
+  {
+   "file": "wv_state.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "dim": 0.55,
+ "border": 4.0,
+ "words": [
+  {
+   "t": "10 OWNERS",
+   "c": "white"
+  },
+  {
+   "t": "HELD 76%",
+   "c": "white",
+   "box": "red"
+  }
+ ],
+ "style": "box",
+ "words_at": [
+  0.03,
+  0.1
+ ],
+ "size": 112,
+ "turn": 0,
+ "arrow": {
+  "from": [
+   0.19,
+   0.5
+  ],
+  "to": [
+   0.532,
+   0.815
+  ],
+  "bend": 0.35,
+  "color": "white",
+  "width": 44
+ },
+ "more": [
+  {
+   "words": [
+    {
+     "t": "WYOMING COUNTY, WV",
+     "c": "black"
+    }
+   ],
+   "style": "paper",
+   "words_at": [
+    0.655,
+    0.86
+   ],
+   "size": 40,
+   "turn": 0
+  }
+ ]
+}

@@ -20,10 +20,12 @@ LAST = "The first reason is the one you can see from space: the shape of the lan
 
 
 def opening() -> list[list[dict]]:
-    miners = {"photo": "File:Miners at the wash house ready for work. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell County, West Virginia. - NARA - 540798.jpg",
-              "at": GARY, "where": [-84.35, 39.55], "width": 0.36, "caption": "Miners ready for work, Gary, 1946", "keep": True}
-    lewis = {"photo": "File:John L. Lewis at United Mine Workers Convention LCCN2016878172.tif", "at": WASHINGTON, "where": [-83.9, 39.3], "width": 0.30, "restore": True,
-             "caption": "John L. Lewis, the union's president, 1938", "keep": True}
+    # two photographs the film does not use anywhere else
+    miners = {"photo": "File:Miners going into lamp house to get their safety lamps. U.S. Coal and Coke Company, Gary Mines, Gary, McDowell... - NARA - 540799.jpg",
+              "at": GARY, "where": [-84.35, 39.55], "width": 0.36, "crop": [0.03, 0.16, 0.955, 0.90], "caption": "Miners going for their lamps, Gary, August 1946", "keep": True}
+    lewis = {"photo": "File:Cameramen set stage for John L. Lewis before senate committee. Washington, D.C., Nov. 30. Amid the flashes of cameramen and while Senators listened attentively, "
+                      "CIO head John L. Lewis today LCCN2016874446.jpg",
+             "at": WASHINGTON, "where": [-83.9, 39.3], "width": 0.34, "crop": [0.10, 0.06, 0.90, 0.70], "caption": "John L. Lewis, the miners' union president, 1938", "keep": True}
     red = f"{WV}@red"  # the same outline from the first second to the end: it never draws itself twice
     one = [{"type": "map", "at": 0, "map": {"cut": True, "steps": [
         {"view": view(-80.4, 38.85, 13.0), "highlight": [red]},

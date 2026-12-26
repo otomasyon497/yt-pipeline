@@ -12,7 +12,7 @@ spec.json (paths of shapes and cut-outs are relative to episodes/<slug>/):
      "subject": [{"file": "up.geojson"}], "clip": "land",         # as tools/cover_map.py
      "mode": "glow" | "slab",                                     # the region lit on the map, or lifted out of it
      "dim": 0.0,                                                  # 0..1: how far the ground around the region sinks back
-     "tilt": {"squeeze": 0.72, "turn": -6, "lift": 120, "at": [0.5, 0.5], "scale": 1.0},   # slab only
+     "tilt": {"squeeze": 0.72, "turn": -6, "lift": 120, "at": [0.5, 0.5], "scale": 1.0, "rock": "copper" | "coal"},   # slab only
      "people": {"file": "covers-new/x.png", "height": 700, "at": [0, 24], "flip": false},   # RGBA cut-out, px at 1280 x 720
      "words": [{"t": "WHO GOT", "c": "white"}, {"t": "RICH?", "c": "red"}],
      "style": "paper" | "box" | "plain", "words_at": [0.5, 0.05], "size": 120, "turn": -3,
@@ -242,10 +242,15 @@ def spread(a: np.ndarray, sigma: float) -> np.ndarray:
 
 
 @functools.lru_cache(2)
-def rock(depth: int, width: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """The block's side as a texture (depth below its top, map x): strata, veins of copper, the sparks in them."""
+def rock(depth: int, width: int, kind: str = "copper") -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The block's side as a texture (depth below its top, map x): strata, veins of copper (or flat seams of coal), the sparks in them."""
     n1, n2, n3 = (noise((depth + 1, width), c * SS, seed, o) for c, seed, o in ((150, 3, 5), (60, 8, 5), (14, 21, 4)))
     hh = np.linspace(0, 1, depth + 1)[:, None]
+    if kind == "coal":  # beds of sandstone and shale, black seams between them: a little wavy, of uneven thickness
+        y = hh + (n1 - 0.5) * 0.10
+        stone = 0.30 + 0.07 * np.sin(y * 34 * math.pi) + 0.05 * np.sin(y * 91 * math.pi) + 0.16 * (n3 - 0.5)
+        seam = sum(smooth(d + 0.010, d - 0.004, np.abs(y - c) + (n2 - 0.5) * 0.03) for c, d in ((0.15, 0.036), (0.35, 0.052), (0.56, 0.034), (0.78, 0.060)))
+        return tuple(a.astype(np.float32) for a in (stone, np.clip(seam, 0, 1), smooth(0.66, 0.80, n3) * np.clip(seam, 0, 1)))
     bands = 0.5 + 0.5 * np.sin((hh * 9 + n1 * 3.2) * math.pi * 2)
     stone = 0.13 + 0.13 * bands + 0.16 * (n3 - 0.5)
     ridge = 1 - np.abs(2 * n2 - 1)
@@ -279,6 +284,7 @@ def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.nd
     full = int(tilt.get("lift", 120) * SS)
     lift = max(2, int(full * rise) // 2 * 2)
     warm, metal = np.asarray((0.9, 0.32, 0.06), np.float32), np.asarray((1.0, 0.50, 0.20), np.float32)
+    coal = tilt.get("rock") == "coal"
     canvas = base * (1 - 0.25 * glow) + np.asarray((1.0, 0.42, 0.08), np.float32) * glow * 0.75 * fire
     # the side: under every point the lowest edge of the region within reach tells how deep in the block the point lies
     ys, xs = np.nonzero(mk > 0.5)
@@ -288,7 +294,7 @@ def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.nd
     last = np.maximum.accumulate(np.where(own > 0.5, rows, -1), axis=0)[np.minimum(rows[:, 0] + lift, r1 - r0 - 1)]
     k = np.clip(last - rows, 0, lift)
     side = ndi.maximum_filter1d(own, lift + 1, axis=0, origin=-(lift // 2)) * (last >= rows)
-    stone, vein, spark = rock(full, int(scene["img"].width * sc) + 2)
+    stone, vein, spark = rock(full, int(scene["img"].width * sc) + 2, tilt.get("rock", "copper"))
     deep = lift - k
     tx = np.clip(((m[0] * (cols + c0) + m[1] * (last + r0) + m[2]) * sc).astype(int), 0, stone.shape[1] - 1)
     soft = ndi.gaussian_filter(own, 5 * SS)
@@ -298,6 +304,9 @@ def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.nd
     t = (k / full)[..., None].astype(np.float32)
     v, sp = (vein[deep, tx] * min(1.0, fire))[..., None], (spark[deep, tx] * fire)[..., None]
     colour = (stone[deep, tx] * face)[..., None] * np.asarray((1.05, 0.86, 0.74), np.float32) * (0.75 + 0.55 * t) * 1.5 + warm * np.exp(-t * 4.0) * 0.55 * fire
+    if coal:  # black, with a cold glint; it gives no light of its own
+        colour = colour * (1 - v) + np.asarray((0.020, 0.021, 0.026), np.float32) * v + sp * np.asarray((0.20, 0.22, 0.26), np.float32) * face[..., None]
+        v, sp = v * 0, sp * 0
     colour = colour * (1 - v) + metal * 1.05 * v + sp * np.asarray((0.5, 0.62, 0.50), np.float32)
     part = (slice(r0, r1), slice(c0, c1))
     canvas[part] += (colour - canvas[part]) * side[..., None]

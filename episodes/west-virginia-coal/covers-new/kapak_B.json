@@ -1,0 +1,64 @@
+{
+ "view": {
+  "lon": -80.2,
+  "lat": 39.0,
+  "span": 15.0,
+  "size": [
+   3840,
+   2880
+  ]
+ },
+ "subject": [
+  {
+   "file": "wv_state.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "slab",
+ "dim": 0.8,
+ "top": "green",
+ "tilt": {
+  "squeeze": 0.72,
+  "turn": -4,
+  "lift": 140,
+  "at": [
+   0.61,
+   0.7
+  ],
+  "scale": 1.12,
+  "rock": "coal"
+ },
+ "words": [
+  [
+   {
+    "t": "WHOSE",
+    "c": "white"
+   },
+   {
+    "t": "COAL?",
+    "c": "yellow"
+   }
+  ]
+ ],
+ "style": "plain",
+ "words_at": [
+  0.03,
+  0.0
+ ],
+ "size": 140,
+ "turn": 0,
+ "arrow": {
+  "from": [
+   0.15,
+   0.33
+  ],
+  "to": [
+   0.352,
+   0.86
+  ],
+  "bend": 0.38,
+  "color": "white",
+  "width": 42
+ },
+ "main": true
+}

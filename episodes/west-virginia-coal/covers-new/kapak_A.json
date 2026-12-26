@@ -1,0 +1,60 @@
+{
+ "view": {
+  "lon": -83.35,
+  "lat": 39.87,
+  "span": 12.9
+ },
+ "subject": [
+  {
+   "file": "wv_state.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "dim": 0.35,
+ "border": 4.5,
+ "people": {
+  "file": "covers-new/madenci.png",
+  "height": 716,
+  "at": [
+   -26,
+   14
+  ],
+  "gamma": 0.74,
+  "colour": 1.0,
+  "warm": 0.55,
+  "grain": 0.8
+ },
+ "words": [
+  {
+   "t": "WHO OWNS",
+   "c": "black"
+  },
+  {
+   "t": "THE HILLS?",
+   "c": "red",
+   "k": 1.12
+  }
+ ],
+ "style": "paper",
+ "words_at": [
+  0.545,
+  0.02
+ ],
+ "size": 82,
+ "turn": -2,
+ "arrow": {
+  "from": [
+   0.55,
+   0.385
+  ],
+  "to": [
+   0.7,
+   0.575
+  ],
+  "bend": 0.4,
+  "color": "white",
+  "width": 34
+ },
+ "main": true
+}

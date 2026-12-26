@@ -51,3 +51,15 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - INSTAGRAM done: Videos\yt-pipeline\instagram\ozarks\ (8 stories, 3 reels with narration, 8 slides), texts in docs/instagram-2027.json ids "3-..." (link PENDING until the upload; tools/ig_series.py OZARKS_VIDEO too).
 - COMMUNITY texts: community.md (four posts; the Toledo teaser quiz of 27 Dec 20:00 TR belongs to the swap as well).
 - Open question to the user (asked ~13:50): may Michigan's 12 planned Instagram pieces be deleted for good? Without an answer: "Hikayeyi yeniden planla" to a late date.
+
+## State 26 December, 15:20 (Turkish time)
+- On-screen texts checked by the independent checker (14 corrections, all worked in; commit be6abee). episode_check: "OK, ready to render"; names: every name stands still.
+- NEW: pipeline/maps.py `cached_block`: a finished map is kept in .cache/blocks and taken from there while nothing it is made of has changed (proved: same files, same result; one frame longer = made again).
+- GitHub: film.yml run 51946458207 = first whole film (cold: about 1.5-2 h); photo test 51944112958. A second film.yml run after repairs draws only changed pieces.
+- Local prepare restarted 15:18 (fills the block store); log build/oz_prepare.txt. Then stills: build/kare_ciz.sh.
+
+## State 26 December, 15:37 (Turkish time)
+- Photo test: 24 of 26 fine on the runner; two_men and lena refused (0.59): the reunion scene (P26) now uses sailboat 1973, foodline, a board embrace + wall, the roll-call card, candles.
+- film.yml run 51948626720 (commit d65c7be) = the first whole film; the two runs before it were cancelled on purpose (their rebuilt photos are in the asset cache).
+- The user was told at 15:20: film expected this evening, three covers, 0.3.3, the week's shares ready; question about Michigan's 12 Instagram pieces asked again (no answer yet).
+- Next: local prepare ends (build/oz_prepare.txt) -> stills with build/kare_ciz.sh (all shots, three lists) -> repairs -> second film.yml run (only changed pieces) -> join check (24 frames around every join) -> fetch, tell the user the place and the measured time.

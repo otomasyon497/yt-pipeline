@@ -36,6 +36,7 @@ GRANDIN, WEST_EM, EMINENCE, DONIPHAN, VAN_BUREN = pin("Grandin", *GR), pin("West
 SAINT_LOUIS = pin("St. Louis", *STL)
 REG, REGQ, CORE = f("ozark_region", "accent", False), f("ozark_region", "accent"), f("ozark_core")
 IRISH, IRISHQ = f("irish_wilderness", "accent", False), f("irish_wilderness", "accent")
+LAKES, NORF, LOZ = f("ozark_lakes", "blue"), f("lake_norfork", "blue"), f("lake_ozarks", "blue")  # made by dams: on the height relief a lake is only there when it is drawn
 MOVED = [GR, (-90.90, 36.93), (-91.02, 37.0), (-91.18, 37.08), WE]  # from the old mill to the new one
 ic = lambda name, lon, lat, icon, tint: place(name, lon, lat, "", "site", icon, tint)
 T = "Who emptied the middle?"
@@ -48,14 +49,17 @@ NAME = [word("The Ozarks", -93.0, 37.6)]
 P("P0",
   satm(0, {"view": WIDE(16.2), "highlight": [REGQ], "places": NAME},
        step("middle of the Ozarks", view=WIDE(15.7), highlight=[REGQ, CORE], places=NAME),
-       step("for their lakes,", view=WIDE(15.4), places=NAME, cards=[card("lake_dam", (-92.6247, 38.2036), (-97.3, 39.3), 0.23, "The Lake of the Ozarks, Missouri")]),
+       step("for their lakes,", view=WIDE(15.4), highlight=[REGQ, CORE, LAKES], places=NAME, cards=[card("lake_dam", (-92.6247, 38.2036), (-97.3, 39.3), 0.23, "The Lake of the Ozarks, Missouri")]),
        step("their caves and", view=WIDE(15.1), places=NAME, cards=[card("cave_color", (-92.18, 35.96), (-87.6, 35.45), 0.22, "Blanchard Springs Caverns, Arkansas")]),
        step("their music shows.", view=WIDE(14.8), places=NAME, cards=[card("show", BRANSON, (-97.3, 35.55), 0.23, "A show theater in Branson, Missouri")]),
-       step("But in 1909, a", clear=True, view=near(-91.08, 36.99, 1.75), places=[GRANDIN], callouts=[call(-90.52, 36.99, "1909", "THE TOWN IS PACKED UP")]),
-       step("took many of the", places=[GRANDIN, WEST_EM], routes=[way(MOVED, "", "accent", 3.0)]),
+       step("But in 1909, a", clear=True, view=near(-91.08, 36.99, 1.75), places=[GRANDIN], callouts=[call(-90.52, 36.94, "1909", "THE TOWN IS PACKED UP")]),
+       step("up its sawmill, took", places=[GRANDIN], cards=[card("mill", GR, (-91.655, 36.92), 0.26, "The company's mill in Grandin, 1903")]),
+       step("took many of the", places=[GRANDIN, WEST_EM], routes=[way(MOVED, "", "accent", 3.0)], cards=[card("houses", GR, (-90.53, 37.215), 0.23, "Company houses in Grandin, about 1910")]),
        step("Fifty years before that,", clear=True, view=near(-91.13, 36.745, 0.8), highlight=[IRISH], callouts=[call(-90.90, 36.80, "40 FAMILIES", "FROM IRELAND, 1859")]),
        step("every one of them", clear=["callout"], highlight=[IRISH], callouts=[call(-90.90, 36.80, "GONE", "A FEW YEARS LATER", "red")]),
-       step("And before one of", clear=True, view=near(-92.13, 36.36, 1.05), callouts=[call(-91.86, 36.30, "26 CEMETERIES", "MOVED BEFORE THE WATER CAME")]), names=True))
+       step("And before one of", clear=True, view=near(-92.13, 36.405, 1.05)),
+       step("those pretty lakes could", highlight=[NORF]),
+       step("twenty-six cemeteries had to", highlight=[NORF], callouts=[call(-91.85, 36.36, "26 CEMETERIES", "MOVED BEFORE THE WATER CAME")]), names=True))
 P("P1",
   satm(0, {"clear": True, "view": near(-92.0, 36.95, 11.8), "highlight": [REGQ, CORE]},
        step("The answer is somewhere", highlight=[REGQ, CORE], callouts=[call(-97.0, 38.3, "WHO?", "ONE MAP, MANY ANSWERS")]), cut=False, names=True),
@@ -85,7 +89,8 @@ P("P4",
   signs("So somebody must have", [sg(**WAR, at="The first time, it")], T, 4))
 # ================================================================== 2. Forty Families from Ireland
 P("P5",
-  satm(0, v(near(-91.19, 36.74, 0.62), highlight=[IRISH]), sat=True),  # the forest itself has to be seen
+  satm(0, {"view": near(-91.35, 36.98, 3.3), "highlight": [f("core_river")]},  # out of the hole of chapter 1 down into the forest
+       step("called the Irish Wilderness,", view=near(-91.19, 36.74, 0.95), highlight=[f("core_river"), IRISH])),
   ph("and the name is", "pine_rocky", None),
   ph("a young priest named", "hogan", "John Hogan, in later years"),
   ph("His church was full", "stlouis", "St. Louis, Front Street, an old print"),
@@ -101,7 +106,8 @@ P("P6",
   clip("They cut down trees,", "cutting down trees, splitting rails, burning brushwood, making fences, grubbing roots and stumps, building houses, digging wells, opening roads",
        "cutting down trees, splitting rails", "John Hogan, On the Mission in Missouri, 1892"),
   ph("and in the middle", "villines_house", "A log house in Boxley Valley, Arkansas"),
-  satm("By the spring of", v(near(-91.185, 36.735, 0.42), callouts=[call(-91.185, 36.76, "40 FAMILIES", "SPRING 1859")])))
+  satm("By the spring of", v(near(-91.185, 36.735, 0.12), date=A22),
+       step("about forty families had", view=near(-91.185, 36.735, 0.085), date=A22, callouts=[call(-91.185, 36.7475, "40 FAMILIES", "SPRING 1859")])))
 P("P7", ph(0, "skyline", None), ph("Would you go, or", "fall_wide", None), ask=("Would you go, or", "Would you go, or stay in the city?"))
 P("P8",
   satm(0, v(near(-90.95, 36.9, 3.6), highlight=[IRISHQ]),
@@ -141,7 +147,7 @@ P("P12",
 P("P13",
   ph(0, "rings", "A shortleaf pine, 1915"),
   ph("and an empty town", "rush_store", "Rush, Arkansas, an old mining town"),
-  satm("In Grandin, it happened", v(near(GR[0] + 0.004, GR[1] + 0.002, 0.052), date=A22), year=1909),
+  satm("In Grandin, it happened", v(near(GR[0] + 0.004, GR[1] + 0.002, 0.052), date=A22, places=[GRANDIN])),
   clip("the company \"literally packed", "In early autumn 1909, the lumber company literally packed up the Grandin mill and moved it to a site one mile west of Eminence",
        "literally packed up the Grandin mill", HRS),
   satm("and set it down", v(near(-91.09, 36.99, 1.3), places=[GRANDIN, WEST_EM], routes=[way(MOVED, "", "accent", 2.6)]),
@@ -200,8 +206,8 @@ P("P20",
   chart("Before that, a third", "Forest that burned in a year", "%", [("Before the national forest", 33), ("After", 1)], HRS, reveal=["Soon, it was one"], highlight=0))
 P("P21",
   satm(0, v(near(-90.9, 37.03, 2.9), highlight=[f("core_river"), f("forest_river", "green")])),
-  clip("and it says so", "Moreover, the U.S. Forest Service moved many people, as the rate of population decline was fastest in those townships within the new national forests.",
-       "moved many people", HRS),
+  over(clip("and it says so", "Moreover, the U.S. Forest Service moved many people, as the rate of population decline was fastest in those townships within the new national forests.",
+            "moved many people", HRS), "bare_woods"),
   ph("and no places emptied", "foundation", "An old foundation in the Mark Twain National Forest"))
 P("P22",
   satm(0, v(near(-92.1, 38.0, 7.4), places=[SAINT_LOUIS, pin("Kansas City", *KC)]),
@@ -222,11 +228,12 @@ P("P23",
 P("P24", signs(0, [sg(**WAR, at="There was a war,"), sg(**MILL, at="a sawmill, the fires,"), sg(**FIRES, at="the fires, and then"), sg(**FOREST, at="the government with its"), sg(**WATER, at="wanted the valleys, and")], T, 0),
   ph("they were going to", "fog_lake", None))
 # ================================================================== 6. The Roll Call
+OSAGE = json.loads((HERE / "geo" / "osage.json").read_text(encoding="utf-8"))  # as it runs under the lake
 OLD, NEWLC, CAMDENTON = pin("Old Linn Creek", -92.745, 38.065), pin("Linn Creek", -92.7113, 38.0378), pin("Camdenton", -92.7446, 38.0081)
 P("P25",
-  ph(0, "dragon", None),
-  satm("It is called the", v(near(-92.8, 38.13, 1.2)),
-       step("because until 1931, there", callouts=[call(-92.45, 37.93, "1931", "THE LAKE FILLS UP", "blue")])),
+  ph(0, "lake_iss", "Seen from the International Space Station, 2021"),
+  satm("It is called the", {"view": near(-92.93, 38.16, 1.35), "highlight": [LOZ]},
+       step("because until 1931, there", clear=["highlight"], routes=[way(OSAGE, "OSAGE RIVER", "blue", 2.6)], callouts=[call(-92.68, 37.95, "UNTIL 1931", "NO LAKE HERE AT ALL")])),
   satm("Down at the bottom", v(near(-92.74, 38.075, 0.4), places=[OLD])),
   ph("When a power company", "dam1930", "Bagnell Dam, October 1930", now={"lon": -92.6247, "lat": 38.2036, "span": 0.09, "then": "1930", "label": "THE DAM TODAY", "at": "the town was cleared"}),
   satm("up on dry land.", v(near(-92.72, 38.04, 0.3), places=[OLD, NEWLC, CAMDENTON])))
@@ -235,18 +242,19 @@ P("P26",
   ph("But in June of", "sailboat", None, year=1973),
   ph("the people of old", "foodline", "The reunion of old Linn Creek"),
   board("they hugged each other,", ("embrace", "OLD FRIENDS"), ("wall", "OLD PHOTOGRAPHS", "and they looked at")),
-  clip("with the names of", "A roll was called off all those who had been natives of the town and who had died since the last reunion. There were 83", "There were 83", "US National Archives, June 1973"),
+  over(clip("with the names of", "A roll was called off all those who had been natives of the town and who had died since the last reunion. There were 83", "There were 83", "US National Archives, June 1973"), "two_men"),
   ph("For each one of", "candles", None))
 P("P27",
-  satm(0, v(near(-92.25, 36.33, 0.98)),
-       step("about four hundred landowners", callouts=[call(-92.55, 36.19, "400", "LANDOWNERS")]),
-       step("and some twenty-six cemeteries", callouts=[call(-92.55, 36.19, "400", "LANDOWNERS"), call(-91.96, 36.42, "26", "CEMETERIES", "red")])),
+  satm(0, {"view": near(-92.2, 36.43, 1.4)},
+       step("even the dead had", view=near(-92.2, 36.41, 1.0), highlight=[NORF]),
+       step("about four hundred landowners", highlight=[NORF], callouts=[call(-92.54, 36.30, "400", "LANDOWNERS")]),
+       step("and some twenty-six cemeteries", highlight=[NORF], callouts=[call(-92.54, 36.30, "400", "LANDOWNERS"), call(-91.93, 36.43, "26", "CEMETERIES", "red")])),
   ph("If they had wanted", "norfork", None, from_map=[-92.24, 36.34]),
   ask=("would you have taken", "Take the money, or stay?"))
 P("P28",
-  satm(0, v(near(-92.6, 36.95, 11.4), highlight=[REGQ, CORE]),
-       step("The Arkansas county around", highlight=[CORE, f("county_baxter", "alt")], callouts=[call(-96.6, 36.2, "4.6 TIMES", "BAXTER COUNTY", "teal")], arrows=[arrow((-95.1, 36.2), (-92.7, 36.25), "alt", None, -0.08)]),
-       step("and Camden County, with", highlight=[CORE, f("county_baxter", "alt"), f("county_camden", "alt")],
+  satm(0, v(near(-92.6, 36.95, 11.4), highlight=[REGQ, CORE, LAKES]),
+       step("The Arkansas county around", highlight=[CORE, LAKES, f("county_baxter", "alt")], callouts=[call(-96.6, 36.2, "4.6 TIMES", "BAXTER COUNTY", "teal")], arrows=[arrow((-95.1, 36.2), (-92.7, 36.25), "alt", None, -0.08)]),
+       step("and Camden County, with", highlight=[CORE, LAKES, f("county_baxter", "alt"), f("county_camden", "alt")],
             callouts=[call(-96.6, 36.2, "4.6 TIMES", "BAXTER COUNTY", "teal"), call(-96.6, 38.3, "3.4 TIMES", "CAMDEN COUNTY", "teal")], arrows=[arrow((-95.1, 38.3), (-93.2, 38.05), "alt", None, 0.08)])),
   ph("The water drove out", "sailboat", "The Lake of the Ozarks, 1973"))
 P("P29",
@@ -267,7 +275,7 @@ P("P31",
   satm(0, v(near(-91.3, 37.21, 0.66), routes=[way(RIV, "CURRENT RIVER", "blue", 2.4)]),
        step("and right here, at", places=[DAM], routes=[way(RIV, "CURRENT RIVER", "blue", 2.4)]),
        step("a hundred and seven", places=[DAM], routes=[way(RIV, "CURRENT RIVER", "blue", 2.4)], callouts=[call(-91.08, 37.27, "107 FEET", "THE PLANNED DAM", "red")]),
-       step("An even bigger one", clear=True, view=near(-90.95, 36.9, 1.5), places=[DAM, DONIPHAN])),
+       step("An even bigger one", clear=True, view=near(-91.15, 37.03, 2.05), places=[DAM, DONIPHAN], routes=[way(RIVER, "", "blue", 1.4)])),
   satm("Everything that you see", {"view": near(-91.31, 37.205, 0.54)},
        step("along these banks would", highlight=[LAKEB]),
        step("on the bottom of", highlight=[LAKEB], callouts=[call(-91.16, 37.30, "THE LAKE", "OUR CALCULATION, USGS HEIGHTS", "blue")])),
@@ -276,8 +284,8 @@ P("P32",
   satm(0, v(near(-84.2, 38.2, 15.5), places=[pin("Washington", -77.0369, 38.9072)]),
        step("and he spoke out", places=[pin("Washington", -77.0369, 38.9072)], arrows=[arrow((-77.9, 38.85), (-90.7, 37.3), "red", "AGAINST THE DAM", 0.12)])),
   ph("He knew what would", "onsr_boats", None),
-  satm("In 1950, the plan", {"view": near(-91.31, 37.2, 0.6), "highlight": [LAKEB]},
-       step("was dropped, and in", clear=True, callouts=[call(-91.31, 37.32, "DROPPED", "1950", "red")]),
+  satm("In 1950, the plan", {"view": near(-91.22, 37.16, 1.1), "highlight": [LAKEB]},
+       step("was dropped, and in", clear=True, routes=[way(RIV, "", "blue", 1.4)], callouts=[call(-90.96, 37.33, "DROPPED", "1950", "red")]),
        step("Congress put the river", clear=True, view=near(-91.15, 37.12, 1.5), highlight=[f("riverways", "accent")], callouts=[call(-90.68, 37.33, "1964", "UNDER PROTECTION")])),
   ph("Eight years later, the", "bigbluff", "The Buffalo River, Arkansas"))
 P("P33",
@@ -295,20 +303,20 @@ P("P34",
   ph("something much bigger comes", "elk_field", None))
 # ================================================================== 8. Catfish for Elk
 WEST = near(-99.4, 37.6, 18.0)
-BUFFALO, COLORADO = pin("Buffalo River", -93.15, 36.0), pin("Colorado", -106.3, 38.9)
+BUFFALO = pin("Buffalo River", -93.15, 36.0)
 P("P35",
   ph(0, "elk_hero", None),
   ph("The last wild ones", "buffalo_fall", None),
   satm("But a man named", v(WEST, places=[BUFFALO]),
-       step("he liked to hunt", places=[BUFFALO, COLORADO], arrows=[arrow((-94.2, 36.25), (-105.5, 38.7), "accent", "ELK HUNTS", -0.12)])),
+       step("he liked to hunt", places=[BUFFALO], arrows=[arrow((-94.2, 36.25), (-105.5, 38.7), "accent", "ELK HUNTS", -0.12)])),
   board("So in 1981, a", ("elk_colorado", "COLORADO SENDS ELK"), ("harvest", "ARKANSAS PAYS IN FISH", "and Arkansas would pay")),
-  satm("Jones and his friends", v(near(-99.3, 37.7, 18.6), places=[BUFFALO, COLORADO], routes=[way([(-93.15, 36.0), (-97.3, 37.4), (-101.5, 38.1), (-106.3, 38.9)], "", "accent", 3.4)]),
-       step("a hundred and twelve", places=[BUFFALO, COLORADO], callouts=[call(-97.2, 35.0, "112 ELK", "1981 TO 1985", "gold")])),
+  satm("Jones and his friends", v(near(-99.3, 37.7, 18.6), places=[BUFFALO], routes=[way([(-93.15, 36.0), (-97.3, 37.4), (-101.5, 38.1), (-106.3, 38.9)], "", "accent", 3.4)]),
+       step("a hundred and twelve", places=[BUFFALO], callouts=[call(-97.2, 35.0, "112 ELK", "1981 TO 1985", "gold")])),
   over(stat("Now there are about", "ABOUT 450", "elk in Arkansas", "Arkansas Game and Fish Commission"), "elk_winter"),
   ph("evenings, the cars line", "sunrise", None))
 P("P36",
   satm(0, {"layer": "night", "view": near(-87.4, 37.2, 11.5)}, step("from Kentucky, after a", layer="night", routes=[way([(-83.7, 36.8), (-86.6, 36.95), (-88.9, 36.95), (-91.15, 37.06)], "TWELVE HOURS", "accent", 4.0)])),
-  satm("And when the state", {"layer": "day", "view": near(-91.1, 37.1, 2.7)},
+  satm("And when the state", {"layer": "day", "view": near(-91.1, 37.1, 3.1), "highlight": [CORE]},
        step("it chose a piece", highlight=[f("county_shannon", "accent", False), f("county_carter", "accent", False), f("county_reynolds", "accent", False)])),
   ph("The forest has closed", "lake_forest", None),
   over(stat("deer in Missouri have", "1,000,000+", "deer in Missouri today", "Missouri Department of Conservation"), "deer_fog"),

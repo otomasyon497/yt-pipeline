@@ -3,6 +3,7 @@ import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
 import {body, clamp01, colors, easeOut, serif} from '../theme';
 import type {BackdropSpec, DocSpec} from '../types';
 import {CardGround} from '../components/Backdrop';
+import {CardDrift} from '../components/CardDrift';
 
 const MARKER = 'rgba(255, 196, 36, 0.48)';
 const INK = '#1b2232';
@@ -94,6 +95,8 @@ const Clipping: React.FC<{doc: DocSpec; backdrop?: BackdropSpec | null}> = ({doc
 		// Centre about 580 px down: clear of a question card (top right) and of the captions (below ~880).
 		<AbsoluteFill style={{backgroundColor: colors.bg}}>
 			<CardGround backdrop={backdrop} glow="radial-gradient(ellipse at 50% 45%, rgba(245,166,35,0.08), transparent 65%)" />
+			{/* The paper eases slowly like every other card: it stood still for 4 and 5 s in the first Ozarks film (8:57, 11:04). */}
+			<CardDrift>
 			<AbsoluteFill style={{justifyContent: 'center', alignItems: backdrop?.side ? 'flex-start' : 'center', paddingTop: 140, paddingBottom: 60, paddingLeft: backdrop?.side ? 110 : 0}}>
 			<div
 				style={{
@@ -129,6 +132,7 @@ const Clipping: React.FC<{doc: DocSpec; backdrop?: BackdropSpec | null}> = ({doc
 				<div style={{fontFamily: body, fontWeight: 500, fontSize: 26, color: PAPER_MUTED, marginTop: 30}}>{`— ${doc.source}`}</div>
 			</div>
 			</AbsoluteFill>
+			</CardDrift>
 		</AbsoluteFill>
 	);
 };

@@ -1,5 +1,8 @@
 # ozarks - fact-check
 
+**Checked as a whole, not row by row (26 December 2026):** an independent reader went through every sentence of the narration (21 findings) and through all 313 on-screen texts, charts and map labels (14 findings) against research.md and the
+sources opened for it; every finding was worked in before the voice and before the render. Where each fact comes from: research.md, sections 0-5 by subject and "Facts behind the final text". The rows below are the list that was gone through.
+
 Status: verified (primary source) | attributed (secondary source, said in the script as "X reported") | own (our measurement or calculation, reproducible) | FIX (wrong, unsupported or quoted without the original text). Sources: R-items of research.md or a URL.
 
 | # | Where | Kind | Claim | Source | Status |

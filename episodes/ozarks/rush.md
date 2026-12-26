@@ -65,3 +65,4 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - Next: local prepare ends (build/oz_prepare.txt) -> stills with build/kare_ciz.sh (all shots, three lists) -> repairs -> second film.yml run (only changed pieces) -> join check (24 frames around every join) -> fetch, tell the user the place and the measured time.
 - 15:40: West Virginia's film started as well: film.yml run 51948778244 (its own asset store `assets-west-virginia-coal-...`). Old caches deleted; after both runs have restored theirs, `assets-51946458207` may go too (10 GB limit).
 - film.yml since b822edd: asset store per film (`assets-<slug>-`), then `assets-5...`, then any.
+- 15:45: ready for the hour after the upload: `python build/oz_swap.py <id> --write` (all links, West Virginia's end screen, social plan), "ozarks" stands in docs/playlists.json, tools/join_check.py (every join against a fresh drawing; venv python), plan file updated.

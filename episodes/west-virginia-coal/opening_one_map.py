@@ -32,7 +32,7 @@ def opening() -> list[list[dict]]:
         {"view": view(-80.4, 38.85, 13.0), "highlight": [red]},
         # what a step lists has to fit into its view: the state is not listed again where the camera goes close, it stays from the first step
         {"at": "Most people know it", "view": view(-82.6, 38.2, 8.2), "cards": [miners]},
-        {"at": "But in one of its", "clear": ["card"], "view": view(-81.35, 37.62, 2.3), "highlight": [f"{WYOMING}@accent"],
+        {"at": "But in one of its", "clear": ["card"], "view": view(-81.3, 37.62, 2.0), "highlight": [f"{WYOMING}@accent"],
          "callouts": [{"where": [-80.78, 37.72], "value": "76%", "label": "HELD BY TEN OWNERS, 2013", "color": "gold"}]},
         {"at": "The deal that let", "clear": True, "view": view(-78.7, 37.95, 11.5), "highlight": [red], "cards": [lewis]},
     ]}}]

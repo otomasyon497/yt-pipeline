@@ -78,9 +78,10 @@ const SPOT = 0.72; // spotlight strength around a subject region (share of style
 // further up or down: it keeps the shapes of a mask in a shared store (San Luis Valley 3:18, the valley three times over Colorado
 // and Wyoming, 2026-12-23; a speck far outside cured that one, but Michigan's opening had the Upper Peninsula a second time over
 // Wisconsin, 2026-12-25). A canvas drawn by the processor has no such store: the shape is cut out where it belongs.
-const DimAround: React.FC<{holes: string[]; fill: string; opacity: number}> = ({holes, fill, opacity}) => {
+// keep: the share of the dimming that stays inside a hole (a region with a smaller one lit inside it)
+const DimAround: React.FC<{holes: {d: string; keep: number}[]; fill: string; opacity: number}> = ({holes, fill, opacity}) => {
 	const ref = useRef<HTMLCanvasElement>(null);
-	const shapes = holes.join('|');
+	const shapes = holes.map((h) => `${h.keep.toFixed(3)}:${h.d}`).join('|');
 	useLayoutEffect(() => {
 		const g = ref.current?.getContext('2d', {willReadFrequently: true}); // = never on the graphics path
 		if (!g) return;
@@ -90,7 +91,13 @@ const DimAround: React.FC<{holes: string[]; fill: string; opacity: number}> = ({
 		g.fillRect(0, 0, W, H);
 		g.globalCompositeOperation = 'destination-out';
 		g.fillStyle = '#000000';
-		for (const d of shapes.split('|')) if (d) g.fill(new Path2D(d));
+		for (const s of shapes.split('|')) {
+			const at = s.indexOf(':');
+			if (at < 0 || at === s.length - 1) continue;
+			g.globalAlpha = 1 - Number(s.slice(0, at));
+			g.fill(new Path2D(s.slice(at + 1)));
+		}
+		g.globalAlpha = 1;
 	}, [shapes, fill]);
 	return <canvas ref={ref} width={W} height={H} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity}} />;
 };
@@ -448,6 +455,8 @@ const labelsOf = (elements: MapElement[]): LabelEl[] => {
 
 const isComparison = (el: HighlightEl) => el.tint === 'neutral';
 const isSubject = (el: HighlightEl) => !!el.tint && el.tint !== 'neutral';
+type Bounds = [number, number, number, number];
+const isInside = (a: Bounds, b: Bounds) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3] && (a[2] - a[0]) * (a[3] - a[1]) < 0.5 * (b[2] - b[0]) * (b[3] - b[1]);
 // "Texas Panhandle (26 counties)" -> a main line in spaced capitals and a smaller line under it.
 const splitName = (name: string): [string, string | null] => {
 	const m = name.match(/^(.*?)\s*\((.*)\)\s*$/);
@@ -1197,6 +1206,13 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	const lights = Math.max(0, ...data.elements.map((el, i) => (el.kind === 'living' && el.look === 'lights' ? visible[i] : 0)));
 	const dimLevel = Math.max(0, ...highlights.map((h) => visible[h.i] * (h.el.dim ? 1 : isSubject(h.el) || isComparison(h.el) ? SPOT : 0))) * (1 - 0.8 * rain) * (1 - 0.75 * night) * (1 - lights); // at night the lights are the picture: hardly dimmed
 
+	// A smaller region that comes later inside one already shown (a county in its state) is lit alone: the larger one keeps its outline and dims with
+	// the rest (bright look; West Virginia's opening, 26 December 2026: the county was only a thin line on the light hills).
+	const litInside = (big: HighlightEl) =>
+		data.light !== 'bright' || !isSubject(big)
+			? 0
+			: Math.max(0, ...highlights.map(({el, i}) => (isSubject(el) && el.in > big.in + data.fps && isInside(el.bb, big.bb) ? visible[i] : 0)));
+
 	// Layer first (the fixed drawing order below), then wider images under narrower ones. The old comparator returned
 	// -1 for ANY two different layers, which is not a consistent order: the sort then put the WorldCover composite
 	// (wide, ~60 m detail) on top of the NAIP photographs (1 m) of the same view, and close-ups showed blocks
@@ -1326,7 +1342,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 			</svg>
 			{dimLevel > 0 ? (
 				<DimAround
-					holes={highlights.filter((h) => h.el.dim || h.el.tint).map((h) => pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true))}
+					holes={highlights.filter((h) => h.el.dim || h.el.tint).map((h) => ({d: pathOf((decoded[h.i] as {rings: Ring[]}).rings, xf, offsets, true), keep: 0.8 * litInside(h.el)}))}
 					fill={style.dim}
 					opacity={dimLevel * overlay}
 				/>

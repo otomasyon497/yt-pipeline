@@ -1,6 +1,6 @@
 # The Ozarks (7 March 2027): video plan, draft of 25 December (user picks the opening on 27 December)
 
-**Question that carries the video:** Who emptied the middle of the Ozarks? The edge grew up to tenfold since 1900, but inside it two patches stay red: eight counties side by side around the Current River (96,082 -> 72,041) and three in Arkansas around the upper Buffalo (Newton, Searcy, Madison: 44,390 -> 33,284). These eleven together 140,472 -> 105,325 (-25 %), lowest 82,779 in 1960; all the others 932,724 -> 2,493,632. Five more counties shrank too, but they lie apart: never say "sixteen (or ten) side by side".
+**Question that carries the video:** Who emptied the middle of the Ozarks? The edge grew up to tenfold since 1900, but inside it eleven counties stay red: each has lost at least a sixth of its people since 1900 (together 136,638 -> 95,937, -30 %, lowest 82,598 in 1970; the other 51: 936,558 -> 2,503,020). Seven of them lie side by side in Missouri around the Current River (Bollinger, Carter, Oregon, Reynolds, Ripley, Shannon, Wayne), two more in Missouri (Douglas, Ozark), two in Arkansas on the Buffalo (Newton, Searcy). Five other counties are a little smaller than in 1900 (1-13 %); never say "sixteen side by side".
 **Arc:** in every chapter something else takes the people away (a war, a company, fire and hogs, a lake, a park). At the end everything has come back: the trees, the deer, the elk. Only the people have not.
 **Nobody tells it** (six rival texts read, competitors.md): the county table, the packed-up town, the Irish settlement, the burned woods, the people under Norfork Lake.
 Length: about 2,950 words = 16:30-17:15 at the narrator's pace. Look: bright maps, pop-in films, a caption never on a frame, one mark per place.
@@ -16,7 +16,7 @@ Title ideas (pattern that breaks out: "... Is/Are Hiding ..." with the thing nam
 forest, forty Irish families had built a new home. Five years later, all of them were dead or gone. And before one of those pretty lakes could fill, twenty-six cemeteries had to be moved out of its way. So who emptied the middle of the Ozarks?"
 
 **B. The map (one picture that explains itself)**
-"This is the Ozarks. Every county that turns green has more people today than in 1900. One of them has ten times as many. Now watch the middle. Two patches stay red: eleven counties with fewer people than they had in 1900, when nobody here owned a car or had a power line [CHECK before use].
+"This is the Ozarks. Every county that turns green has more people today than in 1900. One of them has ten times as many. Now watch the middle. Eleven counties stay red. They have fewer people than they had in 1900, when nobody here owned a car or had a power line [CHECK before use].
 It was not one disaster. It was five, one after the other, and each one took a different kind of people. The first ones came from Ireland."
 
 **C. The forty families (one story)**

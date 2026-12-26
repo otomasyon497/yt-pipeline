@@ -1,0 +1,64 @@
+{
+ "view": {
+  "lon": -91.1,
+  "lat": 37.15,
+  "span": 8.2,
+  "size": [
+   3840,
+   2880
+  ]
+ },
+ "subject": [
+  {
+   "file": "core_river.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "slab",
+ "dim": 0.72,
+ "top": "red",
+ "tilt": {
+  "squeeze": 0.72,
+  "turn": -5,
+  "lift": 150,
+  "at": [
+   0.63,
+   0.72
+  ],
+  "scale": 1.22,
+  "rock": "earth"
+ },
+ "words": [
+  [
+   {
+    "t": "WHO TOOK",
+    "c": "white"
+   },
+   {
+    "t": "THIS?",
+    "c": "yellow"
+   }
+  ]
+ ],
+ "style": "plain",
+ "words_at": [
+  0.03,
+  0.0
+ ],
+ "size": 128,
+ "turn": 0,
+ "arrow": {
+  "from": [
+   0.13,
+   0.34
+  ],
+  "to": [
+   0.375,
+   0.82
+  ],
+  "bend": 0.38,
+  "color": "white",
+  "width": 42
+ },
+ "main": true
+}

@@ -43,3 +43,11 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - NEW, shared: `YTP_PREVIEW=1` lets the PC prepare stills without Real-ESRGAN (soft pictures are plainly enlarged, only for looking). `pipeline/pieces.py` + `remotion/pieces.mjs`: the film drawn in pieces
   (plan / join / keys); proved on west-virginia-fix: two pieces joined = 568 of 568 frames, no visible seam. Still to write: .github/workflows/film.yml (jobs prepare -> draw x8 -> join; cache `parts-<slug>-`).
 - Next: `YTP_PREVIEW=1 run.py prepare ozarks` -> stills (build/kare_ciz.sh) -> fixes -> chart_check, photo_words, claim_log -> commit + push -> film.yml.
+
+## State 26 December, 15:10 (Turkish time)
+- Local `YTP_PREVIEW=1 run.py prepare ozarks` runs since 14:45 (media step, slow: first time for every map). GitHub: photo test run 51944112958 (tools.yml, photo_probe: 26 small or soft pictures).
+- film.yml + .github/actions/tools written and pushed (never run yet). First run = whole film; later runs draw only changed pieces.
+- COVERS done: Videos\yt-pipeline\ozarks\cover.jpg (farmer of 1935 + red map, "WHO EMPTIED IT?"), cover_B.jpg (lifted block, "WHO TOOK THIS?"), cover_C.jpg (the lake as a burning dragon, "A TOWN IS DOWN HERE"); specs in covers-new/.
+- INSTAGRAM done: Videos\yt-pipeline\instagram\ozarks\ (8 stories, 3 reels with narration, 8 slides), texts in docs/instagram-2027.json ids "3-..." (link PENDING until the upload; tools/ig_series.py OZARKS_VIDEO too).
+- COMMUNITY texts: community.md (four posts; the Toledo teaser quiz of 27 Dec 20:00 TR belongs to the swap as well).
+- Open question to the user (asked ~13:50): may Michigan's 12 planned Instagram pieces be deleted for good? Without an answer: "Hikayeyi yeniden planla" to a late date.

@@ -1,5 +1,162 @@
 [
  {
+  "id": "3-story-12-27",
+  "date": "2026-12-27",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2026-12-27.jpg"
+  ],
+  "link": "https://www.youtube.com/@inkandorbitmaps",
+  "sticker": "OUR YOUTUBE CHANNEL",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-12-28-video",
+  "date": "2026-12-28",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "story.mp4"
+  ],
+  "scheduled": false
+ },
+ {
+  "id": "3-story-12-28-link",
+  "date": "2026-12-28",
+  "time": "18:02",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "story_link.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-mystery",
+  "date": "2026-12-28",
+  "time": "20:00",
+  "kind": "mystery",
+  "slug": "ozarks",
+  "files": [
+   "reel_mystery.mp4"
+  ],
+  "caption": "MAP MYSTERY #3 🗺️ These hills are bigger than Massachusetts, but fewer than 100,000 people live in them.\n\nClue one: in 1909, a company here packed up its sawmill and took many of the houses along. Clue two: in 1926, a man hunted here for ten days and never found a single turkey.\n\nWhere is it? Write your guess in the comments before the answer comes up. 👇\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS. Photos: US Forest Service, US National Archives and National Park Service (public domain).\n\n#MapMystery #GuessThePlace #Geography #Maps #History",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-12-29",
+  "date": "2026-12-29",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2026-12-29.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-carousel",
+  "date": "2026-12-29",
+  "time": "20:00",
+  "kind": "carousel",
+  "slug": "ozarks",
+  "files": [
+   "carousel_01.jpg",
+   "carousel_02.jpg",
+   "carousel_03.jpg",
+   "carousel_04.jpg",
+   "carousel_05.jpg",
+   "carousel_06.jpg",
+   "carousel_07.jpg",
+   "carousel_08.jpg"
+  ],
+  "caption": "Who emptied the middle of the Ozarks? 🗺️ Swipe →\n\nEleven counties, together bigger than Massachusetts, with about 96,000 people. A war took the first ones. A company moved on and took houses along. Then the government bought the farms for a new forest.\n\nThe elk came back, though. Arkansas paid for them in catfish.\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble via NASA GIBS, aerial photograph USDA NAIP. Pictures: John J. Hogan's book of 1892, Ben Shahn (Library of Congress), US Forest Service, Gerald Massie (Missouri State Archives), National Park Service, US National Archives.\n\n#Ozarks #Missouri #Arkansas #Geography #History",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-12-30",
+  "date": "2026-12-30",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2026-12-30.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-12-31",
+  "date": "2026-12-31",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2026-12-31.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-number",
+  "date": "2026-12-31",
+  "time": "20:00",
+  "kind": "number",
+  "slug": "ozarks",
+  "files": [
+   "reel_number.mp4"
+  ],
+  "caption": "Bigger than Massachusetts. About 96,000 people. 🌙\n\nThese are eleven counties in the middle of the Ozarks, by day and at night. In 1900, about forty thousand more people lived here.\n\nSo who emptied it?\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nMaps: NASA Blue Marble and Black Marble via NASA GIBS.\n\n#Ozarks #Missouri #Arkansas #Geography #SatelliteImagery",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-01-01",
+  "date": "2027-01-01",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2027-01-01.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-story-01-02",
+  "date": "2027-01-02",
+  "time": "18:00",
+  "kind": "story",
+  "slug": "ozarks",
+  "files": [
+   "daily_2027-01-02.jpg"
+  ],
+  "link": "PENDING",
+  "sticker": "WATCH THE FULL STORY",
+  "scheduled": false
+ },
+ {
+  "id": "3-zoom",
+  "date": "2027-01-02",
+  "time": "20:00",
+  "kind": "zoom",
+  "slug": "ozarks",
+  "files": [
+   "reel_zoom.mp4"
+  ],
+  "caption": "From space, this is just a small town with a pond. 🛰️\n\nBut around 1900, the sawmill beside that pond was ranked as the largest in the world. Then, in the autumn of 1909, the company packed it all up and took many of the houses along.\n\nWhere did the town go?\n\nFull story on YouTube: Ink & Orbit (link in bio)\nFollow us for a new map story every week.\n\nPictures: NASA Blue Marble via NASA GIBS, Landsat (USGS/NASA), aerial photograph USDA NAIP.\n\n#Ozarks #Missouri #Grandin #History #Maps",
+  "scheduled": false
+ },
+ {
   "id": "4-story-01-03",
   "date": "2027-01-03",
   "time": "18:00",

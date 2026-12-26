@@ -12,7 +12,7 @@ spec.json (paths of shapes and cut-outs are relative to episodes/<slug>/):
      "subject": [{"file": "up.geojson"}], "clip": "land",         # as tools/cover_map.py
      "mode": "glow" | "slab",                                     # the region lit on the map, or lifted out of it
      "dim": 0.0,                                                  # 0..1: how far the ground around the region sinks back
-     "tilt": {"squeeze": 0.72, "turn": -6, "lift": 120, "at": [0.5, 0.5], "scale": 1.0, "rock": "copper" | "coal"},   # slab only
+     "tilt": {"squeeze": 0.72, "turn": -6, "lift": 120, "at": [0.5, 0.5], "scale": 1.0, "rock": "copper" | "coal" | "earth"},   # slab only
      "people": {"file": "covers-new/x.png", "height": 700, "at": [0, 24], "flip": false},   # RGBA cut-out, px at 1280 x 720
      "words": [{"t": "WHO GOT", "c": "white"}, {"t": "RICH?", "c": "red"}],
      "style": "paper" | "box" | "plain", "words_at": [0.5, 0.05], "size": 120, "turn": -3,
@@ -204,7 +204,8 @@ def region(g: dict, spec: dict) -> tuple[np.ndarray, object]:
     s = shapely.union_all([cover_map.shape_of(i, frame) for i in spec["subject"]])
     if spec.get("clip") == "land":
         s = s.intersection(g["land"])
-    s = s.buffer(0.012).buffer(-0.012)
+    close = spec.get("close", 0.012)  # degrees: slits narrower than this are filled; 0.0005 keeps the arms of a lake apart
+    s = s.buffer(close).buffer(-close)
     if spec.get("main"):  # one block: islands far from it would each become a tower of their own
         s = max(getattr(s, "geoms", [s]), key=lambda p: p.area)
     return np.asarray(frame.mask(s).filter(ImageFilter.GaussianBlur(1.0)), np.float32) / 255, s
@@ -246,10 +247,11 @@ def rock(depth: int, width: int, kind: str = "copper") -> tuple[np.ndarray, np.n
     """The block's side as a texture (depth below its top, map x): strata, veins of copper (or flat seams of coal), the sparks in them."""
     n1, n2, n3 = (noise((depth + 1, width), c * SS, seed, o) for c, seed, o in ((150, 3, 5), (60, 8, 5), (14, 21, 4)))
     hh = np.linspace(0, 1, depth + 1)[:, None]
-    if kind == "coal":  # beds of sandstone and shale, black seams between them: a little wavy, of uneven thickness
+    if kind in ("coal", "earth"):  # beds of sandstone and shale, black seams between them: a little wavy, of uneven thickness
         y = hh + (n1 - 0.5) * 0.10
         stone = 0.30 + 0.07 * np.sin(y * 34 * math.pi) + 0.05 * np.sin(y * 91 * math.pi) + 0.16 * (n3 - 0.5)
-        seam = sum(smooth(d + 0.010, d - 0.004, np.abs(y - c) + (n2 - 0.5) * 0.03) for c, d in ((0.15, 0.036), (0.35, 0.052), (0.56, 0.034), (0.78, 0.060)))
+        seam = sum(smooth(d + 0.010, d - 0.004, np.abs(y - c) + (n2 - 0.5) * 0.03) for c, d in
+                   (((0.15, 0.036), (0.35, 0.052), (0.56, 0.034), (0.78, 0.060)) if kind == "coal" else ((0.0, 0.035), (0.31, 0.007), (0.52, 0.009), (0.74, 0.007))))
         return tuple(a.astype(np.float32) for a in (stone, np.clip(seam, 0, 1), smooth(0.66, 0.80, n3) * np.clip(seam, 0, 1)))
     bands = 0.5 + 0.5 * np.sin((hh * 9 + n1 * 3.2) * math.pi * 2)
     stone = 0.13 + 0.13 * bands + 0.16 * (n3 - 0.5)
@@ -284,7 +286,7 @@ def slab(scene: dict, tilt: dict, rise: float = 1.0, fire: float = 1.0) -> np.nd
     full = int(tilt.get("lift", 120) * SS)
     lift = max(2, int(full * rise) // 2 * 2)
     warm, metal = np.asarray((0.9, 0.32, 0.06), np.float32), np.asarray((1.0, 0.50, 0.20), np.float32)
-    coal = tilt.get("rock") == "coal"
+    coal = tilt.get("rock") in ("coal", "earth")
     canvas = base * (1 - 0.25 * glow) + np.asarray((1.0, 0.42, 0.08), np.float32) * glow * 0.75 * fire
     # the side: under every point the lowest edge of the region within reach tells how deep in the block the point lies
     ys, xs = np.nonzero(mk > 0.5)

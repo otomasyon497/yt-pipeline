@@ -19,6 +19,7 @@ import ig_reel as ig
 from ig_reel import CYAN, ORANGE, PINK, PURPLE, RED, ROOT, WHITE, YELLOW, Image
 
 VIDEOS = Path.home() / "Videos/yt-pipeline"
+OZARKS_VIDEO = "PENDING"  # set by the upload of 27 December
 SUMMERS = [f"{y}-06-05/{y}-09-20" for y in (2024, 2023, 2022, 2021, 2020, 2019, 2018)]  # green woods; one clear day has to cover the whole box
 CHANNEL = "https://www.youtube.com/@inkandorbitmaps"
 TINTS = [((0, 70, 170), PURPLE), ((0, 110, 190), CYAN), (ORANGE, PINK), ((0, 90, 110), (0, 190, 160)), (PURPLE, PINK)]
@@ -635,7 +636,56 @@ def new_jersey(c: Path) -> dict:
                    (bogs, "CRANBERRY BOGS", ["FLOODED FOR THE HARVEST,", "DEEP IN THE PINES"])])
 
 
-SERIES = {"west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania,
+def ozarks(c: Path) -> dict:
+    """The video of 28 December (it took Michigan's place on the 26th). Every number is in its narration: chapters 2 (core, Massachusetts, 1900), 3 (Irish
+    Wilderness), 4 (Grandin), 5 (Leopold), 6 (forest), 7 (Linn Creek, candles), 9 (elk)."""
+    slug = "ozarks"
+    k = Kit(slug, c)
+    core, region = ["ozark_core"], ["ozark_region"]
+    pics = free(slug)
+    pine, camp, elk, fish = pics("Timber Management- Types"), pics("Photograph of Current River Float"), pics("elk_winter.jpg"), pics("Harvesting Catfish")
+    farmer, tower, candles, dragon = pics("Sam Nichols"), pics("193705XX-FS-Clark-WAW-362232"), pics("AT THE SECOND REUNION OF RESIDENT"), pics("Aerial of the Lake of the Ozarks")
+    pine, candles = cut(pine, 0.500, 0.47, 1.0, (0.335, 0.095, 0.655, 0.93)), cut(candles, 0.5, 0.60, 1.0, (0.03, 0.03, 0.97, 0.97))
+    grandin = k.map((-90.8232, 36.8292, 0.030), "air", tags=[(0.5, 0.36, "GRANDIN, MISSOURI", 64, "dark")])
+    herd, page = pics("boxley_elk.jpg"), pics("book_page.jpg")
+    hook = k.map(k.fit(core, *HOOK), red=core, vivid=True, tags=[(0.5, 0.163, "THESE HILLS", 64, "dark")])
+    t = {**k.pair(k.fit(core, *NUM, grow=1.12), core), **k.reveal(k.fit(region, *REVEAL), core, region), "hook_photo": hook,
+         "question": [("BIGGER THAN", "plain"), ("MASSACHUSETTS,", "plain"), ("ALMOST NOBODY IN IT", "plain"), ("WHERE IS THIS?", "box")],
+         "clues": [(pine, ["1909: A COMPANY", "TOOK ITS TOWN", "ALONG"]), (camp, ["1926: TEN DAYS", "OF HUNTING, NOT", "ONE TURKEY"]),
+                   (cut(elk, 0.215, 0.80, 2.2, shape=9 / 16), ["1981: CATFISH", "WERE TRADED", "FOR ELK"])],
+         "answer": "THE OZARKS", "reveal_labels": ("LOOK CLOSER", "FEWER THAN IN 1900"), "outline_note": "ELEVEN COUNTIES IN THE MIDDLE",
+         "number_hook": [("BIGGER THAN", "plain"), ("MASSACHUSETTS", "box")], "number_text": "96,000",
+         "number_caption": [("PEOPLE LIVE", "plain"), ("IN THESE HILLS", "box")], "number_bottom": "RED: THE MIDDLE OF THE OZARKS", "number_card": "WHO EMPTIED IT?",
+         **k.zoom(-90.8232, 36.8292, DOWN + [(0.030, "air", None)], "GRANDIN, MISSOURI"),
+         "zoom_words": [(2.4, [("FROM SPACE IT IS", "plain"), ("JUST A POND", "box")]), (2.6, [("IN 1900, A GIANT", "plain"), ("SAWMILL STOOD HERE", "box")])],
+         "zoom_line_words": [("THEN THE COMPANY", "plain"), ("PACKED UP THE TOWN", "box")], "zoom_last_words": [("AUTUMN 1909", "box")], "zoom_card": "WHERE DID IT GO?",
+         "say": {"mystery": ["These hills are bigger than Massachusetts, and fewer than a hundred thousand people live in them.",
+                             "Clue one: in 1909, a company here packed up its sawmill, and took many of the houses along.",
+                             "Clue two: in 1926, a man hunted here for ten days, and never found a single turkey.",
+                             "Clue three: elk live here again, because a state paid for them in catfish.", "Can you guess the place?", "It's the middle of the Ozarks.",
+                             "So who emptied it? The full story is on Ink and Orbit."],
+                 "number": ["These eleven counties in the Ozarks are bigger than Massachusetts.", "Now watch them at night.",
+                            "Seven million people live in Massachusetts. In here, about ninety-six thousand.", "So who emptied the middle? The full story is on Ink and Orbit."],
+                 "zoom": ["From space, this is just a small town with a pond.", "But around 1900, the sawmill beside that pond was ranked as the largest in the world.",
+                          "Then, in the autumn of 1909, the company packed it all up, and took many of the houses along.",
+                          "Where did the town go? The full story is on Ink and Orbit."]},
+         "slides": [(k.map(k.fit(region, *SLIDE), red=core, fill=core, white=region, vivid=True), [("WHO EMPTIED", "plain"), ("THE OZARKS?", "box")], [("BIGGER THAN MASSACHUSETTS,", "plain"), ("ONLY 96,000 PEOPLE", "box")]),
+                    (cut(page, 0.5, 0.52, 1.0), [("1. A WAR", "box")], [("ABOUT 40 IRISH FAMILIES", "plain"), ("GONE BY 1863", "box")]),
+                    (grandin, [("2. A COMPANY", "box")], [("IN 1909 IT MOVED ON", "plain"), ("AND TOOK HOUSES ALONG", "box")]),
+                    (farmer, [("3. THE FIRES", "box")], [("AND THE HERDS USED UP", "plain"), ("WHAT WAS LEFT", "box")]),
+                    (tower, [("4. THE GOVERNMENT", "box")], [("IT BOUGHT THE FARMS", "plain"), ("FOR A NEW FOREST", "box")]),
+                    (dragon, [("NOT THE LAKES", "box")], [("ONE COVERED A TOWN,", "plain"), ("THEN BROUGHT PEOPLE IN", "box")]),
+                    (cut(elk, 0.215, 0.80, 2.5), [("WHO CAME BACK?", "box")], [("ARKANSAS TRADED CATFISH", "plain"), ("FOR 112 ELK", "box")]),
+                    (candles, [("83 NAMES, 83 CANDLES", "box")], THE_END)],
+         "story": {"open": ["BIGGER THAN", "MASSACHUSETTS"], "legend": "RED = THE MIDDLE OF THE OZARKS", "number": "96,000", "caption": ["PEOPLE LIVE", "IN THESE HILLS"],
+                   "cta": ["WHO EMPTIED IT?", "WATCH THE FULL STORY"]}}
+    return finish(slug, 3, OZARKS_VIDEO, "2026-12-28", ["THE OZARKS ARE HIDING", "A TOWN TAKEN AWAY"], t, ("WHO EMPTIED IT?", ["THE MIDDLE", "OF THE OZARKS"]),
+                  [(candles, "83 NAMES, 83 CANDLES", ["THEIR TOWN WAS", "UNDER A LAKE"]), (camp, "TEN DAYS, NO TURKEY", ["1926: A HUNTER WROTE", "DOWN WHAT WAS LEFT"]),
+                   (fish, "CATFISH FOR ELK", ["TWO STATES MADE", "A STRANGE DEAL"]), (dragon, "A TOWN IS DOWN HERE", ["OLD LINN CREEK LIES", "UNDER THIS LAKE"]),
+                   (herd, "THEY CAME BACK", ["THE PEOPLE", "DID NOT"])])
+
+
+SERIES = {"ozarks": ozarks, "west-virginia-coal": west_virginia, "northern-california": northern_california, "northern-pennsylvania": northern_pennsylvania,
           "far-west-texas": far_west_texas, "mojave-desert": mojave, "salton-sea": salton_sea,
           "eastern-montana": eastern_montana, "san-luis-valley": san_luis_valley, "new-jersey-pines": new_jersey}
 

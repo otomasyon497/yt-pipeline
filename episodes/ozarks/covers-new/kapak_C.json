@@ -1,0 +1,48 @@
+{
+ "view": {
+  "lon": -93.075,
+  "lat": 38.125,
+  "span": 1.2
+ },
+ "subject": [
+  {
+   "file": "lake_ozarks.geojson"
+  }
+ ],
+ "clip": "land",
+ "mode": "glow",
+ "dim": 0.5,
+ "border": 2.6,
+ "words": [
+  {
+   "t": "A TOWN IS",
+   "c": "white"
+  },
+  {
+   "t": "DOWN HERE",
+   "c": "white",
+   "box": "red"
+  }
+ ],
+ "style": "box",
+ "words_at": [
+  0.03,
+  0.52
+ ],
+ "size": 108,
+ "turn": 0,
+ "arrow": {
+  "from": [
+   0.455,
+   0.86
+  ],
+  "to": [
+   0.803,
+   0.685
+  ],
+  "bend": 0.5,
+  "color": "white",
+  "width": 36
+ },
+ "close": 0.0006
+}

@@ -34,6 +34,7 @@ const tints = (accent: string): Record<Tint, string> => ({
 	alt: '#4fd1c5',
 	red: '#ff4d4d',
 	blue: '#4da3ff',
+	green: '#0f8f45', // forest (The Ozarks: "everything in dark green")
 	neutral: '#e8e8e8',
 });
 

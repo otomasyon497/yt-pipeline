@@ -29,3 +29,7 @@ Michigan pieces that stand in the planners for this week and must be exchanged b
 - Instagram feed 20:00 TR: mystery reel 28 Dec (MAP MYSTERY #3), carousel 29 Dec, number reel 31 Dec, zoom reel 2 Jan.
 - 26 and 27 Dec feed = Aral Sea (older video), stay. From 3 Jan on West Virginia, stays.
 First one to go out is Sun 27 Dec 18:00: exchanged before that. Meta takes 29 days ahead at most, so Michigan's 13 pieces cannot be moved to March: take them out of the planner (files stay on the PC), plan again from 7 Feb on for 7-14 March.
+
+## State 26 December, about 15:00 (Turkish time)
+Done: text (draft 5, checked twice), voice (41 paragraphs, 16:57 + end card), West Virginia's closing re-read (288 characters), outlines (geo/make_*.py), pictures (media/picks.json), all scenes in shots.py (first draft, P0-P40).
+Next: build_script.py -> names, episode_check, chart_check, photo_words -> prepare here -> stills -> push -> render; at the same time the piecewise render (see "Faster renders").

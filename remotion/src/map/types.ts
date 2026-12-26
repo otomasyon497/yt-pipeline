@@ -1,7 +1,7 @@
 // Data written by pipeline/maps.py (one JSON per map block). Coordinates are unit Mercator
 // (x, y in [0, 1] for the whole Web Mercator square), ints scaled by `q` unless noted.
 
-export type Tint = 'accent' | 'alt' | 'red' | 'blue' | 'neutral';
+export type Tint = 'accent' | 'alt' | 'red' | 'blue' | 'green' | 'neutral';
 export type CamKey = {start: number; frames: number; x: number; y: number; w: number};
 
 type Base = {in: number; out: number};

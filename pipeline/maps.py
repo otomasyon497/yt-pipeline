@@ -579,13 +579,13 @@ def _step(plan: Plan, step, f: int, sub: int, sub_end: int, globe: bool, next_f:
     tint_of = {}
     near = ((step.view.lon, step.view.lat) if step.view else tuple(geo.unmerc(plan.view["x"], plan.view["y"])) if plan.view else None)
     for name in step.highlight:
-        # "Western Australia@red": a solid colour for that region (accent | alt | red | blue | neutral). The niche's
+        # "Western Australia@red": a solid colour for that region (accent | alt | red | blue | green | neutral). The niche's
         # hits paint their subject in one strong colour over the satellite base (research 2026-11-13).
         name, _, tint = name.partition("@")
         # "...@red:quiet": the area without its name (many areas at once crowd the map with names: Mojave 9:43).
         tint, _, mode = tint.partition(":")
-        if tint and tint not in ("accent", "alt", "red", "blue", "neutral"):
-            raise ValueError(f"map highlight tint {tint!r}: use accent, alt, red, blue or neutral")
+        if tint and tint not in ("accent", "alt", "red", "blue", "green", "neutral"):
+            raise ValueError(f"map highlight tint {tint!r}: use accent, alt, red, blue, green or neutral")
         if mode and mode != "quiet":
             raise ValueError(f"map highlight {name!r}: unknown mode {mode!r} (only :quiet)")
         area = resolve_area(name, plan.episode_dir, near)

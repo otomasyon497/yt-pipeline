@@ -3,6 +3,7 @@
 Narration: drafts/narration.md in reading order; fact ids in [brackets] are stripped; an [ASK card: "..."] line becomes the
 paragraph's `ask`. The voice files are named cXXpYY in this order, so the order of paragraphs never changes.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -140,3 +141,90 @@ def P(key, *shots, ask=None, year=None):
     if ask:
         kw["ask"] = {"at": ask[0], "text": ask[1]}
     PARA_KW[key] = kw
+
+
+PICKS = json.loads((HERE / "media" / "picks.json").read_text(encoding="utf-8")) if (HERE / "media" / "picks.json").exists() else {}
+MISSING = []
+
+
+# ------------------------------------------------------------------ helpers (as san-luis-valley)
+def ph(at, key, text=None, **kw):
+    q = PICKS.get(key)
+    if not q:
+        MISSING.append(key)
+        return photo(at, "File:MISSING " + key, text, **kw)
+    return photo(at, q["file"], text, crop=q.get("crop"), **({"photo_restore": True} if q.get("restore") else {}),
+                 **({"photo_unfade": True} if q.get("unfade") else {}), **({"photo_wide": q["wide"]} if "wide" in q else {}), **({"photo_framed": True} if q.get("framed") else {}),
+                 **({"photo_drawing": True} if q.get("drawing") else {}), **kw)
+
+
+def board(at, *panels, leave=None):
+    """panels: (key, label) or (key, label, word it appears on)."""
+    out = []
+    for key, label, *word in panels:
+        q = PICKS.get(key) or MISSING.append(key) or {"file": "File:MISSING " + key}
+        crop = q.get("panel") or q.get("crop")
+        out.append({"photo": q["file"], "label": label, **({"photo_crop": crop} if crop else {}), **({"at": word[0]} if word else {}),
+                    **{f"photo_{k}": True for k in ("restore", "unfade") if q.get(k)}})
+    return {"type": "board", "at": at, "board": {"panels": out, **({"leave": leave} if leave else {})}}
+
+
+def quote(at, text, author):
+    return {"type": "quote", "at": at, "quote": text, "author": author}
+
+
+def clip(at, text, highlight, source, title=None):
+    return {"type": "document", "at": at, "document": {"text": text, "highlight": highlight, "source": source, **({"title": title} if title else {})}}
+
+
+def film(at, name, start, year=None, **kw):
+    return {"type": "film", "at": at, "film": name, "film_start": start, **({"film_year": year} if year else {}), **kw}
+
+
+def over(card, key, crop=None):
+    """The card on top of a photograph (pipeline/backdrop.py): a portrait stands at the right, any other picture fills the screen, dark and soft."""
+    q = PICKS.get(key) or MISSING.append(key) or {"file": "File:MISSING " + key}
+    crop = crop or q.get("crop")
+    return {**card, "backdrop": q["file"], **({"backdrop_crop": crop} if crop else {})}
+
+
+def sg(icon, label, **kw):
+    return {"icon": icon, "label": label, **kw}
+
+
+def signs(at, row, title=None, open=0):
+    return {"type": "signs", "at": at, "signs": {"signs": row, "open": open, **({"title": title} if title else {})}}
+
+
+def call(lon, lat, value, label=None, color="white", **kw):
+    return {"where": [lon, lat], "value": value, "color": color, **({"label": label} if label else {}), **kw}
+
+
+def arrow(a, b, color="blue", label=None, bend=0.2):
+    return {"from": list(a), "to": list(b), "color": color, "bend": bend, **({"label": label} if label else {})}
+
+
+def satm(at, *steps, names=False, **kw):
+    """Satellite map; names=False: without the quiet names of states and towns in the background."""
+    s = m(at, *steps, **kw)
+    s["map"]["satellite"] = True
+    if not names:
+        s["map"]["names"] = False
+    return s
+
+
+def way(points, label="", color="accent", seconds=3.0):
+    q = [[round(x, 4), round(y, 4)] for x, y in points]
+    return {"from": q[0], "via": q[1:-1], "to": q[-1], "mode": "line", "label": label, "color": color, "seconds": seconds}
+
+
+def pin(name, lon, lat, label=None):
+    return place(name, lon, lat, label, "pin")
+
+
+def word(name, lon, lat, label=None):
+    return place(name, lon, lat, label or name.upper(), "label")
+
+
+def f(name, tint="red", quiet=True):
+    return f"file:{name}.geojson@{tint}" + (":quiet" if quiet else "")

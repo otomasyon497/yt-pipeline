@@ -131,7 +131,7 @@ class MapPoint(BaseModel):  # v2 shorthand, still accepted
 PlaceRef = Union[str, tuple[float, float]]
 SeaPassage = Literal["babalmandab", "bosporus", "gibraltar", "suez", "panama", "ormuz", "northwest", "malacca",
                      "sunda", "chili", "south_africa"]
-Tint = Literal["accent", "alt", "red", "blue", "neutral"]
+Tint = Literal["accent", "alt", "red", "blue", "green", "neutral"]
 
 
 # Map marker icons (Lucide, ISC; remotion/src/map/icons.ts): a round badge instead of the dot, popping in.
@@ -382,8 +382,8 @@ class MapStep(BaseModel):
             raise ValueError("map step 'compare' needs a 'view' (the before/after imagery is fetched for it)")
         for name in self.highlight:  # maps.py refuses these too, but only an hour into a preparation (San Luis Valley: "@gold")
             tint, _, mode = name.partition("@")[2].partition(":")
-            if tint and tint not in ("accent", "alt", "red", "blue", "neutral") or mode not in ("", "quiet"):
-                raise ValueError(f"map highlight {name!r}: the colour is accent, alt, red, blue or neutral, the mode only :quiet")
+            if tint and tint not in ("accent", "alt", "red", "blue", "green", "neutral") or mode not in ("", "quiet"):
+                raise ValueError(f"map highlight {name!r}: the colour is accent, alt, red, blue, green or neutral, the mode only :quiet")
         if self.streets and not self.view:
             raise ValueError("map step 'streets' needs a 'view' (the net grows out of its middle)")
         if self.date:

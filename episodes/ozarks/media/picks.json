@@ -1,0 +1,326 @@
+{
+ "dragon": {
+  "file": "File:Aerial of the Lake of the Ozarks, \"Missouri Dragon\".jpg"
+ },
+ "dam1930": {
+  "file": "File:BAGNELL DAM UNDER CONSTRUCTION IS SHOWN IN THIS OLD PHOTOGRAPH, DATED OCTOBER 10, 1930 - NARA - 551339.jpg",
+  "crop": [
+   0.03,
+   0.03,
+   0.97,
+   0.88
+  ]
+ },
+ "embrace": {
+  "file": "File:OLD FRIENDS EMBRACE AT LINN CREEK'S SECOND REUNION. LINN CREEK PROSPERED UNTIL THE LATE 1920'S WHEN THE BAGNELL DAM... - NARA - 551334.jpg",
+  "crop": [
+   0.025,
+   0.035,
+   0.975,
+   0.965
+  ]
+ },
+ "two_men": {
+  "file": "File:BAGNELL DAM, WHICH CREATED THE LAKE OF THE OZARKS, ALSO BROUGHT ABOUT THE DEMISE OF THE TOWN OF LINN CREEK, WHICH LAY... - NARA - 551335.jpg",
+  "crop": [
+   0.025,
+   0.035,
+   0.975,
+   0.965
+  ]
+ },
+ "foodline": {
+  "file": "File:FOOD LINE AT LINN CREEK REUNION IN GYMNASIUM OF NEW LINN CREEK SCHOOL. LINN CREEK CAME TO AN END WHEN THE BUILDING OF... - NARA - 551336.jpg",
+  "crop": [
+   0.035,
+   0.025,
+   0.965,
+   0.975
+  ]
+ },
+ "lena": {
+  "file": "File:AT THE SECOND REUNION OF INHABITANTS OF OLD LINN CREEK, MRS LENA HALL, RETIRED SCHOOL TEACHER, LOOKS AT PHOTOGRAPHS... - NARA - 551337.jpg",
+  "crop": [
+   0.025,
+   0.035,
+   0.975,
+   0.965
+  ]
+ },
+ "wall": {
+  "file": "File:WORLD WAR I PHOTOS DECORATE NEW LINN CREEK SCHOOLHOUSE WALL FOR SECOND REUNION OF FORMER RESIDENTS OF LINN CREEK. OLD... - NARA - 551340.jpg",
+  "crop": [
+   0.035,
+   0.025,
+   0.965,
+   0.975
+  ]
+ },
+ "candles": {
+  "file": "File:AT THE SECOND REUNION OF RESIDENT AND FRIENDS OF OLD LINN CREEK, A ROLL WAS CALLED OFF ALL THOSE WHO HAD BEEN NATIVES... - NARA - 551341.jpg",
+  "crop": [
+   0.035,
+   0.025,
+   0.965,
+   0.975
+  ]
+ },
+ "sailboat": {
+  "file": "File:SAILBOAT ON LAKE OZARK PASSES EXPENSIVE VACATION HOME - NARA - 551270.jpg",
+  "crop": [
+   0.025,
+   0.035,
+   0.975,
+   0.965
+  ]
+ },
+ "walton": {
+  "file": "File:Downtown Bentonville at Blue Hour.jpg"
+ },
+ "norfork": {
+  "file": "File:Lake Norfork at Sycamore Spring, AR.jpg"
+ },
+ "norfork_dam": {
+  "file": "File:Norfork Dam and Norfork River.jpg"
+ },
+ "hogan": {
+  "file": "File:John Joseph Hogan.jpg"
+ },
+ "pine_rocky": {
+  "file": "File:Pinus echinata Rocky Creek.jpg"
+ },
+ "rocky": {
+  "file": "File:Rocky Creek (5175738004).jpg"
+ },
+ "hwy19": {
+  "file": "File:Virgin Pine Forest on Highway 19 between Eminence and Salem, Mo (79275).jpg",
+  "crop": [
+   0.02,
+   0.1,
+   0.97,
+   0.86
+  ]
+ },
+ "leopold_mexico": {
+  "file": "File:Aldo Leopold trip to the Rio Gavilan (5441676907).jpg"
+ },
+ "leopold_couple": {
+  "file": "File:Estella and Aldo Leopold (5442279900).jpg"
+ },
+ "firemen": {
+  "file": "File:1937XXXX-FS-Clark-WHS-352433 (46953722075).jpg"
+ },
+ "tower": {
+  "file": "File:193705XX-FS-Clark-WAW-362232 (48631898446).jpg"
+ },
+ "bigbluff": {
+  "file": "File:Buffalo River & Big Bluff (9aac643a-1dd8-b71b-0b0d-89e5dde3e79f).jpg"
+ },
+ "onsr_boats": {
+  "file": "File:Views at Ozark National Scenic Riverways, Missouri (00a1043e-3653-43ae-a1e6-f21a12e1e446).jpg",
+  "crop": [
+   0.02,
+   0.015,
+   0.975,
+   0.94
+  ]
+ },
+ "onsr_creek": {
+  "file": "File:Views at Ozark National Scenic Riverways, Missouri (213e2651-643e-4ca0-8ba7-0d19dde7f89a).jpg",
+  "crop": [
+   0.015,
+   0.015,
+   0.97,
+   0.92
+  ]
+ },
+ "fall_wide": {
+  "file": "File:181104-FS-Mark Twain-DSR-003 (31927492338).jpg"
+ },
+ "fall_pines": {
+  "file": "File:181104-FS-Mark Twain-DSR-002 (44885732135).jpg"
+ },
+ "stlouis": {
+  "file": "File:View of Front Street, St. Louis.jpg",
+  "crop": [
+   0.15,
+   0.15,
+   0.84,
+   0.7
+  ]
+ },
+ "docks": {
+  "file": "File:Dry Docks, St. Louis River Front.jpg",
+  "crop": [
+   0.12,
+   0.14,
+   0.885,
+   0.865
+  ]
+ },
+ "jesse": {
+  "file": "File:Jesse James (approx. 16 yrs. of age). Missouri bushwhacker riding with Bloody Bill Anderson.jpg",
+  "crop": [
+   0.05,
+   0.06,
+   0.95,
+   0.97
+  ]
+ },
+ "shahn_kids": {
+  "file": "File:Children of destitute Ozark mountaineer, Arkansas, 8a16213a.jpg"
+ },
+ "shahn_family": {
+  "file": "File:Family of rehabilitation client, Boone County, Arkansas, 8a16227.jpg"
+ },
+ "shahn_sam": {
+  "file": "File:Sam Nichols, tenant farmer, Boone County, Arkansas, 8a16238.jpg"
+ },
+ "pines1915": {
+  "file": "File:Shortleaf pine - its economic importance and forest management (1915) (14778047774).jpg",
+  "crop": [
+   0.02,
+   0.03,
+   0.98,
+   0.97
+  ]
+ },
+ "rings": {
+  "file": "File:Shortleaf pine - its economic importance and forest management (1915) (14780060202).jpg"
+ },
+ "tablerock": {
+  "file": "File:Table Rock Dam (MSA).jpg",
+  "crop": [
+   0.03,
+   0.02,
+   0.97,
+   0.98
+  ]
+ },
+ "show": {
+  "file": "File:Dixie Stampede.jpg"
+ },
+ "catfish": {
+  "file": "File:Channel Catfish (Ictalurus punctatus).jpg"
+ },
+ "harvest": {
+  "file": "File:Harvesting Catfish (5089430223).jpg"
+ },
+ "cave": {
+  "file": "File:XXXXXXXX-FS-Ozark-XX-512984 (49942057083).png",
+  "crop": [
+   0.07,
+   0.03,
+   0.96,
+   0.92
+  ]
+ },
+ "courthouse": {
+  "file": "File:Ripley County MO Courthouse HDR.jpg"
+ },
+ "deer": {
+  "file": "File:White-tailed deer, Heath Ohio.JPG"
+ },
+ "turkey": {
+  "file": "File:Wild turkey.jpg"
+ },
+ "current": {
+  "file": "File:Current River, Missouri.jpg"
+ },
+ "bagnell": {
+  "file": "File:Bagnell Dam, Missouri.jpg"
+ },
+ "lake_forest": {
+  "file": "File:20180920-FS-Mark Twain-JM-002 (30289643757).jpg"
+ },
+ "buffalo_fall": {
+  "file": "File:Overlooking The Buffalo River.jpg"
+ },
+ "steelcreek": {
+  "file": "File:Buffalo River at Steel Creek Campground 001.jpg"
+ },
+ "bullshoals": {
+  "file": "File:Bull Shoals Dam on White River.jpg"
+ },
+ "collier_homestead": {
+  "file": "repo:episodes/ozarks/media/collier_homestead.jpg"
+ },
+ "collier_beans": {
+  "file": "repo:episodes/ozarks/media/collier_beans.jpg"
+ },
+ "collier_guns": {
+  "file": "repo:episodes/ozarks/media/collier_guns.jpg"
+ },
+ "collier_cistern": {
+  "file": "repo:episodes/ozarks/media/collier_cistern.jpg"
+ },
+ "collier_cabin": {
+  "file": "repo:episodes/ozarks/media/collier_cabin.jpg"
+ },
+ "collier_gutter": {
+  "file": "repo:episodes/ozarks/media/collier_gutter.jpg"
+ },
+ "collier_winter": {
+  "file": "repo:episodes/ozarks/media/collier_winter.jpg"
+ },
+ "strickland_pigs": {
+  "file": "repo:episodes/ozarks/media/strickland_pigs.jpg"
+ },
+ "boxley_mill_1959": {
+  "file": "repo:episodes/ozarks/media/boxley_mill_1959.jpg"
+ },
+ "boxley_mill": {
+  "file": "repo:episodes/ozarks/media/boxley_mill.jpg"
+ },
+ "boxley_sign": {
+  "file": "repo:episodes/ozarks/media/boxley_sign.jpg"
+ },
+ "boxley_elk": {
+  "file": "repo:episodes/ozarks/media/boxley_elk.jpg"
+ },
+ "elk_winter": {
+  "file": "repo:episodes/ozarks/media/elk_winter.jpg"
+ },
+ "canoes_above": {
+  "file": "repo:episodes/ozarks/media/canoes_above.jpg"
+ },
+ "baptism": {
+  "file": "repo:episodes/ozarks/media/baptism.jpg"
+ },
+ "goat_bluff": {
+  "file": "repo:episodes/ozarks/media/goat_bluff.jpg"
+ },
+ "villines": {
+  "file": "repo:episodes/ozarks/media/villines.jpg"
+ },
+ "erbie_before": {
+  "file": "repo:episodes/ozarks/media/erbie_before.jpg"
+ },
+ "erbie_after": {
+  "file": "repo:episodes/ozarks/media/erbie_after.jpg"
+ },
+ "rush_store": {
+  "file": "repo:episodes/ozarks/media/rush_store.jpg"
+ },
+ "night_fire": {
+  "file": "repo:episodes/ozarks/media/night_fire.jpg"
+ },
+ "smoke": {
+  "file": "repo:episodes/ozarks/media/smoke.jpg"
+ },
+ "villines_house": {
+  "file": "repo:episodes/ozarks/media/villines_house.jpg"
+ },
+ "erbie_ford": {
+  "file": "repo:episodes/ozarks/media/erbie_ford.jpg"
+ },
+ "gravel": {
+  "file": "repo:episodes/ozarks/media/gravel_bar_horses.jpg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.85
+  ]
+ }
+}

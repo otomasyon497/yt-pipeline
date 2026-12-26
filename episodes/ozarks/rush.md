@@ -86,3 +86,10 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - User 16:38: "tamam, bitince haber ver, videoların yerini söyle" (= tell the places of BOTH films, Ozarks and West Virginia, when finished). They were told the measured times (41 min instead of 50-68; drawing 8.5 instead of 30-44).
 - FIRST WHOLE OZARKS FILM: run 51951916565 (commit 5c6cb9b), fetched to Videos\yt-pipeline\ozarks\ozarks.mp4 (first draft, to be drawn once more: colour cards, 3 unfaded slides, music rests + whatever the map sheets show: Videos\yt-pipeline\ozarks\check\maps_*.jpg).
 - West Virginia run 51954060996 (second, with the sound repair) is drawing since 16:33.
+
+## State 26 December, 17:00 (Turkish time)
+- WEST VIRGINIA'S FILM IS READY (second run 51954060996: 0 standing pictures, 0 holes, 0 weak phrases, 24 joins clean; opening, 3D scenes in miles, closing seen): Videos\yt-pipeline\west-virginia-coal\west-virginia-coal.mp4 (17:58.8). The user watches it and says "yukle"; three covers in yeni\. Then upload-plan.md.
+- FIRST OZARKS FILM looked at map by map (build/oz_maps_sheet.py): the relief shows no lakes -> 26 CEMETERIES (0:28), 1931 (10:22), Norfork (11:20) stood on an empty green map; the river was missing at 13:03; two document pages stood still 4-5 s; COLORADO twice.
+  Repaired in 2977387: geo/make_lakes.py + make_osage.py (NHD outlines), cards of Grandin in the opening, ISS picture instead of the pale aerial, Irish Wilderness on relief, clippings on photographs with CardDrift. build/oz_edit9.py ran ONCE.
+- Second Ozarks run 51957359639 started 16:55 (all pieces new because DocumentScene changed). While it runs: local prepare again (`YTP_PREVIEW=1 run.py prepare ozarks`, only new maps), stills of the changed maps: 5, 11, 14, 28, 33, 130, 187, 335, 622-630, 680-692, 706, 783, 812, 886-905, 924.
+- GitHub keeps 10 GB: the store of a finished film is deleted after the next run has read it (build/depo.sh), otherwise the new store is thrown out (happened to the first Ozarks run).

@@ -95,3 +95,4 @@ Story video (no link) 18:00 + link card 18:02; link sticker "WATCH THE FULL STOR
   22 Dec, content ids 1011845322004192, 1652385092740629, 1188491453941224, 1655273406632053, 2419366938812627, 1712081447138781, 2392681994622912.
   How to tell old from new when the pictures are alike: Business Suite > İçerik > Hikayeler > Planlandı; the row's React `item` holds `creationTime`
   (Pacific time) and `id`. The reels and the carousel name no link and no title of the video: they stay.
+- 2026-12-26 13:20 TR: the seven old stories of 23 Jan DELETED for good after the user's yes; read back: none of the seven ids left, the regular story of 23 Jan 18:00 stays.

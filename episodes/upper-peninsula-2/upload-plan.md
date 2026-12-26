@@ -24,3 +24,4 @@ NEW = 99a8bZviW_8, private, public 2026-12-27T23:00:00Z, 4K, English captions, b
 - Community: card of 28 Dec 02:30 TR with NEW; the old card moved to 30 Jun 2027. Instagram: see episodes/upper-peninsula/instagram.md.
 - STILL OPEN: 28 Dec morning: is it public, pinned comment, end screen seen on the watch page. Permanent deletion (old upload, old card, seven old
   stories, the latter before 23 Jan 18:00): only after the user's yes.
+- 26 Dec 13:12-13:20: old upload, old card and seven old stories deleted for good (user's yes 13:08). The user wants the Ozarks first: see episodes/ozarks/rush.md, Michigan moves to 8 March when the Ozarks are up.

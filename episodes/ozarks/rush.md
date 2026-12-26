@@ -8,7 +8,7 @@ Michigan is moved ONLY after the Ozarks upload stands with its date. If the Ozar
 
 Steps
 1. [x] old Michigan upload fHSIFTVqUKg deleted for good, its card of 30 Jun 2027 deleted, the seven old stories of 23 Jan deleted (26 Dec 13:12-13:20, list read back: none left)
-2. [ ] opening: A unless the user picks B or C (told 26 Dec 13:2x); full text (~2,950 words) from research.md; fact check by a separate reader; Turkish summary -> user's OK -> voice (~7,400 credits; 33,550 left)
+2. [ ] opening A chosen by the user 26 Dec 13:21 ("evet ... girişiyle başla. rakiplerden yaptığınız analiz şeklinde videoyu oluşturacaksın unutma. herşeyi hazırla ve bana yerini bildir"; = go for text, voice and film; short Turkish summary of the text still goes to them before the voice); full text (~2,950 words) from research.md; fact check by a separate reader; Turkish summary -> user's OK -> voice (~7,400 credits; 33,550 left)
 3. [ ] pictures per sentence (plan.md has the list), helper stills, names + episode_check + chart_check, one full render on GitHub, fetch, user watches (Sunday)
 4. [ ] 4K, covers (3), upload with date, cover test, end screen, comment to pin on Monday
 5. [ ] then Michigan -> 2027-03-07T23:00Z (`yt_upload.py reschedule`)
@@ -17,3 +17,15 @@ Steps
 7. [ ] every place that points at Michigan as "watch next" before March: West Virginia's closing (c09p05 names it: read anew with the Ozarks, ~115 credits) and end screen, Northern California?, others: `git grep 99a8bZviW_8`, `end_screen_related`
 8. [ ] Michigan before 8 March: the 51st-state bill of 2026, live facts
 West Virginia's full render waits for step 7 (new closing), then runs at once; it must be up before 3 Jan evening.
+
+## Faster renders (user's question, 26 Dec 13:21: "hata sonlara doğru geliyor ... sadece o ana müdahale edip renderdan zaman kazanma şansımız yok mu")
+Measured: full film = prepare 12-15 min (warm cache; 40-98 min cold) + drawing 29-44 min in ONE piece + ~5 min. The five late failures of 20-25 Dec were all before the drawing: 3 x a soft photo refused at the END of prepare (once after 98 min), 2 x a blurry map stop right after it.
+To build: (a) photos checked FIRST in prepare, all refusals named within minutes; (b) film drawn in pieces cut at shot starts, each piece kept in the cache under a hash of everything it shows; after a fix only changed pieces are drawn, then joined; pieces kept also when the run fails.
+
+## User, 26 Dec 13:36: "youtubede gönderilerde ... instegramda paylaşılması gereken hikaye reels gibi şeyleri aksatma ve tarihlerini değiştirmeyi unutma. tr saatiyle pazartesi gece 02:00 ye yeni video yetişir ... planlamanı ona göre yap. değişiklikten dolayı paylaşımlarda aksaklıklar meydana gelmesin"
+Michigan pieces that stand in the planners for this week and must be exchanged by Ozarks pieces of the same hour:
+- YouTube: community card Mon 28 Dec 02:30 TR (link 99a8bZviW_8).
+- Instagram stories 18:00 TR: Sun 27 Dec "NEW VIDEO TONIGHT" (link = channel: can go in before the upload), Mon 28 Dec story video 18:00 + link card 18:02, 29, 30, 31 Dec, 1 and 2 Jan (link = the video: after the upload).
+- Instagram feed 20:00 TR: mystery reel 28 Dec (MAP MYSTERY #3), carousel 29 Dec, number reel 31 Dec, zoom reel 2 Jan.
+- 26 and 27 Dec feed = Aral Sea (older video), stay. From 3 Jan on West Virginia, stays.
+First one to go out is Sun 27 Dec 18:00: exchanged before that. Meta takes 29 days ahead at most, so Michigan's 13 pieces cannot be moved to March: take them out of the planner (files stay on the PC), plan again from 7 Feb on for 7-14 March.

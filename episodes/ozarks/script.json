@@ -5814,10 +5814,8 @@
       {
        "type": "photo",
        "at": "But in June of",
-       "photo": "File:BAGNELL DAM, WHICH CREATED THE LAKE OF THE OZARKS, ALSO BROUGHT ABOUT THE DEMISE OF THE TOWN OF LINN CREEK, WHICH LAY... - NARA - 551335.jpg",
-       "photo_restore": true,
+       "photo": "File:SAILBOAT ON LAKE OZARK PASSES EXPENSIVE VACATION HOME - NARA - 551270.jpg",
        "year": 1973,
-       "on_screen_text": "The reunion of old Linn Creek",
        "photo_crop": [
         0.025,
         0.035,
@@ -5826,50 +5824,10 @@
        ]
       },
       {
-       "type": "board",
-       "at": "They shared a meal,",
-       "board": {
-        "panels": [
-         {
-          "photo": "File:FOOD LINE AT LINN CREEK REUNION IN GYMNASIUM OF NEW LINN CREEK SCHOOL. LINN CREEK CAME TO AN END WHEN THE BUILDING OF... - NARA - 551336.jpg",
-          "label": "A MEAL",
-          "photo_crop": [
-           0.035,
-           0.025,
-           0.965,
-           0.975
-          ]
-         },
-         {
-          "photo": "File:OLD FRIENDS EMBRACE AT LINN CREEK'S SECOND REUNION. LINN CREEK PROSPERED UNTIL THE LATE 1920'S WHEN THE BAGNELL DAM... - NARA - 551334.jpg",
-          "label": "OLD FRIENDS",
-          "photo_crop": [
-           0.025,
-           0.035,
-           0.975,
-           0.965
-          ],
-          "at": "they hugged each other,"
-         },
-         {
-          "photo": "File:AT THE SECOND REUNION OF INHABITANTS OF OLD LINN CREEK, MRS LENA HALL, RETIRED SCHOOL TEACHER, LOOKS AT PHOTOGRAPHS... - NARA - 551337.jpg",
-          "label": "OLD PHOTOGRAPHS",
-          "photo_crop": [
-           0.025,
-           0.035,
-           0.975,
-           0.965
-          ],
-          "at": "and they looked at",
-          "photo_restore": true
-         }
-        ]
-       }
-      },
-      {
        "type": "photo",
-       "at": "Then somebody began to",
-       "photo": "File:WORLD WAR I PHOTOS DECORATE NEW LINN CREEK SCHOOLHOUSE WALL FOR SECOND REUNION OF FORMER RESIDENTS OF LINN CREEK. OLD... - NARA - 551340.jpg",
+       "at": "the people of old",
+       "photo": "File:FOOD LINE AT LINN CREEK REUNION IN GYMNASIUM OF NEW LINN CREEK SCHOOL. LINN CREEK CAME TO AN END WHEN THE BUILDING OF... - NARA - 551336.jpg",
+       "on_screen_text": "The reunion of old Linn Creek",
        "photo_crop": [
         0.035,
         0.025,
@@ -5878,8 +5836,37 @@
        ]
       },
       {
+       "type": "board",
+       "at": "they hugged each other,",
+       "board": {
+        "panels": [
+         {
+          "photo": "File:OLD FRIENDS EMBRACE AT LINN CREEK'S SECOND REUNION. LINN CREEK PROSPERED UNTIL THE LATE 1920'S WHEN THE BAGNELL DAM... - NARA - 551334.jpg",
+          "label": "OLD FRIENDS",
+          "photo_crop": [
+           0.025,
+           0.035,
+           0.975,
+           0.965
+          ]
+         },
+         {
+          "photo": "File:WORLD WAR I PHOTOS DECORATE NEW LINN CREEK SCHOOLHOUSE WALL FOR SECOND REUNION OF FORMER RESIDENTS OF LINN CREEK. OLD... - NARA - 551340.jpg",
+          "label": "OLD PHOTOGRAPHS",
+          "photo_crop": [
+           0.035,
+           0.025,
+           0.965,
+           0.975
+          ],
+          "at": "and they looked at"
+         }
+        ]
+       }
+      },
+      {
        "type": "document",
-       "at": "only four years before.",
+       "at": "with the names of",
        "document": {
         "text": "A roll was called off all those who had been natives of the town and who had died since the last reunion. There were 83",
         "highlight": "There were 83",

@@ -80,8 +80,45 @@ def _ride(y: np.ndarray, sr: int) -> np.ndarray:
     return y * 10 ** (np.interp(np.arange(y.shape[1]) / sr, np.arange(n) + 0.5, gain) / 20)
 
 
+REST_UNDER = 10.0  # dB under the bed's own mean: a rest of the track ...
+REST_SEC = (0.2, 2.0)  # ... that lasts this long
+REST_ECHO = 6.0  # dB under the mean: how loud the echo starts that fills it
+
+
+def _rests(y: np.ndarray, sr: int) -> np.ndarray:
+    """Short rests of the track ring out instead of falling silent. A half-second stop is fine in a song, but under the
+    narrator the bed is lowered by some 20 dB more, and where both pause the film goes dead for a moment (West Virginia
+    1:02.5, -55 dB, 2026-12-26). The 1.2 s before the rest are given a room's echo, which fills it up to the next note."""
+    h = sr // 20
+    n = y.shape[1] // h
+    level = 10 * np.log10(np.mean(y[:, :n * h].reshape(2, n, h) ** 2, axis=(0, 2)) + 1e-12)
+    mean = 10 * np.log10(np.mean(y ** 2) + 1e-12)
+    low = np.concatenate([[False], level < mean - REST_UNDER, [False]])
+    edges = np.flatnonzero(low[1:] != low[:-1])
+    rng = np.random.default_rng(7)
+    decay = np.exp(-np.arange(int(3.2 * sr)) / (0.9 * sr))
+    out = y.copy()
+    for a, b in zip(edges[::2], edges[1::2]):
+        if not REST_SEC[0] <= (b - a) / 20 <= REST_SEC[1] or a < 24:
+            continue
+        i, j = a * h, min(y.shape[1], b * h + int(0.12 * sr))
+        before = y[:, i - int(1.2 * sr):i]
+        size = 1 << (before.shape[1] + len(decay)).bit_length()
+        for c in range(2):
+            echo = np.fft.irfft(np.fft.rfft(before[c], size) * np.fft.rfft(rng.standard_normal(len(decay)) * decay, size), size)
+            part = echo[before.shape[1]:before.shape[1] + j - i]
+            head = np.sqrt(np.mean(part[:max(1, int(0.1 * sr))] ** 2)) + 1e-12
+            part = part * (10 ** ((mean - REST_ECHO) / 20) / head)
+            k = min(len(part) // 2, int(0.06 * sr))
+            env = np.ones(len(part))
+            env[:k] = np.linspace(0, 1, k)
+            env[-k:] = np.linspace(1, 0, k)
+            out[c, i:j] += part * env
+    return out
+
+
 def _load_bed(path: Path, sr: int) -> np.ndarray:
-    """A library track as (2, n) float at `sr`: its body (_body) held near BED_RMS_DB (_ride), peaks at most 0.9."""
+    """A library track as (2, n) float at `sr`: its body (_body) held near BED_RMS_DB (_ride), short rests filled (_rests), peaks at most 0.9."""
     y, r = sf.read(path, always_2d=True)
     y = y.T.astype(np.float64)
     if y.shape[0] == 1:
@@ -92,7 +129,7 @@ def _load_bed(path: Path, sr: int) -> np.ndarray:
     y = _body(y, sr)
     rms = float(np.sqrt(np.mean(y ** 2))) + 1e-12
     y = _ride(y * (10 ** (BED_RMS_DB / 20) / rms), sr)
-    return y * min(1.0, 0.9 / (np.max(np.abs(y)) + 1e-12))
+    return _rests(y * min(1.0, 0.9 / (np.max(np.abs(y)) + 1e-12)), sr)
 
 
 def build_library(chapters: list[tuple[float, str]], total_sec: float, out_wav: Path, seed: int, sr: int = 48000) -> None:

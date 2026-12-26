@@ -109,8 +109,23 @@ EARTH = 40075016.686  # Web Mercator: metres across the whole map (unit Mercator
 TERRARIUM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 
 
+def _ice_sheet(zoom: int, x: int, y: int) -> bool:
+    """Greenland or Antarctica: from zoom 5 on the tiles hold the rock under the ice there, up to zoom 4 the ice itself."""
+    n = 2 ** zoom
+    lon, lat = (x + 0.5) / n * 360 - 180, math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + 0.5) / n))))
+    iceland = lon > -26 and lat < 68
+    return lat < -60 or (lat > 59 and -73 < lon < -11 and not iceland and (lon > -57 or lat > 76))
+
+
+def _from_coarser(zoom: int, x: int, y: int) -> np.ndarray:
+    ox, oy = (x % 2) * 128, (y % 2) * 128
+    return np.asarray(Image.fromarray(_terrarium_tile(zoom - 1, x // 2, y // 2)).resize((256, 256), Image.BILINEAR, box=(ox, oy, ox + 128, oy + 128)))
+
+
 @lru_cache(maxsize=256)
 def _terrarium_tile(zoom: int, x: int, y: int) -> np.ndarray:
+    if zoom > 4 and _ice_sheet(zoom, x, y):  # half ice, half rock: a chessboard on the way from Europe (West Virginia, 2026-12-26)
+        return _from_coarser(zoom, x, y)
     for attempt in range(4):
         try:
             r = requests.get(TERRARIUM.format(z=zoom, x=x, y=y), headers=HEADERS, timeout=(15, 60))
@@ -129,8 +144,7 @@ def _without_holes(a: np.ndarray, zoom: int, x: int, y: int) -> np.ndarray:
     the next coarser tile. Sea tiles, where low values are true, stay as they are."""
     if zoom == 0 or a.min() > -250 or (a.min() > -12000 and np.median(a) < 300):
         return a
-    ox, oy = (x % 2) * 128, (y % 2) * 128
-    coarse = np.asarray(Image.fromarray(_terrarium_tile(zoom - 1, x // 2, y // 2)).resize((256, 256), Image.BILINEAR, box=(ox, oy, ox + 128, oy + 128)))
+    coarse = _from_coarser(zoom, x, y)
     hole = Image.fromarray((((a < -12000) | (a < coarse - 1000)) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))
     return np.where(np.asarray(hole) > 0, coarse, a).astype(np.float32)
 
@@ -219,7 +233,7 @@ def fetch_merc(box, W: int, H: int, tile_px: int = 1000) -> np.ndarray:
     my = lambda v: (0.5 - v) * EARTH
     if (x1 - x0) * 360 > WORLD_SPAN:
         bbox = (mx(x0), my(y1), mx(x1), my(y0))
-        path = DEM_DIR / ("world_" + hashlib.sha1(repr(([round(b) for b in bbox], W, H)).encode()).hexdigest() + ".npy")
+        path = DEM_DIR / ("world2_" + hashlib.sha1(repr(([round(b) for b in bbox], W, H)).encode()).hexdigest() + ".npy")
         if not path.exists():
             np.save(path, _terrarium(bbox, W, H))
         return np.load(path)

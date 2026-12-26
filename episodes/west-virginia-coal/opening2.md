@@ -75,3 +75,7 @@ was told "yalnızca birkaç gün": tell them about the change. Then `upload-plan
 In the opening "THE ONLY ONE" touched the coast of Carolina: moved to [-65.0, 31.2] in opening_one_map.py (the sample film shown to the user still has the old place).
 Nothing is left to do before the user's yes.
 
+26 December, 12:00: `episode_check` had marked one map view used six times -> `tenth_look.py` (ran once): Central Appalachia for the surface mines, "+4,705 more in than out" with arrows from Virginia and Maryland (IRS 2023-24), the whole country for 53.8 %,
+1,500 against 47,920 as two bars over Lewisburg (charts can now stand on a photograph: `backdrop` on a chart shot), a closer view for 1.77M. Stills seen, right. `episode_check`: OK, ready to render. `names`: only the old opening and closing maps.
+A storyboard of the whole film (old opening) was started on GitHub at 12:00 as a last check of the body with today's pipeline code; delete its artifact after the download.
+

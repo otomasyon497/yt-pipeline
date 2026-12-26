@@ -118,4 +118,8 @@ Rex Nelson, "Elk of the Ozarks", 26 June 2012, https://www.rexnelsonsouthernfrie
   (nps.gov/places/collier-homestead.htm, nps.gov/people/sod-collier.htm), 1928 on one: say "around 1930" or "by 1932".
 - They stayed about thirty years, until about 1962 (nps.gov/people/ida-mae-collier.htm; half-day highlight page of the park). In the 1960s a dam on the Buffalo was planned that would have drowned such valleys (chapter 6).
 - To read before writing: both people pages, community-development.htm of the park (which other places emptied: Rush, Gilbert, Erbie), and why the Colliers left.
+- Read on 26 December (S = people/sod-collier.htm, I = people/ida-mae-collier.htm, H = places/collier-homestead.htm): they left Kentucky in an old Ford truck, "one week and 600 miles" (I), four of their seven children came along (I);
+  arrival "late 1920s" (S), 1932 (H). Hewn-log cabin chinked with clay, rainwater cistern off the roof so that nobody had to walk to the spring every day (S); corn, oats, peaches, beans, hogs, cattle, hunting, fishing; no running
+  water, no electricity (S). Left in 1961 (S) or 1962 (H); no page says why or where to. Ida died in 1974, Sod in North Little Rock in 1981; both lie in Elberta Cemetery, Leslie, Arkansas (S, I). None of the three pages mentions a dam:
+  do not tie their leaving to it.
 

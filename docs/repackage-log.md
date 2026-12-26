@@ -18,3 +18,5 @@
 - 2026-11-23 northern-maine-empty (MaiFqokoUdM): 'Why Almost Nobody Lives in Northern Maine' -> 'Why Almost Nobody Lives in Northern Maine'; cover NOT set
 - 2026-11-23 mongolia-empty (rziBDyJaeqk): 'Why Mongolia Is the Emptiest Country on Earth' -> 'Why Mongolia Is the Emptiest Country on Earth'; cover set
 - 2026-11-23 mediterranean-dried (TXF3-pYORUs): 'How the Mediterranean Sea Dried Up' -> 'How the Mediterranean Sea Dried Up'; cover set
+- 2026-12-26 west-virginia-coal (iwClMflNnOw): 'Why West Virginia Keeps Losing People (Not Just Coal)' -> 'West Virginia Is Hiding Who Really Owns It'; cover left as it is
+- 2026-12-26 northern-california (MJtPXWn3bDU): 'Why Only 1% of Californians Live in the Far North' -> 'Far Northern California Is Hiding a State That Never Was'; cover left as it is

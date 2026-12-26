@@ -16,7 +16,7 @@ from schema import Paragraph, load_script  # noqa: E402
 from helpers import PARA_KW, SHOTS, chapters, fresh, keys  # noqa: E402
 import shots as _placed  # noqa: E402,F401  (fills SHOTS and PARA_KW)
 
-TITLE = "Why Only 1% of Californians Live in the Far North"
+TITLE = "Far Northern California Is Hiding a State That Never Was"
 
 # ------------------------------------------------------------------ assemble in narration order
 flat = [p for c in chapters for p in c["paragraphs"]]

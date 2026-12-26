@@ -264,7 +264,7 @@ def west_virginia(c: Path) -> dict:
                     (tipple, [("WHY DID THEY LEAVE?", "box")], THE_END)],
          "story": {"open": ["1950: ALMOST", "100,000 PEOPLE"], "legend": "RED = McDOWELL COUNTY", "number": "17,000", "caption": ["PEOPLE ARE LEFT", "IN THIS COUNTY"],
                    "cta": ["WHAT HAPPENED?", "WATCH THE FULL STORY"]}}
-    return finish(slug, 4, "iwClMflNnOw", "2027-01-04", ["WHY WEST VIRGINIA", "KEEPS LOSING PEOPLE"], t, ("WHY DID THEY LEAVE?", ["WEST VIRGINIA,", "THE STATE THAT SHRANK"]),
+    return finish(slug, 4, "iwClMflNnOw", "2027-01-04", ["WEST VIRGINIA IS HIDING", "WHO REALLY OWNS IT"], t, ("WHY DID THEY LEAVE?", ["WEST VIRGINIA,", "THE STATE THAT SHRANK"]),
                   [(street, "A TOWN TOO TIGHT", ["IN 1941 IT STARTED", "TO STACK ITS CARS"]), (matewan, "MATEWAN, MAY 1920", ["TEN PEOPLE DIED", "IN A MINUTE OR TWO"]),
                    (wide_night, "WHERE DID THEY GO?", ["1950: ALMOST 100,000", "TODAY: ABOUT 17,000"]), (slag, "FEBRUARY 26, 1972", ["A COAL-WASTE DAM", "BROKE ABOVE A CREEK"]),
                    (hobet, "SEEN FROM SPACE", ["ONE COAL MINE:", "15 SQUARE MILES"])])
@@ -311,7 +311,7 @@ def northern_california(c: Path) -> dict:
          "story": {"open": ["BIGGER THAN", "WEST VIRGINIA"], "legend": "RED = THE FAR NORTH", "number": "1%", "caption": ["OF CALIFORNIANS", "LIVE HERE"],
                    "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]}}
     night = k.map(k.fit(reg, 0.2, 0.8, 0.2, wide=True), "night", red=reg, wide=True)
-    return finish(slug, 5, "MJtPXWn3bDU", "2027-01-11", ["WHY ONLY 1% OF CALIFORNIANS", "LIVE IN THE FAR NORTH"], t, ("CALIFORNIA'S EMPTY END", ["ONLY 1% OF", "CALIFORNIANS LIVE HERE"]),
+    return finish(slug, 5, "MJtPXWn3bDU", "2027-01-11", ["FAR NORTHERN CALIFORNIA:", "THE STATE THAT NEVER WAS"], t, ("CALIFORNIA'S EMPTY END", ["ONLY 1% OF", "CALIFORNIANS LIVE HERE"]),
                   [(grove, "379 FEET TALL", ["THE TALLEST KNOWN TREE", "GROWS UP HERE"]), (front, "ONE NIGHT IN 1964", ["THE OCEAN HIT", "29 CITY BLOCKS"]),
                    (night, "1% OF CALIFORNIANS", ["THE FAR NORTH", "AT NIGHT"]), (salmon, "FOUR DAMS CAME OUT", ["20,000 SALMON", "CAME BACK"]),
                    (shasta, "A TOWN UNDER A LAKE", ["KENNETT LIES UNDER", "400 FEET OF WATER"])])

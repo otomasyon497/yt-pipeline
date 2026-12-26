@@ -2413,3 +2413,10 @@ comment. Audio of the long render was never checked. No further work planned unl
   WAITING FOR THE USER'S YES: delete for good the old upload 0hw0LnFYlWY and the two old planned posts that carry its link (1 Feb 02:30 and 3 Feb 20:00).
 - 2026-12-25 05:45 TR: USER (dialog): "Evet, kalici sil". Old Mojave upload 0hw0LnFYlWY DELETED from YouTube (0 views, private; local copies mojave-desert_old.mp4 and _old_4k.mp4 kept) and the two old planned posts deleted;
   39 planned community posts left (25 Dec to 1 Mar), 1 Feb 02:30 and 3 Feb 20:00 carry yxJe_19hgQ8. MOJAVE CORRECTION COMPLETE.
+- 2026-12-26 07:20 TR: MICHIGAN EXCHANGED (user 06:15: "videoyu ve guncellemen gereken herseyi guncelle"). New upload https://youtu.be/99a8bZviW_8 "Michigan's Upper Peninsula Is Hiding a Lost Fortune",
+  public Mon 28 Dec 02:00 TR; old fHSIFTVqUKg private without a date. Studio: covers test A/B/C, end screen (Northern Maine, best for viewer, subscribe), read back. West Virginia's end screen box 1 = the new
+  video. TITLES: West Virginia "West Virginia Is Hiding Who Really Owns It", Northern California "Far Northern California Is Hiding a State That Never Was" (`yt_upload.py repackage --title-only`: new option, the
+  cover and its Studio test stay). Community card 28 Dec 02:30 TR and the seven Instagram stories (27 Dec to 2 Jan) planned anew with the new link; the old ones moved away, NOT deleted: card to 30 Jun 2027,
+  stories to Sat 23 Jan 2027 18:00 -> they must be deleted before that day, after the user's yes (list in episodes/upper-peninsula/instagram.md). Steps: episodes/upper-peninsula-2/upload-plan.md.
+  OPEN: Mon 28 Dec morning (cron 08:47): public?, pinned comment, end screen on the watch page. Then West Virginia: new one-map opening before 4 Jan (text -> the user's yes -> voice -> render -> new upload).
+

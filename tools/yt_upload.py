@@ -11,7 +11,7 @@ Private is fixed in the code on purpose, there is no option for anything else; -
 video for a time the user chose (used to replace a scheduled upload; `retire --video OLD_ID` then keeps the old one
 private with no schedule and takes it out of the playlists, nothing deleted). `captions --video ID --slug-of SLUG`
 adds Videos/<slug>/captions.en.srt to an uploaded video (an upload sends it itself). `playlists` syncs docs/playlists.json (a new upload joins its playlists automatically); `repackage --video ID
---slug-of SLUG` gives an old video the title in script.json and Videos/<slug>/cover.jpg (logged in docs/repackage-log.md).
+--slug-of SLUG` gives an old video the title in script.json and Videos/<slug>/cover.jpg (logged in docs/repackage-log.md); with `--title-only` the cover and its Studio test stay.
 Left for Studio: publishing, Test & Compare covers (tools/package.py makes them), the pinned
 comment (the API cannot pin), end screens, a Short's cover if YouTube refuses it here.
 The write token is its own file, so the read-only analytics token stays read-only. Quota: 1 unit per upload in the
@@ -310,14 +310,14 @@ def sync_playlists(yt, only: dict | None = None, dry: bool = False) -> None:
             time.sleep(1)
 
 
-def repackage(yt, vid: str, slug: str, dry: bool) -> None:
-    """New title (script.json youtube.title) and cover (Videos/<slug>/cover.jpg) for a video already on the channel."""
+def repackage(yt, vid: str, slug: str, dry: bool, cover: bool = True) -> None:
+    """New title (script.json youtube.title) and cover (Videos/<slug>/cover.jpg) for a video already on the channel; cover=False leaves the cover and its Studio test alone."""
     y = json.loads((ROOT / "episodes" / slug / "script.json").read_text(encoding="utf-8"))["youtube"]
     thumb = VIDEOS / slug / "cover.jpg"
     it = yt.videos().list(part="snippet", id=vid).execute()["items"][0]
     sn = it["snippet"]
     old = sn["title"]
-    print(f"{vid}: '{old}' -> '{y['title']}'; cover {thumb if thumb.exists() else 'NOT FOUND'}")
+    print(f"{vid}: '{old}' -> '{y['title']}'; cover {'left as it is' if not cover else thumb if thumb.exists() else 'NOT FOUND'}")
     if len(y["title"]) > 100:
         sys.exit("title over 100 characters")
     if dry:
@@ -326,10 +326,10 @@ def repackage(yt, vid: str, slug: str, dry: bool) -> None:
                                                        "defaultLanguage", "defaultAudioLanguage") if k in sn}}
     body["snippet"]["title"] = y["title"]
     yt.videos().update(part="snippet", body=body).execute()
-    ok = thumb.exists() and set_thumbnail(yt, vid, thumb)
+    ok = cover and thumb.exists() and set_thumbnail(yt, vid, thumb)
     log = ROOT / "docs" / "repackage-log.md"
     with log.open("a", encoding="utf-8") as f:
-        f.write(f"- {time.strftime('%Y-%m-%d')} {slug} ({vid}): '{old}' -> '{y['title']}'; cover {'set' if ok else 'NOT set'}\n")
+        f.write(f"- {time.strftime('%Y-%m-%d')} {slug} ({vid}): '{old}' -> '{y['title']}'; cover {'set' if ok else 'left as it is' if not cover else 'NOT set'}\n")
     print(f"  done; cover set: {ok}; logged in {log.name}")
 
 
@@ -343,6 +343,7 @@ def main() -> None:
     ap.add_argument("--force", action="store_true", help="upload even if a video with this title exists")
     ap.add_argument("--publish-at", help="schedule the private video, e.g. 2026-11-10T15:00:00Z (the user's chosen time)")
     ap.add_argument("--slug-of", help="comment / captions: the episode whose pinned_comment / captions.en.srt to send")
+    ap.add_argument("--title-only", action="store_true", help="repackage: only the title; the cover and its Studio test stay")
     a = ap.parse_args()
     if a.slug == "auth":
         return auth()
@@ -372,7 +373,7 @@ def main() -> None:
     if a.slug == "repackage":  # python tools/yt_upload.py repackage --video ID --slug-of SLUG [--dry-run]
         if not (a.video and a.slug_of):
             sys.exit("repackage needs --video ID and --slug-of SLUG")
-        return repackage(service(), a.video, a.slug_of, a.dry_run)
+        return repackage(service(), a.video, a.slug_of, a.dry_run, not a.title_only)
     if a.slug == "reschedule":
         if not (a.video and a.publish_at):
             sys.exit("reschedule needs --video ID and --publish-at TIME")

@@ -1212,10 +1212,10 @@ def upper_peninsula(cache: Path) -> dict:
             (harbor, [("WHY IS IT SO EMPTY?", "box")], [("THE FULL STORY:", "plain"), ("INK & ORBIT ON YOUTUBE", "box")]),
         ],
         "story": {  # link sticker -> the episode on YouTube (public 2026-12-28 02:00 TR)
-            "video_id": "fHSIFTVqUKg",
-            "link": "https://youtu.be/fHSIFTVqUKg",
-            "thumb_file": Path.home() / "Videos/yt-pipeline/upper-peninsula/cover.jpg",  # private until release
-            "title": ["WHY ALMOST NOBODY LIVES IN", "MICHIGAN'S UPPER PENINSULA"],  # its YouTube title
+            "video_id": "99a8bZviW_8",
+            "link": "https://youtu.be/99a8bZviW_8",
+            "thumb_file": Path.home() / "Videos/yt-pipeline/upper-peninsula-2/cover.jpg",  # private until release
+            "title": ["MICHIGAN'S UPPER PENINSULA", "IS HIDING A LOST FORTUNE"],  # its YouTube title
             "next": "THE LINK IS IN THE NEXT STORY",
             "badge": "FULL VIDEO ON YOUTUBE",
             "open": ["NEARLY 1/3 OF", "MICHIGAN'S LAND"],
@@ -1225,21 +1225,21 @@ def upper_peninsula(cache: Path) -> dict:
             "caption": ["OF MICHIGAN'S PEOPLE", "LIVE HERE"],
             "cta": ["WHY SO FEW?", "WATCH THE FULL STORY"]},
         "daily": [  # the evening before the release the link goes to the channel (a private video shows nothing)
-            {"day": "2026-12-27", "pic": Image.open(Path.home() / "Videos/yt-pipeline/upper-peninsula/cover.jpg").convert("RGB"),
-             "badge": "NEW VIDEO TONIGHT", "head": "WHY IS IT SO EMPTY?", "lines": ["MICHIGAN'S", "UPPER PENINSULA"], "play": True,
+            {"day": "2026-12-27", "pic": Image.open(Path.home() / "Videos/yt-pipeline/upper-peninsula-2/cover.jpg").convert("RGB"),
+             "badge": "NEW VIDEO TONIGHT", "head": "A LOST FORTUNE", "lines": ["MICHIGAN'S", "UPPER PENINSULA"], "play": True,
              "link": "https://www.youtube.com/@inkandorbitmaps", "sticker": "OUR YOUTUBE CHANNEL", "tint": (PURPLE, CYAN)},
             # factcheck.md rows 14 + narration P7/P9 (Toledo), 69 (a normal Keweenaw winter: over 200 inches), 83/162 (statehood
             # 1837 -> bridge 1957), 10 (Keweenaw County lost 7 in 10 people since 1910), 1/5 (SB 1248, December 2026)
             {"day": "2026-12-29", "pic": trade, "head": "MICHIGAN LOST TOLEDO", "lines": ["AND GOT THIS", "PENINSULA INSTEAD"],
-             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 70, 170), PURPLE)},
+             "link": "https://youtu.be/99a8bZviW_8", "tint": ((0, 70, 170), PURPLE)},
             {"day": "2026-12-30", "pic": snow, "bg": snow_bg, "head": "200+ INCHES OF SNOW", "lines": ["A NORMAL WINTER", "ON THE KEWEENAW"],
-             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 110, 190), CYAN)},
+             "link": "https://youtu.be/99a8bZviW_8", "tint": ((0, 110, 190), CYAN)},
             {"day": "2026-12-31", "pic": bridge, "head": "120 YEARS, NO BRIDGE", "lines": ["MICHIGAN'S TWO HALVES", "MET ONLY IN 1957"],
-             "link": "https://youtu.be/fHSIFTVqUKg", "tint": (ORANGE, PINK)},
+             "link": "https://youtu.be/99a8bZviW_8", "tint": (ORANGE, PINK)},
             {"day": "2027-01-01", "pic": gone, "bg": gone_bg, "head": "7 IN 10 PEOPLE GONE", "lines": ["KEWEENAW COUNTY", "SINCE 1910"],
-             "link": "https://youtu.be/fHSIFTVqUKg", "tint": ((0, 90, 110), (0, 190, 160))},
+             "link": "https://youtu.be/99a8bZviW_8", "tint": ((0, 90, 110), (0, 190, 160))},
             {"day": "2027-01-02", "pic": alone, "head": "THE 51ST STATE?", "lines": ["A DECEMBER 2026 BILL", "WOULD MAKE IT ONE"],
-             "link": "https://youtu.be/fHSIFTVqUKg", "tint": (PURPLE, PINK)},
+             "link": "https://youtu.be/99a8bZviW_8", "tint": (PURPLE, PINK)},
         ],
     }
 

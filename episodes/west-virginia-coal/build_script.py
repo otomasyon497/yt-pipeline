@@ -16,7 +16,7 @@ from schema import Paragraph, load_script  # noqa: E402
 from helpers import PARA_KW, SHOTS, chapters, fresh, keys  # noqa: E402
 import shots as _placed  # noqa: E402,F401  (fills SHOTS and PARA_KW)
 
-TITLE = "Why West Virginia Keeps Losing People (Not Just Coal)"
+TITLE = "West Virginia Is Hiding Who Really Owns It"
 
 # ------------------------------------------------------------------ assemble in narration order
 flat = [p for c in chapters for p in c["paragraphs"]]
@@ -161,7 +161,7 @@ script = {
     "music": "auto",
     "outro_region": "West Virginia@red",
     "outro_sec": 12.0,
-    "end_screen_related": "fHSIFTVqUKg",  # upper-peninsula: the last paragraph hands over to it
+    "end_screen_related": "99a8bZviW_8",  # upper-peninsula: the last paragraph hands over to it
     "map_style": "satellite",
     "map_terrain": True,  # 3DEP height relief on US views (approved with the test clip, 2026-12-13)
     "look": "none",

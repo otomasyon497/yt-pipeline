@@ -80,6 +80,7 @@ def _names(block: dict, towns: list, spec, times: list[int]) -> list[dict]:
         said = {str(e.get("label") or e.get("text") or "").split(",")[0].lower() for e in there if e["kind"] in ("place", "context", "highlight")}
         order = sorted(towns, key=lambda t: (first.get(f"{t[0]}, {t[1]}".lower(), 99), -t[4]))
         got = sum(e["kind"] == "context" and e.get("level") == "city" for e in there)
+        notes = [(66 if n.note_top else 800, len(n.note) * 19 + 110) for n in spec.nights if n.note and times[n.start] < end and (n.end is None or times[n.end] > start)]
         for name, st, lon, lat, n in order:
             if got >= spec.towns:
                 break
@@ -87,6 +88,9 @@ def _names(block: dict, towns: list, spec, times: list[int]) -> list[dict]:
             if not (x0 < x < x1 and y0 < y < y1) or name.lower() in said or f"{name}, {st}".lower() in skip:
                 continue
             if any(abs(x - a) * k < (CLOSE_NAMES if close else WIDE_NAMES) * 1.5 * UI_SCALE and abs(y - b) * k < 58 * UI_SCALE for a, b in taken):
+                continue
+            sx, sy = WIDTH / 2 + (x - c["x"]) * k, HEIGHT / 2 + (y - c["y"]) * k
+            if any(top - 40 < sy < top + 84 and sx < right for top, right in notes):  # the words "each light = 100 people" stand there
                 continue
             taken.append((x, y)), said.add(name.lower())
             out.append({"kind": "context", "in": start, "out": end, "text": name, "x": round(x, 7), "y": round(y, 7), "level": "city"})
@@ -168,6 +172,12 @@ def _clear_ground(block: dict) -> None:
     for r in days:
         views = [c for c in block["cams"] if covers(r, _box([c], 1.0))]
         if all(any(covers(k, _box([c], 1.0)) and k["px"] / (k["x1"] - k["x0"]) >= 0.65 * WIDTH / c["w"] for k in clear) for c in views):
+            block["rasters"].remove(r)
+    # The small cuts of Blue Marble under the close views: a bright green blur in the middle of the clear ground, and the whole picture for a second while the
+    # camera flies in (Ozarks 0:08, 0:33). The composite is sharper everywhere it reaches.
+    fine = lambda k: k["px"] / (k["x1"] - k["x0"])
+    for r in [r for r in block["rasters"] if r["layer"] == "day" and not r.get("source") and r["x1"] - r["x0"] < 0.3]:
+        if any(covers(k, (r["x0"], r["y0"], r["x1"], r["y1"])) and fine(k) > fine(r) for k in clear):
             block["rasters"].remove(r)
 
 

@@ -131,7 +131,10 @@ def maps(video: str, shots: list, out: Path, cols: int = 5, w: int = 400) -> lis
         sheets.append(out / f"maps_{k // per + 1}.jpg")
         sheet.save(sheets[-1], quality=86)
     for p in got:
-        p.unlink()
+        try:
+            p.unlink()
+        except PermissionError:  # something on the PC still reads it: it goes with the next check
+            pass
     return sheets
 
 

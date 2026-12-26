@@ -363,6 +363,7 @@ A map has to show where we are: a clear ground with towns, roads and names, not 
 - **The line first, then the photograph** (7:15): a river or road is drawn to its end before the next picture comes. Count: word of the line + `draw` seconds + about 0.5 s.
 - **A map needs four seconds** to be read (10:42 had 1.8). When its sentence is short it runs on into the next one: the following paragraph begins with the same view, `cut=False`.
 - **A living map's years run evenly**: few `year` steps, on words that keep one pace (`episode_check` stops anything beyond 1.5 times).
+- **Look at the middle of every camera flight**, not only at its ends: at 0:08.5 the Ozarks were a green blur for a second (an old low-resolution cut lay over the clear ground; `detail.py` takes such cuts off now).
 - **An animal or a thing is seen whole**: a wide picture on a board gets `"aspect"` in picks.json (width : height); then every panel has its own width and stands still.
 - Never touch `commons.py`, `geo.py`, `gibs.py`, `worldcover.py` and the other modules that `maps.py` imports for something small: they are part of the key of every kept map (all of them are made anew, about 20 minutes).
 - Never two `prepare` runs at once: they empty each other's folder (27 Dec 2026).

@@ -144,9 +144,12 @@ def _terrarium(bbox_m, W: int, H: int) -> np.ndarray:
     x0, x1, y0, y1 = (w + half) / px, (e + half) / px, (half - n) / px, (half - s_) / px  # in tile pixels
     tx0, tx1, ty0, ty1 = int((x0 - 1) // 256), int((x1 + 1) // 256), int((y0 - 1) // 256), int((y1 + 1) // 256)
     big = np.empty(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), dtype=np.float32)
-    for ty in range(ty0, ty1 + 1):
-        for tx in range(tx0, tx1 + 1):
-            big[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = _terrarium_tile(zoom, tx % 2 ** zoom, ty)
+    # Eight at a time: a map of the whole country is some 170 tiles, and one after the other they took over ten minutes on a slow
+    # line (West Virginia's opening, 26 December 2026).
+    spots = [(tx, ty) for ty in range(ty0, ty1 + 1) for tx in range(tx0, tx1 + 1)]
+    with ThreadPoolExecutor(8) as pool:
+        for (tx, ty), tile in zip(spots, pool.map(lambda s: _terrarium_tile(zoom, s[0] % 2 ** zoom, s[1]), spots)):
+            big[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = tile
     box = (x0 - tx0 * 256, y0 - ty0 * 256, x1 - tx0 * 256, y1 - ty0 * 256)
     return np.asarray(Image.fromarray(big).resize((W, H), Image.BILINEAR, box=box), dtype=np.float32).copy()
 

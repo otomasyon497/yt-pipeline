@@ -40,4 +40,7 @@ Next: Turkish text + silent sample + covers to the user -> yes -> voice c01p01, 
 - Third sample (08:12): only the 47 states between the oceans are drawn (Alaska pushed the camera out to the world), the bright relief now reaches maps of the whole country (maps.terrain_spans 62/75, MapBlock), no name on
   the night map, Lewis's print lower so that Washington's ring shows. `opening_one_map.py apply` (venv python, ONCE, after the yes) also puts in the new closing line about next Sunday's film (CLOSE; read c09's last paragraph
   anew as well): 696 characters to read in all = about 310 credits.
+- Fourth sample (08:35): everything right (bright map of the whole country, 47 states blue with a bare strip round red West Virginia, night map without a name). SHARED: bright relief up to 100 degrees (maps.terrain_spans, MapBlock),
+  backup height tiles eight at a time (dem._terrarium: 15 min -> 3 min). OPEN: a small dark rectangle over Labrador (about -64, 52) on the country map: a hole in the relief picture. Then: whole sample film
+  (`ES=3 bash build/film_kart.sh west-virginia-giris`), contact sheet, copy to Videos\yt-pipeline\west-virginia-coal\yeni-giris-tek-harita.mp4, message to the user with text, covers and the closing line.
 

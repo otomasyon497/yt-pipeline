@@ -1292,7 +1292,7 @@ def _match_file(r: dict, out_dir: Path) -> None:
 def terrain_spans() -> tuple[float, float]:
     """(opaque up to, gone at) in degrees of width; the bright look keeps the relief for its wide views too (MapBlock HYPSO):
     up to a map of the whole country (26 December 2026: West Virginia's opening went dark for its one view of all the states)."""
-    return (62.0, 75.0) if bright() else (TERRAIN_FULL_SPAN, TERRAIN_MAX_SPAN)
+    return (100.0, 120.0) if bright() else (TERRAIN_FULL_SPAN, TERRAIN_MAX_SPAN)
 
 
 def bright() -> bool:

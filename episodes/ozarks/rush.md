@@ -33,3 +33,7 @@ First one to go out is Sun 27 Dec 18:00: exchanged before that. Meta takes 29 da
 ## State 26 December, about 15:00 (Turkish time)
 Done: text (draft 5, checked twice), voice (41 paragraphs, 16:57 + end card), West Virginia's closing re-read (288 characters), outlines (geo/make_*.py), pictures (media/picks.json), all scenes in shots.py (first draft, P0-P40).
 Next: build_script.py -> names, episode_check, chart_check, photo_words -> prepare here -> stills -> push -> render; at the same time the piecewise render (see "Faster renders").
+Open in shots.py (first draft): pictures without an entry yet: `mill`, `houses` (Commons "MLM Grandin mill.jpg" 533x400, "MLM houses-1910.jpg": tiny, so ONLY as small cards on the map of Grandin, P11), `train` (P15: too small for a full
+picture, take another one), `elk_colorado` (P35 board: a public-domain elk from Colorado, else swap). build_script.py is still to be written (pattern: episodes/new-jersey-pines/build_script.py: prefit_views, hold_views, push-ins, script fields).
+The user was told at 13:50: shares of the week are exchanged for the Ozarks at the same hours, first story Sunday 18:00, upload before that; question asked: may Michigan's 12 planned Instagram pieces be deleted for good (answer pending; only after the
+Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.3.3.exe, sha a9fc995a...): tell the user its place.

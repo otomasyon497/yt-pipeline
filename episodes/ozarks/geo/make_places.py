@@ -61,6 +61,10 @@ def main():
             got[name] = feats
     if got["forest"]:
         write("national_forest", unary_union([shape(f["geometry"]).buffer(0) for f in got["forest"]]).buffer(0.004).buffer(-0.004).simplify(0.003), "National forest", "USGS PAD-US 4.1 (public domain)")
+    for key, unit in (("forest_mo", "Mark Twain National Forest"), ("forest_ar", "Ozark National Forest")):
+        g = [shape(f["geometry"]).buffer(0) for f in got["forest"] or [] if f["properties"]["Unit_Nm"] == unit]
+        if g:
+            write(key, unary_union(g).buffer(0.004).buffer(-0.004).simplify(0.003), unit, "USGS PAD-US 4.1 (public domain)")
     if got["wilderness"]:
         write("irish_wilderness", unary_union([shape(f["geometry"]).buffer(0) for f in got["wilderness"]]), "Irish Wilderness", "USGS PAD-US 4.1 (public domain)")
     for f in got["parks"] or []:

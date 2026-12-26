@@ -12,5 +12,5 @@
   Ozarkların ortasından kaybolan insanların yalnızca ilkiydi."
 
 **Yeni bulunan:** Collier ailesi. 1930 civarında Kentucky'den eski bir Ford kamyonla gelmişler ("bir hafta, 600 mil"), Buffalo Nehri kıyısında elektriksiz, suyu akmayan bir kulübede yaşamışlar. Kulübenin önündeki fotoğrafları kamu malı, evleri bugün boş duruyor.
-**Hareketli harita örneği:** Videos\yt-pipeline\ozarks\ornek\ (62 ilçe 1900'den 2025'e renk değiştiriyor).
+**Hareketli harita örneği (28 saniye, sessiz):** `C:\Users\MONSTER\Videos\yt-pipeline\ozarks\ornek\ozark-haritasi-1900-2025.mp4` (62 ilçe 1900'den 2025'e renk değiştiriyor, sonunda ortadaki on bir ilçe çerçeveyle kalıyor).
 **Question at the end:** which opening? (dialog with three options, A first)

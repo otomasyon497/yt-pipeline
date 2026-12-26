@@ -42,5 +42,8 @@ owned["on_screen_text"] = "Private land held by ten owners, 2013"
 for st, name in zip(steps(5, 4, 1)[2:], ("WYOMING", "McDOWELL", "LOGAN")):  # short captions fit inside the counties; the names stand there once
     st["callouts"][0]["label"] = name
     st["highlight"] = [h + ":quiet" for h in st["highlight"]]
+for st in steps(3, 6, 1):  # "Now watch McDowell County grow": its name was never on the picture
+    st["callouts"][0]["label"] = st["callouts"][0]["label"].replace("PEOPLE IN", "McDOWELL COUNTY,")
+    st["highlight"] = [h + ":quiet" for h in st["highlight"]]
 PATH.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print("done")

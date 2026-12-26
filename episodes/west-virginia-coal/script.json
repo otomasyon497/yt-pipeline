@@ -1979,7 +1979,7 @@
            "span": 1.411
           },
           "highlight": [
-           "file:county_mcdowell.geojson@red"
+           "file:county_mcdowell.geojson@red:quiet"
           ],
           "callouts": [
            {
@@ -1988,7 +1988,7 @@
              37.4
             ],
             "value": "18,747",
-            "label": "PEOPLE IN 1900"
+            "label": "McDOWELL COUNTY, 1900"
            }
           ]
          },
@@ -1996,7 +1996,7 @@
           "at": "by 1930 it had",
           "clear": true,
           "highlight": [
-           "file:county_mcdowell.geojson@red"
+           "file:county_mcdowell.geojson@red:quiet"
           ],
           "callouts": [
            {
@@ -2005,7 +2005,7 @@
              37.4
             ],
             "value": "90,479",
-            "label": "PEOPLE IN 1930",
+            "label": "McDOWELL COUNTY, 1930",
             "count_from": 18747
            }
           ],
@@ -2019,7 +2019,7 @@
           "at": "and in 1950 it",
           "clear": true,
           "highlight": [
-           "file:county_mcdowell.geojson@red"
+           "file:county_mcdowell.geojson@red:quiet"
           ],
           "callouts": [
            {
@@ -2028,7 +2028,7 @@
              37.4
             ],
             "value": "98,887",
-            "label": "PEOPLE IN 1950",
+            "label": "McDOWELL COUNTY, 1950",
             "count_from": 90479,
             "color": "gold"
            }

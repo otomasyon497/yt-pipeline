@@ -24,10 +24,11 @@ for st in ("mo", "ar"):
 z = zipfile.ZipFile(ROOT / ".cache/geo/cb_2023_us_county_5m.zip")
 name = next(n for n in z.namelist() if n.endswith(".shp"))[:-4]
 sf = shapefile.Reader(shp=io.BytesIO(z.read(name + ".shp")), dbf=io.BytesIO(z.read(name + ".dbf")), shx=io.BytesIO(z.read(name + ".shx")))
-feats = []
+feats, real = [], {}
 for rec in sf.iterShapeRecords():
     key = f"{rec.record['NAME']}, {rec.record['STUSPS']}"
     if key in pop:
+        real[key] = shape(rec.shape.__geo_interface__).buffer(0)
         g = shapely.set_precision(shapely.make_valid(shape(rec.shape.__geo_interface__)).simplify(0.002), 0.0005)
         feats.append({"type": "Feature", "properties": {"name": "The Ozarks", "area": key, "credit": "US Census Bureau (public domain)"}, "geometry": mapping(g)})
 found = {f["properties"]["area"] for f in feats}
@@ -35,16 +36,30 @@ assert found == set(pop), sorted(set(pop) - found)
 (HERE / "ozark_counties.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
 (HERE / "county_population.json").write_text(json.dumps({"years": years, "values": pop}, indent=0), encoding="utf-8")
 low = [k for k, v in pop.items() if v[-1] < v[0]]
-# The sixteen do NOT lie side by side (checked 26 December 2026): one block of ten in the middle, three in Arkansas, three single ones. The film speaks of the block.
+# The sixteen do NOT lie side by side (checked 26 December 2026 with the length of the shared borders): eight in Missouri and Arkansas's Fulton County form one patch,
+# three in Arkansas a second one, two (Douglas, Ozark) and three single ones lie apart. The film speaks of the two patches.
+near = {a: [b for b in low if b != a and real[a].boundary.intersection(real[b].boundary).length > 0.03] for a in low}
+patches, seen = [], set()
+for a in low:
+    if a not in seen:
+        todo, patch = [a], set()
+        while todo:
+            k = todo.pop()
+            if k not in patch:
+                patch.add(k)
+                todo += near[k]
+        seen |= patch
+        patches.append(sorted(patch))
+patches.sort(key=len, reverse=True)
+assert [len(p) for p in patches[:3]] == [8, 3, 2], patches
+core = [k for p in patches[:2] for k in p]
 shapes = {f["properties"]["area"]: shape(f["geometry"]).buffer(0.004) for f in feats}
-whole = shapely.union_all([shapes[k] for k in low])
-block = max(getattr(whole, "geoms", [whole]), key=lambda g: sum(shapes[k].representative_point().within(g) for k in low))
-ten = sorted(k for k in low if shapes[k].representative_point().within(block))
-assert len(ten) == 10, ten
-outline = shapely.set_precision(block.buffer(-0.004).simplify(0.002), 0.0005)
-(HERE / "ozark_ten.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"name": "The ten counties", "credit": "US Census Bureau (public domain)"}, "geometry": mapping(outline)}]}), encoding="utf-8")
-(HERE / "ten.json").write_text(json.dumps(ten, indent=0), encoding="utf-8")
-print("the block:", ten, sum(pop[k][0] for k in ten), "->", sum(pop[k][-1] for k in ten))
+rows = [{"type": "Feature", "properties": {"name": "The two red patches", "credit": "US Census Bureau (public domain)"},
+         "geometry": mapping(shapely.set_precision(shapely.union_all([shapes[k] for k in p]).buffer(-0.004).simplify(0.002), 0.0005))} for p in patches[:2]]
+(HERE / "ozark_core.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": rows}), encoding="utf-8")
+(HERE / "core.json").write_text(json.dumps(core, indent=0), encoding="utf-8")
+for p in patches[:2]:
+    print("patch:", p, sum(pop[k][0] for k in p), "->", sum(pop[k][-1] for k in p))
 mid = [sum(pop[k][i] for k in low) for i in range(len(years))]
 edge = [sum(v[i] for k, v in pop.items() if k not in low) for i in range(len(years))]
 b = shapely.union_all([shape(f["geometry"]) for f in feats]).bounds

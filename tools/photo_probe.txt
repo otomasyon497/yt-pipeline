@@ -1,2 +1,2 @@
 # San Luis Valley, 2026-12-23: the one refused picture again, rebuilt (photo_restore)
-e:san-luis-valley c05p02s01
+e:ozarks c03p02s03,c03p03s01,c03p05s03,c03p05s04,c04p03s02,c05p01s03,c05p02s04,c05p03s01,c05p04s02,c05p04s04,c06p03s02,c06p04s01,c06p04s02,c06p04s04,c06p04s05,c06p04s06,c07p01s03,c07p02s02,c07p02s03b3,c08p01s03,c08p02s02,c08p03s03,c08p04s02,c08p04s04,c09p02s05b3,c09p03s02b1

@@ -57,3 +57,9 @@ Found later (25 December, 23:00): portrait of Hogan "John Joseph Hogan.jpg" (190
 Still missing before that search: the mill or the log train at Grandin (State Historical Society of Missouri only?), a portrait of Hogan big enough (three small files on Commons), Boxley Valley farms, burned woods of the 1920s (Forest History Society / National Archives).
 
 Trap (26 December): the National Archives' "farm house near Buffalo River" pictures of 1937 (Sloyden, Hooper; NARA 280195-280198) were most likely taken by the Tennessee Valley Authority at the Buffalo River in TENNESSEE. Not our valley: do not use them for Boxley unless the archive's own record says Arkansas. Commons has nothing for "Boxley Valley barn", "Ozarks forest fire 1920s" or "Missouri woods burning Forest Service": look at the park service's own gallery (Buffalo National River) and the Forest History Society next.
+
+**Found 26 December, 08:05: the park service's own picture library (NPS API, `nps_pictures.json`: 194 pictures marked "Public domain").** Best for the film: Sod and Ida Mae Collier in front of their cabin on the Buffalo River
+(2166 x 1644), Sod and William in the bean field (2009 x 1707), Sod with his guns and fishing poles (1634 x 2134), the empty homestead today (4000 x 3000): a real family for chapter 4 or 6 (read their story first: when
+they came, when they left, why); Boxley Grist Mill 1959 with a boy in the door (960 x 720) and today (5760 x 3840): then-and-now; Mr. and Mrs. Millard, stave mill owners, Gilbert, about 1923 (1600 x 1040); Leota Jordan at the
+Gilbert depot, about 1922 (1536 x 1072): Gilbert was a railroad town that emptied. Small only: tie raft on the Current River (576 x 395), log skidding (650 x 487).
+

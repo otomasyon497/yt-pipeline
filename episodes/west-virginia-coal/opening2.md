@@ -43,3 +43,8 @@ Next: Turkish text + silent sample + covers to the user -> yes -> voice c01p01, 
 - Fourth sample (08:35): everything right (bright map of the whole country, 47 states blue with a bare strip round red West Virginia, night map without a name). SHARED: bright relief up to 100 degrees (maps.terrain_spans, MapBlock),
   backup height tiles eight at a time (dem._terrarium: 15 min -> 3 min). The dark rectangle over Labrador was a hole in 3DEP: `dem.fill_gaps` fills such holes from the AWS tiles (bright look only). Then: whole sample film
   (`ES=3 bash build/film_kart.sh west-virginia-giris`), contact sheet, copy to Videos\yt-pipeline\west-virginia-coal\yeni-giris-tek-harita.mp4, message to the user with text, covers and the closing line.
+- 09:05: SAMPLE FINISHED and copied: Videos\yt-pipeline\west-virginia-coal\yeni\yeni-giris-tek-harita.mp4 (64 s, silent; the opening is 0:00-0:36), beside kapak_A/B/C.jpg. The county is now lit alone inside its state
+  (SHARED, MapBlock `litInside`, bright look only) and the view is closer (2.0). Shown to the user on 26 December about 09:05 with the text in Turkish; WAITING FOR THEIR YES to voice it (about 310 credits) and render the whole film.
+- Storyboard of the whole film with the present look started on GitHub (old opening still inside): check the body before the final render.
+- After the yes: `venv python episodes/west-virginia-coal/opening_one_map.py apply` -> compare MCP and own API price -> read c01p01, c01p02 and the last paragraph of the last chapter -> chart_check, episode_check -> one render.
+

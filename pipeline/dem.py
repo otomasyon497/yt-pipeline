@@ -207,6 +207,9 @@ def _request_merc(bbox_m, W: int, H: int) -> np.ndarray:
     return z
 
 
+WORLD_SPAN = 60.0  # degrees: wider pictures come whole from the AWS tiles. 3DEP is a map of the US: Greenland was a chessboard in it, Labrador had a hole (2026-12-26)
+
+
 def fetch_merc(box, W: int, H: int, tile_px: int = 1000) -> np.ndarray:
     """3DEP elevation (m) for a unit-Mercator box (x0, y0, x1, y1; y grows southwards) as W x H pixels on the Web
     Mercator grid, so the image lies on the map without warping. NaN where 3DEP has no data (outside the US)."""
@@ -214,6 +217,12 @@ def fetch_merc(box, W: int, H: int, tile_px: int = 1000) -> np.ndarray:
     DEM_DIR.mkdir(parents=True, exist_ok=True)
     mx = lambda u: (u - 0.5) * EARTH
     my = lambda v: (0.5 - v) * EARTH
+    if (x1 - x0) * 360 > WORLD_SPAN:
+        bbox = (mx(x0), my(y1), mx(x1), my(y0))
+        path = DEM_DIR / ("world_" + hashlib.sha1(repr(([round(b) for b in bbox], W, H)).encode()).hexdigest() + ".npy")
+        if not path.exists():
+            np.save(path, _terrarium(bbox, W, H))
+        return np.load(path)
     z = np.empty((H, W), dtype=np.float32)
     tiles = []
     for r0 in range(0, H, tile_px):

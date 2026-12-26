@@ -1642,9 +1642,18 @@ def _relief(plan: Plan, cams: list[dict], source, block_id: str, out_dir: Path, 
                and d["px"] / (d["x1"] - d["x0"]) >= need * 0.75 for d in done):
             continue
         try:
-            r = source.image(bx, round(need * (bx[2] - bx[0])), out_dir / f"{block_id}_{len(rasters) + 1}_{name}.webp",
-                             mask=land_mask)  # seas and lakes stay the satellite picture (3DEP colours them as land)
+            for attempt in range(4 if bright() else 1):  # a line that drops for a moment must not cost the picture
+                try:
+                    r = source.image(bx, round(need * (bx[2] - bx[0])), out_dir / f"{block_id}_{len(rasters) + 1}_{name}.webp",
+                                     mask=land_mask)  # seas and lakes stay the satellite picture (3DEP colours them as land)
+                    break
+                except Exception:
+                    if attempt == 3 or not bright():
+                        raise
+                    time.sleep(20 * (attempt + 1))
         except Exception as exc:  # decoration: the satellite picture stays
+            if bright():  # here the relief IS the look: one map fell back to the dark satellite picture without a word (West Virginia, 2026-12-26)
+                raise RuntimeError(f"{block_id}: the bright relief could not be fetched ({type(exc).__name__}: {exc}); run it again") from exc
             plan.warnings.append(f"{name} image failed ({type(exc).__name__}: {exc}); satellite for this view")
             continue
         if r:

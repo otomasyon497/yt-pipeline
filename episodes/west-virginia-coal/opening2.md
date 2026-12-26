@@ -56,3 +56,12 @@ Good: bright maps, captions under the photo frames, no text over a frame's edge.
 5. c03p05 (arcs from Europe): the wide view leaves the bright relief (100 degrees) and turns into the dark satellite map: let the relief reach the whole world.
 6. Look at in full size: c03p06 "18,747" and c04p05 "66,667" (caption too close under the number?), c07p06 15:12 (are the counties really coloured in the bright look?), c06p01 11:57 (THE DAMS on the outline).
 
+## After seventh_look.py (helper episode west-virginia-fix, stills 10:42): numbers on the sea and McDowell are right. STILL TO DO (eighth_look.py):
+a. Greenland is a chessboard on the view from Europe (AWS tiles, ice / rock): mend in dem.py or keep it out of the view. b. c03p09: labels LOGAN and BLAIR MOUNTAIN lie on each other -> drop the pin Logan.
+c. Crops again: both scans have a black strip with a number at the BOTTOM. d. In the bright look a relief that could not be fetched must stop the run (c04p05 fell back to the dark satellite map without a word: only the
+network here, GitHub had it right). e. c06p01 "HIGH": caption hard to read on the light hills. f. c07p07 "Now look at the map, colored by the change since 1950": three classes are only outlines -> living map of all 55 counties
+1950-2025 (tools/county_series.py WV), panel left, "4.6x" at about [-78.9, 40.35].
+
+26 December, 10:55: `eighth_look.py` has run (a-f done: pictures wider than 60 degrees come whole from the AWS tiles, `dem.WORLD_SPAN`; a missing bright relief stops the run; living map of the 55 counties, panel left).
+The helper episode west-virginia-fix is being prepared again (build/wv_fix_hazir.txt); then stills of: arcs from Europe, march, both crops, HIGH, living map (panel off the state, 4.6x, Washington).
+

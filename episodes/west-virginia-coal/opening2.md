@@ -26,3 +26,10 @@ One map block without a cut into chapter 1, devices as in episodes/upper-peninsu
 
 Voice: about 440 characters = about 200 credits (compare MCP and own API price first).
 Next: only after the user has said yes to Michigan's opening on one map: this text (in Turkish) and a silent sample, then the voice, then the render.
+
+**State 26 Dec 2026, 07:30:** the user accepted Michigan's one-map opening (its video was exchanged), so this one goes on. `opening_one_map.py sample` writes the silent sample episode `west-virginia-giris`
+(never committed; `test_clip`: timed at 2.9 words/s without a voice); then `run.py prepare west-virginia-giris`, `bash build/film_kart.sh west-virginia-giris`, contact sheet beside one of the video's body.
+Stopped at the card of John L. Lewis: File:John L. Lewis at United Mine Workers Convention is too soft for a card (0.57 < 0.65) and `restore` needs torch, which this PC does not have. Take a sharper one from
+Commons "Category:John L. Lewis" (Harris & Ewing, public domain, 8000-10000 px; e.g. "Congratulations. Washington D.C., March 8 ..." 1937, or "Baby Senator quizzes labor leader ... June 7 ... Rush D. Holt, West
+Virginia"), look at it, write its real date into the caption. Then: Turkish text + silent sample to the user -> yes -> voice (about 200 credits) -> one render -> user watches -> new upload before 4 Jan 02:00 TR.
+

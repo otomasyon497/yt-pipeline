@@ -230,6 +230,29 @@ def fetch_merc(box, W: int, H: int, tile_px: int = 1000) -> np.ndarray:
     return z
 
 
+def fill_gaps(z: np.ndarray, box, land: np.ndarray) -> np.ndarray:
+    """Heights for the land pixels 3DEP has nothing for, from the AWS tiles: southern Labrador is an empty rectangle there, a dark
+    box on the bright map of the whole country (West Virginia's opening, 26 December 2026). z, box as in fetch_merc; land: bool."""
+    rows, cols = np.nonzero(~np.isfinite(z) & land)
+    if not len(rows):
+        return z
+    (H, W), (x0, y0, x1, y1) = z.shape, box
+    r0, r1 = max(0, rows.min() - 4), min(H, rows.max() + 5)
+    c0, c1 = max(0, cols.min() - 4), min(W, cols.max() + 5)
+    u, v = lambda c: (x0 + (x1 - x0) * c / W - 0.5) * EARTH, lambda r: (0.5 - y0 - (y1 - y0) * r / H) * EARTH
+    bbox = (u(c0), v(r1), u(c1), v(r0))
+    path = DEM_DIR / ("gap_" + hashlib.sha1(repr(([round(float(b)) for b in bbox], int(r1 - r0), int(c1 - c0))).encode()).hexdigest() + ".npy")
+    if path.exists():
+        other = np.load(path)
+    else:
+        other = _terrarium(bbox, int(c1 - c0), int(r1 - r0))
+        np.save(path, other)
+    out = z.copy()
+    part = out[r0:r1, c0:c1]  # a view: written through
+    part[...] = np.where(np.isfinite(part), part, other)
+    return out
+
+
 def pixel_lats(z: np.ndarray, bbox, res: float) -> np.ndarray:
     return bbox[3] - (np.arange(z.shape[0]) + 0.5) * res
 

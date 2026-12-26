@@ -73,9 +73,14 @@ def image(box, px_width: int, out: Path, mask=None, paint=None, layer: str = "hy
     if H > MAX_PX:
         W, H = round(W * MAX_PX / H), MAX_PX
     z = dem.fetch_merc((x0, y0, x1, y1), W, H)
+    land = None if mask is None else np.asarray(mask((x0, y0, x1, y1), (W, H)), dtype=np.float32) / 255.0
+    painted = paint is None and land is not None and os.environ.get("MAP_LIGHT") == "bright"  # no satellite picture shows through
     ok = np.isfinite(z)
     if ok.mean() < 0.02:  # nothing of the US in this view
         return None
+    if painted:
+        z = dem.fill_gaps(z, (x0, y0, x1, y1), land > 0.5)
+        ok = np.isfinite(z)
     lat_mid = math.atan(math.sinh(math.pi * (1 - (y0 + y1))))
     ground = (x1 - x0) * dem.EARTH / W * math.cos(lat_mid)
     light = shade(z, (x0, y0, x1, y1), exaggeration(ground))
@@ -83,10 +88,9 @@ def image(box, px_width: int, out: Path, mask=None, paint=None, layer: str = "hy
     ok &= np.isfinite(rgb[..., 0])
     rgb = np.nan_to_num(rgb) * (0.45 + 0.55 * light)[..., None]
     a = np.where(ok, 255.0, 0.0)
-    if mask is not None:
-        land = np.asarray(mask((x0, y0, x1, y1), (W, H)), dtype=np.float32) / 255.0
+    if land is not None:
         a = a * land
-        if paint is None and os.environ.get("MAP_LIGHT") == "bright":  # the water is painted too, as sharp as the coast
+        if painted:  # the water is painted too, as sharp as the coast
             rgb = rgb * land[..., None] + gibs.water(land) * (1 - land[..., None])
             a = np.maximum(a, 255.0 * (1 - land))
     alpha = Image.fromarray(a.astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(1.5))

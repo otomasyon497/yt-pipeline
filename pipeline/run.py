@@ -40,6 +40,7 @@ LOCATOR_CLOSE = 1.0  # map shots narrower than this (degrees) get a locator inse
 LOCATOR_MIN_RUN = 36  # frames: a shorter close stretch gets no inset (it would only blink)
 LOCATOR_GAP = 24  # frames: close stretches nearer than this share one inset
 import maps
+import mapworkers
 import media
 import music
 import archive_media
@@ -450,6 +451,21 @@ def prepare(slug: str, names_only: bool = False) -> None:
         now_errors = []
         last_cam = None  # the camera a map unit ends on, while the next unit is a map too
         titled = {c["first_id"]: c["title"] for c in lay["chapters"][1:] if c.get("first_id") and not c.get("card")}
+
+        def map_job(u):
+            """(environment, arguments of maps.cached_block) for a map unit."""
+            subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
+                     "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]], "title": titled.get(s["id"])}
+                    for s in u["subs"]]
+            sat = {s["src"].map.satellite for s in u["subs"] if s["src"] is not None and s["src"].map is not None}
+            if len(sat) > 1:
+                raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")
+            env = {"MAP_RELIEF": "1" if script.map_relief else "0", "MAP_LIGHT": script.map_light,
+                   "MAP_TERRAIN": "1" if script.map_terrain and True not in sat else "0"}
+            return env, (u["id"], subs, style, script.captions, u["drawFrames"], pub, ROOT / "episodes" / slug)
+
+        if not names_only:  # several at a time on a runner; the loop below takes them from the store in the usual order
+            mapworkers.ahead([map_job(u) for u in lay["units"] if u["kind"] == "map"])
         for u in lay["units"]:
             src, seconds = u["subs"][0]["src"], u["drawFrames"] / FPS
             if u["kind"] != "map":
@@ -457,17 +473,9 @@ def prepare(slug: str, names_only: bool = False) -> None:
                 if names_only:
                     continue
             if u["kind"] == "map":
-                subs = [{"shot": s["src"], "startFrame": s["startFrame"] - u["startFrame"], "frames": s["frames"],
-                         "steps": [round(x * FPS) - u["startFrame"] for x in s["steps"]], "title": titled.get(s["id"])}
-                        for s in u["subs"]]
-                os.environ["MAP_RELIEF"] = "1" if script.map_relief else "0"
-                os.environ["MAP_LIGHT"] = script.map_light
-                sat = {s["src"].map.satellite for s in u["subs"] if s["src"] is not None and s["src"].map is not None}
-                if len(sat) > 1:
-                    raise ValueError(f"{u['id']}: terrain and satellite maps in one block; give the first shot of each \"cut\"")
-                os.environ["MAP_TERRAIN"] = "1" if script.map_terrain and True not in sat else "0"
-                res = maps.cached_block(u["id"], subs, style, script.captions, u["drawFrames"], pub,
-                                       ROOT / "episodes" / slug, pictures=not names_only)
+                env, args = map_job(u)
+                os.environ.update(env)
+                res = maps.cached_block(*args, pictures=not names_only)
                 media_files[u["id"]] = res["file"]
                 sfx_events += [((u["startFrame"] + f) / FPS, kind, gain) for f, kind, gain in res["events"]]
                 flights += [((u["startFrame"] + f) / FPS, size) for f, size in res.get("flights", [])]

@@ -2705,9 +2705,9 @@
         "steps": [
          {
           "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
+           "lon": -79.6,
+           "lat": 37.3,
+           "span": 15.4
           },
           "highlight": [
            "West Virginia@red"
@@ -2727,18 +2727,18 @@
           "callouts": [
            {
             "where": [
-             -73.4,
-             36.7
+             -73.5,
+             36.2
             ],
             "value": "2,300 SQ MI",
-            "label": "CLEARED FOR COAL SINCE THE 1970S",
+            "label": "CLEARED FOR COAL",
             "color": "red"
            }
           ],
           "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
+           "lon": -79.6,
+           "lat": 37.3,
+           "span": 15.4
           }
          }
         ],
@@ -4791,28 +4791,46 @@
         "steps": [
          {
           "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
+           "lon": -78.9,
+           "lat": 38.9,
+           "span": 9.0
           },
           "highlight": [
            "West Virginia@red"
           ],
-          "callouts": [
+          "arrows": [
            {
-            "where": [
-             -73.4,
-             36.7
+            "from": [
+             -77.45,
+             37.55
             ],
-            "value": "+22,451",
-            "label": "NET MOVE-INS, 2020-25",
-            "color": "teal"
+            "to": [
+             -80.3,
+             38.35
+            ],
+            "color": "alt",
+            "bend": 0.2,
+            "label": "Virginia +2,414"
+           },
+           {
+            "from": [
+             -76.6,
+             39.3
+            ],
+            "to": [
+             -79.35,
+             39.2
+            ],
+            "color": "alt",
+            "bend": 0.2,
+            "label": "Maryland +1,839"
            }
           ]
          }
         ],
         "cut": true
-       }
+       },
+       "on_screen_text": "Moved in minus moved out, 2023-24 (IRS)"
       }
      ]
     }
@@ -5210,9 +5228,9 @@
         "steps": [
          {
           "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
+           "lon": -92.0,
+           "lat": 38.0,
+           "span": 56.0
           },
           "highlight": [
            "West Virginia@red"
@@ -5220,8 +5238,8 @@
           "callouts": [
            {
             "where": [
-             -73.4,
-             36.7
+             -70.5,
+             30.6
             ],
             "value": "53.8%",
             "label": "WORK OR LOOK FOR WORK",
@@ -6024,56 +6042,27 @@
        "backdrop": "File:View of New River Gorge Bridge.jpg"
       },
       {
-       "type": "map",
+       "type": "chart",
        "at": "and by the summer",
-       "map": {
-        "steps": [
-         {
-          "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
-          },
-          "highlight": [
-           "West Virginia@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.4,
-             36.7
-            ],
-            "value": "~1,500",
-            "label": "PEOPLE BROUGHT IN SINCE 2021",
-            "color": "teal"
-           }
-          ]
-         },
-         {
-          "at": "deaths outnumbered births by",
-          "clear": true,
-          "highlight": [
-           "West Virginia@red"
-          ],
-          "callouts": [
-           {
-            "where": [
-             -73.4,
-             36.7
-            ],
-            "value": "−47,920",
-            "label": "BIRTHS MINUS DEATHS, 2020-25",
-            "color": "red"
-           }
-          ],
-          "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
-          }
-         }
+       "chart": {
+        "type": "bar",
+        "title": "People gained, people lost",
+        "unit": "",
+        "data": [
+         [
+          "Brought in by the program since 2021",
+          1500
+         ],
+         [
+          "More deaths than births, 2020-25",
+          47920
+         ]
         ],
-        "cut": true
+        "source": "Ascend West Virginia; US Census Bureau",
+        "highlight": 1,
+        "reveal": [
+         "deaths outnumbered births by"
+        ]
        }
       }
      ]
@@ -6202,9 +6191,9 @@
         "steps": [
          {
           "view": {
-           "lon": -78.6,
-           "lat": 38.6,
-           "span": 15.0
+           "lon": -78.1,
+           "lat": 38.7,
+           "span": 11.2
           },
           "highlight": [
            "West Virginia@red"
@@ -6212,8 +6201,8 @@
           "callouts": [
            {
             "where": [
-             -73.4,
-             36.7
+             -73.9,
+             36.95
             ],
             "value": "1.77M",
             "label": "PEOPLE IN THE WHOLE STATE"

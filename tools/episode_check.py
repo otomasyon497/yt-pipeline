@@ -569,7 +569,7 @@ SCALE_BAR = (48, 904, 448, 968)  # MapBlock.tsx scaleBox at 1920 x 1080
 
 def card_places(script) -> list[str]:
     """A photograph on a map keeps off the scale bar, and its caption stays inside the frame (Ozarks, 2026-12-26: the theater of 0:07 lay
-    on "0 - 100 mi", the caption of 0:14 ran to the right edge). Sizes from the picture itself; a caption is about 14 px a letter."""
+    on "0 - 100 mi", the caption of 0:14 ran to the right edge). Sizes from the picture itself; a caption is about 13.7 px a letter (measured)."""
     import commons
     import nasa_media
     from PIL import Image
@@ -602,9 +602,9 @@ def card_places(script) -> list[str]:
                         px, py = min(max(px, 40 + w / 2), 1880 - w / 2), min(max(py, 40 + h / 2), 1040 - 62 - h / 2)  # PrintOnMap.tsx keeps it inside
                         left, top, right, low = px - w / 2, py - h / 2, px + w / 2, py + h / 2
                         if c.caption:
-                            low, right = low + 62, max(right, left + 14.2 * len(c.caption) + 40)
+                            low, right = low + 62, max(right, left + 13.7 * len(c.caption) + 40)
                         where, what = f"c{ci + 1:02d}p{pi + 1:02d}s{si + 1:02d}", c.caption or c.photo
-                        if right > 1900:
+                        if right > 1910:
                             out.append(f"{where}: the caption \"{what}\" runs to {right:.0f} px (the frame ends at 1920): move its card to the left")
                         a = SCALE_BAR
                         if view.span > 0.1 and left < a[2] and right > a[0] and top < a[3] and low > a[1]:

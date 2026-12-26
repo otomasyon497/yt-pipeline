@@ -161,7 +161,7 @@ script = {
     "music": "auto",
     "outro_region": "West Virginia@red",
     "outro_sec": 12.0,
-    "end_screen_related": "99a8bZviW_8",  # upper-peninsula: the last paragraph hands over to it
+    "end_screen_related": "vOGUWz8hLGA",  # the Ozarks: the last paragraph hands over to it
     "map_style": "satellite",
     "map_terrain": True,  # 3DEP height relief on US views (approved with the test clip, 2026-12-13)
     "look": "none",

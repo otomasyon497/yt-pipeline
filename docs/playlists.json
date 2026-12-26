@@ -16,7 +16,6 @@
         "texas-panhandle",
         "new-mexico-empty",
         "ozarks",
-        "upper-peninsula-2",
         "west-virginia-coal",
         "northern-california",
         "northern-pennsylvania",
@@ -25,7 +24,8 @@
         "salton-sea",
         "eastern-montana",
         "san-luis-valley",
-        "new-jersey-pines"
+        "new-jersey-pines",
+        "upper-peninsula-2"
       ]
     },
     {
@@ -71,7 +71,6 @@
         "texas-panhandle",
         "new-mexico-empty",
         "ozarks",
-        "upper-peninsula-2",
         "west-virginia-coal",
         "northern-california",
         "northern-pennsylvania",
@@ -80,7 +79,8 @@
         "salton-sea",
         "eastern-montana",
         "san-luis-valley",
-        "new-jersey-pines"
+        "new-jersey-pines",
+        "upper-peninsula-2"
       ]
     },
     {
@@ -169,6 +169,11 @@
     "northern-california": "MJtPXWn3bDU",
     "northern-pennsylvania": "MIuwAvRDUgc",
     "far-west-texas": "NNiyQ-spd5Q",
-    "mojave-desert": "yxJe_19hgQ8"
+    "mojave-desert": "yxJe_19hgQ8",
+    "salton-sea": "dd_VZPd2UvM",
+    "eastern-montana": "mkJ3FwHjoCY",
+    "san-luis-valley": "BrVYtTEzFZI",
+    "new-jersey-pines": "kdAh1bp8szA",
+    "ozarks": "vOGUWz8hLGA"
   }
 }

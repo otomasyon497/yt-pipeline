@@ -11,7 +11,7 @@ Same slug as before, so FIRST keep the old files: move `west-virginia-coal.mp4`,
 2. `youtube.txt`: title "West Virginia Is Hiding Who Really Owns It", chapter times of the NEW timeline, captions of the new render.
 3. Covers: the user's choice of `yeni\kapak_A/B/C.jpg` (specs covers-new/), main cover = cover.jpg.
 4. Audit, then `python tools/yt_upload.py west-virginia-coal --publish-at 2027-01-03T23:00:00Z --force` (the old title exists).
-5. Studio, NEW: own test with covers A, B, C (thumbnails only); end screen: import from the Ozarks, box 1 = the OZARKS (id: docs/playlists.json `ozarks`; the film's last sentences name it since 26 Dec), times of the new ending; reopen and read back.
+5. Studio, NEW: own test with covers A, B, C (thumbnails only); end screen: import from the Ozarks, box 1 = the OZARKS vOGUWz8hLGA ( the film's last sentences name it since 26 Dec), times of the new ending; reopen and read back.
 6. Northern Pennsylvania MIuwAvRDUgc: end screen box 1 = NEW (its script.json and build_script.py `end_screen_related` too).
 7. Community: card of 4 Jan 02:30 TR anew with NEW, the old card far away (30 Jun 2027). The quiz of 3 Jan 20:00 TR has no link: it stays.
 8. Instagram, six stories with the old link: 4 Jan 18:02 (link card, still with the old title: `tools/ig_series.py` line 267 has the new title already, draw it anew), 5, 6, 7, 8, 9 Jan 18:00 TR (docs/instagram-2027.json, ids 4-story-01-04-link ... 01-09):

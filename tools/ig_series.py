@@ -19,7 +19,7 @@ import ig_reel as ig
 from ig_reel import CYAN, ORANGE, PINK, PURPLE, RED, ROOT, WHITE, YELLOW, Image
 
 VIDEOS = Path.home() / "Videos/yt-pipeline"
-OZARKS_VIDEO = "PENDING"  # set by the upload of 27 December
+OZARKS_VIDEO = "vOGUWz8hLGA"  # set by the upload of 27 December
 SUMMERS = [f"{y}-06-05/{y}-09-20" for y in (2024, 2023, 2022, 2021, 2020, 2019, 2018)]  # green woods; one clear day has to cover the whole box
 CHANNEL = "https://www.youtube.com/@inkandorbitmaps"
 TINTS = [((0, 70, 170), PURPLE), ((0, 110, 190), CYAN), (ORANGE, PINK), ((0, 90, 110), (0, 190, 160)), (PURPLE, PINK)]

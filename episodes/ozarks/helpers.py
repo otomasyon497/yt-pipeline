@@ -204,16 +204,25 @@ def arrow(a, b, color="blue", label=None, bend=0.2):
     return {"from": list(a), "to": list(b), "color": color, "bend": bend, **({"label": label} if label else {})}
 
 
-def satm(at, *steps, names=False, **kw):
-    """Satellite map; names=False: without the quiet names of states and towns in the background."""
+RELIEF_FROM = 0.5  # degrees: every view of a block at least this wide -> the bright height relief of the Michigan film (the user, 26 Dec 2026:
+# "izledim guzel olmus"); a wide satellite picture is dark, and its days show clouds and pink fields. Aerial photographs and forests stay satellite.
+
+
+def satm(at, *steps, names=None, sat=None, **kw):
+    """A map block. sat: True = satellite picture, False = height relief, None = by its narrowest view (RELIEF_FROM) and its dates.
+    names: the quiet names of states and towns in the background (None: on relief yes, on a satellite picture no)."""
     cur = None
     for st in steps:  # an aerial photograph belongs to its view: a step that only adds marks to it keeps both
         cur = st.get("view") or cur
         if st.get("date") and not st.get("view"):
             st["view"] = dict(cur)
     s = m(at, *steps, **kw)
-    s["map"]["satellite"] = True
-    if not names:
+    spans = [v["span"] if "span" in v else v["east"] - v["west"] for v in (st.get("view") for st in s["map"]["steps"]) if v]
+    if sat is None:
+        sat = not spans or min(spans) < RELIEF_FROM or any(st.get("date") or st.get("compare") for st in s["map"]["steps"])
+    if sat:
+        s["map"]["satellite"] = True
+    if not (names if names is not None else not sat):
         s["map"]["names"] = False
     return s
 

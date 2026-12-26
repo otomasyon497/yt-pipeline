@@ -132,8 +132,8 @@
              35.96
             ],
             "where": [
-             -87.35,
-             39.2
+             -87.6,
+             35.45
             ],
             "width": 0.2,
             "caption": "A cave in the Ozark National Forest",
@@ -332,8 +332,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true
+        "cut": true
        }
       }
      ]
@@ -381,8 +380,7 @@
            "span": 11.8
           }
          }
-        ],
-        "satellite": true
+        ]
        }
       },
       {
@@ -1504,27 +1502,25 @@
          {
           "at": "there are ten times",
           "year": 2025,
+          "view": {
+           "lon": -91.14,
+           "lat": 36.95,
+           "span": 12.7
+          },
           "callouts": [
            {
             "where": [
-             -95.6,
+             -96.28,
              36.3
             ],
             "value": "10 TIMES",
             "color": "teal",
             "label": "BENTON COUNTY"
            }
-          ],
-          "view": {
-           "lon": -90.62,
-           "lat": 36.95,
-           "span": 10.2
-          }
+          ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -1547,14 +1543,14 @@
            "span": 10.6
           },
           "highlight": [
-           "file:core_ar.geojson@neutral:quiet"
+           "file:core_ar.geojson@red:quiet"
           ]
          },
          {
           "at": "two more a little",
           "highlight": [
-           "file:core_ar.geojson@neutral:quiet",
-           "file:core_mo.geojson@neutral:quiet"
+           "file:core_ar.geojson@red:quiet",
+           "file:core_mo.geojson@red:quiet"
           ],
           "view": {
            "lon": -90.45,
@@ -1565,9 +1561,9 @@
          {
           "at": "and a whole block",
           "highlight": [
-           "file:core_ar.geojson@neutral:quiet",
-           "file:core_mo.geojson@neutral:quiet",
-           "file:core_river.geojson@neutral:quiet"
+           "file:core_ar.geojson@red:quiet",
+           "file:core_mo.geojson@red:quiet",
+           "file:core_river.geojson@red:quiet"
           ],
           "view": {
            "lon": -90.45,
@@ -1575,9 +1571,7 @@
            "span": 10.6
           }
          }
-        ],
-        "satellite": true,
-        "names": false
+        ]
        }
       },
       {
@@ -1652,9 +1646,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -1897,9 +1889,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -2023,9 +2013,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -2166,9 +2154,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -2249,8 +2235,7 @@
        "type": "photo",
        "at": "His settlement was",
        "photo": "repo:episodes/ozarks/media/book_page.jpg",
-       "photo_drawing": true,
-       "on_screen_text": "On the Mission in Missouri, 1892, page 96"
+       "photo_drawing": true
       },
       {
        "type": "photo",
@@ -2284,9 +2269,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -2562,9 +2545,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -2616,9 +2597,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -2677,9 +2656,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -2921,9 +2898,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -3241,9 +3216,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -4556,9 +4529,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -4978,9 +4949,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5109,9 +5078,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5188,9 +5155,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5255,9 +5220,7 @@
            }
           ]
          }
-        ],
-        "satellite": true,
-        "names": false
+        ]
        }
       },
       {
@@ -5318,9 +5281,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5457,9 +5418,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5537,9 +5496,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -5595,9 +5552,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -5711,12 +5666,17 @@
            "lat": 38.13,
            "span": 1.2
           }
-         },
+         }
+        ],
+        "cut": true
+       }
+      },
+      {
+       "type": "map",
+       "at": "Down at the bottom",
+       "map": {
+        "steps": [
          {
-          "at": "Down at the bottom",
-          "clear": [
-           "callout"
-          ],
           "view": {
            "lon": -92.74,
            "lat": 38.075,
@@ -5731,6 +5691,14 @@
             "label": "Old Linn Creek"
            }
           ]
+         },
+         {
+          "at": 42,
+          "view": {
+           "lon": -92.74,
+           "lat": 38.075,
+           "span": 0.248
+          }
          }
         ],
         "cut": true,
@@ -5906,8 +5874,8 @@
           "callouts": [
            {
             "where": [
-             -92.57,
-             36.42
+             -92.55,
+             36.19
             ],
             "value": "400",
             "color": "white",
@@ -5925,8 +5893,8 @@
           "callouts": [
            {
             "where": [
-             -92.57,
-             36.42
+             -92.55,
+             36.19
             ],
             "value": "400",
             "color": "white",
@@ -5949,9 +5917,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -6073,9 +6039,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -6526,9 +6490,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -6595,9 +6557,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -6643,9 +6603,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -8346,9 +8304,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8397,9 +8353,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8473,9 +8427,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8549,9 +8501,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8791,9 +8741,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8903,9 +8851,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -8977,9 +8923,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -9009,9 +8953,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -9078,9 +9020,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -9189,9 +9129,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]
@@ -9366,9 +9304,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -9527,9 +9463,7 @@
           }
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ],
@@ -9557,9 +9491,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       },
       {
@@ -9590,9 +9522,7 @@
           ]
          }
         ],
-        "cut": true,
-        "satellite": true,
-        "names": false
+        "cut": true
        }
       }
      ]

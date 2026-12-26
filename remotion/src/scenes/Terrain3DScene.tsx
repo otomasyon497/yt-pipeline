@@ -165,7 +165,7 @@ export const Terrain3DScene: React.FC<{spec: Terrain3DSpec}> = ({spec}) => {
 					</>
 				) : null}
 				<text x={width - 140} y={136} textAnchor="end" fontFamily={body} fontWeight={600} fontSize={22} letterSpacing={2} fill={colors.muted}>
-					{`${Math.round(spec.sizeM / 1000)} KM ACROSS · HEIGHTS ×${spec.exaggerate}`}
+					{`${Math.round(spec.sizeM / 1609.344)} MILES ACROSS · HEIGHTS ×${spec.exaggerate}`}
 				</text>
 			</svg>
 		</AbsoluteFill>

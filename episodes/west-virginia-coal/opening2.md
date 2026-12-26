@@ -48,3 +48,11 @@ Next: Turkish text + silent sample + covers to the user -> yes -> voice c01p01, 
 - Storyboard of the whole film with the present look started on GitHub (old opening still inside): check the body before the final render.
 - After the yes: `venv python episodes/west-virginia-coal/opening_one_map.py apply` -> compare MCP and own API price -> read c01p01, c01p02 and the last paragraph of the last chapter -> chart_check, episode_check -> one render.
 
+## Storyboard of 26 December 10:15 (run 51906545291, build/wv_sb/, artifact deleted): body looked at, all 17 sheets
+Good: bright maps, captions under the photo frames, no text over a frame's edge. TO MEND in script.json before the render:
+1. Captions of numbers cross the state's outline (inside it): c05p02 "0 OF 10", c06p06 "+22,451", c07p05 "43.0", c07p06 "53.8%", c07p08 "~1,500", c08p02 "1.77M" -> out on the sea like WHY? (about [-73.9, 36.6]).
+2. c07p07 map: McDowell named twice (highlight's name + callout "MCDOWELL"). 3. c03p09: the march's arrow head lies on the label BLAIR MOUNTAIN.
+4. Photo crops: c04p02s04 (Housing for Black miners: black strip at the top), c03p10s02 (Mohegan: black strip at the left).
+5. c03p05 (arcs from Europe): the wide view leaves the bright relief (100 degrees) and turns into the dark satellite map: let the relief reach the whole world.
+6. Look at in full size: c03p06 "18,747" and c04p05 "66,667" (caption too close under the number?), c07p06 15:12 (are the counties really coloured in the bright look?), c06p01 11:57 (THE DAMS on the outline).
+

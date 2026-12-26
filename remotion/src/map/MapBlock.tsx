@@ -1265,7 +1265,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 	};
 
 	const hasHypso = rasters.some((r) => r.layer === 'hypso');
-	const [hypsoFull, hypsoMax] = data.light === 'bright' ? [100, 120] : [HYPSO_FULL, HYPSO_MAX]; // maps.terrain_spans()
+	const [hypsoFull, hypsoMax] = data.light === 'bright' ? [400, 500] : [HYPSO_FULL, HYPSO_MAX]; // maps.terrain_spans()
 	const hypsoFade = hasHypso ? clamp01((hypsoMax - span) / (hypsoMax - hypsoFull)) : 0;
 	// The terrain picture has no water: the big rivers are drawn over it on regional views (Natural Earth lines are too
 	// coarse for close-ups, where the valleys show the rivers anyway).

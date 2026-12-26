@@ -1,4 +1,4 @@
-"""Writes states_grew.geojson: the 49 states with more people in 2025 than in 1950 (all but West Virginia), for the opening on one map.
+"""Writes states_grew.geojson: the 49 states with more people in 2025 than in 1950 (all but West Virginia), for the opening on one map (drawn: the 47 of them between the two oceans).
 
 Input: .cache/geo/cb_2023_us_county_5m.zip (Census cartographic boundary counties, public domain), data/states_pop_1950_vs_latest_fred.csv
 (1950 census and the 2025 estimates, checked for the film: every state but one is above its 1950 number; the next lowest is Iowa, 1.23 times).
@@ -30,7 +30,7 @@ for rec in sf.iterShapeRecords():
 assert len(parts) == 49
 whole = shapely.union_all([shapely.union_all(p).buffer(0.004) for p in parts.values()]).simplify(0.02)
 whole = shapely.make_valid(whole)
-whole = shapely.MultiPolygon([p for p in getattr(whole, "geoms", [whole]) if p.geom_type == "Polygon" and p.area > 0.02])
+whole = shapely.MultiPolygon([p for p in getattr(whole, "geoms", [whole]) if p.geom_type == "Polygon" and p.area > 0.02 and -125 < p.centroid.x < -66 and p.centroid.y > 24])  # Alaska and Hawaii grew too, but would push the camera out to the whole world
 out = HERE / "states_grew.geojson"
 feat = {"type": "Feature", "properties": {"name": "49 states", "credit": "US Census Bureau (public domain)"}, "geometry": mapping(shapely.set_precision(whole, 0.001))}
 out.write_text(json.dumps({"type": "FeatureCollection", "features": [feat]}), encoding="utf-8")

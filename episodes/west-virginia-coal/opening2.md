@@ -37,3 +37,7 @@ contact sheet beside one of the video's body.
   `kapak_C.json` (Wyoming County: 10 OWNERS HELD 76%); pictures in Videos\yt-pipeline\west-virginia-coal\yeni\. Cut-outs: tools/cut_out.py.
 Next: Turkish text + silent sample + covers to the user -> yes -> voice c01p01, c01p02 (about 200 credits; c01p03 = the last 16 words of the old c01p02 by tools/voice_recut.py, before the new c01p02 is read)
 -> one render -> user watches -> new upload before 4 Jan 02:00 TR, exchanged as Michigan (upload-plan.md there).
+- Third sample (08:12): only the 47 states between the oceans are drawn (Alaska pushed the camera out to the world), the bright relief now reaches maps of the whole country (maps.terrain_spans 62/75, MapBlock), no name on
+  the night map, Lewis's print lower so that Washington's ring shows. `opening_one_map.py apply` (venv python, ONCE, after the yes) also puts in the new closing line about next Sunday's film (CLOSE; read c09's last paragraph
+  anew as well): 696 characters to read in all = about 310 credits.
+

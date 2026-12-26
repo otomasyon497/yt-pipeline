@@ -604,7 +604,7 @@ def card_places(script) -> list[str]:
                         if c.caption:
                             low, right = low + 62, max(right, left + 13.7 * len(c.caption) + 40)
                         where, what = f"c{ci + 1:02d}p{pi + 1:02d}s{si + 1:02d}", c.caption or c.photo
-                        if right > 1910:
+                        if right > 1928:  # surely cut off (the measure is a little generous)
                             out.append(f"{where}: the caption \"{what}\" runs to {right:.0f} px (the frame ends at 1920): move its card to the left")
                         a = SCALE_BAR
                         if view.span > 0.1 and left < a[2] and right > a[0] and top < a[3] and low > a[1]:

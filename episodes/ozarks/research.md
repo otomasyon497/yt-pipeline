@@ -112,3 +112,10 @@ Rex Nelson, "Elk of the Ozarks", 26 June 2012, https://www.rexnelsonsouthernfrie
 - Autumn weekends: 60 to 70 cars lined up in Boxley Valley of an evening (Mike Mills, Buffalo Outdoor Center, in Nelson, 2012). Landowners: elk eat the cattle's pasture and break fences (Nelson).
 - Numbers today: "450 to 500" (OIA, 2025), "almost 500" (Nelson, 2012). Range: 225,000 acres (Nelson) or 315,000 (OIA): do not give one without a third source.
 - Neither page says anything about the families who had to leave for the national river.
+
+## The Collier family on the Buffalo River (found 26 December 2026; pictures: nps_pictures.json)
+- Solomon "Sod" and Ida Mae Collier came from Kentucky and took one of the last free pieces of land on the Buffalo River under the Homestead Act; title to 40 acres in 1937. Year of arrival: 1932 on most park pages
+  (nps.gov/places/collier-homestead.htm, nps.gov/people/sod-collier.htm), 1928 on one: say "around 1930" or "by 1932".
+- They stayed about thirty years, until about 1962 (nps.gov/people/ida-mae-collier.htm; half-day highlight page of the park). In the 1960s a dam on the Buffalo was planned that would have drowned such valleys (chapter 6).
+- To read before writing: both people pages, community-development.htm of the park (which other places emptied: Rush, Gilbert, Erbie), and why the Colliers left.
+

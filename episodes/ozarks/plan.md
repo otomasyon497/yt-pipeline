@@ -63,3 +63,8 @@ Trap (26 December): the National Archives' "farm house near Buffalo River" pictu
 they came, when they left, why); Boxley Grist Mill 1959 with a boy in the door (960 x 720) and today (5760 x 3840): then-and-now; Mr. and Mrs. Millard, stave mill owners, Gilbert, about 1923 (1600 x 1040); Leota Jordan at the
 Gilbert depot, about 1922 (1536 x 1072): Gilbert was a railroad town that emptied. Small only: tie raft on the Current River (576 x 395), log skidding (650 x 487).
 
+**Found 26 December, 10:55: the Forest Service's own photographs on Commons (search `intitle:"FS-Clark"`, `intitle:"FS-Mark Twain"`; all "Public domain", 2048 px and more; list in build/orman.json).** They fill the gap of chapter 4 (fire, the woods after the saws):
+Fire Fighting outfit, West Fork Ranger District, 1937 (1937XXXX-FS-Clark-WHS-352433, 4821 x 3671); crew on the fire lookout tower, Camp F-17, Winona, May 1937 (193705XX-FS-Clark-WAW-362232, 1920 x 3285); Turner's Mill on the Eleven Point River
+near Wilderness, Missouri, June 1941 (19410605-FS-Clark-WHS-40..., 2048 x 1381: the place beside the Irish Wilderness, chapter 2 or 6); splitting oak boards with a froe, June 1941 (409731); a hill farm with three children, October 1939
+(FS- Mark Twain-LJP-389180: a private family is named there, leave the name out); Jackson Mill and Bryant's Mill near Ava, October 1939 (389171, 389169).
+

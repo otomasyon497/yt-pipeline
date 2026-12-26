@@ -23,7 +23,7 @@ assert shot(7, 8, 2)["type"] == "map", "already done"
 # surface mines: Central Appalachia in the middle, not the state alone
 mines = shot(4, 7, 1)["map"]["steps"]
 for st in mines:
-    st["view"] = view(-79.6, 37.6, 17.0)
+    st["view"] = view(-79.6, 37.6, 16.6)
 mines[1]["callouts"][0].update(where=[-72.35, 35.75], label="CLEARED FOR COAL")
 
 # "more people are moving in than moving out": where they come from. IRS, state migration data 2023-24, people on tax returns (n2),

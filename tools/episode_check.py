@@ -517,6 +517,52 @@ def relief_close_ups(script) -> list[str]:
     return out
 
 
+EMPTY_MAP_SEC, EMPTY_MAP_SPAN, EMPTY_MAP_MARKS = 3.0, 3.0, 3  # seconds; degrees; names, points and numbers that make a picture on their own
+DRAWN = {"highlight": "highlight", "routes": "route", "arrows": "arrow", "cards": "card", "measures": "measure"}
+
+
+def empty_maps(lay: dict) -> list[str]:
+    """A height relief shows hills and nothing else: a lake, a river, a forest or a town is only there when it is drawn. The first Ozarks
+    film (2026-12-26) spoke of a lake that fills up over bare green hills (0:28, 10:22, 11:20). So a close relief view never stands
+    longer than EMPTY_MAP_SEC with no outline, line, photograph or a few names on it."""
+    out, shapes, marks, span = [], {}, {}, None
+    shots = [s for s in lay["shots"] if s["src"] is not None]
+    for i, s in enumerate(shots):
+        m = s["src"].map if s["src"].type == "map" else None
+        if not m or m.satellite or any(st.living or st.layer in ("night", "rain") for st in m.steps):
+            shapes, marks, span = {}, {}, None
+            continue
+        end = shots[i + 1]["start"] if i + 1 < len(shots) else lay["total_frames"] / FPS
+        if not m.keep:
+            shapes, marks, span = {}, {}, None
+        since = None
+        for k, st in enumerate(m.steps):
+            at = s["steps"][k] if k < len(s["steps"]) else s["start"]
+            till = s["steps"][k + 1] if k + 1 < len(s["steps"]) else end
+            if st.clear is True:
+                shapes, marks = {}, {}
+            for kind in st.clear if isinstance(st.clear, list) else []:
+                shapes.pop(kind, None)
+                marks.pop(kind, None)
+            for field, kind in DRAWN.items():
+                if getattr(st, field):
+                    shapes[kind] = True
+            if st.compare or st.choropleth or st.true_size or st.streets:
+                shapes["layer"] = True
+            if st.places:
+                marks["place"] = len(st.places)
+            if st.callouts:
+                marks["callout"] = len(st.callouts)
+            if st.view:
+                span = st.view.span
+            bare = span is not None and span < EMPTY_MAP_SPAN and not shapes and sum(marks.values()) < EMPTY_MAP_MARKS
+            since = (at if since is None else since) if bare else None
+            if bare and till - since > EMPTY_MAP_SEC and (k + 1 == len(m.steps) or till == end):
+                out.append(f"{s['id']}: the map stands {till - since:.1f}s from {int(since // 60)}:{since % 60:04.1f} with nothing drawn on it (max {EMPTY_MAP_SEC:.0f}s): "
+                           "draw the lake, the river, the area, or lay a photograph on it")
+    return out
+
+
 def _stretched_compare(st, where: str) -> list[str]:
     """A then-and-now wipe keeps the satellite it names, at any width: the 2007 fire of New Jersey (Landsat, 30 m, at
     0.40 deg) was stretched 1.5x, passed every check on this PC and stopped the render after 27 minutes (2026-12-23)."""
@@ -645,6 +691,7 @@ def main():
     problems += compares(script)
     problems += route_ends(script)
     problems += relief_close_ups(script)
+    problems += empty_maps(lay)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)

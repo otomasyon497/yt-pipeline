@@ -331,6 +331,11 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 
 ## Map steps: what the camera does by itself (learned on 2026-12-26)
 - New films say `"map_light": "bright"` in script.json: the bright relief is then the picture of every view up to the whole world, water painted, holes of 3DEP filled from the AWS tiles.
+- **The relief shows hills and nothing else** (first Ozarks film, 26 Dec 2026: "the lake fills up" over bare green hills at 0:28, 10:22 and 11:20): every lake, river, forest or park that the words name has to be DRAWN:
+  `highlight: ["file:lake_x.geojson@blue"]`, a river as a blue route; outlines from USGS (copy `episodes/ozarks/geo/make_lakes.py`, `make_osage.py`). A lake made by a dam can come on its word and go again, so that the old river stays.
+  `tools/episode_check.py` stops a close relief view (< 3 degrees) that stands longer than 3 s without an outline, a line, a photograph or three names.
+- Wide views (0.5 degrees and more) are bright relief, satellite pictures only for close ones (town, mine, lake, forest): `satm()` in `episodes/ozarks/helpers.py` decides by itself; use it in the next episode.
+- A year never stands as a stamp on an aerial photograph of another year (5:33: "1909" on a picture of 2022): write the event as a number on the map or show an old photograph.
 - Everything a step lists (highlight, places, routes, arrows, callouts, measures) has to fit into its view, or the camera opens by itself. For a close view do NOT list the state again: it stays from the
   earlier step as long as nothing clears it.
 - Photographs on the map (`cards`) are not part of that check: work out by hand that they lie inside the frame and off the marked shape.

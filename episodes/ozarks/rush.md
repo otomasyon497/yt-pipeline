@@ -102,3 +102,9 @@ Ozarks upload). Sinyal Koprusu 0.3.3 is packed and tagged (dist/SinyalKoprusu-0.
 - Idea for later: maps of a cold prepare in parallel on the runner (811 s of 981 s are maps, one after another).
 - 17:45: stills of the opening and 2:10 seen after the repair: good. The theater card (0:07) lay on the scale bar: lifted (947bdac). New rule `card_places` in tools/episode_check.py. pipeline/maps.py was NOT touched (its code is part of the key of the kept maps: a change there makes every map new).
 - NEXT: when run 51957359639 has ended -> `gh workflow run film.yml -f slug=ozarks` (third run = the film to fetch) -> fetch, render_check, joins (tools/join_check.py needs the local prepare of the same commit), look at the opening, tell the user the place.
+
+## State 26 December, 18:01 (Turkish time)
+- Run 51957359639 (second film, commit 2977387): prepared in 57 min (cold store, slow servers), drawn in 5 min, joining. Run **51964007922** (third film, commit d6c4426 = the one to show) waits behind it; `build/depo.sh` frees the old store once the third run has read it.
+- New: `pipeline/mapworkers.py` (f0c891a): four maps at a time on the runner. Proved on the PC: 51 maps and timeline the same as before; a map needs up to 2.2 GB.
+- AFTER the upload of the Ozarks (it makes every kept map new): `python build/par/dem_slow_patch.py --write` = a slow server of heights (over 25 s a picture) counts as a down one, for all processes; tried with `build/par/dem_try.py`.
+- Instagram files of the week lie ready for the browser in the scratchpad folder `ig-ozarks`.

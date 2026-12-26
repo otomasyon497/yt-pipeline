@@ -10,7 +10,7 @@ keeps its files; an old episode that is rendered again downloads its own once mo
 import argparse
 from pathlib import Path
 
-KEEP = {"models", "geo", "etopo", "fonts", "ledger", "tts"}  # used by every episode, or slow to make again
+KEEP = {"models", "geo", "etopo", "fonts", "ledger", "tts", "upscaled"}  # used by every episode, or slow to make again
 LIMIT = 3.8  # GB: two of these fit beside the model, npm and pip caches, so that a run never pushes out what it needs
 
 

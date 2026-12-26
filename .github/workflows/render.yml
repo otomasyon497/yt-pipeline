@@ -81,6 +81,15 @@ jobs:
           key: assets-${{ github.run_id }}
           restore-keys: assets-
 
+      # Ten small old photographs take half an hour to enlarge (Ozarks, 26 December 2026: 31 of 57 minutes, because GitHub had thrown the big
+      # store out to make room). They lie in a small store of their own, laid over what the big one brought.
+      - name: Restore the enlarged photographs
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/upscaled
+          key: upscaled-none
+          restore-keys: upscaled-
+
       - name: Restore model cache (Kokoro + Whisper)
         id: hf
         uses: actions/cache/restore@v6
@@ -262,6 +271,14 @@ jobs:
         with:
           path: .cache
           key: assets-${{ github.run_id }}
+
+      - name: Save the enlarged photographs (the key is their content, so the same ones are never saved twice)
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/upscaled
+          key: upscaled-${{ hashFiles('.cache/upscaled/*') }}
 
       - name: Save model cache
         if: always() && steps.hf.outputs.cache-hit != 'true'

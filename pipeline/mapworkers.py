@@ -1,7 +1,7 @@
 """The maps of an episode, several at a time (2026-12-26).
 
-With a cold store the fifty-odd maps were made one after another: 14 minutes on a good day, close to an hour when the servers of heights and
-aerial pictures are slow (Ozarks, second film), nearly all of it waiting. Here each map is made in a process of its own by maps.cached_block,
+With a cold store the fifty-odd maps were made one after another: 14 to 19 minutes for the Ozarks, more than half of it waiting for the
+servers of heights and aerial pictures. Here each map is made in a process of its own by maps.cached_block,
 which lays the finished map into .cache/blocks. The loop in run.py then finds it there, in its usual order: a map that breaks here is simply
 made again there, and its error is told from there.
 

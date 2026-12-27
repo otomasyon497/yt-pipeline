@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "pipeline"))
 from config import FPS, LONG_MAX_SEC, LONG_MIN_SEC, WIPE_CLEAR_SEC, WORDS_PER_SEC  # noqa: E402
 from schema import load_script, words_of  # noqa: E402
 import devices  # noqa: E402
+import geo_clean  # noqa: E402
 import timeline as tl  # noqa: E402
 
 SEC_PER_WORD = 0.425  # speaking time per word at the episode pace (pauses come from timeline.layout)
@@ -540,6 +541,18 @@ def relief_close_ups(script) -> list[str]:
     return out
 
 
+def joined_shapes(script, episode_dir: Path) -> list[str]:
+    """A marked shape made of several counties whose borders do not meet exactly: every gap between them is drawn as a dot (West Virginia, 27 December 2026)."""
+    names = {h.split("@")[0].split(":quiet")[0][5:] for ch in script.chapters for p in ch.paragraphs for s in p.shots if s.type == "map" and s.map
+             for st in s.map.steps for h in st.highlight if h.startswith("file:")}
+    out = []
+    for n in sorted(names):
+        f = episode_dir / "geo" / n
+        if f.is_file() and (found := geo_clean.gaps(f)):
+            out.append(f"{n}: {len(found)} gap(s) between its parts, each a dot on the map (first at {found[0]}): python tools/geo_clean.py {f.relative_to(ROOT).as_posix()} --write")
+    return out
+
+
 EMPTY_MAP_SEC, EMPTY_MAP_SPAN, EMPTY_MAP_MARKS = 3.0, 3.0, 3  # seconds; degrees; names, points and numbers that make a picture on their own
 DRAWN = {"highlight": "highlight", "routes": "route", "arrows": "arrow", "cards": "card", "measures": "measure"}
 
@@ -846,6 +859,7 @@ def main():
     problems += compares(script)
     problems += route_ends(script)
     problems += relief_close_ups(script)
+    problems += joined_shapes(script, ROOT / "episodes" / a.slug)
     problems += empty_maps(lay) + nameless_aerials(lay) + drawn_again(lay, goes_on, ROOT / "episodes" / a.slug)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:

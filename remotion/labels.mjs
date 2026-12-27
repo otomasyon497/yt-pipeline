@@ -1,3 +1,4 @@
+import {rmSync} from 'node:fs';
 // Names on every map of a prepared episode, without a render: which ones hop, vanish or never show while the view stands.
 //   node labels.mjs <timeline.json> [--public <folder with media/>] [--out <every placement>.json]
 // Before a render: python pipeline/run.py names <slug> (prepares the maps without their pictures and runs this).
@@ -13,6 +14,11 @@ const HOP = 24; // px a name may shift inside a standing view (the drift moves i
 const inputProps = {...JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), labelReport: true};
 const maps = inputProps.shots.filter((s) => s.visual === 'map');
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve(option('--public') ?? 'public')});
+process.on('exit', () => {
+	try {
+		rmSync(serveUrl, {recursive: true, force: true}); // the bundle holds a copy of every picture: 240 of them had filled 40 GB of the temporary folder (27 December 2026)
+	} catch {}
+});
 const browser = await openBrowser('chrome', {chromiumOptions: {gl: 'swangle'}});
 const composition = await selectComposition({serveUrl, id: 'Episode', inputProps, puppeteerInstance: browser});
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'labels-'));

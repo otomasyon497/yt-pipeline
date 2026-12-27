@@ -61,6 +61,7 @@ shot(6, 3, 2)["map"]["steps"][0]["places"] = [{"name": "Buffalo Creek dams", "lo
 shot(4, 5, 2)["at"] = "residents, and McDowell"
 shot(8, 3, 1)["map"]["cut"] = False
 shot(8, 3, 1)["map"]["steps"][0]["view"]["lon"] = -82.0  # Smith Mountain Lake at the right edge looked like a blue arrow pointing at nothing
+shot(8, 3, 1)["map"]["steps"][0].update(highlight=["file:coalfields.geojson@red:quiet"], places=[{"name": "Southern coalfields", "lon": -81.85, "lat": 38.16, "kind": "label", "label": "SOUTHERN COALFIELDS"}])  # found no room for its name by itself
 shot(8, 3, 3)["at"] = "for the Hatfield-McCoy Trails"
 shot(9, 1, 2)["at"] = "room to grow, and"
 shot(9, 1, 5)["at"] = "for so many years"

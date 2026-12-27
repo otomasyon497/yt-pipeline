@@ -6222,7 +6222,16 @@
            "span": 4.163
           },
           "highlight": [
-           "file:coalfields.geojson@red"
+           "file:coalfields.geojson@red:quiet"
+          ],
+          "places": [
+           {
+            "name": "Southern coalfields",
+            "lon": -81.85,
+            "lat": 38.16,
+            "kind": "label",
+            "label": "SOUTHERN COALFIELDS"
+           }
           ]
          }
         ],

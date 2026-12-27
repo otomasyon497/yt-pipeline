@@ -24,6 +24,9 @@ from shapely.ops import transform
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import geo_clean  # noqa: E402
+
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
 alb = Transformer.from_crs(4326, 5070, always_xy=True).transform
 CEN = "US Census Bureau (public domain)"
@@ -60,6 +63,7 @@ def write_many(name, label, names):
     feats = [{"type": "Feature", "properties": {"name": label, "credit": CEN},
               "geometry": mapping(shapely.make_valid(wv[n].simplify(0.003)))} for n in names]
     (OUT / name).write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+    geo_clean.close(OUT / name)  # simplified one by one, their borders leave gaps
     print(f"{name:26s} {len(names)} counties: {', '.join(names)}")
 
 

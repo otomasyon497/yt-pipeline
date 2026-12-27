@@ -1,3 +1,4 @@
+import {rmSync} from 'node:fs';
 // Render selected frames of the Episode as JPEG stills (fast visual checks without a full render).
 //   node stills.mjs <timeline.json> <out dir> <frame,frame,...>
 import fs from 'node:fs';
@@ -15,6 +16,11 @@ const frames = frameList
 	.filter((f) => f >= 0 && f < inputProps.totalFrames);
 fs.mkdirSync(outDir, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve(publicDir ?? 'public')});
+process.on('exit', () => {
+	try {
+		rmSync(serveUrl, {recursive: true, force: true}); // the bundle holds a copy of every picture: 240 of them had filled 40 GB of the temporary folder (27 December 2026)
+	} catch {}
+});
 const composition = await selectComposition({serveUrl, id: 'Episode', inputProps});
 for (const frame of frames) {
 	const t0 = Date.now();

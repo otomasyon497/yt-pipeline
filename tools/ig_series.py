@@ -265,7 +265,7 @@ def west_virginia(c: Path) -> dict:
                     (tipple, [("WHY DID THEY LEAVE?", "box")], THE_END)],
          "story": {"open": ["1950: ALMOST", "100,000 PEOPLE"], "legend": "RED = McDOWELL COUNTY", "number": "17,000", "caption": ["PEOPLE ARE LEFT", "IN THIS COUNTY"],
                    "cta": ["WHAT HAPPENED?", "WATCH THE FULL STORY"]}}
-    return finish(slug, 4, "iwClMflNnOw", "2027-01-04", ["WEST VIRGINIA IS HIDING", "WHO REALLY OWNS IT"], t, ("WHY DID THEY LEAVE?", ["WEST VIRGINIA,", "THE STATE THAT SHRANK"]),
+    return finish(slug, 4, "iwClMflNnOw", "2027-01-04", ["WEST VIRGINIA IS HIDING", "WHO REALLY OWNS IT"], t, ("SO MUCH COAL", ["SO LITTLE LEFT.", "WHY?"]),
                   [(street, "A TOWN TOO TIGHT", ["IN 1941 IT STARTED", "TO STACK ITS CARS"]), (matewan, "MATEWAN, MAY 1920", ["TEN PEOPLE DIED", "IN A MINUTE OR TWO"]),
                    (wide_night, "WHERE DID THEY GO?", ["1950: ALMOST 100,000", "TODAY: ABOUT 17,000"]), (slag, "FEBRUARY 26, 1972", ["A COAL-WASTE DAM", "BROKE ABOVE A CREEK"]),
                    (hobet, "SEEN FROM SPACE", ["ONE COAL MINE:", "15 SQUARE MILES"])])

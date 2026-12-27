@@ -70,9 +70,43 @@ const calloutXY = (el: CalloutEl, xf: Xf, box: [number, number, number, number])
 	const dy = y0 < b1 ? b1 - y0 : y1 > b3 ? b3 - y1 : 0;
 	return [sx + dx, sy + dy];
 };
-const pinBox = (el: PlaceEl, sx: number, sy: number): [number, number, number, number] => {
+// `up`: how far the name stands from its dot, in PIN_UPs; below 0 it hangs under the dot (pinUps).
+const pinName = (el: PlaceEl, sx: number, sy: number, up = 1): [number, number, number, number] => {
 	const w = textWidth(el.label, 24 * S, 2.4 * S, true);
-	return [sx - w / 2 - 8, sy - (PIN_UP + 34) * S, sx + w / 2 + 8, sy + 8 * S];
+	const end = sy - up * PIN_UP * S;
+	return up > 0 ? [sx - w / 2 - 8, end - 34 * S, sx + w / 2 + 8, end - 6 * S] : [sx - w / 2 - 8, end + 6 * S, sx + w / 2 + 8, end + 34 * S];
+};
+const pinBox = (el: PlaceEl, sx: number, sy: number, up = 1): [number, number, number, number] => {
+	const [x0, y0, x1, y1] = pinName(el, sx, sy, up);
+	return [x0, Math.min(y0, sy - 8 * S), x1, Math.max(y1, sy + 8 * S)];
+};
+// Two pins close to each other: the later one's name hangs under its dot or stands higher, never on the first one's name or across its line
+// (West Virginia 3:37, 27 December 2026: KEYSTONE lay on NORTHFORK for four seconds). One height for as long as the pin is up.
+const PIN_UPS = [1, -1, 1.75, -1.75, 2.5];
+const pinsClash = (a: PlaceEl, ua: number, b: PlaceEl, ub: number, xf: Xf): boolean => {
+	const [ax, ay] = toScreen(xf, a.x, a.y);
+	const [bx, by] = toScreen(xf, b.x, b.y);
+	const [na, nb] = [pinName(a, ax, ay, ua), pinName(b, bx, by, ub)];
+	return overlaps(na, nb) || lineHitsBox([ax, ay, ax, ay - ua * PIN_UP * S], nb) || lineHitsBox([bx, by, bx, by - ub * PIN_UP * S], na);
+};
+const pinUps = (elements: MapElement[], viewsOf: (from: number, to: number) => Xf[]): Map<PlaceEl, number> => {
+	const pins = elements.filter((el): el is PlaceEl => el.kind === 'place' && el.marker === 'pin').sort((a, b) => a.in - b.in);
+	const out = new Map<PlaceEl, number>();
+	for (const el of pins) {
+		const ok = (up: number) => {
+			for (const [o, uo] of out) {
+				const [from, to] = [Math.max(el.in, o.in), Math.min(el.out, o.out)];
+				if (to - from > 6 && viewsOf(from, to).some((xf) => pinsClash(el, up, o, uo, xf))) return false;
+			}
+			if (up === 1) return true;
+			return viewsOf(el.in, el.out).every((xf) => {
+				const n = pinName(el, ...toScreen(xf, el.x, el.y), up);
+				return n[1] > 24 && n[3] < H - 24 && !elements.some((c) => c.kind === 'callout' && c.in < el.out && el.in < c.out && overlaps(n, calloutBox(c, ...toScreen(xf, c.x, c.y))));
+			});
+		};
+		out.set(el, PIN_UPS.find(ok) ?? 1);
+	}
+	return out;
 };
 const INSIDE_PAD = 26 * S; // clear water / land a name needs around it to go inside its region
 const SPOT = 0.72; // spotlight strength around a subject region (share of style.dim)
@@ -394,7 +428,7 @@ const tidy = (d: MapBlockData): MapBlockData => {
 		else groups.push({key, el: {...e}, ring: close});
 	}
 	const merged: MapElement[] = groups.map(({el, ring}) =>
-		ring ? ({kind: 'place', in: el.in, out: el.out, label: el.text, marker: 'city', x: el.x, y: el.y, icon: null, tint: null} as PlaceEl) : el,
+		ring ? ({kind: 'place', in: el.in, out: el.out, label: el.text, marker: 'city', x: el.x, y: el.y, icon: null, tint: null, quiet: true} as PlaceEl) : el,
 	);
 	return {...d, elements: [...els.filter((e) => e.kind !== 'context'), ...merged]};
 };
@@ -732,6 +766,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		[cornerKey, data, scaleMi],
 	);
 	// Label placement per "epoch" (camera arrivals and label appearances), kept stable between epochs.
+	const ups = useMemo(() => pinUps(data.elements, (from, to) => [from, ...camera.arrivals.filter((a) => a > from && a < to)].map((f) => xfOf(camera.at(f)))), [data, camera]);
 	const epochs = useMemo(() => {
 		const arrivalOf = (f: number) => {
 			for (const k of data.cams) if (f > k.start && f < k.start + k.frames) return k.start + k.frames;
@@ -763,7 +798,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					const c = cardFrame(el, xf, Math.min(el.in + CARD_IN + 4, el.out - 10), xfOf(camera.at(Math.min(el.in + CARD_IN + 3, data.frames))));
 					blocked.push({box: c.box, t: when(el)}, {box: [c.pin[0] - 18 * S, c.pin[1] - 18 * S, c.pin[0] + 18 * S, c.pin[1] + 18 * S], t: when(el)});
 				}
-				else if (el.kind === 'place' && el.marker === 'pin') blocked.push({box: pinBox(el, ...toScreen(xf, el.x, el.y)), t: when(el)});
+				else if (el.kind === 'place' && el.marker === 'pin') blocked.push({box: pinBox(el, ...toScreen(xf, el.x, el.y), ups.get(el)), t: when(el)});
 			});
 			const hl = new Map<string, HlLayout>();
 			// Route lines on screen: labels keep off them (and region names move outside when one crosses them).
@@ -953,6 +988,10 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				});
 				const onScreen = (pts: ArrayLike<number>) => Array.from(pts, (v, k) => v * xf.k + (k % 2 ? xf.oy : xf.ox));
 				const lodHere = lods[lodIndex(lods, cam)];
+				const pins = data.elements.filter((q): q is PlaceEl => q.kind === 'place' && q.marker === 'pin' && q.in < until && q.out > f + 10);
+				pins.forEach((q, k) => {
+					for (const o of pins.slice(k + 1)) if (both(q, o) && pinsClash(q, ups.get(q) ?? 1, o, ups.get(o) ?? 1, xf)) over.add(`"${q.label}" on the name ${o.label}`);
+				});
 				calls.forEach(({el, b, ends}, k) => {
 					const who = `"${el.value}"`;
 					for (const q of calls.slice(k + 1)) if (both(el, q.el) && overlaps(b, q.b)) over.add(`${who} on "${q.el.value}"`);
@@ -1112,6 +1151,12 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		const leaving = !now && !!prev?.visible; // it fades where it stood
 		const p = leaving ? prev : cur ?? prev;
 		return p ? [{p, lay: leaving ? prevLay ?? curLay : curLay ?? prevLay, a: before + (now - before) * blend}] : [];
+	};
+	// Is a name up now? A town of the background whose name found no room shows no ring either (West Virginia 12:34: an empty ring).
+	const nameUp = (id: string): number => {
+		const now = epochs[epochIdx]?.placements.get(id)?.visible ? 1 : 0;
+		const before = epochIdx > 0 ? (epochs[epochIdx - 1].placements.get(id)?.visible ? 1 : 0) : now;
+		return before + (now - before) * clamp01((frame - (epochs[epochIdx]?.f ?? 0)) / 8);
 	};
 	const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
 	const stopMi = (scaleMi.filter((m) => m.k.start <= frame).pop() ?? scaleMi[0])?.mi ?? 0;
@@ -1492,9 +1537,9 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 				{data.elements.map((el, i) => (el.kind === 'measure' && visible[i] > 0 ? <Measure key={i} el={el} xf={xf} frame={frame} fade={visible[i]} /> : null))}
 				{data.elements.map((el, i) =>
 					el.kind === 'place' && el.marker === 'pin' && visible[i] > 0 ? (
-						<Pin key={i} el={el} xf={xf} frame={frame} fade={visible[i] * (1 - inBand(...pinBox(el, ...toScreen(xf, el.x, el.y)))) * (1 - offFrame(...pinBox(el, ...toScreen(xf, el.x, el.y))))} />
+						<Pin key={i} el={el} xf={xf} frame={frame} up={ups.get(el) ?? 1} fade={visible[i] * (1 - inBand(...pinBox(el, ...toScreen(xf, el.x, el.y), ups.get(el)))) * (1 - offFrame(...pinBox(el, ...toScreen(xf, el.x, el.y), ups.get(el))))} />
 					) : el.kind === 'place' && el.marker !== 'sea' && el.marker !== 'label' && visible[i] > 0 ? (
-						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el))} />
+						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el)) * (el.quiet ? nameUp(`place${i}`) : 1)} />
 					) : null,
 				)}
 				<g opacity={names}>
@@ -1866,20 +1911,21 @@ const Measure: React.FC<{el: MeasureEl; xf: Xf; frame: number; fade: number}> = 
 };
 
 // A pin (2026-12-13 look): a small dot on the spot and a thin line straight up to the name.
-const Pin: React.FC<{el: PlaceEl; xf: Xf; frame: number; fade: number}> = ({el, xf, frame, fade}) => {
+const Pin: React.FC<{el: PlaceEl; xf: Xf; frame: number; fade: number; up: number}> = ({el, xf, frame, fade, up: far}) => {
 	const [x, y] = toScreen(xf, el.x, el.y);
 	const age = frame - el.in;
 	if (age < 0) return null;
-	const up = PIN_UP * S * easeOut(clamp01(age / 10));
+	const up = far * PIN_UP * S * easeOut(clamp01(age / 10));
+	const off = far > 0 ? -1 : 1;
 	const color = el.tint ? MARK[el.tint] : '#ffffff';
 	return (
 		<g opacity={fade}>
-			<line x1={x} y1={y - 5 * S} x2={x} y2={y - up} stroke="rgba(0,0,0,0.6)" strokeWidth={5 * S} />
-			<line x1={x} y1={y - 5 * S} x2={x} y2={y - up} stroke={color} strokeWidth={2.2 * S} />
+			<line x1={x} y1={y + off * 5 * S} x2={x} y2={y - up} stroke="rgba(0,0,0,0.6)" strokeWidth={5 * S} />
+			<line x1={x} y1={y + off * 5 * S} x2={x} y2={y - up} stroke={color} strokeWidth={2.2 * S} />
 			<circle cx={x} cy={y} r={6 * S * popIn(age)} fill={color} stroke="rgba(0,0,0,0.65)" strokeWidth={2.5} />
 			<text
 				x={x}
-				y={y - up - 12 * S}
+				y={y - up + (far > 0 ? -12 : 30) * S}
 				textAnchor="middle"
 				fontFamily={body}
 				fontWeight={700}

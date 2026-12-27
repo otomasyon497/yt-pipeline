@@ -66,5 +66,11 @@ shot(8, 3, 3)["at"] = "for the Hatfield-McCoy Trails"
 shot(9, 1, 2)["at"] = "room to grow, and"
 shot(9, 1, 5)["at"] = "for so many years"
 shot(9, 1, 4)["map"]["steps"][0]["routes"][0]["seconds"] = 2.0  # the creek's name needs its time after the line
+# four close relief maps that showed a green area and hardly a place (3:31, 5:22, 11:30, 12:33): clear ground with towns and roads
+for c, q, i, det in ((3, 3, 3, {"towns": 4}), (3, 9, 2, {"towns": 8, "also": ["Charleston, WV", "Logan, WV", "Madison, WV"]}), (6, 1, 3, {"towns": 5}), (6, 5, 1, {"towns": 4})):
+    shot(c, q, i)["map"]["satellite"] = True
+    s["map_details"][f"c{c:02d}p{q:02d}s{i:02d}"] = det
+s["map_details"] = dict(sorted(s["map_details"].items()))
+shot(6, 5, 1)["map"]["steps"][1]["routes"][0]["seconds"] = 2.0  # Tug Fork: its name needs its time after the line
 P.write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 print("written")

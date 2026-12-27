@@ -1663,7 +1663,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ],
@@ -2135,7 +2136,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -3733,7 +3735,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -4714,7 +4717,7 @@
             "mode": "line",
             "label": "Tug Fork",
             "color": "blue",
-            "seconds": 3.0
+            "seconds": 2.0
            }
           ],
           "view": {
@@ -4724,7 +4727,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -6955,11 +6959,25 @@
     "Lynchburg, VA"
    ]
   },
+  "c03p03s03": {
+   "towns": 4
+  },
+  "c03p09s02": {
+   "towns": 8,
+   "also": [
+    "Charleston, WV",
+    "Logan, WV",
+    "Madison, WV"
+   ]
+  },
   "c04p06s02": {
    "towns": 8
   },
   "c05p07s01": {
    "towns": 4
+  },
+  "c06p01s03": {
+   "towns": 5
   },
   "c06p03s02": {
    "towns": 4
@@ -6970,6 +6988,9 @@
     "Welch, WV",
     "Charleston, WV"
    ]
+  },
+  "c06p05s01": {
+   "towns": 4
   },
   "c09p03s01": {
    "towns": 3

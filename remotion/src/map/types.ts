@@ -29,6 +29,7 @@ export type PlaceEl = Base & {
 	y: number;
 	icon?: string | null; // key of map/icons.ts: a round badge with the icon instead of the dot
 	tint?: 'red' | 'blue' | 'green' | 'gold' | 'purple' | 'teal' | 'white' | null; // marker colour (default from the icon)
+	quiet?: boolean; // a town of the background, not of the story: no ring without its name
 };
 export type RouteEl = Base & {kind: 'route'; pts: number[]; mode: 'sea' | 'air' | 'line' | 'river'; tint: Tint; label: string | null; draw: number};
 export type ArrowEl = Base & {

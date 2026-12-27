@@ -13,3 +13,4 @@ Scheduled in Chrome 2026-12-20 (checked in Gönderiler -> Planlananlar): quiz "3
 answer C marked correct, explanation as above; card "1 Şub 2027 02:30 (yerel saat)" with the Mojave video attached.
 URLs: add once live.
 2026-12-24: the video was uploaded again (a wrong photograph corrected): card and the quiz of 3 Feb scheduled anew with yxJe_19hgQ8.
+2026-12-27: the quiz of 3 Feb asked the same as the teaser of 31 Jan; deleted (user's yes) and replaced by the China Lake question (docs/community-posts.md).

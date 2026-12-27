@@ -58,5 +58,6 @@ the answer at once, so no 'answer tomorrow' posts. Log every one in docs/communi
 - Track: Analytics -> Content -> Posts; note which type works in docs/channel-ops.md once a month.
 
 ## Record and report
+Never ask the same thing twice: write the teaser quiz of an episode into the list too, then run `python tools/post_check.py`.
 Keep every post (type, day, exact text, options, image path, quiz answer, URL once live) in
 `episodes/<slug>/community.md`. Tell the user in Turkish what was posted and when.

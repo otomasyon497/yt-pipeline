@@ -1,5 +1,7 @@
 # Instagram: Upper Peninsula series, MAP MYSTERY #3 (lines OK'd by the user 2026-12-22, Turkish summary)
 
+NOW (27 Dec 2026): the week is 7-13 March 2027 and the mystery is #13; the pieces of December were deleted. The calendar is docs/instagram-2027.json, the dates below are the old ones.
+
 Week of the YouTube video 99a8bZviW_8 (public 2026-12-28 02:00 TR; until 26 Dec 2026 it was fHSIFTVqUKg), docs/social-plan.md. Facts: factcheck.md rows 2-3,
 6, 10, 11/37, 12, 29, 31 and narration P7/P9 (see tools/ig_reel.py upper_peninsula()). Build:
 `python -I tools/ig_reel.py upper-peninsula` -> %USERPROFILE%\Videos\yt-pipeline\instagram\upper-peninsula\.

@@ -41,6 +41,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 | 1-7 Feb | Mojave (yxJe_19hgQ8) | #8 |
 | 8-14 Feb | Salton Sea (after the user's OK and upload) | #9 |
 | 15 Feb- | Eastern Montana | #10 |
+| 8-14 Mar | Michigan (99a8bZviW_8, 8 Mar 02:00) | MAP MYSTERY #13: stories 7-13 (18:00), mystery 8, carousel 9, number 11, zoom 13 Mar; folder `upper-peninsula`; Meta takes them from 6 Feb on; before that check the 51st-state bill (story 13 Mar) |
 
 ## Decided by the user, 2026-12-22
 - NO YouTube Shorts: YouTube stays long videos + community posts ("Hayır, sadece uzun video").

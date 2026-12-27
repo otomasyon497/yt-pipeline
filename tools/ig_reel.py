@@ -1159,7 +1159,7 @@ def upper_peninsula(cache: Path) -> dict:
     tag(gone, *at(gone, kb, -88.58, 47.66), "1910: 7,156 PEOPLE", 88)
     tag(gone, *at(gone, kb, -87.60, 47.03), "2020: 2,046 PEOPLE", 88, "box")
     return {
-        "series": "MAP MYSTERY #3",
+        "series": "MAP MYSTERY #13",
         "hook_photo": hook, "hook_y": 0.80,
         "question": [("BIGGER THAN 9 US STATES", "plain"), ("ONLY 3% OF ITS STATE", "plain"), ("LIVES HERE", "plain"),
                      ("WHERE IS IT?", "box")],

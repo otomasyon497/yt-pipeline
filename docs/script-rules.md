@@ -350,6 +350,7 @@ Before the render, look at the test frames for these (Eastern Montana, 2026-12-2
 
 ## Maps that say something (the user on the Ozarks film, 27 December 2026)
 A map has to show where we are: a clear ground with towns, roads and names, not a green field.
+- **A close green map (under 2.5 degrees) without a marked area** shows a green field and a pin: nobody can tell the place (West Virginia 3:31, 5:22, 11:30, 12:33). `"satellite": true` and `map_details` with towns; `episode_check` lists such maps.
 - **The first three minutes have no plain green relief.** `satm(..., sat=True, names=True)`: the clear satellite ground. It is ESA's composite (forest dark, fields brown, cities grey, lakes blue) only when
   NO view of the map block, the first one too, is wider than **16 degrees** (`maps.WC_MAX_SPAN`); at 16.2 the whole map fell back to Blue Marble's flat green. Open with 15.9.
 - **Roads, towns and names** on a map: script.json `map_details` (`pipeline/detail.py`), by the id of the block's first shot: `"c01p01s01": {"towns": 13, "also": ["Branson, MO"], "without": [...]}`.

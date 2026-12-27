@@ -541,6 +541,28 @@ def relief_close_ups(script) -> list[str]:
     return out
 
 
+GREEN_SPAN = 2.5  # degrees
+
+
+def green_nowhere(script) -> list[str]:
+    """A close relief map without a marked area is a green field in which nobody can tell the place (the user on the Ozarks 3:07, 27 December 2026:
+    "full yesil bir alan, nere nere belli degil, hicbir yerlesim yeri belli olmuyor"; West Virginia had four of them). A note, not an error: the same
+    user liked three such maps in the middle of the Ozarks, where the words keep to one river or one town."""
+    if not script.map_terrain:
+        return []
+    out = []
+    for ci, ch in enumerate(script.chapters, 1):
+        for pi, p in enumerate(ch.paragraphs, 1):
+            for si, s in enumerate(p.shots, 1):
+                if s.type != "map" or not s.map or s.map.satellite or s.map.keep:
+                    continue
+                views = [st.view.span for st in s.map.steps if st.view and st.layer != "night"]
+                if views and max(views) <= GREEN_SPAN and not any(st.highlight or st.living or st.compare or st.cards for st in s.map.steps):
+                    k = f"c{ci:02d}p{pi:02d}s{si:02d}"
+                    out.append(f"{k}: a green relief map {max(views):g} degrees wide with no marked area: can one tell where it is? If not: \"satellite\": true and map_details \"{k}\": {{\"towns\": 5}}")
+    return out
+
+
 def joined_shapes(script, episode_dir: Path) -> list[str]:
     """A marked shape made of several counties whose borders do not meet exactly: every gap between them is drawn as a dot (West Virginia, 27 December 2026)."""
     names = {h.split("@")[0].split(":quiet")[0][5:] for ch in script.chapters for p in ch.paragraphs for s in p.shots if s.type == "map" and s.map
@@ -854,6 +876,7 @@ def main():
     if script.format == "long" and script.end_card and not script.end_screen_related:  # pipeline/endcard.py
         problems.append("end screen: set end_screen_related to the YouTube id of a related video of ours (its cover fills "
                         "the first neon frame; the same video goes in Studio's first end screen box)")
+    notes += green_nowhere(script)
     for n in notes:
         print("  note (review, not an error): " + n)
     problems += compares(script)

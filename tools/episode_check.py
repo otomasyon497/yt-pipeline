@@ -134,7 +134,7 @@ def _picture_keys(shot) -> list[tuple]:
     return []
 
 
-def repeats(lay: dict) -> list[str]:
+def repeats(lay: dict, goes_on: set[str] = frozenset()) -> list[str]:
     """Photos and map views that come back too often or too soon, pictures held too long across shots, and stat
     cards too short to read. Ep 10-11 audits: one photo 8 times, five photos cycling 8-12 times each, the same map
     crop back within a minute, the same view held 10-23 s over several shots, a 1.5-s stat card."""
@@ -145,7 +145,7 @@ def repeats(lay: dict) -> list[str]:
         name = s["src"].photo or s["src"].film or "map view"
         keys = _picture_keys(s["src"])
         held = set()  # a map that runs on (keep): its last view and the photographs still lying on it are one picture with it
-        if s["src"].map and s["src"].map.keep:
+        if s["src"].map and (s["src"].map.keep or s["id"] in goes_on):  # goes_on: map_details `drawn`, the same view on another ground
             held = {k for k in before if k[0] == "photo"} | set([k for k in before if k[0] != "photo"][-1:])
         before = keys
         for key in [k for i, k in enumerate(keys) if (i == 0 or k != keys[i - 1]) and k not in held]:  # a held camera is one picture
@@ -531,6 +531,56 @@ EMPTY_MAP_SEC, EMPTY_MAP_SPAN, EMPTY_MAP_MARKS = 3.0, 3.0, 3  # seconds; degrees
 DRAWN = {"highlight": "highlight", "routes": "route", "arrows": "arrow", "cards": "card", "measures": "measure"}
 
 
+def drawn_again(lay: dict, goes_on: set[str], episode_dir: Path) -> list[str]:
+    """An outline that goes away and is drawn a second time a moment later (Ozarks, 1:28 and 1:31: three outlines went, and one outline of the same
+    counties came; the user on 27 December 2026: "drawn once, it must not go and come again"). Compared by shape, not by name, and only between
+    maps of about the same scale: a small outline on a map of the whole country and then the place itself is another picture."""
+    shapes: dict[str, object] = {}
+
+    def shape_of(mark: str):
+        if mark not in shapes:
+            from shapely.ops import unary_union
+
+            import maps
+            area = maps.resolve_area(mark.partition("@")[0], episode_dir, None)
+            g = area[2] if area else None
+            shapes[mark] = unary_union(g) if isinstance(g, (list, tuple)) else g
+        return shapes[mark]
+
+    def alike(new: list[str], old: list[str]) -> bool:
+        from shapely.ops import unary_union
+        a, b = ([g.buffer(0) for m in ms if (g := shape_of(m)) is not None] for ms in (new, old))
+        if not a or not b:
+            return False
+        a, b = unary_union(a), unary_union(b)
+        return a.intersection(b).area >= 0.6 * max(a.area, b.area) > 0
+
+    out, on, gone, view, went = [], [], [], None, 0.0
+    for u in lay["units"]:
+        if u["kind"] != "map":
+            on, gone, view = [], [], None
+            continue
+        for si, s in enumerate(u["subs"]):
+            for k, (t, st) in enumerate(zip(s["steps"], s["src"].map.steps)):
+                fresh = si == 0 and k == 0  # another map: everything on it is drawn anew
+                if fresh or (k == 0 and not s["src"].map.keep) or st.clear is True or (st.clear and "highlight" in st.clear):
+                    if on:
+                        gone, went = on, t
+                    on = []
+                marks = [h.split(":quiet")[0] for h in st.highlight]
+                stay = set() if fresh and s["id"] not in goes_on else set(gone) if t - went < 0.2 else set()  # listed again at once: they go on
+                scale = view is None or st.view is None or 0.4 <= view.span / st.view.span <= 2.5
+                for tint in {m.partition("@")[2] for m in marks}:
+                    old = [m for m in gone if m.partition("@")[2] == tint]
+                    new = [m for m in marks if m.partition("@")[2] == tint and m not in stay and m not in on]
+                    if old and new and view is not None and st.view is not None and scale and t - went < 6 and alike(new, old):
+                        out.append(f"{s['id']}: at {t // 60:.0f}:{t % 60:04.1f} {', '.join(new)} is drawn where {', '.join(old)} stood a moment ago: list the same outlines again "
+                                   "(cut=False, they go on) and draw only the new place, or say map_details `drawn`")
+                on += [m for m in marks if m not in on]
+                view = st.view or view
+    return out
+
+
 def empty_maps(lay: dict) -> list[str]:
     """A height relief shows hills and nothing else: a lake, a river, a forest or a town is only there when it is drawn. The first Ozarks
     film (2026-12-26) spoke of a lake that fills up over bare green hills (0:28, 10:22, 11:20). So a close relief view never stands
@@ -759,7 +809,8 @@ def main():
     notes = holds(script, durations, words)
     problems += [h for h in notes if ": chart held" in h]  # the user saw a frozen picture (Salton Sea 2:22)
     notes = [h for h in notes if ": chart held" not in h]
-    rep = repeats(lay)
+    goes_on = {k for k, d in script.map_details.items() if d.drawn}
+    rep = repeats(lay, goes_on)
     notes += [r[5:] for r in rep if r.startswith("NOTE ")]
     problems += [r for r in rep if not r.startswith("NOTE ")]
     ask_problems, ask_notes = asks(lay, script, a.slug)
@@ -782,7 +833,7 @@ def main():
     problems += compares(script)
     problems += route_ends(script)
     problems += relief_close_ups(script)
-    problems += empty_maps(lay) + nameless_aerials(lay)
+    problems += empty_maps(lay) + nameless_aerials(lay) + drawn_again(lay, goes_on, ROOT / "episodes" / a.slug)
     problems += devices.problems(lay, script)  # caps and spacing of the documentary devices
     if not a.no_photos:
         problems += close_views(script)

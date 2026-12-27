@@ -410,6 +410,7 @@ class MapNight(BaseModel):
 class MapDetail(BaseModel):
     """What one finished map gets on top (Script.map_details): roads, towns and nights."""
     roads: bool = True
+    drawn: bool = False  # what the first step marks is on the map already: this block goes on from the one before it (same view, another ground)
     towns: int = Field(14, ge=0, le=30)  # names per view, the biggest first
     also: list[str] = Field(default_factory=list)  # "Branson, MO": named before all others
     without: list[str] = Field(default_factory=list)

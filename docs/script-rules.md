@@ -360,6 +360,8 @@ A map has to show where we are: a clear ground with towns, roads and names, not 
 - The green relief may come now and then, later in the film, where the hills are the point. It is not the ground of everything.
 - **Photographs that open from a map stand still**: they fade in at their size and place, no growing, no zoom inside (`PrintOnMap.tsx`; `from_map` is switched off: `devices.BORN`). Full-screen photographs may keep their slow movement.
 - **What is drawn stays.** A second map of about the same place is not a new map: `cut=False`, the outlines that are already there are listed again (they go on), the camera slides and only the new place is drawn.
+  `episode_check` (`drawn_again`) compares the outlines by their shape and stops a second drawing within six seconds, also under another file name. Two grounds, one picture (satellite, then night): `map_details` `"drawn": true`
+  on the second block, whose first step shows the last view of the first one with the same outlines.
 - **The line first, then the photograph** (7:15): a river or road is drawn to its end before the next picture comes. Count: word of the line + `draw` seconds + about 0.5 s.
 - **A map needs four seconds** to be read (10:42 had 1.8). When its sentence is short it runs on into the next one: the following paragraph begins with the same view, `cut=False`.
 - **A living map's years run evenly**: few `year` steps, on words that keep one pace (`episode_check` stops anything beyond 1.5 times).

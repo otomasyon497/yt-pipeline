@@ -194,6 +194,10 @@ def add(path: Path, spec, episode_dir: Path, times: list[int], out_dir: Path, st
         if spec.towns:
             detail["dots"] = _dots(d["towns"], wide, False) + _dots(d["towns"], close, True)
             block["elements"] += _names(block, d["towns"], spec, times)
+    if spec.drawn:
+        for e in block["elements"]:
+            if e["kind"] in ("highlight", "context") and e["in"] <= 2:
+                e["in"] = -90
     if until is not None and spec.nights:
         detail["until"] = until
         for e in block["elements"]:

@@ -2430,3 +2430,8 @@ comment. Audio of the long render was never checked. No further work planned unl
   WHAT CHANGED IN THE PIPELINE: clear satellite ground with towns, roads and names in the first minutes (`map_details`, pipeline/detail.py), golden lights (one light = 100 people), night ending, photographs from a map stand still, marks stay when the camera slides
   (`drawn_again` in tools/episode_check.py). Rules: docs/script-rules.md, "Maps that say something".
   OPEN: West Virginia gets the same look (episodes/west-virginia-coal/twelfth_look.py, applied); its upload waits for the user's yes and must be done before Mon 4 Jan 02:00 TR.
+- 2026-12-27 06:40 TR: WEST VIRGINIA DRAWN ANEW in the clear look (run 52045755664, commit d20f5cd, 17:58.8; the voice is unchanged): clear satellite ground with towns and roads in the
+  first three minutes and on four close maps later (3:31, 5:22, 11:30, 12:33), golden lights in the opening, the ending falls into the night, still photographs on maps, no map under 3.5 s,
+  the coalfields' name at 16:17. Shared code mended on the way: pins' names never on each other (MapBlock.tsx pinUps), gaps between joined counties closed (tools/geo_clean.py), no empty rings,
+  a name fades before its line stretches in a dive, the still tools delete their bundle (240 of them had filled 40 GB). Independent check of the finished file: ready. Audit approved, 4K copy being made.
+  NOT uploaded: the exchange with iwClMflNnOw (public 4 January 02:00 TR) waits for the user's yes; steps in episodes/west-virginia-coal/upload-plan.md (seven stories, two new pictures are ready).

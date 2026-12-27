@@ -2424,3 +2424,9 @@ comment. Audio of the long render was never checked. No further work planned unl
   Michigan's YouTube posts stand on 7, 8 and 10 March, its twelve Instagram pieces are PARKED on 23 Jan 2027, 23:48-23:59 TR (delete after the user's yes, else move again before that evening; plan them anew from ~7 Feb for 8-14 March).
   NEW TOOL: films are drawn in pieces on GitHub (film.yml): a repair takes ~20 minutes instead of a whole render. Steps and state: episodes/ozarks/rush.md.
   OPEN: West Virginia's new film (17:59, audited, 4K copy ready) waits for the user's yes; the planned old one hands over to Michigan, which is closed until 8 March.
+- 2026-12-27 03:50 TR: THE OZARKS EXCHANGED ONCE MORE (user, ~00:05: remarks minute by minute on the first film). New upload https://youtu.be/2Is-ASQZspY (17:11, 4K, same title, voice and covers), public Mon 28 Dec 02:00 TR; the first one vOGUWz8hLGA is
+  private without a date and out of the playlists, NOT deleted. Studio read back: covers test A/B/C, end screen (New Mexico, best for viewer, subscribe, from 17:01:14). Community card 28 Dec 02:30 TR anew, the old card stands on 30 Jun 2027. Six Instagram link stories
+  (28 Dec-2 Jan) anew; the old six are PARKED on 24 Jan 2027, 23:41-23:46 TR (delete after the user's yes, else move again before that evening, like Michigan's twelve on 23 Jan).
+  WHAT CHANGED IN THE PIPELINE: clear satellite ground with towns, roads and names in the first minutes (`map_details`, pipeline/detail.py), golden lights (one light = 100 people), night ending, photographs from a map stand still, marks stay when the camera slides
+  (`drawn_again` in tools/episode_check.py). Rules: docs/script-rules.md, "Maps that say something".
+  OPEN: West Virginia gets the same look (episodes/west-virginia-coal/twelfth_look.py, applied); its upload waits for the user's yes and must be done before Mon 4 Jan 02:00 TR.

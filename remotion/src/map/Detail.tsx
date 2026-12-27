@@ -13,6 +13,7 @@ const ease = (a: number, b: number, t: number) => {
 };
 const FALL = 26; // frames until it is night
 const DAWN = 34; // ... and until it is day again
+const FAR: [number, number] = [19, 25]; // degrees: on a map of the whole country the towns of one region would be a square of dots (West Virginia 0:20)
 const CLOSE: [number, number] = [4.6, 3.4]; // degrees: between them the roads of the wide map hand over to those of the close one
 
 export const nightAt = (d: DetailData | undefined, frame: number) =>
@@ -51,7 +52,7 @@ export const DetailOnMap: React.FC<{d: DetailData; q: number; xf: Xf; span: numb
 	const roads = useMemo(() => (['wide', 'close'] as const).map((lv) => (['S', 'U', 'I'] as const).map((c) => ({c, r: (d.roads?.[lv] ?? []).filter((x) => x.c === c).map((x): Ring => decode(x.p, q))}))), [d, q]);
 	const near = clamp01((CLOSE[0] - span) / (CLOSE[0] - CLOSE[1]));
 	const night = nightAt(d, frame);
-	const show = 1 - quiet;
+	const show = (1 - quiet) * clamp01((FAR[1] - span) / (FAR[1] - FAR[0]));
 	return (
 		<>
 			{(d.nights ?? []).map((n, i) => (

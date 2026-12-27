@@ -75,6 +75,7 @@ export type DetailData = {
 	dots?: [number, number, number, number][]; // x, y, radius, 1 = only on a close view
 	nights?: NightSpec[];
 	until?: number; // the neon end card comes over the map: names and the scale bar go
+	drawn?: boolean; // this map goes on from the one before it: same marks, another ground
 };
 export type ContextEl = Base & {kind: 'context'; text: string; x: number; y: number; level: 'country' | 'state' | 'city'; small?: boolean};
 // A number / word written on the map (2026-12-13): big value, small label under it; `from` = count from this number.

@@ -7,7 +7,7 @@
  "music": "auto",
  "outro_region": "file:wv_state.geojson@red",
  "outro_sec": 12.0,
- "end_screen_related": "vOGUWz8hLGA",
+ "end_screen_related": "2Is-ASQZspY",
  "map_style": "satellite",
  "map_terrain": true,
  "look": "none",
@@ -136,7 +136,8 @@
            }
           ]
          }
-        ]
+        ],
+        "satellite": true
        }
       }
      ]
@@ -151,6 +152,17 @@
         "names": false,
         "steps": [
          {
+          "view": {
+           "lon": -78.7,
+           "lat": 37.95,
+           "span": 11.5
+          },
+          "highlight": [
+           "file:wv_state.geojson@red"
+          ]
+         },
+         {
+          "at": "of all fifty",
           "clear": true,
           "view": {
            "lon": -96.0,
@@ -179,14 +191,13 @@
            "highlight",
            "callout"
           ],
-          "layer": "night",
           "view": {
            "lon": -78.6,
            "lat": 38.6,
            "span": 15.0
           },
           "highlight": [
-           "file:wv_state.geojson@red:quiet"
+           "file:wv_state.geojson@red"
           ],
           "callouts": [
            {
@@ -199,7 +210,8 @@
            }
           ]
          }
-        ]
+        ],
+        "cut": true
        }
       }
      ]
@@ -213,18 +225,26 @@
        "map": {
         "steps": [
          {
-          "clear": true,
-          "layer": "day",
           "view": {
-           "lon": -80.6,
-           "lat": 38.75,
-           "span": 9.0
+           "lon": -78.6,
+           "lat": 38.6,
+           "span": 15.0
           },
           "highlight": [
            "file:wv_state.geojson@red"
           ]
+         },
+         {
+          "at": "the one you can",
+          "view": {
+           "lon": -80.6,
+           "lat": 38.75,
+           "span": 9.0
+          }
          }
-        ]
+        ],
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -265,7 +285,8 @@
            "West Virginia@red"
           ]
          }
-        ]
+        ],
+        "satellite": true
        }
       },
       {
@@ -325,7 +346,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -906,7 +928,7 @@
          {
           "at": "and across the river",
           "highlight": [
-           "Ohio@neutral"
+           "Ohio@neutral:quiet"
           ],
           "callouts": [
            {
@@ -920,8 +942,8 @@
            },
            {
             "where": [
-             -74.2,
-             37.0
+             -80.6,
+             38.75
             ],
             "value": "19%",
             "label": "GENTLE LAND",
@@ -929,13 +951,14 @@
            }
           ],
           "view": {
-           "lon": -81.517,
-           "lat": 39.991,
-           "span": 19.677
+           "lon": -81.0,
+           "lat": 39.95,
+           "span": 15.9
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -964,7 +987,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -1056,7 +1080,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -1169,7 +1194,8 @@
           ]
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       }
      ]
@@ -1262,7 +1288,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -2456,7 +2483,7 @@
       },
       {
        "type": "map",
-       "at": "and McDowell County lost",
+       "at": "residents, and McDowell",
        "map": {
         "steps": [
          {
@@ -2527,7 +2554,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -3167,11 +3195,20 @@
         "steps": [
          {
           "view": {
-           "lon": -81.62,
-           "lat": 37.36,
+           "lon": -81.632,
+           "lat": 37.372,
            "span": 0.12
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Coalwood",
+            "lon": -81.6525,
+            "lat": 37.3872,
+            "kind": "pin",
+            "label": "Coalwood"
+           }
+          ]
          },
          {
           "view": {
@@ -3180,7 +3217,16 @@
            "span": 0.22
           },
           "date": "2025-06-01/2025-09-15",
-          "at": "has held a mountain"
+          "at": "has held a mountain",
+          "places": [
+           {
+            "name": "Gary",
+            "lon": -81.5364,
+            "lat": 37.3614,
+            "kind": "pin",
+            "label": "Gary"
+           }
+          ]
          },
          {
           "view": {
@@ -3189,7 +3235,16 @@
            "span": 0.16
           },
           "date": "2025-06-01/2025-09-15",
-          "at": "should it have to"
+          "at": "should it have to",
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
          },
          {
           "view": {
@@ -3968,9 +4023,9 @@
           },
           "places": [
            {
-            "name": "Saunders",
-            "lon": -81.6722,
-            "lat": 37.7997,
+            "name": "Buffalo Creek dams",
+            "lon": -81.6638,
+            "lat": 37.7972,
             "kind": "pin",
             "label": "The dams"
            }
@@ -3989,16 +4044,58 @@
          {
           "view": {
            "lon": -81.71,
-           "lat": 37.787,
+           "lat": 37.797,
            "span": 0.1
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "routes": [
+           {
+            "from": [
+             -81.686,
+             37.8046
+            ],
+            "via": [
+             [
+              -81.6988,
+              37.8017
+             ],
+             [
+              -81.7021,
+              37.8057
+             ],
+             [
+              -81.7049,
+              37.8059
+             ],
+             [
+              -81.7069,
+              37.8021
+             ],
+             [
+              -81.7148,
+              37.7972
+             ],
+             [
+              -81.7311,
+              37.7968
+             ]
+            ],
+            "to": [
+             -81.7358,
+             37.7999
+            ],
+            "mode": "line",
+            "label": "Buffalo Creek",
+            "color": "blue",
+            "seconds": 2.2
+           }
+          ]
          },
          {
           "at": 35,
           "view": {
            "lon": -81.71,
-           "lat": 37.787,
+           "lat": 37.797,
            "span": 0.08
           },
           "date": "2025-06-01/2025-09-15"
@@ -4056,7 +4153,8 @@
           }
          }
         ],
-        "cut": true
+        "cut": true,
+        "satellite": true
        }
       },
       {
@@ -6119,7 +6217,7 @@
         "steps": [
          {
           "view": {
-           "lon": -81.534,
+           "lon": -82.0,
            "lat": 37.474,
            "span": 4.163
           },
@@ -6128,7 +6226,7 @@
           ]
          }
         ],
-        "cut": true
+        "cut": false
        }
       },
       {
@@ -6143,7 +6241,7 @@
       },
       {
        "type": "map",
-       "at": "which run through McDowell",
+       "at": "for the Hatfield-McCoy Trails",
        "map": {
         "steps": [
          {
@@ -6207,7 +6305,7 @@
       },
       {
        "type": "map",
-       "at": "The ground left no",
+       "at": "room to grow, and",
        "map": {
         "steps": [
          {
@@ -6539,7 +6637,7 @@
             "mode": "line",
             "label": "Elkhorn Creek",
             "color": "blue",
-            "seconds": 3.0
+            "seconds": 2.0
            }
           ],
           "places": [
@@ -6559,7 +6657,7 @@
       },
       {
        "type": "photo",
-       "at": "Then the young left",
+       "at": "for so many years",
        "photo": "File:Row of homes along the dirt Pearly Road in the distressed Appalachian Mountains town of Elkhorn in southern West Virginia LCCN2015634399.tif",
        "on_screen_text": "Elkhorn, 2015"
       }
@@ -6621,7 +6719,16 @@
            "lat": 37.4345,
            "span": 0.08
           },
-          "date": "2025-06-01/2025-09-15"
+          "date": "2025-06-01/2025-09-15",
+          "places": [
+           {
+            "name": "Welch",
+            "lon": -81.5847,
+            "lat": 37.4333,
+            "kind": "pin",
+            "label": "Welch"
+           }
+          ]
          }
         ],
         "cut": true,
@@ -6749,5 +6856,136 @@
   ],
   "pinned_comment": "If good jobs came back to West Virginia's coal valleys tomorrow, would people come back with them, or has the land already made its choice?"
  },
- "map_light": "bright"
+ "map_light": "bright",
+ "map_details": {
+  "c01p01s01": {
+   "towns": 12,
+   "also": [
+    "Charleston, WV",
+    "Huntington, WV",
+    "Morgantown, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ]
+  },
+  "c01p02s01": {
+   "towns": 8,
+   "drawn": true,
+   "also": [
+    "Charleston, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ],
+   "nights": [
+    {
+     "lights": {
+      "region": 2
+     },
+     "start": 2,
+     "lead": 0.3,
+     "seconds": 2.2
+    }
+   ]
+  },
+  "c01p03s01": {
+   "towns": 11,
+   "drawn": true,
+   "also": [
+    "Charleston, WV",
+    "Huntington, WV",
+    "Morgantown, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ]
+  },
+  "c02p01s03": {
+   "towns": 9,
+   "also": [
+    "Charleston, WV",
+    "Huntington, WV",
+    "Morgantown, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ]
+  },
+  "c02p05s01": {
+   "towns": 10,
+   "also": [
+    "Charleston, WV",
+    "Huntington, WV",
+    "Morgantown, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ]
+  },
+  "c02p05s03": {
+   "towns": 8,
+   "also": [
+    "Welch, WV"
+   ]
+  },
+  "c03p01s01": {
+   "towns": 9,
+   "also": [
+    "Charleston, WV",
+    "Welch, WV"
+   ]
+  },
+  "c03p02s04": {
+   "towns": 7
+  },
+  "c03p03s01": {
+   "towns": 9,
+   "also": [
+    "Roanoke, VA",
+    "Lynchburg, VA"
+   ]
+  },
+  "c04p06s02": {
+   "towns": 8
+  },
+  "c05p07s01": {
+   "towns": 4
+  },
+  "c06p03s02": {
+   "towns": 4
+  },
+  "c06p04s01": {
+   "towns": 9,
+   "also": [
+    "Welch, WV",
+    "Charleston, WV"
+   ]
+  },
+  "c09p03s01": {
+   "towns": 3
+  },
+  "outro": {
+   "towns": 9,
+   "also": [
+    "Charleston, WV",
+    "Huntington, WV",
+    "Morgantown, WV",
+    "Pittsburgh, PA",
+    "Washington, DC",
+    "Columbus, OH"
+   ],
+   "nights": [
+    {
+     "lights": {
+      "region": 0
+     },
+     "start": 0,
+     "lead": -0.9,
+     "seconds": 1.8,
+     "note": ""
+    }
+   ]
+  }
+ }
 }

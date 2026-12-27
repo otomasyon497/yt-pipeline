@@ -363,7 +363,7 @@ A map has to show where we are: a clear ground with towns, roads and names, not 
   `episode_check` (`drawn_again`) compares the outlines by their shape and stops a second drawing within six seconds, also under another file name. Two grounds, one picture (satellite, then night): `map_details` `"drawn": true`
   on the second block, whose first step shows the last view of the first one with the same outlines.
 - **The line first, then the photograph** (7:15): a river or road is drawn to its end before the next picture comes. Count: word of the line + `draw` seconds + about 0.5 s.
-- **A map needs four seconds** to be read (10:42 had 1.8). When its sentence is short it runs on into the next one: the following paragraph begins with the same view, `cut=False`.
+- **A map needs four seconds** to be read (10:42 had 1.8; `episode_check` refuses less than 3.5 s before the next picture begins, 3.0 s for a close view from above). When its sentence is short it runs on into the next one: the following paragraph begins with the same view, `cut=False`.
 - **A living map's years run evenly**: few `year` steps, on words that keep one pace (`episode_check` stops anything beyond 1.5 times).
 - **Look at the middle of every camera flight**, not only at its ends: at 0:08.5 the Ozarks were a green blur for a second (an old low-resolution cut lay over the clear ground; `detail.py` takes such cuts off now).
 - **An animal or a thing is seen whole**: a wide picture on a board gets `"aspect"` in picks.json (width : height); then every panel has its own width and stands still.

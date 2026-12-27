@@ -272,18 +272,25 @@ export const MapNeighbours = React.createContext<{prev: string | null; next: str
 // sets of dashed borders, offset, at once). Same view on both sides (a continued camera): nothing changes.
 const sameView = (a: View, b: View) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) / Math.min(a.w, b.w) < 0.03 && Math.abs(Math.log(a.w / b.w)) < 0.03;
 const viewAt = (d: MapBlockData, f: number) => makeCamera(d.cams, d.rho, d.drift, d.fps).at(Math.max(0, Math.min(d.frames, f)));
-export type OverlayFade = {tin: number; tout: number; dur: number};
+export type OverlayFade = {tin: number; tout: number; dur: number; nameIn: number; nameOut: number}; // nameIn/nameOut: a `drawn` change, where only the names hand over one after the other
 
 export const MapBlock: React.FC<{file: string}> = ({file}) => {
-	const data = useBlockData(file);
+	const own = useBlockData(file);
 	const nb = React.useContext(MapNeighbours);
 	const prev = useBlockData(nb?.prev ?? file);
+	// A map that goes on from the one before it (`drawn`) starts exactly where that one's slow camera has arrived: the outline neither hops nor
+	// blinks while the ground changes (West Virginia 0:30, night to satellite, 27 December 2026).
+	const data = useMemo(
+		() => (own && prev && nb?.prev && own.detail?.drawn ? {...own, cams: [{...own.cams[0], ...viewAt(prev, prev.frames - nb.tin / 2)}, ...own.cams.slice(1)]} : own),
+		[own, prev, nb],
+	);
 	const next = useBlockData(nb?.next ?? file);
 	const fade = useMemo<OverlayFade | null>(() => {
 		if (!nb || !data || !prev || !next) return null;
 		const tin = nb.prev && !sameView(viewAt(prev, prev.frames - nb.tin / 2), viewAt(data, nb.tin / 2)) ? nb.tin : 0;
-		const tout = nb.next && !sameView(viewAt(data, nb.dur - nb.tout / 2), viewAt(next, nb.tout / 2)) ? nb.tout : 0;
-		return {tin, tout, dur: nb.dur};
+		// a next map that goes on from this one (`drawn`) takes this camera over: the marks stay, they do not dip in the change
+		const tout = nb.next && !next.detail?.drawn && !sameView(viewAt(data, nb.dur - nb.tout / 2), viewAt(next, nb.tout / 2)) ? nb.tout : 0;
+		return {tin, tout, dur: nb.dur, nameIn: nb.prev && data.detail?.drawn ? nb.tin : 0, nameOut: nb.next && next.detail?.drawn ? nb.tout : 0};
 	}, [nb, data, prev, next]);
 	return data ? <MapView data={data} overlayFade={fade} file={file} /> : null;
 };
@@ -472,7 +479,7 @@ const labelSize = (l: LabelEl, el: HighlightEl) => {
 };
 // Where a region's name goes, in unit coordinates (so it moves with the camera): inside the shape when it fits with room
 // around it, otherwise outside on a leader line from the shape's edge (narrow strips, comparison shapes, small regions).
-type HlLayout = {mode: 'in' | 'out'; side: 1 | -1; level?: number; rise?: 1 | -1; ax: number; ay: number; cx: number; cy: number; w: number; h: number};
+type HlLayout = {mode: 'in' | 'out'; side: 1 | -1; level?: number; rise?: 1 | -1; ax: number; ay: number; cx: number; cy: number; w: number; h: number; k?: number}; // k: the scale its place was found for
 const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [number, number, number, number], forceSide: 1 | -1 | 0 = 0, level = 0, rise: 1 | -1 = 1): HlLayout => {
 	const {w, h} = labelSize(l, el);
 	let bx0 = Infinity;
@@ -546,7 +553,7 @@ const hlLayout = (l: LabelEl, el: HighlightEl, rings: Ring[], xf: Xf, box: [numb
 	}
 	const [uax, uay] = unit(ax, ay);
 	const [ucx, ucy] = unit(lx, ly);
-	return {mode: 'out', side, level, rise, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h};
+	return {mode: 'out', side, level, rise, ax: uax, ay: uay, cx: ucx, cy: ucy, w, h, k: xf.k};
 };
 const MIN_LEADER = 44; // px between a region's edge and its outside name
 // An outside name's leader as it is drawn: slanting off the shape, then level to the name.
@@ -1278,6 +1285,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 		? (overlayFade.tin > 0 ? clamp01((frame - overlayFade.tin / 2) / (overlayFade.tin / 2)) : 1) *
 			(overlayFade.tout > 0 ? 1 - clamp01((frame - (overlayFade.dur - overlayFade.tout)) / (overlayFade.tout / 2)) : 1)
 		: 1;
+	// In a `drawn` change the outline stays, but a name can stand a few pixels beside its twin (West Virginia 0:30: "WEST VIRGINIA" twice).
+	const names = overlayFade
+		? (overlayFade.nameIn > 0 ? clamp01((frame - overlayFade.nameIn / 2) / (overlayFade.nameIn / 2)) : 1) *
+			(overlayFade.nameOut > 0 ? 1 - clamp01((frame - (overlayFade.dur - overlayFade.nameOut)) / (overlayFade.nameOut / 2)) : 1)
+		: 1;
 	return (
 		<AbsoluteFill style={{backgroundColor: style.ocean, overflow: 'hidden'}}>
 			{style.vector ? (
@@ -1485,6 +1497,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						<Marker key={i} el={el} xf={xf} style={style} frame={frame} fade={visible[i] * (1 - markerUnderBand(el))} />
 					) : null,
 				)}
+				<g opacity={names}>
 				{labelEls.map((l) => {
 					const i = data.elements.indexOf(l.el);
 					const fade = visible[i];
@@ -1517,6 +1530,11 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 						const tx = !out ? cx : lay.side > 0 ? cx - lay.w / 2 : cx + lay.w / 2;
 						const color = isComparison(el) ? '#ffffff' : style.tints[el.tint ?? 'accent'];
 						let leader: React.ReactNode = null;
+						// The camera dives towards the shape: a name outside it is carried away and its leader grew into a line across the whole frame
+						// (West Virginia 0:24, from the fifty states to 15 degrees). It goes before that; the next view places it anew.
+						const grown = out && lay.k ? leaderReach(lay, xf) - (Math.abs(lay.cx - lay.ax) * lay.k - lay.w / 2) : 0;
+						const near = 1 - clamp01((grown - 90 * S) / (130 * S));
+						if (near <= 0) return null;
 						if (out) {
 							const [ax, ay] = toScreen(xf, lay.ax, lay.ay);
 							const ex = tx - lay.side * 14 * S;
@@ -1533,7 +1551,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 							);
 						}
 						return (
-							<g key={key}>
+							<g key={key} opacity={near}>
 								{leader}
 								<g opacity={show}>
 									<text x={tx} y={mainBase} textAnchor={anchor} fontFamily={body} fontWeight={700} fontSize={l.size} letterSpacing={l.spacing} fill={style.label} stroke={style.labelHalo} strokeOpacity={0.75} strokeWidth={6 * S} strokeLinejoin="round" paintOrder="stroke">
@@ -1617,6 +1635,7 @@ const MapView: React.FC<{data: MapBlockData; overlayFade?: OverlayFade | null; f
 					);
 					});
 				})}
+				</g>
 			</svg>
 			<svg width={W} height={H} style={{position: 'absolute', opacity: overlay}}>
 				{data.elements.map((el, i) => {

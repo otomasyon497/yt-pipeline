@@ -18,6 +18,7 @@ from PIL import Image
 import geo
 from config import FPS, HEIGHT, UI_SCALE, WIDTH
 
+FAR = 24.0  # degrees: wider views (a whole country) get no towns, roads or town names of one region (Detail.tsx fades them out before that)
 CLOSE = 4.0  # degrees: narrower views take the close roads and the small towns
 STAGES = 14  # the lights come on in so many waves
 WIDE_NAMES, CLOSE_NAMES = 130, 105  # px between two names at least
@@ -71,7 +72,7 @@ def _names(block: dict, towns: list, spec, times: list[int]) -> list[dict]:
     for i, c in enumerate(cams):
         start = c["start"] + round(c.get("frames", 0) * 0.7)
         end = cams[i + 1]["start"] + 6 if i + 1 < len(cams) else block["frames"] + 1
-        if end - start < round(1.2 * FPS):
+        if end - start < round(1.2 * FPS) or c["w"] * 360 > FAR:
             continue
         k, close = WIDTH / c["w"], c["w"] * 360 < CLOSE
         x0, y0, x1, y1 = _box([c], 0.86)
@@ -186,7 +187,7 @@ def add(path: Path, spec, episode_dir: Path, times: list[int], out_dir: Path, st
     comes over the map; names half hidden behind its frames read as clutter, so they go, and the lights stay clear (endcard.spec `clear`)."""
     block = json.loads(path.read_text(encoding="utf-8"))
     cams, detail = block["cams"], {}
-    wide, close = [c for c in cams if c["w"] * 360 >= CLOSE], [c for c in cams if c["w"] * 360 < CLOSE]
+    wide, close = [c for c in cams if CLOSE <= c["w"] * 360 <= FAR], [c for c in cams if c["w"] * 360 < CLOSE]
     if spec.roads or spec.towns:
         d = _data(episode_dir / "geo" / "detail.json.gz")
         if spec.roads:
@@ -195,6 +196,7 @@ def add(path: Path, spec, episode_dir: Path, times: list[int], out_dir: Path, st
             detail["dots"] = _dots(d["towns"], wide, False) + _dots(d["towns"], close, True)
             block["elements"] += _names(block, d["towns"], spec, times)
     if spec.drawn:
+        detail["drawn"] = True  # MapBlock.tsx: the camera starts where the map before it has arrived
         for e in block["elements"]:
             if e["kind"] in ("highlight", "context") and e["in"] <= 2:
                 e["in"] = -90

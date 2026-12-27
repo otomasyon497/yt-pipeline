@@ -2435,3 +2435,5 @@ comment. Audio of the long render was never checked. No further work planned unl
   the coalfields' name at 16:17. Shared code mended on the way: pins' names never on each other (MapBlock.tsx pinUps), gaps between joined counties closed (tools/geo_clean.py), no empty rings,
   a name fades before its line stretches in a dive, the still tools delete their bundle (240 of them had filled 40 GB). Independent check of the finished file: ready. Audit approved, 4K copy being made.
   NOT uploaded: the exchange with iwClMflNnOw (public 4 January 02:00 TR) waits for the user's yes; steps in episodes/west-virginia-coal/upload-plan.md (seven stories, two new pictures are ready).
+- 2026-12-27 ~15:00 TR: WEST VIRGINIA EXCHANGED: the new film is 6QkXymXultM (private, public 4 January 02:00 TR, 4K, 17:59), covers A/B/C as YouTube's own test, end screen with the Ozarks 2Is-ASQZspY, card 4 January 02:30 TR,
+  seven Instagram stories 3-9 January with the new link. The old uploads iwClMflNnOw and vOGUWz8hLGA, their cards, the poll of 2028, Michigan's 12 parked Instagram pieces and the old stories are deleted for good (user's yes). Every next film is built like the Ozarks.

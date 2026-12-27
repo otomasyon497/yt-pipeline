@@ -28,3 +28,6 @@ Same slug as before, so FIRST keep the old files: move `west-virginia-coal.mp4`,
 - Names on the close views from above: 10:52 (c05p07s01, 9.9 s), 12:11 (c06p03s03, 7 s), 17:09 (c09p03s01, 3.9 s): rule `nameless_aerials` of tools/episode_check.py (26 December 2026).
 - Something drawn on the nearly empty maps at 3:14, 7:41, 12:19 (rule `empty_maps`).
 - Its big store on GitHub is gone: the preparing starts cold (about 25 min).
+
+DONE 27 December 2026: upload, ids in every list, cover test A/B/C and end screen in Studio, Northern Pennsylvania's first box, card of 4 January 02:30 TR, seven Instagram stories (3-9 January); the old upload, its card and its seven stories are deleted for good (user's yes).
+Open: Monday 4 January morning: public?, pinned comment, end screen.

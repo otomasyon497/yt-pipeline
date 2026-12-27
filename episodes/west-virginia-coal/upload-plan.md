@@ -1,5 +1,7 @@
 # Exchange of the West Virginia upload (only after the user has watched the new film and said yes)
 
+NEW upload (27 Dec 2026, 13:44 TR): 6QkXymXultM, private, public 2027-01-03T23:00Z; the old one is retired (no date, no playlist).
+
 Old upload: iwClMflNnOw (private, public 2027-01-03T23:00:00Z = Mon 4 Jan 02:00 TR). Everything has to be done by the evening of 3 January.
 Same slug as before, so FIRST keep the old files: move `west-virginia-coal.mp4`, `_4k.mp4`, `cover*.jpg`, `youtube.txt`, `captions.en.srt`, `timeline.json` in
 `Videos\yt-pipeline\west-virginia-coal\` into a folder `eski\` (nothing is deleted).

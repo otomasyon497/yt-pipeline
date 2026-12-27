@@ -34,7 +34,7 @@ Instagram post, story and reel is about it and points to it; YouTube's own posts
 | 26-27 Dec | Aral Sea (older video) | carousel 26, zoom 27 (re-scheduled: the 22/23 Dec slots had vanished from the planner) |
 | 28 Dec-3 Jan | The Ozarks (2Is-ASQZspY, 28 Dec 02:00) | MAP MYSTERY #3: story 28 (18:00), mystery 28, carousel 29, number 31 Dec, zoom 2 Jan (the Ozarks took Michigan's place, 26-27 Dec 2026) |
 | 8-14 Mar | Upper Peninsula (99a8bZviW_8, 8 Mar 02:00) | its 12 finished pieces of December, planned again from 7 Feb (Meta: 29 days ahead) |
-| 4-10 Jan | West Virginia (iwClMflNnOw) | #4 |
+| 4-10 Jan | West Virginia (6QkXymXultM) | #4 |
 | 11-17 Jan | Northern California (MJtPXWn3bDU) | #5 |
 | 18-24 Jan | Northern Pennsylvania (MIuwAvRDUgc) | #6 |
 | 25-31 Jan | Far West Texas (NNiyQ-spd5Q) | #7 |

@@ -165,7 +165,7 @@ script = {
     "music": "auto",
     "outro_region": "file:region12.geojson@red",
     "outro_sec": 12.0,
-    "end_screen_related": "iwClMflNnOw",  # west-virginia-coal: the Appalachian neighbour
+    "end_screen_related": "6QkXymXultM",  # west-virginia-coal: the Appalachian neighbour
     "map_style": "satellite",
     "map_terrain": True,
     "look": "none",
